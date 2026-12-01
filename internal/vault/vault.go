@@ -190,6 +190,14 @@ func privateWrite(r *os.Root, name string, b []byte) error {
 	if e != nil || ce != nil {
 		return Err
 	}
+	directory, e := r.Open(".")
+	if e != nil {
+		return Err
+	}
+	defer directory.Close()
+	if directory.Sync() != nil {
+		return Err
+	}
 	return nil
 }
 func Authorize(r *os.Root, data, sig []byte) (approval.Verified, error) {

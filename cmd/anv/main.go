@@ -20,9 +20,30 @@ import (
 	"github.com/DaltonTheDeveloper/ANV/internal/vault"
 )
 
+var version = "0.1.0-rc.1"
+
 func run(args []string, in io.Reader, out io.Writer) error {
+	if len(args) == 1 && (args[0] == "help" || args[0] == "--help") {
+		_, e := io.WriteString(out, `ANV - Access, Not Values (experimental)
+Commands:
+  import INPUT PRIVATE_DIRECTORY PUBLIC_ANV   (32 raw key bytes on stdin)
+  list PRIVATE_DIRECTORY                     (32 raw key bytes on stdin)
+  doctor PRIVATE_DIRECTORY                   (32 raw key bytes on stdin)
+  stage SOURCE NEW_SNAPSHOT FILE [FILE...]
+  export SNAPSHOT EDITED EXPECTED_DIGEST NEW_PATCH
+  guard IMAGE_SHA256 /absolute/program [args...]
+  owner-init PRIVATE_DIRECTORY
+  plan IMAGE_SHA256 MANIFEST_DIGEST KEY_CSV NEW_PLAN /program [args...]
+  approve PRIVATE_DIRECTORY PLAN REVIEW_DIGEST NEW_SIGNATURE
+  trusted-run PRIVATE_DIRECTORY PLAN SIGNATURE (32 raw key bytes on stdin)
+  version
+Owner commands must execute outside the guarded agent. Linux Docker only.
+Use synthetic data until release gates and independent review are satisfied.
+`)
+		return e
+	}
 	if len(args) == 1 && args[0] == "version" {
-		_, e := fmt.Fprintln(out, "anv 0.1.0-dev (experimental; incomplete)")
+		_, e := fmt.Fprintln(out, "anv "+version+" (experimental; see RELEASE_GATE.json)")
 		return e
 	}
 	if len(args) >= 6 && args[0] == "plan" {
