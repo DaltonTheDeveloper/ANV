@@ -1,10 +1,18 @@
 # Experimental vault interface
 
+`anv vault-init NEW_PRIVATE_DIRECTORY` initializes native private storage. Existing
+storage is validated, never silently permission-repaired. Unix owner/mode and
+ACL checks and Windows owner SID/protected DACL checks are platform-specific;
+see NATIVE_STORAGE.md for actual acceptance status and filesystem limits.
+
 `anv import INPUT PRIVATE_DIRECTORY PUBLIC_ANV` reads exactly 32 raw random key
-bytes from stdin (through EOF), parses INPUT, encrypts it with AES-256-GCM and a
+bytes from stdin (through EOF), parses common literal dotenv, encrypts canonical
+V2 JSON with AES-256-GCM and a
 fresh random nonce, and exclusively creates PRIVATE_DIRECTORY/vault.bin (0600).
-The directory must already exist, be owned by the current UID and deny all group
-and other permissions. Files are bounded and must be regular; final symlinks are
+The directory must already exist and satisfy native owner-private checks. On Unix,
+it must be owned by the current UID and deny group/other access, including extended
+ACLs on macOS. Windows uses a protected owner/SYSTEM/admin DACL rather than chmod.
+Files are bounded and must be regular; links and reparse points are
 refused. Choose paths under owner-controlled parent directories. Host same-UID
 adversaries remain outside this storage boundary.
 
@@ -27,5 +35,9 @@ unless the owner retains the original source or an independent backup.
 Encryption protects stored bytes, not a compromised owner session. stdin key
 entry alone does not implement owner-only trusted-run approval. Trusted run uses
 the separate signing authority described in [owner approval](OWNER.md).
-Successful import flushes both ciphertext and the private directory entry;
-exhaustive power-loss recovery is unverified.
+Unix import flushes ciphertext and the private directory entry. Windows uses
+write-through exclusive create and file flush; no portable POSIX directory-sync
+guarantee is claimed. Exhaustive power-loss recovery is unverified. V1 stored
+dotenv retains its original parser semantics; V2 never falls back after a decode
+failure. Multiline storage still cannot cross Docker's line-oriented trusted
+environment transport; CR/LF values fail closed pending a lossless implementation.

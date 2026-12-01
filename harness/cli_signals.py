@@ -35,6 +35,9 @@ def exercise(program, sig, expect_orphan=False, trusted=True):
     before = containers()
     cid = None
     process = None
+    # The pinned old executable only understands its original V1 storage. Build
+    # that control with its own import/signing commands; fixed cases use V2.
+    fixture_cli = program if expect_orphan else cli
     with tempfile.TemporaryDirectory(prefix="anv-signal-") as tmp:
         root = Path(tmp)
         owner = root / "owner"
@@ -42,17 +45,17 @@ def exercise(program, sig, expect_orphan=False, trusted=True):
         key = os.urandom(32)
         source = root / "synthetic.env"
         source.write_text("API_KEY=synthetic-selected\nOTHER=synthetic-unselected\n")
-        invoke([cli, "import", str(source), str(owner), str(root / "public.anv")], key)
-        invoke([cli, "owner-init", str(owner)])
+        invoke([fixture_cli, "import", str(source), str(owner), str(root / "public.anv")], key)
+        invoke([fixture_cli, "owner-init", str(owner)])
         planfile, signature = root / "plan.json", root / "approval.sig"
-        invoke([cli, "plan", image, manifest, "API_KEY", str(planfile), "/probe", "hang"])
+        invoke([fixture_cli, "plan", image, manifest, "API_KEY", str(planfile), "/probe", "hang"])
         plan = json.loads(planfile.read_bytes())
         # This short expiry lets the old-code control prove that the orphan
         # survives its signed deadline, not just a brief cleanup scheduling delay.
         plan["expires_unix"] = int(time.time()) + 10
         data = json.dumps(plan, separators=(",", ":")).encode()
         planfile.write_bytes(data)
-        invoke([cli, "approve", str(owner), str(planfile), hashlib.sha256(data).hexdigest(), str(signature)])
+        invoke([fixture_cli, "approve", str(owner), str(planfile), hashlib.sha256(data).hexdigest(), str(signature)])
         args = ([program, "trusted-run", str(owner), str(planfile), str(signature)] if trusted
                 else [program, "guard", image, "/probe", "hang"])
         try:

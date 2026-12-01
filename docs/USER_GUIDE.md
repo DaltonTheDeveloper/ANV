@@ -1,7 +1,7 @@
 # Experimental user guide
 
-Use synthetic values for experimental evaluation. READY_EXPERIMENTAL covers only
-the documented Linux/offline subset and does not certify production use. The
+Use synthetic values during development. The full cross-platform/online product
+release gate is BLOCKED; a historical Linux subset does not complete it. The
 baseline independent review does not cover new workspace code; real workspace
 acceptance is recorded separately. Go 1.26+ builds
 `./cmd/anv`; `anv help` lists commands. No command prints secret values.

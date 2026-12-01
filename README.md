@@ -51,6 +51,8 @@ restrictions. Docker and trusted run fail closed on unsupported configurations.
 - [Progress](PROGRESS.md), [plan](PLANS.md), [release gate](RELEASE_GATE.json)
 - [Review and release instructions](docs/release/REVIEW.md)
 
-Linux/macOS binaries can be cross-built locally; cross-compilation does not
-verify runtime behavior. macOS guard and named Codex/Claude online profiles
-remain unverified experiments. No public release or Homebrew package is published.
+Native candidate binaries and tests now run through six-target development CI;
+only recorded native results count as platform evidence. Native macOS private
+storage requires cgo/system SDK ACL APIs; an API-less cross-build fails closed.
+macOS guard and named Codex/Claude online profiles remain unfinished mandatory
+requirements. No public release or Homebrew package is published.
