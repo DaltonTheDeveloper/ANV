@@ -14,7 +14,11 @@ in the Linux ext4 filesystem; chmod metadata on a Windows mount cannot prove
 privacy against Windows identities. Actual WSL2/host-ACL testing is still required.
 
 macOS additionally refuses extended ACLs, queried on the pinned file/directory
-descriptor with the fixed native /bin/ls and locale. New empty directories have
+descriptor with native fstatx_np/filesec/ACL APIs through the system SDK. The
+first native run proved /dev/fd listings did not expose the ACL; that approach
+was removed. Native macOS builds require cgo and Apple's system SDK. Builds
+without that API fail closed for private storage and are not usable macOS vault
+candidates. New empty directories have
 inherited ACLs removed before secrets are written. Existing storage ACLs are never
 silently changed. Native tests must prove the query sees explicit file/directory
 allow entries despite private mode bits and refuses a failed query.

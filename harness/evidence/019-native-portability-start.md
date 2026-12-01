@@ -37,3 +37,17 @@ remain incomplete. Full-product completion CI is deliberately nonpassing until
 all 80 gates have actual evidence. Ordinary progress jobs can pass independently.
 Runner/account decisions are deferred by the owner; continue independent work.
 No merge, release, external post or publication is authorized or performed.
+
+## First native run and corrections
+
+Run 46744904566 at f07c8ba: native Linux amd64 and arm64 core PASS; Windows
+amd64/arm64 and Darwin amd64/arm64 FAIL. Native controls exposed the real issues:
+Windows exclusive-create handles lacked read-attribute access for required
+opened-handle metadata checks; those rights are now requested. Darwin /dev/fd
+ls output did not expose actual file/directory ACL grants; native controls failed
+both grant cases while private-mode bits remained. That implementation is replaced
+with native descriptor-based fstatx_np/filesec/ACL APIs via Apple's system SDK.
+Darwin now needs native cgo builds; API-less cross-builds fail closed, not mode-only.
+Revised native acceptance is pending; no success is inferred from these fixes.
+Native driver also pins GOOS/GOARCH, clears GOFLAGS, checks actual ELF/Mach-O/PE
+machine type, and refuses optimized Python to prevent emulated candidate claims.

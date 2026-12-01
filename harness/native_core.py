@@ -15,6 +15,8 @@ import tempfile
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError('Optimized Python cannot verify native execution')
     parser = argparse.ArgumentParser()
     parser.add_argument('target')
     parser.add_argument('output')
@@ -38,19 +40,32 @@ def main():
     output = pathlib.Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     records = []
+    native_env = dict(os.environ, GOOS=system, GOARCH=expected_arch, GOFLAGS='', GOENV='off', GOWORK='off', GOTOOLCHAIN='local')
     def command(argv, stdin=None, expected=0):
-        p = subprocess.run(list(map(str, argv)), input=stdin, capture_output=True)
+        p = subprocess.run(list(map(str, argv)), input=stdin, capture_output=True, env=native_env)
         # Key bytes remain only on stdin and are never included in records.
         records.append({'argv': list(map(str, argv)), 'exit_code': p.returncode,
                         'expected_exit_code': expected, 'stdout': p.stdout.decode(errors='replace'),
                         'stderr': p.stderr.decode(errors='replace')})
         assert p.returncode == expected, records[-1]
         return p.stdout
-    assert command(['go', 'env', 'GOHOSTOS', 'GOHOSTARCH']).decode().split() == [system, expected_arch], 'Go toolchain is not native'
+    assert command(['go', 'env', 'GOHOSTOS', 'GOHOSTARCH', 'GOOS', 'GOARCH']).decode().split() == [system, expected_arch, system, expected_arch], 'Go toolchain/target is not native'
     command(['go', 'test', '-v', './...'])
     command(['go', 'vet', './...'])
     binary = output / ('anv.exe' if system == 'windows' else 'anv')
     command(['go', 'build', '-trimpath', '-o', binary, './cmd/anv'])
+    machine_bytes = binary.read_bytes()
+    if system == 'windows':
+        pe = int.from_bytes(machine_bytes[0x3c:0x40], 'little')
+        assert machine_bytes[pe:pe+4] == b'PE\0\0'
+        machine_id = int.from_bytes(machine_bytes[pe+4:pe+6], 'little')
+        assert machine_id == {'amd64': 0x8664, 'arm64': 0xaa64}[expected_arch]
+    elif system == 'linux':
+        assert machine_bytes[:4] == b'\x7fELF'
+        assert int.from_bytes(machine_bytes[18:20], 'little') == {'amd64': 62, 'arm64': 183}[expected_arch]
+    else:
+        assert machine_bytes[:4] == b'\xcf\xfa\xed\xfe'
+        assert int.from_bytes(machine_bytes[4:8], 'little') == {'amd64': 0x01000007, 'arm64': 0x0100000c}[expected_arch]
     with tempfile.TemporaryDirectory(prefix='anv-native-synthetic-') as temporary:
         root = pathlib.Path(temporary)
         owner = root / 'owner'

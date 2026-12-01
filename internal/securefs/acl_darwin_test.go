@@ -1,3 +1,5 @@
+//go:build darwin && cgo
+
 package securefs
 
 import (
@@ -25,7 +27,7 @@ func TestDarwinACLOverridesModeRefused(t *testing.T) {
 		t.Fatal(e)
 	}
 	defer f.Close()
-	if inspectACL("/nonexistent/anv-ACL-query", f) {
+	if queryACL(-1) {
 		t.Fatal("failed ACL query permitted access")
 	}
 	if b, e := exec.Command("/bin/chmod", "+a", "everyone allow read,write,execute", dir).CombinedOutput(); e != nil {

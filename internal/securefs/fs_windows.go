@@ -63,6 +63,8 @@ func OpenRootFile(r *os.Root, name string, flags int, perm os.FileMode) (*os.Fil
 		disposition = windows.FILE_CREATE
 		options |= windows.FILE_WRITE_THROUGH
 	}
+	// Metadata checks run on this exact handle, including write-only creates.
+	access |= windows.FILE_READ_ATTRIBUTES | windows.FILE_READ_EA | windows.READ_CONTROL
 	var handle windows.Handle
 	var status windows.IO_STATUS_BLOCK
 	e = windows.NtCreateFile(&handle, access, &oa, &status, nil, windows.FILE_ATTRIBUTE_NORMAL, windows.FILE_SHARE_READ|windows.FILE_SHARE_WRITE|windows.FILE_SHARE_DELETE, disposition, options, 0, 0)

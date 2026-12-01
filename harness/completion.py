@@ -98,7 +98,7 @@ def check(require_complete=False):
             observed = e['runner_observations']
             expected_os, expected_arch = platform.split('/')
             assert observed.get('system') == ('linux' if expected_os == 'wsl2' else expected_os) and observed.get('architecture') == expected_arch, g['id']
-            assert observed.get('kernel') and observed.get('execution_method') == 'native' and observed.get('translated') is False, g['id']
+            assert isinstance(observed.get('kernel'), str) and observed['kernel'] and observed.get('execution_method') == 'native' and observed.get('translated') is False, g['id']
             if expected_os == 'wsl2':
                 assert 'wsl2' in observed['kernel'].lower() and observed.get('windows_host_architecture') == expected_arch, g['id']
         if g['kind'] in ['isolation', 'online-agent', 'generic-agent']:
