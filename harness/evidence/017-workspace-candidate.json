@@ -1,0 +1,38 @@
+{
+  "application_source_commit": "44f6f90d4fcf62ec2cc899444c432011e1394550",
+  "artifact_scope": "Application/test/build sources unchanged by subsequent report commits; source archive documents the recorded revision",
+  "run_id": 46721407961,
+  "run_url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46721407961",
+  "isolation_job_id": 142907517979,
+  "artifact_id": 15525034928,
+  "ci_source_commit": "0972d712aaa8d6616d3e82f28bc548e27421d2f2",
+  "ci_toolchain": "go version go1.27.4 linux/amd64",
+  "local_toolchain": "go version go1.27.4 linux/amd64",
+  "zip_sha256": "ade9629a08f345963c883f07e988a3e540011e798489c22cc150f136328f4878",
+  "service_digest_verified": true,
+  "internal_checksums_verified": true,
+  "local_repeated_builds_identical": true,
+  "cross_host_binaries_identical": true,
+  "application_sources_match": true,
+  "targets": {
+    "anv-darwin-amd64": "d42aeaaea68788a041a86d496203f11bcbdcaebf37faefc34232fc03b366caaa",
+    "anv-darwin-arm64": "15cada0772d12f10d4e831512c28fd75a6903cbd0e253a00abd93f11b5e6f3e0",
+    "anv-linux-amd64": "6f145b703128f014937d2ec1893196db121d4734b166d2728f7e7a30ddc37bde",
+    "anv-linux-arm64": "cea884a100deecc31a219101e91637c989b0d0c77bcaf83ed3f9ea0a35d9f50f"
+  },
+  "native_candidate_smoke_this_increment": "linux/amd64 core, help/work syntax and fail-closed image checks",
+  "cross_built_not_natively_executed_this_increment": [
+    "linux/arm64",
+    "darwin/amd64",
+    "darwin/arm64"
+  ],
+  "real_linux_boundary": "hosted CI source-built CLI, original positive/negative controls plus new workspace edit/test/patch, unsafe output, signal and memory-volume cleanup",
+  "workspace_demo": "streamed shell/sed/Go programs; no live language model or named online integration",
+  "known_vulnerability_checks": "govulncheck v1.10.0 Linux/macOS source scans and all four final binary scans pass; known database entries only",
+  "independent_review_complete": true,
+  "independent_review_scope": "Prior baseline through 281986e, evidence 013; not workspace code",
+  "workspace_independent_review_complete": false,
+  "workspace_validation": "implementation-author checks and real hosted acceptance",
+  "publication_authorized": false,
+  "merge_authorized": false
+}

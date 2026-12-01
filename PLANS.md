@@ -16,3 +16,7 @@ No phase may invent evidence. Continue achievable work despite an isolated block
 8. Resumed product increment: private disposable source workspace, streamed coding
    tool interaction, real edit/test/patch loop and adversarial archive/lifecycle
    acceptance. Keep baseline review provenance distinct; refresh artifacts/docs.
+
+Phase 8 complete at application source 44f6f90: real hosted Linux workflow and
+baseline regressions pass; source-matched repeated/cross-host artifacts and docs
+are refreshed in evidence 016–017. Unsupported wider scope remains explicit.

@@ -49,3 +49,11 @@ without a live-export or read-only-root bypass. Additional proof is pending CI.
 The fixture now also runs the owner-facing streamed shell/sed/Go demo using
 public OS tools and the verified Go distribution, not a simulated model or a
 named online agent. All source/prompts/credentials remain synthetic.
+
+## Resolution
+
+Hosted run 46721407961 at 44f6f90 passed the revised memory-volume transport,
+actual memory filesystem type/size, edit/test/patch, adversarial output, CLI
+signals, volume cleanup and streamed shell/Go demo. This resolves the pending
+acceptance above; local freezer refusal remains an explicit runtime limit.
+Evidence 016 records acceptance and 017 records refreshed artifacts.

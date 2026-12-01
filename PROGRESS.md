@@ -1,22 +1,29 @@
 # ANV current progress
 
-**READY_EXPERIMENTAL: reviewed Linux/offline subset, synthetic evaluation.**
-Original handoff baseline f454219 was independently reviewed by the receiving
-Codex. R1 Medium CLI signal cleanup and R2 Low vault durability were fixed.
-No critical/high finding was identified within the documented trust boundary.
+**Offline coding/edit/test/patch workflow implemented and accepted on real hosted
+Linux. READY_EXPERIMENTAL for documented synthetic evaluation only.**
 
-- Final application/artifact source: 281986e7295972e5fb14badbfd5ba8766e57af3e.
-- Native Mac checks/demo, hosted Linux/macOS checks/scans and real Linux isolation
-  passed, including old-CLI orphan reproduction and revised signal cleanup.
-- Two local four-target builds match; downloaded CI binaries match byte for byte.
-- Full review: harness/evidence/013-independent-review.md; provenance/checksums: 014.
-- Final report: docs/control/FINAL_REPORT.md; current overview: HANDOFF.md.
+- `anv work` uses reviewed selected text, streamed tool input/output, private
+  bounded memory and frozen validated patch capture. Host originals stay intact.
+- Real Go test fails before editing and passes after editing. Patches apply;
+  unsafe output and cancellation leave no patch. A real shell/Go demo passes.
+- Existing guard, signed trusted execution, replay/expiry and signal regressions
+  pass. The secret-bearing profile still has no writable source or mounts.
+- Application/artifact source: `44f6f90d4fcf62ec2cc899444c432011e1394550`.
+  Hosted run 46721407961 passes Linux/macOS core/scans and real Linux isolation.
+- Two local four-target builds match each other and downloaded CI binaries.
+  ZIP/internal checksums, all binary scans and native Linux candidate smoke pass.
+- Evidence 016–017 and docs/control/FINAL_REPORT.md record current results.
+  Independent review 013–014 is complete for its earlier baseline, not the new code.
 
-The broader unrestricted-host-agent goal is unfulfilled. macOS guard, named online
-profiles, interactive editing, general patches/recovery and every native target
-remain unsupported or unverified. Expiry requires a responsive host supervisor
-and daemon; abnormal failure can leave a selected-secret container behind.
+Local rootless Docker lacks freezing; it refuses before source intake. The first
+hosted tmpfs archive export failed and was fixed using a validated Docker-managed
+memory volume. Both failures and their resolution are recorded in evidence 015–016.
 
-Existing verification branch and draft PR #2 are preserved. Nothing was merged,
-released, tagged, packaged or externally announced. Publication/merge requires
-owner authorization even though this bounded review gate is cleared.
+The broader host-agent goal remains incomplete. Online named agents, macOS guard,
+general file operations, pseudo-TTY interaction and recovery remain unsupported.
+The demo uses offline programs, not a live language model. Read HANDOFF.md for
+continuation and historical access/tool/policy-notice context.
+
+Existing verification branch and draft PR #2 remain. No merge, release, tag,
+package or external announcement is authorized or performed.

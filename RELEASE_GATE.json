@@ -1,26 +1,24 @@
 {
   "version": "0.1.0-rc.1",
-  "classification": "BLOCKED",
-  "release_ready": false,
-  "readiness_scope": "Resumed workspace product increment awaiting supported runtime acceptance and artifact refresh",
+  "classification": "READY_EXPERIMENTAL",
+  "release_ready": true,
+  "readiness_scope": "Documented Linux/offline guard, signed trusted execution and selected-text coding workspace for synthetic evaluation only",
   "production_ready": false,
   "publication_authorized": false,
   "merge_authorized": false,
   "broader_host_agent_goal_complete": false,
-  "blockers": [
-    "New workspace integration acceptance pending on Linux freezer-capable runtime",
-    "Source-matched artifact refresh and product documentation pending"
-  ],
+  "blockers": [],
   "unresolved_critical_high_findings": 0,
   "verified_profiles": [
-    "Hosted Linux offline real-container guard and signed selected-key trusted execution, including baseline/fixed CLI signal regression",
-    "Hosted Linux and macOS core/race/vet/build and pinned known-vulnerability source scans",
-    "Native darwin/arm64 candidate core smoke and macOS guard refusal"
+    "Hosted Linux real-container offline guard and signed selected-key trusted execution, including baseline/fixed signal regression",
+    "Hosted Linux private-memory selected-source workspace: actual Go edit/test/patch, shell demo, unsafe-output refusal and cancellation/volume cleanup",
+    "Hosted Linux/macOS core/race/vet/build and pinned known-vulnerability source scans",
+    "Native linux/amd64 current candidate core smoke; four-target repeat and cross-host binary comparison"
   ],
   "experimental_unverified": [
-    "Named Codex/Claude online integrations",
+    "Named Codex/Claude online integrations and live language model demonstration",
     "macOS guard implementation",
-    "Interactive source editing",
+    "Pseudo-TTY/job control and broader terminal integration",
     "General added/deleted/binary patches",
     "Key recovery/rotation",
     "Every target native runtime",
@@ -28,26 +26,30 @@
   ],
   "residual_limits": [
     "Trusted owner host, authority, daemon and reviewed image; unrestricted host agents can read retained originals",
-    "Expiry needs responsive host supervisor and daemon; uncatchable kill/suspension/crash/disconnect can leave running secret-bearing containers",
-    "Output suppression is not complete side-channel prevention; no guaranteed memory erasure or image build attestation"
+    "Workspace requires Linux freezer support and fixed memory/CPU/process budgets; all tools/dependencies must be preinstalled offline",
+    "Expiry/cleanup needs responsive live supervisor and daemon; uncatchable kill/suspension/crash/disconnect can orphan containers and workspace volumes",
+    "Output suppression is not complete side-channel prevention; no guaranteed memory erasure or image build attestation",
+    "Baseline independent review does not cover the new workspace increment; new code has implementation-author validation and real CI acceptance"
   ],
-  "artifact_source_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
-  "last_verified_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
-  "artifact_current": false,
+  "artifact_source_commit": "44f6f90d4fcf62ec2cc899444c432011e1394550",
+  "last_verified_commit": "44f6f90d4fcf62ec2cc899444c432011e1394550",
+  "artifact_current": true,
   "local_artifacts_reproducible": true,
   "cross_host_binary_reproduction": true,
-  "hosted_ci_run": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46710211429",
-  "ci_artifact_id": 15521930766,
+  "hosted_ci_run": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46721407961",
+  "ci_artifact_id": 15525034928,
   "independent_review_complete": true,
   "reviewer_assigned": true,
   "review_type": "Separate receiving Codex automated implementation review; fixes verified by same reviewer; no human certification",
   "review_baseline": "f4542198e886093b43ce01d9cf1a335d07621648",
   "review_report": "harness/evidence/013-independent-review.md",
-  "artifact_evidence": "harness/evidence/014-reviewed-candidate.json",
+  "artifact_evidence": "harness/evidence/017-workspace-candidate.json",
   "known_vulnerability_checks": "Pinned v1.10.0 source scans and all four final binary scans passed; known entries only",
   "pr_url": "https://github.com/DaltonTheDeveloper/ANV/pull/2",
   "handoff_document": "HANDOFF.md",
   "reviewed_baseline_classification": "READY_EXPERIMENTAL",
   "independent_review_scope": "Recorded baseline and reviewer fixes at 281986e; not the new workspace increment",
-  "workspace_independent_review_complete": false
+  "workspace_independent_review_complete": false,
+  "artifact_current_scope": "Application/test/build sources unchanged by subsequent report commits; source archive documents the recorded revision",
+  "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md"
 }

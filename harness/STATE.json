@@ -1,6 +1,6 @@
 {
   "phase": 8,
-  "status": "workspace_product_increment_in_progress",
+  "status": "experimental_workspace_increment_complete",
   "completed": [
     "foundation",
     "strict parser",
@@ -22,22 +22,29 @@
     "R1 Medium CLI signal cleanup fixed with real baseline/fixed controls",
     "R2 Low initial vault directory durability fixed",
     "final candidate repeat and cross-host artifact verification at 281986e",
-    "truthful bounded READY_EXPERIMENTAL gate; no publication/merge"
+    "truthful bounded READY_EXPERIMENTAL gate; no publication/merge",
+    "selected-source private-memory coding workspace and streamed program interaction",
+    "real Go test failing-before/passing-after plus applicable patch and original retention",
+    "real unsafe-output refusal, CLI cancellation and memory-volume cleanup",
+    "public shell/Go workspace demo and supported image recipe",
+    "refreshed four-target repeat/cross-host artifacts, binary scans and native Linux smoke at 44f6f90",
+    "updated gate/report/handoff separating baseline review, current acceptance and unsupported scope"
   ],
-  "next": "Hosted Linux workspace edit/test/export and adversarial acceptance; preserve baseline regressions",
+  "next": "Further product scope: verified agent integrations, terminal and general patch operations; merge/publication remain owner decisions",
   "blocker_turns": 0,
   "external_blockers": [],
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
-  "last_verified_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
+  "last_verified_commit": "44f6f90d4fcf62ec2cc899444c432011e1394550",
   "review_target_commit": "f4542198e886093b43ce01d9cf1a335d07621648",
   "review_target_application_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
   "handoff_document": "HANDOFF.md",
   "independent_review_complete": true,
   "review_report": "harness/evidence/013-independent-review.md",
-  "artifact_evidence": "harness/evidence/014-reviewed-candidate.json",
+  "artifact_evidence": "harness/evidence/017-workspace-candidate.json",
   "local_runtime_limits": [
     "Rootless Docker freezer unavailable: cgroup.freeze missing; no unsafe fallback"
-  ]
+  ],
+  "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md"
 }

@@ -1,7 +1,9 @@
 # Experimental user guide
 
 Use synthetic values for experimental evaluation. READY_EXPERIMENTAL covers only
-the reviewed Linux/offline subset and does not certify production use. Go 1.25+ builds
+the documented Linux/offline subset and does not certify production use. The
+baseline independent review does not cover new workspace code; real workspace
+acceptance is recorded separately. Go 1.25+ builds
 `./cmd/anv`; `anv help` lists commands. No command prints secret values.
 
 ## Owner preparation
@@ -26,7 +28,8 @@ inert; ANV does not resolve it inside agent containers.
 
 Select and inspect ordinary text files explicitly. `anv stage SOURCE SNAPSHOT
 FILE...` returns a review digest. Keep that digest outside the agent workspace.
-Work on a separate copy containing only selected files; use `anv export SNAPSHOT
+Use `anv work` below for the sandboxed edit/test loop. For manual export from a
+separate selected-file copy, use `anv export SNAPSHOT
 EDITED EXPECTED_DIGEST NEW_PATCH`. Review and apply patches manually. ANV never
 applies them. Binary files, additions/deletions and hidden paths other than canonical root
 .anv references are unsupported.
@@ -35,8 +38,8 @@ See [staging rules](design/STAGING.md).
 Build and review an image outside the untrusted agent. `anv guard sha256:ID
 /program ARGS...` runs code already baked into that image. No repository, home,
 secrets, metadata or socket is mounted. There is no proxy or online-mode fallback.
-See [guard rules](design/GUARD.md). Current implementation does not provide an
-interactive source-editing mount or a named online agent integration.
+See [guard rules](design/GUARD.md). The separate workspace provides streamed
+source editing without a host source mount. Named online integrations remain unsupported.
 
 ## Trusted execution
 

@@ -1,138 +1,110 @@
-# Resumed product increment — workspace acceptance in progress
+# ANV offline workspace candidate report
 
-Current product increment classification: BLOCKED pending real supported-path
-workspace acceptance and source-matched artifact refresh. The prior independent
-review is complete; the old reviewer-assignment blocker is not reopened.
+**READY_EXPERIMENTAL for the documented Linux/offline subset and synthetic
+evaluation.** The resumed product increment provides an actual selected-source
+edit/test/patch loop. No merge or publication is authorized. Existing verification
+branch and draft [PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2) remain.
 
-`anv work` is being added for reviewed files in private disposable /work memory,
-streamed program input/output and safe patch capture. Root remains read-only;
-no owner repository/home/secret/socket mount or inherited project env is added.
-Trusted-run keeps its separate immutable-image/selected-key boundary.
+## Result and preserved boundary
 
-Local unit/race/vet/build checks pass. Local rootless Docker's actual freezer
-probe fails with cgroup.freeze missing, so workspace preflight refuses before
-editing. Hosted Linux must supply real acceptance; no mock or weakened fallback
-is counted. See docs/design/WORKSPACE.md and upcoming workspace evidence.
+`anv work` validates a retained snapshot digest, copies only its selected text
+files into private disposable /work memory, connects program input/output, and
+exports a validated patch after freezing the entire container. Originals remain
+unchanged; patches require owner review and manual application. Normal program
+failure can retain valid edits; cancellation, unsafe output and cleanup failure
+produce no patch. A public-tool image recipe and real shell/sed/Go demo are included.
 
-Existing review/artifact provenance below remains historical and accurately
-scoped. It does not assert that the new product increment is independently reviewed.
-No merge or publication is authorized.
+No vault key or selected secret enters this workspace. Root stays read-only;
+non-root UID, dropped capabilities, NNP, builtin seccomp, private namespaces,
+resource limits, no inherited project environment and network none are retained.
+The only writable source area is a fresh, random, labelled 128 MiB Docker-managed
+tmpfs volume, never an owner-path bind. Input is extracted as the non-root user;
+bounded output archives are validated without host extraction. Trusted-run still
+permits zero mounts and only separately reviewed immutable code and signed plans.
 
-## Historical completed baseline review report
+See [workspace design](../design/WORKSPACE.md) and
+[user guide](../USER_GUIDE.md). This is a generic offline program workflow. No
+named online Codex/Claude integration or live model was demonstrated.
 
-# ANV v0.1 independent review and final candidate report
+## Verification and artifacts
 
-Classification: **READY_EXPERIMENTAL for the documented Linux/offline subset**.
-Independent automated implementation review is complete. No critical/high finding
-was identified within that boundary. One Medium and one Low finding were fixed.
-This is a reviewable experimental candidate for synthetic evaluation, not a
-production-security certification or completion of the broader host-agent goal.
+Application/test/artifact source is
+`44f6f90d4fcf62ec2cc899444c432011e1394550`. Subsequent report changes do not alter
+those paths. All source, prompts, credentials and authorities used in tests are
+synthetic.
 
-Existing draft [PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2) and branch
-`feat/anv-v0.1-verification` are preserved. No merge, tag, release, package or
-external announcement was published. Publication/merge authorization is absent.
+- [Hosted run 46721407961](https://github.com/DaltonTheDeveloper/ANV/actions/runs/46721407961)
+  passed Linux/macOS race tests, vet, build, pinned v1.10.0 source vulnerability
+  checks, real Linux isolation and four-target artifact creation.
+- Real workspace acceptance requires the original selected Go test to fail and
+  yield an empty patch, then streamed input edits the source and the actual Go
+  test passes. The exported patch applies with the system patch tool; host source
+  and synthetic dotenv remain intact. The probe verifies memory filesystem
+  type/size, non-root/NNP/capabilities, read-only root, no inherited project env,
+  absent host paths/.env/.git/socket and denied access to a reachable control server.
+- Selected symlink and oversized output fail without a patch. A running CLI
+  receives SIGTERM and removes its container without a patch. Labelled memory
+  volumes are removed. A separate shell/sed/Go demo completes through the public CLI.
+- The original guard/trusted-run matrix still passes, including actual namespace
+  comparisons, selected-only values, suppressed output, replay/tamper refusals,
+  cancellation, signed expiry and baseline/fixed CLI signal controls.
+- Local Go 1.27.4 race/vet/build and unit archive/snapshot tests pass. Two clean
+  local four-target builds are identical. Downloaded CI artifact 15525034928
+  matches its service ZIP SHA256; internal checksums verify, and all four
+  binaries match local binaries byte for byte. CI uses PR merge source
+  `0972d712aaa8d6616d3e82f28bc548e27421d2f2`; application/test/harness/build paths
+  match the recorded branch source.
+- Native Linux amd64 candidate smoke passes version/help, synthetic import,
+  retained originals, inert references, list/doctor, ciphertext/wrong-key/overwrite,
+  owner authority, stage/export and refusal checks. Pinned v1.10.0 scans of all
+  four binaries find no known vulnerabilities. Other current candidate targets
+  were cross-built, not natively run; hosted macOS tests execute source, not the
+  downloaded candidate. Known-database scans do not exclude unknown flaws.
 
-## Review identity, scope and findings
+Detailed evidence: [acceptance 016](../../harness/evidence/016-workspace-acceptance.md),
+[provenance 017](../../harness/evidence/017-workspace-candidate.json) and
+[checksums](../../harness/evidence/017-workspace-artifacts.sha256).
 
-The receiving Codex reviewed baseline
-`f4542198e886093b43ce01d9cf1a335d07621648` in a separate chat from the original
-implementation author. It read the handoff, working agreement, specification,
-threat model, all production code, tests, harness, CI and historical evidence.
-This was automated review; the same receiving reviewer implemented and verified
-the fixes. No additional independent review of those fixes or human certification
-is claimed. Detailed analysis and reproducible commands are in
-[review evidence 013](../../harness/evidence/013-independent-review.md).
+## Review provenance and diagnosed failures
 
-| Finding | Baseline behavior | Remediation and evidence |
-| --- | --- | --- |
-| R1 — Medium: CLI shutdown bypassed container cleanup | SIGTERM killed the executable while its synthetic selected-secret container continued beyond signed expiry; prior cancellation test exercised only a library context | Commit 9963095 handles SIGINT/SIGTERM/SIGHUP through the execution context. Real baseline failure and revised CLI cleanup/output suppression passed on hosted Linux |
-| R2 — Low: vault name not directory-synced | Import flushed ciphertext but omitted parent-directory synchronization despite its durable-save claim | Commit 281986e reuses the existing create-only file-and-directory sync helper; native and hosted import/overwrite/link checks pass. No physical power-loss test is claimed |
+The separate receiving Codex independently reviewed `f454219`, fixed R1 Medium
+(ordinary signals bypassed cleanup) and R2 Low (initial vault lacked directory
+sync), and verified the resulting baseline through `281986e`. That review is
+complete; no critical/high finding was identified within its scope. The same
+reviewer implemented its fixes; no human audit or extra independent remediation
+review is claimed. [Evidence 013](../../harness/evidence/013-independent-review.md)
+and artifact evidence 014 remain unchanged. They do not cover the new workspace
+increment, which has implementation-author checks and real CI acceptance.
 
-Stale design claims that staging/trusted run were incomplete were corrected.
-The former unconditional expiry claim now describes its live-supervisor limit.
-There are no unresolved critical/high findings identified by this review.
+Local rootless Docker cannot freeze containers (cgroup.freeze missing), so new
+workspace execution fails closed before intake. The first hosted attempt
+46718674870 reached real tests but failed archive export from container-private
+tmpfs. The current managed-memory-volume transport fixes that limitation without
+live copying, root relaxation, privileged mode or host source binds. Failed
+attempts are preserved in [development evidence 015](../../harness/evidence/015-workspace-development.md).
 
-## Actual supported boundary
+Earlier access/tool/visibility failures and undiagnosed owner-reported policy
+notices are recorded in the [historical handoff](https://github.com/DaltonTheDeveloper/ANV/blob/f4542198e886093b43ce01d9cf1a335d07621648/HANDOFF.md).
+There is no evidence establishing the cause of those notices. The push-access
+and reviewer-assignment blockers are resolved, not remaining product blockers.
 
-Strict literal dotenv import retains originals and writes a random-key AES-GCM
-private vault. Public references are inert names; list/doctor emit names/status.
-Explicit existing-text selections become hash-bound snapshots; export produces
-manual-review patches. It does not discover secrets in arbitrary selected text.
+## Unsupported scope and next work
 
-The untrusted program must run inside the Linux offline guard. Immutable reviewed
-images run with fixed argv, non-root UID, dropped capabilities, NNP, builtin
-seccomp, read-only root, private namespaces, no inherited project environment,
-no host/source/home/socket mounts and network none. Owner approval outside the
-agent binds image, argv, selected names, manifest, network, expiry and nonce.
-Selected values enter the reviewed trusted image through Docker-client stdin;
-program output is discarded and approval is consumed once before execution.
+The broader unrestricted-host-agent goal is incomplete: an owner-host agent can
+read retained originals. Named online integrations, macOS guard, added/deleted/
+binary patches, pseudo-TTY/job control, large-model resource profiles and key
+recovery/rotation remain unsupported or unverified. All runtime tools and
+dependencies must be preinstalled in a reviewed local immutable image.
 
-The owner's host, signing/public-key authority, encryption-key stream, Docker
-daemon and reviewed trusted image remain trusted. An unrestricted host Codex or
-Claude session can still read retained .env files. Installing/importing ANV does
-not block it. The original broader aspiration is therefore not completed by this
-candidate. The repository's explicit immutable-image/offline subset is satisfied;
-only that subset receives READY_EXPERIMENTAL classification.
+Owner host, daemon, authority and image remain trusted. Signed expiry and cleanup
+require a responsive live supervisor/daemon; SIGKILL, suspension/crash, host
+failure or daemon loss can orphan containers, selected environment and workspace
+volumes. Output suppression is not complete side-channel prevention. No guaranteed
+memory erasure, automatic source secret discovery, build attestation or exhaustive
+power-loss recovery is claimed.
 
-## New verification
-
-Final application/artifact source: `281986e7295972e5fb14badbfd5ba8766e57af3e`.
-All test data and authorities were synthetic.
-
-- Native macOS arm64, Go 1.27.4: race tests, vet, build and synthetic demo passed.
-  A 16-way approval race permits exactly one attempt; failed execution consumes it.
-- [Hosted run 46710211429](https://github.com/DaltonTheDeveloper/ANV/actions/runs/46710211429)
-  passed Linux/macOS core and pinned source scans, real Linux isolation and artifacts.
-  Isolation job 142867299826 contains actual positive controls, guarded negatives,
-  kernel namespace comparisons, selected-only values, output suppression, replay,
-  manifest/signature refusals, cancellation and expiry. The baseline orphan survived
-  expiry; revised SIGINT/SIGTERM/SIGHUP trusted runs and SIGTERM guard cleaned up.
-- Native parser fuzzing: 679,793 executions in 16.27 seconds, passed; not exhaustive.
-- Pinned govulncheck v1.10.0 source checks and binary checks of all four final local
-  targets passed. These cover known database entries, not unknown flaws.
-- Native darwin/arm64 candidate smoke passed import, original retention, inert
-  references, list/doctor, wrong-key/overwrite refusal, ciphertext checks, owner
-  initialization and public .anv staging. macOS guard correctly refused execution.
-
-Local Docker's fixed endpoint and Desktop status timed out. This review's real
-container evidence is hosted Linux; historical rootless tests remain historical.
-The new Linux candidate binary, Linux arm64 and Darwin amd64 were cross-built,
-not natively executed in this review. Hosted Linux runs the source-built CLI.
-
-## Rebuilt artifacts and provenance
-
-Two clean local four-target builds at 281986e produced identical binaries,
-source archive and metadata; all internal checksums passed. Downloaded CI artifact
-15521930766 matched its service ZIP SHA256
-`411e8ad016bdc87b9c0df35b403aef1fecf923a0477bc616d0f23a0620c082bd`.
-Its internal checksums verified and every binary matched the local candidate byte
-for byte. CI source was PR merge commit
-`12f9b3ad86f4fa0c5c725e92f09ef308dfcecbd3`; production/test application paths match
-281986e exactly. Source archives and compiler-host metadata differ as expected.
-Later report/state commits do not change application code.
-
-See [provenance 014](../../harness/evidence/014-reviewed-candidate.json) and
-[local checksums](../../harness/evidence/014-reviewed-artifacts.sha256).
-Evidence 008–012 and intermediate 9963095 binaries are superseded candidates.
-
-## Residual limitations
-
-Expiry and cleanup require a responsive ANV supervisor and daemon. SIGKILL,
-supervisor suspension/crash, host failure, disconnected daemon or a delayed
-create response may leave a running program and selected environment beyond
-expiry. Docker has no independent expiry watchdog. Ordinary shutdown signals
-now request bounded cleanup; owner recovery targets a verified individual
-transaction as documented in [owner protocol](../design/OWNER.md).
-
-Untrusted kernels/daemons, same-UID hostile host processes and unrestricted host
-agents are outside the boundary. Trusted images and daemon administrators see
-selected values. Output suppression does not eliminate exit-status/timing side
-channels; Go does not guarantee complete secret-memory erasure. Image manifest
-labels are an owner-reviewed association, not build-provenance attestation.
-
-Named online Codex/Claude profiles, macOS guard, interactive source editing,
-added/deleted/binary patch operations, key rotation/recovery, every native
-architecture and exhaustive crash/power-loss recovery remain unsupported or
-unverified. Homebrew remains an unfilled template and launch copy a draft.
-READY_EXPERIMENTAL clears the documented review/verification gate only; it grants
-no merge/publication authorization and supports no universal protection claim.
+Next product choices are verified agent integrations and terminal/file-operation
+support within a separately specified boundary. The completed baseline review
+must not be presented as review of future code. No pending reviewer assignment is
+being used to block this continuation. Production use and merge/publication are
+separate decisions; nothing has been merged or publicly released here.

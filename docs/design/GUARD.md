@@ -28,9 +28,10 @@ An initial internet-based positive control failed in this hosted environment and
 was replaced with the deterministic local server. This does not claim internet
 access or verified named online agent profiles.
 
-This guard runs code baked into reviewed images only. Selected text staging and
-manual patch export are separate commands; signed trusted execution follows
-[owner approval](OWNER.md). There is no interactive agent/source-editing mount.
+This guard runs code baked into reviewed images only. The separate secret-free
+[workspace](WORKSPACE.md) adds selected source copies, streamed input/output and
+patch capture in private memory. Neither profile mounts owner source. Signed
+trusted execution follows [owner approval](OWNER.md) and permits no mounts.
 A compromised daemon/host is outside this boundary.
 
 The CLI handles SIGINT, SIGTERM and SIGHUP by cancelling execution and waiting

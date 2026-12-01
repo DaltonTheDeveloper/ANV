@@ -5,7 +5,9 @@ harness/roles/REVIEW.md. Record findings, severity, reproduction and remediation
 The implementation author's checks are not independent review.
 
 Current separate automated implementation review is recorded in evidence 013;
-current artifact verification is 014. READY_EXPERIMENTAL is restricted to the
+baseline artifact verification is 014. Workspace implementation-author acceptance
+and refreshed artifacts are in 016–017; the earlier review does not cover the new
+code. READY_EXPERIMENTAL is restricted to the
 Linux/offline subset. Merge/publication still require explicit owner authorization.
 
 1. Use a clean branch and the pinned CI compiler (Go 1.27.4); record exact toolchain and source revision. Go 1.25 is the language/API minimum, not the candidate compiler.

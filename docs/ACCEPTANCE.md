@@ -21,10 +21,15 @@ macOS runtime verification. All fixtures are synthetic.
 | expiry | real running trusted container | hard stop and removal at signed expiry; old code regression fails | real Linux Docker |
 | replay | first approved run succeeds | second use fails; 16 concurrent callers permit one attempt, failure consumes approval | real trusted container plus race test |
 | CLI shutdown | observe running selected-secret container | baseline SIGTERM survives expiry; revised SIGINT/SIGTERM/SIGHUP remove container | real hosted Linux before/after controls |
+| workspace loop | original Go test fails; streamed edit makes it pass; patch applies | host source/.env unchanged; no host env/paths/socket/network | real hosted Linux, evidence 016 |
+| workspace memory | actual tmpfs type/size plus strict volume/mount inspection | no host-path or disk-backed substitute; labelled volume cleanup | real hosted Linux, evidence 016 |
+| workspace output | selected ordinary text patch | symlink/oversize refused without patch; archive attacks bounded | real hosted Linux plus unit/race tests |
+| workspace shutdown | actual CLI running control | SIGTERM removes container and memory volume, saves no patch | real hosted Linux, evidence 016 |
 | online profiles | none | no unsafe fallback | unverified; no claims |
 | macOS guard | none | runtime refusal | macOS core CI passes; guard runtime unverified |
 
 Independent automated implementation review is complete in evidence 013; final
-artifact verification is in 014. Power-loss/disconnected-daemon recovery and
+baseline artifacts are in 014. New workspace acceptance/artifacts are in 016–017;
+the old independent review does not cover new code. Power-loss/disconnected-daemon recovery and
 macOS guard remain unverified. Expiry needs a responsive live supervisor/daemon.
 No mocked test is isolation evidence.

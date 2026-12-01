@@ -2,15 +2,15 @@
 
 | Ticket | Status | Residual scope |
 | --- | --- | --- |
-| CORE-001 | Independently reviewed; R2 Low directory durability fixed and checked | Recovery/rotation and exhaustive power-loss proof unsupported |
-| STAGE-001 | Existing-text snapshots/export and canonical .anv reviewed and checked | No general file operations, secret discovery or hostile same-UID host defense |
-| GUARD-001 | Real hosted Linux controls/denials, namespaces and configuration checks pass | macOS guard, named online profiles and interactive editing unsupported |
-| AUTH-001 | Exact-plan approval/selected values/replay reviewed; new concurrent failed-use test passes; R1 Medium signal cleanup fixed | Requires trusted responsive owner supervisor/daemon; abnormal failures can orphan containers |
-| REVIEW-001 | COMPLETE: independent automated implementation review, findings and limits in evidence 013 | Same receiving reviewer implemented fixes; no extra independent remediation review or human audit claimed |
-| RELEASE-001 | READY_EXPERIMENTAL for Linux/offline subset: current four-target repeat/cross-host artifacts verified in 014 | Publication/merge not authorized; broader original host-agent goal incomplete |
+| CORE-001 | Baseline independently reviewed; directory durability fixed and checked | Recovery/rotation and exhaustive power-loss proof unsupported |
+| STAGE-001 | Existing-text snapshots/export and canonical .anv checked; immutable in-memory snapshot views added | No general file operations or source secret discovery |
+| GUARD-001 | Original real hosted controls/denials, namespaces and signal regressions pass | macOS guard and named online profiles unsupported |
+| AUTH-001 | Signed exact plan/selected values/replay/expiry and signal fixes preserved and checked | Responsive trusted owner supervisor/daemon required; abnormal failures can orphan containers |
+| REVIEW-001 | COMPLETE for recorded baseline through 281986e; evidence 013 unchanged | Does not cover new workspace code; no human certification |
+| WORK-001 | COMPLETE for offline selected-text workflow: actual edit/test/patch, shell demo, unsafe-output and lifecycle acceptance; evidence 016 | No live model/named online integration, pseudo-TTY or general patches; requires supported freezing/memory-volume runtime |
+| RELEASE-001 | READY_EXPERIMENTAL for documented Linux/offline synthetic evaluation; current repeat/cross-host artifacts verified in 017 | Not production certification; merge/publication unauthorized; broader host-agent goal incomplete |
 
-No unresolved critical/high finding was identified within the specified model.
-Historical candidates and pending-review notes in evidence 001–012 are superseded
-by the final report and evidence 013–014. Existing branch and draft PR #2 remain.
-
-| WORK-001 | IN PROGRESS: private workspace transport, coding tool I/O and bounded patch capture implemented; unit checks pass | Real freezer-capable Linux acceptance, lifecycle/adversarial tests, demo/docs/artifacts |
+No unresolved critical/high finding is known within the specified model. The new
+workspace has implementation-author checks and real CI acceptance, not a new
+independent review. Historical candidates in evidence 001–014 retain their exact
+scope; current application/artifact source is 44f6f90. Keep branch and draft PR #2.

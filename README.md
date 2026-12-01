@@ -5,16 +5,18 @@ MIT-licensed, local-first experimental credential isolation for coding agents.
 
 ANV imports a deliberately strict dotenv subset into an encrypted private vault.
 The public `.anv` contains inert `NAME=anv://NAME` references. List and doctor
-show names/status only. Reviewed text snapshots support patch export. A Linux
-Docker guard runs immutable images offline without host mounts or project env.
-Owner-signed plans authorize a separate secret-bearing trusted run.
+show names/status only. `anv work` runs an offline coding program against selected
+text in disposable private memory, streams input/output and exports a reviewable
+patch. A Linux Docker guard runs immutable images without host source mounts or
+project env. Owner-signed plans authorize a separate secret-bearing trusted run.
 
 The untrusted agent must stay inside the guard. An agent with unrestricted shell
 access to the owner's host can bypass this boundary. Owners must review the
 entire trusted image and exact plan. No universal protection claim is made.
 
-Independent automated review fixed a Medium shutdown issue and a Low durability
-issue; current evidence and residual limits are in the [final report](docs/control/FINAL_REPORT.md).
+Independent automated review fixed baseline shutdown and durability issues.
+The new workspace has real hosted acceptance; that earlier review does not cover
+its new code. Current evidence and limits are in the [final report](docs/control/FINAL_REPORT.md).
 No merge or publication is authorized. Start with [HANDOFF.md](HANDOFF.md).
 
 ## Try the synthetic demo
@@ -27,14 +29,20 @@ make verify
 GO=go bash scripts/demo.sh
 ```
 
-For actual Linux container tests, install Docker with builtin seccomp support:
+For a synthetic coding loop, build/review the tool image and run the
+[workspace demo](examples/workspace/README.md). Stage only reviewed files, run
+the offline program, review/apply its patch manually, then restage and repeat.
+No vault key is supplied to the coding program.
+
+For actual Linux container tests, install Docker with builtin seccomp and
+container freezing support:
 
 ```sh
 make verify-isolation
 ```
 
-The acceptance harness builds its own scratch image and uses only synthetic
-values. It creates a deliberately permissive positive control before asserting
+The acceptance harness builds its own images with public tools and uses only
+synthetic values. It creates a permissive positive control before asserting
 restrictions. Docker and trusted run fail closed on unsupported configurations.
 
 - [User guide](docs/USER_GUIDE.md)

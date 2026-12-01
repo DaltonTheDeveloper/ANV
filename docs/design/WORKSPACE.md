@@ -1,4 +1,4 @@
-# Sandboxed coding workspace (product increment under verification)
+# Sandboxed offline coding workspace
 
 `anv work SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...]` connects
 standard input/output to a coding program in a disposable Linux container, then
@@ -39,9 +39,11 @@ cancellation mechanism. Uncatchable supervisor/host/daemon failures retain the
 known orphan/recovery limitation; there is no independent daemon watchdog.
 The default session limit is 30 minutes. Input is a stream, not a pseudo-TTY.
 
-Current local runtime diagnostic: Docker 29.9.2 rootless reports freezer not
+Hosted Linux run 46721407961 passes the real edit/test/patch, unsafe-output,
+cancellation and shell/Go demo acceptance; see evidence 016. Local runtime
+diagnostic: Docker 29.9.2 rootless reports freezer not
 supported (cgroup.freeze missing). The workflow fails before editing on that
-runtime. Real supported-path proof must come from legitimate Linux CI; no pause
+runtime. Supported-path proof comes from real Linux CI; no pause
 bypass, host mount, privileged fallback or mocked isolation proof is allowed.
 
 This increment is not a verified named Codex/Claude online integration or macOS
@@ -56,3 +58,8 @@ Memory volume names are cryptographically random, not CLI-selectable. Driver,
 tmpfs device/options, no-copy mount and per-run labels are verified. Only that
 label-matched volume is removed after its container. Host/daemon failure can
 leave labelled containers/volumes for transaction-specific owner recovery.
+List volumes with `docker --host=unix:///var/run/docker.sock volume ls --filter=label=org.anv.run`.
+Match the exact `org.anv.run` transaction label and `anv-work-TRANSACTION` name to
+the interrupted container/operation. Remove that exact container first (unpause
+if necessary), then `docker --host=unix:///var/run/docker.sock volume rm EXACT_VOLUME`.
+Do not force-remove or prune unrelated volumes or interrupt another active run.
