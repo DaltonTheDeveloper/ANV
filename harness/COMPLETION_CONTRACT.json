@@ -43,7 +43,8 @@
     "Online Codex/Claude require actual authenticated provider interaction with dedicated limited agent credentials; synthetic project secrets only",
     "Evidence pins source revision, platform, backend/profile versions, image ID, CI run and immutable log digest",
     "A newer relevant application/security/build change invalidates affected evidence until rerun",
-    "All required gates must pass; missing/blocked/skipped is incomplete; no subset release-ready claim"
+    "All required gates must pass; missing/blocked/skipped is incomplete; no subset release-ready claim",
+    "Evidence source_tree_sha256 must equal git ls-tree digest for both source_commit and current application/security/build paths; gate type/platform/backend/profile derive from fixed IDs"
   ],
   "gates": [
     {
@@ -76,7 +77,8 @@
       "prerequisites": [
         "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker"
     },
     {
       "id": "agent:linux/amd64:docker:codex",
@@ -93,7 +95,9 @@
         "Verified docker isolation on linux/amd64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "codex"
     },
     {
       "id": "agent:linux/amd64:docker:claude",
@@ -110,7 +114,9 @@
         "Verified docker isolation on linux/amd64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "claude"
     },
     {
       "id": "agent:linux/amd64:docker:generic",
@@ -126,7 +132,9 @@
       "prerequisites": [
         "Verified docker isolation on linux/amd64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "generic"
     },
     {
       "id": "isolation:linux/amd64:podman",
@@ -142,7 +150,8 @@
       "prerequisites": [
         "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman"
     },
     {
       "id": "agent:linux/amd64:podman:codex",
@@ -159,7 +168,9 @@
         "Verified podman isolation on linux/amd64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "codex"
     },
     {
       "id": "agent:linux/amd64:podman:claude",
@@ -176,7 +187,9 @@
         "Verified podman isolation on linux/amd64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "claude"
     },
     {
       "id": "agent:linux/amd64:podman:generic",
@@ -192,7 +205,9 @@
       "prerequisites": [
         "Verified podman isolation on linux/amd64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "generic"
     },
     {
       "id": "native:linux/arm64",
@@ -224,7 +239,8 @@
       "prerequisites": [
         "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker"
     },
     {
       "id": "agent:linux/arm64:docker:codex",
@@ -241,7 +257,9 @@
         "Verified docker isolation on linux/arm64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "codex"
     },
     {
       "id": "agent:linux/arm64:docker:claude",
@@ -258,7 +276,9 @@
         "Verified docker isolation on linux/arm64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "claude"
     },
     {
       "id": "agent:linux/arm64:docker:generic",
@@ -274,7 +294,9 @@
       "prerequisites": [
         "Verified docker isolation on linux/arm64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "generic"
     },
     {
       "id": "isolation:linux/arm64:podman",
@@ -290,7 +312,8 @@
       "prerequisites": [
         "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman"
     },
     {
       "id": "agent:linux/arm64:podman:codex",
@@ -307,7 +330,9 @@
         "Verified podman isolation on linux/arm64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "codex"
     },
     {
       "id": "agent:linux/arm64:podman:claude",
@@ -324,7 +349,9 @@
         "Verified podman isolation on linux/arm64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "claude"
     },
     {
       "id": "agent:linux/arm64:podman:generic",
@@ -340,7 +367,9 @@
       "prerequisites": [
         "Verified podman isolation on linux/arm64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "generic"
     },
     {
       "id": "native:darwin/amd64",
@@ -372,7 +401,8 @@
       "prerequisites": [
         "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker"
     },
     {
       "id": "agent:darwin/amd64:docker:codex",
@@ -389,7 +419,9 @@
         "Verified docker isolation on darwin/amd64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "codex"
     },
     {
       "id": "agent:darwin/amd64:docker:claude",
@@ -406,7 +438,9 @@
         "Verified docker isolation on darwin/amd64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "claude"
     },
     {
       "id": "agent:darwin/amd64:docker:generic",
@@ -422,7 +456,9 @@
       "prerequisites": [
         "Verified docker isolation on darwin/amd64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "generic"
     },
     {
       "id": "isolation:darwin/amd64:podman",
@@ -438,7 +474,8 @@
       "prerequisites": [
         "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman"
     },
     {
       "id": "agent:darwin/amd64:podman:codex",
@@ -455,7 +492,9 @@
         "Verified podman isolation on darwin/amd64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "codex"
     },
     {
       "id": "agent:darwin/amd64:podman:claude",
@@ -472,7 +511,9 @@
         "Verified podman isolation on darwin/amd64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "claude"
     },
     {
       "id": "agent:darwin/amd64:podman:generic",
@@ -488,7 +529,9 @@
       "prerequisites": [
         "Verified podman isolation on darwin/amd64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "generic"
     },
     {
       "id": "native:darwin/arm64",
@@ -520,7 +563,8 @@
       "prerequisites": [
         "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker"
     },
     {
       "id": "agent:darwin/arm64:docker:codex",
@@ -537,7 +581,9 @@
         "Verified docker isolation on darwin/arm64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "codex"
     },
     {
       "id": "agent:darwin/arm64:docker:claude",
@@ -554,7 +600,9 @@
         "Verified docker isolation on darwin/arm64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "claude"
     },
     {
       "id": "agent:darwin/arm64:docker:generic",
@@ -570,7 +618,9 @@
       "prerequisites": [
         "Verified docker isolation on darwin/arm64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "generic"
     },
     {
       "id": "isolation:darwin/arm64:podman",
@@ -586,7 +636,8 @@
       "prerequisites": [
         "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman"
     },
     {
       "id": "agent:darwin/arm64:podman:codex",
@@ -603,7 +654,9 @@
         "Verified podman isolation on darwin/arm64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "codex"
     },
     {
       "id": "agent:darwin/arm64:podman:claude",
@@ -620,7 +673,9 @@
         "Verified podman isolation on darwin/arm64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "claude"
     },
     {
       "id": "agent:darwin/arm64:podman:generic",
@@ -636,7 +691,9 @@
       "prerequisites": [
         "Verified podman isolation on darwin/arm64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "generic"
     },
     {
       "id": "native:windows/amd64",
@@ -668,7 +725,8 @@
       "prerequisites": [
         "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker"
     },
     {
       "id": "agent:windows/amd64:docker:codex",
@@ -685,7 +743,9 @@
         "Verified docker isolation on windows/amd64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "codex"
     },
     {
       "id": "agent:windows/amd64:docker:claude",
@@ -702,7 +762,9 @@
         "Verified docker isolation on windows/amd64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "claude"
     },
     {
       "id": "agent:windows/amd64:docker:generic",
@@ -718,7 +780,9 @@
       "prerequisites": [
         "Verified docker isolation on windows/amd64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "generic"
     },
     {
       "id": "isolation:windows/amd64:podman",
@@ -734,7 +798,8 @@
       "prerequisites": [
         "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman"
     },
     {
       "id": "agent:windows/amd64:podman:codex",
@@ -751,7 +816,9 @@
         "Verified podman isolation on windows/amd64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "codex"
     },
     {
       "id": "agent:windows/amd64:podman:claude",
@@ -768,7 +835,9 @@
         "Verified podman isolation on windows/amd64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "claude"
     },
     {
       "id": "agent:windows/amd64:podman:generic",
@@ -784,7 +853,9 @@
       "prerequisites": [
         "Verified podman isolation on windows/amd64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "generic"
     },
     {
       "id": "native:windows/arm64",
@@ -816,7 +887,8 @@
       "prerequisites": [
         "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker"
     },
     {
       "id": "agent:windows/arm64:docker:codex",
@@ -833,7 +905,9 @@
         "Verified docker isolation on windows/arm64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "codex"
     },
     {
       "id": "agent:windows/arm64:docker:claude",
@@ -850,7 +924,9 @@
         "Verified docker isolation on windows/arm64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "claude"
     },
     {
       "id": "agent:windows/arm64:docker:generic",
@@ -866,7 +942,9 @@
       "prerequisites": [
         "Verified docker isolation on windows/arm64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "generic"
     },
     {
       "id": "isolation:windows/arm64:podman",
@@ -882,7 +960,8 @@
       "prerequisites": [
         "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman"
     },
     {
       "id": "agent:windows/arm64:podman:codex",
@@ -899,7 +978,9 @@
         "Verified podman isolation on windows/arm64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "codex"
     },
     {
       "id": "agent:windows/arm64:podman:claude",
@@ -916,7 +997,9 @@
         "Verified podman isolation on windows/arm64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "claude"
     },
     {
       "id": "agent:windows/arm64:podman:generic",
@@ -932,7 +1015,9 @@
       "prerequisites": [
         "Verified podman isolation on windows/arm64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "generic"
     },
     {
       "id": "native:wsl2/amd64",
@@ -964,7 +1049,8 @@
       "prerequisites": [
         "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker"
     },
     {
       "id": "agent:wsl2/amd64:docker:codex",
@@ -981,7 +1067,9 @@
         "Verified docker isolation on wsl2/amd64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "codex"
     },
     {
       "id": "agent:wsl2/amd64:docker:claude",
@@ -998,7 +1086,9 @@
         "Verified docker isolation on wsl2/amd64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "claude"
     },
     {
       "id": "agent:wsl2/amd64:docker:generic",
@@ -1014,7 +1104,9 @@
       "prerequisites": [
         "Verified docker isolation on wsl2/amd64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "generic"
     },
     {
       "id": "isolation:wsl2/amd64:podman",
@@ -1030,7 +1122,8 @@
       "prerequisites": [
         "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman"
     },
     {
       "id": "agent:wsl2/amd64:podman:codex",
@@ -1047,7 +1140,9 @@
         "Verified podman isolation on wsl2/amd64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "codex"
     },
     {
       "id": "agent:wsl2/amd64:podman:claude",
@@ -1064,7 +1159,9 @@
         "Verified podman isolation on wsl2/amd64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "claude"
     },
     {
       "id": "agent:wsl2/amd64:podman:generic",
@@ -1080,7 +1177,9 @@
       "prerequisites": [
         "Verified podman isolation on wsl2/amd64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "generic"
     },
     {
       "id": "native:wsl2/arm64",
@@ -1112,7 +1211,8 @@
       "prerequisites": [
         "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker"
     },
     {
       "id": "agent:wsl2/arm64:docker:codex",
@@ -1129,7 +1229,9 @@
         "Verified docker isolation on wsl2/arm64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "codex"
     },
     {
       "id": "agent:wsl2/arm64:docker:claude",
@@ -1146,7 +1248,9 @@
         "Verified docker isolation on wsl2/arm64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "claude"
     },
     {
       "id": "agent:wsl2/arm64:docker:generic",
@@ -1162,7 +1266,9 @@
       "prerequisites": [
         "Verified docker isolation on wsl2/arm64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "docker",
+      "profile": "generic"
     },
     {
       "id": "isolation:wsl2/arm64:podman",
@@ -1178,7 +1284,8 @@
       "prerequisites": [
         "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman"
     },
     {
       "id": "agent:wsl2/arm64:podman:codex",
@@ -1195,7 +1302,9 @@
         "Verified podman isolation on wsl2/arm64",
         "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "codex"
     },
     {
       "id": "agent:wsl2/arm64:podman:claude",
@@ -1212,7 +1321,9 @@
         "Verified podman isolation on wsl2/arm64",
         "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "claude"
     },
     {
       "id": "agent:wsl2/arm64:podman:generic",
@@ -1228,7 +1339,9 @@
       "prerequisites": [
         "Verified podman isolation on wsl2/arm64"
       ],
-      "evidence": null
+      "evidence": null,
+      "backend": "podman",
+      "profile": "generic"
     },
     {
       "id": "artifact:linux/amd64",

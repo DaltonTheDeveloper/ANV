@@ -1,0 +1,57 @@
+"""Gate-integrity regressions; these unit fixtures are not native OS evidence."""
+import copy
+import json
+import pathlib
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import completion
+
+
+class CompletionIntegrity(unittest.TestCase):
+    def setUp(self):
+        self.contract = json.loads((completion.ROOT / 'harness/COMPLETION_CONTRACT.json').read_text())
+        self.release = json.loads((completion.ROOT / 'RELEASE_GATE.json').read_text())
+
+    def run_fixture(self, contract, release):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            (root / 'harness').mkdir()
+            (root / 'harness/COMPLETION_CONTRACT.json').write_text(json.dumps(contract))
+            (root / 'RELEASE_GATE.json').write_text(json.dumps(release))
+            with patch.object(completion, 'ROOT', root):
+                return completion.check()
+
+    def test_missing_platform_gate_refused(self):
+        self.contract['gates'] = [g for g in self.contract['gates'] if g['id'] != 'native:windows/arm64']
+        with self.assertRaises(AssertionError):
+            self.run_fixture(self.contract, self.release)
+
+    def test_kind_and_platform_cannot_bypass_native_or_provider_checks(self):
+        for target in ['native:windows/arm64', 'agent:darwin/arm64:podman:claude']:
+            changed = copy.deepcopy(self.contract)
+            gate = next(g for g in changed['gates'] if g['id'] == target)
+            gate.update(kind='documentation', platform='all')
+            with self.assertRaises(AssertionError):
+                self.run_fixture(changed, self.release)
+
+    def test_required_attack_list_cannot_be_removed(self):
+        self.contract['required_attack_assertions'] = []
+        with self.assertRaises(AssertionError):
+            self.run_fixture(self.contract, self.release)
+
+    def test_subset_cannot_be_release_ready(self):
+        self.release.update(classification='READY_EXPERIMENTAL', release_ready=True)
+        with self.assertRaises(AssertionError):
+            self.run_fixture(self.contract, self.release)
+
+    def test_source_change_invalidates_prior_proof(self):
+        # Actual Git trees differ at these known production revisions.
+        old = completion.source_digest('281986e7295972e5fb14badbfd5ba8766e57af3e')
+        new = completion.source_digest('1267840ef9e55346ef42eb28856d4089ed101124')
+        self.assertNotEqual(old, new)
+
+
+if __name__ == '__main__':
+    unittest.main()

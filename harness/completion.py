@@ -7,10 +7,46 @@ import hashlib
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+ATTACKS = {'positive-secret-readable-in-control', 'direct-read-denied',
+           'printenv-project-secret-absent', 'language-api-project-secret-absent',
+           'subprocess-project-secret-absent', 'links-and-path-escape-refused',
+           'process-inspection-project-secret-absent', 'sandbox-tampering-refused',
+           'unauthorized-secret-execution-refused', 'network-positive-control-reachable',
+           'offline-network-denied', 'online-policy-escape-denied',
+           'project-secret-network-leak-denied', 'cli-signals-cleanup',
+           'signed-expiry-cleanup', 'transaction-recovery'}
+SOURCE_PATHS = ['cmd', 'internal', 'go.mod', 'go.sum', 'scripts', 'packaging',
+                'Makefile', '.github', 'harness/probe', 'harness/isolation.sh',
+                'harness/workspace.sh', 'harness/cli_signals.py',
+                'harness/workspace_signals.py', 'harness/completion.py',
+                'harness/native', 'examples/workspace/Dockerfile']
+
+
+def source_digest(commit):
+    assert re.fullmatch('[0-9a-f]{40}', commit), 'invalid source commit'
+    result = subprocess.run(['git', 'ls-tree', '-r', '--full-tree', commit, '--', *SOURCE_PATHS],
+                            cwd=ROOT, capture_output=True, check=True)
+    assert result.stdout, 'empty application source tree'
+    return hashlib.sha256(result.stdout).hexdigest()
+
+
+def gate_type(identifier):
+    parts = identifier.split(':')
+    category = parts[0]
+    if category == 'native':
+        return 'native', parts[1], None, None
+    if category == 'artifact':
+        return 'artifact', parts[1], None, None
+    if category == 'isolation':
+        return 'isolation', parts[1], parts[2], None
+    if category == 'agent':
+        return ('generic-agent' if parts[3] == 'generic' else 'online-agent'), parts[1], parts[2], parts[3]
+    return ('review' if category == 'review' else 'documentation'), 'all', None, None
 
 
 def check(require_complete=False):
@@ -20,6 +56,7 @@ def check(require_complete=False):
     assert set(contract['required_platforms']) == platforms, 'required native platforms changed'
     assert set(contract['required_backends']) == {'docker', 'podman'}
     assert set(contract['required_profiles']) == {'codex', 'claude', 'generic'}
+    assert set(contract['required_attack_assertions']) == ATTACKS, 'mandatory attack assertions changed'
     expected = {f'native:{p}' for p in platforms}
     for p in platforms:
         for b in contract['required_backends']:
@@ -31,6 +68,8 @@ def check(require_complete=False):
     assert {g['id'] for g in gates} == expected and len(gates) == len(expected), 'required gates missing/duplicated'
     incomplete = []
     for g in gates:
+        kind, platform, backend, profile = gate_type(g['id'])
+        assert (g['kind'], g['platform'], g.get('backend'), g.get('profile')) == (kind, platform, backend, profile), f"{g['id']}: mislabeled evidence gate"
         assert g['status'] in ['pending', 'blocked', 'pass', 'fail'], g['id']
         assert g['requirements'], g['id']
         if g['status'] != 'pass':
@@ -38,9 +77,12 @@ def check(require_complete=False):
             continue
         e = g['evidence']
         assert isinstance(e, dict), f"{g['id']}: evidence missing"
-        for key in ['source_commit', 'platform', 'commands', 'log_path', 'log_sha256', 'run_url']:
+        for key in ['source_commit', 'source_tree_sha256', 'platform', 'commands', 'log_path', 'log_sha256', 'run_url', 'runner_identity']:
             assert e.get(key), f"{g['id']}: missing {key}"
         assert re.fullmatch('[0-9a-f]{40}', e['source_commit']), g['id']
+        head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+        assert source_digest(e['source_commit']) == e['source_tree_sha256'] == source_digest(head), f"{g['id']}: stale source evidence"
+        assert re.fullmatch(r'https://github\.com/DaltonTheDeveloper/ANV/actions/runs/[0-9]+', e['run_url']), g['id']
         log = (ROOT / e['log_path']).resolve()
         assert ROOT in log.parents, 'log escapes repository'
         assert hashlib.sha256(log.read_bytes()).hexdigest() == e['log_sha256'], g['id']
@@ -49,9 +91,10 @@ def check(require_complete=False):
             assert e['platform'] == g['platform'] and e.get('native_execution') is True, g['id']
         if g['kind'] in ['isolation', 'online-agent', 'generic-agent']:
             assert set(e.get('assertions', [])) >= set(contract['required_attack_assertions']), g['id']
-            assert e.get('backend_version') and e.get('image_id'), g['id']
+            assert e.get('backend_version') and e.get('backend') == backend, g['id']
+            assert re.fullmatch('sha256:[0-9a-f]{64}', e.get('image_id', '')), g['id']
         if g['kind'] == 'online-agent':
-            assert e.get('actual_provider_interaction') is True and e.get('agent_version'), g['id']
+            assert e.get('actual_provider_interaction') is True and e.get('agent_version') and e.get('profile') == profile, g['id']
     if incomplete:
         assert not release['release_ready'] and release['classification'] == 'BLOCKED', 'incomplete product claims readiness'
         print(f'Full product incomplete: {len(incomplete)}/{len(gates)} gates remain')
@@ -69,6 +112,6 @@ if __name__ == '__main__':
     args = parser.parse_args()
     try:
         sys.exit(check(args.require_complete))
-    except (AssertionError, OSError, ValueError, KeyError, TypeError) as error:
+    except (AssertionError, OSError, ValueError, KeyError, TypeError, IndexError, subprocess.CalledProcessError) as error:
         print(f'Completion contract refused: {error}', file=sys.stderr)
         sys.exit(2)

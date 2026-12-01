@@ -7,7 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - run: python3 harness/completion.py
+      - run: python3 -m unittest discover -s harness -p test_completion.py
   full-product-completion:
     runs-on: ubuntu-latest
     steps:
