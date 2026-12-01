@@ -32,8 +32,10 @@ namespace comparison, selected-only values, output suppression, signed-plan
 negative cases, replay refusal and actual cancellation cleanup.
 
 Hosted Actions run 46594603499 passed Linux/macOS core, real Linux isolation and
-artifact creation at 969897f013797327290020ad09f77b57c357a297. Newer test-only
-namespace fixtures still require HEAD CI confirmation. See harness/evidence.
+artifact creation at 969897f013797327290020ad09f77b57c357a297. The expanded namespace/cancellation/signed-plan matrix also passed hosted run
+46595223532 at 67022db66014965fbfdd59ef109baeb88911f6b3. Later changes are
+documentation only; application package paths match the artifact source. See
+harness/evidence/009-ci-confirmation.json.
 
 Two clean local builds at that source revision produced byte-identical Linux
 and macOS amd64/arm64 binaries, source archives and metadata. Checksums are

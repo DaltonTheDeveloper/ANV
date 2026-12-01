@@ -24,7 +24,7 @@ approval/tampered plan/wrong manifest refusal and real cancellation cleanup.
 It additionally compared actual PID, mount, network, UTS, IPC and cgroup namespace
 IDs against an independently read host-process positive control; all differed.
 These last namespace-fixture additions postdate artifact source and change no
-CLI package code. They still need their own hosted HEAD confirmation.
+CLI package code. Hosted confirmation is now recorded in 009-ci-confirmation.json.
 
 Independent security review is not complete. Cross-built macOS guard and named
 online profiles remain unverified. Power-loss and disconnected-daemon recovery

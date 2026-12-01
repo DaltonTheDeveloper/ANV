@@ -1,6 +1,6 @@
 {
   "phase": 7,
-  "status": "awaiting_review_and_head_ci",
+  "status": "awaiting_independent_review",
   "completed": [
     "foundation",
     "strict parser",
@@ -15,12 +15,13 @@
     "hosted Linux/macOS core plus Linux isolation and candidate artifact",
     "supported signed-plan negative matrix and kernel namespace checks"
   ],
-  "next": "verify latest CI and independent reviewer signoff",
+  "next": "independent reviewer signoff and remediation if needed",
   "blocker_turns": 0,
   "external_blockers": [
     "Independent security reviewer signoff pending"
   ],
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
-  "baseline_pr_merged": 1
+  "baseline_pr_merged": 1,
+  "last_verified_commit": "67022db66014965fbfdd59ef109baeb88911f6b3"
 }
