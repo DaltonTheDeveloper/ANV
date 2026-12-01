@@ -76,7 +76,7 @@ def main():
                  '--ipc=none', '--pid=private', '--uts=private', '--cgroupns=private', '--pids-limit=64', '--memory=256m',
                  '--cpus=1', '--workdir=/', '--hostname=anv', '--log-driver=none', '--entrypoint='+entry]
         if mount:
-            flags.append('--mount='+mount)
+            flags.append('--volume='+mount)
         return create([*flags, image, *command_args])
     def frozen_file(cid, name):
         p = pod('cp', cid+':/work/'+name, '-', expected=None)
@@ -173,7 +173,7 @@ def main():
         volume = 'anv-discovery-'+token
         pod('volume', 'create', '--driver=local', '--label=org.anv.discovery='+token, '--opt=type=tmpfs', '--opt=device=tmpfs', '--opt=o='+TMPFS, volume)
         report['volume_inspect'] = json.loads(pod('volume', 'inspect', volume).stdout)
-        writer = strict(image, command_args=['hold'], mount='type=volume,source='+volume+',target=/work,volume-nocopy')
+        writer = strict(image, command_args=['hold'], mount=volume+':/work:rw,nocopy')
         report['writer_inspect'] = inspect(writer)
         pod('start', writer)
         wf = json.loads(pod('exec', '--user=65534:65534', writer, '/probe', 'facts', target).stdout)
@@ -194,7 +194,7 @@ def main():
         copied = frozen_file(writer, 'picked.txt')
         after = frozen_file(writer, 'counter')
         report['direct_frozen_copy_verified'] = before is not None and before == after and copied == b'synthetic edited text\nsubprocess verified\n' and inspect(writer)['State']['Paused'] is True
-        reader = strict(image, entry='/bin/sleep', command_args=['3600'], mount='type=volume,source='+volume+',target=/work,readonly,volume-nocopy')
+        reader = strict(image, entry='/bin/sleep', command_args=['3600'], mount=volume+':/work:ro,nocopy')
         ri = inspect(reader)
         report['reader_inspect'] = ri
         pod('start', reader)
@@ -220,10 +220,12 @@ def main():
                 try:
                     p = pod('inspect', name, expected=None)
                     if p.returncode:
+                        assert b'no such container' in p.stderr.lower() or b'no container with name or id' in p.stderr.lower(), 'cannot establish container absence'
                         continue
                     entry = json.loads(p.stdout)[0]
                     assert entry['Config']['Labels']['org.anv.discovery'] == token
                     cid = entry['Id']
+                    assert len(cid) == 64 and all(c in '0123456789abcdef' for c in cid)
                     if entry['State']['Paused']:
                         pod('unpause', cid)
                     pod('rm', '--force', cid)
@@ -235,6 +237,8 @@ def main():
                     if p.returncode == 0:
                         assert json.loads(p.stdout)[0]['Labels']['org.anv.discovery'] == token
                         pod('volume', 'rm', volume)
+                    else:
+                        assert b'no such volume' in p.stderr.lower(), 'cannot establish volume absence'
                 except Exception as error:
                     report.setdefault('cleanup_errors', []).append(str(error)); cleanup_ok = False
             try:
@@ -252,6 +256,10 @@ def main():
         caps['exact_fixture_cleanup'] = cleanup_ok
         report['qualification_pass'] = bool(caps) and all(caps.values()) and 'error' not in report
         (output / 'discovery.json').write_text(json.dumps(report, indent=2)+'\n')
+    # Only this generated fixture's synthetic observations. Never print host
+    # credentials, owner project input, arbitrary files or inherited host env.
+    observed = {k: report[k] for k in ['version', 'guard_inspect', 'guard_facts', 'workspace_facts', 'writer_inspect', 'volume_inspect', 'reader_inspect', 'reader_facts', 'direct_frozen_copy_verified', 'required_capabilities'] if k in report}
+    print('ANV_DISCOVERY_JSON='+json.dumps(observed, separators=(',', ':')))
     print('Podman synthetic capability discovery: '+('PASS' if report['qualification_pass'] else 'FAIL')+'; production support and full native/VM/online gates remain incomplete')
     if not report['qualification_pass']:
         print(report.get('error', json.dumps(caps)))
