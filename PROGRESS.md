@@ -1,0 +1,30 @@
+# ANV implementation progress
+
+Status: in development. This is not a completed release candidate and must not be used with real credentials yet.
+
+## Implemented and committed
+
+- MIT license, specification, threat model and release gates.
+- Strict dotenv parser with adversarial tests.
+- Create-only AES-256-GCM encrypted vault import; originals are preserved.
+- Inert public references and names-only list/doctor commands.
+- Linux offline Docker guard with no host mounts or inherited project environment.
+- Real synthetic container tests with positive controls for host-file access, environment, writable root and network connectivity.
+- Digest-bound reviewed text snapshots and safe patch export.
+- CI workflow configuration; hosted CI results are not yet claimed.
+
+## Current work
+
+Signed owner approval and secret-bearing trusted execution are being implemented and tested. These changes are not yet part of the committed baseline. They must bind the immutable image ID, fixed arguments, selected key names, manifest digest and offline policy. The owner authority must remain outside the guarded agent.
+
+## Remaining release gates
+
+- Complete trusted-run acceptance and adversarial matrix.
+- Independent security review and remediation of critical/high findings.
+- Reproducible Linux/macOS artifacts, checksums and Homebrew template.
+- Demo, user documentation and accurate launch materials.
+- Final verification and release classification.
+
+See PLANS.md, harness/evidence, harness/STATE.json and RELEASE_GATE.json. Named online agent profiles and macOS guard remain unverified experiments. No universal protection claim is made.
+
+Changes have been developed on the feat/anv-v0.1-rc branch. Main is intentionally not replaced or merged during development.
