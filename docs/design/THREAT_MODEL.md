@@ -1,0 +1,4 @@
+# Threat model
+Protect against an untrusted coding agent and project instructions attempting to read or exfiltrate local credentials. The host OS, owner, approved runtime and reviewed trusted image remain trusted. Same-user hostile host processes and compromised Docker daemons are outside the container boundary; filesystem modes alone cannot authenticate a human owner against another process under the same UID.
+Approval must be exercised outside the agent-accessible execution channel. A CLI confirmation or same-UID approval file alone is insufficient proof of owner-only authorization. Resolve this boundary before enabling secret-bearing execution.
+Image defaults, entrypoints, volumes, env, privileged options, namespace sharing, alternate daemon endpoints, export path traversal, file races and mutable review inputs are adversarial inputs. No universal protection claim. macOS and named online agent profiles remain experimental until actually verified.
