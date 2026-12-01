@@ -1,34 +1,27 @@
-# ANV implementation progress
+# ANV current progress
 
-Status: in development. This is not a completed release candidate and must not be used with real credentials yet.
+**BLOCKED pending independent security review.** This is not a completed or
+published release. Use synthetic credentials only.
 
-## Implemented and committed
+Start with [HANDOFF.md](HANDOFF.md) for the full account of what was implemented,
+what went wrong, exact evidence and next actions for another Codex.
 
-- MIT license, specification, threat model and release gates.
-- Strict dotenv parser with adversarial tests.
-- Create-only AES-256-GCM encrypted vault import; originals are preserved.
-- Inert public references and names-only list/doctor commands.
-- Linux offline Docker guard with no host mounts or inherited project environment.
-- Real synthetic container tests with positive controls for host-file access, environment, writable root and network connectivity.
-- Digest-bound reviewed text snapshots and safe patch export.
-- CI workflow configuration; hosted CI results are not yet claimed.
+Implemented and verified within the documented scope:
+- MIT foundation, specification/threat model, strict encrypted dotenv import,
+  inert public references and names/status-only diagnostics.
+- Reviewed selected-text snapshots and safe manual patch export.
+- Offline Linux immutable-image guard and owner-signed selected-key trusted run,
+  including cancellation cleanup and hard signed expiry.
+- Real synthetic Linux controls/negatives, Linux/macOS core CI, known-vulnerability
+  checks, four-target reproducible builds/checksums, demo and release documentation.
 
-## Current work
+Current work is on `feat/anv-v0.1-verification` in draft PR #2. The owner merged
+PR #1 at an earlier baseline; main alone lacks later hardening.
 
-Signed owner approval and the first synthetic secret-bearing trusted execution now pass locally. Independent review and broader failure/recovery testing remain pending. They must bind the immutable image ID, fixed arguments, selected key names, manifest digest and offline policy. The owner authority must remain outside the guarded agent.
+Remaining: an independent review, remediation of its findings, review-driven
+reverification/artifact refresh if needed, and a justified final release-gate
+decision. The other Codex can perform that review in a separate workflow.
 
-## Remaining release gates
-
-- Complete trusted-run acceptance and adversarial matrix.
-- Independent security review and remediation of critical/high findings.
-- Independent signoff on reproducible Linux/macOS artifacts and their recorded checksums.
-- Review of the implemented demo, user documentation, Homebrew template and unpublished launch draft.
-- Final verification and release classification.
-
-See PLANS.md, harness/evidence, harness/STATE.json and RELEASE_GATE.json. Named online agent profiles and macOS guard remain unverified experiments. No universal protection claim is made.
-
-The owner merged the initial baseline PR #1. Continuing hardening and release
-evidence are on feat/anv-v0.1-verification in draft PR #2.
-
-Hosted Linux/macOS core and Linux isolation jobs pass. Four local target builds
-are byte-reproducible; see docs/control/FINAL_REPORT.md for exact source/toolchain.
+macOS guard, named online profiles, native execution of every cross-built target,
+and broader agent/editing/recovery capabilities remain unverified or unsupported.
+See HANDOFF.md and docs/control/FINAL_REPORT.md. No universal protection claim.

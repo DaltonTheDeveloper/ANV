@@ -1,12 +1,49 @@
-# Risk log
-- HIGH: Owner approval now uses signed plans and a key outside the guarded agent; independent security review pending. Host agents with owner shell access remain outside scope.
-- HIGH: First synthetic trusted run passes; staging supports selected existing text paths only; first Linux offline guard matrix passes. Full matrix and independent review pending.
-- Toolchain: /usr/bin/go is an unrelated program, not the Go compiler; verified official Go 1.27.4 installed under /workspace/scratch/toolchain/go; use an explicit GO path in this executor.
+# Current risks and review state
 
-- Resolved delivery blocker: owner updated connector access; permission was rechecked, branch pushed and draft PR #1 opened.
+## Open release gate
 
-- Cleanup hardening: known labelled transactions replace ID-only cleanup. Daemon loss or host crash may still require manual orphan inspection. No crash-consistency fault-injection proof yet.
+Independent security review has not been assigned or performed. Author review,
+known-vulnerability scans and passing tests are recorded; none is independent
+signoff. The goal is paused BLOCKED. See HANDOFF.md for the receiving Codex's
+review scope and exact next steps. Review may find additional implementation gaps.
 
-- Compiler selection corrected: CI now pins the verified Go 1.27.4 candidate compiler rather than selecting from the minimum module language version. Local govulncheck v1.10.0 found no known vulnerabilities in its reported database snapshot; this is not independent review.
+## Remediated author findings
 
-- Medium signed-expiry lifecycle finding fixed: execution is now bounded by the signed expiry. Real regression fails against the previous code and passes after remediation. Pre-fix artifacts are historical; replacement artifacts passed repeated local and cross-host byte comparison, checksum verification and binary vulnerability scanning. Independent review remains pending.
+- Medium interrupted-create cleanup gap: known random transaction names/labels
+  support bounded cleanup when no ID is returned. Real cancellation test passes.
+- Medium approval-expiry gap: signed expiry now bounds execution, not only initial
+  validation. A real before/after regression fails on old code and passes on fix.
+- Invalid bytes in comment lines are rejected. Root public .anv staging accepts
+  only canonical inert references, while other hidden paths remain unsupported.
+- CI is pinned to Go 1.27.4; pinned govulncheck passes known-vulnerability checks.
+
+Evidence 007, 010, 011 and 012 records commands/results and limitations. Earlier
+HIGH labels included high-priority unfinished implementation work; do not treat
+those old labels as reproduced unresolved findings in the final candidate.
+Independent review must assess the current code and assign its own severities.
+
+## Residual model and operational limits
+
+- Owner host, signing authority, daemon and reviewed image are trusted. An agent
+  with unrestricted same-UID host tools bypasses the guarded-agent boundary.
+- Staging/export handles only explicit existing text selections. Guard runs code
+  baked into images; no turnkey named online agent/editing workflow is verified.
+- No guaranteed Go memory erasure, universal side-channel prevention, image build
+  provenance proof, or exhaustive crash/daemon-loss recovery proof.
+- A daemon loss/host crash can require manual orphan inspection. Recovery/rotation
+  and broader patch operations remain unsupported.
+- macOS guard, named online profiles and every native architecture are unverified.
+- Historical pre-expiry-fix binaries are not current. Current provenance/checksums
+  are in evidence/012-expiry-candidate.json and 012-expiry-artifacts.sha256.
+
+## Resolved workflow issues
+
+Initial local-only commits reduced visibility. GitHub's later HTTP 403 push
+block was resolved by owner connector access changes. PR #1 was merged at an
+older baseline; all later work is in PR #2. Some summary notes lagged successful
+checks; the handoff refreshes them. Tool syntax failures delayed work but were
+not counted as successful tests. Client-visible policy notices were not diagnosed.
+
+The previous Cloud workspace's /usr/bin/go was not the Go compiler. The verified
+compiler was /workspace/scratch/toolchain/go/bin/go; do not assume that path exists
+in another environment. Go 1.25 is the API minimum; the candidate compiler is 1.27.4.

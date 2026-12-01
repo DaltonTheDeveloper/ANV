@@ -4,7 +4,7 @@ Classification: **BLOCKED — independent security review/signoff pending**.
 Implementation, real supported-path acceptance and reproducible artifacts are
 reviewable in follow-up draft PR #2:
 https://github.com/DaltonTheDeveloper/ANV/pull/2
-The owner merged earlier baseline PR #1; later hardening is in PR #2. No public
+Earlier baseline PR #1 was merged; later hardening is in PR #2. No public
 release, tag, Homebrew package or external announcement has been published.
 
 ## Implemented behavior
@@ -83,3 +83,12 @@ the conversation or providing an independent reviewer. The reviewer should use
 harness/roles/REVIEW.md and docs/release/REVIEW.md, run the supported matrix,
 record findings, and require remediation of any critical/high findings. No
 independent signoff has been fabricated.
+
+## Cross-Codex continuation
+
+The current overview, resolved workflow failures and actionable remaining goal
+are consolidated in [HANDOFF.md](../../HANDOFF.md). The receiving Codex can
+perform a separate review; an external human certification is not inherently
+required. This documentation update does not constitute independent signoff or
+clear the existing gate. As checked for this handoff, PR #2 has no reviews and
+pre-handoff HEAD edcabf8 passed hosted workflow 46598855374.

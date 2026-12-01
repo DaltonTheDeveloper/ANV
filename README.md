@@ -13,6 +13,8 @@ The untrusted agent must stay inside the guard. An agent with unrestricted shell
 access to the owner's host can bypass this boundary. Owners must review the
 entire trusted image and exact plan. No universal protection claim is made.
 
+For another Codex taking over, start with [HANDOFF.md](HANDOFF.md).
+
 ## Try the synthetic demo
 
 The language/API minimum is Go 1.25; candidate CI/builds use pinned Go 1.27.4.

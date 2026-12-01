@@ -1,6 +1,6 @@
 {
   "phase": 7,
-  "status": "blocked_pending_reviewer_assignment",
+  "status": "blocked_independent_review_handoff_ready",
   "completed": [
     "foundation",
     "strict parser",
@@ -19,15 +19,16 @@
     "hard signed-expiry remediation with failing-before/passing-after real test",
     "post-expiry four-target repeated and cross-host byte reproduction"
   ],
-  "next": "resume after owner selects separate review agent or provides independent reviewer",
+  "next": "receiving Codex independently reviews PR #2, records findings, remediates and re-verifies as needed",
   "blocker_turns": 3,
   "external_blockers": [
-    "Independent security reviewer not assigned; clarification pending"
+    "Independent review report/signoff not yet produced"
   ],
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
   "last_verified_commit": "f523cce5654880f88b6f44b9e6ed5bd64a24803f",
   "review_target_commit": "db68642090899f8926634f2728657068653e73f6",
-  "review_target_application_commit": "f523cce5654880f88b6f44b9e6ed5bd64a24803f"
+  "review_target_application_commit": "f523cce5654880f88b6f44b9e6ed5bd64a24803f",
+  "handoff_document": "HANDOFF.md"
 }

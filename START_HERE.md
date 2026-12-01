@@ -5,3 +5,7 @@ It is not ready for real credentials. Use synthetic fixtures only.
 Read AGENTS.md, PLANS.md, docs/design/SPEC.md, docs/design/THREAT_MODEL.md,
 and harness/RISK_LOG.md before implementation. Release status is recorded in
 RELEASE_GATE.json. Mocked tests are not isolation proof.
+
+For the current cross-Codex overview and continuation instructions, read
+[HANDOFF.md](HANDOFF.md) first. It distinguishes implemented/tested scope from
+review blockers, historical workflow failures and unsupported experiments.
