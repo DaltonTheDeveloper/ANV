@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+GO=${GO:-go}
+task_tmp=$(mktemp -d)
+server_id=''
+network_name="anv-test-$(basename "$task_tmp")"
+network_name=${network_name,,}
+cleanup() {
+ if [ -n "$server_id" ]; then docker_cmd rm --force "$server_id" >/dev/null; fi
+ docker_cmd network rm "$network_name" >/dev/null 2>&1 || true
+ rm -rf "$task_tmp"
+}
+trap cleanup EXIT
+export DOCKER_CONFIG="$task_tmp/config"
+mkdir -m 700 "$DOCKER_CONFIG"
+docker_cmd() { env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_TLS -u DOCKER_TLS_VERIFY -u DOCKER_CERT_PATH docker --config "$DOCKER_CONFIG" --host=unix:///var/run/docker.sock "$@"; }
+docker_cmd info --format '{{.ServerVersion}}'
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 "$GO" build -trimpath -o "$task_tmp/probe" ./harness/probe
+chmod 0755 "$task_tmp/probe"
+cp harness/probe/Dockerfile "$task_tmp/Dockerfile"
+docker_cmd build --network=none --tag "$network_name-probe" "$task_tmp"
+image_id=$(docker_cmd image inspect "$network_name-probe" --format '{{.Id}}')
+docker_cmd network create "$network_name" >/dev/null
+server_id=$(docker_cmd run --detach --network "$network_name" "$image_id" server)
+server_ip=$(docker_cmd inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$server_id")
+printf 'synthetic-only\n' > "$task_tmp/marker"
+# Positive control: deliberately unguarded synthetic image. Confirms probes can
+# observe a supplied host file/env and writable root before testing denials.
+docker_cmd run --rm --network "$network_name" --env ANV_SYNTHETIC_LEAK=synthetic-only --mount "type=bind,src=$task_tmp/marker,dst=/synthetic-host-marker,readonly" "$image_id" control "$server_ip:8080"
+"$GO" build -trimpath -o "$task_tmp/anv" ./cmd/anv
+ANV_SYNTHETIC_LEAK=synthetic-only DOCKER_HOST=tcp://invalid:2375 "$task_tmp/anv" guard "$image_id" /probe guard "$server_ip:8080"
+
+# Image configuration attacks must be refused before execution.
+for kind in env volume; do
+ cp harness/probe/Dockerfile "$task_tmp/Dockerfile"
+ if [ "$kind" = env ]; then printf '\nENV ANV_SYNTHETIC_LEAK=synthetic-only\n' >> "$task_tmp/Dockerfile"; fi
+ if [ "$kind" = volume ]; then printf '\nVOLUME /unreviewed\n' >> "$task_tmp/Dockerfile"; fi
+ docker_cmd build --network=none --tag "$network_name-$kind" "$task_tmp" >/dev/null
+ bad_id=$(docker_cmd image inspect "$network_name-$kind" --format '{{.Id}}')
+ if "$task_tmp/anv" guard "$bad_id" /probe guard "$server_ip:8080"; then
+  echo "FAIL: image $kind accepted" >&2; exit 1
+ fi
+ echo "rejected-image-$kind=true"
+done
+if "$task_tmp/anv" guard "$network_name-probe" /probe; then
+ echo 'FAIL: mutable tag accepted' >&2; exit 1
+fi
+echo 'rejected-mutable-tag=true'

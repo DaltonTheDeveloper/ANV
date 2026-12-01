@@ -5,5 +5,4 @@ verify:
 	$(GO) vet ./...
 	$(GO) build -trimpath -o dist/anv ./cmd/anv
 verify-isolation:
-	@echo 'BLOCKED: real isolation acceptance harness not implemented' >&2
-	@exit 1
+	GO=$(GO) bash harness/isolation.sh

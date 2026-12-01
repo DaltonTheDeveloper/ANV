@@ -2,7 +2,19 @@
   "version": "0.1.0-rc.1",
   "classification": "BLOCKED",
   "release_ready": false,
-  "blockers": ["Implementation incomplete", "Owner-only approval boundary unresolved", "Real isolation acceptance matrix not yet run", "Independent review pending"],
-  "verified_profiles": [],
-  "experimental_unverified": ["Codex online", "Claude online", "macOS guard"]
+  "blockers": [
+    "Staging and patch export incomplete",
+    "Owner-only approval boundary unresolved; trusted run unavailable",
+    "Full acceptance matrix incomplete",
+    "Independent review pending",
+    "Release artifacts and documentation incomplete"
+  ],
+  "verified_profiles": [
+    "Linux offline synthetic image guard (initial matrix only)"
+  ],
+  "experimental_unverified": [
+    "Codex online",
+    "Claude online",
+    "macOS guard"
+  ]
 }

@@ -1,10 +1,13 @@
 package main
 
 import (
+	"context"
 	"fmt"
+	"github.com/DaltonTheDeveloper/ANV/internal/guard"
 	"io"
 	"os"
 	"syscall"
+	"time"
 
 	"github.com/DaltonTheDeveloper/ANV/internal/vault"
 )
@@ -14,6 +17,12 @@ func run(args []string, in io.Reader, out io.Writer) error {
 		_, e := fmt.Fprintln(out, "anv 0.1.0-dev (experimental; incomplete)")
 		return e
 	}
+	if len(args) >= 3 && args[0] == "guard" {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+		defer cancel()
+		return guard.Run(ctx, args[1], args[2:], out, os.Stderr)
+	}
+
 	if len(args) < 2 {
 		return vault.Err
 	}

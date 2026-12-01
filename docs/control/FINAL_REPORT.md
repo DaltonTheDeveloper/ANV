@@ -1,10 +1,14 @@
-# Release report — work in progress
+# Release status: BLOCKED
 
-Classification: BLOCKED. This is not a completed release candidate.
-Foundation committed; strict parser and fail-closed CLI skeleton verified.
-`make verify` passes using the verified compiler recorded in harness/evidence.
-`make verify-isolation` explicitly fails: acceptance harness not implemented.
-Vault, staging, Docker policy, trusted authorization, independent review,
-CI, acceptance matrix and release artifacts remain incomplete.
-No named online profile or macOS guard is verified. Use synthetic data only.
-See RELEASE_GATE.json and harness/STATE.json for continuation state.
+MIT foundation, strict dotenv parser, encrypted private vault import, inert
+.anv output, names-only list/doctor, and an initial real Linux offline Docker
+guard matrix are implemented. Synthetic data only was used.
+
+`make verify` and `make verify-isolation` pass locally with the verified Go
+1.27.4 toolchain. See harness/evidence/003-vault.md and 004-linux-guard.md for
+scope and failures corrected. CI is configured; no hosted CI result claimed.
+
+Staging, patch export, owner-only approval and secret-bearing trusted run,
+independent review, full acceptance matrix and release artifacts remain pending.
+Named online profiles and macOS guard are unverified experiments. The repository
+is not ready for real credentials or release publication. Goal remains active.

@@ -1,1 +1,12 @@
-{"phase":3,"status":"in_progress","completed":["foundation","strict parser","encrypted create-only vault","names-only CLI"],"next":"Docker guard and real acceptance; staging","blocker_turns":0}
+{
+  "phase": 3,
+  "status": "in_progress",
+  "completed": [
+    "foundation",
+    "strict parser",
+    "encrypted import and names-only checks",
+    "first real Linux offline guard matrix"
+  ],
+  "next": "reviewed staging and patch export; trusted-run approval design",
+  "blocker_turns": 0
+}
