@@ -3,6 +3,7 @@ package vault
 import (
 	"bytes"
 	"context"
+	"crypto/ed25519"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -433,13 +434,12 @@ func TestCorruptSigningSeedRefusedBeforeSnapshotPublication(t *testing.T) {
 		t.Fatal(e)
 	}
 	policy, e := NewProjection(r, key)
-	if e != nil {
-		t.Fatal(e)
-	}
 	snapshot := filepath.Join(t.TempDir(), "snapshot")
 	t.Cleanup(func() { os.Chmod(snapshot, 0700) })
-	if _, e := stage.CreateProjected(source, snapshot, []string{"main.txt"}, policy); e == nil {
-		t.Error("corrupt seed reported successful snapshot")
+	if e == nil {
+		if _, e := stage.CreateProjected(source, snapshot, []string{"main.txt"}, policy); e == nil {
+			t.Error("corrupt seed reported successful snapshot")
+		}
 	}
 	if _, e := os.Stat(snapshot); !os.IsNotExist(e) {
 		t.Error("corrupt seed created snapshot output")
@@ -499,5 +499,65 @@ func TestMigrationNamedDirectoryReplacementCannotComplete(t *testing.T) {
 				t.Fatal("original lost or changed")
 			}
 		})
+	}
+}
+
+func TestProjectionRefusesExactCurrentKeyMaterialCopies(t *testing.T) {
+	base := t.TempDir()
+	source := filepath.Join(base, "project")
+	dest := filepath.Join(base, "private")
+	if e := os.Mkdir(source, 0700); e != nil {
+		t.Fatal(e)
+	}
+	if e := os.WriteFile(filepath.Join(source, "config.env"), []byte("A=synthetic\n"), 0600); e != nil {
+		t.Fatal(e)
+	}
+	key := append(bytes.Repeat([]byte{'K'}, 31), '\n')
+	if e := Migrate(context.Background(), source, "config.env", dest, filepath.Join(source, ".anv"), key); e != nil {
+		t.Fatal(e)
+	}
+	r, e := PrivateRoot(dest)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer r.Close()
+	seed := append(bytes.Repeat([]byte{'S'}, 31), '\n')
+	private := ed25519.NewKeyFromSeed(seed)
+	// Owner-controlled synthetic fixture with a canonical text-shaped seed.
+	if e := os.WriteFile(filepath.Join(dest, "owner.key"), private, 0600); e != nil {
+		t.Fatal(e)
+	}
+	if e := os.WriteFile(filepath.Join(dest, "owner.pub"), private[32:], 0600); e != nil {
+		t.Fatal(e)
+	}
+	if e := r.Remove("migration.complete"); e != nil {
+		t.Fatal(e)
+	}
+	if e := completeMigration(r, key); e != nil {
+		t.Fatal(e)
+	}
+	policy, e := NewProjection(r, key)
+	if e != nil {
+		t.Fatal(e)
+	}
+	for name, data := range map[string][]byte{"unlock.txt": key, "signing-seed.txt": seed, "signing-key.bin": private} {
+		if e := os.WriteFile(filepath.Join(source, name), data, 0600); e != nil {
+			t.Fatal(e)
+		}
+		f, e := securefs.OpenFile(filepath.Join(source, name), os.O_RDONLY, 0)
+		if e != nil {
+			t.Fatal(e)
+		}
+		if e := policy.Allow(name, f, data); e == nil {
+			t.Errorf("private policy accepted %s", name)
+		}
+		f.Close()
+		if name != "signing-key.bin" {
+			snapshot := filepath.Join(t.TempDir(), "snapshot")
+			t.Cleanup(func() { os.Chmod(snapshot, 0700) })
+			if _, e := stage.CreateProjected(source, snapshot, []string{name}, policy); e == nil {
+				t.Errorf("current key material projected: %s", name)
+			}
+		}
 	}
 }

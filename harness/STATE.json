@@ -1,6 +1,6 @@
 {
   "phase": 11,
-  "status": "migration_six_native_and_linux_signed_workspace_verified",
+  "status": "review_fixes_and_source_packaging_native_rerun_pending",
   "completed": [
     "foundation",
     "strict parser",
@@ -39,14 +39,16 @@
     "private staging installer integrity fix independently reproduced and verified on Linux; native six-target install tests pass",
     "explicit owner-private key generation and portable key-file CLI input; no key bytes in argv/output",
     "copy-only encrypted original archive and signed migration-aware projection implemented; local race/vet/build pass, native/real backend checks pending",
-    "actual six-native migration/archive lifecycle/signed projection and real Linux Docker migrated edit/test/patch pass at c09cc9d; actual Linux cross-filesystem/kernel write-failure test passes"
+    "actual six-native migration/archive lifecycle/signed projection and real Linux Docker migrated edit/test/patch pass at c09cc9d; actual Linux cross-filesystem/kernel write-failure test passes",
+    "Scoped independent Linux correctness review confirmed/fixed mixed-state archive retention, canonical signing key and named-directory publication consistency; evidence026",
+    "Current-key exact-copy and key-file source geometry refusals independently verified on Linux; evidence027; native rerun pending",
+    "Source packaging normalized directly from committed blobs; real Git fixture/EOL/binary/mode/tamper controls pass; cross-native assembly rerun pending"
   ],
-  "next": "Run added clean Linux cross-filesystem CI and source/installer candidate assembly; finish migration fault/rebind/multiple-original cases and independent review; common Docker/Podman native/VM backend; native injection/PTY/full patches/online/package matrix",
+  "next": "Verify new exact committed-candidate six-native/source assembly and real Docker regressions; continue migration rebind/multiple-original/fault cases, common native/VM backends, native injection, PTY/full patches/online and packages",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
     "Repository self-hosted runner inventory HTTP403; standard hosted native six-target core jobs succeeded",
-    "Delegated migration review stopped with automated cybersecurity flag, no specific code finding; phase review incomplete",
     "Cloud proxy CONNECT403 to normal GitHub artifact blob redirect; GitHub job logs/metadata and pushes work; current local ZIP verification pending"
   ],
   "current_branch": "feat/anv-v0.1-verification",
@@ -70,5 +72,6 @@
   "goal_status": "active",
   "original_goal_complete": false,
   "migration_evidence": "harness/evidence/025-migration-acceptance.md",
-  "migration_independent_review_complete": false
+  "migration_independent_review_complete": true,
+  "migration_independent_review_scope": "Ordinary Linux correctness/data retention and owner key-projection reviews026-027 at recorded hashes; final product/native/VM/online review pending"
 }

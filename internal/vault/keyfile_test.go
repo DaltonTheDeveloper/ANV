@@ -38,3 +38,38 @@ func TestPrivateKeyFileGeneration(t *testing.T) {
 	}
 	clear(other)
 }
+
+func TestKeyFileSourceGeometryUsesActualAncestry(t *testing.T) {
+	base := t.TempDir()
+	source := filepath.Join(base, "project")
+	if e := securefs.MkdirPrivate(source); e != nil {
+		t.Fatal(e)
+	}
+	nested := filepath.Join(source, "keys")
+	sibling := source + "-keys"
+	for _, dir := range []string{source, nested, sibling} {
+		if dir != source {
+			if e := securefs.MkdirPrivate(dir); e != nil {
+				t.Fatal(e)
+			}
+		}
+		file := filepath.Join(dir, "vault.key")
+		if e := GenerateKeyFile(file); e != nil {
+			t.Fatal(e)
+		}
+		key, e := KeyFileForSource(file, source)
+		if dir == sibling {
+			if e != nil || len(key) != 32 {
+				t.Fatal("lexical sibling incorrectly rejected")
+			}
+			clear(key)
+		} else if e == nil {
+			clear(key)
+			t.Fatal("in-source key accepted")
+		}
+	}
+	if key, e := KeyFileForSource(filepath.Join(sibling, "vault.key"), ""); e == nil {
+		clear(key)
+		t.Fatal("empty source accepted")
+	}
+}

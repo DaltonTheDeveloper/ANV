@@ -48,7 +48,25 @@ func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error 
 		if pair != (newPath != "") {
 			return vault.Err
 		}
-		key, e := vault.KeyFile(oldPath)
+		source := ""
+		if args[0] == "migrate" {
+			if len(args) != 5 || args[1] == "" {
+				return vault.Err
+			}
+			source = args[1]
+		} else if args[0] == "project-stage" {
+			if len(args) < 5 || args[2] == "" {
+				return vault.Err
+			}
+			source = args[2]
+		}
+		var key []byte
+		var e error
+		if source != "" {
+			key, e = vault.KeyFileForSource(oldPath, source)
+		} else {
+			key, e = vault.KeyFile(oldPath)
+		}
 		if e != nil {
 			return e
 		}
@@ -80,10 +98,10 @@ Commands:
   backup PRIVATE_DIRECTORY NEW_BACKUP_DIR     (32 raw key bytes on stdin)
   rotate PRIVATE_DIRECTORY NEW_PRIVATE NEW_PUBLIC_ANV (old+new 32-byte keys on stdin)
   recover BACKUP_DIRECTORY NEW_PRIVATE NEW_PUBLIC_ANV (backup+new keys on stdin)
-  stage SOURCE NEW_SNAPSHOT FILE [FILE...]
+  stage SOURCE NEW_SNAPSHOT FILE [FILE...]     (legacy explicit selection)
   export SNAPSHOT EDITED EXPECTED_DIGEST NEW_PATCH
   guard IMAGE_SHA256 /absolute/program [args...]
-  work SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...]
+  work SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...] (legacy)
   owner-init PRIVATE_DIRECTORY
   plan IMAGE_SHA256 MANIFEST_DIGEST KEY_CSV NEW_PLAN /program [args...]
   approve PRIVATE_DIRECTORY PLAN REVIEW_DIGEST NEW_SIGNATURE

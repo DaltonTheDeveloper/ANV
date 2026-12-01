@@ -42,5 +42,5 @@ preserved. This review concerns ordinary code correctness/data preservation;
 native proofs for these changes and final full-product security review remain
 pending. It does not certify source packaging, VM/backend or online profiles.
 
-The full goal remains ACTIVE; all80 gates remain incomplete, release BLOCKED.
+The full goal remains ACTIVE; all 80 gates remain incomplete, release BLOCKED.
 No merge, tag, publication or external announcement is authorized.

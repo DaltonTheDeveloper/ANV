@@ -67,6 +67,16 @@ private fingerprint is never serialized into the public snapshot. Reviewed file
 selection remains required: this is not discovery of unrelated/transformed
 secrets, and currently represents one migrated original per policy.
 
+The current unlock key, full canonical signing key and signing seed also have
+private in-memory exact-file fingerprints; any exact selected copy refuses.
+The signing seed is included because it can recreate the authority independently
+of the full key file. `--key-file` migration/staging checks the pinned key parent
+against native source-root ancestry before reading/dispatching, refusing a key
+inside that source. Explicit empty source arguments refuse. Keep keys outside
+all source roots anyway: stdin reveals no key-file location, and these checks
+do not discover embedded/encoded/edited copies, old-generation keys or unrelated
+credentials. No such fingerprint is published or forwarded to a runtime.
+
 The output has a distinct V2 manifest and an Ed25519 attestation under the
 `ANV-PROJECTION-1` domain. `project-work` requires the separately supplied owner's
 public authority plus the exact reviewed manifest digest. It refuses a V1 legacy

@@ -17,6 +17,7 @@ type Projection struct {
 	r                                                             *os.Root
 	sourceIdentity, originalRelative, originalIdentity, rawSHA256 string
 	privateIdentity, privatePath, sourceOS                        string
+	unlockSHA256, signingSHA256, seedSHA256                       string
 }
 
 func NewProjection(r *os.Root, key []byte) (*Projection, error) {
@@ -33,7 +34,12 @@ func NewProjection(r *os.Root, key []byte) (*Projection, error) {
 	if e != nil {
 		return nil, Err
 	}
-	return &Projection{r, archive.SourceIdentity, archive.OriginalRelative, archive.OriginalIdentity, hash(archive.Raw), id, private, archive.SourceOS}, nil
+	signing, e := signingPrivate(r)
+	if e != nil {
+		return nil, Err
+	}
+	defer clear(signing)
+	return &Projection{r: r, sourceIdentity: archive.SourceIdentity, originalRelative: archive.OriginalRelative, originalIdentity: archive.OriginalIdentity, rawSHA256: hash(archive.Raw), privateIdentity: id, privatePath: private, sourceOS: archive.SourceOS, unlockSHA256: hash(key), signingSHA256: hash(signing), seedSHA256: hash(signing[:ed25519.SeedSize])}, nil
 }
 
 func (p *Projection) Validate(source *os.Root, dest string) error {
@@ -62,7 +68,8 @@ func (p *Projection) Validate(source *os.Root, dest string) error {
 
 func (p *Projection) Allow(name string, f *os.File, copied []byte) error {
 	id, e := securefs.Identity(f)
-	if e != nil || id == p.originalIdentity || name == p.originalRelative || runtime.GOOS == "windows" && strings.EqualFold(name, p.originalRelative) || hash(copied) == p.rawSHA256 {
+	fingerprint := hash(copied)
+	if e != nil || id == p.originalIdentity || name == p.originalRelative || runtime.GOOS == "windows" && strings.EqualFold(name, p.originalRelative) || fingerprint == p.rawSHA256 || fingerprint == p.unlockSHA256 || fingerprint == p.signingSHA256 || fingerprint == p.seedSHA256 {
 		return Err
 	}
 	return nil

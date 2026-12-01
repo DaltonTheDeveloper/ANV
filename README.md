@@ -27,7 +27,9 @@ No merge or publication is authorized. Start with [HANDOFF.md](HANDOFF.md) and t
 ## Try the synthetic demo
 
 The language/API minimum is Go 1.26; candidate CI/builds use pinned Go 1.27.4.
-A Unix host and the system `patch` tool are required for tests.
+A matching native toolchain and the system `patch` tool are required for tests.
+The make commands below use a Unix shell; the native driver also supports Windows
+with Git Bash at its documented fixed path.
 
 ```sh
 make verify

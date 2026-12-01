@@ -9,7 +9,13 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
-Full objective ACTIVE and BLOCKED for release. All80 required completion cells
+The migration consistency corrections and current-key projection hardening now
+have scoped independent Linux correctness verification in evidence026–027.
+Canonical source packaging uses exact committed blobs and fixed archive metadata;
+all new changes still require the next six-native/real Docker rerun. Full product
+security/native/backend/online review and all 80 gates remain incomplete.
+
+Full objective ACTIVE and BLOCKED for release. All 80 required completion cells
 still need full evidence; native/core progress does not complete a broad gate.
 
 At application source c09cc9d, actual six-native Windows/macOS/Linux amd64+arm64

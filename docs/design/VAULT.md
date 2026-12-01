@@ -50,3 +50,6 @@ original archive and authenticated completion record. Every value/name/lifecycle
 operation verifies those bindings; missing/corrupt archive or commit refuses.
 V3 never downgrades to the standalone V1/V2 decoder. See [MIGRATION](MIGRATION.md)
 for transaction/failure, backup and source-projection semantics.
+Legacy-format files in a directory containing reserved migration/archive records
+refuse rather than silently dropping archive tracking. Owner signing verifies
+the full canonical seed-derived Ed25519 key and its separately stored public key.

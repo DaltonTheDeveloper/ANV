@@ -245,7 +245,7 @@ func Migrate(ctx context.Context, source, relative, dest, public string, key []b
 	return migrate(ctx, source, relative, dest, public, key, nil)
 }
 func migrate(ctx context.Context, source, relative, dest, public string, key []byte, publish func(string, []byte) error) error {
-	if len(key) != 32 || ctx.Err() != nil {
+	if len(key) != 32 || source == "" || ctx.Err() != nil {
 		return Err
 	}
 	source, e := securefs.CanonicalDirectory(source)

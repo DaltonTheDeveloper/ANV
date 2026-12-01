@@ -57,6 +57,53 @@ func TestKeyReject(t *testing.T) {
 	}
 }
 
+func TestOwnerKeyFileInsideDeclaredSourceRefusedBeforeOutputs(t *testing.T) {
+	base := t.TempDir()
+	source := filepath.Join(base, "project")
+	var out bytes.Buffer
+	if e := run(context.Background(), []string{"vault-init", source}, bytes.NewReader(nil), &out); e != nil {
+		t.Fatal(e)
+	}
+	keyPath := filepath.Join(source, "vault.key")
+	if e := run(context.Background(), []string{"keygen", keyPath}, bytes.NewReader(nil), &out); e != nil {
+		t.Fatal(e)
+	}
+	key, e := os.ReadFile(keyPath)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer clear(key)
+	if e := os.WriteFile(filepath.Join(source, "config.env"), []byte("A=synthetic\n"), 0600); e != nil {
+		t.Fatal(e)
+	}
+	private := filepath.Join(base, "private")
+	public := filepath.Join(source, ".anv")
+	if e := run(context.Background(), []string{"--key-file", keyPath, "migrate", source, "config.env", private, public}, bytes.NewReader(nil), &out); e == nil {
+		t.Fatal("source key accepted")
+	}
+	for _, path := range []string{private, public} {
+		if _, e := os.Stat(path); !os.IsNotExist(e) {
+			t.Fatal("key refusal created output")
+		}
+	}
+	if e := run(context.Background(), []string{"migrate", source, "config.env", private, public}, bytes.NewReader(key), &out); e != nil {
+		t.Fatal(e)
+	}
+	if e := os.WriteFile(filepath.Join(source, "main.txt"), []byte("reviewed source\n"), 0600); e != nil {
+		t.Fatal(e)
+	}
+	snapshot := filepath.Join(base, "snapshot")
+	if e := run(context.Background(), []string{"--key-file", keyPath, "project-stage", private, source, snapshot, "main.txt"}, bytes.NewReader(nil), &out); e == nil {
+		t.Fatal("stage source key accepted")
+	}
+	if _, e := os.Stat(snapshot); !os.IsNotExist(e) {
+		t.Fatal("key refusal created snapshot")
+	}
+	if e := run(context.Background(), []string{"--key-file", keyPath, "migrate", "", "config.env", filepath.Join(base, "empty-private"), filepath.Join(source, "empty.anv")}, bytes.NewReader(nil), &out); e == nil {
+		t.Fatal("empty source bypassed key geometry")
+	}
+}
+
 func TestOwnerKeyFilesNeverBecomeAgentInputOrOutput(t *testing.T) {
 	d := t.TempDir()
 	keys := filepath.Join(d, "keys")
