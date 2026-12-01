@@ -22,6 +22,7 @@ build_python=${ANV_BUILD_PYTHON:-python3}
 mkdir -p "$release_out"
 CGO_ENABLED="$cgo" GOOS="$platform" GOARCH="$architecture" GOFLAGS='' GOENV=off GOWORK=off GOTOOLCHAIN=local "$GO" build -trimpath -buildvcs=false -ldflags='-s -w -buildid=' -o "$release_out/anv-$platform-$architecture$suffix" ./cmd/anv
 chmod 0755 "$release_out/anv-$platform-$architecture$suffix"
+cp LICENSE THIRD_PARTY_NOTICES.md "$release_out/"
 git rev-parse HEAD > "$release_out/SOURCE_COMMIT"
 "$GO" version > "$release_out/TOOLCHAIN"
 printf '%s\n' "native=$platform/$architecture" "CGO_ENABLED=$cgo" > "$release_out/BUILD_PROFILE"

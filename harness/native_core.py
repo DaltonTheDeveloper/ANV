@@ -131,10 +131,19 @@ def main():
         command([installed, 'version'])
         user_data = prefix / 'share/anv/retained-owner-data'
         user_data.write_bytes(b'synthetic retained data\n')
-        installed.write_bytes(installed.read_bytes()+b'synthetic-tamper')
+        # An executable may briefly retain an image mapping after wait(). Use
+        # atomic file replacement for this tamper control, not an in-place write
+        # that can hit Linux ETXTBSY. No running process or check is bypassed.
+        tampered = root / ('tampered-anv' + suffix)
+        tampered.write_bytes(installed.read_bytes()+b'synthetic-tamper')
+        tampered.chmod(0o755)
+        tampered.replace(installed)
         command(uninstaller, expected=1)
         assert installed.exists() and user_data.exists()
-        installed.write_bytes(binary.read_bytes())
+        replacement = root / ('restored-anv' + suffix)
+        replacement.write_bytes(binary.read_bytes())
+        replacement.chmod(0o755)
+        replacement.replace(installed)
         command(uninstaller)
         assert not installed.exists() and user_data.read_bytes() == b'synthetic retained data\n'
         assert source.read_bytes() == original and (owner / 'vault.bin').read_bytes() == original_vault

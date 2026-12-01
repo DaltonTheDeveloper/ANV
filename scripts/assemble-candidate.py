@@ -57,6 +57,8 @@ def main():
     for candidate, name in binaries:
         shutil.copyfile(candidate, output / name)
         (output / name).chmod(0o755)
+    for name in ['LICENSE', 'THIRD_PARTY_NOTICES.md']:
+        shutil.copyfile(name, output / name)
     manifest = {'classification': 'DEVELOPMENT_NATIVE_CORE_ONLY', 'source_commit': commit,
                 'full_product_completion': False, 'publication_authorized': False, 'targets': records}
     (output / 'NATIVE_PROVENANCE.json').write_text(json.dumps(manifest, indent=2)+'\n')
