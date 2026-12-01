@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"github.com/DaltonTheDeveloper/ANV/internal/approval"
 	"github.com/DaltonTheDeveloper/ANV/internal/guard"
+	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
 	"io"
 	"os"
 	"os/signal"
@@ -28,6 +29,7 @@ func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error 
 	if len(args) == 1 && (args[0] == "help" || args[0] == "--help") {
 		_, e := io.WriteString(out, `ANV - Access, Not Values (experimental)
 Commands:
+  vault-init NEW_PRIVATE_DIRECTORY
   import INPUT PRIVATE_DIRECTORY PUBLIC_ANV   (32 raw key bytes on stdin)
   list PRIVATE_DIRECTORY                     (32 raw key bytes on stdin)
   doctor PRIVATE_DIRECTORY                   (32 raw key bytes on stdin)
@@ -43,6 +45,13 @@ Commands:
 Owner commands must execute outside the guarded agent. Linux Docker only.
 Use synthetic data until release gates and independent review are satisfied.
 `)
+		return e
+	}
+	if len(args) == 2 && args[0] == "vault-init" {
+		if e := securefs.MkdirPrivate(args[1]); e != nil {
+			return vault.Err
+		}
+		_, e := fmt.Fprintln(out, "private vault directory initialized")
 		return e
 	}
 	if len(args) == 1 && args[0] == "version" {
@@ -184,7 +193,7 @@ Use synthetic data until release gates and independent review are satisfied.
 		if e != nil {
 			return e
 		}
-		f, e := os.OpenFile(args[4], os.O_WRONLY|os.O_CREATE|os.O_EXCL|syscall.O_NOFOLLOW, 0600)
+		f, e := securefs.OpenFile(args[4], os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
 		if e != nil {
 			return vault.Err
 		}
@@ -223,7 +232,7 @@ Use synthetic data until release gates and independent review are satisfied.
 	}
 	defer r.Close()
 	if args[0] == "import" {
-		f, e := os.OpenFile(args[1], os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
+		f, e := securefs.OpenFile(args[1], os.O_RDONLY, 0)
 		if e != nil {
 			return vault.Err
 		}
@@ -242,7 +251,7 @@ Use synthetic data until release gates and independent review are satisfied.
 		if e != nil {
 			return vault.Err
 		}
-		pub, e := os.OpenFile(args[3], os.O_WRONLY|os.O_CREATE|os.O_EXCL|syscall.O_NOFOLLOW, 0644)
+		pub, e := securefs.OpenFile(args[3], os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
 		if e != nil {
 			return vault.Err
 		}
@@ -291,7 +300,7 @@ func main() {
 }
 
 func readPlan(path string) ([]byte, error) {
-	f, e := os.OpenFile(path, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
+	f, e := securefs.OpenFile(path, os.O_RDONLY, 0)
 	if e != nil {
 		return nil, vault.Err
 	}
@@ -307,7 +316,7 @@ func readPlan(path string) ([]byte, error) {
 	return b, nil
 }
 func writeNew(path string, b []byte) error {
-	f, e := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL|syscall.O_NOFOLLOW, 0600)
+	f, e := securefs.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
 	if e != nil {
 		return vault.Err
 	}

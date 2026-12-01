@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"github.com/DaltonTheDeveloper/ANV/internal/approval"
+	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
 	"io"
 	"os"
 	"os/exec"
@@ -16,7 +17,6 @@ import (
 	"runtime"
 	"sort"
 	"strings"
-	"syscall"
 	"time"
 )
 
@@ -29,8 +29,7 @@ func dockerPath() string {
 		if e != nil || !fi.Mode().IsRegular() || fi.Mode().Perm()&0022 != 0 {
 			continue
 		}
-		st, ok := fi.Sys().(*syscall.Stat_t)
-		if ok && st.Uid == 0 {
+		if securefs.TrustedExecutable(fi) {
 			return p
 		}
 	}

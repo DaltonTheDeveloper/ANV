@@ -30,7 +30,7 @@ Review it and apply manually to the intended repository revision.
 This workflow never mounts the repository or snapshot into a container. Current
 guard runs only reviewed code baked into images. Building an image from selected
 files remains an explicit owner action; review its resulting immutable image ID.
-Go 1.25+ is required for descriptor-relative os.Root filesystem operations.
+Go 1.26+ is required for descriptor-relative os.Root filesystem operations.
 
 The root .anv may be selected only when it contains exact sorted inert references
 from import. Literal values, comments and malformed references are refused in

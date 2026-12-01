@@ -24,7 +24,7 @@ SOURCE_PATHS = ['cmd', 'internal', 'go.mod', 'go.sum', 'scripts', 'packaging',
                 'Makefile', '.github', 'harness/probe', 'harness/isolation.sh',
                 'harness/workspace.sh', 'harness/cli_signals.py',
                 'harness/workspace_signals.py', 'harness/completion.py',
-                'harness/native', 'examples/workspace/Dockerfile']
+                'harness/native', 'harness/native_core.py', 'examples/workspace/Dockerfile']
 
 
 def source_digest(commit):
@@ -50,6 +50,8 @@ def gate_type(identifier):
 
 
 def check(require_complete=False):
+    if not __debug__:
+        raise RuntimeError('Python optimization disables validation; completion check refused')
     contract = json.loads((ROOT / 'harness/COMPLETION_CONTRACT.json').read_text())
     release = json.loads((ROOT / 'RELEASE_GATE.json').read_text())
     platforms = {f'{os}/{arch}' for os in ['linux', 'darwin', 'windows', 'wsl2'] for arch in ['amd64', 'arm64']}
@@ -76,19 +78,29 @@ def check(require_complete=False):
             incomplete.append(g['id'])
             continue
         e = g['evidence']
+        dirty = subprocess.run(['git', 'status', '--porcelain', '--untracked-files=all', '--', *SOURCE_PATHS], cwd=ROOT, capture_output=True, check=True)
+        assert not dirty.stdout, f"{g['id']}: uncommitted application changes invalidate evidence"
         assert isinstance(e, dict), f"{g['id']}: evidence missing"
-        for key in ['source_commit', 'source_tree_sha256', 'platform', 'commands', 'log_path', 'log_sha256', 'run_url', 'runner_identity']:
+        for key in ['source_commit', 'source_tree_sha256', 'platform', 'commands', 'log_path', 'log_sha256', 'run_url', 'runner_identity', 'runner_observations', 'candidate_sha256']:
             assert e.get(key), f"{g['id']}: missing {key}"
         assert re.fullmatch('[0-9a-f]{40}', e['source_commit']), g['id']
         head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
         assert source_digest(e['source_commit']) == e['source_tree_sha256'] == source_digest(head), f"{g['id']}: stale source evidence"
         assert re.fullmatch(r'https://github\.com/DaltonTheDeveloper/ANV/actions/runs/[0-9]+', e['run_url']), g['id']
+        assert re.fullmatch('[0-9a-f]{64}', e['candidate_sha256']), g['id']
         log = (ROOT / e['log_path']).resolve()
         assert ROOT in log.parents, 'log escapes repository'
         assert hashlib.sha256(log.read_bytes()).hexdigest() == e['log_sha256'], g['id']
-        assert all(c.get('argv') and c.get('exit_code') == 0 for c in e['commands']), g['id']
+        assert isinstance(e['commands'], list) and e['commands'], g['id']
+        assert all(isinstance(c.get('argv'), list) and c['argv'] and all(isinstance(a, str) for a in c['argv']) and c.get('exit_code') == 0 for c in e['commands']), g['id']
         if g['platform'] != 'all':
             assert e['platform'] == g['platform'] and e.get('native_execution') is True, g['id']
+            observed = e['runner_observations']
+            expected_os, expected_arch = platform.split('/')
+            assert observed.get('system') == ('linux' if expected_os == 'wsl2' else expected_os) and observed.get('architecture') == expected_arch, g['id']
+            assert observed.get('kernel') and observed.get('execution_method') == 'native' and observed.get('translated') is False, g['id']
+            if expected_os == 'wsl2':
+                assert 'wsl2' in observed['kernel'].lower() and observed.get('windows_host_architecture') == expected_arch, g['id']
         if g['kind'] in ['isolation', 'online-agent', 'generic-agent']:
             assert set(e.get('assertions', [])) >= set(contract['required_attack_assertions']), g['id']
             assert e.get('backend_version') and e.get('backend') == backend, g['id']
@@ -112,6 +124,6 @@ if __name__ == '__main__':
     args = parser.parse_args()
     try:
         sys.exit(check(args.require_complete))
-    except (AssertionError, OSError, ValueError, KeyError, TypeError, IndexError, subprocess.CalledProcessError) as error:
+    except (AssertionError, OSError, ValueError, KeyError, TypeError, IndexError, RuntimeError, subprocess.CalledProcessError) as error:
         print(f'Completion contract refused: {error}', file=sys.stderr)
         sys.exit(2)

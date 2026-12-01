@@ -2,15 +2,17 @@ package vault
 
 import (
 	"bytes"
+	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 )
 
 func root(t *testing.T) *os.Root {
 	t.Helper()
-	d := t.TempDir()
-	if e := os.Chmod(d, 0700); e != nil {
+	d := filepath.Join(t.TempDir(), "private")
+	if e := securefs.MkdirPrivate(d); e != nil {
 		t.Fatal(e)
 	}
 	r, e := PrivateRoot(d)
@@ -63,6 +65,9 @@ func TestTampering(t *testing.T) {
 	}
 }
 func TestPermissionsAndLinks(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("Unix mode regression; native DACL/reparse controls are in securefs")
+	}
 	d := t.TempDir()
 	os.Chmod(d, 0755)
 	if r, e := PrivateRoot(d); e == nil {

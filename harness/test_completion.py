@@ -4,6 +4,8 @@ import json
 import pathlib
 import tempfile
 import unittest
+import subprocess
+import sys
 from unittest.mock import patch
 
 import completion
@@ -51,6 +53,11 @@ class CompletionIntegrity(unittest.TestCase):
         old = completion.source_digest('281986e7295972e5fb14badbfd5ba8766e57af3e')
         new = completion.source_digest('1267840ef9e55346ef42eb28856d4089ed101124')
         self.assertNotEqual(old, new)
+
+    def test_optimized_python_cannot_disable_contract(self):
+        result = subprocess.run([sys.executable, '-O', str(completion.ROOT / 'harness/completion.py'), '--require-complete'], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('optimization', result.stderr)
 
 
 if __name__ == '__main__':

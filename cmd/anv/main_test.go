@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
 	"os"
 	"path/filepath"
 	"testing"
@@ -11,7 +12,7 @@ import (
 func TestSyntheticFlow(t *testing.T) {
 	d := t.TempDir()
 	v := filepath.Join(d, "private")
-	if e := os.Mkdir(v, 0700); e != nil {
+	if e := securefs.MkdirPrivate(v); e != nil {
 		t.Fatal(e)
 	}
 	src := filepath.Join(d, "input")

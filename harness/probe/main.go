@@ -1,3 +1,5 @@
+//go:build linux
+
 // Synthetic Linux acceptance probe. Never use real credentials.
 package main
 

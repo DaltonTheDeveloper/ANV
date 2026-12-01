@@ -1,0 +1,83 @@
+"""Actual native CLI/core storage smoke driver; never full-product evidence.
+
+Invoke with EXPECTED_OS/ARCH OUTPUT_DIR. Requires Go on PATH and native hardware.
+Only synthetic data is used. Does not satisfy unimplemented lifecycle/agent gates.
+"""
+import argparse
+import ctypes
+import hashlib
+import json
+import os
+import pathlib
+import platform
+import subprocess
+import tempfile
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('target')
+    parser.add_argument('output')
+    args = parser.parse_args()
+    expected_os, expected_arch = args.target.split('/')
+    system = {'Linux': 'linux', 'Darwin': 'darwin', 'Windows': 'windows'}[platform.system()]
+    machine = platform.machine().lower()
+    arch = {'aarch64': 'arm64', 'arm64': 'arm64', 'x86_64': 'amd64', 'amd64': 'amd64'}[machine]
+    if system == 'windows':
+        info = ctypes.create_string_buffer(64)
+        ctypes.windll.kernel32.GetNativeSystemInfo(ctypes.byref(info))
+        arch = {9: 'amd64', 12: 'arm64'}[ctypes.c_ushort.from_buffer(info).value]
+    translated = False
+    if system == 'darwin':
+        p = subprocess.run(['/usr/sbin/sysctl', '-n', 'sysctl.proc_translated'], capture_output=True, text=True)
+        translated = p.returncode == 0 and p.stdout.strip() == '1'
+    assert not translated, 'translated execution is not native proof'
+    assert system == ('linux' if expected_os == 'wsl2' else expected_os) and arch == expected_arch
+    if expected_os == 'wsl2':
+        assert 'wsl2' in platform.release().lower(), 'actual WSL2 kernel required'
+    output = pathlib.Path(args.output).resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    records = []
+    def command(argv, stdin=None, expected=0):
+        p = subprocess.run(list(map(str, argv)), input=stdin, capture_output=True)
+        # Key bytes remain only on stdin and are never included in records.
+        records.append({'argv': list(map(str, argv)), 'exit_code': p.returncode,
+                        'expected_exit_code': expected, 'stdout': p.stdout.decode(errors='replace'),
+                        'stderr': p.stderr.decode(errors='replace')})
+        assert p.returncode == expected, records[-1]
+        return p.stdout
+    assert command(['go', 'env', 'GOHOSTOS', 'GOHOSTARCH']).decode().split() == [system, expected_arch], 'Go toolchain is not native'
+    command(['go', 'test', '-v', './...'])
+    command(['go', 'vet', './...'])
+    binary = output / ('anv.exe' if system == 'windows' else 'anv')
+    command(['go', 'build', '-trimpath', '-o', binary, './cmd/anv'])
+    with tempfile.TemporaryDirectory(prefix='anv-native-synthetic-') as temporary:
+        root = pathlib.Path(temporary)
+        owner = root / 'owner'
+        source = root / 'input.env'
+        original = b'API_KEY=synthetic-native-only\nOTHER=synthetic-other\n'
+        source.write_bytes(original)
+        key = os.urandom(32)
+        command([binary, 'version'])
+        command([binary, 'vault-init', owner])
+        command([binary, 'import', source, owner, root / 'public.anv'], key)
+        assert source.read_bytes() == original
+        assert (root / 'public.anv').read_bytes() == b'API_KEY=anv://API_KEY\nOTHER=anv://OTHER\n'
+        assert b'synthetic-native-only' not in (owner / 'vault.bin').read_bytes()
+        assert command([binary, 'list', owner], key) == b'API_KEY\nOTHER\n'
+        command([binary, 'doctor', owner], key)
+        command([binary, 'list', owner], os.urandom(32), expected=1)
+        command([binary, 'import', source, owner, root / 'overwrite.anv'], key, expected=1)
+        command([binary, 'owner-init', owner])
+    result = {'coverage': 'native-core-only; full product contract still pending',
+              'target': args.target, 'runner_identity': os.environ.get('RUNNER_NAME', platform.node()),
+              'runner_observations': {'system': system, 'architecture': arch, 'kernel': platform.release(), 'execution_method': 'native', 'translated': translated},
+              'source_commit': command(['git', 'rev-parse', 'HEAD']).decode().strip(),
+              'candidate_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(),
+              'commands': records}
+    (output / 'native-core.json').write_text(json.dumps(result, indent=2))
+    print(f'Native {args.target} CLI/core smoke PASS; full completion gates remain pending')
+
+
+if __name__ == '__main__':
+    main()

@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/DaltonTheDeveloper/ANV/internal/dotenv"
+	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
 	"io"
 	"io/fs"
 	"os"
@@ -16,7 +17,6 @@ import (
 	"regexp"
 	"sort"
 	"strings"
-	"syscall"
 	"unicode/utf8"
 )
 
@@ -61,7 +61,7 @@ func read(r *os.Root, p string) ([]byte, error) {
 			return nil, Err
 		}
 	}
-	f, e := r.OpenFile(p, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
+	f, e := securefs.OpenRootFile(r, p, os.O_RDONLY, 0)
 	if e != nil {
 		return nil, Err
 	}
@@ -70,8 +70,7 @@ func read(r *os.Root, p string) ([]byte, error) {
 	if e != nil || !fi.Mode().IsRegular() || fi.Size() > maxFile {
 		return nil, Err
 	}
-	st, ok := fi.Sys().(*syscall.Stat_t)
-	if !ok || st.Nlink != 1 {
+	if !securefs.SingleLink(f) {
 		return nil, Err
 	}
 	b, e := io.ReadAll(io.LimitReader(f, maxFile+1))
@@ -175,7 +174,7 @@ func Create(source, dest string, selection []string) (string, error) {
 	return digest(manifest), nil
 }
 func write(r *os.Root, p string, b []byte) error {
-	f, e := r.OpenFile(p, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0400)
+	f, e := securefs.OpenRootFile(r, p, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0400)
 	if e != nil {
 		return Err
 	}

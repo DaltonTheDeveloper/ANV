@@ -1,7 +1,7 @@
 # ANV — Access, Not Values
 
 MIT-licensed, local-first experimental credential isolation for coding agents.
-**Release gate: READY_EXPERIMENTAL for the documented Linux/offline subset. Use synthetic data for evaluation.**
+**Full-product release gate: BLOCKED. Native cross-platform and online-agent completion is mandatory; use synthetic data for development.**
 
 ANV imports a deliberately strict dotenv subset into an encrypted private vault.
 The public `.anv` contains inert `NAME=anv://NAME` references. List and doctor
@@ -17,11 +17,11 @@ entire trusted image and exact plan. No universal protection claim is made.
 Independent automated review fixed baseline shutdown and durability issues.
 The new workspace has real hosted acceptance; that earlier review does not cover
 its new code. Current evidence and limits are in the [final report](docs/control/FINAL_REPORT.md).
-No merge or publication is authorized. Start with [HANDOFF.md](HANDOFF.md).
+No merge or publication is authorized. Start with [HANDOFF.md](HANDOFF.md) and the [mandatory completion contract](docs/COMPLETION.md).
 
 ## Try the synthetic demo
 
-The language/API minimum is Go 1.25; candidate CI/builds use pinned Go 1.27.4.
+The language/API minimum is Go 1.26; candidate CI/builds use pinned Go 1.27.4.
 A Unix host and the system `patch` tool are required for tests.
 
 ```sh

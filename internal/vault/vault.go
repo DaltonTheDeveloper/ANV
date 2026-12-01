@@ -12,11 +12,11 @@ import (
 	"encoding/hex"
 	"errors"
 	"github.com/DaltonTheDeveloper/ANV/internal/approval"
+	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
 	"io"
 	"os"
 	"sort"
 	"strings"
-	"syscall"
 	"time"
 
 	"github.com/DaltonTheDeveloper/ANV/internal/dotenv"
@@ -69,37 +69,32 @@ func open(key, data []byte) ([]byte, error) {
 	}
 	return p, nil
 }
-func owned(fi os.FileInfo, dir bool) bool {
-	s, ok := fi.Sys().(*syscall.Stat_t)
-	return ok && s.Uid == uint32(os.Getuid()) && fi.Mode().Perm()&0077 == 0 && ((dir && fi.IsDir()) || (!dir && fi.Mode().IsRegular()))
-}
 
 // PrivateRoot pins an existing owner-private directory. Creation is explicit:
 // this avoids accidentally placing a vault beneath a public default directory.
 func PrivateRoot(path string) (*os.Root, error) {
 	fi, e := os.Lstat(path)
-	if e != nil || !owned(fi, true) {
+	if e != nil || (!fi.IsDir() || fi.Mode()&os.ModeSymlink != 0) {
 		return nil, Err
 	}
 	r, e := os.OpenRoot(path)
 	if e != nil {
 		return nil, Err
 	}
-	fi, e = r.Stat(".")
-	if e != nil || !owned(fi, true) {
+	if !securefs.PrivateRoot(r) {
 		r.Close()
 		return nil, Err
 	}
 	return r, nil
 }
 func read(r *os.Root, name string) ([]byte, error) {
-	f, e := r.OpenFile(name, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
+	f, e := securefs.OpenRootFile(r, name, os.O_RDONLY, 0)
 	if e != nil {
 		return nil, Err
 	}
 	defer f.Close()
 	fi, e := f.Stat()
-	if e != nil || !owned(fi, false) || fi.Size() > 1048704 {
+	if e != nil || !securefs.Private(f, false) || fi.Size() > 1048704 {
 		return nil, Err
 	}
 	b, e := io.ReadAll(io.LimitReader(f, 1048705))
@@ -171,7 +166,7 @@ func InitOwner(r *os.Root) error {
 	return privateWrite(r, "owner.pub", public)
 }
 func privateWrite(r *os.Root, name string, b []byte) error {
-	f, e := r.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_EXCL|syscall.O_NOFOLLOW, 0600)
+	f, e := securefs.OpenRootFile(r, name, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
 	if e != nil {
 		return Err
 	}
@@ -183,12 +178,7 @@ func privateWrite(r *os.Root, name string, b []byte) error {
 	if e != nil || ce != nil {
 		return Err
 	}
-	directory, e := r.Open(".")
-	if e != nil {
-		return Err
-	}
-	defer directory.Close()
-	if directory.Sync() != nil {
+	if securefs.SyncDirectory(r) != nil {
 		return Err
 	}
 	return nil

@@ -10,7 +10,7 @@ and refreshed artifacts are in 016–017; the earlier review does not cover the 
 code. READY_EXPERIMENTAL is restricted to the
 Linux/offline subset. Merge/publication still require explicit owner authorization.
 
-1. Use a clean branch and the pinned CI compiler (Go 1.27.4); record exact toolchain and source revision. Go 1.25 is the language/API minimum, not the candidate compiler.
+1. Use a clean branch and the pinned CI compiler (Go 1.27.4); record exact toolchain and source revision. Go 1.26 is the language/API minimum, not the candidate compiler.
 2. Run make verify, make verify-isolation and the synthetic demo.
 3. Review all trust boundaries and resolve critical/high findings.
 4. Run scripts/build-release.sh from a clean checkout. It creates local artifacts
