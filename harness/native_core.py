@@ -44,6 +44,9 @@ def main():
     records = []
     native_env = dict(os.environ, GOOS=system, GOARCH=expected_arch, GOFLAGS='', GOENV='off', GOWORK='off', GOTOOLCHAIN='local', CGO_ENABLED='1' if system == 'darwin' else '0')
     native_env['ANV_BUILD_PYTHON'] = sys.executable
+    # System32/bash.exe is a WSL launcher, not the native Git Bash build helper.
+    build_bash = r'C:\Program Files\Git\bin\bash.exe' if system == 'windows' else '/bin/bash'
+    assert pathlib.Path(build_bash).is_file(), 'native build shell prerequisite missing'
     def command(argv, stdin=None, expected=0):
         p = subprocess.run(list(map(str, argv)), input=stdin, capture_output=True, env=native_env)
         # Key bytes remain only on stdin and are never included in records.
@@ -59,7 +62,7 @@ def main():
         for index in ['a', 'b']:
             # Separate empty build caches, not a second copy of a cached binary.
             native_env['GOCACHE'] = str(pathlib.Path(build_temp) / ('cache-' + index))
-            command(['bash', 'scripts/build-release.sh', (output / ('build-' + index)).as_posix()])
+            command([build_bash, 'scripts/build-release.sh', (output / ('build-' + index)).as_posix()])
         del native_env['GOCACHE']
     for first in (output / 'build-a').iterdir():
         assert first.read_bytes() == (output / 'build-b' / first.name).read_bytes(), 'native builds differ: '+first.name
