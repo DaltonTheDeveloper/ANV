@@ -3,6 +3,7 @@ package stage
 
 import (
 	"bytes"
+	"crypto/ed25519"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -24,6 +25,7 @@ var Err = errors.New("staging refused")
 var component = regexp.MustCompile(`^[A-Za-z0-9_][A-Za-z0-9_.-]*$`)
 
 const manifestName = "ANV-MANIFEST.json"
+const attestationName = "ANV-PROJECTION.sig"
 const maxFile = 1 << 20
 
 type Entry struct {
@@ -39,7 +41,7 @@ func valid(p string) bool {
 	if p == ".anv" {
 		return true
 	}
-	if p == manifestName || p == "" || path.Clean(p) != p || strings.HasPrefix(p, "/") {
+	if p == manifestName || p == attestationName || p == "" || path.Clean(p) != p || strings.HasPrefix(p, "/") {
 		return false
 	}
 	for _, c := range strings.Split(p, "/") {
@@ -51,7 +53,10 @@ func valid(p string) bool {
 }
 func digest(b []byte) string { h := sha256.Sum256(b); return hex.EncodeToString(h[:]) }
 func read(r *os.Root, p string) ([]byte, error) {
-	if p != manifestName && !valid(p) {
+	return readChecked(r, p, nil)
+}
+func readChecked(r *os.Root, p string, check func(string, *os.File, []byte) error) ([]byte, error) {
+	if p != manifestName && p != attestationName && !valid(p) {
 		return nil, Err
 	}
 	parts := strings.Split(p, "/")
@@ -77,6 +82,10 @@ func read(r *os.Root, p string) ([]byte, error) {
 	if e != nil || len(b) > maxFile {
 		return nil, Err
 	}
+	if check != nil && check(p, f, b) != nil {
+		clear(b)
+		return nil, Err
+	}
 	return b, nil
 }
 func text(b []byte) bool {
@@ -97,6 +106,25 @@ func text(b []byte) bool {
 // Create copies only explicitly selected regular text files. The returned digest
 // binds the exact manifest. Files are read-only; digest verification detects edits.
 func Create(source, dest string, selection []string) (string, error) {
+	return create(source, dest, selection, nil)
+}
+
+// ProjectionPolicy is supplied by the authenticated owner vault operation,
+// never by project config. Allow examines the same bytes that will be copied.
+type ProjectionPolicy interface {
+	Validate(*os.Root, string) error
+	Allow(string, *os.File, []byte) error
+	Attest([]byte) ([]byte, error)
+}
+
+func CreateProjected(source, dest string, selection []string, policy ProjectionPolicy) (string, error) {
+	if policy == nil {
+		return "", Err
+	}
+	return create(source, dest, selection, policy)
+}
+
+func create(source, dest string, selection []string, policy ProjectionPolicy) (string, error) {
 	if len(selection) == 0 || len(selection) > 128 {
 		return "", Err
 	}
@@ -108,13 +136,21 @@ func Create(source, dest string, selection []string) (string, error) {
 	}
 	defer src.Close()
 	m := Manifest{Version: 1}
+	var check func(string, *os.File, []byte) error
+	if policy != nil {
+		if policy.Validate(src, dest) != nil {
+			return "", Err
+		}
+		m.Version = 2
+		check = policy.Allow
+	}
 	data := map[string][]byte{}
 	total := 0
 	for i, p := range names {
 		if !valid(p) || (i > 0 && names[i-1] == p) {
 			return "", Err
 		}
-		b, e := read(src, p)
+		b, e := readChecked(src, p, check)
 		if e != nil || !text(b) || (p == ".anv" && !references(b)) {
 			return "", Err
 		}
@@ -129,9 +165,16 @@ func Create(source, dest string, selection []string) (string, error) {
 	if e != nil {
 		return "", Err
 	}
+	var attestation []byte
+	if policy != nil {
+		attestation, e = policy.Attest(manifest)
+		if e != nil || len(attestation) != ed25519.SignatureSize {
+			return "", Err
+		}
+	}
 	// Validate all input before creating anything. Failed writes are preserved for
 	// owner inspection, never recursively deleted by the CLI.
-	if e = os.Mkdir(dest, 0700); e != nil {
+	if e = securefs.MkdirPrivate(dest); e != nil {
 		return "", Err
 	}
 	dst, e := os.OpenRoot(dest)
@@ -156,6 +199,12 @@ func Create(source, dest string, selection []string) (string, error) {
 		}
 	}
 	if e = write(dst, manifestName, manifest); e != nil {
+		return "", Err
+	}
+	if policy != nil && write(dst, attestationName, attestation) != nil {
+		return "", Err
+	}
+	if securefs.SyncDirectory(dst) != nil {
 		return "", Err
 	}
 	ds := make([]string, 0, len(dirs))
@@ -197,6 +246,19 @@ type Snapshot struct {
 }
 
 func Load(snapshot, expected string) (*Snapshot, error) {
+	return load(snapshot, expected, nil)
+}
+
+// LoadProjected requires the owner's separately supplied public authority and
+// the distinct signed V2 projection. A legacy snapshot cannot be upgraded by
+// changing its version or supplying a project-controlled signature.
+func LoadProjected(snapshot, expected string, public ed25519.PublicKey) (*Snapshot, error) {
+	if len(public) != ed25519.PublicKeySize {
+		return nil, Err
+	}
+	return load(snapshot, expected, public)
+}
+func load(snapshot, expected string, public ed25519.PublicKey) (*Snapshot, error) {
 	base, e := os.OpenRoot(snapshot)
 	if e != nil {
 		return nil, Err
@@ -209,12 +271,22 @@ func Load(snapshot, expected string) (*Snapshot, error) {
 	var m Manifest
 	dec := json.NewDecoder(bytes.NewReader(mb))
 	dec.DisallowUnknownFields()
-	if dec.Decode(&m) != nil || m.Version != 1 || len(m.Files) == 0 || len(m.Files) > 128 {
+	version := 1
+	if public != nil {
+		version = 2
+	}
+	if dec.Decode(&m) != nil || m.Version != version || len(m.Files) == 0 || len(m.Files) > 128 {
 		return nil, Err
 	}
 	canonical, e := json.Marshal(m)
 	if e != nil || !bytes.Equal(canonical, mb) {
 		return nil, Err
+	}
+	if public != nil {
+		sig, e := read(base, attestationName)
+		if e != nil || !ed25519.Verify(public, append([]byte("ANV-PROJECTION-1\n"), mb...), sig) {
+			return nil, Err
+		}
 	}
 	out := &Snapshot{manifest: m, files: map[string][]byte{}}
 	total := 0

@@ -1,6 +1,6 @@
 {
   "phase": 11,
-  "status": "cross_platform_core_verified_full_product_in_progress",
+  "status": "migration_and_signed_projection_native_verification_pending",
   "completed": [
     "foundation",
     "strict parser",
@@ -37,9 +37,10 @@
     "actual six-native lifecycle/key-file/install/uninstall/tamper tests at c01348d",
     "two clean native build caches per target plus all six binaries identical across independent native CI hosts",
     "private staging installer integrity fix independently reproduced and verified on Linux; native six-target install tests pass",
-    "explicit owner-private key generation and portable key-file CLI input; no key bytes in argv/output"
+    "explicit owner-private key generation and portable key-file CLI input; no key bytes in argv/output",
+    "copy-only encrypted original archive and signed migration-aware projection implemented; local race/vet/build pass, native/real backend checks pending"
   ],
-  "next": "Secure copy-only original migration and mandatory source projection; common Docker/Podman native/VM interface; native trusted-app protocol; PTY/full patches/network/real online profiles; package-manager artifacts and final review",
+  "next": "Run six-native and real Docker migration workflow acceptance; finish migration fault/cross-filesystem coverage and independent review; continue common backend/native injection/PTY/full patches/online/package work",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",

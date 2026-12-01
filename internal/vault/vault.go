@@ -25,6 +25,7 @@ import (
 
 const header = "ANV-VAULT-1\n"
 const documentHeader = "ANV-VAULT-2\n"
+const migratedHeader = "ANV-VAULT-3\n"
 
 var Err = errors.New("vault operation refused")
 
@@ -63,11 +64,16 @@ func sealFormat(key, plain []byte, format string) ([]byte, error) {
 	return a.Seal(out, n, plain, []byte(format)), nil
 }
 func open(key, data []byte) ([]byte, error) {
-	a, e := aead(key)
 	format := header
 	if bytes.HasPrefix(data, []byte(documentHeader)) {
 		format = documentHeader
+	} else if bytes.HasPrefix(data, []byte(migratedHeader)) {
+		format = migratedHeader
 	}
+	return openFormat(key, data, format)
+}
+func openFormat(key, data []byte, format string) ([]byte, error) {
+	a, e := aead(key)
 	if e != nil || len(data) < len(format)+a.NonceSize()+a.Overhead() || !bytes.HasPrefix(data, []byte(format)) {
 		return nil, Err
 	}
@@ -89,6 +95,11 @@ func document(key, encrypted []byte) (map[string]string, error) {
 		return dotenv.ParseLegacy(bytes.NewReader(p))
 	}
 	var m map[string]string
+	if bytes.HasPrefix(encrypted, []byte(migratedHeader)) {
+		// Migrated values require root-aware archive/commit verification. This
+		// standalone legacy decoder must never bypass that protocol.
+		return nil, Err
+	}
 	if json.Unmarshal(p, &m) != nil || dotenv.Validate(m) != nil {
 		return nil, Err
 	}
@@ -170,11 +181,10 @@ func sorted(m map[string]string) []string {
 	return n
 }
 func Names(r *os.Root, key []byte) ([]string, error) {
-	b, e := read(r, "vault.bin")
-	if e != nil {
-		return nil, Err
+	_, m, archive, e := loadGeneration(r, key, false)
+	if archive != nil {
+		defer clear(archive.Raw)
 	}
-	m, e := document(key, b)
 	if e != nil {
 		return nil, Err
 	}
@@ -230,11 +240,10 @@ func Use(r *os.Root, key []byte, v approval.Verified, run func(map[string]string
 	if !v.Current(time.Now()) {
 		return Err
 	}
-	b, e := read(r, "vault.bin")
-	if e != nil {
-		return Err
+	_, m, archive, e := loadGeneration(r, key, false)
+	if archive != nil {
+		defer clear(archive.Raw)
 	}
-	m, e := document(key, b)
 	if e != nil {
 		return Err
 	}

@@ -1,0 +1,351 @@
+package vault
+
+import (
+	"bytes"
+	"context"
+	"crypto/ed25519"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"io"
+	"os"
+	"path/filepath"
+	"runtime"
+
+	"github.com/DaltonTheDeveloper/ANV/internal/dotenv"
+	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
+)
+
+const archiveHeader = "ANV-ORIGINAL-1\n"
+const commitHeader = "ANV-MIGRATION-COMMIT-1\n"
+const backupHeader = "ANV-MIGRATION-BACKUP-1\n"
+
+type migratedDocument struct {
+	Values        map[string]string `json:"values"`
+	ArchiveSHA256 string            `json:"archive_sha256"`
+}
+type originalArchive struct {
+	Version          int    `json:"version"`
+	SourceOS         string `json:"source_os"`
+	SourceRoot       string `json:"source_root"`
+	SourceIdentity   string `json:"source_identity"`
+	OriginalRelative string `json:"original_relative"`
+	OriginalIdentity string `json:"original_identity"`
+	Raw              []byte `json:"raw"`
+}
+type migrationRecord struct {
+	VaultSHA256     string `json:"vault_sha256"`
+	ArchiveSHA256   string `json:"archive_sha256"`
+	AuthoritySHA256 string `json:"authority_sha256"`
+}
+
+func hash(b []byte) string { h := sha256.Sum256(b); return hex.EncodeToString(h[:]) }
+func canonicalDecode(b []byte, out any) error {
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.DisallowUnknownFields()
+	if dec.Decode(out) != nil {
+		return Err
+	}
+	c, e := json.Marshal(out)
+	defer clear(c)
+	if e != nil || !bytes.Equal(c, b) {
+		return Err
+	}
+	return nil
+}
+func readBounded(r *os.Root, name string, limit int64) ([]byte, error) {
+	f, e := securefs.OpenRootFile(r, name, os.O_RDONLY, 0)
+	if e != nil {
+		return nil, Err
+	}
+	defer f.Close()
+	fi, e := f.Stat()
+	if e != nil || fi.Size() > limit || !securefs.Private(f, false) {
+		return nil, Err
+	}
+	b, e := io.ReadAll(io.LimitReader(f, limit+1))
+	if e != nil || int64(len(b)) > limit {
+		return nil, Err
+	}
+	return b, nil
+}
+func encryptedWrite(r *os.Root, key []byte, name, format string, value any) error {
+	b, e := json.Marshal(value)
+	if e != nil {
+		return Err
+	}
+	defer clear(b)
+	enc, e := sealFormat(key, b, format)
+	if e != nil {
+		return Err
+	}
+	return privateWrite(r, name, enc)
+}
+
+// migrationObjects authenticates the byte-exact original and its relationship
+// to the parsed value map. It never returns original bytes to a CLI caller.
+func migrationObjects(r *os.Root, key, vaultBytes []byte) (*originalArchive, []byte, error) {
+	p, e := openFormat(key, vaultBytes, migratedHeader)
+	if e != nil {
+		return nil, nil, Err
+	}
+	defer clear(p)
+	var d migratedDocument
+	if canonicalDecode(p, &d) != nil || dotenv.Validate(d.Values) != nil {
+		return nil, nil, Err
+	}
+	enc, e := readBounded(r, "original.bin", 2<<20)
+	if e != nil || hash(enc) != d.ArchiveSHA256 {
+		return nil, nil, Err
+	}
+	a, e := openFormat(key, enc, archiveHeader)
+	if e != nil {
+		return nil, nil, Err
+	}
+	defer clear(a)
+	var archive originalArchive
+	if canonicalDecode(a, &archive) != nil {
+		clear(archive.Raw)
+		return nil, nil, Err
+	}
+	fail := func() (*originalArchive, []byte, error) { clear(archive.Raw); return nil, nil, Err }
+	if archive.Version != 1 || archive.SourceOS == "" || archive.SourceRoot == "" || archive.SourceIdentity == "" || archive.OriginalIdentity == "" || !securefs.RelativeName(archive.OriginalRelative) || len(archive.Raw) > 1<<20 {
+		return fail()
+	}
+	m, e := dotenv.Parse(bytes.NewReader(archive.Raw))
+	if e != nil {
+		return fail()
+	}
+	x, _ := json.Marshal(m)
+	y, _ := json.Marshal(d.Values)
+	defer clear(x)
+	defer clear(y)
+	if !bytes.Equal(x, y) {
+		return fail()
+	}
+	return &archive, enc, nil
+}
+
+// V3 is never reinterpreted as a vault-only generation. Missing or corrupt
+// archive/commit/authority is a refusal, including names-only and backup paths.
+func loadGeneration(r *os.Root, key []byte, backup bool) ([]byte, map[string]string, *originalArchive, error) {
+	name := "vault.bin"
+	if backup {
+		name = "backup.bin"
+	}
+	b, e := read(r, name)
+	if e != nil {
+		return nil, nil, nil, Err
+	}
+	if !bytes.HasPrefix(b, []byte(migratedHeader)) {
+		m, e := document(key, b)
+		if e != nil {
+			return nil, nil, nil, Err
+		}
+		return b, m, nil, nil
+	}
+	archive, encrypted, e := migrationObjects(r, key, b)
+	if e != nil {
+		return nil, nil, nil, Err
+	}
+	fail := func() ([]byte, map[string]string, *originalArchive, error) {
+		clear(archive.Raw)
+		return nil, nil, nil, Err
+	}
+	recordName, format := "migration.complete", commitHeader
+	if backup {
+		recordName, format = "backup.complete", backupHeader
+	}
+	raw, e := readBounded(r, recordName, 4096)
+	if e != nil {
+		return fail()
+	}
+	plain, e := openFormat(key, raw, format)
+	if e != nil {
+		return fail()
+	}
+	defer clear(plain)
+	var record migrationRecord
+	if canonicalDecode(plain, &record) != nil || record.VaultSHA256 != hash(b) || record.ArchiveSHA256 != hash(encrypted) {
+		return fail()
+	}
+	if backup {
+		if record.AuthoritySHA256 != "" {
+			return fail()
+		}
+	} else {
+		pub, e := read(r, "owner.pub")
+		if e != nil || len(pub) != ed25519.PublicKeySize || record.AuthoritySHA256 != hash(pub) {
+			return fail()
+		}
+	}
+	m, e := dotenv.Parse(bytes.NewReader(archive.Raw))
+	if e != nil {
+		return fail()
+	}
+	return b, m, archive, nil
+}
+
+func completeMigration(r *os.Root, key []byte) error {
+	b, e := read(r, "vault.bin")
+	if e != nil {
+		return Err
+	}
+	archive, enc, e := migrationObjects(r, key, b)
+	if e != nil {
+		return Err
+	}
+	defer clear(archive.Raw)
+	pub, e := read(r, "owner.pub")
+	if e != nil || len(pub) != ed25519.PublicKeySize {
+		return Err
+	}
+	return encryptedWrite(r, key, "migration.complete", commitHeader, migrationRecord{hash(b), hash(enc), hash(pub)})
+}
+
+func writeMigrated(r *os.Root, key []byte, values map[string]string, archive *originalArchive) error {
+	if encryptedWrite(r, key, "original.bin", archiveHeader, archive) != nil {
+		return Err
+	}
+	enc, e := readBounded(r, "original.bin", 2<<20)
+	if e != nil {
+		return Err
+	}
+	d := migratedDocument{values, hash(enc)}
+	p, e := json.Marshal(d)
+	if e != nil || len(p) > 1<<20 {
+		return Err
+	}
+	defer clear(p)
+	b, e := sealFormat(key, p, migratedHeader)
+	if e != nil || privateWrite(r, "vault.bin", b) != nil || InitOwner(r) != nil {
+		return Err
+	}
+	// Do not declare completion until independent read-back authentication passes.
+	a, _, e := migrationObjects(r, key, b)
+	if e != nil {
+		return Err
+	}
+	clear(a.Raw)
+	return nil
+}
+
+// Migrate is copy-only: the original is never opened for write, renamed,
+// permission-repaired, or removed. Private destination must be outside the
+// entire explicitly declared source root, on supported private storage.
+func Migrate(ctx context.Context, source, relative, dest, public string, key []byte) error {
+	return migrate(ctx, source, relative, dest, public, key, publishReferences)
+}
+func migrate(ctx context.Context, source, relative, dest, public string, key []byte, publish func(string, []byte) error) error {
+	if len(key) != 32 || ctx.Err() != nil {
+		return Err
+	}
+	source, e := securefs.CanonicalDirectory(source)
+	if e != nil {
+		return Err
+	}
+	src, e := os.OpenRoot(source)
+	if e != nil {
+		return Err
+	}
+	defer src.Close()
+	sourceID, e := securefs.RootIdentity(src)
+	if e != nil {
+		return Err
+	}
+	dest, e = securefs.NewPath(dest)
+	if e != nil {
+		return Err
+	}
+	public, e = securefs.NewPath(public)
+	if e != nil || public == dest {
+		return Err
+	}
+	inside, e := securefs.BeneathIdentity(filepath.Dir(dest), sourceID)
+	if e != nil || inside {
+		return Err
+	}
+	inside, e = securefs.BeneathIdentity(filepath.Dir(public), sourceID)
+	if e != nil || !inside {
+		return Err
+	}
+	f, e := securefs.RelativeFile(src, relative)
+	if e != nil {
+		return Err
+	}
+	defer f.Close()
+	id, e := securefs.Identity(f)
+	if e != nil {
+		return Err
+	}
+	raw, e := io.ReadAll(io.LimitReader(f, (1<<20)+1))
+	if e != nil || len(raw) > 1<<20 {
+		return Err
+	}
+	defer clear(raw)
+	values, e := dotenv.Parse(bytes.NewReader(raw))
+	if e != nil {
+		return Err
+	}
+	a := &originalArchive{1, runtime.GOOS, source, sourceID, relative, id, raw}
+	// Refuse oversized canonical objects before creating a partial destination.
+	canonical, e := json.Marshal(migratedDocument{values, string(bytes.Repeat([]byte{'0'}, 64))})
+	if e != nil || len(canonical) > 1<<20 {
+		clear(canonical)
+		return Err
+	}
+	clear(canonical)
+	if ctx.Err() != nil || securefs.MkdirPrivate(dest) != nil {
+		return Err
+	}
+	r, e := PrivateRoot(dest)
+	if e != nil {
+		return Err
+	}
+	defer r.Close()
+	if ctx.Err() != nil || writeMigrated(r, key, values, a) != nil {
+		return Err
+	}
+	unchanged := func() bool {
+		current, e := securefs.RelativeFile(src, relative)
+		if e != nil {
+			return false
+		}
+		defer current.Close()
+		currentID, e := securefs.Identity(current)
+		if e != nil || currentID != id {
+			return false
+		}
+		b, e := io.ReadAll(io.LimitReader(current, (1<<20)+1))
+		defer clear(b)
+		return e == nil && bytes.Equal(b, raw)
+	}
+	if ctx.Err() != nil || !unchanged() || publish(public, []byte(publicNames(sorted(values)))) != nil {
+		return Err
+	}
+	if ctx.Err() != nil || !unchanged() || completeMigration(r, key) != nil {
+		return Err
+	}
+	return nil
+}
+
+func publishReferences(name string, b []byte) error {
+	f, e := securefs.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
+	if e != nil {
+		return Err
+	}
+	_, e = f.Write(b)
+	if e == nil {
+		e = f.Sync()
+	}
+	ce := f.Close()
+	if e != nil || ce != nil {
+		return Err
+	}
+	r, e := os.OpenRoot(filepath.Dir(name))
+	if e != nil {
+		return Err
+	}
+	defer r.Close()
+	return securefs.SyncDirectory(r)
+}

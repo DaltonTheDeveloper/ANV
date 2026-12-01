@@ -9,7 +9,7 @@
   "broader_host_agent_goal_complete": false,
   "blockers": [
     "All 80 full-product gates must pass; core/lifecycle/native candidate proof cannot replace missing scopes",
-    "Secure original migration plus mandatory source projection and portable trusted-application injection pending",
+    "Migration/signed-projection implementation native/real acceptance and independent review pending; portable trusted-application injection pending",
     "Common Docker/Podman native/VM backend setup/capabilities/recovery pending",
     "PTY, create/delete/edit patches, dependency installation, explicit network policies and real online Codex/Claude/generic sessions pending",
     "Actual WSL2 and full native/backend/profile positive-negative attack matrix pending",
@@ -69,5 +69,7 @@
   "native_repro_evidence": "harness/evidence/023-six-native-reproducible-candidates.json",
   "candidate_native_run": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46754990645",
   "candidate_native_artifact_id": 15545237695,
-  "full_product_completion": false
+  "full_product_completion": false,
+  "migration_design": "docs/design/MIGRATION.md",
+  "migration_independent_review_complete": false
 }

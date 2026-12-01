@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/DaltonTheDeveloper/ANV/internal/dotenv"
@@ -29,12 +30,15 @@ func publicNames(names []string) string {
 // Backup creates a private ciphertext-only snapshot after validating the key.
 // Unlock/signing keys and approvals are never bundled; originals are unchanged.
 func Backup(r *os.Root, key []byte, dest string) error {
-	b, e := read(r, "vault.bin")
+	b, _, archive, e := loadGeneration(r, key, false)
 	if e != nil {
 		return Err
 	}
-	if _, e = document(key, b); e != nil {
-		return Err
+	if archive != nil {
+		defer clear(archive.Raw)
+		if migrationDestination(archive, dest) != nil {
+			return Err
+		}
 	}
 	if securefs.MkdirPrivate(dest) != nil {
 		return Err
@@ -44,7 +48,24 @@ func Backup(r *os.Root, key []byte, dest string) error {
 		return Err
 	}
 	defer backup.Close()
-	return privateWrite(backup, "backup.bin", b)
+	if privateWrite(backup, "backup.bin", b) != nil {
+		return Err
+	}
+	if archive == nil {
+		return nil
+	}
+	enc, e := readBounded(r, "original.bin", 2<<20)
+	if e != nil || privateWrite(backup, "original.bin", enc) != nil {
+		return Err
+	}
+	if encryptedWrite(backup, key, "backup.complete", backupHeader, migrationRecord{hash(b), hash(enc), ""}) != nil {
+		return Err
+	}
+	_, _, checked, e := loadGeneration(backup, key, true)
+	if checked != nil {
+		clear(checked.Raw)
+	}
+	return e
 }
 
 // Generation rotates/restores into a new private directory and fresh authority.
@@ -53,17 +74,15 @@ func Generation(r *os.Root, oldKey, newKey []byte, dest string, backup bool) (st
 	if len(oldKey) != 32 || len(newKey) != 32 || bytes.Equal(oldKey, newKey) {
 		return "", Err
 	}
-	name := "vault.bin"
-	if backup {
-		name = "backup.bin"
-	}
-	b, e := read(r, name)
-	if e != nil {
-		return "", Err
-	}
-	m, e := document(oldKey, b)
+	_, m, archive, e := loadGeneration(r, oldKey, backup)
 	if e != nil || dotenv.Validate(m) != nil {
 		return "", Err
+	}
+	if archive != nil {
+		defer clear(archive.Raw)
+		if migrationDestination(archive, dest) != nil {
+			return "", Err
+		}
 	}
 	canonical, e := json.Marshal(m)
 	if e != nil || len(canonical) > 1048576 {
@@ -82,6 +101,12 @@ func Generation(r *os.Root, oldKey, newKey []byte, dest string, backup bool) (st
 		return "", Err
 	}
 	defer result.Close()
+	if archive != nil {
+		if writeMigrated(result, newKey, m, archive) != nil || completeMigration(result, newKey) != nil {
+			return "", Err
+		}
+		return publicNames(sorted(m)), nil
+	}
 	if e = privateWrite(result, "vault.bin", encrypted); e != nil {
 		return "", Err
 	}
@@ -89,4 +114,16 @@ func Generation(r *os.Root, oldKey, newKey []byte, dest string, backup bool) (st
 		return "", Err
 	}
 	return publicNames(sorted(m)), nil
+}
+
+func migrationDestination(a *originalArchive, dest string) error {
+	p, e := securefs.NewPath(dest)
+	if e != nil {
+		return Err
+	}
+	inside, e := securefs.BeneathIdentity(filepath.Dir(p), a.SourceIdentity)
+	if e != nil || inside {
+		return Err
+	}
+	return nil
 }

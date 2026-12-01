@@ -9,6 +9,14 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
+In-progress next phase: copy-only V3 migration, encrypted exact original archive,
+archive-preserving backup/rotation/recovery and separately signed project-stage /
+project-work are implemented. Local race/vet/build and refusal tests pass; new
+six-native/real-workspace results are pending. See docs/design/MIGRATION.md.
+The delegated review of this new phase stopped with an automated cybersecurity
+flag and no specific code finding; it is incomplete, not a passed review. Earlier
+completed review scopes below remain unchanged. All full-product gates remain.
+
 Full objective ACTIVE and BLOCKED for release; do not stop or redefine it as a
 Linux subset. All 80 required completion cells still need their full evidence.
 Native/core partial progress is recorded separately from gate completion.

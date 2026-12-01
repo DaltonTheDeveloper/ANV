@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto/ed25519"
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
@@ -39,7 +40,7 @@ func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error 
 			return vault.Err
 		}
 		switch args[0] {
-		case "import", "list", "doctor", "refs", "backup", "trusted-run", "rotate", "recover":
+		case "import", "migrate", "project-stage", "list", "doctor", "refs", "backup", "trusted-run", "rotate", "recover":
 		default:
 			return vault.Err
 		}
@@ -70,6 +71,9 @@ Commands:
   keygen NEW_PRIVATE_KEY_FILE
   vault-init NEW_PRIVATE_DIRECTORY
   import INPUT PRIVATE_DIRECTORY PUBLIC_ANV   (32 raw key bytes on stdin)
+  migrate SOURCE_ROOT ORIGINAL_RELATIVE NEW_PRIVATE NEW_PUBLIC_ANV (key on stdin)
+  project-stage PRIVATE SOURCE_ROOT NEW_SNAPSHOT FILE [FILE...] (key on stdin)
+  project-work OWNER_PUBLIC SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...]
   list PRIVATE_DIRECTORY                     (32 raw key bytes on stdin)
   doctor PRIVATE_DIRECTORY                   (32 raw key bytes on stdin)
   refs PRIVATE_DIRECTORY NEW_PUBLIC_ANV       (32 raw key bytes on stdin)
@@ -107,6 +111,40 @@ Use synthetic data until release gates and independent review are satisfied.
 	}
 	if len(args) == 1 && args[0] == "version" {
 		_, e := fmt.Fprintln(out, "anv "+version+" (experimental; see RELEASE_GATE.json)")
+		return e
+	}
+	if len(args) == 5 && args[0] == "migrate" {
+		key, e := vault.Key(in)
+		if e != nil {
+			return e
+		}
+		defer clear(key)
+		if e = vault.Migrate(ctx, args[1], args[2], args[3], args[4], key); e != nil {
+			return e
+		}
+		_, e = fmt.Fprintln(out, "migration complete; original unchanged; use project-stage/project-work for isolated agents")
+		return e
+	}
+	if len(args) >= 5 && args[0] == "project-stage" {
+		key, e := vault.Key(in)
+		if e != nil {
+			return e
+		}
+		defer clear(key)
+		r, e := vault.PrivateRoot(args[1])
+		if e != nil {
+			return e
+		}
+		defer r.Close()
+		policy, e := vault.NewProjection(r, key)
+		if e != nil {
+			return e
+		}
+		digest, e := stage.CreateProjected(args[2], args[3], args[4:], policy)
+		if e != nil {
+			return e
+		}
+		_, e = fmt.Fprintln(out, digest)
 		return e
 	}
 	if len(args) >= 6 && args[0] == "plan" {
@@ -194,8 +232,21 @@ Use synthetic data until release gates and independent review are satisfied.
 		_, e = fmt.Fprintln(out, "trusted run completed")
 		return e
 	}
-	if len(args) >= 6 && args[0] == "work" {
-		baseline, e := stage.Load(args[1], args[2])
+	if len(args) >= 6 && args[0] == "work" || len(args) >= 7 && args[0] == "project-work" {
+		load := stage.Load
+		if args[0] == "project-work" {
+			pub, e := readPlan(args[1])
+			if e != nil || len(pub) != ed25519.PublicKeySize {
+				return vault.Err
+			}
+			// Public verification input is read only by the host supervisor. It
+			// is neither an unlock key nor copied into the agent environment.
+			load = func(snapshot, digest string) (*stage.Snapshot, error) {
+				return stage.LoadProjected(snapshot, digest, ed25519.PublicKey(pub))
+			}
+			args = append([]string{"work"}, args[2:]...)
+		}
+		baseline, e := load(args[1], args[2])
 		if e != nil {
 			return e
 		}
@@ -206,7 +257,7 @@ Use synthetic data until release gates and independent review are satisfied.
 			return e
 		}
 		// Revalidate the retained baseline before exporting any patch.
-		baseline, e = stage.Load(args[1], args[2])
+		baseline, e = load(args[1], args[2])
 		if e != nil {
 			return e
 		}

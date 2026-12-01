@@ -128,6 +128,37 @@ def main():
         command([binary, 'refs', restored, root / 'repaired.anv'], restored_key)
         assert (root / 'repaired.anv').read_bytes() == (root / 'public.anv').read_bytes()
         assert source.read_bytes() == original
+        project, migrated = root / 'migration-project', root / 'migration-owner'
+        project.mkdir()
+        migration_raw = b'\xef\xbb\xbf# exact original\r\nexport API_KEY="synthetic\\nmultiline"\r\n'
+        migration_input = project / 'config.env'
+        migration_input.write_bytes(migration_raw)
+        before = migration_input.stat()
+        command([binary, '--key-file', file_key, 'migrate', project, 'config.env', migrated, project / '.anv'])
+        assert migration_input.read_bytes() == migration_raw
+        assert migration_input.stat().st_ino == before.st_ino and migration_input.stat().st_mtime_ns == before.st_mtime_ns
+        command([binary, '--key-file', file_key, 'doctor', migrated])
+        assert (migrated / 'vault.bin').read_bytes().startswith(b'ANV-VAULT-3\n')
+        for name in ['vault.bin', 'original.bin', 'migration.complete']:
+            assert b'synthetic' not in (migrated / name).read_bytes()
+        command([binary, '--key-file', file_key, 'project-stage', migrated, project, root / 'rejected-original', 'config.env'], expected=1)
+        (project / 'copy.env').write_bytes(migration_raw)
+        command([binary, '--key-file', file_key, 'project-stage', migrated, project, root / 'rejected-copy', 'copy.env'], expected=1)
+        (project / 'main.txt').write_bytes(b'reviewed source\n')
+        snapshot = root / 'projected-snapshot'
+        projected_digest = command([binary, '--key-file', file_key, 'project-stage', migrated, project, snapshot, 'main.txt', '.anv']).decode().strip()
+        assert len(projected_digest) == 64 and (snapshot / 'ANV-PROJECTION.sig').stat().st_size == 64
+        migrated_backup = root / 'migration-backup'
+        command([binary, '--key-file', file_key, 'backup', migrated, migrated_backup])
+        assert set(p.name for p in migrated_backup.iterdir()) == {'backup.bin', 'original.bin', 'backup.complete'}
+        assert (migrated_backup / 'original.bin').read_bytes() == (migrated / 'original.bin').read_bytes()
+        for mode, origin in [('rotate', migrated), ('recover', migrated_backup)]:
+            target = root / ('migration-' + mode)
+            command([binary, '--key-file', file_key, '--new-key-file', next_file_key, mode, origin, target, project / (mode + '.anv')])
+            command([binary, '--key-file', next_file_key, 'doctor', target])
+            assert (target / 'original.bin').exists() and (target / 'migration.complete').exists()
+        assert migration_input.read_bytes() == migration_raw
+        snapshot.chmod(0o700)  # owner cleanup of synthetic read-only test snapshot
         prefix = root / 'installation with spaces'
         digest = hashlib.sha256(binary.read_bytes()).hexdigest()
         if system == 'windows':
@@ -166,6 +197,7 @@ def main():
               'candidate_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(),
               'two_clean_native_builds_identical': True,
               'install_uninstall_and_tamper_refusal_verified': True,
+              'migration_archive_lifecycle_and_signed_projection_verified': True,
               'commands': records}
     (output / 'native-core.json').write_text(json.dumps(result, indent=2))
     print(f'Native {args.target} CLI/core smoke PASS; full completion gates remain pending')

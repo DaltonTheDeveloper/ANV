@@ -77,6 +77,29 @@ cp "$workspace_tmp/source/greeting.go" "$workspace_tmp/apply/greeting.go"
 (cd "$workspace_tmp/apply" && patch -f -F 0 -p1 < "$workspace_tmp/change.patch")
 grep -q 'return "after"' "$workspace_tmp/apply/greeting.go"
 echo 'workspace-edit-test-patch-original-retention=true'
+# New migrated-project path requires the owner's signed projection. Retained,
+# unhidden dotenv input and its exact copy must be refused before snapshot output.
+mkdir -m 700 "$workspace_tmp/project"
+cp "$workspace_tmp/source/"{go.mod,greeting.go,greeting_test.go} "$workspace_tmp/project/"
+printf 'API_KEY=synthetic-workspace-owner-only\n' > "$workspace_tmp/project/config.env"
+"$workspace_tmp/anv" migrate "$workspace_tmp/project" config.env "$workspace_tmp/migrated-owner" "$workspace_tmp/project/.anv" < "$workspace_tmp/key"
+cp "$workspace_tmp/project/config.env" "$workspace_tmp/project/copied.env"
+for excluded in config.env copied.env; do
+ if "$workspace_tmp/anv" project-stage "$workspace_tmp/migrated-owner" "$workspace_tmp/project" "$workspace_tmp/rejected-$excluded" "$excluded" < "$workspace_tmp/key"; then
+  echo 'FAIL: known original projected' >&2;exit 1
+ fi
+ test ! -e "$workspace_tmp/rejected-$excluded"
+done
+project_digest=$("$workspace_tmp/anv" project-stage "$workspace_tmp/migrated-owner" "$workspace_tmp/project" "$workspace_tmp/project-snapshot" .anv go.mod greeting.go greeting_test.go < "$workspace_tmp/key")
+if "$workspace_tmp/anv" project-work "$workspace_tmp/migrated-owner/owner.pub" "$workspace_tmp/snapshot" "$digest" "$image" "$workspace_tmp/legacy-downgrade.patch" /probe work-test; then
+ echo 'FAIL: migrated workflow accepted legacy snapshot' >&2;exit 1
+fi
+test ! -e "$workspace_tmp/legacy-downgrade.patch"
+printf 'change greeting\n' | ANV_SYNTHETIC_LEAK=synthetic-only "$workspace_tmp/anv" project-work "$workspace_tmp/migrated-owner/owner.pub" "$workspace_tmp/project-snapshot" "$project_digest" "$image" "$workspace_tmp/project.patch" /probe work-edit "$workspace_ip:8080" "$workspace_tmp/project/config.env" "$workspace_tmp/migrated-owner/vault.bin"
+grep -q '^+func Greeting() string { return "after" }' "$workspace_tmp/project.patch"
+grep -q 'return "before"' "$workspace_tmp/project/greeting.go"
+test "$(cat "$workspace_tmp/project/config.env")" = 'API_KEY=synthetic-workspace-owner-only'
+echo 'workspace-migrated-signed-projection-edit-test-patch-original-retention=true'
 for attack in work-link work-oversize; do
  if "$workspace_tmp/anv" work "$workspace_tmp/snapshot" "$digest" "$image" "$workspace_tmp/$attack.patch" /probe "$attack"; then
   echo "FAIL: $attack accepted" >&2;exit 1
