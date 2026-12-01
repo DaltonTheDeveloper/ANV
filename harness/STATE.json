@@ -1,12 +1,13 @@
 {
-  "phase": 3,
+  "phase": 5,
   "status": "in_progress",
   "completed": [
     "foundation",
     "strict parser",
     "encrypted import and names-only checks",
-    "first real Linux offline guard matrix"
+    "first real Linux offline guard matrix",
+    "digest-bound reviewed staging and safe text patch export"
   ],
-  "next": "reviewed staging and patch export; trusted-run approval design",
+  "next": "owner-only signed approval and trusted-run design/implementation",
   "blocker_turns": 0
 }
