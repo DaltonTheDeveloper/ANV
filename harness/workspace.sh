@@ -43,6 +43,8 @@ COPY --chmod=0755 go /opt/go
 DOCKER
 docker_work build --network=none --tag "anv-work-fixture-$(basename "$workspace_tmp" | tr '[:upper:]' '[:lower:]')" "$workspace_tmp/context" >/dev/null
 image=$(docker_work image ls --no-trunc --quiet "anv-work-fixture-$(basename "$workspace_tmp" | tr '[:upper:]' '[:lower:]')" | head -n 1)
+"$workspace_tmp/anv" backend-check "$image"
+echo 'workspace-synthetic-backend-check=true'
 docker_work network create "$workspace_network" >/dev/null
 workspace_server=$(docker_work run --detach --network "$workspace_network" "$image" /probe server)
 workspace_ip=$(docker_work inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$workspace_server")

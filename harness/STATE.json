@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "common_backend_podman_native_discovery_pending",
+  "status": "podman_discovery_verified_docker_adapter_rerun_pending",
   "completed": [
     "foundation",
     "strict parser",
@@ -43,9 +43,10 @@
     "Scoped independent Linux correctness review confirmed/fixed mixed-state archive retention, canonical signing key and named-directory publication consistency; evidence026",
     "Current-key exact-copy and key-file source geometry refusals independently verified on Linux; evidence027; native rerun pending",
     "Source packaging normalized directly from committed blobs; real Git fixture/EOL/binary/mode/tamper controls pass; cross-native assembly rerun pending",
-    "feabfd6: six actual native corrected/key-hardened candidate jobs and exact-Git canonical source assembly pass twice; Linux cross-filesystem and real Docker regressions pass; all six CI binary checksums match across independent native hosts"
+    "feabfd6: six actual native corrected/key-hardened candidate jobs and exact-Git canonical source assembly pass twice; Linux cross-filesystem and real Docker regressions pass; all six CI binary checksums match across independent native hosts",
+    "Rootful controlled Podman4.9.3 synthetic discovery passes actual Linux amd64+arm64 at40dbb9d; discovery only, no production selector"
   ],
-  "next": "Inspect controlled native Podman discovery results, fix/record capability prerequisites, then implement typed common backend client and strict adapters without changing Docker-only V1 approvals",
+  "next": "Hosted real Docker regression/capability-check acceptance for retained runtimeClient/exact-ID cleanup; independent review; then controlled Podman setup/adapter/recovery and native VM work",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",

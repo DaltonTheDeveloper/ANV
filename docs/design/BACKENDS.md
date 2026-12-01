@@ -5,6 +5,20 @@ on Linux, macOS, Windows and WSL2, on both required architectures. Existing
 production execution remains Linux Docker only. No Podman/VM/online support is
 enabled by a discovery test, and none of the80 gates is waived.
 
+The first implementation introduces a closed runtimeClient interface with a
+Docker adapter. A transaction retains its selected executable/config/client for
+ordinary operations and background cleanup. Docker parsing explicitly requires
+memory/CPU/process limits and present false-valued privilege/namespace fields.
+Cleanup checks transaction ownership and an already known ID, then removes the
+immutable ID; an interrupted create can resolve only its exact labelled name.
+There is still no production Podman selector or backend recovery journal.
+
+`anv backend-check IMAGE_SHA256` exercises the current Linux Docker workspace
+with generated public text and fixed sleep/tar operations, validates the result
+and requires cleanup. It reads no snapshot/project/original/vault/key, takes no
+key-file option and never prints data values. It is not complete backend/agent
+acceptance. Images still require owner review and preinstalled sleep/tar tools.
+
 The common client must carry an immutable backend and transport identity through
 every operation, including cleanup contexts and a private nonsecret transaction
 recovery journal. A context value alone is insufficient: existing cleanup uses
@@ -42,6 +56,12 @@ trust, native guest architecture, service generation/SSH identity and dedicated
 no-share VM configuration, and prove equivalent actual isolation. Do not inherit
 project SSH/config/credential agents or expose engine sockets, host homes/repos,
 private vaults or retained originals to untrusted code.
+
+Actual discovery at40dbb9d passed on both native Linux architectures with Podman
+4.9.3. It required Podman's named-volume `nocopy` option and explicitly fixed
+HOME/HOSTNAME because Podman synthesizes them after clearing default variables.
+Raw observations and exact scope are in evidence031. Those facts guide a future
+strict Podman adapter; the Docker inspect schema is not reused for Podman.
 
 The early independent design review is recorded separately in evidence030.
 It is not runtime or final-product certification. Discovery results, production

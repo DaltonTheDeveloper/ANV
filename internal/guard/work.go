@@ -77,7 +77,8 @@ func Work(ctx context.Context, id string, files map[string][]byte, argv []string
 		return result, Err
 	}
 	defer os.RemoveAll(config)
-	if validate(ctx, config, id, "") != nil {
+	client := newDockerClient(config)
+	if client.validate(ctx, id, "") != nil {
 		return result, workRefused("workspace image policy")
 	}
 	token := make([]byte, 16)
@@ -87,29 +88,30 @@ func Work(ctx context.Context, id string, files map[string][]byte, argv []string
 	transaction := hex.EncodeToString(token)
 	name := "anv-" + transaction
 	volume := "anv-work-" + transaction
+	var cid string
 	// This is a newly-created, bounded memory volume, never a host source bind.
 	// Cleanup runs after container cleanup, and only for our exact labelled volume.
 	defer func() {
 		cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
-		if _, e := workVolume(cleanup, config, volume, transaction); e != nil {
+		if _, e := client.volume(cleanup, volume, transaction); e != nil {
 			if err == nil {
 				err = workRefused("workspace memory cleanup state")
 			}
 			return
 		}
-		if command(cleanup, config, "volume", "rm", volume).Run() != nil && err == nil {
+		if client.command(cleanup, "volume", "rm", volume).Run() != nil && err == nil {
 			err = workRefused("workspace memory cleanup")
 		}
 	}()
-	if command(ctx, config, "volume", "create", "--driver=local", "--label=org.anv.run="+transaction, "--opt=type=tmpfs", "--opt=device=tmpfs", "--opt=o="+workTmpfs, volume).Run() != nil {
+	if client.command(ctx, "volume", "create", "--driver=local", "--label=org.anv.run="+transaction, "--opt=type=tmpfs", "--opt=device=tmpfs", "--opt=o="+workTmpfs, volume).Run() != nil {
 		return result, workRefused("private memory workspace unavailable")
 	}
-	mountpoint, e := workVolume(ctx, config, volume, transaction)
+	mountpoint, e := client.volume(ctx, volume, transaction)
 	if e != nil {
 		return result, workRefused("workspace memory policy")
 	}
-	args, e := workArgs(id, volume)
+	args, e := client.workArgs(id, volume)
 	if e != nil {
 		return result, e
 	}
@@ -118,58 +120,62 @@ func Work(ctx context.Context, id string, files map[string][]byte, argv []string
 	defer func() {
 		cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
-		label, e := command(cleanup, config, "inspect", `--format={{index .Config.Labels "org.anv.run"}}`, name).Output()
-		if e != nil || strings.TrimSpace(string(label)) != transaction {
+		ownedID, e := ownedContainer(cleanup, client, name, transaction, cid)
+		if e != nil {
 			if err == nil {
 				err = workRefused("workspace cleanup")
 			}
 			return
 		}
-		state, stateErr := command(cleanup, config, "inspect", "--format={{.State.Paused}}", name).Output()
+		state, stateErr := client.command(cleanup, "inspect", "--format={{.State.Paused}}", ownedID).Output()
 		if stateErr != nil {
 			if err == nil {
 				err = workRefused("workspace cleanup state")
 			}
 			return
 		}
-		if strings.TrimSpace(string(state)) == "true" && command(cleanup, config, "unpause", name).Run() != nil {
+		if strings.TrimSpace(string(state)) == "true" && client.command(cleanup, "unpause", ownedID).Run() != nil {
 			if err == nil {
 				err = workRefused("workspace cleanup")
 			}
 		}
-		if command(cleanup, config, "rm", "--force", name).Run() != nil {
+		if client.command(cleanup, "rm", "--force", ownedID).Run() != nil {
 			if err == nil {
 				err = workRefused("workspace cleanup")
 			}
 		}
 	}()
-	b, e := command(ctx, config, args...).Output()
+	b, e := client.command(ctx, args...).Output()
 	if e != nil {
 		return result, workRefused("workspace create")
 	}
-	cid := strings.TrimSpace(string(b))
-	if !regexpContainerID(cid) || inspectProfile(ctx, config, cid, nil, volume, mountpoint) != nil {
+	createdID := strings.TrimSpace(string(b))
+	if !regexpContainerID(createdID) {
+		return result, workRefused("workspace create identity")
+	}
+	cid = createdID
+	if client.inspect(ctx, cid, nil, volume, mountpoint) != nil {
 		return result, workRefused("workspace runtime policy")
 	}
-	if command(ctx, config, "start", cid).Run() != nil {
+	if client.command(ctx, "start", cid).Run() != nil {
 		return result, workRefused("workspace start")
 	}
 	// Require an effective freezer before accepting source or invoking the tool.
-	if command(ctx, config, "pause", cid).Run() != nil {
+	if client.command(ctx, "pause", cid).Run() != nil {
 		return result, workRefused("workspace requires container freeze support")
 	}
-	if command(ctx, config, "unpause", cid).Run() != nil {
+	if client.command(ctx, "unpause", cid).Run() != nil {
 		return result, workRefused("workspace unfreeze")
 	}
 	// A non-root archive receiver writes only private container tmpfs. Direct
 	// daemon archive writes are refused by read-only root policies; never relax
 	// that policy or replace it with a host source mount.
-	copyIn := command(ctx, config, "exec", "--interactive", "--user=65534:65534", "--", cid, "/bin/tar", "-x", "-f", "-", "-C", "/work")
+	copyIn := client.command(ctx, "exec", "--interactive", "--user=65534:65534", "--", cid, "/bin/tar", "-x", "-f", "-", "-C", "/work")
 	copyIn.Stdin = bytes.NewReader(payload)
 	if copyIn.Run() != nil {
 		return result, workRefused("workspace input copy")
 	}
-	c := command(ctx, config, append([]string{"exec", "--interactive", "--user=65534:65534", "--workdir=/work", "--", cid}, argv...)...)
+	c := client.command(ctx, append([]string{"exec", "--interactive", "--user=65534:65534", "--workdir=/work", "--", cid}, argv...)...)
 	c.Stdin = in
 	c.Stdout = out
 	c.Stderr = stderr
@@ -186,10 +192,10 @@ func Work(ctx context.Context, id string, files map[string][]byte, argv []string
 	}
 	// Freeze all processes (including detached children) before reading edits.
 	// Unsupported freezing fails closed; no live filesystem race fallback.
-	if command(ctx, config, "pause", cid).Run() != nil {
+	if client.command(ctx, "pause", cid).Run() != nil {
 		return result, workRefused("workspace freeze")
 	}
-	state, e := command(ctx, config, "inspect", "--format={{.State.Paused}}", cid).Output()
+	state, e := client.command(ctx, "inspect", "--format={{.State.Paused}}", cid).Output()
 	if e != nil || strings.TrimSpace(string(state)) != "true" {
 		return result, workRefused("workspace freeze verification")
 	}
@@ -203,7 +209,7 @@ func Work(ctx context.Context, id string, files map[string][]byte, argv []string
 	for _, p := range names {
 		child, cancel := context.WithCancel(ctx)
 		cap := &boundedBuffer{limit: workFileLimit + 65536, cancel: cancel}
-		copyOut := command(child, config, "cp", cid+":/work/"+p, "-")
+		copyOut := client.command(child, "cp", cid+":/work/"+p, "-")
 		copyOut.Stdout = cap
 		e = copyOut.Run()
 		cancel()
@@ -344,8 +350,8 @@ func workFile(archive []byte, expected string) ([]byte, error) {
 
 // Validate actual daemon configuration; a disk-backed or foreign volume is not
 // an acceptable substitute for the requested private memory filesystem.
-func workVolume(ctx context.Context, config, name, transaction string) (string, error) {
-	b, e := command(ctx, config, "volume", "inspect", name).Output()
+func dockerWorkVolume(ctx context.Context, client runtimeClient, name, transaction string) (string, error) {
+	b, e := client.command(ctx, "volume", "inspect", name).Output()
 	if e != nil {
 		return "", Err
 	}

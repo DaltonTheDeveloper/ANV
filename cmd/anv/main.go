@@ -101,6 +101,7 @@ Commands:
   stage SOURCE NEW_SNAPSHOT FILE [FILE...]     (legacy explicit selection)
   export SNAPSHOT EDITED EXPECTED_DIGEST NEW_PATCH
   guard IMAGE_SHA256 /absolute/program [args...]
+  backend-check IMAGE_SHA256                  (synthetic Linux Docker check)
   work SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...] (legacy)
   owner-init PRIVATE_DIRECTORY
   plan IMAGE_SHA256 MANIFEST_DIGEST KEY_CSV NEW_PLAN /program [args...]
@@ -298,6 +299,15 @@ Use synthetic data until release gates and independent review are satisfied.
 		ctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
 		defer cancel()
 		return guard.Run(ctx, args[1], args[2:], out, os.Stderr)
+	}
+	if len(args) == 2 && args[0] == "backend-check" {
+		ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
+		defer cancel()
+		if e := guard.Check(ctx, args[1]); e != nil {
+			return e
+		}
+		_, e := fmt.Fprintln(out, "Linux Docker offline workspace check passed; no project data or credentials used")
+		return e
 	}
 
 	if len(args) >= 4 && args[0] == "stage" {

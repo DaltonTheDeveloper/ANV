@@ -27,6 +27,12 @@ inert; ANV does not resolve it inside agent containers.
 
 ## Agent work and owner review
 
+On supported Linux Docker, `anv backend-check IMAGE_SHA256` checks the reviewed
+image's offline memory-workspace/freeze/copy/cleanup path using generated public
+text before using a project. It requires preinstalled `/bin/sleep` and `/bin/tar`
+in that image. It takes no key, source directory or snapshot. A missing freezer
+or other runtime requirement refuses; no live-copy/host fallback is enabled.
+
 For migrated projects, use the [copy-only migration and signed projection
 workflow](design/MIGRATION.md): `project-stage` authenticates the owner-private
 policy and refuses known originals/copies; `project-work` requires its distinct

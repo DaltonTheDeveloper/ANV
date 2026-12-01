@@ -94,7 +94,8 @@ fi
 test "$(docker_cmd ps --all --quiet --filter=label=org.anv.run | sort)" = "$transport_before"
 echo 'trusted-multiline-env-injection-refused=true'
 
-ANV_TEST_IMAGE="$image_id" "$GO" test ./internal/guard -run TestRealCancellation -count=1 -v
+ANV_TEST_IMAGE="$image_id" "$GO" test ./internal/guard -run '^(TestRealCancellation|TestRealDockerInspectionAndOwnershipRefusals)$' -count=1 -v
+echo 'docker-real-inspect-field-and-ownership-refusals=true'
 
 # A missing approval cannot authorize a run.
 if "$task_tmp/anv" trusted-run "$task_tmp/owner" "$task_tmp/plan.json" "$task_tmp/missing.sig" < "$task_tmp/key"; then

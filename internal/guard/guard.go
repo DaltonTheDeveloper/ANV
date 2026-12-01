@@ -47,13 +47,12 @@ type image struct {
 }
 
 func command(ctx context.Context, config string, args ...string) *exec.Cmd {
-	a := append([]string{"--config", config, "--host=unix:///var/run/docker.sock"}, args...)
-	c := exec.CommandContext(ctx, dockerPath(), a...)
-	c.Env = []string{"PATH=/usr/local/bin:/usr/bin:/bin"}
-	return c
+	// Historical real-fixture tests use this Docker-only helper. Runtime
+	// transactions construct their client once and retain that exact client.
+	return newDockerClient(config).command(ctx, args...)
 }
-func validate(ctx context.Context, config, id, manifest string) error {
-	info, e := command(ctx, config, "info", "--format={{json .SecurityOptions}}").Output()
+func validateDockerImage(ctx context.Context, client runtimeClient, id, manifest string) error {
+	info, e := client.command(ctx, "info", "--format={{json .SecurityOptions}}").Output()
 	var security []string
 	if e != nil || json.Unmarshal(info, &security) != nil {
 		return Err
@@ -70,7 +69,7 @@ func validate(ctx context.Context, config, id, manifest string) error {
 	if !imageID.MatchString(id) {
 		return Err
 	}
-	b, e := command(ctx, config, "image", "inspect", id).Output()
+	b, e := client.command(ctx, "image", "inspect", id).Output()
 	if e != nil {
 		return Err
 	}
@@ -127,16 +126,22 @@ func run(ctx context.Context, id string, argv []string, secrets []string, manife
 	if runtime.GOOS != "linux" {
 		return Err
 	}
-	args, e := Args(id, argv)
-	if e != nil {
-		return Err
-	}
 	config, e := os.MkdirTemp("", "anv-docker-")
 	if e != nil {
 		return Err
 	}
 	defer os.RemoveAll(config)
-	if e = validate(ctx, config, id, manifest); e != nil {
+	client := newDockerClient(config)
+	// V1 trusted execution has implicit Docker authority. A future client
+	// cannot reinterpret that approval for a different engine or transport.
+	if secrets != nil && client.backendName() != "docker" {
+		return Err
+	}
+	args, e := client.args(id, argv)
+	if e != nil {
+		return Err
+	}
+	if e = client.validate(ctx, id, manifest); e != nil {
 		return Err
 	}
 	if len(secrets) > 0 {
@@ -159,6 +164,7 @@ func run(ctx context.Context, id string, argv []string, secrets []string, manife
 	}
 	transaction := hex.EncodeToString(token)
 	containerName := "anv-" + transaction
+	var cid string
 	index := 0
 	for i, a := range args {
 		if a == id {
@@ -175,20 +181,16 @@ func run(ctx context.Context, id string, argv []string, secrets []string, manife
 	defer func() {
 		cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
-		label, e := command(cleanup, config, "inspect", `--format={{index .Config.Labels "org.anv.run"}}`, containerName).Output()
+		ownedID, e := ownedContainer(cleanup, client, containerName, transaction, cid)
 		if e != nil {
 			result = Err
 			return
 		}
-		if strings.TrimSpace(string(label)) != transaction {
-			result = Err
-			return
-		}
-		if command(cleanup, config, "rm", "--force", containerName).Run() != nil {
+		if client.command(cleanup, "rm", "--force", ownedID).Run() != nil {
 			result = Err
 		}
 	}()
-	create := command(ctx, config, args...)
+	create := client.command(ctx, args...)
 	if len(secrets) > 0 {
 		create.Stdin = strings.NewReader(strings.Join(secrets, "\n") + "\n")
 	}
@@ -196,21 +198,22 @@ func run(ctx context.Context, id string, argv []string, secrets []string, manife
 	if e != nil {
 		return Err
 	}
-	cid := strings.TrimSpace(string(b))
-	if !regexp.MustCompile(`^[0-9a-f]{64}$`).MatchString(cid) {
+	createdID := strings.TrimSpace(string(b))
+	if !regexpContainerID(createdID) {
 		return Err
 	}
+	cid = createdID
 
-	if e = inspect(ctx, config, cid, secrets); e != nil {
+	if e = client.inspect(ctx, cid, secrets, "", ""); e != nil {
 		return Err
 	}
-	c := command(ctx, config, "start", "--attach", cid)
+	c := client.command(ctx, "start", "--attach", cid)
 	c.Stdout = out
 	c.Stderr = stderr
 	if c.Run() != nil {
 		return Err
 	}
-	b, e = command(ctx, config, "inspect", "--format={{.State.ExitCode}}", cid).Output()
+	b, e = client.command(ctx, "inspect", "--format={{.State.ExitCode}}", cid).Output()
 	if e != nil || strings.TrimSpace(string(b)) != "0" {
 		return Err
 	}
@@ -218,14 +221,15 @@ func run(ctx context.Context, id string, argv []string, secrets []string, manife
 }
 
 // inspect verifies the daemon accepted the restrictions before execution.
-func inspect(ctx context.Context, config, id string, secrets []string) error {
-	return inspectProfile(ctx, config, id, secrets, "", "")
-}
-func inspectProfile(ctx context.Context, config, id string, secrets []string, workspaceVolume, workspacePath string) error {
-	b, e := command(ctx, config, "inspect", id).Output()
+func inspectDockerProfile(ctx context.Context, client runtimeClient, id string, secrets []string, workspaceVolume, workspacePath string) error {
+	b, e := client.command(ctx, "inspect", id).Output()
 	if e != nil {
 		return Err
 	}
+	return validateDockerInspection(b, secrets, workspaceVolume, workspacePath)
+}
+
+func validateDockerInspection(b []byte, secrets []string, workspaceVolume, workspacePath string) error {
 	var v []struct {
 		Config struct {
 			User       string
@@ -249,12 +253,12 @@ func inspectProfile(ctx context.Context, config, id string, secrets []string, wo
 				VolumeOptions struct{ NoCopy bool }
 			}
 			Tmpfs           map[string]string
-			Privileged      bool
+			Privileged      *bool
 			ReadonlyRootfs  bool
 			NetworkMode     string
-			PidMode         string
+			PidMode         *string
 			IpcMode         string
-			UTSMode         string
+			UTSMode         *string
 			CgroupnsMode    string
 			CapAdd          []string
 			CapDrop         []string
@@ -262,7 +266,10 @@ func inspectProfile(ctx context.Context, config, id string, secrets []string, wo
 			Binds           []string
 			Devices         []json.RawMessage
 			DeviceRequests  []json.RawMessage
-			PublishAllPorts bool
+			PublishAllPorts *bool
+			Memory          *int64
+			NanoCpus        *int64
+			PidsLimit       *int64
 		}
 	}
 	if json.Unmarshal(b, &v) != nil || len(v) != 1 {
@@ -270,6 +277,9 @@ func inspectProfile(ctx context.Context, config, id string, secrets []string, wo
 	}
 	c := v[0]
 	h := c.HostConfig
+	if h.Privileged == nil || *h.Privileged || h.PublishAllPorts == nil || *h.PublishAllPorts || h.PidMode == nil || *h.PidMode != "" || h.UTSMode == nil || *h.UTSMode != "" || h.Memory == nil || *h.Memory != 268435456 || h.NanoCpus == nil || *h.NanoCpus != 1000000000 || h.PidsLimit == nil || *h.PidsLimit != 64 {
+		return Err
+	}
 	expected := append([]string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"}, secrets...)
 	workdir := "/"
 	if workspaceVolume != "" {
@@ -290,7 +300,7 @@ func inspectProfile(ctx context.Context, config, id string, secrets []string, wo
 	sort.Strings(c.Config.Env)
 	actualJSON, _ := json.Marshal(c.Config.Env)
 	expectedJSON, _ := json.Marshal(expected)
-	if c.Config.User != "65534:65534" || c.Config.WorkingDir != workdir || !bytes.Equal(actualJSON, expectedJSON) || h.Privileged || !h.ReadonlyRootfs || h.NetworkMode != "none" || h.PidMode != "" || h.UTSMode != "" || h.IpcMode != "none" || h.CgroupnsMode != "private" || len(h.CapAdd) != 0 || len(h.CapDrop) != 1 || h.CapDrop[0] != "ALL" || len(h.Binds) != 0 || len(h.Devices) != 0 || len(h.DeviceRequests) != 0 || h.PublishAllPorts {
+	if c.Config.User != "65534:65534" || c.Config.WorkingDir != workdir || !bytes.Equal(actualJSON, expectedJSON) || !h.ReadonlyRootfs || h.NetworkMode != "none" || h.IpcMode != "none" || h.CgroupnsMode != "private" || len(h.CapAdd) != 0 || len(h.CapDrop) != 1 || h.CapDrop[0] != "ALL" || len(h.Binds) != 0 || len(h.Devices) != 0 || len(h.DeviceRequests) != 0 {
 		return Err
 	}
 	found := false
