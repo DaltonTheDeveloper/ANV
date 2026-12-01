@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"strings"
+	"syscall"
 	"time"
 )
 
@@ -42,6 +43,10 @@ func main() {
 			if _, e = os.Stat(p); !os.IsNotExist(e) {
 				os.Exit(5)
 			}
+		}
+		var fs syscall.Statfs_t
+		if syscall.Statfs("/work", &fs) != nil || fs.Type != 0x01021994 || uint64(fs.Blocks)*uint64(fs.Bsize) > 134217728 {
+			os.Exit(14)
 		}
 		if len(os.Args) < 3 {
 			os.Exit(9)
