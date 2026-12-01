@@ -1,6 +1,6 @@
 {
-  "phase": 8,
-  "status": "experimental_workspace_increment_complete",
+  "phase": 9,
+  "status": "cross_platform_contract_in_progress",
   "completed": [
     "foundation",
     "strict parser",
@@ -30,9 +30,12 @@
     "refreshed four-target repeat/cross-host artifacts, binary scans and native Linux smoke at 44f6f90",
     "updated gate/report/handoff separating baseline review, current acceptance and unsupported scope"
   ],
-  "next": "Further product scope: verified agent integrations, terminal and general patch operations; merge/publication remain owner decisions",
+  "next": "Implement native portable filesystem/vault support and matrix; preserve mandatory complete-product contract",
   "blocker_turns": 0,
-  "external_blockers": [],
+  "external_blockers": [
+    "Runner discovery API HTTP403; no self-hosted inventory verified",
+    "Dedicated online agent test authentication not configured"
+  ],
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
@@ -46,5 +49,6 @@
   "local_runtime_limits": [
     "Rootless Docker freezer unavailable: cgroup.freeze missing; no unsafe fallback"
   ],
-  "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md"
+  "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md",
+  "completion_contract": "harness/COMPLETION_CONTRACT.json"
 }

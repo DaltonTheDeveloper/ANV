@@ -1,13 +1,18 @@
 {
   "version": "0.1.0-rc.1",
-  "classification": "READY_EXPERIMENTAL",
-  "release_ready": true,
-  "readiness_scope": "Documented Linux/offline guard, signed trusted execution and selected-text coding workspace for synthetic evaluation only",
+  "classification": "BLOCKED",
+  "release_ready": false,
+  "readiness_scope": "Complete cross-platform ANV product; Linux-only subset cannot satisfy this contract",
   "production_ready": false,
   "publication_authorized": false,
   "merge_authorized": false,
   "broader_host_agent_goal_complete": false,
-  "blockers": [],
+  "blockers": [
+    "Native Windows/macOS/Linux amd64/arm64 plus WSL2 completion gates are not all implemented and natively verified",
+    "Docker/Podman VM/backend equivalence, interactive PTY/full patches and online Codex/Claude gates pending",
+    "Migration, rotation, backup/recovery and portable trusted environment injection pending",
+    "Six-target native-tested artifacts/installers/packages and final independent review pending"
+  ],
   "unresolved_critical_high_findings": 0,
   "verified_profiles": [
     "Hosted Linux real-container offline guard and signed selected-key trusted execution, including baseline/fixed signal regression",
@@ -33,7 +38,7 @@
   ],
   "artifact_source_commit": "44f6f90d4fcf62ec2cc899444c432011e1394550",
   "last_verified_commit": "44f6f90d4fcf62ec2cc899444c432011e1394550",
-  "artifact_current": true,
+  "artifact_current": false,
   "local_artifacts_reproducible": true,
   "cross_host_binary_reproduction": true,
   "hosted_ci_run": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46721407961",
@@ -51,5 +56,8 @@
   "independent_review_scope": "Recorded baseline and reviewer fixes at 281986e; not the new workspace increment",
   "workspace_independent_review_complete": false,
   "artifact_current_scope": "Application/test/build sources unchanged by subsequent report commits; source archive documents the recorded revision",
-  "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md"
+  "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md",
+  "completion_contract": "harness/COMPLETION_CONTRACT.json",
+  "completion_contract_version": 1,
+  "previous_verified_subset": "Linux/offline source 44f6f90; historical evidence 016-017 does not complete cross-platform contract"
 }

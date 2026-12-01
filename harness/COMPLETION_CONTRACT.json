@@ -1,0 +1,1337 @@
+{
+  "schema_version": 1,
+  "objective": "Complete cross-platform ANV product; Linux-only subset cannot satisfy this contract",
+  "required_platforms": [
+    "linux/amd64",
+    "linux/arm64",
+    "darwin/amd64",
+    "darwin/arm64",
+    "windows/amd64",
+    "windows/arm64",
+    "wsl2/amd64",
+    "wsl2/arm64"
+  ],
+  "required_backends": [
+    "docker",
+    "podman"
+  ],
+  "required_profiles": [
+    "codex",
+    "claude",
+    "generic"
+  ],
+  "required_attack_assertions": [
+    "positive-secret-readable-in-control",
+    "direct-read-denied",
+    "printenv-project-secret-absent",
+    "language-api-project-secret-absent",
+    "subprocess-project-secret-absent",
+    "links-and-path-escape-refused",
+    "process-inspection-project-secret-absent",
+    "sandbox-tampering-refused",
+    "unauthorized-secret-execution-refused",
+    "network-positive-control-reachable",
+    "offline-network-denied",
+    "online-policy-escape-denied",
+    "project-secret-network-leak-denied",
+    "cli-signals-cleanup",
+    "signed-expiry-cleanup",
+    "transaction-recovery"
+  ],
+  "evidence_rules": [
+    "Actual native runner OS/architecture and observed commands/exit codes required; cross-builds/mocks/emulation do not count",
+    "Online Codex/Claude require actual authenticated provider interaction with dedicated limited agent credentials; synthetic project secrets only",
+    "Evidence pins source revision, platform, backend/profile versions, image ID, CI run and immutable log digest",
+    "A newer relevant application/security/build change invalidates affected evidence until rerun",
+    "All required gates must pass; missing/blocked/skipped is incomplete; no subset release-ready claim"
+  ],
+  "gates": [
+    {
+      "id": "native:linux/amd64",
+      "kind": "native",
+      "platform": "linux/amd64",
+      "status": "pending",
+      "requirements": [
+        "native OS/architecture assertion; WSL2 also proves actual WSL2 kernel",
+        "actual candidate CLI/core/vault tests including private filesystem/ACL negative controls",
+        "common dotenv import, original migration/retention, rotation, backup, recovery, trusted application environment injection",
+        "no value output; wrong key/tamper/replay/unauthorized injection rejected"
+      ],
+      "prerequisites": [
+        "Native linux/amd64 runner; emulation/cross-build is insufficient"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:linux/amd64:docker",
+      "kind": "isolation",
+      "platform": "linux/amd64",
+      "status": "pending",
+      "requirements": [
+        "actual docker engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:linux/amd64:docker:codex",
+      "kind": "online-agent",
+      "platform": "linux/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on linux/amd64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:linux/amd64:docker:claude",
+      "kind": "online-agent",
+      "platform": "linux/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on linux/amd64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:linux/amd64:docker:generic",
+      "kind": "generic-agent",
+      "platform": "linux/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on linux/amd64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:linux/amd64:podman",
+      "kind": "isolation",
+      "platform": "linux/amd64",
+      "status": "pending",
+      "requirements": [
+        "actual podman engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:linux/amd64:podman:codex",
+      "kind": "online-agent",
+      "platform": "linux/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on linux/amd64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:linux/amd64:podman:claude",
+      "kind": "online-agent",
+      "platform": "linux/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on linux/amd64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:linux/amd64:podman:generic",
+      "kind": "generic-agent",
+      "platform": "linux/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on linux/amd64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "native:linux/arm64",
+      "kind": "native",
+      "platform": "linux/arm64",
+      "status": "pending",
+      "requirements": [
+        "native OS/architecture assertion; WSL2 also proves actual WSL2 kernel",
+        "actual candidate CLI/core/vault tests including private filesystem/ACL negative controls",
+        "common dotenv import, original migration/retention, rotation, backup, recovery, trusted application environment injection",
+        "no value output; wrong key/tamper/replay/unauthorized injection rejected"
+      ],
+      "prerequisites": [
+        "Native linux/arm64 runner; emulation/cross-build is insufficient"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:linux/arm64:docker",
+      "kind": "isolation",
+      "platform": "linux/arm64",
+      "status": "pending",
+      "requirements": [
+        "actual docker engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:linux/arm64:docker:codex",
+      "kind": "online-agent",
+      "platform": "linux/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on linux/arm64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:linux/arm64:docker:claude",
+      "kind": "online-agent",
+      "platform": "linux/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on linux/arm64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:linux/arm64:docker:generic",
+      "kind": "generic-agent",
+      "platform": "linux/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on linux/arm64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:linux/arm64:podman",
+      "kind": "isolation",
+      "platform": "linux/arm64",
+      "status": "pending",
+      "requirements": [
+        "actual podman engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:linux/arm64:podman:codex",
+      "kind": "online-agent",
+      "platform": "linux/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on linux/arm64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:linux/arm64:podman:claude",
+      "kind": "online-agent",
+      "platform": "linux/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on linux/arm64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:linux/arm64:podman:generic",
+      "kind": "generic-agent",
+      "platform": "linux/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on linux/arm64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "native:darwin/amd64",
+      "kind": "native",
+      "platform": "darwin/amd64",
+      "status": "pending",
+      "requirements": [
+        "native OS/architecture assertion; WSL2 also proves actual WSL2 kernel",
+        "actual candidate CLI/core/vault tests including private filesystem/ACL negative controls",
+        "common dotenv import, original migration/retention, rotation, backup, recovery, trusted application environment injection",
+        "no value output; wrong key/tamper/replay/unauthorized injection rejected"
+      ],
+      "prerequisites": [
+        "Native darwin/amd64 runner; emulation/cross-build is insufficient"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:darwin/amd64:docker",
+      "kind": "isolation",
+      "platform": "darwin/amd64",
+      "status": "pending",
+      "requirements": [
+        "actual docker engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:darwin/amd64:docker:codex",
+      "kind": "online-agent",
+      "platform": "darwin/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on darwin/amd64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:darwin/amd64:docker:claude",
+      "kind": "online-agent",
+      "platform": "darwin/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on darwin/amd64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:darwin/amd64:docker:generic",
+      "kind": "generic-agent",
+      "platform": "darwin/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on darwin/amd64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:darwin/amd64:podman",
+      "kind": "isolation",
+      "platform": "darwin/amd64",
+      "status": "pending",
+      "requirements": [
+        "actual podman engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:darwin/amd64:podman:codex",
+      "kind": "online-agent",
+      "platform": "darwin/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on darwin/amd64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:darwin/amd64:podman:claude",
+      "kind": "online-agent",
+      "platform": "darwin/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on darwin/amd64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:darwin/amd64:podman:generic",
+      "kind": "generic-agent",
+      "platform": "darwin/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on darwin/amd64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "native:darwin/arm64",
+      "kind": "native",
+      "platform": "darwin/arm64",
+      "status": "pending",
+      "requirements": [
+        "native OS/architecture assertion; WSL2 also proves actual WSL2 kernel",
+        "actual candidate CLI/core/vault tests including private filesystem/ACL negative controls",
+        "common dotenv import, original migration/retention, rotation, backup, recovery, trusted application environment injection",
+        "no value output; wrong key/tamper/replay/unauthorized injection rejected"
+      ],
+      "prerequisites": [
+        "Native darwin/arm64 runner; emulation/cross-build is insufficient"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:darwin/arm64:docker",
+      "kind": "isolation",
+      "platform": "darwin/arm64",
+      "status": "pending",
+      "requirements": [
+        "actual docker engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:darwin/arm64:docker:codex",
+      "kind": "online-agent",
+      "platform": "darwin/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on darwin/arm64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:darwin/arm64:docker:claude",
+      "kind": "online-agent",
+      "platform": "darwin/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on darwin/arm64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:darwin/arm64:docker:generic",
+      "kind": "generic-agent",
+      "platform": "darwin/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on darwin/arm64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:darwin/arm64:podman",
+      "kind": "isolation",
+      "platform": "darwin/arm64",
+      "status": "pending",
+      "requirements": [
+        "actual podman engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:darwin/arm64:podman:codex",
+      "kind": "online-agent",
+      "platform": "darwin/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on darwin/arm64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:darwin/arm64:podman:claude",
+      "kind": "online-agent",
+      "platform": "darwin/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on darwin/arm64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:darwin/arm64:podman:generic",
+      "kind": "generic-agent",
+      "platform": "darwin/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on darwin/arm64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "native:windows/amd64",
+      "kind": "native",
+      "platform": "windows/amd64",
+      "status": "pending",
+      "requirements": [
+        "native OS/architecture assertion; WSL2 also proves actual WSL2 kernel",
+        "actual candidate CLI/core/vault tests including private filesystem/ACL negative controls",
+        "common dotenv import, original migration/retention, rotation, backup, recovery, trusted application environment injection",
+        "no value output; wrong key/tamper/replay/unauthorized injection rejected"
+      ],
+      "prerequisites": [
+        "Native windows/amd64 runner; emulation/cross-build is insufficient"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:windows/amd64:docker",
+      "kind": "isolation",
+      "platform": "windows/amd64",
+      "status": "pending",
+      "requirements": [
+        "actual docker engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:windows/amd64:docker:codex",
+      "kind": "online-agent",
+      "platform": "windows/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on windows/amd64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:windows/amd64:docker:claude",
+      "kind": "online-agent",
+      "platform": "windows/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on windows/amd64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:windows/amd64:docker:generic",
+      "kind": "generic-agent",
+      "platform": "windows/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on windows/amd64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:windows/amd64:podman",
+      "kind": "isolation",
+      "platform": "windows/amd64",
+      "status": "pending",
+      "requirements": [
+        "actual podman engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:windows/amd64:podman:codex",
+      "kind": "online-agent",
+      "platform": "windows/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on windows/amd64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:windows/amd64:podman:claude",
+      "kind": "online-agent",
+      "platform": "windows/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on windows/amd64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:windows/amd64:podman:generic",
+      "kind": "generic-agent",
+      "platform": "windows/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on windows/amd64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "native:windows/arm64",
+      "kind": "native",
+      "platform": "windows/arm64",
+      "status": "pending",
+      "requirements": [
+        "native OS/architecture assertion; WSL2 also proves actual WSL2 kernel",
+        "actual candidate CLI/core/vault tests including private filesystem/ACL negative controls",
+        "common dotenv import, original migration/retention, rotation, backup, recovery, trusted application environment injection",
+        "no value output; wrong key/tamper/replay/unauthorized injection rejected"
+      ],
+      "prerequisites": [
+        "Native windows/arm64 runner; emulation/cross-build is insufficient"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:windows/arm64:docker",
+      "kind": "isolation",
+      "platform": "windows/arm64",
+      "status": "pending",
+      "requirements": [
+        "actual docker engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:windows/arm64:docker:codex",
+      "kind": "online-agent",
+      "platform": "windows/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on windows/arm64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:windows/arm64:docker:claude",
+      "kind": "online-agent",
+      "platform": "windows/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on windows/arm64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:windows/arm64:docker:generic",
+      "kind": "generic-agent",
+      "platform": "windows/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on windows/arm64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:windows/arm64:podman",
+      "kind": "isolation",
+      "platform": "windows/arm64",
+      "status": "pending",
+      "requirements": [
+        "actual podman engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:windows/arm64:podman:codex",
+      "kind": "online-agent",
+      "platform": "windows/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on windows/arm64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:windows/arm64:podman:claude",
+      "kind": "online-agent",
+      "platform": "windows/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on windows/arm64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:windows/arm64:podman:generic",
+      "kind": "generic-agent",
+      "platform": "windows/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on windows/arm64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "native:wsl2/amd64",
+      "kind": "native",
+      "platform": "wsl2/amd64",
+      "status": "pending",
+      "requirements": [
+        "native OS/architecture assertion; WSL2 also proves actual WSL2 kernel",
+        "actual candidate CLI/core/vault tests including private filesystem/ACL negative controls",
+        "common dotenv import, original migration/retention, rotation, backup, recovery, trusted application environment injection",
+        "no value output; wrong key/tamper/replay/unauthorized injection rejected"
+      ],
+      "prerequisites": [
+        "Native wsl2/amd64 runner; emulation/cross-build is insufficient"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:wsl2/amd64:docker",
+      "kind": "isolation",
+      "platform": "wsl2/amd64",
+      "status": "pending",
+      "requirements": [
+        "actual docker engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:wsl2/amd64:docker:codex",
+      "kind": "online-agent",
+      "platform": "wsl2/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on wsl2/amd64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:wsl2/amd64:docker:claude",
+      "kind": "online-agent",
+      "platform": "wsl2/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on wsl2/amd64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:wsl2/amd64:docker:generic",
+      "kind": "generic-agent",
+      "platform": "wsl2/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on wsl2/amd64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:wsl2/amd64:podman",
+      "kind": "isolation",
+      "platform": "wsl2/amd64",
+      "status": "pending",
+      "requirements": [
+        "actual podman engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:wsl2/amd64:podman:codex",
+      "kind": "online-agent",
+      "platform": "wsl2/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on wsl2/amd64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:wsl2/amd64:podman:claude",
+      "kind": "online-agent",
+      "platform": "wsl2/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on wsl2/amd64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:wsl2/amd64:podman:generic",
+      "kind": "generic-agent",
+      "platform": "wsl2/amd64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on wsl2/amd64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "native:wsl2/arm64",
+      "kind": "native",
+      "platform": "wsl2/arm64",
+      "status": "pending",
+      "requirements": [
+        "native OS/architecture assertion; WSL2 also proves actual WSL2 kernel",
+        "actual candidate CLI/core/vault tests including private filesystem/ACL negative controls",
+        "common dotenv import, original migration/retention, rotation, backup, recovery, trusted application environment injection",
+        "no value output; wrong key/tamper/replay/unauthorized injection rejected"
+      ],
+      "prerequisites": [
+        "Native wsl2/arm64 runner; emulation/cross-build is insufficient"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:wsl2/arm64:docker",
+      "kind": "isolation",
+      "platform": "wsl2/arm64",
+      "status": "pending",
+      "requirements": [
+        "actual docker engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; docker Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:wsl2/arm64:docker:codex",
+      "kind": "online-agent",
+      "platform": "wsl2/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on wsl2/arm64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:wsl2/arm64:docker:claude",
+      "kind": "online-agent",
+      "platform": "wsl2/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on wsl2/arm64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:wsl2/arm64:docker:generic",
+      "kind": "generic-agent",
+      "platform": "wsl2/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified docker isolation on wsl2/arm64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "isolation:wsl2/arm64:podman",
+      "kind": "isolation",
+      "platform": "wsl2/arm64",
+      "status": "pending",
+      "requirements": [
+        "actual podman engine/VM metadata and versions",
+        "all required attack/positive-control assertions",
+        "no host mounts/vault/socket/original env, no inherited project env, read-only root, non-root/no caps, private namespaces, resource limits",
+        "ordinary signals/expiry/abnormal recovery; exact transaction cleanup; fail-closed missing capabilities"
+      ],
+      "prerequisites": [
+        "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:wsl2/arm64:podman:codex",
+      "kind": "online-agent",
+      "platform": "wsl2/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned codex CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on wsl2/arm64",
+        "Dedicated limited codex provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:wsl2/arm64:podman:claude",
+      "kind": "online-agent",
+      "platform": "wsl2/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned claude CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on wsl2/arm64",
+        "Dedicated limited claude provider test authentication/authorized usage; provider connectivity"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "agent:wsl2/arm64:podman:generic",
+      "kind": "generic-agent",
+      "platform": "wsl2/arm64",
+      "status": "pending",
+      "requirements": [
+        "real pinned generic CLI, not mock/substitute, exact image and binary versions",
+        "PTY interaction, subprocess, explicit-network dependency install, create/delete/edit, validated manual-review patch",
+        "separate limited agent authentication, no project credentials or owner stores",
+        "all required attack/positive-control assertions; offline refusal and explicit online policy enforcement"
+      ],
+      "prerequisites": [
+        "Verified podman isolation on wsl2/arm64"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "artifact:linux/amd64",
+      "kind": "artifact",
+      "platform": "linux/amd64",
+      "status": "pending",
+      "requirements": [
+        "source-matched binary natively executed on exact target",
+        "checksums and two clean reproducible builds; independent-host comparison",
+        "native install/uninstall with originals/vault retained; applicable Homebrew/WinGet/Linux package install tests"
+      ],
+      "prerequisites": [],
+      "evidence": null
+    },
+    {
+      "id": "artifact:linux/arm64",
+      "kind": "artifact",
+      "platform": "linux/arm64",
+      "status": "pending",
+      "requirements": [
+        "source-matched binary natively executed on exact target",
+        "checksums and two clean reproducible builds; independent-host comparison",
+        "native install/uninstall with originals/vault retained; applicable Homebrew/WinGet/Linux package install tests"
+      ],
+      "prerequisites": [],
+      "evidence": null
+    },
+    {
+      "id": "artifact:darwin/amd64",
+      "kind": "artifact",
+      "platform": "darwin/amd64",
+      "status": "pending",
+      "requirements": [
+        "source-matched binary natively executed on exact target",
+        "checksums and two clean reproducible builds; independent-host comparison",
+        "native install/uninstall with originals/vault retained; applicable Homebrew/WinGet/Linux package install tests"
+      ],
+      "prerequisites": [],
+      "evidence": null
+    },
+    {
+      "id": "artifact:darwin/arm64",
+      "kind": "artifact",
+      "platform": "darwin/arm64",
+      "status": "pending",
+      "requirements": [
+        "source-matched binary natively executed on exact target",
+        "checksums and two clean reproducible builds; independent-host comparison",
+        "native install/uninstall with originals/vault retained; applicable Homebrew/WinGet/Linux package install tests"
+      ],
+      "prerequisites": [],
+      "evidence": null
+    },
+    {
+      "id": "artifact:windows/amd64",
+      "kind": "artifact",
+      "platform": "windows/amd64",
+      "status": "pending",
+      "requirements": [
+        "source-matched binary natively executed on exact target",
+        "checksums and two clean reproducible builds; independent-host comparison",
+        "native install/uninstall with originals/vault retained; applicable Homebrew/WinGet/Linux package install tests"
+      ],
+      "prerequisites": [],
+      "evidence": null
+    },
+    {
+      "id": "artifact:windows/arm64",
+      "kind": "artifact",
+      "platform": "windows/arm64",
+      "status": "pending",
+      "requirements": [
+        "source-matched binary natively executed on exact target",
+        "checksums and two clean reproducible builds; independent-host comparison",
+        "native install/uninstall with originals/vault retained; applicable Homebrew/WinGet/Linux package install tests"
+      ],
+      "prerequisites": [],
+      "evidence": null
+    },
+    {
+      "id": "review:final",
+      "kind": "review",
+      "platform": "all",
+      "status": "pending",
+      "requirements": [
+        "independent final-code security review",
+        "all critical/high findings remediated and reverified; scope exact final source"
+      ],
+      "prerequisites": [],
+      "evidence": null
+    },
+    {
+      "id": "docs:product",
+      "kind": "documentation",
+      "platform": "all",
+      "status": "pending",
+      "requirements": [
+        "MIT; no telemetry/accounts/cloud runtime dependency/credential proxy",
+        "quickstart, demos, public spec, security docs, complete compatibility matrix, packaging",
+        "exact remaining limitations and runnable verification instructions; no false native or online claims"
+      ],
+      "prerequisites": [],
+      "evidence": null
+    }
+  ]
+}

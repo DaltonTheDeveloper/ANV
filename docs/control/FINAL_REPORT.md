@@ -1,3 +1,14 @@
+# Full product completion is BLOCKED
+
+The owner expanded the mandatory goal beyond the completed Linux/offline milestone.
+RELEASE_GATE.json is now BLOCKED for the full Windows/macOS/Linux amd64+arm64 and
+WSL2, Docker/Podman, real online Codex/Claude and generic-agent product contract.
+Read harness/COMPLETION_CONTRACT.json and docs/COMPLETION.md. Earlier subset
+readiness below is historical; it does not complete or narrow the new goal.
+No merge/publication is authorized. Branch and PR #2 remain unchanged.
+
+## Historical milestone report
+
 # ANV offline workspace candidate report
 
 **READY_EXPERIMENTAL for the documented Linux/offline subset and synthetic
