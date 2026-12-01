@@ -12,6 +12,7 @@ import pathlib
 import platform
 import subprocess
 import tempfile
+import shutil
 
 
 def main():
@@ -40,7 +41,7 @@ def main():
     output = pathlib.Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     records = []
-    native_env = dict(os.environ, GOOS=system, GOARCH=expected_arch, GOFLAGS='', GOENV='off', GOWORK='off', GOTOOLCHAIN='local')
+    native_env = dict(os.environ, GOOS=system, GOARCH=expected_arch, GOFLAGS='', GOENV='off', GOWORK='off', GOTOOLCHAIN='local', CGO_ENABLED='1' if system == 'darwin' else '0')
     def command(argv, stdin=None, expected=0):
         p = subprocess.run(list(map(str, argv)), input=stdin, capture_output=True, env=native_env)
         # Key bytes remain only on stdin and are never included in records.
@@ -52,8 +53,18 @@ def main():
     assert command(['go', 'env', 'GOHOSTOS', 'GOHOSTARCH', 'GOOS', 'GOARCH']).decode().split() == [system, expected_arch, system, expected_arch], 'Go toolchain/target is not native'
     command(['go', 'test', '-v', './...'])
     command(['go', 'vet', './...'])
-    binary = output / ('anv.exe' if system == 'windows' else 'anv')
-    command(['go', 'build', '-trimpath', '-o', binary, './cmd/anv'])
+    with tempfile.TemporaryDirectory(prefix='anv-native-clean-builds-') as build_temp:
+        for index in ['a', 'b']:
+            # Separate empty build caches, not a second copy of a cached binary.
+            native_env['GOCACHE'] = str(pathlib.Path(build_temp) / ('cache-' + index))
+            command(['bash', 'scripts/build-release.sh', output / ('build-' + index)])
+        del native_env['GOCACHE']
+    for first in (output / 'build-a').iterdir():
+        assert first.read_bytes() == (output / 'build-b' / first.name).read_bytes(), 'native builds differ: '+first.name
+    suffix = '.exe' if system == 'windows' else ''
+    binary = output / ('anv' + suffix)
+    shutil.copyfile(output / 'build-a' / f'anv-{system}-{expected_arch}{suffix}', binary)
+    binary.chmod(0o755)
     machine_bytes = binary.read_bytes()
     if system == 'windows':
         pe = int.from_bytes(machine_bytes[0x3c:0x40], 'little')
@@ -105,6 +116,7 @@ def main():
               'runner_observations': {'system': system, 'architecture': arch, 'kernel': platform.release(), 'execution_method': 'native', 'translated': translated},
               'source_commit': command(['git', 'rev-parse', 'HEAD']).decode().strip(),
               'candidate_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(),
+              'two_clean_native_builds_identical': True,
               'commands': records}
     (output / 'native-core.json').write_text(json.dumps(result, indent=2))
     print(f'Native {args.target} CLI/core smoke PASS; full completion gates remain pending')

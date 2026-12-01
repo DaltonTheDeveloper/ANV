@@ -34,5 +34,12 @@ recursive rollback deletes user material. `refs` repairs the public output safel
 Underlying file/directory durability limits are in NATIVE_STORAGE.md. These tests
 do not claim exhaustive power-loss recovery or a fresh independent final audit.
 
+V1 records still decode with exact original semantics. Conversion to a new V2
+generation additionally requires portable V2 names/count/value limits. A legacy
+case-distinct A/a document or one exceeding V2 limits can be read/backed up but
+rotation/recovery refuses before creating a destination; it never silently drops
+or renames values. Resolve such names in separately reviewed owner input rather
+than claiming every historical V1 document is convertible.
+
 Safe migration of raw originals outside agent access and portable trusted-app
 environment injection are still separate mandatory unfinished requirements.

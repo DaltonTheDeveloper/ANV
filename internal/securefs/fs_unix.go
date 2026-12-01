@@ -4,6 +4,7 @@ package securefs
 
 import (
 	"os"
+	"path/filepath"
 	"syscall"
 )
 
@@ -56,7 +57,15 @@ func MkdirPrivate(name string) error {
 	if !PrivateRoot(r) {
 		return Err
 	}
-	return nil
+	if SyncDirectory(r) != nil {
+		return Err
+	}
+	parent, e := os.OpenRoot(filepath.Dir(name))
+	if e != nil {
+		return Err
+	}
+	defer parent.Close()
+	return SyncDirectory(parent)
 }
 
 func SyncDirectory(r *os.Root) error {

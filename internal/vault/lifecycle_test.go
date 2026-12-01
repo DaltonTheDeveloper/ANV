@@ -112,3 +112,45 @@ func TestLifecycleWrongKeyAndNoOpRotationRefused(t *testing.T) {
 		}
 	}
 }
+
+func TestLegacyRotationCompatibilityIsExplicit(t *testing.T) {
+	for _, input := range []string{"A=synthetic  \n", "A=one\na=two\n"} {
+		r := root(t)
+		key := bytes.Repeat([]byte{29}, 32)
+		next := bytes.Repeat([]byte{30}, 32)
+		b, e := seal(key, []byte(input))
+		if e != nil {
+			t.Fatal(e)
+		}
+		if e = privateWrite(r, "vault.bin", b); e != nil {
+			t.Fatal(e)
+		}
+		dest := filepath.Join(t.TempDir(), "generation")
+		_, e = Generation(r, key, next, dest, false)
+		if strings.Contains(input, "a=") {
+			if e == nil {
+				t.Fatal("case-colliding legacy names silently converted")
+			}
+			if _, e = os.Stat(dest); !os.IsNotExist(e) {
+				t.Fatal("rejected conversion created destination")
+			}
+			continue
+		}
+		if e != nil {
+			t.Fatal(e)
+		}
+		x, e := PrivateRoot(dest)
+		if e != nil {
+			t.Fatal(e)
+		}
+		data, e := read(x, "vault.bin")
+		if e != nil {
+			t.Fatal(e)
+		}
+		m, e := document(next, data)
+		x.Close()
+		if e != nil || m["A"] != "synthetic  " {
+			t.Fatal("legacy trailing bytes changed during rotation")
+		}
+	}
+}
