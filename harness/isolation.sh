@@ -73,6 +73,27 @@ if "$task_tmp/anv" trusted-run "$task_tmp/owner" "$task_tmp/plan.json" "$task_tm
 fi
 echo 'trusted-replay-refused=true'
 
+# A multiline value must not become extra --env-file records. A harmless
+# program would succeed regardless of env, so an unsafe transport succeeds here.
+mkdir -m 700 "$task_tmp/multiline-owner"
+cat > "$task_tmp/multiline.env" <<'SYNTHETIC_MULTILINE'
+API_KEY="synthetic-selected
+OTHER=synthetic-injected"
+SYNTHETIC_MULTILINE
+"$task_tmp/anv" import "$task_tmp/multiline.env" "$task_tmp/multiline-owner" "$task_tmp/multiline.anv" < "$task_tmp/key"
+"$task_tmp/anv" owner-init "$task_tmp/multiline-owner"
+transport_digest=$("$task_tmp/anv" plan "$trusted_id" "$manifest_digest" API_KEY "$task_tmp/transport.json" /probe namespaces)
+"$task_tmp/anv" approve "$task_tmp/owner" "$task_tmp/transport.json" "$transport_digest" "$task_tmp/transport-control.sig"
+"$task_tmp/anv" trusted-run "$task_tmp/owner" "$task_tmp/transport.json" "$task_tmp/transport-control.sig" < "$task_tmp/key" > "$task_tmp/transport-control.out"
+test "$(cat "$task_tmp/transport-control.out")" = 'trusted run completed'
+"$task_tmp/anv" approve "$task_tmp/multiline-owner" "$task_tmp/transport.json" "$transport_digest" "$task_tmp/transport-negative.sig"
+transport_before=$(docker_cmd ps --all --quiet --filter=label=org.anv.run | sort)
+if "$task_tmp/anv" trusted-run "$task_tmp/multiline-owner" "$task_tmp/transport.json" "$task_tmp/transport-negative.sig" < "$task_tmp/key"; then
+ echo 'FAIL: multiline value crossed line-oriented environment transport' >&2;exit 1
+fi
+test "$(docker_cmd ps --all --quiet --filter=label=org.anv.run | sort)" = "$transport_before"
+echo 'trusted-multiline-env-injection-refused=true'
+
 ANV_TEST_IMAGE="$image_id" "$GO" test ./internal/guard -run TestRealCancellation -count=1 -v
 
 # A missing approval cannot authorize a run.

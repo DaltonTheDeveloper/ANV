@@ -2,10 +2,12 @@ package vault
 
 import (
 	"bytes"
+	"fmt"
 	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 )
 
@@ -105,5 +107,64 @@ func TestKey(t *testing.T) {
 		if _, e := Key(bytes.NewReader(make([]byte, n))); e == nil {
 			t.Fatal("bad key accepted")
 		}
+	}
+}
+
+func TestV2CommonImportAndLegacyValues(t *testing.T) {
+	k := bytes.Repeat([]byte{17}, 32)
+	r := root(t)
+	refs, e := Import(r, k, []byte("export API_KEY=\"synthetic\\nsecond\" # comment\r\nOTHER='literal $HOME'\r\n"))
+	if e != nil || refs != "API_KEY=anv://API_KEY\nOTHER=anv://OTHER\n" {
+		t.Fatal("common import failed")
+	}
+	b, e := read(r, "vault.bin")
+	if e != nil || !bytes.HasPrefix(b, []byte(documentHeader)) {
+		t.Fatal("not a versioned document")
+	}
+	m, e := document(k, b)
+	if e != nil || m["API_KEY"] != "synthetic\nsecond" || m["OTHER"] != "literal $HOME" {
+		t.Fatal("value interpretation changed")
+	}
+	for i := range b {
+		bad := bytes.Clone(b)
+		bad[i] ^= 1
+		if _, e := document(k, bad); e == nil {
+			t.Fatal("V2 tamper accepted")
+		}
+	}
+	legacy, e := seal(k, []byte("API_KEY=synthetic  \n"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	m, e = document(k, legacy)
+	if e != nil || m["API_KEY"] != "synthetic  " {
+		t.Fatal("legacy secret silently changed")
+	}
+}
+
+func TestV2RefusesAmbiguousDocuments(t *testing.T) {
+	k := bytes.Repeat([]byte{18}, 32)
+	for _, input := range []string{`{"A":"first","A":"second"}`, `{"A":"one","a":"two"}`, `{"A":null}`, ` {"A":"value"}`, `{"A":"value"} `} {
+		b, e := sealFormat(k, []byte(input), documentHeader)
+		if e != nil {
+			t.Fatal(e)
+		}
+		if _, e = document(k, b); e == nil {
+			t.Fatal("ambiguous encrypted document accepted")
+		}
+	}
+}
+
+func TestV2EncodedSizeCheckedBeforeCreate(t *testing.T) {
+	r := root(t)
+	var input strings.Builder
+	for i := 0; i < 2000; i++ {
+		input.WriteString(fmt.Sprintf("KEY_%d=%s\n", i, strings.Repeat("<", 100)))
+	}
+	if _, e := Import(r, bytes.Repeat([]byte{19}, 32), []byte(input.String())); e == nil {
+		t.Fatal("oversized encoded document imported")
+	}
+	if _, e := r.Stat("vault.bin"); !os.IsNotExist(e) {
+		t.Fatal("rejected import created a vault")
 	}
 }

@@ -105,3 +105,40 @@ func TestConcurrentApprovalAndFailedRunConsumption(t *testing.T) {
 		t.Fatal("failed run approval remained usable")
 	}
 }
+
+func TestLegacyVaultNamesAndUsePreserveValue(t *testing.T) {
+	r := root(t)
+	key := bytes.Repeat([]byte{21}, 32)
+	legacy, e := seal(key, []byte("API_KEY=synthetic  \n"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e = privateWrite(r, "vault.bin", legacy); e != nil {
+		t.Fatal(e)
+	}
+	if names, e := Names(r, key); e != nil || len(names) != 1 || names[0] != "API_KEY" {
+		t.Fatal("legacy names failed")
+	}
+	if e = InitOwner(r); e != nil {
+		t.Fatal(e)
+	}
+	p := approval.Plan{Version: 1, Image: "sha256:" + strings.Repeat("a", 64), Argv: []string{"/probe"}, Keys: []string{"API_KEY"}, Manifest: strings.Repeat("b", 64), Network: "none", Expires: time.Now().Add(time.Minute).Unix(), Nonce: strings.Repeat("e", 64)}
+	data, _ := json.Marshal(p)
+	h := sha256.Sum256(data)
+	sig, e := SignPlan(r, data, hex.EncodeToString(h[:]))
+	if e != nil {
+		t.Fatal(e)
+	}
+	v, e := Authorize(r, data, sig)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e = Use(r, key, v, func(selected map[string]string) error {
+		if selected["API_KEY"] != "synthetic  " {
+			t.Fatal("legacy value silently changed")
+		}
+		return nil
+	}); e != nil {
+		t.Fatal(e)
+	}
+}

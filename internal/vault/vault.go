@@ -10,6 +10,7 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"github.com/DaltonTheDeveloper/ANV/internal/approval"
 	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
@@ -23,6 +24,7 @@ import (
 )
 
 const header = "ANV-VAULT-1\n"
+const documentHeader = "ANV-VAULT-2\n"
 
 var Err = errors.New("vault operation refused")
 
@@ -46,6 +48,9 @@ func aead(key []byte) (cipher.AEAD, error) {
 	return cipher.NewGCM(b)
 }
 func seal(key, plain []byte) ([]byte, error) {
+	return sealFormat(key, plain, header)
+}
+func sealFormat(key, plain []byte, format string) ([]byte, error) {
 	a, e := aead(key)
 	if e != nil {
 		return nil, Err
@@ -54,20 +59,44 @@ func seal(key, plain []byte) ([]byte, error) {
 	if _, e = rand.Read(n); e != nil {
 		return nil, Err
 	}
-	out := append([]byte(header), n...)
-	return a.Seal(out, n, plain, []byte(header)), nil
+	out := append([]byte(format), n...)
+	return a.Seal(out, n, plain, []byte(format)), nil
 }
 func open(key, data []byte) ([]byte, error) {
 	a, e := aead(key)
-	if e != nil || len(data) < len(header)+a.NonceSize()+a.Overhead() || !bytes.HasPrefix(data, []byte(header)) {
+	format := header
+	if bytes.HasPrefix(data, []byte(documentHeader)) {
+		format = documentHeader
+	}
+	if e != nil || len(data) < len(format)+a.NonceSize()+a.Overhead() || !bytes.HasPrefix(data, []byte(format)) {
 		return nil, Err
 	}
-	n := data[len(header) : len(header)+a.NonceSize()]
-	p, e := a.Open(nil, n, data[len(header)+a.NonceSize():], []byte(header))
+	n := data[len(format) : len(format)+a.NonceSize()]
+	p, e := a.Open(nil, n, data[len(format)+a.NonceSize():], []byte(format))
 	if e != nil {
 		return nil, Err
 	}
 	return p, nil
+}
+
+func document(key, encrypted []byte) (map[string]string, error) {
+	p, e := open(key, encrypted)
+	if e != nil {
+		return nil, Err
+	}
+	defer clear(p)
+	if bytes.HasPrefix(encrypted, []byte(header)) {
+		return dotenv.ParseLegacy(bytes.NewReader(p))
+	}
+	var m map[string]string
+	if json.Unmarshal(p, &m) != nil || dotenv.Validate(m) != nil {
+		return nil, Err
+	}
+	canonical, e := json.Marshal(m)
+	if e != nil || !bytes.Equal(canonical, p) {
+		return nil, Err
+	}
+	return m, nil
 }
 
 // PrivateRoot pins an existing owner-private directory. Creation is explicit:
@@ -111,7 +140,12 @@ func Import(r *os.Root, key, plain []byte) (string, error) {
 	if e != nil {
 		return "", Err
 	}
-	enc, e := seal(key, plain)
+	canonical, e := json.Marshal(m)
+	if e != nil || len(canonical) > 1048576 {
+		return "", Err
+	}
+	defer clear(canonical)
+	enc, e := sealFormat(key, canonical, documentHeader)
 	if e != nil {
 		return "", Err
 	}
@@ -140,12 +174,7 @@ func Names(r *os.Root, key []byte) ([]string, error) {
 	if e != nil {
 		return nil, Err
 	}
-	p, e := open(key, b)
-	if e != nil {
-		return nil, Err
-	}
-	defer clear(p)
-	m, e := dotenv.Parse(bytes.NewReader(p))
+	m, e := document(key, b)
 	if e != nil {
 		return nil, Err
 	}
@@ -205,12 +234,7 @@ func Use(r *os.Root, key []byte, v approval.Verified, run func(map[string]string
 	if e != nil {
 		return Err
 	}
-	p, e := open(key, b)
-	if e != nil {
-		return Err
-	}
-	defer clear(p)
-	m, e := dotenv.Parse(bytes.NewReader(p))
+	m, e := document(key, b)
 	if e != nil {
 		return Err
 	}

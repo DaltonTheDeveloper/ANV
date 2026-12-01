@@ -1,4 +1,4 @@
-// Package dotenv implements ANV's deliberately narrow, non-interpolating format.
+// Package dotenv parses literal environment documents without evaluation.
 package dotenv
 
 import (
@@ -13,10 +13,11 @@ import (
 
 var name = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`)
 
-// Parse accepts NAME=value records, blank lines and full-line comments. Values
-// are literal UTF-8 bytes. Shell syntax, quotes and escapes are unsupported.
+// ParseLegacy preserves the V1 vault's exact original literal semantics. It is
+// deliberately not used for new imports: changing a stored value's whitespace
+// interpretation during an upgrade would silently change owner credentials.
 // Errors intentionally omit input text, including names and values.
-func Parse(r io.Reader) (map[string]string, error) {
+func ParseLegacy(r io.Reader) (map[string]string, error) {
 	out := map[string]string{}
 	s := bufio.NewScanner(io.LimitReader(r, 1048577))
 	s.Buffer(make([]byte, 4096), 65536)
