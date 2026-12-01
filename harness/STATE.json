@@ -1,6 +1,6 @@
 {
   "phase": 11,
-  "status": "review_fixes_and_source_packaging_native_rerun_pending",
+  "status": "reviewed_migration_and_canonical_six_native_candidate_verified",
   "completed": [
     "foundation",
     "strict parser",
@@ -42,9 +42,10 @@
     "actual six-native migration/archive lifecycle/signed projection and real Linux Docker migrated edit/test/patch pass at c09cc9d; actual Linux cross-filesystem/kernel write-failure test passes",
     "Scoped independent Linux correctness review confirmed/fixed mixed-state archive retention, canonical signing key and named-directory publication consistency; evidence026",
     "Current-key exact-copy and key-file source geometry refusals independently verified on Linux; evidence027; native rerun pending",
-    "Source packaging normalized directly from committed blobs; real Git fixture/EOL/binary/mode/tamper controls pass; cross-native assembly rerun pending"
+    "Source packaging normalized directly from committed blobs; real Git fixture/EOL/binary/mode/tamper controls pass; cross-native assembly rerun pending",
+    "feabfd6: six actual native corrected/key-hardened candidate jobs and exact-Git canonical source assembly pass twice; Linux cross-filesystem and real Docker regressions pass; all six CI binary checksums match across independent native hosts"
   ],
-  "next": "Verify new exact committed-candidate six-native/source assembly and real Docker regressions; continue migration rebind/multiple-original/fault cases, common native/VM backends, native injection, PTY/full patches/online and packages",
+  "next": "Common Docker/Podman native/VM backend with exact capability/setup/recovery; portable native trusted-app injection; migration rebind/multiple-original/fault matrix; PTY/full text operations/dependencies/network/real online auth profiles; full WSL2/native matrix/packages/final review",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
@@ -54,7 +55,7 @@
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
-  "last_verified_commit": "c09cc9d8d1ea6003c68f2ce1592246f65bed4593",
+  "last_verified_commit": "feabfd6f3e312cc8b012120069af6b59b9140082",
   "review_target_commit": "f4542198e886093b43ce01d9cf1a335d07621648",
   "review_target_application_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
   "handoff_document": "HANDOFF.md",
@@ -66,7 +67,7 @@
   ],
   "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md",
   "completion_contract": "harness/COMPLETION_CONTRACT.json",
-  "native_core_evidence": "harness/evidence/023-six-native-reproducible-candidates.json",
+  "native_core_evidence": "harness/evidence/029-reviewed-six-native-candidates.json",
   "early_review": "harness/evidence/018-early-cross-platform-review.md",
   "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md",
   "goal_status": "active",

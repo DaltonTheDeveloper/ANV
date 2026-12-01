@@ -3,8 +3,8 @@
 | Area | Implemented/observed | Mandatory remaining work |
 | --- | --- | --- |
 | Contract/review | 80 full-product cells; early independent review findings fixed | Full matrix and final-code independent review |
-| Native core | Actual six Windows/macOS/Linux targets, native private storage, key files/common dotenv | WSL2, secure migration and portable trusted injection |
-| Lifecycle | Backup/rotation/recovery/fresh authority/inert refs; six-native tests | Raw-original migration/archive integration, exhaustive failure matrix |
+| Native core | Actual six Windows/macOS/Linux targets, native private storage, key files/common dotenv | WSL2, full migration fault/rebind/multiple-original cases and portable trusted injection |
+| Lifecycle | Backup/rotation/recovery/fresh authority/inert refs; six-native tests | Raw-original integration implemented and native-tested; exhaustive fault/rebind/multiple-original matrix pending |
 | Runtime | Original Docker Linux offline guard/workspace and signed trusted run pass | Common backend interface, Podman native/VM, all native backend equivalence/setup/recovery |
 | Coding sessions | Streamed existing-text offline edit/test/patch | PTY/subprocess/dependencies/new/deleted files, explicit online policy, separate auth, real Codex/Claude/generic |
 | Artifacts | Six actual native-tested reproducible candidates; two caches and independent-host equality; native installers/uninstallers | Homebrew/WinGet/Linux packages, full required test scope and final release-ready artifacts |
