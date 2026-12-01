@@ -14,7 +14,7 @@ printf 'package greeting\nimport "testing"\nfunc TestGreeting(t *testing.T) { if
 review_digest=$("$workspace_demo/anv" stage "$workspace_demo/source" "$workspace_demo/snapshot" go.mod greeting.go greeting_test.go)
 cat <<'CODING_INPUT' | "$workspace_demo/anv" work "$workspace_demo/snapshot" "$review_digest" "$1" "$workspace_demo/review.patch" /bin/sh -s
 sed -i 's/"before"/"after"/' greeting.go
-CGO_ENABLED=0 GOMAXPROCS=1 /opt/go/bin/go test -p=1 ./...
+CGO_ENABLED=0 GOMAXPROCS=1 GOMEMLIMIT=96MiB GOGC=25 /opt/go/bin/go test -p=1 ./...
 CODING_INPUT
 grep -q '"before"' "$workspace_demo/source/greeting.go"
 echo "Originals unchanged. Review $workspace_demo/review.patch and apply manually if approved."

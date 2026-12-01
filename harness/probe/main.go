@@ -196,7 +196,9 @@ func main() {
 
 func runWorkspaceTests() error {
 	c := exec.Command("/opt/go/bin/go", "test", "-p=1", "./...")
-	c.Env = append(os.Environ(), "CGO_ENABLED=0", "GOMAXPROCS=1")
+	// Keep the public cold-cache compiler fixture within the existing sandbox
+	// budget; do not enlarge resource limits to make an acceptance test pass.
+	c.Env = append(os.Environ(), "CGO_ENABLED=0", "GOMAXPROCS=1", "GOMEMLIMIT=96MiB", "GOGC=25")
 	c.Stdout = os.Stdout
 	c.Stderr = os.Stderr
 	return c.Run()
