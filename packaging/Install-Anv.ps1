@@ -25,7 +25,7 @@ if ((Test-Path -LiteralPath $binary) -or (Test-Path -LiteralPath $receipt)) { th
 $stage = Join-Path $Prefix ('.anv-install.'+[Guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($stage) | Out-Null
 $ownerSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-& "$env:SystemRoot\System32\icacls.exe" $stage '/inheritance:r' '/grant:r' "*$($ownerSid):(OI)(CI)F" '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' | Out-Null
+& (Join-Path ([Environment]::SystemDirectory) 'icacls.exe') $stage '/inheritance:r' '/grant:r' "*$($ownerSid):(OI)(CI)F" '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'Private installation staging failed' }
 $stagedBinary = Join-Path $stage 'payload.tmp'
 $stagedReceipt = Join-Path $stage 'receipt.tmp'

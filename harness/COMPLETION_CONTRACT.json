@@ -61,7 +61,11 @@
       "prerequisites": [
         "Native linux/amd64 runner; emulation/cross-build is insufficient"
       ],
-      "evidence": null
+      "evidence": null,
+      "partial_progress": {
+        "coverage": "core/private storage/common dotenv/lifecycle/key files/installers verified through c01348d; migration/injection/full native gate pending",
+        "evidence": "harness/evidence/023-six-native-reproducible-candidates.json"
+      }
     },
     {
       "id": "isolation:linux/amd64:docker",
@@ -223,7 +227,11 @@
       "prerequisites": [
         "Native linux/arm64 runner; emulation/cross-build is insufficient"
       ],
-      "evidence": null
+      "evidence": null,
+      "partial_progress": {
+        "coverage": "core/private storage/common dotenv/lifecycle/key files/installers verified through c01348d; migration/injection/full native gate pending",
+        "evidence": "harness/evidence/023-six-native-reproducible-candidates.json"
+      }
     },
     {
       "id": "isolation:linux/arm64:docker",
@@ -385,7 +393,11 @@
       "prerequisites": [
         "Native darwin/amd64 runner; emulation/cross-build is insufficient"
       ],
-      "evidence": null
+      "evidence": null,
+      "partial_progress": {
+        "coverage": "core/private storage/common dotenv/lifecycle/key files/installers verified through c01348d; migration/injection/full native gate pending",
+        "evidence": "harness/evidence/023-six-native-reproducible-candidates.json"
+      }
     },
     {
       "id": "isolation:darwin/amd64:docker",
@@ -547,7 +559,11 @@
       "prerequisites": [
         "Native darwin/arm64 runner; emulation/cross-build is insufficient"
       ],
-      "evidence": null
+      "evidence": null,
+      "partial_progress": {
+        "coverage": "core/private storage/common dotenv/lifecycle/key files/installers verified through c01348d; migration/injection/full native gate pending",
+        "evidence": "harness/evidence/023-six-native-reproducible-candidates.json"
+      }
     },
     {
       "id": "isolation:darwin/arm64:docker",
@@ -709,7 +725,11 @@
       "prerequisites": [
         "Native windows/amd64 runner; emulation/cross-build is insufficient"
       ],
-      "evidence": null
+      "evidence": null,
+      "partial_progress": {
+        "coverage": "core/private storage/common dotenv/lifecycle/key files/installers verified through c01348d; migration/injection/full native gate pending",
+        "evidence": "harness/evidence/023-six-native-reproducible-candidates.json"
+      }
     },
     {
       "id": "isolation:windows/amd64:docker",
@@ -871,7 +891,11 @@
       "prerequisites": [
         "Native windows/arm64 runner; emulation/cross-build is insufficient"
       ],
-      "evidence": null
+      "evidence": null,
+      "partial_progress": {
+        "coverage": "core/private storage/common dotenv/lifecycle/key files/installers verified through c01348d; migration/injection/full native gate pending",
+        "evidence": "harness/evidence/023-six-native-reproducible-candidates.json"
+      }
     },
     {
       "id": "isolation:windows/arm64:docker",

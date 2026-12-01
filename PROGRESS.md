@@ -1,29 +1,38 @@
-# ANV current progress
+# Full cross-platform ANV progress
 
-**Offline coding/edit/test/patch workflow implemented and accepted on real hosted
-Linux. READY_EXPERIMENTAL for documented synthetic evaluation only.**
+Full objective ACTIVE and BLOCKED for release; do not stop or redefine it as a
+Linux subset. All 80 required completion cells still need their full evidence.
+Native/core partial progress is recorded separately from gate completion.
 
-- `anv work` uses reviewed selected text, streamed tool input/output, private
-  bounded memory and frozen validated patch capture. Host originals stay intact.
-- Real Go test fails before editing and passes after editing. Patches apply;
-  unsafe output and cancellation leave no patch. A real shell/Go demo passes.
-- Existing guard, signed trusted execution, replay/expiry and signal regressions
-  pass. The secret-bearing profile still has no writable source or mounts.
-- Application/artifact source: `44f6f90d4fcf62ec2cc899444c432011e1394550`.
-  Hosted run 46721407961 passes Linux/macOS core/scans and real Linux isolation.
-- Two local four-target builds match each other and downloaded CI binaries.
-  ZIP/internal checksums, all binary scans and native Linux candidate smoke pass.
-- Evidence 016–017 and docs/control/FINAL_REPORT.md record current results.
-  Independent review 013–014 is complete for its earlier baseline, not the new code.
+Through application source c01348d, actual six-native runs on Windows/macOS/Linux
+amd64+arm64 pass private storage, common dotenv/V1+V2, key files, encrypted backup,
+fresh-authority rotation/recovery and install/uninstall/tamper controls. Two clean
+cache builds per target match. Downloaded candidates from independent native
+hosts match byte for byte on all six targets; service ZIP/internal checksums
+verify. Evidence023 records immutable runs/artifacts/hashes. This is not WSL2,
+backend/VM/online, package-manager or full-native completion.
 
-Local rootless Docker lacks freezing; it refuses before source intake. The first
-hosted tmpfs archive export failed and was fixed using a validated Docker-managed
-memory volume. Both failures and their resolution are recorded in evidence 015–016.
+Early review018, lifecycle review022 and installer review024 preserve exact scope.
+Metadata-gate bypasses, Unix new-directory parent sync and installer publication
+integrity were fixed and independently retested. Native six install tests pass;
+no future-code/final-product certification is claimed. New key files are explicit
+owner-private outputs, not argv values, and never enter work/agent commands.
+See docs/OWNER_QUICKSTART.md and packaging/README.md.
 
-The broader host-agent goal remains incomplete. Online named agents, macOS guard,
-general file operations, pseudo-TTY interaction and recovery remain unsupported.
-The demo uses offline programs, not a live language model. Read HANDOFF.md for
-continuation and historical access/tool/policy-notice context.
+Next: implement secure migration plus mandatory original/private-root projection
+exclusions using the reviewed design in docs/design/MIGRATION_NATIVE_PROPOSAL.md;
+implement the common backend interface and actual Podman native/VM support without
+weakening Docker; portable trusted-app approval/injection with real enforcement;
+PTY, full reviewed patches, dependency install, explicit network and separate
+limited agent auth with real Codex/Claude/generic tests. WSL2, complete attack
+matrices, Homebrew/WinGet/Linux packages, final artifacts/review remain required.
 
-Existing verification branch and draft PR #2 remain. No merge, release, tag,
-package or external announcement is authorized or performed.
+Owner defers runner/account decisions until needed. Local Podman is absent and
+this Cloud lacks a package helper/sudo; standard Ubuntu hosted runners advertise
+Podman4.9.3 and can be used for legitimate Linux work. Current local Docker lacks
+freezing; actual Linux workspace proof is hosted. Self-hosted runner inventory
+API returned403, which does not establish absence. Continue achievable work.
+No merge, tag, release, external post or publication is authorized.
+
+
+Historical Linux/offline reports remain preserved in evidence001–017; they do not complete the expanded goal.

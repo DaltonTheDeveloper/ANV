@@ -17,8 +17,10 @@ refused. Choose paths under owner-controlled parent directories. Host same-UID
 adversaries remain outside this storage boundary.
 
 The key is a random 256-bit key, not a password. There is no password derivation.
-Keep it outside the repository and agent workspace, under owner control. No key
-is persisted by ANV and no environment variables supply it. Do not use real
+Keep it outside the repository and agent workspace, under owner control. Import does not persist its unlock key. Explicit keygen can create a raw random
+owner-private key file; --key-file reads it without argv key bytes. No environment
+variable supplies the key. Keep generated files outside agents and separate from
+backups; see ../OWNER_QUICKSTART.md. Do not use real
 credentials during this release-candidate development.
 
 `anv list PRIVATE_DIRECTORY` and `anv doctor PRIVATE_DIRECTORY` take the same

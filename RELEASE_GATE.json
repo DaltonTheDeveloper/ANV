@@ -8,17 +8,19 @@
   "merge_authorized": false,
   "broader_host_agent_goal_complete": false,
   "blockers": [
-    "All 80 full-product gates must pass; six-native core proof alone is insufficient",
-    "Secure original migration, portable trusted application injection and native lifecycle acceptance pending",
-    "Docker/Podman native/VM equivalence, PTY/full patches/dependency install/explicit network and real online agent acceptance pending",
-    "WSL2 and complete per-platform/backend/profile attack/positive-control matrix pending",
-    "Six complete native-tested reproducible release artifacts/installers/packages and final independent review pending"
+    "All 80 full-product gates must pass; core/lifecycle/native candidate proof cannot replace missing scopes",
+    "Secure original migration plus mandatory source projection and portable trusted-application injection pending",
+    "Common Docker/Podman native/VM backend setup/capabilities/recovery pending",
+    "PTY, create/delete/edit patches, dependency installation, explicit network policies and real online Codex/Claude/generic sessions pending",
+    "Actual WSL2 and full native/backend/profile positive-negative attack matrix pending",
+    "Homebrew/WinGet/Linux package-manager artifacts/tests, final source-matched packages and independent final review pending"
   ],
   "unresolved_critical_high_findings": 0,
   "verified_profiles": [
-    "Native CLI/core/vault/common-dotenv tests on Linux/macOS/Windows amd64+arm64 through 2452d03 (later lifecycle code not yet covered)",
-    "Actual Linux Docker offline guard/workspace/trusted-run/signed expiry/signals and multiline transport refusal through 2452d03",
-    "Contract-integrity tests and early independent review of exact recorded scope; not final product security certification"
+    "Native CLI/core/common dotenv/V1+V2/private storage/key-file/backup/rotation/recovery/install/uninstall/tamper tests on six Windows/macOS/Linux targets at c01348d",
+    "Two clean native builds per target and cross-host byte equality for all six binaries at c01348d; actual service ZIP/internal digests verified in023",
+    "Actual Linux Docker offline guard/workspace/trusted-run/expiry/signals and multiline injection refusal; full broader matrix incomplete",
+    "Early independent automated reviews/remediation with exact recorded scope; final full-product security review pending"
   ],
   "experimental_unverified": [
     "Named Codex/Claude online integrations and live language model demonstration",
@@ -37,7 +39,7 @@
     "Baseline independent review does not cover the new workspace increment; new code has implementation-author validation and real CI acceptance"
   ],
   "artifact_source_commit": "44f6f90d4fcf62ec2cc899444c432011e1394550",
-  "last_verified_commit": "2452d03fa93d84b79b62aa8b6c5bc063a48afdc7",
+  "last_verified_commit": "c01348d520fb6e9872ce76c7ed26a75faba8e0c1",
   "artifact_current": false,
   "local_artifacts_reproducible": true,
   "cross_host_binary_reproduction": true,
@@ -60,8 +62,12 @@
   "completion_contract": "harness/COMPLETION_CONTRACT.json",
   "completion_contract_version": 1,
   "previous_verified_subset": "Linux/offline source 44f6f90; historical evidence 016-017 does not complete cross-platform contract",
-  "native_core_evidence": "harness/evidence/021-six-native-core.json",
+  "native_core_evidence": "harness/evidence/023-six-native-reproducible-candidates.json",
   "final_independent_review_complete": false,
   "early_independent_review": "harness/evidence/018-early-cross-platform-review.md",
-  "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md"
+  "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md",
+  "native_repro_evidence": "harness/evidence/023-six-native-reproducible-candidates.json",
+  "candidate_native_run": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46754990645",
+  "candidate_native_artifact_id": 15545237695,
+  "full_product_completion": false
 }

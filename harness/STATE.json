@@ -1,6 +1,6 @@
 {
   "phase": 11,
-  "status": "native_lifecycle_and_remaining_product_work",
+  "status": "cross_platform_core_verified_full_product_in_progress",
   "completed": [
     "foundation",
     "strict parser",
@@ -33,9 +33,13 @@
     "early delegated independent security review; metadata-gate findings fixed and independently retested",
     "actual six-target native CLI/core/dotenv/storage tests through 2452d03; native records and candidate/service digests verified",
     "new real multiline env-injection refusal plus preserved V1 historical CLI signal controls",
-    "encrypted backup and fresh-authority key rotation/recovery implementation; local checks passed; native rerun pending"
+    "encrypted backup and fresh-authority key rotation/recovery implementation; local checks passed; native rerun pending",
+    "actual six-native lifecycle/key-file/install/uninstall/tamper tests at c01348d",
+    "two clean native build caches per target plus all six binaries identical across independent native CI hosts",
+    "private staging installer integrity fix independently reproduced and verified on Linux; native six-target install tests pass",
+    "explicit owner-private key generation and portable key-file CLI input; no key bytes in argv/output"
   ],
-  "next": "Native lifecycle rerun, secure original migration/portable application injection, then common backend/interactive/online implementations",
+  "next": "Secure copy-only original migration and mandatory source projection; common Docker/Podman native/VM interface; native trusted-app protocol; PTY/full patches/network/real online profiles; package-manager artifacts and final review",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
@@ -44,7 +48,7 @@
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
-  "last_verified_commit": "2452d03fa93d84b79b62aa8b6c5bc063a48afdc7",
+  "last_verified_commit": "c01348d520fb6e9872ce76c7ed26a75faba8e0c1",
   "review_target_commit": "f4542198e886093b43ce01d9cf1a335d07621648",
   "review_target_application_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
   "handoff_document": "HANDOFF.md",
@@ -56,7 +60,9 @@
   ],
   "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md",
   "completion_contract": "harness/COMPLETION_CONTRACT.json",
-  "native_core_evidence": "harness/evidence/021-six-native-core.json",
+  "native_core_evidence": "harness/evidence/023-six-native-reproducible-candidates.json",
   "early_review": "harness/evidence/018-early-cross-platform-review.md",
-  "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md"
+  "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md",
+  "goal_status": "active",
+  "original_goal_complete": false
 }
