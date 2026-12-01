@@ -11,6 +11,7 @@ import (
 	"github.com/DaltonTheDeveloper/ANV/internal/guard"
 	"io"
 	"os"
+	"os/signal"
 	"sort"
 	"strings"
 	"syscall"
@@ -22,7 +23,7 @@ import (
 
 var version = "0.1.0-rc.1"
 
-func run(args []string, in io.Reader, out io.Writer) error {
+func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error {
 	if len(args) == 1 && (args[0] == "help" || args[0] == "--help") {
 		_, e := io.WriteString(out, `ANV - Access, Not Values (experimental)
 Commands:
@@ -123,7 +124,7 @@ Use synthetic data until release gates and independent review are satisfied.
 			return e
 		}
 		defer clear(k)
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+		ctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
 		defer cancel()
 		if e = vault.Use(r, k, v, func(selected map[string]string) error { return guard.Trusted(ctx, v, selected) }); e != nil {
 			return e
@@ -132,7 +133,7 @@ Use synthetic data until release gates and independent review are satisfied.
 		return e
 	}
 	if len(args) >= 3 && args[0] == "guard" {
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+		ctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
 		defer cancel()
 		return guard.Run(ctx, args[1], args[2:], out, os.Stderr)
 	}
@@ -239,7 +240,11 @@ Use synthetic data until release gates and independent review are satisfied.
 	return nil
 }
 func main() {
-	if run(os.Args[1:], os.Stdin, os.Stdout) != nil {
+	// Keep the process alive through bounded container cleanup on ordinary
+	// shutdown. An uncatchable kill or host/daemon failure still needs recovery.
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
+	defer stop()
+	if run(ctx, os.Args[1:], os.Stdin, os.Stdout) != nil {
 		fmt.Fprintln(os.Stderr, "ANV: operation refused (invalid input, permissions, or incomplete feature)")
 		os.Exit(1)
 	}

@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"os"
 	"path/filepath"
 	"testing"
@@ -19,7 +20,7 @@ func TestSyntheticFlow(t *testing.T) {
 	pub := filepath.Join(d, "public.anv")
 	key := bytes.Repeat([]byte{7}, 32)
 	var out bytes.Buffer
-	if e := run([]string{"import", src, v, pub}, bytes.NewReader(key), &out); e != nil {
+	if e := run(context.Background(), []string{"import", src, v, pub}, bytes.NewReader(key), &out); e != nil {
 		t.Fatal(e)
 	}
 	if bytes.Contains(out.Bytes(), []byte("synthetic-only")) {
@@ -34,22 +35,22 @@ func TestSyntheticFlow(t *testing.T) {
 		t.Fatal("source modified")
 	}
 	out.Reset()
-	if e := run([]string{"list", v}, bytes.NewReader(key), &out); e != nil || out.String() != "API_KEY\n" {
+	if e := run(context.Background(), []string{"list", v}, bytes.NewReader(key), &out); e != nil || out.String() != "API_KEY\n" {
 		t.Fatal("list failed")
 	}
 	out.Reset()
-	if e := run([]string{"doctor", v}, bytes.NewReader(key), &out); e != nil || out.String() != "vault: ok\n" {
+	if e := run(context.Background(), []string{"doctor", v}, bytes.NewReader(key), &out); e != nil || out.String() != "vault: ok\n" {
 		t.Fatal("doctor failed")
 	}
 	for _, cmd := range []string{"print", "run", "approve", "guard"} {
-		if e := run([]string{cmd, v}, bytes.NewReader(key), &out); e == nil {
+		if e := run(context.Background(), []string{cmd, v}, bytes.NewReader(key), &out); e == nil {
 			t.Fatal("incomplete command accepted")
 		}
 	}
 }
 func TestKeyReject(t *testing.T) {
 	for _, n := range []int{0, 16, 31, 33, 100} {
-		if e := run([]string{"list", "unused"}, bytes.NewReader(make([]byte, n)), &bytes.Buffer{}); e == nil {
+		if e := run(context.Background(), []string{"list", "unused"}, bytes.NewReader(make([]byte, n)), &bytes.Buffer{}); e == nil {
 			t.Fatal("bad key accepted")
 		}
 	}

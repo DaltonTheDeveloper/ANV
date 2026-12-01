@@ -114,3 +114,17 @@ for name in host:
 PYTEST
 
 ANV_TEST_IMAGE="$image_id" ANV_TEST_TRUSTED_IMAGE="$trusted_id" ANV_TEST_MANIFEST="$manifest_digest" "$GO" test ./internal/guard -run TestRealTrustedExpiry -count=1 -v
+
+# Exercise actual CLI signals as well as library context cancellation. Optional
+# pinned baseline is built separately to require a real failing-before control.
+baseline_args=()
+if [ -n "${ANV_REVIEW_BASELINE_REF:-}" ]; then
+ mkdir "$task_tmp/baseline"
+ git archive "$ANV_REVIEW_BASELINE_REF" | tar -x -C "$task_tmp/baseline"
+ (
+  cd "$task_tmp/baseline"
+  "$GO" build -trimpath -o "$task_tmp/anv-baseline" ./cmd/anv
+ )
+ baseline_args=("$task_tmp/anv-baseline")
+fi
+python3 harness/cli_signals.py "$task_tmp/anv" "$trusted_id" "$manifest_digest" "$DOCKER_CONFIG" "${baseline_args[@]}"

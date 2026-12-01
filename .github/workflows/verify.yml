@@ -22,7 +22,10 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.27.4'
+      - run: git fetch --no-tags origin f4542198e886093b43ce01d9cf1a335d07621648
       - run: make verify-isolation
+        env:
+          ANV_REVIEW_BASELINE_REF: f4542198e886093b43ce01d9cf1a335d07621648
   artifacts:
     needs: [unit, isolation]
     runs-on: ubuntu-latest
