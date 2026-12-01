@@ -77,4 +77,9 @@ remain unverified. Homebrew is a placeholder template and launch copy is a draft
 Use synthetic credentials while blocked. An independent reviewer must reproduce
 the matrix using harness/roles/REVIEW.md, record findings and signoff or required
 remediation. Author analysis is explicitly separate in harness/AUTHOR_REVIEW.md.
-Goal remains active for the remaining review gate.
+The goal is paused BLOCKED pending reviewer assignment after three continuation
+turns without review progress. Resume by selecting a separate review agent in
+the conversation or providing an independent reviewer. The reviewer should use
+harness/roles/REVIEW.md and docs/release/REVIEW.md, run the supported matrix,
+record findings, and require remediation of any critical/high findings. No
+independent signoff has been fabricated.
