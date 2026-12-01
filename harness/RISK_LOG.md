@@ -1,4 +1,4 @@
 # Risk log
 - HIGH: Owner-only approval provenance is not yet designed/verified. Never enable secret-bearing trusted run based only on same-UID files or a prompt.
-- HIGH: No implementation or isolation evidence yet.
-- Toolchain: /usr/bin/go is an unrelated program, not the Go compiler; install a verified Go toolchain before testing.
+- HIGH: Core implementation incomplete; no real isolation evidence yet.
+- Toolchain: /usr/bin/go is an unrelated program, not the Go compiler; verified official Go 1.27.4 installed under /workspace/scratch/toolchain/go; use an explicit GO path in this executor.
