@@ -1,9 +1,11 @@
 # ANV v0.1 release-candidate report
 
 Classification: **BLOCKED**. Independent security review/signoff is outstanding.
-The implementation and reproducible artifacts are reviewable in draft PR #1:
-https://github.com/DaltonTheDeveloper/ANV/pull/1
-No release, merge, tag or external announcement has been published.
+The implementation and reproducible artifacts are reviewable in follow-up draft PR #2:
+https://github.com/DaltonTheDeveloper/ANV/pull/2
+The owner merged baseline PR #1 at a45cd5d while development continued.
+Later hardening is isolated in PR #2. No release, tag or external announcement
+has been published.
 
 ## Implemented
 

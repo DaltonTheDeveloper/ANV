@@ -27,7 +27,8 @@ Signed owner approval and the first synthetic secret-bearing trusted execution n
 
 See PLANS.md, harness/evidence, harness/STATE.json and RELEASE_GATE.json. Named online agent profiles and macOS guard remain unverified experiments. No universal protection claim is made.
 
-Changes have been developed on the feat/anv-v0.1-rc branch. Main is intentionally not replaced or merged during development.
+The owner merged the initial baseline PR #1. Continuing hardening and release
+evidence are on feat/anv-v0.1-verification in draft PR #2.
 
 Hosted Linux/macOS core and Linux isolation jobs pass. Four local target builds
 are byte-reproducible; see docs/control/FINAL_REPORT.md for exact source/toolchain.

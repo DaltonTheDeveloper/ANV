@@ -18,6 +18,9 @@
   "next": "verify latest CI and independent reviewer signoff",
   "blocker_turns": 0,
   "external_blockers": [
-    "Independent security reviewer signoff unavailable"
-  ]
+    "Independent security reviewer signoff pending"
+  ],
+  "current_branch": "feat/anv-v0.1-verification",
+  "current_pr": 2,
+  "baseline_pr_merged": 1
 }
