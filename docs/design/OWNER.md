@@ -43,3 +43,7 @@ The owner must trust reviewed code not to misuse its selected values. Output
 suppression does not eliminate timing, exit-status or other side channels.
 Do not use real credentials before the experimental release gate is satisfied.
 Signing-key recovery/rotation and online network policies are not implemented.
+
+The signed expiry is also a hard execution deadline: a trusted run is stopped
+and cleaned up when it expires, even if it started before expiry. The ordinary
+caller timeout can be shorter. A failed or expired run requires a new plan.

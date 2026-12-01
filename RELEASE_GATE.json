@@ -3,7 +3,8 @@
   "classification": "BLOCKED",
   "release_ready": false,
   "blockers": [
-    "Independent security review/signoff pending"
+    "Independent security review/signoff pending",
+    "Rebuild and verify artifacts after signed-expiry correction"
   ],
   "verified_profiles": [
     "Linux offline synthetic guard and signed trusted execution: real rootless local and hosted Linux Docker",
@@ -19,5 +20,6 @@
   "independent_review_complete": false,
   "pr_url": "https://github.com/DaltonTheDeveloper/ANV/pull/2",
   "last_verified_commit": "67022db66014965fbfdd59ef109baeb88911f6b3",
-  "hosted_ci_run": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46595223532"
+  "hosted_ci_run": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46595223532",
+  "artifact_current": false
 }

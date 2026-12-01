@@ -109,6 +109,8 @@ func Trusted(ctx context.Context, v approval.Verified, secrets map[string]string
 		return Err
 	}
 	p := v.Plan()
+	ctx, cancel := context.WithDeadline(ctx, time.Unix(p.Expires, 0))
+	defer cancel()
 	if len(secrets) != len(p.Keys) {
 		return Err
 	}

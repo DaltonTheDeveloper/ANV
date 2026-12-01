@@ -1,6 +1,6 @@
 {
   "phase": 7,
-  "status": "awaiting_independent_review",
+  "status": "rebuilding_after_expiry_hardening",
   "completed": [
     "foundation",
     "strict parser",
@@ -13,9 +13,10 @@
     "real cancellation cleanup acceptance",
     "four-target reproducible local artifacts and checksums",
     "hosted Linux/macOS core plus Linux isolation and candidate artifact",
-    "supported signed-plan negative matrix and kernel namespace checks"
+    "supported signed-plan negative matrix and kernel namespace checks",
+    "real signed-expiry before/after regression and hard execution deadline"
   ],
-  "next": "independent reviewer signoff and remediation if needed",
+  "next": "replacement reproducible artifacts and hosted expiry acceptance",
   "blocker_turns": 0,
   "external_blockers": [
     "Independent security reviewer signoff pending"

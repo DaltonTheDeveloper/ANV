@@ -15,6 +15,8 @@ implementation-author analysis, not a second reviewer or security certification.
 | trusted run | exact selected names, no source mounts, fixed signed argv/image/label/network, values via stdin, output discarded, cleanup errors fail |
 
 Remediated during implementation:
+- Medium: signed expiry was checked before preparation but did not bound running
+  execution. A hard runtime deadline and real before/after regression were added.
 - Medium: interrupted create could lose its cleanup ID. Known random transaction
   names and checked labels permit cleanup; actual running cancellation test added.
 - Low: comments bypassed invalid UTF-8/NUL/CR checks. Whole-line checks added.

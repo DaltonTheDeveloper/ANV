@@ -112,3 +112,5 @@ for name in host:
  assert guard[name]!=host[name],'shared host namespace: '+name
  print('private-namespace-'+name+'=true')
 PYTEST
+
+ANV_TEST_IMAGE="$image_id" ANV_TEST_TRUSTED_IMAGE="$trusted_id" ANV_TEST_MANIFEST="$manifest_digest" "$GO" test ./internal/guard -run TestRealTrustedExpiry -count=1 -v

@@ -34,7 +34,8 @@ negative cases, replay refusal and actual cancellation cleanup.
 Hosted Actions run 46594603499 passed Linux/macOS core, real Linux isolation and
 artifact creation at 969897f013797327290020ad09f77b57c357a297. The expanded namespace/cancellation/signed-plan matrix also passed hosted run
 46595223532 at 67022db66014965fbfdd59ef109baeb88911f6b3. Later changes are
-documentation only; application package paths match the artifact source. See
+documentation only; application package paths matched that historical artifact source before the
+signed-expiry correction documented in evidence/011-expiry-and-repro.md. See
 harness/evidence/009-ci-confirmation.json.
 
 Two clean local builds at that source revision produced byte-identical Linux
@@ -67,3 +68,8 @@ Known-vulnerability verification: local govulncheck v1.10.0 returned no known
 vulnerabilities with Go 1.27.4 and the 2026-11-24 database snapshot. CI is now
 pinned to that compiler and checks vulnerabilities in both core jobs; see
 harness/evidence/010-vulnerability-check.md. New hosted results are pending.
+
+A medium signed-expiry lifecycle finding is now fixed and validated by a real
+before/after regression. Earlier artifacts predate that fix and must not be
+represented as the final hardened candidate. Replacement builds/checksums and
+new hosted verification are pending; see harness/evidence/011-expiry-and-repro.md.
