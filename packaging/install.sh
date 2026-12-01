@@ -17,13 +17,24 @@ test ! -L "$prefix" && test ! -L "$prefix/bin" && test ! -L "$prefix/share" && t
 mkdir -p "$prefix/bin" "$prefix/share/anv"
 lock="$prefix/.anv-install-lock"
 mkdir "$lock" || { echo 'Installation already active; inspect its exact lock' >&2;exit 1; }
-trap 'rmdir "$lock"' EXIT
+stage=''
+cleanup() {
+ if [ -n "$stage" ]; then rm -f -- "$stage/anv" "$stage/receipt";rmdir "$stage";fi
+ rmdir "$lock"
+}
+trap cleanup EXIT
 binary="$prefix/bin/anv"
 receipt="$prefix/share/anv/install-receipt"
 if [ -e "$binary" ] || [ -L "$binary" ] || [ -e "$receipt" ] || [ -L "$receipt" ]; then echo 'Existing installation refused; uninstall it first' >&2;exit 1;fi
 set -C
-cat "$source_binary" > "$binary"
-chmod 0755 "$binary"
-test "$(digest "$binary")" = "$expected"
-printf '%s\n' 'ANV-INSTALL-1' "$expected" "$binary" > "$receipt"
+stage=$(umask 077;mktemp -d "$prefix/.anv-install.XXXXXXXX")
+(umask 077;cat "$source_binary" > "$stage/anv")
+test "$(digest "$stage/anv")" = "$expected" || { echo 'Copied checksum mismatch; nothing published' >&2;exit 1; }
+printf '%s\n' 'ANV-INSTALL-1' "$expected" "$binary" > "$stage/receipt"
+chmod 0755 "$stage/anv"
+# Hardlink publication is atomic and never replaces an existing file. -n
+# prevents a destination symlink from being followed on GNU and BSD ln.
+ln -n "$stage/anv" "$binary"
+test -f "$binary" && test ! -L "$binary"
+ln -n "$stage/receipt" "$receipt"
 echo "Installed $binary. Add $prefix/bin to PATH if desired. Vaults and originals are separate."
