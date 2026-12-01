@@ -62,3 +62,8 @@ An independent reviewer must follow harness/roles/REVIEW.md, reproduce the
 supported matrix, record findings and approve or require remediation. No
 independent signoff or exhaustive fault-injection evidence is fabricated. Goal
 remains active for remaining review and verification work.
+
+Known-vulnerability verification: local govulncheck v1.10.0 returned no known
+vulnerabilities with Go 1.27.4 and the 2026-11-24 database snapshot. CI is now
+pinned to that compiler and checks vulnerabilities in both core jobs; see
+harness/evidence/010-vulnerability-check.md. New hosted results are pending.

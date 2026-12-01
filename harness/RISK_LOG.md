@@ -6,3 +6,5 @@
 - Resolved delivery blocker: owner updated connector access; permission was rechecked, branch pushed and draft PR #1 opened.
 
 - Cleanup hardening: known labelled transactions replace ID-only cleanup. Daemon loss or host crash may still require manual orphan inspection. No crash-consistency fault-injection proof yet.
+
+- Compiler selection corrected: CI now pins the verified Go 1.27.4 candidate compiler rather than selecting from the minimum module language version. Local govulncheck v1.10.0 found no known vulnerabilities in its reported database snapshot; this is not independent review.

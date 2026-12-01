@@ -15,7 +15,8 @@ entire trusted image and exact plan. No universal protection claim is made.
 
 ## Try the synthetic demo
 
-Requires Go 1.25+, a Unix host and the system `patch` tool for tests.
+The language/API minimum is Go 1.25; candidate CI/builds use pinned Go 1.27.4.
+A Unix host and the system `patch` tool are required for tests.
 
 ```sh
 make verify
