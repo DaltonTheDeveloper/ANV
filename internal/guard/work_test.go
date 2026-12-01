@@ -6,6 +6,7 @@ import (
 	"context"
 	"io"
 	"os"
+	"strings"
 	"testing"
 )
 
@@ -81,5 +82,22 @@ func TestBoundedDockerArchiveCapture(t *testing.T) {
 	b := &boundedBuffer{limit: 4096, cancel: cancel}
 	if _, e = io.Copy(b, f); e == nil || !b.exceeded || len(b.Bytes()) > 4096 || ctx.Err() == nil {
 		t.Fatal("archive capture bypassed bound")
+	}
+}
+
+func TestWorkspaceMountSourceIsGenerated(t *testing.T) {
+	good := "anv-work-" + strings.Repeat("a", 32)
+	a, e := workArgs("sha256:"+strings.Repeat("b", 64), good)
+	if e != nil {
+		t.Fatal(e)
+	}
+	joined := strings.Join(a, " ")
+	if !strings.Contains(joined, "type=volume,source="+good+",target=/work,volume-nocopy") || strings.Contains(joined, "type=bind") || !strings.Contains(joined, "--read-only") {
+		t.Fatal("invalid workspace mount profile")
+	}
+	for _, name := range []string{"/home/owner/repo", "anv-work-../owner", "anv-work-" + strings.Repeat("a", 33), "other-volume"} {
+		if _, e = workArgs("sha256:"+strings.Repeat("b", 64), name); e == nil {
+			t.Fatal("non-generated volume name accepted")
+		}
 	}
 }

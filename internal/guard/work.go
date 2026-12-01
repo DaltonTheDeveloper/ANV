@@ -6,6 +6,7 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -36,7 +37,10 @@ func workRefused(phase string) error { return fmt.Errorf("%w: %s", Err, phase) }
 
 var ErrAgentExit = errors.New("agent exited unsuccessfully; review patch saved")
 
-func workArgs(id string) ([]string, error) {
+func workArgs(id, volume string) ([]string, error) {
+	if !validWorkVolumeName(volume) {
+		return nil, Err
+	}
 	a, e := Args(id, []string{"/bin/sleep", "3600"})
 	if e != nil {
 		return nil, e
@@ -47,7 +51,7 @@ func workArgs(id string) ([]string, error) {
 		}
 	}
 	index := len(a) - 2
-	extra := []string{"--tmpfs=/work:" + workTmpfs, "--env=" + workHome, "--env=" + workTemp}
+	extra := []string{"--mount=type=volume,source=" + volume + ",target=/work,volume-nocopy", "--env=" + workHome, "--env=" + workTemp}
 	return append(append(append([]string(nil), a[:index]...), extra...), a[index:]...), nil
 }
 func Work(ctx context.Context, id string, files map[string][]byte, argv []string, in io.Reader, out, stderr io.Writer) (result WorkResult, err error) {
@@ -68,10 +72,6 @@ func Work(ctx context.Context, id string, files map[string][]byte, argv []string
 	if e != nil {
 		return result, Err
 	}
-	args, e := workArgs(id)
-	if e != nil {
-		return result, Err
-	}
 	config, e := os.MkdirTemp("", "anv-work-client-")
 	if e != nil {
 		return result, Err
@@ -86,6 +86,33 @@ func Work(ctx context.Context, id string, files map[string][]byte, argv []string
 	}
 	transaction := hex.EncodeToString(token)
 	name := "anv-" + transaction
+	volume := "anv-work-" + transaction
+	// This is a newly-created, bounded memory volume, never a host source bind.
+	// Cleanup runs after container cleanup, and only for our exact labelled volume.
+	defer func() {
+		cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		if _, e := workVolume(cleanup, config, volume, transaction); e != nil {
+			if err == nil {
+				err = workRefused("workspace memory cleanup state")
+			}
+			return
+		}
+		if command(cleanup, config, "volume", "rm", volume).Run() != nil && err == nil {
+			err = workRefused("workspace memory cleanup")
+		}
+	}()
+	if command(ctx, config, "volume", "create", "--driver=local", "--label=org.anv.run="+transaction, "--opt=type=tmpfs", "--opt=device=tmpfs", "--opt=o="+workTmpfs, volume).Run() != nil {
+		return result, workRefused("private memory workspace unavailable")
+	}
+	mountpoint, e := workVolume(ctx, config, volume, transaction)
+	if e != nil {
+		return result, workRefused("workspace memory policy")
+	}
+	args, e := workArgs(id, volume)
+	if e != nil {
+		return result, e
+	}
 	index := len(args) - 2
 	args = append(append(append([]string(nil), args[:index]...), "--name="+name, "--label=org.anv.run="+transaction), args[index:]...)
 	defer func() {
@@ -121,7 +148,7 @@ func Work(ctx context.Context, id string, files map[string][]byte, argv []string
 		return result, workRefused("workspace create")
 	}
 	cid := strings.TrimSpace(string(b))
-	if !regexpContainerID(cid) || inspectProfile(ctx, config, cid, nil, true) != nil {
+	if !regexpContainerID(cid) || inspectProfile(ctx, config, cid, nil, volume, mountpoint) != nil {
 		return result, workRefused("workspace runtime policy")
 	}
 	if command(ctx, config, "start", cid).Run() != nil {
@@ -313,4 +340,41 @@ func workFile(archive []byte, expected string) ([]byte, error) {
 		}
 	}
 	return b, nil
+}
+
+// Validate actual daemon configuration; a disk-backed or foreign volume is not
+// an acceptable substitute for the requested private memory filesystem.
+func workVolume(ctx context.Context, config, name, transaction string) (string, error) {
+	b, e := command(ctx, config, "volume", "inspect", name).Output()
+	if e != nil {
+		return "", Err
+	}
+	var v []struct {
+		Name       string
+		Driver     string
+		Mountpoint string
+		Labels     map[string]string
+		Options    map[string]string
+	}
+	if json.Unmarshal(b, &v) != nil || len(v) != 1 {
+		return "", Err
+	}
+	m := v[0]
+	if m.Name != name || m.Driver != "local" || m.Mountpoint == "" || m.Labels["org.anv.run"] != transaction || len(m.Options) != 3 || m.Options["type"] != "tmpfs" || m.Options["device"] != "tmpfs" || m.Options["o"] != workTmpfs {
+		return "", Err
+	}
+	return m.Mountpoint, nil
+}
+
+func validWorkVolumeName(name string) bool {
+	const prefix = "anv-work-"
+	if !strings.HasPrefix(name, prefix) || len(name) != len(prefix)+32 {
+		return false
+	}
+	for _, c := range strings.TrimPrefix(name, prefix) {
+		if !(c >= '0' && c <= '9' || c >= 'a' && c <= 'f') {
+			return false
+		}
+	}
+	return true
 }

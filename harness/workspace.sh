@@ -12,6 +12,7 @@ cleanup_workspace() {
 trap cleanup_workspace EXIT
 mkdir -m 700 "$workspace_tmp/config" "$workspace_tmp/context" "$workspace_tmp/source" "$workspace_tmp/owner"
 docker_work() { env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_TLS -u DOCKER_TLS_VERIFY -u DOCKER_CERT_PATH docker --config "$workspace_tmp/config" --host=unix:///var/run/docker.sock "$@"; }
+workspace_volumes_before=$(docker_work volume ls --quiet --filter=label=org.anv.run | sort)
 "$GO" build -trimpath -o "$workspace_tmp/anv" ./cmd/anv
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 "$GO" build -trimpath -o "$workspace_tmp/context/probe" ./harness/probe
 chmod 0755 "$workspace_tmp/context/probe"
@@ -21,7 +22,7 @@ python3 - "$workspace_tmp/context/runtime" <<'PUBLIC_RUNTIME'
 import pathlib,shutil,subprocess,sys
 root=pathlib.Path(sys.argv[1])
 # Explicit public OS tools and their loader libraries, never home/repo/config.
-for tool in ['/bin/tar','/bin/sleep']:
+for tool in ['/bin/tar','/bin/sleep','/bin/sh','/bin/sed']:
  paths={tool}
  p=subprocess.run(['ldd',tool],capture_output=True,text=True)
  if p.returncode!=0 and 'not a dynamic executable' not in p.stderr+p.stdout:
@@ -63,8 +64,10 @@ if ! grep -q "wrong greeting" "$workspace_tmp/before.log"; then
  cat "$workspace_tmp/before.log" >&2
  echo "FAIL: workspace control never reached the selected test" >&2; exit 1
 fi
-test -f "$workspace_tmp/before.patch"
-test ! -s "$workspace_tmp/before.patch"
+if [ ! -f "$workspace_tmp/before.patch" ] || [ -s "$workspace_tmp/before.patch" ]; then
+ cat "$workspace_tmp/before.log" >&2
+ echo "FAIL: initial test did not produce an empty review patch" >&2;exit 1
+fi
 printf 'change greeting\n' | ANV_SYNTHETIC_LEAK=synthetic-only "$workspace_tmp/anv" work "$workspace_tmp/snapshot" "$digest" "$image" "$workspace_tmp/change.patch" /probe work-edit "$workspace_ip:8080" "$workspace_tmp/source/.env" "$workspace_tmp/owner/vault.bin"
 grep -q '^+func Greeting() string { return "after" }' "$workspace_tmp/change.patch"
 grep -q 'return "before"' "$workspace_tmp/source/greeting.go"
@@ -83,3 +86,9 @@ for attack in work-link work-oversize; do
 done
 
 python3 harness/workspace_signals.py "$workspace_tmp/anv" "$workspace_tmp/snapshot" "$digest" "$image" "$workspace_tmp/cancel.patch" "$workspace_tmp/config"
+
+test "$(docker_work volume ls --quiet --filter=label=org.anv.run | sort)" = "$workspace_volumes_before"
+echo "workspace-private-memory-volume-cleanup=true"
+
+GO="$GO" bash scripts/demo-workspace.sh "$image"
+echo "workspace-streamed-shell-demo=true"

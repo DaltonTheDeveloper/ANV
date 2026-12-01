@@ -32,3 +32,20 @@ capabilities/network/host mounts are not relaxed. No live-copy/freezer bypass.
 
 All fixtures, prompts, credentials and authorities are synthetic. Host originals
 were retained. No merge, publication, named online profile or macOS guard claim.
+
+## Transport correction after initial hosted attempt
+
+Initial hosted run 46718674870 passed Linux/macOS unit and baseline isolation,
+but failed the new workspace capture path. Docker archive APIs cannot retrieve
+container-private tmpfs data. That unsupported path was not counted as success.
+
+The revised profile creates a random, labelled Docker-managed local-driver tmpfs
+volume with exact fixed options and no-copy mount at /work. It is memory-backed
+and bounded, not a disk volume or host repository bind. Both volume metadata and
+container mount identity are checked; trusted-run still permits zero mounts.
+This permits daemon-side archive reads while the coding container stays frozen,
+without a live-export or read-only-root bypass. Additional proof is pending CI.
+
+The fixture now also runs the owner-facing streamed shell/sed/Go demo using
+public OS tools and the verified Go distribution, not a simulated model or a
+named online agent. All source/prompts/credentials remain synthetic.

@@ -6,14 +6,17 @@ exports selected edits as a reviewable patch. No owner key or vault is accepted.
 Original source and snapshots stay outside the container and are never changed.
 
 Only the reviewed snapshot's regular text files are copied as archive bytes to
-private container memory at /work. No repository, home, .git, secret directory,
+a newly-created Docker-managed memory volume at /work. No repository, home, .git, secret directory,
 or socket is mounted. The image must already exist under an immutable reviewed
 ID, have only the canonical PATH default, and contain /bin/sleep and /bin/tar.
-All coding tools/dependencies must already be baked into it: network stays none.
+The volume is created with the local tmpfs driver and verified options/labels;
+no disk-volume or user-path bind substitute is allowed. Docker archive APIs cannot
+read container-private tmpfs mounts, so the managed memory volume permits frozen
+export without relaxing root or freezing policy. All coding tools/dependencies must already be baked into it: network stays none.
 The existing baseline guard and secret-bearing trusted run do not enable this
 workspace profile or its writable memory filesystem.
 
-Root stays read-only. The sole extra filesystem is 128 MiB private tmpfs at
+Root stays read-only. The sole extra filesystem is a per-run 128 MiB Docker-managed memory-backed volume at
 /work, UID/GID 65534, mode 0700, nosuid/nodev, executable for compiled tests.
 Capabilities remain dropped, NNP/seccomp/private namespaces/resource limits stay
 in force. HOME and TMPDIR are fixed private scratch paths, never inherited.
@@ -44,3 +47,12 @@ bypass, host mount, privileged fallback or mocked isolation proof is allowed.
 This increment is not a verified named Codex/Claude online integration or macOS
 guard. The completed independent review applies to the recorded baseline; its
 provenance is retained and is not presented as review of this new workspace code.
+
+Owner-facing image recipe and stream-based shell/Go demo are under
+examples/workspace and scripts/demo-workspace.sh. They contain only public tools
+and synthetic source, do not auto-pull at runtime, and never auto-apply patches.
+
+Memory volume names are cryptographically random, not CLI-selectable. Driver,
+tmpfs device/options, no-copy mount and per-run labels are verified. Only that
+label-matched volume is removed after its container. Host/daemon failure can
+leave labelled containers/volumes for transaction-specific owner recovery.

@@ -220,9 +220,9 @@ func run(ctx context.Context, id string, argv []string, secrets []string, manife
 
 // inspect verifies the daemon accepted the restrictions before execution.
 func inspect(ctx context.Context, config, id string, secrets []string) error {
-	return inspectProfile(ctx, config, id, secrets, false)
+	return inspectProfile(ctx, config, id, secrets, "", "")
 }
-func inspectProfile(ctx context.Context, config, id string, secrets []string, workspace bool) error {
+func inspectProfile(ctx context.Context, config, id string, secrets []string, workspaceVolume, workspacePath string) error {
 	b, e := command(ctx, config, "inspect", id).Output()
 	if e != nil {
 		return Err
@@ -234,12 +234,21 @@ func inspectProfile(ctx context.Context, config, id string, secrets []string, wo
 			WorkingDir string
 		}
 		Mounts []struct {
+			Name        string
+			Driver      string
 			Type        string
 			Source      string
 			Destination string
 			RW          bool
 		}
 		HostConfig struct {
+			Mounts []struct {
+				Type          string
+				Source        string
+				Target        string
+				ReadOnly      bool
+				VolumeOptions struct{ NoCopy bool }
+			}
 			Tmpfs           map[string]string
 			Privileged      bool
 			ReadonlyRootfs  bool
@@ -264,18 +273,18 @@ func inspectProfile(ctx context.Context, config, id string, secrets []string, wo
 	h := c.HostConfig
 	expected := append([]string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"}, secrets...)
 	workdir := "/"
-	if workspace {
+	if workspaceVolume != "" {
 		expected = append(expected, workHome, workTemp)
 		workdir = "/work"
-		if len(h.Tmpfs) != 1 || h.Tmpfs["/work"] != workTmpfs || len(c.Mounts) > 1 {
+		if len(h.Tmpfs) != 0 || len(h.Mounts) != 1 || len(c.Mounts) != 1 {
 			return Err
 		}
-		for _, m := range c.Mounts {
-			if m.Type != "tmpfs" || m.Source != "" || m.Destination != "/work" || !m.RW {
-				return Err
-			}
+		request := h.Mounts[0]
+		m := c.Mounts[0]
+		if request.Type != "volume" || request.Source != workspaceVolume || request.Target != "/work" || request.ReadOnly || !request.VolumeOptions.NoCopy || m.Type != "volume" || m.Name != workspaceVolume || m.Driver != "local" || m.Source != workspacePath || m.Destination != "/work" || !m.RW {
+			return Err
 		}
-	} else if len(h.Tmpfs) != 0 || len(c.Mounts) != 0 {
+	} else if len(h.Tmpfs) != 0 || len(h.Mounts) != 0 || len(c.Mounts) != 0 {
 		return Err
 	}
 	sort.Strings(expected)

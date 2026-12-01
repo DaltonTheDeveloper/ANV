@@ -1,6 +1,6 @@
 # Owner approval and trusted run
 
-The agent must run only inside `anv guard`. The owner host, private vault,
+The agent must run only inside `anv guard` or the secret-free `anv work` workspace. The owner host, private vault,
 signing key, Docker socket and key input stream stay outside that container.
 A host agent with arbitrary owner shell access can bypass this boundary.
 Host compromise, same-UID hostile processes and Docker administrators are

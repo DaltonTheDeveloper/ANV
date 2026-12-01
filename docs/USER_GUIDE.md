@@ -55,3 +55,28 @@ behind. See the owner protocol's transaction-specific recovery procedure.
 
 See scripts/demo.sh for a source-preserving synthetic example, and
 harness/isolation.sh for the actual disposable container acceptance workflow.
+
+## Coding/edit/test/patch workflow (new product increment)
+
+Stage an explicit selection first and retain the returned digest. Use a reviewed
+local tool image with /bin/sleep and /bin/tar. Then:
+
+```sh
+anv work SNAPSHOT REVIEW_DIGEST sha256:IMAGE_ID NEW_PATCH /absolute/coding-tool ARGS...
+```
+
+The program receives input/output streams and edits a private disposable /work.
+It sees only selected input, image contents and empty scratch HOME/TMPDIR. All
+tools/dependencies must be available offline. No repo/home/.git/secret/socket is
+mounted, no owner credentials are retrieved, and host project env is not inherited.
+Complete the program/EOF to capture edits. Normal test failure can still save a
+validated patch while returning failure; cancellation aborts without a patch.
+Review/apply outside the agent, restage, and repeat. Trusted-run never consumes
+this live working copy: the owner must separately review/build an immutable
+image and approve its exact plan before supplying selected values.
+
+Read examples/workspace/README.md and scripts/demo-workspace.sh for a complete
+synthetic shell/Go example. This is streamed program interaction, not a verified
+online Codex/Claude integration or a full pseudo-terminal. Container freezing is
+required; unsupported runtimes fail before source intake. Current acceptance
+status/provenance is recorded in RELEASE_GATE.json and docs/control/FINAL_REPORT.md.
