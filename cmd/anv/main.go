@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"crypto/rand"
 	"crypto/sha256"
@@ -26,9 +27,47 @@ import (
 var version = "0.1.0-rc.1"
 
 func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error {
+	if len(args) >= 2 && args[0] == "--key-file" {
+		oldPath := args[1]
+		args = args[2:]
+		newPath := ""
+		if len(args) >= 2 && args[0] == "--new-key-file" {
+			newPath = args[1]
+			args = args[2:]
+		}
+		if len(args) == 0 {
+			return vault.Err
+		}
+		switch args[0] {
+		case "import", "list", "doctor", "refs", "backup", "trusted-run", "rotate", "recover":
+		default:
+			return vault.Err
+		}
+		pair := args[0] == "rotate" || args[0] == "recover"
+		if pair != (newPath != "") {
+			return vault.Err
+		}
+		key, e := vault.KeyFile(oldPath)
+		if e != nil {
+			return e
+		}
+		defer clear(key)
+		if pair {
+			next, e := vault.KeyFile(newPath)
+			if e != nil {
+				return e
+			}
+			defer clear(next)
+			combined := append(append([]byte{}, key...), next...)
+			defer clear(combined)
+			return run(ctx, args, bytes.NewReader(combined), out)
+		}
+		return run(ctx, args, bytes.NewReader(key), out)
+	}
 	if len(args) == 1 && (args[0] == "help" || args[0] == "--help") {
 		_, e := io.WriteString(out, `ANV - Access, Not Values (experimental)
 Commands:
+  keygen NEW_PRIVATE_KEY_FILE
   vault-init NEW_PRIVATE_DIRECTORY
   import INPUT PRIVATE_DIRECTORY PUBLIC_ANV   (32 raw key bytes on stdin)
   list PRIVATE_DIRECTORY                     (32 raw key bytes on stdin)
@@ -46,7 +85,8 @@ Commands:
   approve PRIVATE_DIRECTORY PLAN REVIEW_DIGEST NEW_SIGNATURE
   trusted-run PRIVATE_DIRECTORY PLAN SIGNATURE (32 raw key bytes on stdin)
   version
-Owner commands must execute outside the guarded agent. Linux Docker only.
+Owner commands must execute outside the agent. Guarded runtimes currently require Linux Docker.
+Owner input may use --key-file PATH before the command; rotate/recover also require --new-key-file PATH.
 Use synthetic data until release gates and independent review are satisfied.
 `)
 		return e
@@ -56,6 +96,13 @@ Use synthetic data until release gates and independent review are satisfied.
 			return vault.Err
 		}
 		_, e := fmt.Fprintln(out, "private vault directory initialized")
+		return e
+	}
+	if len(args) == 2 && args[0] == "keygen" {
+		if e := vault.GenerateKeyFile(args[1]); e != nil {
+			return e
+		}
+		_, e := fmt.Fprintln(out, "owner-private random key file created; keep it separate from backups")
 		return e
 	}
 	if len(args) == 1 && args[0] == "version" {

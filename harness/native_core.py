@@ -93,6 +93,18 @@ def main():
         command([binary, 'vault-init', owner])
         command([binary, 'import', source, owner, root / 'public.anv'], key)
         assert source.read_bytes() == original
+        key_dir, file_owner = root / 'key-files', root / 'file-key-owner'
+        command([binary, 'vault-init', key_dir])
+        file_key, next_file_key = key_dir / 'vault.key', key_dir / 'next.key'
+        command([binary, 'keygen', file_key])
+        command([binary, 'keygen', next_file_key])
+        assert len(file_key.read_bytes()) == len(next_file_key.read_bytes()) == 32
+        command([binary, 'keygen', file_key], expected=1)
+        command([binary, 'vault-init', file_owner])
+        command([binary, '--key-file', file_key, 'import', source, file_owner, root / 'file-key.anv'])
+        assert command([binary, '--key-file', file_key, 'list', file_owner]) == b'API_KEY\nOTHER\n'
+        command([binary, '--key-file', file_key, '--new-key-file', next_file_key, 'rotate', file_owner, root / 'file-rotated', root / 'file-rotated.anv'])
+        command([binary, '--key-file', next_file_key, 'doctor', root / 'file-rotated'])
         assert (root / 'public.anv').read_bytes() == b'API_KEY=anv://API_KEY\nOTHER=anv://OTHER\n'
         assert b'synthetic-native-only' not in (owner / 'vault.bin').read_bytes()
         assert command([binary, 'list', owner], key) == b'API_KEY\nOTHER\n'
