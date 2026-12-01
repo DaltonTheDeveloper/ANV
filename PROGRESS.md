@@ -27,9 +27,9 @@ selection without migration policy and are never a fallback. See
 Current artifact ZIP retrieval is blocked by a Cloud proxy CONNECT403 to GitHub's
 normal blob redirect; metadata/job logs remain accessible. CI assembly passes,
 but local current ZIP verification and cross-host comparison are pending. Earlier
-c01348d six-binary downloaded/cross-host proof remains historical in023. The new
-phase's delegated review stopped on an automated cybersecurity flag with no
-specific finding; independent review is incomplete. Earlier018/022/024 findings
+c01348d six-binary downloaded/cross-host proof remains historical in023. The initial broad review turn stopped on an automated cybersecurity flag without
+a code finding. Scoped read-only correctness reviews026–027 then completed and
+independently verified the recorded fixes; final product review remains pending. Earlier018/022/024 findings
 were fixed and independently retested within their exact recorded scope.
 
 Next: run newly added clean Linux cross-filesystem CI/updated source+installer

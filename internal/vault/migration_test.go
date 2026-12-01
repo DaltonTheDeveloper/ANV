@@ -472,14 +472,18 @@ func TestMigrationNamedDirectoryReplacementCannotComplete(t *testing.T) {
 			if replace == "public-parent" {
 				retained = publicDir + "-retained"
 			}
+			renamed := false
+			var renameErr error
 			e := migrate(context.Background(), source, "config.env", dest, filepath.Join(publicDir, ".anv"), key, func(name string, b []byte) error {
 				path := source
 				if replace == "public-parent" {
 					path = publicDir
 				}
 				if e := os.Rename(path, retained); e != nil {
+					renameErr = e
 					return e
 				}
+				renamed = true
 				if e := os.MkdirAll(filepath.Dir(name), 0700); e != nil {
 					return e
 				}
@@ -491,8 +495,14 @@ func TestMigrationNamedDirectoryReplacementCannotComplete(t *testing.T) {
 			if _, e := os.Stat(filepath.Join(dest, "migration.complete")); !os.IsNotExist(e) {
 				t.Error("replacement published completion")
 			}
-			if replace == "source" {
+			if replace == "source" && renamed {
 				original = filepath.Join(retained, "config.env")
+			}
+			if !renamed {
+				if renameErr == nil {
+					t.Fatal("directory replacement control did not run")
+				}
+				t.Logf("native OS refused rename while directory was pinned: %v", renameErr)
 			}
 			after, e := os.ReadFile(original)
 			if e != nil || !bytes.Equal(after, raw) {
