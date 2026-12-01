@@ -364,3 +364,140 @@ func TestProjectionExclusionsAttestationAndNoLegacyFallback(t *testing.T) {
 		t.Fatal("forged attestation accepted")
 	}
 }
+
+func TestMixedLegacyAndMigrationStateRefused(t *testing.T) {
+	_, _, migrated, key := migratedFixture(t, []byte("A=synthetic\n"))
+	legacy := root(t)
+	if _, e := Import(legacy, key, []byte("A=synthetic\n")); e != nil {
+		t.Fatal(e)
+	}
+	b, e := read(legacy, "vault.bin")
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e := os.WriteFile(filepath.Join(migrated.Name(), "vault.bin"), b, 0600); e != nil {
+		t.Fatal(e)
+	}
+	if _, e := Names(migrated, key); e == nil {
+		t.Error("mixed legacy vault ignored migrated archive/commit")
+	}
+	if _, e := Generation(migrated, key, bytes.Repeat([]byte{83}, 32), filepath.Join(t.TempDir(), "generation"), false); e == nil {
+		t.Error("mixed generation silently dropped archive")
+	}
+	if e := Backup(migrated, key, filepath.Join(t.TempDir(), "backup")); e == nil {
+		t.Error("mixed backup silently dropped archive")
+	}
+	// Independently cover incomplete reserved objects in otherwise valid legacy
+	// storage, and mistaken vault-only restores into a migrated backup directory.
+	for _, name := range []string{"original.bin", "migration.complete", "backup.complete"} {
+		r := root(t)
+		if _, e := Import(r, key, []byte("A=synthetic\n")); e != nil {
+			t.Fatal(e)
+		}
+		if e := privateWrite(r, name, []byte("incomplete synthetic object")); e != nil {
+			t.Fatal(e)
+		}
+		if _, e := Names(r, key); e == nil {
+			t.Errorf("legacy reader ignored %s", name)
+		}
+	}
+	_, _, complete, _ := migratedFixture(t, []byte("A=synthetic\n"))
+	backupPath := filepath.Join(t.TempDir(), "backup")
+	if e := Backup(complete, key, backupPath); e != nil {
+		t.Fatal(e)
+	}
+	backup, e := PrivateRoot(backupPath)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer backup.Close()
+	if e := os.WriteFile(filepath.Join(backupPath, "backup.bin"), b, 0600); e != nil {
+		t.Fatal(e)
+	}
+	if _, e := Generation(backup, key, bytes.Repeat([]byte{84}, 32), filepath.Join(t.TempDir(), "recovered"), true); e == nil {
+		t.Error("mixed backup recovery dropped original archive")
+	}
+}
+
+func TestCorruptSigningSeedRefusedBeforeSnapshotPublication(t *testing.T) {
+	source, _, r, key := migratedFixture(t, []byte("A=synthetic\n"))
+	if e := os.WriteFile(filepath.Join(source, "main.txt"), []byte("reviewed source\n"), 0600); e != nil {
+		t.Fatal(e)
+	}
+	private, e := read(r, "owner.key")
+	if e != nil {
+		t.Fatal(e)
+	}
+	private[0] ^= 1 // Keep cached public half intact, but invalidate its seed.
+	if e := os.WriteFile(filepath.Join(r.Name(), "owner.key"), private, 0600); e != nil {
+		t.Fatal(e)
+	}
+	policy, e := NewProjection(r, key)
+	if e != nil {
+		t.Fatal(e)
+	}
+	snapshot := filepath.Join(t.TempDir(), "snapshot")
+	t.Cleanup(func() { os.Chmod(snapshot, 0700) })
+	if _, e := stage.CreateProjected(source, snapshot, []string{"main.txt"}, policy); e == nil {
+		t.Error("corrupt seed reported successful snapshot")
+	}
+	if _, e := os.Stat(snapshot); !os.IsNotExist(e) {
+		t.Error("corrupt seed created snapshot output")
+	}
+	plan := approval.Plan{Version: 1, Image: "sha256:" + strings.Repeat("a", 64), Argv: []string{"/probe"}, Keys: []string{"A"}, Manifest: strings.Repeat("b", 64), Network: "none", Expires: time.Now().Add(time.Minute).Unix(), Nonce: strings.Repeat("e", 64)}
+	data, _ := json.Marshal(plan)
+	h := sha256.Sum256(data)
+	if _, e := SignPlan(r, data, hex.EncodeToString(h[:])); e == nil {
+		t.Error("corrupt signing seed reported successful approval")
+	}
+}
+
+func TestMigrationNamedDirectoryReplacementCannotComplete(t *testing.T) {
+	for _, replace := range []string{"source", "public-parent"} {
+		t.Run(replace, func(t *testing.T) {
+			base := t.TempDir()
+			source := filepath.Join(base, "project")
+			publicDir := filepath.Join(source, "public")
+			if e := os.MkdirAll(publicDir, 0700); e != nil {
+				t.Fatal(e)
+			}
+			raw := []byte("A=synthetic\n")
+			original := filepath.Join(source, "config.env")
+			if e := os.WriteFile(original, raw, 0600); e != nil {
+				t.Fatal(e)
+			}
+			dest := filepath.Join(base, "private")
+			key := bytes.Repeat([]byte{85}, 32)
+			retained := source + "-retained"
+			if replace == "public-parent" {
+				retained = publicDir + "-retained"
+			}
+			e := migrate(context.Background(), source, "config.env", dest, filepath.Join(publicDir, ".anv"), key, func(name string, b []byte) error {
+				path := source
+				if replace == "public-parent" {
+					path = publicDir
+				}
+				if e := os.Rename(path, retained); e != nil {
+					return e
+				}
+				if e := os.MkdirAll(filepath.Dir(name), 0700); e != nil {
+					return e
+				}
+				return os.WriteFile(name, b, 0644)
+			})
+			if e == nil {
+				t.Error("migration completed after named directory replacement")
+			}
+			if _, e := os.Stat(filepath.Join(dest, "migration.complete")); !os.IsNotExist(e) {
+				t.Error("replacement published completion")
+			}
+			if replace == "source" {
+				original = filepath.Join(retained, "config.env")
+			}
+			after, e := os.ReadFile(original)
+			if e != nil || !bytes.Equal(after, raw) {
+				t.Fatal("original lost or changed")
+			}
+		})
+	}
+}

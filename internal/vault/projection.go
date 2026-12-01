@@ -69,14 +69,10 @@ func (p *Projection) Allow(name string, f *os.File, copied []byte) error {
 }
 
 func (p *Projection) Attest(manifest []byte) ([]byte, error) {
-	private, e := read(p.r, "owner.key")
+	private, e := signingPrivate(p.r)
 	if e != nil || len(private) != ed25519.PrivateKeySize {
 		return nil, Err
 	}
 	defer clear(private)
-	public, e := read(p.r, "owner.pub")
-	if e != nil || !ed25519.PrivateKey(private).Public().(ed25519.PublicKey).Equal(ed25519.PublicKey(public)) {
-		return nil, Err
-	}
 	return ed25519.Sign(ed25519.PrivateKey(private), append([]byte("ANV-PROJECTION-1\n"), manifest...)), nil
 }

@@ -1,0 +1,15 @@
+--- FAIL: TestMixedLegacyAndMigrationStateRefused (0.04s)
+    migration_test.go:382: mixed legacy vault ignored migrated archive/commit
+    migration_test.go:385: mixed generation silently dropped archive
+    migration_test.go:388: mixed backup silently dropped archive
+    migration_test.go:401: legacy reader ignored original.bin
+    migration_test.go:401: legacy reader ignored migration.complete
+    migration_test.go:401: legacy reader ignored backup.complete
+    migration_test.go:418: mixed backup recovery dropped original archive
+--- FAIL: TestCorruptSigningSeedRefusedBeforeSnapshotPublication (0.01s)
+    migration_test.go:442: corrupt seed reported successful snapshot
+    migration_test.go:445: corrupt seed created snapshot output
+    migration_test.go:451: corrupt signing seed reported successful approval
+FAIL
+FAIL	github.com/DaltonTheDeveloper/ANV/internal/vault	0.058s
+FAIL

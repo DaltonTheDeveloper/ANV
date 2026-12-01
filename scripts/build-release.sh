@@ -26,7 +26,7 @@ cp LICENSE THIRD_PARTY_NOTICES.md "$release_out/"
 git rev-parse HEAD > "$release_out/SOURCE_COMMIT"
 "$GO" version > "$release_out/TOOLCHAIN"
 printf '%s\n' "native=$platform/$architecture" "CGO_ENABLED=$cgo" > "$release_out/BUILD_PROFILE"
-git archive --format=tar --prefix=anv-source/ HEAD | gzip -n > "$release_out/anv-source.tar.gz"
+"$build_python" scripts/source-archive.py "$release_out/anv-source.tar.gz"
 "$build_python" - "$release_out" <<'CHECKSUMS'
 import hashlib,pathlib,sys
 root=pathlib.Path(sys.argv[1])

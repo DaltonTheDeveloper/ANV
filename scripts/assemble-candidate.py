@@ -6,10 +6,51 @@ checksums/provenance consistency; the mandatory full-product gate stays separate
 import argparse
 import hashlib
 import gzip
+import io
 import json
 import pathlib
 import shutil
 import subprocess
+import tarfile
+
+
+def verify_source(path, commit, repo=None):
+    expected = {'anv-source/ANV-SOURCE-COMMIT': (0o644, None)}
+    for row in filter(None, subprocess.check_output(['git', 'ls-tree', '-rz', '--full-tree', 'HEAD'], cwd=repo).split(b'\0')):
+        metadata, name = row.split(b'\t', 1)
+        mode, kind, oid = metadata.split()
+        assert kind == b'blob' and mode in (b'100644', b'100755')
+        name = 'anv-source/'+name.decode('utf-8')
+        assert name not in expected
+        expected[name] = (int(mode, 8) & 0o777, oid)
+    data = gzip.decompress(path.read_bytes())
+    assert len(data) <= 256 << 20
+    directories = {'anv-source'}
+    for name in expected:
+        parent = pathlib.PurePosixPath(name).parent
+        while parent != pathlib.PurePosixPath('.'):
+            directories.add(parent.as_posix())
+            parent = parent.parent
+    seen = set()
+    with tarfile.open(fileobj=io.BytesIO(data), mode='r:') as archive:
+        for entry in archive:
+            assert entry.name not in seen
+            seen.add(entry.name)
+            assert entry.uid == entry.gid == entry.mtime == 0 and entry.uname == entry.gname == ''
+            if entry.isdir():
+                assert entry.name in directories and entry.mode == 0o755
+                continue
+            assert entry.isfile() and entry.name in expected
+            mode, oid = expected[entry.name]
+            assert entry.mode == mode
+            contents = archive.extractfile(entry).read()
+            if oid is None:
+                assert contents == (commit+'\n').encode('ascii')
+            else:
+                actual = subprocess.check_output(['git', 'hash-object', '--stdin'], input=contents, cwd=repo).strip()
+                assert actual == oid, 'source archive differs from exact committed Git blob: '+entry.name
+    assert seen == set(expected) | directories, 'source archive omitted or added entries'
+    return hashlib.sha256(data).hexdigest()
 
 
 def main():
@@ -53,7 +94,7 @@ def main():
             digest = hashlib.sha256(candidate.read_bytes()).hexdigest()
             assert digest == report['candidate_sha256'] == hashlib.sha256((directory / ('anv'+suffix)).read_bytes()).hexdigest()
             archive = first / 'anv-source.tar.gz'
-            tar_digest = hashlib.sha256(gzip.decompress(archive.read_bytes())).hexdigest()
+            tar_digest = verify_source(archive, commit)
             if source_tar_digest is None:
                 source_tar_digest, source_archive = tar_digest, archive
             assert source_tar_digest == tar_digest, 'native source archives contain different trees'

@@ -56,6 +56,7 @@ def main():
         assert p.returncode == expected, records[-1]
         return p.stdout
     assert command(['go', 'env', 'GOHOSTOS', 'GOHOSTARCH', 'GOOS', 'GOARCH']).decode().split() == [system, expected_arch, system, expected_arch], 'Go toolchain/target is not native'
+    command([sys.executable, '-m', 'unittest', 'discover', '-s', 'harness', '-p', 'test_source_archive.py'])
     command(['go', 'test', '-v', './...'])
     command(['go', 'vet', './...'])
     with tempfile.TemporaryDirectory(prefix='anv-native-clean-builds-') as build_temp:

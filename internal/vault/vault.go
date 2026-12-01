@@ -266,10 +266,28 @@ func SignPlan(r *os.Root, data []byte, expected string) ([]byte, error) {
 	if hex.EncodeToString(h[:]) != expected {
 		return nil, Err
 	}
-	private, e := read(r, "owner.key")
+	private, e := signingPrivate(r)
 	if e != nil {
 		return nil, Err
 	}
 	defer clear(private)
 	return approval.Sign(data, ed25519.PrivateKey(private), time.Now())
+}
+
+func signingPrivate(r *os.Root) ([]byte, error) {
+	private, e := read(r, "owner.key")
+	if e != nil || len(private) != ed25519.PrivateKeySize {
+		clear(private)
+		return nil, Err
+	}
+	// PrivateKey.Public returns the cached public half. Re-derive the complete
+	// canonical key so a corrupted seed cannot produce success with a bad signature.
+	canonical := ed25519.NewKeyFromSeed(private[:ed25519.SeedSize])
+	defer clear(canonical)
+	public, e := read(r, "owner.pub")
+	if e != nil || !bytes.Equal(canonical, private) || !bytes.Equal(public, canonical[ed25519.SeedSize:]) {
+		clear(private)
+		return nil, Err
+	}
+	return private, nil
 }

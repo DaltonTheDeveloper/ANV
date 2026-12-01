@@ -138,6 +138,14 @@ func loadGeneration(r *os.Root, key []byte, backup bool) ([]byte, map[string]str
 		return nil, nil, nil, Err
 	}
 	if !bytes.HasPrefix(b, []byte(migratedHeader)) {
+		// Clean legacy storage remains compatible. Reserved migration objects
+		// mean a V3 transaction/backup was started here; never silently downgrade
+		// a mistaken same-key legacy restore and discard its archived original.
+		for _, reserved := range []string{"original.bin", "migration.complete", "backup.complete"} {
+			if _, e := r.Lstat(reserved); !os.IsNotExist(e) {
+				return nil, nil, nil, Err
+			}
+		}
 		m, e := document(key, b)
 		if e != nil {
 			return nil, nil, nil, Err
@@ -234,7 +242,7 @@ func writeMigrated(r *os.Root, key []byte, values map[string]string, archive *or
 // permission-repaired, or removed. Private destination must be outside the
 // entire explicitly declared source root, on supported private storage.
 func Migrate(ctx context.Context, source, relative, dest, public string, key []byte) error {
-	return migrate(ctx, source, relative, dest, public, key, publishReferences)
+	return migrate(ctx, source, relative, dest, public, key, nil)
 }
 func migrate(ctx context.Context, source, relative, dest, public string, key []byte, publish func(string, []byte) error) error {
 	if len(key) != 32 || ctx.Err() != nil {
@@ -268,6 +276,20 @@ func migrate(ctx context.Context, source, relative, dest, public string, key []b
 	inside, e = securefs.BeneathIdentity(filepath.Dir(public), sourceID)
 	if e != nil || !inside {
 		return Err
+	}
+	publicRoot, e := os.OpenRoot(filepath.Dir(public))
+	if e != nil {
+		return Err
+	}
+	defer publicRoot.Close()
+	publicID, e := securefs.RootIdentity(publicRoot)
+	if e != nil {
+		return Err
+	}
+	if publish == nil {
+		// Publish through the pinned parent, not a fresh path lookup that might
+		// now name a replacement directory. Named identities are also rechecked.
+		publish = func(_ string, b []byte) error { return publishReferences(publicRoot, filepath.Base(public), b) }
 	}
 	f, e := securefs.RelativeFile(src, relative)
 	if e != nil {
@@ -307,6 +329,17 @@ func migrate(ctx context.Context, source, relative, dest, public string, key []b
 		return Err
 	}
 	unchanged := func() bool {
+		for _, binding := range []struct{ name, identity string }{{source, sourceID}, {filepath.Dir(public), publicID}} {
+			named, e := os.OpenRoot(binding.name)
+			if e != nil {
+				return false
+			}
+			namedID, e := securefs.RootIdentity(named)
+			named.Close()
+			if e != nil || namedID != binding.identity {
+				return false
+			}
+		}
 		current, e := securefs.RelativeFile(src, relative)
 		if e != nil {
 			return false
@@ -329,8 +362,8 @@ func migrate(ctx context.Context, source, relative, dest, public string, key []b
 	return nil
 }
 
-func publishReferences(name string, b []byte) error {
-	f, e := securefs.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
+func publishReferences(r *os.Root, name string, b []byte) error {
+	f, e := securefs.OpenRootFile(r, name, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
 	if e != nil {
 		return Err
 	}
@@ -342,10 +375,5 @@ func publishReferences(name string, b []byte) error {
 	if e != nil || ce != nil {
 		return Err
 	}
-	r, e := os.OpenRoot(filepath.Dir(name))
-	if e != nil {
-		return Err
-	}
-	defer r.Close()
 	return securefs.SyncDirectory(r)
 }
