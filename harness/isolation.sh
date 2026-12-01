@@ -98,3 +98,17 @@ if "$task_tmp/anv" trusted-run "$task_tmp/owner" "$task_tmp/wrong-manifest.json"
  echo 'FAIL: wrong manifest label accepted' >&2;exit 1
 fi
 echo 'trusted-wrong-manifest-refused=true'
+
+# Compare actual kernel namespace IDs, not only requested Docker settings.
+"$task_tmp/probe" namespaces > "$task_tmp/host-namespaces"
+"$task_tmp/anv" guard "$image_id" /probe namespaces > "$task_tmp/guard-namespaces"
+python3 - "$task_tmp/host-namespaces" "$task_tmp/guard-namespaces" <<'PYTEST'
+import os,sys
+read=lambda p:dict(line.strip().split('=',1) for line in open(p))
+host,guard=map(read,sys.argv[1:])
+assert set(host)==set(guard)=={'pid','mnt','net','uts','ipc','cgroup'}
+for name in host:
+ assert host[name]==os.readlink('/proc/self/ns/'+name),'invalid host positive control'
+ assert guard[name]!=host[name],'shared host namespace: '+name
+ print('private-namespace-'+name+'=true')
+PYTEST

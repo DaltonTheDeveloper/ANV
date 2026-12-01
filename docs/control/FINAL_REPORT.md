@@ -1,17 +1,60 @@
-# Release status: BLOCKED
+# ANV v0.1 release-candidate report
 
-MIT foundation, strict dotenv parser, encrypted private vault import, inert
-.anv output, names-only list/doctor, and an initial real Linux offline Docker
-guard matrix are implemented. Synthetic data only was used.
+Classification: **BLOCKED**. Independent security review/signoff is outstanding.
+The implementation and reproducible artifacts are reviewable in draft PR #1:
+https://github.com/DaltonTheDeveloper/ANV/pull/1
+No release, merge, tag or external announcement has been published.
 
-`make verify` and `make verify-isolation` pass locally with the verified Go
-1.27.4 toolchain. See harness/evidence/003-vault.md and 004-linux-guard.md for
-scope and failures corrected. CI is configured; no hosted CI result claimed.
+## Implemented
 
-Owner-only approval and secret-bearing trusted run,
-independent review, full acceptance matrix and release artifacts remain pending.
-Named online profiles and macOS guard are unverified experiments. The repository
-is not ready for real credentials or release publication. Goal remains active.
+Strict non-interpolating dotenv import preserves originals and creates an
+AES-256-GCM owner-private vault. Public .anv references are inert; list/doctor
+emit names/status only. Explicit reviewed text snapshots bind content hashes to
+a retained manifest digest; export creates a patch for manual review/apply.
 
-Reviewed text staging and patch export now pass synthetic acceptance; see
-harness/evidence/005-staging.md. No repository source mounts were added.
+Linux Docker guard uses a local immutable image ID, fixed argv, no host mounts,
+no inherited project env, non-root UID, no capabilities, read-only root,
+no-new-privileges, private namespaces and offline network. Owner-signed canonical
+plans bind image ID, argv, selected key names, manifest digest, offline policy,
+expiry and nonce. The trusted run has no agent-writable source mount, suppresses
+program output and consumes approvals once. The agent cannot retrieve values
+through an ANV CLI command. The trusted daemon temporarily sees container env.
+
+## Verification
+
+Local make verify and make verify-isolation pass with Go 1.27.4. Tests use only
+synthetic data and real rootless Linux containers with positive controls. Evidence
+covers encrypted storage/tamper, safe patch application, real host-file/env/root
+restrictions, network denial against a reachable synthetic server, kernel
+namespace comparison, selected-only values, output suppression, signed-plan
+negative cases, replay refusal and actual cancellation cleanup.
+
+Hosted Actions run 46594603499 passed Linux/macOS core, real Linux isolation and
+artifact creation at 969897f013797327290020ad09f77b57c357a297. Newer test-only
+namespace fixtures still require HEAD CI confirmation. See harness/evidence.
+
+Two clean local builds at that source revision produced byte-identical Linux
+and macOS amd64/arm64 binaries, source archives and metadata. Checksums are
+recorded in harness/evidence/008-artifacts.sha256. Local files are under
+/workspace/ANV/dist/candidate-final-a. Native Linux candidate smoke tests passed;
+other targets were cross-built, not run locally. CI compiler versions differ
+from the local compiler, so compare only builds with matching metadata.
+
+## Limits and remaining gate
+
+The owner host, signing authority and Docker daemon are trusted and outside the
+guarded agent. An unrestricted same-UID host agent defeats this model. The owner
+must review the entire image and exact plan. Manifest labels associate reviewed
+inputs; they are not automatic build-provenance proof. Suppression does not
+eliminate timing/exit-status side channels. Host crashes or daemon disconnection
+can require manual residual-container inspection. Rotation/recovery, binary patch
+export and online network policies are unsupported and fail closed where invoked.
+
+macOS guard, ARM native execution and named Codex/Claude online profiles remain
+unverified. Homebrew is a placeholder template; announcement text is unpublished.
+Do not use real credentials while this gate remains blocked.
+
+An independent reviewer must follow harness/roles/REVIEW.md, reproduce the
+supported matrix, record findings and approve or require remediation. No
+independent signoff or exhaustive fault-injection evidence is fabricated. Goal
+remains active for remaining review and verification work.

@@ -21,10 +21,13 @@ Signed owner approval and the first synthetic secret-bearing trusted execution n
 
 - Complete trusted-run acceptance and adversarial matrix.
 - Independent security review and remediation of critical/high findings.
-- Reproducible Linux/macOS artifacts, checksums and Homebrew template.
-- Demo, user documentation and accurate launch materials.
+- Independent signoff on reproducible Linux/macOS artifacts and their recorded checksums.
+- Review of the implemented demo, user documentation, Homebrew template and unpublished launch draft.
 - Final verification and release classification.
 
 See PLANS.md, harness/evidence, harness/STATE.json and RELEASE_GATE.json. Named online agent profiles and macOS guard remain unverified experiments. No universal protection claim is made.
 
 Changes have been developed on the feat/anv-v0.1-rc branch. Main is intentionally not replaced or merged during development.
+
+Hosted Linux/macOS core and Linux isolation jobs pass. Four local target builds
+are byte-reproducible; see docs/control/FINAL_REPORT.md for exact source/toolchain.

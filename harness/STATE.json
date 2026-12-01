@@ -1,6 +1,6 @@
 {
-  "phase": 6,
-  "status": "in_progress",
+  "phase": 7,
+  "status": "awaiting_review_and_head_ci",
   "completed": [
     "foundation",
     "strict parser",
@@ -10,9 +10,14 @@
     "signed exact-plan approval and first real synthetic trusted run",
     "GitHub draft PR #1 and hosted Linux verify pass at a45cd5d",
     "synthetic demo and release build tooling",
-    "real cancellation cleanup acceptance"
+    "real cancellation cleanup acceptance",
+    "four-target reproducible local artifacts and checksums",
+    "hosted Linux/macOS core plus Linux isolation and candidate artifact",
+    "supported signed-plan negative matrix and kernel namespace checks"
   ],
-  "next": "reproducibility comparison and current HEAD CI; remaining review gates",
+  "next": "verify latest CI and independent reviewer signoff",
   "blocker_turns": 0,
-  "external_blockers": []
+  "external_blockers": [
+    "Independent security reviewer signoff unavailable"
+  ]
 }

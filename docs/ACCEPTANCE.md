@@ -12,7 +12,7 @@ macOS runtime verification. All fixtures are synthetic.
 | environment | synthetic env visible in control | inherited project env absent under guard | real Linux Docker |
 | root filesystem | control can write | guarded write denied | real Linux Docker |
 | privilege | control UID zero | guarded UID non-root, CapEff zero, NNP set | real Linux Docker |
-| namespaces/config | daemon inspect before start | no host PID/UTS/IPC/network, no mounts or devices | real Linux Docker |
+| namespaces/config | daemon inspect and real kernel namespace comparison | no host PID/UTS/IPC/network, no mounts or devices | real Linux Docker |
 | network | local server reachable in control | same target unreachable under guard/trusted run | real Linux Docker |
 | image policy | immutable scratch ID | mutable tag, extra env, declared volume | real Linux Docker |
 | signature | valid owner-signed plan | changed policy fields, wrong signer, expiry, alternate JSON | unit/race tests |
@@ -20,7 +20,6 @@ macOS runtime verification. All fixtures are synthetic.
 | output | probe writes synthetic value | CLI emits status only | real trusted container |
 | replay | first approved run succeeds | second use fails | real trusted container |
 | online profiles | none | no unsafe fallback | unverified; no claims |
-| macOS guard | none | runtime refusal | cross-build only; runtime unverified |
+| macOS guard | none | runtime refusal | macOS core CI passes; guard runtime unverified |
 
-Pending: independent review, broader crash/recovery/cleanup tests, hosted CI
-confirmation and real macOS runtime checks. No mocked test is isolation evidence.
+Pending: independent review, power-loss/disconnected-daemon fault injection and real macOS guard runtime checks. No mocked test is isolation evidence.

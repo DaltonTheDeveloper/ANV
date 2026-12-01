@@ -10,6 +10,17 @@ import (
 )
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "namespaces" {
+		for _, name := range []string{"pid", "mnt", "net", "uts", "ipc", "cgroup"} {
+			value, e := os.Readlink("/proc/self/ns/" + name)
+			if e != nil {
+				os.Exit(1)
+			}
+			fmt.Println(name + "=" + value)
+		}
+		return
+	}
+
 	if len(os.Args) > 1 && os.Args[1] == "hang" {
 		fmt.Println("started")
 		time.Sleep(10 * time.Minute)

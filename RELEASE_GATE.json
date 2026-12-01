@@ -3,17 +3,20 @@
   "classification": "BLOCKED",
   "release_ready": false,
   "blockers": [
-    "Independent review pending",
-    "Crash/recovery and current HEAD acceptance evidence pending",
-    "Final reproducibility and report pending"
+    "Independent security review/signoff pending",
+    "Latest test-only namespace fixture HEAD CI confirmation pending"
   ],
   "verified_profiles": [
-    "Linux offline synthetic image guard (initial matrix only)",
-    "Linux offline signed synthetic trusted run (initial matrix only)"
+    "Linux offline synthetic guard and signed trusted execution: real rootless local and hosted Linux Docker",
+    "Linux and macOS core Go checks: hosted CI"
   ],
   "experimental_unverified": [
     "Codex online",
     "Claude online",
     "macOS guard"
-  ]
+  ],
+  "artifact_source_commit": "969897f013797327290020ad09f77b57c357a297",
+  "local_artifacts_reproducible": true,
+  "independent_review_complete": false,
+  "pr_url": "https://github.com/DaltonTheDeveloper/ANV/pull/1"
 }
