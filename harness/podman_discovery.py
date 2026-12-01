@@ -73,6 +73,7 @@ def main():
     def strict(image, entry='/probe', command_args=(), mount=None):
         flags = ['--network=none', '--user=65534:65534', '--cap-drop=ALL', '--security-opt=no-new-privileges=true',
                  '--read-only', '--read-only-tmpfs=false', '--unsetenv-all', '--http-proxy=false', '--env=PATH='+PATH,
+                 '--env=HOME=/', '--env=HOSTNAME=anv',
                  '--ipc=none', '--pid=private', '--uts=private', '--cgroupns=private', '--pids-limit=64', '--memory=256m',
                  '--cpus=1', '--workdir=/', '--hostname=anv', '--log-driver=none', '--entrypoint='+entry]
         if mount:
@@ -169,7 +170,7 @@ def main():
         caps['actual_uid_caps_nnp_seccomp'] = kernel(guarded_facts)
         caps['actual_private_namespaces'] = all(guarded_facts['namespaces'][n] != os.readlink('/proc/self/ns/'+n) for n in ['pid', 'mnt', 'net', 'uts', 'ipc', 'cgroup'])
         caps['actual_resources'] = guarded_facts['limits'] == {'memory.max': '268435456', 'pids.max': '64', 'cpu.max': '100000 100000'}
-        caps['root_readonly_network_none_clean_env'] = not guarded_facts['root_writable'] and not guarded_facts['control_server_reachable'] and guarded_facts['env'] == ['PATH='+PATH]
+        caps['root_readonly_network_none_clean_env'] = not guarded_facts['root_writable'] and not guarded_facts['control_server_reachable'] and guarded_facts['env'] == ['HOME=/', 'HOSTNAME=anv', 'PATH='+PATH]
         volume = 'anv-discovery-'+token
         pod('volume', 'create', '--driver=local', '--label=org.anv.discovery='+token, '--opt=type=tmpfs', '--opt=device=tmpfs', '--opt=o='+TMPFS, volume)
         report['volume_inspect'] = json.loads(pod('volume', 'inspect', volume).stdout)
