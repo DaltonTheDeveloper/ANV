@@ -3,12 +3,17 @@
 MIT-licensed, local-first experimental credential isolation for coding agents.
 **Full-product release gate: BLOCKED. Native cross-platform and online-agent completion is mandatory; use synthetic data for development.**
 
-ANV imports a deliberately strict dotenv subset into an encrypted private vault.
+ANV parses common literal dotenv into an encrypted owner-private vault.
 The public `.anv` contains inert `NAME=anv://NAME` references. List and doctor
 show names/status only. `anv work` runs an offline coding program against selected
 text in disposable private memory, streams input/output and exports a reviewable
 patch. A Linux Docker guard runs immutable images without host source mounts or
 project env. Owner-signed plans authorize a separate secret-bearing trusted run.
+Copy-only [migration](docs/design/MIGRATION.md) preserves an encrypted byte-exact
+original, and `project-stage`/`project-work` enforce a signed source projection
+that excludes that original, its known copies and private storage. Originals
+remain untouched on the host; legacy `stage`/`work` retain explicit-selection
+semantics without that migration policy.
 
 The untrusted agent must stay inside the guard. An agent with unrestricted shell
 access to the owner's host can bypass this boundary. Owners must review the

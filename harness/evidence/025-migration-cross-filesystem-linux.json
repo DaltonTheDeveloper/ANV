@@ -1,0 +1,65 @@
+{
+  "scope": "actual cross-filesystem migration only; full native/backend/online gates pending",
+  "source_commit": "c09cc9d8d1ea6003c68f2ce1592246f65bed4593",
+  "source_checkout_clean": false,
+  "driver_sha256": "a8cd7047e24753215ff325c9ab66f9be51e5ce0d0f29bd8b41f7725fa533b06d",
+  "binary_sha256": "3080c07ff53ff198a7d3ccab7f671a8491fb5a4890897fe0f71a95feaae10276",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "6.18.64"
+  },
+  "commands": [
+    {
+      "argv": [
+        "migrate",
+        "/dev/shm/anv-migration-source-tsb7pdt8",
+        "config.env",
+        "/tmp/anv-migration-private-64t_2be1/owner",
+        "/dev/shm/anv-migration-source-tsb7pdt8/.anv"
+      ],
+      "exit_code": 0,
+      "stdout": "migration complete; original unchanged; use project-stage/project-work for isolated agents\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "doctor",
+        "/tmp/anv-migration-private-64t_2be1/owner"
+      ],
+      "exit_code": 0,
+      "stdout": "vault: ok\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "project-stage",
+        "/tmp/anv-migration-private-64t_2be1/owner",
+        "/dev/shm/anv-migration-source-tsb7pdt8",
+        "/tmp/anv-migration-private-64t_2be1/refused-original",
+        "config.env"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "migrate",
+        "/dev/shm/anv-migration-source-tsb7pdt8",
+        "config.env",
+        "/tmp/anv-migration-private-64t_2be1/failed-owner",
+        "/dev/shm/anv-migration-source-tsb7pdt8/failed.anv"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    }
+  ],
+  "source_device": 26,
+  "private_device": 27,
+  "different_filesystems_verified": true,
+  "original_bytes_identity_mode_mtime_preserved": true,
+  "readable_original_projection_refused": true,
+  "real_kernel_write_failure_preserves_original_and_no_completion": true
+}

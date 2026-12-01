@@ -38,6 +38,8 @@ old signatures cannot authorize it. Existing generations/keys/original input
 remain usable and unchanged. Keep keys separate from encrypted backups. Recovery
 cannot recover a lost random key or revoke copies/provider credentials. See
 design/LIFECYCLE.md. Import still retains its original source in place: secure
-migration outside agent access is a separate unfinished requirement. Existing
+copy-only `migrate` and signed `project-stage`/`project-work` are described in
+[MIGRATION](design/MIGRATION.md); use that path for a migrated project. Their
+full native/VM/online acceptance and independent review remain pending. Existing
 unrestricted host agents can read host originals; agents must remain in ANV's
 verified sandbox workflow. Never treat import as automatic host protection.

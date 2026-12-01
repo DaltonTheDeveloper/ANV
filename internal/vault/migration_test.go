@@ -3,12 +3,18 @@ package vault
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
+	"time"
 
+	"github.com/DaltonTheDeveloper/ANV/internal/approval"
 	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
 	"github.com/DaltonTheDeveloper/ANV/internal/stage"
 )
@@ -159,6 +165,52 @@ func TestMigrationIncompleteCorruptAndWrongKeyRefuse(t *testing.T) {
 	_, _, r, _ := migratedFixture(t, []byte("A=synthetic\n"))
 	if _, e := Names(r, bytes.Repeat([]byte{1}, 32)); e == nil {
 		t.Fatal("wrong key accepted")
+	}
+}
+
+func TestMigratedUseRequiresCompleteGenerationAndConsumesApprovalOnce(t *testing.T) {
+	_, _, r, key := migratedFixture(t, []byte("A=synthetic-selected\nB=synthetic-unselected\n"))
+	p := approval.Plan{Version: 1, Image: "sha256:" + strings.Repeat("a", 64), Argv: []string{"/probe"}, Keys: []string{"A"}, Manifest: strings.Repeat("b", 64), Network: "none", Expires: time.Now().Add(time.Minute).Unix(), Nonce: strings.Repeat("d", 64)}
+	data, _ := json.Marshal(p)
+	h := sha256.Sum256(data)
+	sig, e := SignPlan(r, data, hex.EncodeToString(h[:]))
+	if e != nil {
+		t.Fatal(e)
+	}
+	v, e := Authorize(r, data, sig)
+	if e != nil {
+		t.Fatal(e)
+	}
+	commit, e := read(r, "migration.complete")
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e = r.Remove("migration.complete"); e != nil {
+		t.Fatal(e)
+	}
+	called := false
+	callback := func(values map[string]string) error {
+		called = true
+		if len(values) != 1 || values["A"] != "synthetic-selected" {
+			t.Fatal("unexpected selected values")
+		}
+		return nil
+	}
+	if e = Use(r, key, v, callback); e == nil || called {
+		t.Fatal("incomplete generation used")
+	}
+	if _, e = r.Stat("used-" + v.Receipt()); !os.IsNotExist(e) {
+		t.Fatal("refused incomplete generation consumed receipt")
+	}
+	if e = privateWrite(r, "migration.complete", commit); e != nil {
+		t.Fatal(e)
+	}
+	if e = Use(r, key, v, callback); e != nil || !called {
+		t.Fatal("valid migrated use refused")
+	}
+	called = false
+	if e = Use(r, key, v, callback); e == nil || called {
+		t.Fatal("approval replay accepted")
 	}
 }
 

@@ -44,3 +44,9 @@ guarantee is claimed. Exhaustive power-loss recovery is unverified. V1 stored
 dotenv retains its original parser semantics; V2 never falls back after a decode
 failure. Multiline storage still cannot cross Docker's line-oriented trusted
 environment transport; CR/LF values fail closed pending a lossless implementation.
+
+`migrate` additionally creates a V3 generation bound to an encrypted byte-exact
+original archive and authenticated completion record. Every value/name/lifecycle
+operation verifies those bindings; missing/corrupt archive or commit refuses.
+V3 never downgrades to the standalone V1/V2 decoder. See [MIGRATION](MIGRATION.md)
+for transaction/failure, backup and source-projection semantics.

@@ -27,6 +27,13 @@ inert; ANV does not resolve it inside agent containers.
 
 ## Agent work and owner review
 
+For migrated projects, use the [copy-only migration and signed projection
+workflow](design/MIGRATION.md): `project-stage` authenticates the owner-private
+policy and refuses known originals/copies; `project-work` requires its distinct
+signed snapshot plus the owner's separately supplied public authority. No unlock
+key enters work. The following `stage`/`work` path is the legacy explicit-selection
+workflow and does not enforce migrated-original exclusions.
+
 Select and inspect ordinary text files explicitly. `anv stage SOURCE SNAPSHOT
 FILE...` returns a review digest. Keep that digest outside the agent workspace.
 Use `anv work` below for the sandboxed edit/test loop. For manual export from a

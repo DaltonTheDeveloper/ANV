@@ -41,5 +41,10 @@ rotation/recovery refuses before creating a destination; it never silently drops
 or renames values. Resolve such names in separately reviewed owner input rather
 than claiming every historical V1 document is convertible.
 
-Safe migration of raw originals outside agent access and portable trusted-app
-environment injection are still separate mandatory unfinished requirements.
+For V3 migrated generations, backup also preserves the encrypted byte-exact raw
+archive and authenticated backup record; rotation/recovery re-encrypt the archive
+and values and retain origin metadata with a fresh authority/commit. Missing or
+corrupt migration objects refuse; no signing/unlock keys are backed up. See
+[MIGRATION](MIGRATION.md). Source projection cannot silently rebind a restored
+archive to a different OS/root identity. Full native/VM/online acceptance and final
+review remain mandatory; portable trusted-app injection is unfinished.

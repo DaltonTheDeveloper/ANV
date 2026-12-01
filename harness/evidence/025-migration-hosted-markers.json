@@ -1,0 +1,15 @@
+{
+  "run_id": 46759296405,
+  "job_id": 143043312553,
+  "source_commit": "c09cc9d8d1ea6003c68f2ce1592246f65bed4593",
+  "downloaded_job_log_sha256": "19ed98997a6a554e498d125b2f8e4329cff8166162e8790ca88e43a8834f6ae3",
+  "markers": [
+    "isolation\tRun make verify-isolation\t2026-12-01T22:26:19.0167752Z workspace-migrated-signed-projection-edit-test-patch-original-retention=true",
+    "isolation\tRun make verify-isolation\t2026-12-01T22:26:00.4273321Z workspace-edit-test-patch-original-retention=true",
+    "isolation\tRun make verify-isolation\t2026-12-01T22:26:20.7460753Z workspace-cli-signal-cleanup-no-patch=true",
+    "isolation\tRun make verify-isolation\t2026-12-01T22:26:20.7670174Z workspace-private-memory-volume-cleanup=true",
+    "isolation\tRun make verify-isolation\t2026-12-01T22:24:20.1741103Z trusted-multiline-env-injection-refused=true",
+    "isolation\tRun make verify-isolation\t2026-12-01T22:24:39.5137704Z baseline-sigterm-survives-signed-expiry=true",
+    "isolation\tRun make verify-isolation\t2026-12-01T22:24:40.3302007Z trusted-sigterm-cleanup=true"
+  ]
+}

@@ -9,7 +9,7 @@
   "broader_host_agent_goal_complete": false,
   "blockers": [
     "All 80 full-product gates must pass; core/lifecycle/native candidate proof cannot replace missing scopes",
-    "Migration/signed-projection implementation native/real acceptance and independent review pending; portable trusted-application injection pending",
+    "Migration/signed projection pass six-native/core and real Linux Docker tests; broader faults/rebind/multiple-original and independent review remain; portable trusted-app injection pending",
     "Common Docker/Podman native/VM backend setup/capabilities/recovery pending",
     "PTY, create/delete/edit patches, dependency installation, explicit network policies and real online Codex/Claude/generic sessions pending",
     "Actual WSL2 and full native/backend/profile positive-negative attack matrix pending",
@@ -17,6 +17,7 @@
   ],
   "unresolved_critical_high_findings": 0,
   "verified_profiles": [
+    "Six-native migration/archive lifecycle/signed projection and actual Linux Docker migrated workspace at c09cc9d; evidence025, not full-product gate completion",
     "Native CLI/core/common dotenv/V1+V2/private storage/key-file/backup/rotation/recovery/install/uninstall/tamper tests on six Windows/macOS/Linux targets at c01348d",
     "Two clean native builds per target and cross-host byte equality for all six binaries at c01348d; actual service ZIP/internal digests verified in023",
     "Actual Linux Docker offline guard/workspace/trusted-run/expiry/signals and multiline injection refusal; full broader matrix incomplete",
@@ -27,9 +28,9 @@
     "macOS guard implementation",
     "Pseudo-TTY/job control and broader terminal integration",
     "General added/deleted/binary patches",
-    "Key recovery/rotation",
-    "Every target native runtime",
-    "Exhaustive power-loss/daemon-disconnect recovery"
+    "Exhaustive power-loss/daemon-disconnect recovery",
+    "Full native trusted-application/backend/online gates including WSL2",
+    "Migration multi-original/rebind and exhaustive native filesystem/fault cases"
   ],
   "residual_limits": [
     "Trusted owner host, authority, daemon and reviewed image; unrestricted host agents can read retained originals",
@@ -39,10 +40,10 @@
     "Baseline independent review does not cover the new workspace increment; new code has implementation-author validation and real CI acceptance"
   ],
   "artifact_source_commit": "44f6f90d4fcf62ec2cc899444c432011e1394550",
-  "last_verified_commit": "c01348d520fb6e9872ce76c7ed26a75faba8e0c1",
+  "last_verified_commit": "c09cc9d8d1ea6003c68f2ce1592246f65bed4593",
   "artifact_current": false,
   "local_artifacts_reproducible": true,
-  "cross_host_binary_reproduction": true,
+  "cross_host_binary_reproduction": false,
   "hosted_ci_run": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46721407961",
   "ci_artifact_id": 15525034928,
   "independent_review_complete": true,
@@ -57,7 +58,7 @@
   "reviewed_baseline_classification": "READY_EXPERIMENTAL",
   "independent_review_scope": "Recorded baseline and reviewer fixes at 281986e; not the new workspace increment",
   "workspace_independent_review_complete": false,
-  "artifact_current_scope": "Application/test/build sources unchanged by subsequent report commits; source archive documents the recorded revision",
+  "artifact_current_scope": "Current c09cc9d native CI assembly passes; ZIP retrieval/local verification interrupted; old017 not current",
   "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md",
   "completion_contract": "harness/COMPLETION_CONTRACT.json",
   "completion_contract_version": 1,
@@ -67,9 +68,11 @@
   "early_independent_review": "harness/evidence/018-early-cross-platform-review.md",
   "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md",
   "native_repro_evidence": "harness/evidence/023-six-native-reproducible-candidates.json",
-  "candidate_native_run": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46754990645",
-  "candidate_native_artifact_id": 15545237695,
+  "candidate_native_run": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46759296204",
+  "candidate_native_artifact_id": 15545733161,
   "full_product_completion": false,
   "migration_design": "docs/design/MIGRATION.md",
-  "migration_independent_review_complete": false
+  "migration_independent_review_complete": false,
+  "cross_host_binary_reproduction_scope": "Historical c01348d proof023 only; current c09cc9d artifact ZIP retrieval blocked by proxy403",
+  "migration_evidence": "harness/evidence/025-migration-acceptance.md"
 }

@@ -1,6 +1,6 @@
 {
   "phase": 11,
-  "status": "migration_and_signed_projection_native_verification_pending",
+  "status": "migration_six_native_and_linux_signed_workspace_verified",
   "completed": [
     "foundation",
     "strict parser",
@@ -38,18 +38,21 @@
     "two clean native build caches per target plus all six binaries identical across independent native CI hosts",
     "private staging installer integrity fix independently reproduced and verified on Linux; native six-target install tests pass",
     "explicit owner-private key generation and portable key-file CLI input; no key bytes in argv/output",
-    "copy-only encrypted original archive and signed migration-aware projection implemented; local race/vet/build pass, native/real backend checks pending"
+    "copy-only encrypted original archive and signed migration-aware projection implemented; local race/vet/build pass, native/real backend checks pending",
+    "actual six-native migration/archive lifecycle/signed projection and real Linux Docker migrated edit/test/patch pass at c09cc9d; actual Linux cross-filesystem/kernel write-failure test passes"
   ],
-  "next": "Run six-native and real Docker migration workflow acceptance; finish migration fault/cross-filesystem coverage and independent review; continue common backend/native injection/PTY/full patches/online/package work",
+  "next": "Run added clean Linux cross-filesystem CI and source/installer candidate assembly; finish migration fault/rebind/multiple-original cases and independent review; common Docker/Podman native/VM backend; native injection/PTY/full patches/online/package matrix",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
-    "Repository self-hosted runner inventory HTTP403; standard hosted native six-target core jobs succeeded"
+    "Repository self-hosted runner inventory HTTP403; standard hosted native six-target core jobs succeeded",
+    "Delegated migration review stopped with automated cybersecurity flag, no specific code finding; phase review incomplete",
+    "Cloud proxy CONNECT403 to normal GitHub artifact blob redirect; GitHub job logs/metadata and pushes work; current local ZIP verification pending"
   ],
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
-  "last_verified_commit": "c01348d520fb6e9872ce76c7ed26a75faba8e0c1",
+  "last_verified_commit": "c09cc9d8d1ea6003c68f2ce1592246f65bed4593",
   "review_target_commit": "f4542198e886093b43ce01d9cf1a335d07621648",
   "review_target_application_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
   "handoff_document": "HANDOFF.md",
@@ -65,5 +68,7 @@
   "early_review": "harness/evidence/018-early-cross-platform-review.md",
   "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md",
   "goal_status": "active",
-  "original_goal_complete": false
+  "original_goal_complete": false,
+  "migration_evidence": "harness/evidence/025-migration-acceptance.md",
+  "migration_independent_review_complete": false
 }

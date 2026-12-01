@@ -1,0 +1,597 @@
+{
+  "coverage": "native-core-only; full product contract still pending",
+  "target": "linux/amd64",
+  "runner_identity": "b9133ea63656",
+  "runner_observations": {
+    "system": "linux",
+    "architecture": "amd64",
+    "kernel": "6.18.64",
+    "execution_method": "native",
+    "translated": false
+  },
+  "source_commit": "c09cc9d8d1ea6003c68f2ce1592246f65bed4593",
+  "candidate_sha256": "3080c07ff53ff198a7d3ccab7f671a8491fb5a4890897fe0f71a95feaae10276",
+  "two_clean_native_builds_identical": true,
+  "install_uninstall_and_tamper_refusal_verified": true,
+  "migration_archive_lifecycle_and_signed_projection_verified": true,
+  "commands": [
+    {
+      "argv": [
+        "go",
+        "env",
+        "GOHOSTOS",
+        "GOHOSTARCH",
+        "GOOS",
+        "GOARCH"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "linux\namd64\nlinux\namd64\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "go",
+        "test",
+        "-v",
+        "./..."
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "=== RUN   TestSyntheticFlow\n--- PASS: TestSyntheticFlow (0.00s)\n=== RUN   TestKeyReject\n--- PASS: TestKeyReject (0.00s)\n=== RUN   TestOwnerKeyFilesNeverBecomeAgentInputOrOutput\n--- PASS: TestOwnerKeyFilesNeverBecomeAgentInputOrOutput (0.01s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/cmd/anv\t0.020s\n?   \tgithub.com/DaltonTheDeveloper/ANV/harness/probe\t[no test files]\n=== RUN   TestBoundPlan\n--- PASS: TestBoundPlan (0.01s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/internal/approval\t(cached)\n=== RUN   TestLiteral\n--- PASS: TestLiteral (0.00s)\n=== RUN   TestLegacyReject\n--- PASS: TestLegacyReject (0.00s)\n=== RUN   TestCommonSyntaxAndLiteralEvaluation\n--- PASS: TestCommonSyntaxAndLiteralEvaluation (0.00s)\n=== RUN   TestCommonRefusesAmbiguousOrUnsafeInput\n--- PASS: TestCommonRefusesAmbiguousOrUnsafeInput (0.00s)\n=== RUN   TestLegacyTrailingWhitespaceRetained\n--- PASS: TestLegacyTrailingWhitespaceRetained (0.00s)\n=== RUN   FuzzParse\n=== RUN   FuzzParse/seed#0\n--- PASS: FuzzParse (0.00s)\n    --- PASS: FuzzParse/seed#0 (0.00s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/internal/dotenv\t(cached)\n=== RUN   TestRealCancellation\n    cancellation_test.go:16: real container fixture supplied by make verify-isolation\n--- SKIP: TestRealCancellation (0.00s)\n=== RUN   TestRealTrustedExpiry\n    expiry_test.go:20: real trusted fixture supplied by make verify-isolation\n--- SKIP: TestRealTrustedExpiry (0.00s)\n=== RUN   TestPolicy\n--- PASS: TestPolicy (0.00s)\n=== RUN   TestRefuseMutable\n--- PASS: TestRefuseMutable (0.00s)\n=== RUN   TestWorkArchiveRefusesEscape\n--- PASS: TestWorkArchiveRefusesEscape (0.00s)\n=== RUN   TestWorkFileRefusesArchiveAttacks\n=== RUN   TestWorkFileRefusesArchiveAttacks/symlink\n=== RUN   TestWorkFileRefusesArchiveAttacks/hardlink\n=== RUN   TestWorkFileRefusesArchiveAttacks/fifo\n=== RUN   TestWorkFileRefusesArchiveAttacks/escape\n=== RUN   TestWorkFileRefusesArchiveAttacks/extra\n=== RUN   TestWorkFileRefusesArchiveAttacks/oversize\n=== RUN   TestWorkFileRefusesArchiveAttacks/trailing\n--- PASS: TestWorkFileRefusesArchiveAttacks (0.01s)\n    --- PASS: TestWorkFileRefusesArchiveAttacks/symlink (0.00s)\n    --- PASS: TestWorkFileRefusesArchiveAttacks/hardlink (0.00s)\n    --- PASS: TestWorkFileRefusesArchiveAttacks/fifo (0.00s)\n    --- PASS: TestWorkFileRefusesArchiveAttacks/escape (0.00s)\n    --- PASS: TestWorkFileRefusesArchiveAttacks/extra (0.00s)\n    --- PASS: TestWorkFileRefusesArchiveAttacks/oversize (0.01s)\n    --- PASS: TestWorkFileRefusesArchiveAttacks/trailing (0.00s)\n=== RUN   TestWorkFileEmptyAndText\n--- PASS: TestWorkFileEmptyAndText (0.00s)\n=== RUN   TestBoundedDockerArchiveCapture\n--- PASS: TestBoundedDockerArchiveCapture (0.00s)\n=== RUN   TestWorkspaceMountSourceIsGenerated\n--- PASS: TestWorkspaceMountSourceIsGenerated (0.00s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/internal/guard\t(cached)\n=== RUN   TestPrivateCreateAndNoFollow\n--- PASS: TestPrivateCreateAndNoFollow (0.00s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/internal/securefs\t0.006s\n=== RUN   TestPatchRoundTrip\n--- PASS: TestPatchRoundTrip (0.01s)\n=== RUN   TestBadSelections\n=== RUN   TestBadSelections/../escape\n=== RUN   TestBadSelections//absolute\n=== RUN   TestBadSelections/.git/config\n=== RUN   TestBadSelections/.env\n=== RUN   TestBadSelections/a/../hello.txt\n=== RUN   TestBadSelections/a//hello.txt\n=== RUN   TestBadSelections/a_b\n=== RUN   TestBadSelections/ANV-MANIFEST.json\n--- PASS: TestBadSelections (0.00s)\n    --- PASS: TestBadSelections/../escape (0.00s)\n    --- PASS: TestBadSelections//absolute (0.00s)\n    --- PASS: TestBadSelections/.git/config (0.00s)\n    --- PASS: TestBadSelections/.env (0.00s)\n    --- PASS: TestBadSelections/a/../hello.txt (0.00s)\n    --- PASS: TestBadSelections/a//hello.txt (0.00s)\n    --- PASS: TestBadSelections/a_b (0.00s)\n    --- PASS: TestBadSelections/ANV-MANIFEST.json (0.00s)\n=== RUN   TestUnsafeFiles\n=== RUN   TestUnsafeFiles/symlink\n=== RUN   TestUnsafeFiles/hardlink\n=== RUN   TestUnsafeFiles/binary\n=== RUN   TestUnsafeFiles/no-newline\n=== RUN   TestUnsafeFiles/duplicate\n--- PASS: TestUnsafeFiles (0.00s)\n    --- PASS: TestUnsafeFiles/symlink (0.00s)\n    --- PASS: TestUnsafeFiles/hardlink (0.00s)\n    --- PASS: TestUnsafeFiles/binary (0.00s)\n    --- PASS: TestUnsafeFiles/no-newline (0.00s)\n    --- PASS: TestUnsafeFiles/duplicate (0.00s)\n=== RUN   TestExportExtraAndSymlink\n=== RUN   TestExportExtraAndSymlink/extra\n=== RUN   TestExportExtraAndSymlink/symlink\n--- PASS: TestExportExtraAndSymlink (0.01s)\n    --- PASS: TestExportExtraAndSymlink/extra (0.01s)\n    --- PASS: TestExportExtraAndSymlink/symlink (0.01s)\n=== RUN   TestInertPublicReferences\n--- PASS: TestInertPublicReferences (0.01s)\n=== RUN   TestSnapshotCopyAndUntrustedEdits\n--- PASS: TestSnapshotCopyAndUntrustedEdits (0.00s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/internal/stage\t0.044s\n=== RUN   TestOwnerSelectedUse\n--- PASS: TestOwnerSelectedUse (0.01s)\n=== RUN   TestConcurrentApprovalAndFailedRunConsumption\n--- PASS: TestConcurrentApprovalAndFailedRunConsumption (0.01s)\n=== RUN   TestLegacyVaultNamesAndUsePreserveValue\n--- PASS: TestLegacyVaultNamesAndUsePreserveValue (0.01s)\n=== RUN   TestPrivateKeyFileGeneration\n--- PASS: TestPrivateKeyFileGeneration (0.01s)\n=== RUN   TestBackupRotationRecoveryAndApprovalInvalidation\n--- PASS: TestBackupRotationRecoveryAndApprovalInvalidation (0.02s)\n=== RUN   TestLifecycleWrongKeyAndNoOpRotationRefused\n--- PASS: TestLifecycleWrongKeyAndNoOpRotationRefused (0.00s)\n=== RUN   TestLegacyRotationCompatibilityIsExplicit\n--- PASS: TestLegacyRotationCompatibilityIsExplicit (0.01s)\n=== RUN   TestMigrationExactOriginalAndLifecycle\n--- PASS: TestMigrationExactOriginalAndLifecycle (0.02s)\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/original.bin/corrupt\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/original.bin/missing\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/vault.bin/corrupt\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/vault.bin/missing\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/migration.complete/corrupt\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/migration.complete/missing\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/owner.pub/corrupt\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/owner.pub/missing\n--- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse (0.06s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/original.bin/corrupt (0.01s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/original.bin/missing (0.01s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/vault.bin/corrupt (0.01s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/vault.bin/missing (0.01s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/migration.complete/corrupt (0.01s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/migration.complete/missing (0.01s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/owner.pub/corrupt (0.01s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/owner.pub/missing (0.01s)\n=== RUN   TestMigrationPublicationFailureCancelAndSourceChangeRemainPending\n=== RUN   TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/publication-error\n=== RUN   TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/cancel\n=== RUN   TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/changed-source\n=== RUN   TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/replaced-source\n--- PASS: TestMigrationPublicationFailureCancelAndSourceChangeRemainPending (0.02s)\n    --- PASS: TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/publication-error (0.00s)\n    --- PASS: TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/cancel (0.01s)\n    --- PASS: TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/changed-source (0.00s)\n    --- PASS: TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/replaced-source (0.00s)\n=== RUN   TestMigrationGeometryAndExistingOutputRefuse\n--- PASS: TestMigrationGeometryAndExistingOutputRefuse (0.01s)\n=== RUN   TestProjectionExclusionsAttestationAndNoLegacyFallback\n--- PASS: TestProjectionExclusionsAttestationAndNoLegacyFallback (0.02s)\n=== RUN   TestImport\n--- PASS: TestImport (0.01s)\n=== RUN   TestTampering\n--- PASS: TestTampering (0.00s)\n=== RUN   TestPermissionsAndLinks\n--- PASS: TestPermissionsAndLinks (0.00s)\n=== RUN   TestKey\n--- PASS: TestKey (0.00s)\n=== RUN   TestV2CommonImportAndLegacyValues\n--- PASS: TestV2CommonImportAndLegacyValues (0.00s)\n=== RUN   TestV2RefusesAmbiguousDocuments\n--- PASS: TestV2RefusesAmbiguousDocuments (0.00s)\n=== RUN   TestV2EncodedSizeCheckedBeforeCreate\n--- PASS: TestV2EncodedSizeCheckedBeforeCreate (0.03s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/internal/vault\t0.230s\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "scripts/build-release.sh",
+        "/workspace/scratch/anv-migration-native-c09cc9d/build-a"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Native candidate created in /workspace/scratch/anv-migration-native-c09cc9d/build-a; assemble all six native-tested outputs. Nothing published.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "scripts/build-release.sh",
+        "/workspace/scratch/anv-migration-native-c09cc9d/build-b"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Native candidate created in /workspace/scratch/anv-migration-native-c09cc9d/build-b; assemble all six native-tested outputs. Nothing published.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "version"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "anv 0.1.0-rc.1 (experimental; see RELEASE_GATE.json)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "vault-init",
+        "/tmp/anv-native-synthetic-_eanbvaa/owner"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "private vault directory initialized\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "import",
+        "/tmp/anv-native-synthetic-_eanbvaa/input.env",
+        "/tmp/anv-native-synthetic-_eanbvaa/owner",
+        "/tmp/anv-native-synthetic-_eanbvaa/public.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "imported\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "vault-init",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "private vault directory initialized\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "keygen",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/vault.key"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "owner-private random key file created; keep it separate from backups\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "keygen",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/next.key"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "owner-private random key file created; keep it separate from backups\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "keygen",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/vault.key"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "vault-init",
+        "/tmp/anv-native-synthetic-_eanbvaa/file-key-owner"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "private vault directory initialized\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "--key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/vault.key",
+        "import",
+        "/tmp/anv-native-synthetic-_eanbvaa/input.env",
+        "/tmp/anv-native-synthetic-_eanbvaa/file-key-owner",
+        "/tmp/anv-native-synthetic-_eanbvaa/file-key.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "imported\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "--key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/vault.key",
+        "list",
+        "/tmp/anv-native-synthetic-_eanbvaa/file-key-owner"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "API_KEY\nOTHER\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "--key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/vault.key",
+        "--new-key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/next.key",
+        "rotate",
+        "/tmp/anv-native-synthetic-_eanbvaa/file-key-owner",
+        "/tmp/anv-native-synthetic-_eanbvaa/file-rotated",
+        "/tmp/anv-native-synthetic-_eanbvaa/file-rotated.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "new private generation and signing authority created; originals retained\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "--key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/next.key",
+        "doctor",
+        "/tmp/anv-native-synthetic-_eanbvaa/file-rotated"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "vault: ok\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "list",
+        "/tmp/anv-native-synthetic-_eanbvaa/owner"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "API_KEY\nOTHER\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "doctor",
+        "/tmp/anv-native-synthetic-_eanbvaa/owner"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "vault: ok\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "list",
+        "/tmp/anv-native-synthetic-_eanbvaa/owner"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "import",
+        "/tmp/anv-native-synthetic-_eanbvaa/input.env",
+        "/tmp/anv-native-synthetic-_eanbvaa/owner",
+        "/tmp/anv-native-synthetic-_eanbvaa/overwrite.anv"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "owner-init",
+        "/tmp/anv-native-synthetic-_eanbvaa/owner"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "owner authority initialized\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "backup",
+        "/tmp/anv-native-synthetic-_eanbvaa/owner",
+        "/tmp/anv-native-synthetic-_eanbvaa/backup"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "encrypted backup created; keep its unlock key separately\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "rotate",
+        "/tmp/anv-native-synthetic-_eanbvaa/owner",
+        "/tmp/anv-native-synthetic-_eanbvaa/rotated",
+        "/tmp/anv-native-synthetic-_eanbvaa/rotated.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "new private generation and signing authority created; originals retained\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "recover",
+        "/tmp/anv-native-synthetic-_eanbvaa/backup",
+        "/tmp/anv-native-synthetic-_eanbvaa/restored",
+        "/tmp/anv-native-synthetic-_eanbvaa/restored.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "new private generation and signing authority created; originals retained\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "list",
+        "/tmp/anv-native-synthetic-_eanbvaa/rotated"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "API_KEY\nOTHER\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "list",
+        "/tmp/anv-native-synthetic-_eanbvaa/rotated"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "list",
+        "/tmp/anv-native-synthetic-_eanbvaa/restored"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "API_KEY\nOTHER\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "list",
+        "/tmp/anv-native-synthetic-_eanbvaa/restored"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "refs",
+        "/tmp/anv-native-synthetic-_eanbvaa/restored",
+        "/tmp/anv-native-synthetic-_eanbvaa/repaired.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "inert references created\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "--key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/vault.key",
+        "migrate",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-project",
+        "config.env",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-owner",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-project/.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "migration complete; original unchanged; use project-stage/project-work for isolated agents\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "--key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/vault.key",
+        "doctor",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-owner"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "vault: ok\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "--key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/vault.key",
+        "project-stage",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-owner",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-project",
+        "/tmp/anv-native-synthetic-_eanbvaa/rejected-original",
+        "config.env"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "--key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/vault.key",
+        "project-stage",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-owner",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-project",
+        "/tmp/anv-native-synthetic-_eanbvaa/rejected-copy",
+        "copy.env"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "--key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/vault.key",
+        "project-stage",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-owner",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-project",
+        "/tmp/anv-native-synthetic-_eanbvaa/projected-snapshot",
+        "main.txt",
+        ".anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "95d72c7580c0c53901733ba57ed7d7c87e39cc2104ed8c67d9badad86c8a3b6f\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "--key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/vault.key",
+        "backup",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-owner",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-backup"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "encrypted backup created; keep its unlock key separately\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "--key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/vault.key",
+        "--new-key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/next.key",
+        "rotate",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-owner",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-rotate",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-project/rotate.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "new private generation and signing authority created; originals retained\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "--key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/next.key",
+        "doctor",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-rotate"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "vault: ok\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "--key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/vault.key",
+        "--new-key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/next.key",
+        "recover",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-backup",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-recover",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-project/recover.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "new private generation and signing authority created; originals retained\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "--key-file",
+        "/tmp/anv-native-synthetic-_eanbvaa/key-files/next.key",
+        "doctor",
+        "/tmp/anv-native-synthetic-_eanbvaa/migration-recover"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "vault: ok\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "packaging/install.sh",
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "3080c07ff53ff198a7d3ccab7f671a8491fb5a4890897fe0f71a95feaae10276",
+        "/tmp/anv-native-synthetic-_eanbvaa/installation with spaces"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Installed /tmp/anv-native-synthetic-_eanbvaa/installation with spaces/bin/anv. Add /tmp/anv-native-synthetic-_eanbvaa/installation with spaces/bin to PATH if desired. Vaults and originals are separate.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "packaging/install.sh",
+        "/workspace/scratch/anv-migration-native-c09cc9d/anv",
+        "3080c07ff53ff198a7d3ccab7f671a8491fb5a4890897fe0f71a95feaae10276",
+        "/tmp/anv-native-synthetic-_eanbvaa/installation with spaces"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Existing installation refused; uninstall it first\n"
+    },
+    {
+      "argv": [
+        "/tmp/anv-native-synthetic-_eanbvaa/installation with spaces/bin/anv",
+        "version"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "anv 0.1.0-rc.1 (experimental; see RELEASE_GATE.json)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "packaging/uninstall.sh",
+        "/tmp/anv-native-synthetic-_eanbvaa/installation with spaces"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "Installed binary changed; refusing removal\n"
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "packaging/uninstall.sh",
+        "/tmp/anv-native-synthetic-_eanbvaa/installation with spaces"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Removed the verified installed binary and receipt. All other files, vaults and originals were retained.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "c09cc9d8d1ea6003c68f2ce1592246f65bed4593\n",
+      "stderr": ""
+    }
+  ]
+}

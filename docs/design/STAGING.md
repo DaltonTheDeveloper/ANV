@@ -1,5 +1,11 @@
 # Reviewed staging and patch export
 
+The migration-aware path is `project-stage`/`project-work`, specified in
+[MIGRATION](MIGRATION.md). It authenticates a private exclusion policy and uses
+the distinct V2 signed projection manifest. `project-work` refuses legacy V1
+snapshots. The commands below preserve their legacy explicit-selection contract
+and do not enforce migrated-original exclusions.
+
 `anv stage SOURCE NEW_SNAPSHOT FILE [FILE...]` copies only the explicit selection
 and prints the SHA256 digest of ANV-MANIFEST.json. Review both the selected file
 contents and manifest, and retain that digest outside the agent workspace.

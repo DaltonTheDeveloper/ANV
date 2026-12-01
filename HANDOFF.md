@@ -9,47 +9,44 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
-In-progress next phase: copy-only V3 migration, encrypted exact original archive,
-archive-preserving backup/rotation/recovery and separately signed project-stage /
-project-work are implemented. Local race/vet/build and refusal tests pass; new
-six-native/real-workspace results are pending. See docs/design/MIGRATION.md.
-The delegated review of this new phase stopped with an automated cybersecurity
-flag and no specific code finding; it is incomplete, not a passed review. Earlier
-completed review scopes below remain unchanged. All full-product gates remain.
+Full objective ACTIVE and BLOCKED for release. All80 required completion cells
+still need full evidence; native/core progress does not complete a broad gate.
 
-Full objective ACTIVE and BLOCKED for release; do not stop or redefine it as a
-Linux subset. All 80 required completion cells still need their full evidence.
-Native/core partial progress is recorded separately from gate completion.
+At application source c09cc9d, actual six-native Windows/macOS/Linux amd64+arm64
+jobs pass copy-only V3 migration, byte-exact encrypted original archive retention,
+archive-preserving backup/rotation/recovery, signed source projection, key files,
+private storage and installer controls. Each native candidate is built twice with
+separate clean caches. Actual Linux Docker also passes the migrated signed
+edit/test/patch workflow, original retention, legacy-snapshot refusal and existing
+isolation/signal/expiry controls. Evidence025 records native jobs, real log markers
+and an actual Linux cross-filesystem/kernel-write-failure control.
 
-Through application source c01348d, actual six-native runs on Windows/macOS/Linux
-amd64+arm64 pass private storage, common dotenv/V1+V2, key files, encrypted backup,
-fresh-authority rotation/recovery and install/uninstall/tamper controls. Two clean
-cache builds per target match. Downloaded candidates from independent native
-hosts match byte for byte on all six targets; service ZIP/internal checksums
-verify. Evidence023 records immutable runs/artifacts/hashes. This is not WSL2,
-backend/VM/online, package-manager or full-native completion.
+The new project-stage/project-work path requires an authenticated migration policy
+and the owner's signed V2 projection; it refuses known original paths/identities,
+exact raw copies and private-root overlap. Legacy stage/work remain explicit
+selection without migration policy and are never a fallback. See
+docs/design/MIGRATION.md and owner quickstart.
 
-Early review018, lifecycle review022 and installer review024 preserve exact scope.
-Metadata-gate bypasses, Unix new-directory parent sync and installer publication
-integrity were fixed and independently retested. Native six install tests pass;
-no future-code/final-product certification is claimed. New key files are explicit
-owner-private outputs, not argv values, and never enter work/agent commands.
-See docs/OWNER_QUICKSTART.md and packaging/README.md.
+Current artifact ZIP retrieval is blocked by a Cloud proxy CONNECT403 to GitHub's
+normal blob redirect; metadata/job logs remain accessible. CI assembly passes,
+but local current ZIP verification and cross-host comparison are pending. Earlier
+c01348d six-binary downloaded/cross-host proof remains historical in023. The new
+phase's delegated review stopped on an automated cybersecurity flag with no
+specific finding; independent review is incomplete. Earlier018/022/024 findings
+were fixed and independently retested within their exact recorded scope.
 
-Next: implement secure migration plus mandatory original/private-root projection
-exclusions using the reviewed design in docs/design/MIGRATION_NATIVE_PROPOSAL.md;
-implement the common backend interface and actual Podman native/VM support without
-weakening Docker; portable trusted-app approval/injection with real enforcement;
-PTY, full reviewed patches, dependency install, explicit network and separate
-limited agent auth with real Codex/Claude/generic tests. WSL2, complete attack
-matrices, Homebrew/WinGet/Linux packages, final artifacts/review remain required.
+Next: run newly added clean Linux cross-filesystem CI/updated source+installer
+assembly; finish migration fault/rebind/multiple-original coverage and review;
+common Docker/Podman native/VM setup/capability/recovery; portable trusted-app
+injection; PTY/full text patches/dependency installation/network and separate
+limited auth with real online Codex/Claude/generic agents; WSL2/full matrix,
+Homebrew/WinGet/Linux package-manager artifacts and final reproduction/review.
 
-Owner defers runner/account decisions until needed. Local Podman is absent and
-this Cloud lacks a package helper/sudo; standard Ubuntu hosted runners advertise
-Podman4.9.3 and can be used for legitimate Linux work. Current local Docker lacks
-freezing; actual Linux workspace proof is hosted. Self-hosted runner inventory
-API returned403, which does not establish absence. Continue achievable work.
-No merge, tag, release, external post or publication is authorized.
+Owner defers native VM/WSL2 runner and dedicated limited account choices until
+needed. Local Podman is absent and package installation is unavailable; hosted
+Linux runners can support legitimate backend work. Local Docker cannot freeze;
+real workspace proof is hosted. Continue achievable work. No merge, tag, release,
+external post or publication is authorized.
 
 ## Historical milestone report
 

@@ -49,6 +49,10 @@ jobs:
       - name: Run on native OS and architecture
         shell: bash
         run: python harness/native_core.py '${{ matrix.target }}' native-out
+      - name: Actual Linux cross-filesystem migration and kernel write failure
+        if: startsWith(matrix.target, 'linux/')
+        shell: bash
+        run: python harness/migration_filesystems.py native-out/anv /dev/shm "$RUNNER_TEMP" native-out/migration-cross-filesystem.json --with-fsize-failure
       - uses: actions/upload-artifact@v4
         if: success()
         with:

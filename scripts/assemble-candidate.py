@@ -5,6 +5,7 @@ checksums/provenance consistency; the mandatory full-product gate stays separate
 """
 import argparse
 import hashlib
+import gzip
 import json
 import pathlib
 import shutil
@@ -23,12 +24,16 @@ def main():
     assert not output.exists(), 'refusing existing output'
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     records, binaries = [], []
+    source_tar_digest = None
+    source_archive = None
     for system in ['linux', 'darwin', 'windows']:
         for arch in ['amd64', 'arm64']:
             directory = source / f'native-core-{system}-{arch}'
             report = json.loads((directory / 'native-core.json').read_text())
             assert report['source_commit'] == commit and report['target'] == f'{system}/{arch}'
             assert report['two_clean_native_builds_identical'] is True
+            assert report['install_uninstall_and_tamper_refusal_verified'] is True
+            assert report['migration_archive_lifecycle_and_signed_projection_verified'] is True
             observed = report['runner_observations']
             assert observed['system'] == system and observed['architecture'] == arch
             assert observed['execution_method'] == 'native' and observed['translated'] is False
@@ -47,10 +52,27 @@ def main():
             candidate = first / name
             digest = hashlib.sha256(candidate.read_bytes()).hexdigest()
             assert digest == report['candidate_sha256'] == hashlib.sha256((directory / ('anv'+suffix)).read_bytes()).hexdigest()
+            archive = first / 'anv-source.tar.gz'
+            tar_digest = hashlib.sha256(gzip.decompress(archive.read_bytes())).hexdigest()
+            if source_tar_digest is None:
+                source_tar_digest, source_archive = tar_digest, archive
+            assert source_tar_digest == tar_digest, 'native source archives contain different trees'
+            crossfs = None
+            if system == 'linux':
+                crossfs_path = directory / 'migration-cross-filesystem.json'
+                crossfs = json.loads(crossfs_path.read_text())
+                assert crossfs['source_commit'] == commit and crossfs['binary_sha256'] == digest
+                assert crossfs['source_checkout_clean'] is True
+                assert crossfs['driver_sha256'] == hashlib.sha256(pathlib.Path('harness/migration_filesystems.py').read_bytes()).hexdigest()
+                assert crossfs['different_filesystems_verified'] is True
+                assert crossfs['original_bytes_identity_mode_mtime_preserved'] is True
+                assert crossfs['real_kernel_write_failure_preserves_original_and_no_completion'] is True
             records.append({'target': report['target'], 'candidate_sha256': digest,
                             'runner_identity': report['runner_identity'], 'runner_observations': observed,
                             'toolchain': (first / 'TOOLCHAIN').read_text().strip(),
                             'profile': (first / 'BUILD_PROFILE').read_text(),
+                            'source_tar_sha256': tar_digest,
+                            'linux_cross_filesystem_verified': crossfs is not None,
                             'report_sha256': hashlib.sha256((directory / 'native-core.json').read_bytes()).hexdigest()})
             binaries.append((candidate, name))
     output.mkdir(parents=True)
@@ -59,11 +81,18 @@ def main():
         (output / name).chmod(0o755)
     for name in ['LICENSE', 'THIRD_PARTY_NOTICES.md']:
         shutil.copyfile(name, output / name)
+    shutil.copyfile(source_archive, output / 'anv-source.tar.gz')
+    (output / 'SOURCE_COMMIT').write_text(commit+'\n')
+    (output / 'packaging').mkdir()
+    for name in ['install.sh', 'uninstall.sh', 'Install-Anv.ps1', 'Uninstall-Anv.ps1', 'README.md']:
+        shutil.copyfile(pathlib.Path('packaging') / name, output / 'packaging' / name)
     manifest = {'classification': 'DEVELOPMENT_NATIVE_CORE_ONLY', 'source_commit': commit,
                 'full_product_completion': False, 'publication_authorized': False, 'targets': records}
     (output / 'NATIVE_PROVENANCE.json').write_text(json.dumps(manifest, indent=2)+'\n')
-    files = sorted(p for p in output.iterdir() if p.is_file())
-    (output / 'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in files))
+    files = sorted(p for p in output.rglob('*') if p.is_file())
+    sums = ''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(output).as_posix()+'\n' for p in files)
+    (output / 'SHA256SUMS').write_text(sums)
+    print(sums, end='')
     print('Six native reproducible development candidates assembled; full-product gate still required. Nothing published.')
 
 
