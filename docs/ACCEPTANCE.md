@@ -1,0 +1,26 @@
+# Acceptance matrix
+
+Evidence lives in harness/evidence. A local PASS does not imply hosted CI or
+macOS runtime verification. All fixtures are synthetic.
+
+| Area | Positive/control | Required negative | Current evidence |
+| --- | --- | --- | --- |
+| dotenv | literal empty/nonempty values | duplicates, interpolation, malformed records | unit/race tests |
+| vault | authenticated roundtrip and names | wrong key, ciphertext tamper, overwrite, link, public mode | unit/race tests |
+| staging | actual exported patch application | traversal, links, binary, extra files, wrong digest, tampered baseline | unit/race tests and system patch |
+| filesystem isolation | unguarded host marker readable | same marker absent under guard | real Linux Docker |
+| environment | synthetic env visible in control | inherited project env absent under guard | real Linux Docker |
+| root filesystem | control can write | guarded write denied | real Linux Docker |
+| privilege | control UID zero | guarded UID non-root, CapEff zero, NNP set | real Linux Docker |
+| namespaces/config | daemon inspect before start | no host PID/UTS/IPC/network, no mounts or devices | real Linux Docker |
+| network | local server reachable in control | same target unreachable under guard/trusted run | real Linux Docker |
+| image policy | immutable scratch ID | mutable tag, extra env, declared volume | real Linux Docker |
+| signature | valid owner-signed plan | changed policy fields, wrong signer, expiry, alternate JSON | unit/race tests |
+| selected keys | approved synthetic key present | unselected key absent | real trusted container |
+| output | probe writes synthetic value | CLI emits status only | real trusted container |
+| replay | first approved run succeeds | second use fails | real trusted container |
+| online profiles | none | no unsafe fallback | unverified; no claims |
+| macOS guard | none | runtime refusal | cross-build only; runtime unverified |
+
+Pending: independent review, broader crash/recovery/cleanup tests, hosted CI
+confirmation and real macOS runtime checks. No mocked test is isolation evidence.

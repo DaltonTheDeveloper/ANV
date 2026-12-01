@@ -1,0 +1,259 @@
+// Package vault stores a single authenticated encrypted dotenv document.
+// It deliberately exposes names, never values, to CLI callers.
+package vault
+
+import (
+	"bytes"
+	"crypto/aes"
+	"crypto/cipher"
+	"crypto/ed25519"
+	"crypto/rand"
+	"crypto/sha256"
+	"encoding/hex"
+	"errors"
+	"github.com/DaltonTheDeveloper/ANV/internal/approval"
+	"io"
+	"os"
+	"sort"
+	"strings"
+	"syscall"
+	"time"
+
+	"github.com/DaltonTheDeveloper/ANV/internal/dotenv"
+)
+
+const header = "ANV-VAULT-1\n"
+
+var Err = errors.New("vault operation refused")
+
+// Key reads exactly 32 random key bytes from a dedicated input stream. This is
+// not a password KDF: owners must generate and protect a random 256-bit key.
+func Key(r io.Reader) ([]byte, error) {
+	k, e := io.ReadAll(io.LimitReader(r, 33))
+	if e != nil || len(k) != 32 {
+		return nil, Err
+	}
+	return k, nil
+}
+func aead(key []byte) (cipher.AEAD, error) {
+	if len(key) != 32 {
+		return nil, Err
+	}
+	b, e := aes.NewCipher(key)
+	if e != nil {
+		return nil, Err
+	}
+	return cipher.NewGCM(b)
+}
+func seal(key, plain []byte) ([]byte, error) {
+	a, e := aead(key)
+	if e != nil {
+		return nil, Err
+	}
+	n := make([]byte, a.NonceSize())
+	if _, e = rand.Read(n); e != nil {
+		return nil, Err
+	}
+	out := append([]byte(header), n...)
+	return a.Seal(out, n, plain, []byte(header)), nil
+}
+func open(key, data []byte) ([]byte, error) {
+	a, e := aead(key)
+	if e != nil || len(data) < len(header)+a.NonceSize()+a.Overhead() || !bytes.HasPrefix(data, []byte(header)) {
+		return nil, Err
+	}
+	n := data[len(header) : len(header)+a.NonceSize()]
+	p, e := a.Open(nil, n, data[len(header)+a.NonceSize():], []byte(header))
+	if e != nil {
+		return nil, Err
+	}
+	return p, nil
+}
+func owned(fi os.FileInfo, dir bool) bool {
+	s, ok := fi.Sys().(*syscall.Stat_t)
+	return ok && s.Uid == uint32(os.Getuid()) && fi.Mode().Perm()&0077 == 0 && ((dir && fi.IsDir()) || (!dir && fi.Mode().IsRegular()))
+}
+
+// PrivateRoot pins an existing owner-private directory. Creation is explicit:
+// this avoids accidentally placing a vault beneath a public default directory.
+func PrivateRoot(path string) (*os.Root, error) {
+	fi, e := os.Lstat(path)
+	if e != nil || !owned(fi, true) {
+		return nil, Err
+	}
+	r, e := os.OpenRoot(path)
+	if e != nil {
+		return nil, Err
+	}
+	fi, e = r.Stat(".")
+	if e != nil || !owned(fi, true) {
+		r.Close()
+		return nil, Err
+	}
+	return r, nil
+}
+func read(r *os.Root, name string) ([]byte, error) {
+	f, e := r.OpenFile(name, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
+	if e != nil {
+		return nil, Err
+	}
+	defer f.Close()
+	fi, e := f.Stat()
+	if e != nil || !owned(fi, false) || fi.Size() > 1048704 {
+		return nil, Err
+	}
+	b, e := io.ReadAll(io.LimitReader(f, 1048705))
+	if e != nil || len(b) > 1048704 {
+		return nil, Err
+	}
+	return b, nil
+}
+
+// Import writes vault.bin once; it never replaces an existing vault or removes
+// the source. Public references are returned only after durable encrypted save.
+func Import(r *os.Root, key, plain []byte) (string, error) {
+	m, e := dotenv.Parse(bytes.NewReader(plain))
+	if e != nil {
+		return "", Err
+	}
+	enc, e := seal(key, plain)
+	if e != nil {
+		return "", Err
+	}
+	f, e := r.OpenFile("vault.bin", os.O_WRONLY|os.O_CREATE|os.O_EXCL|syscall.O_NOFOLLOW, 0600)
+	if e != nil {
+		return "", Err
+	}
+	_, e = f.Write(enc)
+	if e == nil {
+		e = f.Sync()
+	}
+	ce := f.Close()
+	if e != nil || ce != nil {
+		return "", Err
+	}
+	names := sorted(m)
+	var b strings.Builder
+	for _, n := range names {
+		b.WriteString(n + "=anv://" + n + "\n")
+	}
+	return b.String(), nil
+}
+func sorted(m map[string]string) []string {
+	n := make([]string, 0, len(m))
+	for k := range m {
+		n = append(n, k)
+	}
+	sort.Strings(n)
+	return n
+}
+func Names(r *os.Root, key []byte) ([]string, error) {
+	b, e := read(r, "vault.bin")
+	if e != nil {
+		return nil, Err
+	}
+	p, e := open(key, b)
+	if e != nil {
+		return nil, Err
+	}
+	defer clear(p)
+	m, e := dotenv.Parse(bytes.NewReader(p))
+	if e != nil {
+		return nil, Err
+	}
+	return sorted(m), nil
+}
+
+// InitOwner establishes a separate signing authority in owner-private storage.
+// This directory and its keys must never be shared with the guarded agent.
+func InitOwner(r *os.Root) error {
+	public, private, e := ed25519.GenerateKey(rand.Reader)
+	if e != nil {
+		return Err
+	}
+	defer clear(private)
+	if e = privateWrite(r, "owner.key", private); e != nil {
+		return Err
+	}
+	return privateWrite(r, "owner.pub", public)
+}
+func privateWrite(r *os.Root, name string, b []byte) error {
+	f, e := r.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_EXCL|syscall.O_NOFOLLOW, 0600)
+	if e != nil {
+		return Err
+	}
+	_, e = f.Write(b)
+	if e == nil {
+		e = f.Sync()
+	}
+	ce := f.Close()
+	if e != nil || ce != nil {
+		return Err
+	}
+	directory, e := r.Open(".")
+	if e != nil {
+		return Err
+	}
+	defer directory.Close()
+	if directory.Sync() != nil {
+		return Err
+	}
+	return nil
+}
+func Authorize(r *os.Root, data, sig []byte) (approval.Verified, error) {
+	b, e := read(r, "owner.pub")
+	if e != nil {
+		return approval.Verified{}, Err
+	}
+	v, e := approval.Verify(data, sig, ed25519.PublicKey(b), time.Now())
+	if e != nil {
+		return approval.Verified{}, Err
+	}
+	return v, nil
+}
+
+// Use consumes a valid approval once and passes only its selected keys to the
+// trusted runtime. There is deliberately no CLI route to retrieve these values.
+func Use(r *os.Root, key []byte, v approval.Verified, run func(map[string]string) error) error {
+	if !v.Current(time.Now()) {
+		return Err
+	}
+	b, e := read(r, "vault.bin")
+	if e != nil {
+		return Err
+	}
+	p, e := open(key, b)
+	if e != nil {
+		return Err
+	}
+	defer clear(p)
+	m, e := dotenv.Parse(bytes.NewReader(p))
+	if e != nil {
+		return Err
+	}
+	selected := map[string]string{}
+	for _, n := range v.Plan().Keys {
+		value, ok := m[n]
+		if !ok {
+			return Err
+		}
+		selected[n] = value
+	}
+	if e = privateWrite(r, "used-"+v.Receipt(), []byte("consumed\n")); e != nil {
+		return Err
+	}
+	return run(selected)
+}
+
+func SignPlan(r *os.Root, data []byte, expected string) ([]byte, error) {
+	h := sha256.Sum256(data)
+	if hex.EncodeToString(h[:]) != expected {
+		return nil, Err
+	}
+	private, e := read(r, "owner.key")
+	if e != nil {
+		return nil, Err
+	}
+	defer clear(private)
+	return approval.Sign(data, ed25519.PrivateKey(private), time.Now())
+}

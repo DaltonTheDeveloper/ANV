@@ -1,0 +1,20 @@
+{
+  "version": "0.1.0-rc.1",
+  "classification": "BLOCKED",
+  "release_ready": false,
+  "blockers": [
+    "Independent review pending",
+    "Expanded failure/recovery acceptance pending",
+    "Release artifacts and launch documentation pending",
+    "GitHub push blocked by connector access"
+  ],
+  "verified_profiles": [
+    "Linux offline synthetic image guard (initial matrix only)",
+    "Linux offline signed synthetic trusted run (initial matrix only)"
+  ],
+  "experimental_unverified": [
+    "Codex online",
+    "Claude online",
+    "macOS guard"
+  ]
+}

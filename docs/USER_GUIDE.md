@@ -1,0 +1,51 @@
+# Experimental user guide
+
+Use synthetic values only while release gates remain blocked. Go 1.25+ builds
+`./cmd/anv`; `anv help` lists commands. No command prints secret values.
+
+## Owner preparation
+
+Keep original inputs. Create an owner-private directory outside all repositories,
+agent workspaces and container mounts. Generate a random 32-byte encryption key
+using a trusted OS random source; keep it owner-private and outside agent access.
+It is a raw key, not a password. Back up the key and originals: recovery and
+rotation are not implemented. Never pass values or this key on command lines.
+
+Import syntax is `anv import INPUT PRIVATE_DIRECTORY PUBLIC_ANV`, with exactly
+32 raw key bytes on stdin through EOF. Existing output files/vaults are refused.
+The input is never deleted. If public-file creation fails after encrypted save,
+the vault remains; inspect it using list/doctor rather than repeating import.
+See [vault format](design/VAULT.md) for limitations.
+
+`anv list PRIVATE_DIRECTORY` and `anv doctor PRIVATE_DIRECTORY` take the same
+key stream. They emit only sorted names or vault status. The public `.anv` is
+inert; ANV does not resolve it inside agent containers.
+
+## Agent work and owner review
+
+Select and inspect ordinary text files explicitly. `anv stage SOURCE SNAPSHOT
+FILE...` returns a review digest. Keep that digest outside the agent workspace.
+Work on a separate copy containing only selected files; use `anv export SNAPSHOT
+EDITED EXPECTED_DIGEST NEW_PATCH`. Review and apply patches manually. ANV never
+applies them. Binary files, additions/deletions and hidden paths are unsupported.
+See [staging rules](design/STAGING.md).
+
+Build and review an image outside the untrusted agent. `anv guard sha256:ID
+/program ARGS...` runs code already baked into that image. No repository, home,
+secrets, metadata or socket is mounted. There is no proxy or online-mode fallback.
+See [guard rules](design/GUARD.md). Current implementation does not provide an
+interactive source-editing mount or a named online agent integration.
+
+## Trusted execution
+
+The owner initializes a signing authority, reviews a canonical plan and signs
+its retained digest. The trusted image must carry the reviewed manifest label.
+The approved image executes with exact fixed args, selected key names and offline
+network. Program output is suppressed and approval is consumed once. Run these
+commands only outside agents, as described in [owner protocol](design/OWNER.md).
+The image and Docker daemon are trusted; suppressed output does not eliminate
+side channels. A failed run needs a new reviewed approval. Failed container
+cleanup reports failure; inspect the trusted Docker daemon manually before retry.
+
+See scripts/demo.sh for a source-preserving synthetic example, and
+harness/isolation.sh for the actual disposable container acceptance workflow.

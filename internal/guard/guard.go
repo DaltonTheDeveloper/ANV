@@ -1,0 +1,244 @@
+// Package guard runs a reviewed image with no host mounts or secrets.
+package guard
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"github.com/DaltonTheDeveloper/ANV/internal/approval"
+	"io"
+	"os"
+	"os/exec"
+	"regexp"
+	"runtime"
+	"sort"
+	"strings"
+	"syscall"
+	"time"
+)
+
+var Err = errors.New("guard refused")
+var imageID = regexp.MustCompile(`^sha256:[0-9a-f]{64}$`)
+
+func dockerPath() string {
+	for _, p := range []string{"/usr/bin/docker", "/usr/local/bin/docker"} {
+		fi, e := os.Stat(p)
+		if e != nil || !fi.Mode().IsRegular() || fi.Mode().Perm()&0022 != 0 {
+			continue
+		}
+		st, ok := fi.Sys().(*syscall.Stat_t)
+		if ok && st.Uid == 0 {
+			return p
+		}
+	}
+	return "/nonexistent/anv-refused-docker"
+}
+
+type image struct {
+	ID     string `json:"Id"`
+	Config struct {
+		Env     []string
+		Volumes map[string]json.RawMessage
+		OnBuild []string
+		Labels  map[string]string
+	}
+}
+
+func command(ctx context.Context, config string, args ...string) *exec.Cmd {
+	a := append([]string{"--config", config, "--host=unix:///var/run/docker.sock"}, args...)
+	c := exec.CommandContext(ctx, dockerPath(), a...)
+	c.Env = []string{"PATH=/usr/local/bin:/usr/bin:/bin"}
+	return c
+}
+func validate(ctx context.Context, config, id, manifest string) error {
+	info, e := command(ctx, config, "info", "--format={{json .SecurityOptions}}").Output()
+	var security []string
+	if e != nil || json.Unmarshal(info, &security) != nil {
+		return Err
+	}
+	seccomp := false
+	for _, s := range security {
+		if s == "name=seccomp,profile=builtin" {
+			seccomp = true
+		}
+	}
+	if !seccomp {
+		return Err
+	}
+	if !imageID.MatchString(id) {
+		return Err
+	}
+	b, e := command(ctx, config, "image", "inspect", id).Output()
+	if e != nil {
+		return Err
+	}
+	var images []image
+	if json.Unmarshal(b, &images) != nil || len(images) != 1 || images[0].ID != id {
+		return Err
+	}
+	v := images[0].Config
+	if manifest != "" && v.Labels["org.anv.manifest.sha256"] != manifest {
+		return Err
+	}
+	if (len(v.Env) != 1 || v.Env[0] != "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin") || len(v.Volumes) != 0 || len(v.OnBuild) != 0 {
+		return Err
+	}
+	return nil
+}
+func Args(id string, argv []string) ([]string, error) {
+	if !imageID.MatchString(id) || len(argv) == 0 || !strings.HasPrefix(argv[0], "/") || strings.ContainsRune(argv[0], 0) {
+		return nil, Err
+	}
+	a := []string{"create", "--network=none", "--env=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "--user=65534:65534", "--cap-drop=ALL", "--security-opt=no-new-privileges=true", "--read-only", "--no-healthcheck", "--ipc=none", "--cgroupns=private", "--pids-limit=64", "--memory=256m", "--cpus=1", "--workdir=/", "--hostname=anv", "--log-driver=none", "--entrypoint=" + argv[0], id}
+	return append(a, argv[1:]...), nil
+}
+
+// Run has no mount, secret or networking options. Only Docker's canonical PATH
+// default is permitted; other image environment or volumes are refused.
+func Run(ctx context.Context, id string, argv []string, out, stderr io.Writer) error {
+	return run(ctx, id, argv, nil, "", out, stderr)
+}
+
+// Trusted never exposes program output to the agent. Only a current verified
+// owner plan may select secret-bearing environment entries; no mounts exist.
+func Trusted(ctx context.Context, v approval.Verified, secrets map[string]string) error {
+	if !v.Current(time.Now()) {
+		return Err
+	}
+	p := v.Plan()
+	if len(secrets) != len(p.Keys) {
+		return Err
+	}
+	env := make([]string, 0, len(p.Keys))
+	for _, k := range p.Keys {
+		x, ok := secrets[k]
+		if !ok || strings.ContainsAny(x, "\x00\n\r") {
+			return Err
+		}
+		env = append(env, k+"="+x)
+	}
+	return run(ctx, p.Image, p.Argv, env, p.Manifest, io.Discard, io.Discard)
+}
+func run(ctx context.Context, id string, argv []string, secrets []string, manifest string, out, stderr io.Writer) (result error) {
+	if runtime.GOOS != "linux" {
+		return Err
+	}
+	args, e := Args(id, argv)
+	if e != nil {
+		return Err
+	}
+	config, e := os.MkdirTemp("", "anv-docker-")
+	if e != nil {
+		return Err
+	}
+	defer os.RemoveAll(config)
+	if e = validate(ctx, config, id, manifest); e != nil {
+		return Err
+	}
+	if len(secrets) > 0 {
+		index := 0
+		for i, a := range args {
+			if a == id {
+				index = i
+				break
+			}
+		}
+		if index == 0 {
+			return Err
+		}
+		args = append(append(append([]string(nil), args[:index]...), "--env-file=/dev/stdin"), args[index:]...)
+	}
+	create := command(ctx, config, args...)
+	if len(secrets) > 0 {
+		create.Stdin = strings.NewReader(strings.Join(secrets, "\n") + "\n")
+	}
+	b, e := create.Output()
+	if e != nil {
+		return Err
+	}
+	cid := strings.TrimSpace(string(b))
+	if !regexp.MustCompile(`^[0-9a-f]{64}$`).MatchString(cid) {
+		return Err
+	}
+	defer func() {
+		cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		if command(cleanup, config, "rm", "--force", cid).Run() != nil {
+			result = Err
+		}
+	}()
+
+	if e = inspect(ctx, config, cid, secrets); e != nil {
+		return Err
+	}
+	c := command(ctx, config, "start", "--attach", cid)
+	c.Stdout = out
+	c.Stderr = stderr
+	if c.Run() != nil {
+		return Err
+	}
+	b, e = command(ctx, config, "inspect", "--format={{.State.ExitCode}}", cid).Output()
+	if e != nil || strings.TrimSpace(string(b)) != "0" {
+		return Err
+	}
+	return nil
+}
+
+// inspect verifies the daemon accepted the restrictions before execution.
+func inspect(ctx context.Context, config, id string, secrets []string) error {
+	b, e := command(ctx, config, "inspect", id).Output()
+	if e != nil {
+		return Err
+	}
+	var v []struct {
+		Config struct {
+			User       string
+			Env        []string
+			WorkingDir string
+		}
+		Mounts     []json.RawMessage
+		HostConfig struct {
+			Privileged      bool
+			ReadonlyRootfs  bool
+			NetworkMode     string
+			PidMode         string
+			IpcMode         string
+			UTSMode         string
+			CgroupnsMode    string
+			CapAdd          []string
+			CapDrop         []string
+			SecurityOpt     []string
+			Binds           []string
+			Devices         []json.RawMessage
+			DeviceRequests  []json.RawMessage
+			PublishAllPorts bool
+		}
+	}
+	if json.Unmarshal(b, &v) != nil || len(v) != 1 {
+		return Err
+	}
+	c := v[0]
+	h := c.HostConfig
+	expected := append([]string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"}, secrets...)
+	sort.Strings(expected)
+	sort.Strings(c.Config.Env)
+	actualJSON, _ := json.Marshal(c.Config.Env)
+	expectedJSON, _ := json.Marshal(expected)
+	if c.Config.User != "65534:65534" || c.Config.WorkingDir != "/" || !bytes.Equal(actualJSON, expectedJSON) || len(c.Mounts) != 0 || h.Privileged || !h.ReadonlyRootfs || h.NetworkMode != "none" || h.PidMode != "" || h.UTSMode != "" || h.IpcMode != "none" || h.CgroupnsMode != "private" || len(h.CapAdd) != 0 || len(h.CapDrop) != 1 || h.CapDrop[0] != "ALL" || len(h.Binds) != 0 || len(h.Devices) != 0 || len(h.DeviceRequests) != 0 || h.PublishAllPorts {
+		return Err
+	}
+	found := false
+	for _, s := range h.SecurityOpt {
+		if s == "no-new-privileges=true" || s == "no-new-privileges" {
+			found = true
+		}
+		if strings.Contains(s, "unconfined") {
+			return Err
+		}
+	}
+	if !found {
+		return Err
+	}
+	return nil
+}

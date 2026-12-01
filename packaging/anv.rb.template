@@ -1,0 +1,18 @@
+# Template only. No public release has been published.
+# Replace CHECKSUM and verify the URL after owner-authorized publication.
+class Anv < Formula
+  desc "Access, Not Values: experimental local credential isolation"
+  homepage "https://github.com/DaltonTheDeveloper/ANV"
+  version "0.1.0-rc.1"
+  license "MIT"
+  platform = OS.mac? ? "darwin" : "linux"
+  architecture = Hardware::CPU.arm? ? "arm64" : "amd64"
+  url "https://github.com/DaltonTheDeveloper/ANV/releases/download/v#{version}/anv-#{platform}-#{architecture}"
+  sha256 "REPLACE_WITH_VERIFIED_PLATFORM_CHECKSUM"
+  def install
+    bin.install Dir["anv-*"].first => "anv"
+  end
+  test do
+    assert_match "experimental", shell_output("#{bin}/anv version")
+  end
+end
