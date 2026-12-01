@@ -1,6 +1,6 @@
 {
-  "phase": 11,
-  "status": "reviewed_migration_and_canonical_six_native_candidate_verified",
+  "phase": 12,
+  "status": "common_backend_podman_native_discovery_pending",
   "completed": [
     "foundation",
     "strict parser",
@@ -45,7 +45,7 @@
     "Source packaging normalized directly from committed blobs; real Git fixture/EOL/binary/mode/tamper controls pass; cross-native assembly rerun pending",
     "feabfd6: six actual native corrected/key-hardened candidate jobs and exact-Git canonical source assembly pass twice; Linux cross-filesystem and real Docker regressions pass; all six CI binary checksums match across independent native hosts"
   ],
-  "next": "Common Docker/Podman native/VM backend with exact capability/setup/recovery; portable native trusted-app injection; migration rebind/multiple-original/fault matrix; PTY/full text operations/dependencies/network/real online auth profiles; full WSL2/native matrix/packages/final review",
+  "next": "Inspect controlled native Podman discovery results, fix/record capability prerequisites, then implement typed common backend client and strict adapters without changing Docker-only V1 approvals",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",

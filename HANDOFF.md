@@ -9,6 +9,10 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
+Phase12 is starting with controlled synthetic native Linux Podman discovery.
+No production backend selection changed. See docs/design/BACKENDS.md and the
+early independent design review030; actual discovery results are pending.
+
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
 incomplete until their entire native/backend/online requirements pass.
 

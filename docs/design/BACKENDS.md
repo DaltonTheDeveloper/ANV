@@ -1,0 +1,51 @@
+# Common backend admission and current discovery
+
+The mandatory product requires equivalent actual Docker and Podman enforcement
+on Linux, macOS, Windows and WSL2, on both required architectures. Existing
+production execution remains Linux Docker only. No Podman/VM/online support is
+enabled by a discovery test, and none of the80 gates is waived.
+
+The common client must carry an immutable backend and transport identity through
+every operation, including cleanup contexts and a private nonsecret transaction
+recovery journal. A context value alone is insufficient: existing cleanup uses
+independent background contexts. Cleanup must match the exact transaction label,
+inspect immutable container IDs and remove only those IDs and their exact owned
+memory volume. Missing/changed service identity must refuse recovery; no prune,
+broad name deletion, silent daemon switch or host execution fallback is allowed.
+
+Docker V1 owner approvals remain Docker-only. A different backend/transport must
+use an explicit new signed protocol version/domain, binding actual service/VM
+identity and the full requested policy. Workspaces never accept vault keys or
+project values. Native application injection is a distinct owner protocol.
+
+Podman admission must control SERVER configuration, not just sanitize its client.
+The service must use controlled containers.conf, empty auto-mount and hook sources,
+fixed trusted OCI runtime/seccomp defaults, no ambient credentials/proxies, and
+explicit storage/run roots. A socket path alone does not prove those properties.
+Backend-specific inspect adapters must require field presence/type, reject
+unsupported or conflicting settings and check effective resources before intake.
+
+`harness/podman_discovery.py` is an initial synthetic native Linux CI fixture.
+It starts a dedicated empty rootful service with explicit configuration and no
+inherited owner credentials, using sudo only as the hosted test administrator.
+Product code never invokes sudo. It builds a public scratch image and checks
+positive writable/network controls, actual UID/capabilities/NNP/seccomp/namespaces,
+CPU/memory/process bounds, a new bounded tmpfs volume, freezing and edit/subprocess
+output. It separately probes direct frozen archive copy and a strict read-only
+peer exporter while the writer stays frozen. The latter is a potential backend
+transport, not permission to copy from a live writer. Failed controls make the
+discovery job fail; reports retain exact commands and observed metadata.
+
+Rootful does not attest rootless. Linux does not attest a desktop VM, WSL2 or
+another architecture. Native macOS/Windows VM profiles must pin host executable
+trust, native guest architecture, service generation/SSH identity and dedicated
+no-share VM configuration, and prove equivalent actual isolation. Do not inherit
+project SSH/config/credential agents or expose engine sockets, host homes/repos,
+private vaults or retained originals to untrusted code.
+
+The early independent design review is recorded separately in evidence030.
+It is not runtime or final-product certification. Discovery results, production
+implementation, final independent review and full native/online gates remain
+distinct. Missing freezer, seccomp, resources, private namespaces, controlled
+service configuration or effective frozen export always refuses before source
+or authentication intake.

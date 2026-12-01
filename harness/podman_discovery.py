@@ -1,0 +1,262 @@
+"""Actual synthetic native Linux Podman discovery; never product certification.
+
+Runs a dedicated, empty, controlled rootful service on an ephemeral hosted CI VM.
+No existing containers, storage, owner credentials or project inputs are used.
+Product code never invokes sudo. Missing capabilities make this job fail.
+"""
+import argparse
+import hashlib
+import io
+import json
+import os
+import pathlib
+import platform
+import shutil
+import socket
+import stat
+import subprocess
+import tarfile
+import tempfile
+import threading
+import time
+import uuid
+
+PATH = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
+TMPFS = 'rw,nosuid,nodev,exec,size=134217728,mode=0700,uid=65534,gid=65534'
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError('Optimized Python cannot qualify a backend')
+    parser = argparse.ArgumentParser()
+    parser.add_argument('arch', choices=['amd64', 'arm64'])
+    parser.add_argument('output')
+    args = parser.parse_args()
+    output = pathlib.Path(args.output).resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    report = {'classification': 'SYNTHETIC_DISCOVERY_ONLY', 'production_backend_enabled': False,
+              'full_product_completion': False, 'rootful_not_rootless': True,
+              'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+              'host': {'system': platform.system(), 'machine': platform.machine(), 'kernel': platform.release()},
+              'commands': [], 'required_capabilities': {}}
+    caps = report['required_capabilities']
+    temporary = pathlib.Path(tempfile.mkdtemp(prefix='anv-podman-discovery-'))
+    service, server_socket, server_thread = None, None, None
+    names = []
+    volume = None
+    token = uuid.uuid4().hex
+    env = {'PATH': PATH, 'HOME': str(temporary / 'home'), 'CONTAINERS_CONF': str(temporary / 'containers.conf'),
+           'CONTAINERS_REGISTRIES_CONF': str(temporary / 'registries.conf'), 'REGISTRY_AUTH_FILE': str(temporary / 'auth.json')}
+    client = ['/usr/bin/podman', '--remote', '--url=unix://'+str(temporary / 'podman.sock')]
+    def call(argv, stdin=None, expected=0, custom_env=None):
+        p = subprocess.run(list(map(str, argv)), input=stdin, capture_output=True, timeout=60, env=custom_env if custom_env is not None else env)
+        entry = {'argv': list(map(str, argv)), 'exit_code': p.returncode, 'stdout_bytes': len(p.stdout),
+                 'stdout_sha256': hashlib.sha256(p.stdout).hexdigest(), 'stderr': p.stderr.decode(errors='replace')[:16000]}
+        if b'\0' not in p.stdout:
+            entry['stdout'] = p.stdout.decode(errors='replace')[:100000]
+        report['commands'].append(entry)
+        if expected is not None and p.returncode != expected:
+            raise RuntimeError('Command refused: '+repr(entry))
+        return p
+    def pod(*argv, **kwargs):
+        return call([*client, *argv], **kwargs)
+    def inspect(name):
+        values = json.loads(pod('inspect', name).stdout)
+        assert len(values) == 1
+        return values[0]
+    def create(argv):
+        name = 'anv-discovery-'+uuid.uuid4().hex
+        names.append(name)
+        cid = pod('create', '--name='+name, '--label=org.anv.discovery='+token, *argv).stdout.decode().strip()
+        assert len(cid) == 64 and all(c in '0123456789abcdef' for c in cid)
+        return cid
+    def strict(image, entry='/probe', command_args=(), mount=None):
+        flags = ['--network=none', '--user=65534:65534', '--cap-drop=ALL', '--security-opt=no-new-privileges=true',
+                 '--read-only', '--read-only-tmpfs=false', '--unsetenv-all', '--http-proxy=false', '--env=PATH='+PATH,
+                 '--ipc=none', '--pid=private', '--uts=private', '--cgroupns=private', '--pids-limit=64', '--memory=256m',
+                 '--cpus=1', '--workdir=/', '--hostname=anv', '--log-driver=none', '--entrypoint='+entry]
+        if mount:
+            flags.append('--mount='+mount)
+        return create([*flags, image, *command_args])
+    def frozen_file(cid, name):
+        p = pod('cp', cid+':/work/'+name, '-', expected=None)
+        if p.returncode:
+            return None
+        try:
+            with tarfile.open(fileobj=io.BytesIO(p.stdout), mode='r:') as archive:
+                entries = archive.getmembers()
+                if len(entries) != 1 or entries[0].name != name or not entries[0].isfile() or entries[0].size > 4096:
+                    return None
+                return archive.extractfile(entries[0]).read()
+        except tarfile.TarError:
+            return None
+    def kernel(facts):
+        s = facts['status']
+        return facts['uid'] == facts['gid'] == 65534 and s['NoNewPrivs'] == '1' and s['Seccomp'] == '2' and all(int(s[k], 16) == 0 for k in ['CapEff', 'CapPrm', 'CapBnd'])
+    cleanup_ok = True
+    try:
+        assert platform.system() == 'Linux'
+        arch = {'x86_64': 'amd64', 'aarch64': 'arm64'}[platform.machine().lower()]
+        assert arch == args.arch
+        for executable in ['/usr/bin/podman', '/usr/bin/sudo']:
+            info = os.stat(executable)
+            assert stat.S_ISREG(info.st_mode) and info.st_uid == 0 and info.st_mode & 0o022 == 0
+        for directory in ['home', 'hooks', 'context', 'engine-run']:
+            (temporary / directory).mkdir(mode=0o700)
+        (temporary / 'auth.json').write_text('{"auths":{}}\n')
+        (temporary / 'registries.conf').write_text('unqualified-search-registries = []\n')
+        (temporary / 'mounts.conf').write_text('')
+        config = '[containers]\nenv = []\nenv_host = false\nhttp_proxy = false\nmounts = []\ndefault_sysctls = []\n[engine]\ncgroup_manager = "cgroupfs"\nevents_logger = "file"\nhooks_dir = ['+json.dumps(str(temporary / 'hooks'))+']\n'
+        (temporary / 'containers.conf').write_text(config)
+        report['server_config_sha256'] = hashlib.sha256(config.encode()).hexdigest()
+        build_env = dict(os.environ, GOOS='linux', GOARCH=args.arch, CGO_ENABLED='0', GOFLAGS='', GOENV='off', GOWORK='off', GOTOOLCHAIN='local')
+        observed = call(['go', 'env', 'GOHOSTOS', 'GOHOSTARCH'], custom_env=build_env).stdout.decode().split()
+        assert observed == ['linux', args.arch]
+        call(['go', 'build', '-trimpath', '-o', temporary / 'context/probe', './harness/backendprobe'], custom_env=build_env)
+        runtime = temporary / 'context/runtime'
+        for tool in ['/bin/tar', '/bin/sleep', '/bin/sh']:
+            dependencies = call(['/usr/bin/ldd', tool]).stdout.decode().split()
+            for path in {tool, *(x for x in dependencies if x.startswith('/') and pathlib.Path(x).is_file())}:
+                dest = runtime / path.lstrip('/')
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, dest, follow_symlinks=True)
+        for directory in [runtime, *(p for p in runtime.rglob('*') if p.is_dir())]:
+            directory.chmod(0o755)
+        (temporary / 'context/control').mkdir()
+        (temporary / 'context/control/marker').write_text('synthetic writable control\n')
+        (temporary / 'context/Dockerfile').write_text('FROM scratch\nENV PATH='+PATH+'\nCOPY --chmod=0755 probe /probe\nCOPY --chmod=0755 runtime /\nCOPY --chown=65534:65534 --chmod=0700 control /control\n')
+        runtime_exe = next(p for p in ['/usr/bin/crun', '/usr/bin/runc'] if pathlib.Path(p).is_file())
+        server_argv = ['/usr/bin/podman', '--root='+str(temporary / 'graph'), '--runroot='+str(temporary / 'run'),
+                       '--storage-driver=vfs', '--cgroup-manager=cgroupfs', '--events-backend=file', '--runtime='+runtime_exe,
+                       '--hooks-dir='+str(temporary / 'hooks'), '--default-mounts-file='+str(temporary / 'mounts.conf'),
+                       'system', 'service', '--time=15', 'unix://'+str(temporary / 'podman.sock')]
+        report['server_argv'] = server_argv
+        server_env = dict(env, XDG_RUNTIME_DIR=str(temporary / 'engine-run'))
+        with (output / 'server.log').open('wb') as server_log:
+            service = subprocess.Popen(['/usr/bin/sudo', '-n', '/usr/bin/env', '-i', *(k+'='+v for k, v in server_env.items()), *server_argv], stdout=server_log, stderr=subprocess.STDOUT)
+        deadline = time.monotonic()+10
+        while not (temporary / 'podman.sock').exists() and service.poll() is None and time.monotonic() < deadline:
+            time.sleep(0.05)
+        assert stat.S_ISSOCK((temporary / 'podman.sock').lstat().st_mode)
+        call(['/usr/bin/sudo', '-n', '/usr/bin/chown', str(os.getuid())+':'+str(os.getgid()), temporary / 'podman.sock'])
+        report['version'] = json.loads(pod('version', '--format=json').stdout)
+        report['info'] = json.loads(pod('info', '--format=json').stdout)
+        pod('build', '--pull=never', '--network=none', '--no-cache', '--tag=anv-discovery:'+token, temporary / 'context')
+        image_info = json.loads(pod('image', 'inspect', 'anv-discovery:'+token).stdout)[0]
+        image = image_info['Id']
+        report['image'] = image_info
+        server_socket = socket.socket()
+        server_socket.bind(('127.0.0.1', 0))
+        server_socket.listen()
+        target = '127.0.0.1:'+str(server_socket.getsockname()[1])
+        def serve():
+            try:
+                while True:
+                    connection, _ = server_socket.accept()
+                    connection.close()
+            except OSError:
+                return
+        server_thread = threading.Thread(target=serve, daemon=True)
+        server_thread.start()
+        control = create(['--network=host', '--user=65534:65534', '--env=ANV_SYNTHETIC_LEAK=synthetic-only', '--entrypoint=/probe', image, 'facts', target])
+        control_facts = json.loads(pod('start', '--attach', control).stdout)
+        report['control_facts'] = control_facts
+        caps['positive_root_write_and_network'] = control_facts['root_writable'] and control_facts['control_server_reachable']
+        guarded = strict(image, command_args=['facts', target])
+        report['guard_inspect'] = inspect(guarded)
+        guarded_facts = json.loads(pod('start', '--attach', guarded).stdout)
+        report['guard_facts'] = guarded_facts
+        caps['actual_uid_caps_nnp_seccomp'] = kernel(guarded_facts)
+        caps['actual_private_namespaces'] = all(guarded_facts['namespaces'][n] != os.readlink('/proc/self/ns/'+n) for n in ['pid', 'mnt', 'net', 'uts', 'ipc', 'cgroup'])
+        caps['actual_resources'] = guarded_facts['limits'] == {'memory.max': '268435456', 'pids.max': '64', 'cpu.max': '100000 100000'}
+        caps['root_readonly_network_none_clean_env'] = not guarded_facts['root_writable'] and not guarded_facts['control_server_reachable'] and guarded_facts['env'] == ['PATH='+PATH]
+        volume = 'anv-discovery-'+token
+        pod('volume', 'create', '--driver=local', '--label=org.anv.discovery='+token, '--opt=type=tmpfs', '--opt=device=tmpfs', '--opt=o='+TMPFS, volume)
+        report['volume_inspect'] = json.loads(pod('volume', 'inspect', volume).stdout)
+        writer = strict(image, command_args=['hold'], mount='type=volume,source='+volume+',target=/work,volume-nocopy')
+        report['writer_inspect'] = inspect(writer)
+        pod('start', writer)
+        wf = json.loads(pod('exec', '--user=65534:65534', writer, '/probe', 'facts', target).stdout)
+        report['workspace_facts'] = wf
+        caps['private_bounded_memory_workspace'] = kernel(wf) and wf['work_writable'] and wf['work_fs_type'] == 0x01021994 and wf['work_fs_bytes'] == 134217728
+        pod('pause', writer)
+        caps['freezer_preflight'] = inspect(writer)['State']['Paused'] is True
+        pod('unpause', writer)
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode='w') as archive:
+            data = b'synthetic selected text\n'
+            entry = tarfile.TarInfo('picked.txt'); entry.size = len(data); entry.uid = entry.gid = 65534; entry.mode = 0o600
+            archive.addfile(entry, io.BytesIO(data))
+        pod('exec', '--interactive', '--user=65534:65534', writer, '/bin/tar', '-x', '-f', '-', '-C', '/work', stdin=buf.getvalue())
+        pod('exec', '--user=65534:65534', writer, '/probe', 'edit')
+        pod('pause', writer)
+        before = frozen_file(writer, 'counter')
+        copied = frozen_file(writer, 'picked.txt')
+        after = frozen_file(writer, 'counter')
+        report['direct_frozen_copy_verified'] = before is not None and before == after and copied == b'synthetic edited text\nsubprocess verified\n' and inspect(writer)['State']['Paused'] is True
+        reader = strict(image, entry='/bin/sleep', command_args=['3600'], mount='type=volume,source='+volume+',target=/work,readonly,volume-nocopy')
+        ri = inspect(reader)
+        report['reader_inspect'] = ri
+        pod('start', reader)
+        rf = json.loads(pod('exec', '--user=65534:65534', reader, '/probe', 'facts', target).stdout)
+        report['reader_facts'] = rf
+        caps['readonly_peer_policy'] = kernel(rf) and not rf['work_writable'] and not rf['root_writable'] and len(ri['Mounts']) == 1 and ri['Mounts'][0]['Type'] == 'volume' and ri['Mounts'][0]['Name'] == volume and ri['Mounts'][0]['RW'] is False
+        def exported(name):
+            p = pod('exec', '--user=65534:65534', reader, '/bin/tar', '-c', '-f', '-', '-C', '/work', name)
+            with tarfile.open(fileobj=io.BytesIO(p.stdout), mode='r:') as archive:
+                entries = archive.getmembers()
+                assert len(entries) == 1 and entries[0].name == name and entries[0].isfile() and entries[0].size <= 4096
+                return archive.extractfile(entries[0]).read()
+        a = exported('counter'); data = exported('picked.txt'); b = exported('counter')
+        caps['frozen_export_via_readonly_peer'] = a == b and data == b'synthetic edited text\nsubprocess verified\n' and inspect(writer)['State']['Paused'] is True
+    except Exception as error:
+        report['error'] = str(error)
+    finally:
+        if service is not None and service.poll() is not None and (names or volume):
+            cleanup_ok = False
+            report.setdefault('cleanup_errors', []).append('service exited before tracked resources could be reconciled; fixture retained')
+        if service is not None and service.poll() is None:
+            for name in reversed(names):
+                try:
+                    p = pod('inspect', name, expected=None)
+                    if p.returncode:
+                        continue
+                    entry = json.loads(p.stdout)[0]
+                    assert entry['Config']['Labels']['org.anv.discovery'] == token
+                    cid = entry['Id']
+                    if entry['State']['Paused']:
+                        pod('unpause', cid)
+                    pod('rm', '--force', cid)
+                except Exception as error:
+                    report.setdefault('cleanup_errors', []).append(str(error)); cleanup_ok = False
+            if volume:
+                try:
+                    p = pod('volume', 'inspect', volume, expected=None)
+                    if p.returncode == 0:
+                        assert json.loads(p.stdout)[0]['Labels']['org.anv.discovery'] == token
+                        pod('volume', 'rm', volume)
+                except Exception as error:
+                    report.setdefault('cleanup_errors', []).append(str(error)); cleanup_ok = False
+            try:
+                service.wait(timeout=25)
+            except subprocess.TimeoutExpired:
+                cleanup_ok = False
+                report.setdefault('cleanup_errors', []).append('dedicated service did not exit on its configured idle deadline; fixture retained')
+        if server_socket:
+            server_socket.close()
+        if service is None:
+            shutil.rmtree(temporary)
+        elif service.poll() is not None and cleanup_ok:
+            p = call(['/usr/bin/sudo', '-n', '/usr/bin/rm', '-rf', '--', temporary], expected=None)
+            cleanup_ok = p.returncode == 0
+        caps['exact_fixture_cleanup'] = cleanup_ok
+        report['qualification_pass'] = bool(caps) and all(caps.values()) and 'error' not in report
+        (output / 'discovery.json').write_text(json.dumps(report, indent=2)+'\n')
+    print('Podman synthetic capability discovery: '+('PASS' if report['qualification_pass'] else 'FAIL')+'; production support and full native/VM/online gates remain incomplete')
+    if not report['qualification_pass']:
+        print(report.get('error', json.dumps(caps)))
+        raise SystemExit(1)
+
+
+if __name__ == '__main__':
+    main()
