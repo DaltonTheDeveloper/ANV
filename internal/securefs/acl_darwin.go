@@ -6,6 +6,7 @@ package securefs
 #include <sys/types.h>
 #include <sys/acl.h>
 #include <sys/stat.h>
+#include <sys/fcntl.h>
 #include <errno.h>
 
 // Query the pinned inode through native descriptor APIs. /dev/fd path listings
