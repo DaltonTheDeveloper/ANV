@@ -55,3 +55,18 @@ jobs:
           name: native-core-${{ matrix.artifact }}
           path: native-out/
           if-no-files-found: error
+  assemble-native-candidate:
+    needs: native
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-core-*
+          path: native-input
+      - run: python3 scripts/assemble-candidate.py native-input native-candidate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anv-six-native-development-candidate
+          path: native-candidate/
+          if-no-files-found: error

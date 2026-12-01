@@ -13,6 +13,7 @@ import platform
 import subprocess
 import tempfile
 import shutil
+import sys
 
 
 def main():
@@ -42,6 +43,7 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     records = []
     native_env = dict(os.environ, GOOS=system, GOARCH=expected_arch, GOFLAGS='', GOENV='off', GOWORK='off', GOTOOLCHAIN='local', CGO_ENABLED='1' if system == 'darwin' else '0')
+    native_env['ANV_BUILD_PYTHON'] = sys.executable
     def command(argv, stdin=None, expected=0):
         p = subprocess.run(list(map(str, argv)), input=stdin, capture_output=True, env=native_env)
         # Key bytes remain only on stdin and are never included in records.
@@ -57,7 +59,7 @@ def main():
         for index in ['a', 'b']:
             # Separate empty build caches, not a second copy of a cached binary.
             native_env['GOCACHE'] = str(pathlib.Path(build_temp) / ('cache-' + index))
-            command(['bash', 'scripts/build-release.sh', output / ('build-' + index)])
+            command(['bash', 'scripts/build-release.sh', (output / ('build-' + index)).as_posix()])
         del native_env['GOCACHE']
     for first in (output / 'build-a').iterdir():
         assert first.read_bytes() == (output / 'build-b' / first.name).read_bytes(), 'native builds differ: '+first.name

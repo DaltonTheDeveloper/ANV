@@ -1,0 +1,69 @@
+"""Assemble six actual native development candidates without publishing.
+
+Input: directories native-core-OS-ARCH produced by native CI. This validates
+checksums/provenance consistency; the mandatory full-product gate stays separate.
+"""
+import argparse
+import hashlib
+import json
+import pathlib
+import shutil
+import subprocess
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError('Optimized Python cannot verify candidate provenance')
+    parser = argparse.ArgumentParser()
+    parser.add_argument('input')
+    parser.add_argument('output')
+    args = parser.parse_args()
+    source = pathlib.Path(args.input)
+    output = pathlib.Path(args.output)
+    assert not output.exists(), 'refusing existing output'
+    commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+    records, binaries = [], []
+    for system in ['linux', 'darwin', 'windows']:
+        for arch in ['amd64', 'arm64']:
+            directory = source / f'native-core-{system}-{arch}'
+            report = json.loads((directory / 'native-core.json').read_text())
+            assert report['source_commit'] == commit and report['target'] == f'{system}/{arch}'
+            assert report['two_clean_native_builds_identical'] is True
+            observed = report['runner_observations']
+            assert observed['system'] == system and observed['architecture'] == arch
+            assert observed['execution_method'] == 'native' and observed['translated'] is False
+            assert all(c['exit_code'] == c['expected_exit_code'] for c in report['commands'])
+            suffix = '.exe' if system == 'windows' else ''
+            name = f'anv-{system}-{arch}{suffix}'
+            first, second = directory / 'build-a', directory / 'build-b'
+            assert (first / 'SOURCE_COMMIT').read_text().strip() == commit
+            for item in first.iterdir():
+                assert item.is_file() and not item.is_symlink()
+                assert item.read_bytes() == (second / item.name).read_bytes(), 'repeated build changed'
+            for line in (first / 'SHA256SUMS').read_text().splitlines():
+                expected, filename = line.split(None, 1)
+                assert pathlib.PurePosixPath(filename).name == filename
+                assert hashlib.sha256((first / filename).read_bytes()).hexdigest() == expected
+            candidate = first / name
+            digest = hashlib.sha256(candidate.read_bytes()).hexdigest()
+            assert digest == report['candidate_sha256'] == hashlib.sha256((directory / ('anv'+suffix)).read_bytes()).hexdigest()
+            records.append({'target': report['target'], 'candidate_sha256': digest,
+                            'runner_identity': report['runner_identity'], 'runner_observations': observed,
+                            'toolchain': (first / 'TOOLCHAIN').read_text().strip(),
+                            'profile': (first / 'BUILD_PROFILE').read_text(),
+                            'report_sha256': hashlib.sha256((directory / 'native-core.json').read_bytes()).hexdigest()})
+            binaries.append((candidate, name))
+    output.mkdir(parents=True)
+    for candidate, name in binaries:
+        shutil.copyfile(candidate, output / name)
+        (output / name).chmod(0o755)
+    manifest = {'classification': 'DEVELOPMENT_NATIVE_CORE_ONLY', 'source_commit': commit,
+                'full_product_completion': False, 'publication_authorized': False, 'targets': records}
+    (output / 'NATIVE_PROVENANCE.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    files = sorted(p for p in output.iterdir() if p.is_file())
+    (output / 'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in files))
+    print('Six native reproducible development candidates assembled; full-product gate still required. Nothing published.')
+
+
+if __name__ == '__main__':
+    main()
