@@ -190,9 +190,14 @@ func write(r *os.Root, p string, b []byte) error {
 	return nil
 }
 
-// Export compares separate edited copies against a verified snapshot. Only
-// selected paths are permitted; additions, deletions and binary files fail closed.
-func Export(snapshot, modified, expected string) ([]byte, error) {
+// Snapshot holds a validated copy of the exact reviewed input. Returned file
+// bytes are copied so a caller cannot mutate the baseline used for patching.
+type Snapshot struct {
+	manifest Manifest
+	files    map[string][]byte
+}
+
+func Load(snapshot, expected string) (*Snapshot, error) {
 	base, e := os.OpenRoot(snapshot)
 	if e != nil {
 		return nil, Err
@@ -208,57 +213,52 @@ func Export(snapshot, modified, expected string) ([]byte, error) {
 	if dec.Decode(&m) != nil || m.Version != 1 || len(m.Files) == 0 || len(m.Files) > 128 {
 		return nil, Err
 	}
-	mod, e := os.OpenRoot(modified)
-	if e != nil {
+	canonical, e := json.Marshal(m)
+	if e != nil || !bytes.Equal(canonical, mb) {
 		return nil, Err
 	}
-	defer mod.Close()
-	allowed := map[string]bool{}
+	out := &Snapshot{manifest: m, files: map[string][]byte{}}
+	total := 0
 	for i, f := range m.Files {
 		if !valid(f.Path) || (i > 0 && m.Files[i-1].Path >= f.Path) {
 			return nil, Err
 		}
-		allowed[f.Path] = true
-	}
-	if e = fs.WalkDir(mod.FS(), ".", func(p string, d fs.DirEntry, e error) error {
-		if e != nil {
-			return Err
-		}
-		if p == "." {
-			return nil
-		}
-		if d.IsDir() {
-			if !valid(p) {
-				return Err
-			}
-			prefix := p + "/"
-			for f := range allowed {
-				if strings.HasPrefix(f, prefix) {
-					return nil
-				}
-			}
-			return Err
-		}
-		if !allowed[p] || !d.Type().IsRegular() {
-			return Err
-		}
-		return nil
-	}); e != nil {
-		return nil, Err
-	}
-	var patch bytes.Buffer
-	total := 0
-	for _, f := range m.Files {
 		old, e := read(base, f.Path)
 		if e != nil || digest(old) != f.SHA256 || !text(old) || (f.Path == ".anv" && !references(old)) {
 			return nil, Err
 		}
-		new, e := read(mod, f.Path)
-		if e != nil || !text(new) || (f.Path == ".anv" && !references(new)) {
+		total += len(old)
+		if total > 16*maxFile {
 			return nil, Err
 		}
-		total += len(old) + len(new)
-		if total > 32*maxFile {
+		out.files[f.Path] = old
+	}
+	return out, nil
+}
+func (s *Snapshot) Files() map[string][]byte {
+	out := make(map[string][]byte, len(s.files))
+	for p, b := range s.files {
+		out[p] = bytes.Clone(b)
+	}
+	return out
+}
+
+// Patch accepts exactly the reviewed paths. New paths, deletions, non-text and
+// literal values in public .anv are rejected before any output is returned.
+func (s *Snapshot) Patch(edits map[string][]byte) ([]byte, error) {
+	if len(edits) != len(s.files) {
+		return nil, Err
+	}
+	var patch bytes.Buffer
+	total := 0
+	for _, f := range s.manifest.Files {
+		old := s.files[f.Path]
+		new, ok := edits[f.Path]
+		if !ok || len(new) > maxFile || !text(new) || (f.Path == ".anv" && !references(new)) {
+			return nil, Err
+		}
+		total += len(new)
+		if total > 16*maxFile {
 			return nil, Err
 		}
 		if bytes.Equal(old, new) {
@@ -274,18 +274,66 @@ func Export(snapshot, modified, expected string) ([]byte, error) {
 			bs = 0
 		}
 		fmt.Fprintf(&patch, "@@ -%d,%d +%d,%d @@\n", as, a, bs, b)
-		for _, s := range strings.Split(strings.TrimSuffix(string(old), "\n"), "\n") {
-			if len(old) > 0 {
-				fmt.Fprintf(&patch, "-%s\n", s)
+		if len(old) > 0 {
+			for _, line := range strings.Split(strings.TrimSuffix(string(old), "\n"), "\n") {
+				fmt.Fprintf(&patch, "-%s\n", line)
 			}
 		}
-		for _, s := range strings.Split(strings.TrimSuffix(string(new), "\n"), "\n") {
-			if len(new) > 0 {
-				fmt.Fprintf(&patch, "+%s\n", s)
+		if len(new) > 0 {
+			for _, line := range strings.Split(strings.TrimSuffix(string(new), "\n"), "\n") {
+				fmt.Fprintf(&patch, "+%s\n", line)
 			}
 		}
 	}
 	return patch.Bytes(), nil
+}
+
+// Export compares separate edited copies against a verified snapshot. Only
+// selected existing paths are permitted; no patch is applied automatically.
+func Export(snapshot, modified, expected string) ([]byte, error) {
+	baseline, e := Load(snapshot, expected)
+	if e != nil {
+		return nil, Err
+	}
+	mod, e := os.OpenRoot(modified)
+	if e != nil {
+		return nil, Err
+	}
+	defer mod.Close()
+	if e = fs.WalkDir(mod.FS(), ".", func(p string, d fs.DirEntry, e error) error {
+		if e != nil {
+			return Err
+		}
+		if p == "." {
+			return nil
+		}
+		if d.IsDir() {
+			if !valid(p) {
+				return Err
+			}
+			for f := range baseline.files {
+				if strings.HasPrefix(f, p+"/") {
+					return nil
+				}
+			}
+			return Err
+		}
+		if _, ok := baseline.files[p]; !ok || !d.Type().IsRegular() {
+			return Err
+		}
+		return nil
+	}); e != nil {
+		return nil, Err
+	}
+	edits := map[string][]byte{}
+	for p := range baseline.files {
+		b, e := read(mod, p)
+		if e != nil {
+			return nil, Err
+		}
+		edits[p] = b
+	}
+	return baseline.Patch(edits)
 }
 
 // The only hidden-path exception is the root public .anv. Require exactly the

@@ -12,3 +12,5 @@
 No unresolved critical/high finding was identified within the specified model.
 Historical candidates and pending-review notes in evidence 001–012 are superseded
 by the final report and evidence 013–014. Existing branch and draft PR #2 remain.
+
+| WORK-001 | IN PROGRESS: private workspace transport, coding tool I/O and bounded patch capture implemented; unit checks pass | Real freezer-capable Linux acceptance, lifecycle/adversarial tests, demo/docs/artifacts |

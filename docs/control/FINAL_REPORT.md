@@ -1,3 +1,25 @@
+# Resumed product increment — workspace acceptance in progress
+
+Current product increment classification: BLOCKED pending real supported-path
+workspace acceptance and source-matched artifact refresh. The prior independent
+review is complete; the old reviewer-assignment blocker is not reopened.
+
+`anv work` is being added for reviewed files in private disposable /work memory,
+streamed program input/output and safe patch capture. Root remains read-only;
+no owner repository/home/secret/socket mount or inherited project env is added.
+Trusted-run keeps its separate immutable-image/selected-key boundary.
+
+Local unit/race/vet/build checks pass. Local rootless Docker's actual freezer
+probe fails with cgroup.freeze missing, so workspace preflight refuses before
+editing. Hosted Linux must supply real acceptance; no mock or weakened fallback
+is counted. See docs/design/WORKSPACE.md and upcoming workspace evidence.
+
+Existing review/artifact provenance below remains historical and accurately
+scoped. It does not assert that the new product increment is independently reviewed.
+No merge or publication is authorized.
+
+## Historical completed baseline review report
+
 # ANV v0.1 independent review and final candidate report
 
 Classification: **READY_EXPERIMENTAL for the documented Linux/offline subset**.

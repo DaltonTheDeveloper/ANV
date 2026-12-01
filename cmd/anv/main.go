@@ -6,6 +6,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"github.com/DaltonTheDeveloper/ANV/internal/approval"
 	"github.com/DaltonTheDeveloper/ANV/internal/guard"
@@ -33,6 +34,7 @@ Commands:
   stage SOURCE NEW_SNAPSHOT FILE [FILE...]
   export SNAPSHOT EDITED EXPECTED_DIGEST NEW_PATCH
   guard IMAGE_SHA256 /absolute/program [args...]
+  work SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...]
   owner-init PRIVATE_DIRECTORY
   plan IMAGE_SHA256 MANIFEST_DIGEST KEY_CSV NEW_PLAN /program [args...]
   approve PRIVATE_DIRECTORY PLAN REVIEW_DIGEST NEW_SIGNATURE
@@ -131,6 +133,37 @@ Use synthetic data until release gates and independent review are satisfied.
 		}
 		_, e = fmt.Fprintln(out, "trusted run completed")
 		return e
+	}
+	if len(args) >= 6 && args[0] == "work" {
+		baseline, e := stage.Load(args[1], args[2])
+		if e != nil {
+			return e
+		}
+		ctx, cancel := context.WithTimeout(ctx, 30*time.Minute)
+		defer cancel()
+		result, e := guard.Work(ctx, args[3], baseline.Files(), args[5:], in, out, os.Stderr)
+		if e != nil {
+			return e
+		}
+		// Revalidate the retained baseline before exporting any patch.
+		baseline, e = stage.Load(args[1], args[2])
+		if e != nil {
+			return e
+		}
+		patch, e := baseline.Patch(result.Files)
+		if e != nil {
+			return e
+		}
+		if e = writeNew(args[4], patch); e != nil {
+			return e
+		}
+		if _, e = fmt.Fprintf(out, "patch exported for review (agent exit status %d)\n", result.ExitCode); e != nil {
+			return e
+		}
+		if result.ExitCode != 0 {
+			return guard.ErrAgentExit
+		}
+		return nil
 	}
 	if len(args) >= 3 && args[0] == "guard" {
 		ctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
@@ -244,7 +277,14 @@ func main() {
 	// shutdown. An uncatchable kill or host/daemon failure still needs recovery.
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
 	defer stop()
-	if run(ctx, os.Args[1:], os.Stdin, os.Stdout) != nil {
+	if e := run(ctx, os.Args[1:], os.Stdin, os.Stdout); e != nil {
+		if errors.Is(e, guard.ErrAgentExit) {
+			os.Exit(1)
+		}
+		if errors.Is(e, guard.Err) {
+			fmt.Fprintln(os.Stderr, "ANV:", e)
+			os.Exit(1)
+		}
 		fmt.Fprintln(os.Stderr, "ANV: operation refused (invalid input, permissions, or incomplete feature)")
 		os.Exit(1)
 	}

@@ -1,3 +1,21 @@
+# ANV resumed product work
+
+The owner resumed the original goal on the existing verification branch/PR #2.
+Independent review 013 is complete and both fixes are preserved. Do not reopen
+the old reviewer-assignment blocker. Do not merge or publish without authorization.
+
+Current priority: a useful sandboxed coding/edit/test/patch workflow, implemented
+as `anv work`; see docs/design/WORKSPACE.md. Product acceptance and refreshed
+artifacts are in progress. The reviewed baseline remains READY_EXPERIMENTAL for
+its recorded subset; new code is not silently covered by that review.
+
+Local Docker can run the baseline guard but lacks cgroup freezing. Workspace
+requires freezing and fails closed before edits here. Use real hosted Linux
+acceptance, not a weakened local fallback or mocked result. Keep unsupported
+online profiles/macOS guard explicit. See harness/STATE.json and RELEASE_GATE.json.
+
+## Previous reviewed-candidate handoff (historical)
+
 # ANV reviewed candidate status
 
 **READY_EXPERIMENTAL for the documented Linux/offline subset.** Independent

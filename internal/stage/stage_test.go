@@ -138,3 +138,30 @@ func TestInertPublicReferences(t *testing.T) {
 		}
 	}
 }
+
+func TestSnapshotCopyAndUntrustedEdits(t *testing.T) {
+	src, _, dst := fixture(t)
+	h, e := Create(src, dst, []string{"hello.txt"})
+	if e != nil {
+		t.Fatal(e)
+	}
+	t.Cleanup(func() { os.Chmod(dst, 0700) })
+	s, e := Load(dst, h)
+	if e != nil {
+		t.Fatal(e)
+	}
+	view := s.Files()
+	view["hello.txt"][0] = 'X'
+	if string(s.Files()["hello.txt"]) != "before\n" {
+		t.Fatal("caller mutated reviewed baseline")
+	}
+	for _, edits := range []map[string][]byte{nil, {"other.txt": []byte("foreign\n")}, {"hello.txt": []byte("missing newline")}, {"hello.txt": []byte("after\n"), "extra": []byte("foreign\n")}} {
+		if _, e = s.Patch(edits); e == nil {
+			t.Fatal("unsafe edit set accepted")
+		}
+	}
+	patch, e := s.Patch(map[string][]byte{"hello.txt": []byte("after\n")})
+	if e != nil || !strings.Contains(string(patch), "-before\n+after\n") {
+		t.Fatal("valid in-memory edits rejected")
+	}
+}

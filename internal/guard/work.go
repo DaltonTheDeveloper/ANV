@@ -1,0 +1,316 @@
+package guard
+
+import (
+	"archive/tar"
+	"bytes"
+	"context"
+	"crypto/rand"
+	"encoding/hex"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"os/exec"
+	"path"
+	"runtime"
+	"sort"
+	"strings"
+	"time"
+)
+
+// Work uses only a private memory filesystem. It cannot receive vault values or
+// mount a host path. Trusted execution never enables this profile.
+const workTmpfs = "rw,nosuid,nodev,exec,size=134217728,mode=0700,uid=65534,gid=65534"
+const workHome = "HOME=/work/.anv-home"
+const workTemp = "TMPDIR=/work/.anv-tmp"
+const workFileLimit = 1 << 20
+
+// WorkResult contains only selected file bytes and the coding program's status.
+// Extra scratch files and caches are never exported to the host.
+type WorkResult struct {
+	Files    map[string][]byte
+	ExitCode int
+}
+
+func workRefused(phase string) error { return fmt.Errorf("%w: %s", Err, phase) }
+
+var ErrAgentExit = errors.New("agent exited unsuccessfully; review patch saved")
+
+func workArgs(id string) ([]string, error) {
+	a, e := Args(id, []string{"/bin/sleep", "3600"})
+	if e != nil {
+		return nil, e
+	}
+	for i, v := range a {
+		if v == "--workdir=/" {
+			a[i] = "--workdir=/work"
+		}
+	}
+	index := len(a) - 2
+	extra := []string{"--tmpfs=/work:" + workTmpfs, "--env=" + workHome, "--env=" + workTemp}
+	return append(append(append([]string(nil), a[:index]...), extra...), a[index:]...), nil
+}
+func Work(ctx context.Context, id string, files map[string][]byte, argv []string, in io.Reader, out, stderr io.Writer) (result WorkResult, err error) {
+	if runtime.GOOS != "linux" || len(files) == 0 || len(files) > 128 || len(argv) == 0 || len(argv) > 128 || !strings.HasPrefix(argv[0], "/") {
+		return result, Err
+	}
+	size := 0
+	for _, a := range argv {
+		size += len(a)
+		if strings.ContainsRune(a, 0) {
+			return result, Err
+		}
+	}
+	if size > 16384 {
+		return result, Err
+	}
+	payload, e := workArchive(files)
+	if e != nil {
+		return result, Err
+	}
+	args, e := workArgs(id)
+	if e != nil {
+		return result, Err
+	}
+	config, e := os.MkdirTemp("", "anv-work-client-")
+	if e != nil {
+		return result, Err
+	}
+	defer os.RemoveAll(config)
+	if validate(ctx, config, id, "") != nil {
+		return result, workRefused("workspace image policy")
+	}
+	token := make([]byte, 16)
+	if _, e = rand.Read(token); e != nil {
+		return result, Err
+	}
+	transaction := hex.EncodeToString(token)
+	name := "anv-" + transaction
+	index := len(args) - 2
+	args = append(append(append([]string(nil), args[:index]...), "--name="+name, "--label=org.anv.run="+transaction), args[index:]...)
+	defer func() {
+		cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		label, e := command(cleanup, config, "inspect", `--format={{index .Config.Labels "org.anv.run"}}`, name).Output()
+		if e != nil || strings.TrimSpace(string(label)) != transaction {
+			if err == nil {
+				err = workRefused("workspace cleanup")
+			}
+			return
+		}
+		state, stateErr := command(cleanup, config, "inspect", "--format={{.State.Paused}}", name).Output()
+		if stateErr != nil {
+			if err == nil {
+				err = workRefused("workspace cleanup state")
+			}
+			return
+		}
+		if strings.TrimSpace(string(state)) == "true" && command(cleanup, config, "unpause", name).Run() != nil {
+			if err == nil {
+				err = workRefused("workspace cleanup")
+			}
+		}
+		if command(cleanup, config, "rm", "--force", name).Run() != nil {
+			if err == nil {
+				err = workRefused("workspace cleanup")
+			}
+		}
+	}()
+	b, e := command(ctx, config, args...).Output()
+	if e != nil {
+		return result, workRefused("workspace create")
+	}
+	cid := strings.TrimSpace(string(b))
+	if !regexpContainerID(cid) || inspectProfile(ctx, config, cid, nil, true) != nil {
+		return result, workRefused("workspace runtime policy")
+	}
+	if command(ctx, config, "start", cid).Run() != nil {
+		return result, workRefused("workspace start")
+	}
+	// Require an effective freezer before accepting source or invoking the tool.
+	if command(ctx, config, "pause", cid).Run() != nil {
+		return result, workRefused("workspace requires container freeze support")
+	}
+	if command(ctx, config, "unpause", cid).Run() != nil {
+		return result, workRefused("workspace unfreeze")
+	}
+	// A non-root archive receiver writes only private container tmpfs. Direct
+	// daemon archive writes are refused by read-only root policies; never relax
+	// that policy or replace it with a host source mount.
+	copyIn := command(ctx, config, "exec", "--interactive", "--user=65534:65534", "--", cid, "/bin/tar", "-x", "-f", "-", "-C", "/work")
+	copyIn.Stdin = bytes.NewReader(payload)
+	if copyIn.Run() != nil {
+		return result, workRefused("workspace input copy")
+	}
+	c := command(ctx, config, append([]string{"exec", "--interactive", "--user=65534:65534", "--workdir=/work", "--", cid}, argv...)...)
+	c.Stdin = in
+	c.Stdout = out
+	c.Stderr = stderr
+	e = c.Run()
+	if ctx.Err() != nil {
+		return result, Err
+	}
+	if e != nil {
+		var exit *exec.ExitError
+		if !errors.As(e, &exit) || exit.ExitCode() < 1 || exit.ExitCode() >= 125 {
+			return result, Err
+		}
+		result.ExitCode = exit.ExitCode()
+	}
+	// Freeze all processes (including detached children) before reading edits.
+	// Unsupported freezing fails closed; no live filesystem race fallback.
+	if command(ctx, config, "pause", cid).Run() != nil {
+		return result, workRefused("workspace freeze")
+	}
+	state, e := command(ctx, config, "inspect", "--format={{.State.Paused}}", cid).Output()
+	if e != nil || strings.TrimSpace(string(state)) != "true" {
+		return result, workRefused("workspace freeze verification")
+	}
+	result.Files = make(map[string][]byte, len(files))
+	names := make([]string, 0, len(files))
+	for p := range files {
+		names = append(names, p)
+	}
+	sort.Strings(names)
+	exported := 0
+	for _, p := range names {
+		child, cancel := context.WithCancel(ctx)
+		cap := &boundedBuffer{limit: workFileLimit + 65536, cancel: cancel}
+		copyOut := command(child, config, "cp", cid+":/work/"+p, "-")
+		copyOut.Stdout = cap
+		e = copyOut.Run()
+		cancel()
+		if e != nil || cap.exceeded {
+			return WorkResult{}, workRefused("workspace output copy")
+		}
+		content, e := workFile(cap.Bytes(), path.Base(p))
+		if e != nil {
+			return WorkResult{}, workRefused("workspace output validation")
+		}
+		exported += len(content)
+		if exported > 16*workFileLimit {
+			return WorkResult{}, Err
+		}
+		result.Files[p] = content
+	}
+	return result, nil
+}
+func regexpContainerID(s string) bool {
+	if len(s) != 64 {
+		return false
+	}
+	for _, c := range s {
+		if !(c >= '0' && c <= '9' || c >= 'a' && c <= 'f') {
+			return false
+		}
+	}
+	return true
+}
+
+type boundedBuffer struct {
+	buffer   bytes.Buffer
+	limit    int
+	cancel   context.CancelFunc
+	exceeded bool
+}
+
+func (b *boundedBuffer) Bytes() []byte { return b.buffer.Bytes() }
+
+func (b *boundedBuffer) Write(p []byte) (int, error) {
+	if len(p) > b.limit-b.buffer.Len() {
+		b.exceeded = true
+		b.cancel()
+		return 0, Err
+	}
+	return b.buffer.Write(p)
+}
+
+func workArchive(files map[string][]byte) ([]byte, error) {
+	// The stage package validates names/content before this call. Validate path
+	// containment here as well so this internal transport has no unsafe API path.
+	names := make([]string, 0, len(files))
+	total := 0
+	for p, b := range files {
+		if !workPath(p) || len(b) > workFileLimit {
+			return nil, Err
+		}
+		names = append(names, p)
+		total += len(b)
+	}
+	if total > 16*workFileLimit {
+		return nil, Err
+	}
+	sort.Strings(names)
+	var buf bytes.Buffer
+	tw := tar.NewWriter(&buf)
+	dirs := map[string]bool{".anv-home": true, ".anv-tmp": true}
+	for _, p := range names {
+		for parent := path.Dir(p); parent != "."; parent = path.Dir(parent) {
+			dirs[parent] = true
+		}
+	}
+	sorted := make([]string, 0, len(dirs))
+	for d := range dirs {
+		sorted = append(sorted, d)
+	}
+	sort.Strings(sorted)
+	for _, d := range sorted {
+		if tw.WriteHeader(&tar.Header{Name: d + "/", Typeflag: tar.TypeDir, Mode: 0700, Uid: 65534, Gid: 65534}) != nil {
+			return nil, Err
+		}
+	}
+	for _, p := range names {
+		b := files[p]
+		if tw.WriteHeader(&tar.Header{Name: p, Typeflag: tar.TypeReg, Mode: 0600, Uid: 65534, Gid: 65534, Size: int64(len(b))}) != nil {
+			return nil, Err
+		}
+		if _, e := tw.Write(b); e != nil {
+			return nil, Err
+		}
+	}
+	if tw.Close() != nil {
+		return nil, Err
+	}
+	return buf.Bytes(), nil
+}
+func workPath(p string) bool {
+	if p == ".anv" {
+		return true
+	}
+	if p == "" || path.Clean(p) != p || strings.HasPrefix(p, "/") {
+		return false
+	}
+	for _, c := range strings.Split(p, "/") {
+		for i, r := range c {
+			if r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '_' || (i > 0 && (r == '.' || r == '-')) {
+				continue
+			}
+			return false
+		}
+	}
+	return true
+}
+func workFile(archive []byte, expected string) ([]byte, error) {
+	if len(archive) > workFileLimit+65536 {
+		return nil, Err
+	}
+	raw := bytes.NewReader(archive)
+	tr := tar.NewReader(raw)
+	h, e := tr.Next()
+	if e != nil || h.Name != expected || h.Typeflag != tar.TypeReg || h.Linkname != "" || h.Size < 0 || h.Size > workFileLimit {
+		return nil, Err
+	}
+	b, e := io.ReadAll(io.LimitReader(tr, workFileLimit+1))
+	if e != nil || int64(len(b)) != h.Size {
+		return nil, Err
+	}
+	if _, e = tr.Next(); e != io.EOF {
+		return nil, Err
+	}
+	for _, v := range archive[len(archive)-raw.Len():] {
+		if v != 0 {
+			return nil, Err
+		}
+	}
+	return b, nil
+}

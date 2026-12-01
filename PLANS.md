@@ -12,3 +12,7 @@
 7. Run make verify and make verify-isolation; clean branch; final report and gate.
 
 No phase may invent evidence. Continue achievable work despite an isolated blocker.
+
+8. Resumed product increment: private disposable source workspace, streamed coding
+   tool interaction, real edit/test/patch loop and adversarial archive/lifecycle
+   acceptance. Keep baseline review provenance distinct; refresh artifacts/docs.

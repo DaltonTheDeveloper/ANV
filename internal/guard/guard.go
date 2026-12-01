@@ -220,6 +220,9 @@ func run(ctx context.Context, id string, argv []string, secrets []string, manife
 
 // inspect verifies the daemon accepted the restrictions before execution.
 func inspect(ctx context.Context, config, id string, secrets []string) error {
+	return inspectProfile(ctx, config, id, secrets, false)
+}
+func inspectProfile(ctx context.Context, config, id string, secrets []string, workspace bool) error {
 	b, e := command(ctx, config, "inspect", id).Output()
 	if e != nil {
 		return Err
@@ -230,8 +233,14 @@ func inspect(ctx context.Context, config, id string, secrets []string) error {
 			Env        []string
 			WorkingDir string
 		}
-		Mounts     []json.RawMessage
+		Mounts []struct {
+			Type        string
+			Source      string
+			Destination string
+			RW          bool
+		}
 		HostConfig struct {
+			Tmpfs           map[string]string
 			Privileged      bool
 			ReadonlyRootfs  bool
 			NetworkMode     string
@@ -254,11 +263,26 @@ func inspect(ctx context.Context, config, id string, secrets []string) error {
 	c := v[0]
 	h := c.HostConfig
 	expected := append([]string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"}, secrets...)
+	workdir := "/"
+	if workspace {
+		expected = append(expected, workHome, workTemp)
+		workdir = "/work"
+		if len(h.Tmpfs) != 1 || h.Tmpfs["/work"] != workTmpfs || len(c.Mounts) > 1 {
+			return Err
+		}
+		for _, m := range c.Mounts {
+			if m.Type != "tmpfs" || m.Source != "" || m.Destination != "/work" || !m.RW {
+				return Err
+			}
+		}
+	} else if len(h.Tmpfs) != 0 || len(c.Mounts) != 0 {
+		return Err
+	}
 	sort.Strings(expected)
 	sort.Strings(c.Config.Env)
 	actualJSON, _ := json.Marshal(c.Config.Env)
 	expectedJSON, _ := json.Marshal(expected)
-	if c.Config.User != "65534:65534" || c.Config.WorkingDir != "/" || !bytes.Equal(actualJSON, expectedJSON) || len(c.Mounts) != 0 || h.Privileged || !h.ReadonlyRootfs || h.NetworkMode != "none" || h.PidMode != "" || h.UTSMode != "" || h.IpcMode != "none" || h.CgroupnsMode != "private" || len(h.CapAdd) != 0 || len(h.CapDrop) != 1 || h.CapDrop[0] != "ALL" || len(h.Binds) != 0 || len(h.Devices) != 0 || len(h.DeviceRequests) != 0 || h.PublishAllPorts {
+	if c.Config.User != "65534:65534" || c.Config.WorkingDir != workdir || !bytes.Equal(actualJSON, expectedJSON) || h.Privileged || !h.ReadonlyRootfs || h.NetworkMode != "none" || h.PidMode != "" || h.UTSMode != "" || h.IpcMode != "none" || h.CgroupnsMode != "private" || len(h.CapAdd) != 0 || len(h.CapDrop) != 1 || h.CapDrop[0] != "ALL" || len(h.Binds) != 0 || len(h.Devices) != 0 || len(h.DeviceRequests) != 0 || h.PublishAllPorts {
 		return Err
 	}
 	found := false

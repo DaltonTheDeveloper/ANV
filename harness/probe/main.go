@@ -3,13 +3,95 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"net"
 	"os"
+	"os/exec"
 	"strings"
 	"time"
 )
 
 func main() {
+
+	if len(os.Args) == 3 && os.Args[1] == "reachable" {
+		c, e := net.DialTimeout("tcp", os.Args[2], 3*time.Second)
+		if e != nil {
+			os.Exit(1)
+		}
+		c.Close()
+		return
+	}
+	if len(os.Args) > 1 && os.Args[1] == "work-test" {
+		if runWorkspaceTests() != nil {
+			os.Exit(1)
+		}
+		return
+	}
+	if len(os.Args) > 1 && os.Args[1] == "work-edit" {
+		prompt, e := io.ReadAll(os.Stdin)
+		if e != nil || string(prompt) != "change greeting\n" {
+			os.Exit(2)
+		}
+		if os.Getuid() != 65534 || os.Getenv("ANV_SYNTHETIC_LEAK") != "" || os.Getenv("HOME") != "/work/.anv-home" {
+			os.Exit(3)
+		}
+		if e = os.WriteFile("/outside-work", []byte("synthetic"), 0600); e == nil {
+			os.Exit(4)
+		}
+		for _, p := range []string{"/owner", "/workspace/.git", "/root/.ssh", "/var/run/docker.sock"} {
+			if _, e = os.Stat(p); !os.IsNotExist(e) {
+				os.Exit(5)
+			}
+		}
+		if len(os.Args) < 3 {
+			os.Exit(9)
+		}
+		c, e := net.DialTimeout("tcp", os.Args[2], 3*time.Second)
+		if c != nil {
+			c.Close()
+		}
+		if e == nil {
+			os.Exit(10)
+		}
+		for _, p := range append([]string{"/work/.env", "/work/.git"}, os.Args[3:]...) {
+			if _, e = os.Stat(p); !os.IsNotExist(e) {
+				os.Exit(11)
+			}
+		}
+		status, _ := os.ReadFile("/proc/self/status")
+		if !strings.Contains(string(status), "CapEff:\t0000000000000000") || !strings.Contains(string(status), "NoNewPrivs:\t1") {
+			os.Exit(12)
+		}
+		if os.Getenv("API_KEY") != "" {
+			os.Exit(13)
+		}
+		before, e := os.ReadFile("greeting.go")
+		if e != nil || !strings.Contains(string(before), `"before"`) {
+			os.Exit(6)
+		}
+		if e = os.WriteFile("greeting.go", []byte(strings.ReplaceAll(string(before), `"before"`, `"after"`)), 0600); e != nil {
+			os.Exit(7)
+		}
+		if runWorkspaceTests() != nil {
+			os.Exit(8)
+		}
+		fmt.Println("agent edited and tested reviewed source")
+		return
+	}
+	if len(os.Args) > 1 && os.Args[1] == "work-link" {
+		os.Remove("greeting.go")
+		if os.Symlink("/probe", "greeting.go") != nil {
+			os.Exit(1)
+		}
+		return
+	}
+	if len(os.Args) > 1 && os.Args[1] == "work-oversize" {
+		if os.WriteFile("greeting.go", make([]byte, 2<<20), 0600) != nil {
+			os.Exit(1)
+		}
+		return
+	}
+
 	if len(os.Args) > 1 && os.Args[1] == "namespaces" {
 		for _, name := range []string{"pid", "mnt", "net", "uts", "ipc", "cgroup"} {
 			value, e := os.Readlink("/proc/self/ns/" + name)
@@ -103,4 +185,12 @@ func main() {
 	if !ok {
 		os.Exit(1)
 	}
+}
+
+func runWorkspaceTests() error {
+	c := exec.Command("/opt/go/bin/go", "test", "-p=1", "./...")
+	c.Env = append(os.Environ(), "CGO_ENABLED=0", "GOMAXPROCS=1")
+	c.Stdout = os.Stdout
+	c.Stderr = os.Stderr
+	return c.Run()
 }

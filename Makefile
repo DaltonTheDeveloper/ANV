@@ -6,6 +6,7 @@ verify:
 	$(GO) build -trimpath -o dist/anv ./cmd/anv
 verify-isolation:
 	GO=$(GO) bash harness/isolation.sh
+	GO=$(GO) bash harness/workspace.sh
 
 .PHONY: demo artifacts
 demo:
