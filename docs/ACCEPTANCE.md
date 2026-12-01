@@ -18,6 +18,7 @@ macOS runtime verification. All fixtures are synthetic.
 | signature | valid owner-signed plan | changed policy fields, wrong signer, expiry, alternate JSON | unit/race tests |
 | selected keys | approved synthetic key present | unselected key absent | real trusted container |
 | output | probe writes synthetic value | CLI emits status only | real trusted container |
+| expiry | real running trusted container | hard stop and removal at signed expiry; old code regression fails | real Linux Docker |
 | replay | first approved run succeeds | second use fails | real trusted container |
 | online profiles | none | no unsafe fallback | unverified; no claims |
 | macOS guard | none | runtime refusal | macOS core CI passes; guard runtime unverified |

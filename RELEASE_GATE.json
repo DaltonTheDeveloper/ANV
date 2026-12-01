@@ -3,8 +3,7 @@
   "classification": "BLOCKED",
   "release_ready": false,
   "blockers": [
-    "Independent security review/signoff pending",
-    "Rebuild and verify artifacts after signed-expiry correction"
+    "Independent security review/signoff pending"
   ],
   "verified_profiles": [
     "Linux offline synthetic guard and signed trusted execution: real rootless local and hosted Linux Docker",
@@ -15,11 +14,13 @@
     "Claude online",
     "macOS guard"
   ],
-  "artifact_source_commit": "969897f013797327290020ad09f77b57c357a297",
+  "artifact_source_commit": "f523cce5654880f88b6f44b9e6ed5bd64a24803f",
   "local_artifacts_reproducible": true,
   "independent_review_complete": false,
   "pr_url": "https://github.com/DaltonTheDeveloper/ANV/pull/2",
-  "last_verified_commit": "67022db66014965fbfdd59ef109baeb88911f6b3",
-  "hosted_ci_run": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46595223532",
-  "artifact_current": false
+  "last_verified_commit": "f523cce5654880f88b6f44b9e6ed5bd64a24803f",
+  "hosted_ci_run": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46597405266",
+  "artifact_current": true,
+  "cross_host_binary_reproduction": true,
+  "known_vulnerability_checks": "passed pinned scanner; not independent review"
 }

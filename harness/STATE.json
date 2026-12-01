@@ -1,6 +1,6 @@
 {
   "phase": 7,
-  "status": "rebuilding_after_expiry_hardening",
+  "status": "awaiting_independent_review",
   "completed": [
     "foundation",
     "strict parser",
@@ -14,9 +14,12 @@
     "four-target reproducible local artifacts and checksums",
     "hosted Linux/macOS core plus Linux isolation and candidate artifact",
     "supported signed-plan negative matrix and kernel namespace checks",
-    "real signed-expiry before/after regression and hard execution deadline"
+    "real signed-expiry before/after regression and hard execution deadline",
+    "pinned Go 1.27.4 and Linux/macOS known-vulnerability checks",
+    "hard signed-expiry remediation with failing-before/passing-after real test",
+    "post-expiry four-target repeated and cross-host byte reproduction"
   ],
-  "next": "replacement reproducible artifacts and hosted expiry acceptance",
+  "next": "independent reviewer signoff and remediation if needed",
   "blocker_turns": 0,
   "external_blockers": [
     "Independent security reviewer signoff pending"
@@ -24,5 +27,5 @@
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
-  "last_verified_commit": "67022db66014965fbfdd59ef109baeb88911f6b3"
+  "last_verified_commit": "f523cce5654880f88b6f44b9e6ed5bd64a24803f"
 }

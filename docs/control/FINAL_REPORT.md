@@ -1,75 +1,80 @@
-# ANV v0.1 release-candidate report
+# ANV v0.1 experimental candidate report
 
-Classification: **BLOCKED**. Independent security review/signoff is outstanding.
-The implementation and reproducible artifacts are reviewable in follow-up draft PR #2:
+Classification: **BLOCKED — independent security review/signoff pending**.
+Implementation, real supported-path acceptance and reproducible artifacts are
+reviewable in follow-up draft PR #2:
 https://github.com/DaltonTheDeveloper/ANV/pull/2
-The owner merged baseline PR #1 at a45cd5d while development continued.
-Later hardening is isolated in PR #2. No release, tag or external announcement
-has been published.
+The owner merged earlier baseline PR #1; later hardening is in PR #2. No public
+release, tag, Homebrew package or external announcement has been published.
 
-## Implemented
+## Implemented behavior
 
-Strict non-interpolating dotenv import preserves originals and creates an
-AES-256-GCM owner-private vault. Public .anv references are inert; list/doctor
-emit names/status only. Explicit reviewed text snapshots bind content hashes to
-a retained manifest digest; export creates a patch for manual review/apply.
+Strict literal dotenv import preserves originals and creates an AES-256-GCM
+owner-private vault. Public .anv references are inert; list and doctor emit only
+names/status. Explicit text selections become digest-bound reviewed snapshots;
+patch export verifies the baseline and creates a file for manual review/apply.
+Root .anv staging accepts only exact canonical inert references.
 
-Linux Docker guard uses a local immutable image ID, fixed argv, no host mounts,
-no inherited project env, non-root UID, no capabilities, read-only root,
-no-new-privileges, private namespaces and offline network. Owner-signed canonical
-plans bind image ID, argv, selected key names, manifest digest, offline policy,
-expiry and nonce. The trusted run has no agent-writable source mount, suppresses
-program output and consumes approvals once. The agent cannot retrieve values
-through an ANV CLI command. The trusted daemon temporarily sees container env.
+Linux Docker guard uses reviewed immutable image IDs and fixed argv, no host
+mounts or inherited project environment, non-root UID, dropped capabilities,
+read-only root, no-new-privileges, private namespaces and offline network.
+Owner-signed canonical plans bind image, argv, selected key names, manifest,
+network, expiry and nonce. Trusted execution has no agent-writable source mount,
+suppresses program output, consumes approval once and stops at signed expiry.
+Values travel to the trusted Docker client through stdin, never CLI arguments
+or a temporary env file. Docker administrators remain trusted.
 
-## Verification
+## Verification and remediated findings
 
-Local make verify and make verify-isolation pass with Go 1.27.4. Tests use only
-synthetic data and real rootless Linux containers with positive controls. Evidence
-covers encrypted storage/tamper, safe patch application, real host-file/env/root
-restrictions, network denial against a reachable synthetic server, kernel
-namespace comparison, selected-only values, output suppression, signed-plan
-negative cases, replay refusal and actual cancellation cleanup.
+Local make verify and make verify-isolation pass using Go 1.27.4. All data is
+synthetic. Real Linux positive controls and negatives cover host files/env,
+writable root, privileges, kernel namespace separation, reachable local server
+versus denied guarded network, selected-only values, output suppression, signed
+policy/refusal cases, replay, cancellation cleanup and hard execution expiry.
 
-Hosted Actions run 46594603499 passed Linux/macOS core, real Linux isolation and
-artifact creation at 969897f013797327290020ad09f77b57c357a297. The expanded namespace/cancellation/signed-plan matrix also passed hosted run
-46595223532 at 67022db66014965fbfdd59ef109baeb88911f6b3. Later changes are
-documentation only; application package paths matched that historical artifact source before the
-signed-expiry correction documented in evidence/011-expiry-and-repro.md. See
-harness/evidence/009-ci-confirmation.json.
+Author review found and remediated a medium expiry issue: validation before
+preparation did not itself bound execution duration. The new real expiry test
+fails against the previous code and passes after the deadline fix, confirming
+both a running positive control and removal of container metadata. A prior
+interrupted-create cleanup gap was also remediated. See evidence 007 and 011.
+No independent review or certification is claimed.
 
-Two clean local builds at that source revision produced byte-identical Linux
-and macOS amd64/arm64 binaries, source archives and metadata. Checksums are
-recorded in harness/evidence/008-artifacts.sha256. Local files are under
-/workspace/ANV/dist/candidate-final-a. Native Linux candidate smoke tests passed;
-other targets were cross-built, not run locally. CI compiler versions differ
-from the local compiler, so compare only builds with matching metadata.
+Hosted run 46597405266 passed Linux/macOS core checks, pinned vulnerability scans,
+real Linux isolation (including expiry) and artifacts for head f523cce:
+https://github.com/DaltonTheDeveloper/ANV/actions/runs/46597405266
+Go's govulncheck v1.10.0 also passed local source analysis and binary analysis of
+all four post-fix targets. This checks known entries, not unknown/design flaws.
+
+## Reproducible artifacts
+
+Current local artifact source: f523cce5654880f88b6f44b9e6ed5bd64a24803f.
+Compiler: go1.27.4 linux/amd64. Two clean local builds produced byte-identical
+Linux/macOS amd64/arm64 binaries and source archives. Checksums verified.
+Native Linux candidate import/list/doctor and public-reference staging smoke
+passed. Other local targets were cross-built, not run locally.
+
+The downloaded CI ZIP (artifact 15462695829) verified against its service digest
+and internal checksums. All four CI binaries match the local binaries byte for
+byte. CI checked out PR merge commit 113458ac49359fba1d883863dc6f95a38e147aec;
+application source matches f523cce. Archive/commit metadata correctly differ.
+Evidence: harness/evidence/012-expiry-candidate.json and
+harness/evidence/012-expiry-artifacts.sha256.
+Local files: /workspace/ANV/dist/expiry-candidate-a.
+Earlier artifacts/evidence remain historical and predate the expiry correction.
 
 ## Limits and remaining gate
 
-The owner host, signing authority and Docker daemon are trusted and outside the
-guarded agent. An unrestricted same-UID host agent defeats this model. The owner
-must review the entire image and exact plan. Manifest labels associate reviewed
-inputs; they are not automatic build-provenance proof. Suppression does not
-eliminate timing/exit-status side channels. Host crashes or daemon disconnection
-can require manual residual-container inspection. Rotation/recovery, binary patch
-export and online network policies are unsupported and fail closed where invoked.
+The owner host, signing authority and Docker daemon are outside the guarded
+agent and trusted. An unrestricted same-UID host agent defeats this model.
+Owners must review the entire image and exact plan. Manifest labels associate
+reviewed inputs; they are not build-provenance proof. Suppression does not remove
+timing/exit-status side channels. Go does not guarantee complete memory erasure.
+Host crashes/daemon loss may require manual orphan inspection. Recovery/rotation,
+binary patch export and online network policies are unsupported.
 
-macOS guard, ARM native execution and named Codex/Claude online profiles remain
-unverified. Homebrew is a placeholder template; announcement text is unpublished.
-Do not use real credentials while this gate remains blocked.
-
-An independent reviewer must follow harness/roles/REVIEW.md, reproduce the
-supported matrix, record findings and approve or require remediation. No
-independent signoff or exhaustive fault-injection evidence is fabricated. Goal
-remains active for remaining review and verification work.
-
-Known-vulnerability verification: local govulncheck v1.10.0 returned no known
-vulnerabilities with Go 1.27.4 and the 2026-11-24 database snapshot. CI is now
-pinned to that compiler and checks vulnerabilities in both core jobs; see
-harness/evidence/010-vulnerability-check.md. New hosted results are pending.
-
-A medium signed-expiry lifecycle finding is now fixed and validated by a real
-before/after regression. Earlier artifacts predate that fix and must not be
-represented as the final hardened candidate. Replacement builds/checksums and
-new hosted verification are pending; see harness/evidence/011-expiry-and-repro.md.
+macOS core CI passed; macOS guard, ARM native execution and named online profiles
+remain unverified. Homebrew is a placeholder template and launch copy is a draft.
+Use synthetic credentials while blocked. An independent reviewer must reproduce
+the matrix using harness/roles/REVIEW.md, record findings and signoff or required
+remediation. Author analysis is explicitly separate in harness/AUTHOR_REVIEW.md.
+Goal remains active for the remaining review gate.
