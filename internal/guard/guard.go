@@ -4,6 +4,8 @@ package guard
 import (
 	"bytes"
 	"context"
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"github.com/DaltonTheDeveloper/ANV/internal/approval"
@@ -149,6 +151,42 @@ func run(ctx context.Context, id string, argv []string, secrets []string, manife
 		}
 		args = append(append(append([]string(nil), args[:index]...), "--env-file=/dev/stdin"), args[index:]...)
 	}
+
+	token := make([]byte, 16)
+	if _, e = rand.Read(token); e != nil {
+		return Err
+	}
+	transaction := hex.EncodeToString(token)
+	containerName := "anv-" + transaction
+	index := 0
+	for i, a := range args {
+		if a == id {
+			index = i
+			break
+		}
+	}
+	if index == 0 {
+		return Err
+	}
+	args = append(append(append([]string(nil), args[:index]...), "--name="+containerName, "--label=org.anv.run="+transaction), args[index:]...)
+	// A predetermined labelled transaction also permits cleanup when create was
+	// interrupted after the daemon accepted it but before stdout returned its ID.
+	defer func() {
+		cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		label, e := command(cleanup, config, "inspect", `--format={{index .Config.Labels "org.anv.run"}}`, containerName).Output()
+		if e != nil {
+			result = Err
+			return
+		}
+		if strings.TrimSpace(string(label)) != transaction {
+			result = Err
+			return
+		}
+		if command(cleanup, config, "rm", "--force", containerName).Run() != nil {
+			result = Err
+		}
+	}()
 	create := command(ctx, config, args...)
 	if len(secrets) > 0 {
 		create.Stdin = strings.NewReader(strings.Join(secrets, "\n") + "\n")
@@ -161,13 +199,6 @@ func run(ctx context.Context, id string, argv []string, secrets []string, manife
 	if !regexp.MustCompile(`^[0-9a-f]{64}$`).MatchString(cid) {
 		return Err
 	}
-	defer func() {
-		cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-		defer cancel()
-		if command(cleanup, config, "rm", "--force", cid).Run() != nil {
-			result = Err
-		}
-	}()
 
 	if e = inspect(ctx, config, cid, secrets); e != nil {
 		return Err

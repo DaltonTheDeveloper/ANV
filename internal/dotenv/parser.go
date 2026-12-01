@@ -36,6 +36,9 @@ func Parse(r io.Reader) (map[string]string, error) {
 		if total > 1048576 {
 			return nil, errors.New("dotenv exceeds size limit")
 		}
+		if !utf8.ValidString(line) || strings.ContainsAny(line, "\x00\r") {
+			return nil, errors.New("unsupported dotenv record")
+		}
 		if line == "" || strings.HasPrefix(line, "#") {
 			continue
 		}

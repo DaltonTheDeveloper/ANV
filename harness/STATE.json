@@ -7,11 +7,12 @@
     "encrypted import and names-only checks",
     "first real Linux offline guard matrix",
     "digest-bound reviewed staging and safe text patch export",
-    "signed exact-plan approval and first real synthetic trusted run"
+    "signed exact-plan approval and first real synthetic trusted run",
+    "GitHub draft PR #1 and hosted Linux verify pass at a45cd5d",
+    "synthetic demo and release build tooling",
+    "real cancellation cleanup acceptance"
   ],
-  "next": "release artifacts, expanded acceptance and independent review",
+  "next": "reproducibility comparison and current HEAD CI; remaining review gates",
   "blocker_turns": 0,
-  "external_blockers": [
-    "GitHub push HTTP 403: connector repository selection requires owner update"
-  ]
+  "external_blockers": []
 }

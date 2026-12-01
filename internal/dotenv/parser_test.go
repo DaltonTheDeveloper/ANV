@@ -12,7 +12,7 @@ func TestLiteral(t *testing.T) {
 	}
 }
 func TestReject(t *testing.T) {
-	for _, s := range []string{"A=x\nA=y", "export A=x", "A=$HOME", "A='value'", "A=back\\slash", "A=x\x00", "A=x\r\n", "broken", ""} {
+	for _, s := range []string{"A=x\nA=y", "export A=x", "A=$HOME", "A='value'", "A=back\\slash", "A=x\x00", "A=x\r\n", "broken", "", "#bad\x00\nA=x", "#bad\r\nA=x", "#\xff\nA=x"} {
 		if _, e := Parse(strings.NewReader(s)); e == nil {
 			t.Fatal("unsafe record accepted")
 		}

@@ -72,3 +72,5 @@ if "$task_tmp/anv" trusted-run "$task_tmp/owner" "$task_tmp/plan.json" "$task_tm
  echo 'FAIL: replay accepted' >&2;exit 1
 fi
 echo 'trusted-replay-refused=true'
+
+ANV_TEST_IMAGE="$image_id" "$GO" test ./internal/guard -run TestRealCancellation -count=1 -v
