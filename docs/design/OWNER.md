@@ -44,6 +44,17 @@ suppression does not eliminate timing, exit-status or other side channels.
 Do not use real credentials before the experimental release gate is satisfied.
 Signing-key recovery/rotation and online network policies are not implemented.
 
-The signed expiry is also a hard execution deadline: a trusted run is stopped
-and cleaned up when it expires, even if it started before expiry. The ordinary
-caller timeout can be shorter. A failed or expired run requires a new plan.
+The signed expiry bounds the live owner-side supervisor: with that process and
+the daemon responsive, a trusted run is stopped and cleaned up when it expires,
+even if it started before expiry. The ordinary caller timeout can be shorter.
+SIGINT, SIGTERM and SIGHUP trigger bounded cleanup before CLI exit. Docker does
+not independently enforce this expiry. SIGKILL, a suspended/crashed supervisor,
+host crash or daemon loss can leave the program running and selected values in
+container metadata beyond expiry. A failed or expired run requires a new plan.
+
+After an abnormal failure, the owner can list transactions with
+`docker --host=unix:///var/run/docker.sock ps --all --no-trunc --filter=label=org.anv.run`.
+Match each candidate to the owner's interrupted operation before using
+`docker --host=unix:///var/run/docker.sock rm --force CONTAINER_ID` on that exact
+container. Do not blanket-delete labelled containers: another run may be active.
+Do not expose full Docker inspect output; it can contain selected values.

@@ -120,16 +120,9 @@ func Import(r *os.Root, key, plain []byte) (string, error) {
 	if e != nil {
 		return "", Err
 	}
-	f, e := r.OpenFile("vault.bin", os.O_WRONLY|os.O_CREATE|os.O_EXCL|syscall.O_NOFOLLOW, 0600)
-	if e != nil {
-		return "", Err
-	}
-	_, e = f.Write(enc)
-	if e == nil {
-		e = f.Sync()
-	}
-	ce := f.Close()
-	if e != nil || ce != nil {
+	// Flush the newly created directory entry as well as the ciphertext, using
+	// the same create-only durable write as owner keys and approval receipts.
+	if e = privateWrite(r, "vault.bin", enc); e != nil {
 		return "", Err
 	}
 	names := sorted(m)

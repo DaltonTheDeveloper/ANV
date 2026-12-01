@@ -25,5 +25,7 @@ implemented. Do not repeat import expecting overwrite. Key loss means data loss
 unless the owner retains the original source or an independent backup.
 
 Encryption protects stored bytes, not a compromised owner session. stdin key
-entry alone does not implement owner-only trusted-run approval. Trusted run is
-still disabled pending a separate authorization boundary and review.
+entry alone does not implement owner-only trusted-run approval. Trusted run uses
+the separate signing authority described in [owner approval](OWNER.md).
+Successful import flushes both ciphertext and the private directory entry;
+exhaustive power-loss recovery is unverified.

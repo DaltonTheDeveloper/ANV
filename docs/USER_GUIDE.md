@@ -46,6 +46,10 @@ commands only outside agents, as described in [owner protocol](design/OWNER.md).
 The image and Docker daemon are trusted; suppressed output does not eliminate
 side channels. A failed run needs a new reviewed approval. Failed container
 cleanup reports failure; inspect the trusted Docker daemon manually before retry.
+SIGINT/SIGTERM/SIGHUP request bounded cleanup. Expiry requires a responsive
+owner-side supervisor and daemon; an uncatchable kill, supervisor suspension,
+crash or daemon loss can leave the trusted program and selected environment
+behind. See the owner protocol's transaction-specific recovery procedure.
 
 See scripts/demo.sh for a source-preserving synthetic example, and
 harness/isolation.sh for the actual disposable container acceptance workflow.

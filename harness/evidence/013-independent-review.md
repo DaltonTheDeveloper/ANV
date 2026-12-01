@@ -34,12 +34,31 @@ the CLI, observes a running selected-secret container, signals only its process,
 requires failure, output suppression and removal, and covers non-secret guard.
 An optional pinned baseline control requires an orphan running beyond signed
 expiry before deleting only that synthetic fixture. CI builds the exact baseline
-and runs both controls. Real results are pending at this checkpoint.
+and runs both controls. Hosted real results at implementation commit 9963095,
+run 46709597575, isolation job 142865138323: the baseline survivor persisted
+beyond signed expiry; fixed SIGINT/SIGTERM/SIGHUP trusted runs and SIGTERM guard
+all removed containers. Full existing isolation controls/negatives also passed.
+PR checkout was merge 9a20570; the durability fix supersedes this intermediate
+candidate.
 
 SIGKILL, abrupt process/host failure and daemon disconnection cannot be repaired
 by signal handling. Expiry is host-supervised, not daemon-enforced; such failures
 can leave a running container and its environment. Manual owner recovery is
 required. This limitation must remain prominent in the final report and guide.
+
+## R2 — Low: initial vault creation omitted parent-directory synchronization
+
+Import claimed a durable encrypted save but only synced the file, unlike owner
+keys and approval receipts, which also sync the private directory. A crash can
+lose a newly created name even after its file data is flushed. Source inspection
+confirmed the missing operation; no physical power-loss experiment is claimed.
+Import now reuses privateWrite, retaining create-only/no-follow mode 0600 and
+syncing both file and parent directory before returning references. Originals
+remain untouched. Existing real filesystem import/overwrite/link/wrong-key tests
+exercise this path; power-loss recovery remains outside verified acceptance.
+
+Also corrected stale design text saying trusted run/staging were still disabled
+or incomplete, and qualified the formerly unconditional expiry claim.
 
 ## Initial verification
 
