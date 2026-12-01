@@ -74,3 +74,27 @@ fi
 echo 'trusted-replay-refused=true'
 
 ANV_TEST_IMAGE="$image_id" "$GO" test ./internal/guard -run TestRealCancellation -count=1 -v
+
+# A missing approval cannot authorize a run.
+if "$task_tmp/anv" trusted-run "$task_tmp/owner" "$task_tmp/plan.json" "$task_tmp/missing.sig" < "$task_tmp/key"; then
+ echo 'FAIL: missing approval accepted' >&2;exit 1
+fi
+echo 'trusted-missing-approval-refused=true'
+# Changing only the nonce preserves valid runtime behavior, so a success here
+# would expose a signature-verification bypass rather than a failing program.
+python3 - "$task_tmp/plan.json" "$task_tmp/tampered.json" <<'PY'
+import json,sys
+p=json.load(open(sys.argv[1]));p['nonce']='0'*64
+open(sys.argv[2],'w').write(json.dumps(p,separators=(',',':')))
+PY
+if "$task_tmp/anv" trusted-run "$task_tmp/owner" "$task_tmp/tampered.json" "$task_tmp/approval.sig" < "$task_tmp/key"; then
+ echo 'FAIL: tampered approval accepted' >&2;exit 1
+fi
+echo 'trusted-tampered-plan-refused=true'
+# The immutable image is correct, but its manifest label must also match.
+wrong_digest=$("$task_tmp/anv" plan "$trusted_id" "$(printf '%064d' 0)" API_KEY "$task_tmp/wrong-manifest.json" /probe trusted "$server_ip:8080")
+"$task_tmp/anv" approve "$task_tmp/owner" "$task_tmp/wrong-manifest.json" "$wrong_digest" "$task_tmp/wrong-manifest.sig"
+if "$task_tmp/anv" trusted-run "$task_tmp/owner" "$task_tmp/wrong-manifest.json" "$task_tmp/wrong-manifest.sig" < "$task_tmp/key"; then
+ echo 'FAIL: wrong manifest label accepted' >&2;exit 1
+fi
+echo 'trusted-wrong-manifest-refused=true'

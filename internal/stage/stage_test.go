@@ -115,3 +115,26 @@ func TestExportExtraAndSymlink(t *testing.T) {
 		})
 	}
 }
+
+func TestInertPublicReferences(t *testing.T) {
+	for _, contents := range []string{"API_KEY=anv://API_KEY\n", "API_KEY=synthetic-not-a-reference\n", "#comment\nAPI_KEY=anv://API_KEY\n"} {
+		src, mod, dst := fixture(t)
+		os.WriteFile(filepath.Join(src, ".anv"), []byte(contents), 0600)
+		h, e := Create(src, dst, []string{".anv"})
+		if contents != "API_KEY=anv://API_KEY\n" {
+			if e == nil {
+				t.Fatal("unsafe public manifest accepted")
+			}
+			continue
+		}
+		if e != nil {
+			t.Fatal(e)
+		}
+		t.Cleanup(func() { os.Chmod(dst, 0700) })
+		os.Remove(filepath.Join(mod, "hello.txt"))
+		os.WriteFile(filepath.Join(mod, ".anv"), []byte("API_KEY=synthetic-not-a-reference\n"), 0600)
+		if _, e = Export(dst, mod, h); e == nil {
+			t.Fatal("literal values exported as public references")
+		}
+	}
+}
