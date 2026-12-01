@@ -10,6 +10,33 @@ import (
 )
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "trusted" {
+		if len(os.Args) != 3 {
+			os.Exit(1)
+		}
+		c, e := net.DialTimeout("tcp", os.Args[2], 3*time.Second)
+		if c != nil {
+			c.Close()
+		}
+		if e == nil {
+			os.Exit(1)
+		}
+		if os.Getenv("API_KEY") != "synthetic-selected" || os.Getenv("OTHER") != "" || os.Getuid() == 0 {
+			os.Exit(1)
+		}
+		if e := os.WriteFile("/trusted-write", []byte("synthetic"), 0600); e == nil {
+			os.Exit(1)
+		}
+		for _, p := range []string{"/var/run/docker.sock", "/owner", "/workspace/.git"} {
+			if _, e := os.Stat(p); !os.IsNotExist(e) {
+				os.Exit(1)
+			}
+		}
+		fmt.Println("synthetic-selected")
+		fmt.Fprintln(os.Stderr, "synthetic-selected")
+		return
+	}
+
 	if len(os.Args) > 1 && os.Args[1] == "server" {
 		l, e := net.Listen("tcp", ":8080")
 		if e != nil {

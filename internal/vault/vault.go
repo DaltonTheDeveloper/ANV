@@ -6,13 +6,18 @@ import (
 	"bytes"
 	"crypto/aes"
 	"crypto/cipher"
+	"crypto/ed25519"
 	"crypto/rand"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
+	"github.com/DaltonTheDeveloper/ANV/internal/approval"
 	"io"
 	"os"
 	"sort"
 	"strings"
 	"syscall"
+	"time"
 
 	"github.com/DaltonTheDeveloper/ANV/internal/dotenv"
 )
@@ -157,4 +162,90 @@ func Names(r *os.Root, key []byte) ([]string, error) {
 		return nil, Err
 	}
 	return sorted(m), nil
+}
+
+// InitOwner establishes a separate signing authority in owner-private storage.
+// This directory and its keys must never be shared with the guarded agent.
+func InitOwner(r *os.Root) error {
+	public, private, e := ed25519.GenerateKey(rand.Reader)
+	if e != nil {
+		return Err
+	}
+	defer clear(private)
+	if e = privateWrite(r, "owner.key", private); e != nil {
+		return Err
+	}
+	return privateWrite(r, "owner.pub", public)
+}
+func privateWrite(r *os.Root, name string, b []byte) error {
+	f, e := r.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_EXCL|syscall.O_NOFOLLOW, 0600)
+	if e != nil {
+		return Err
+	}
+	_, e = f.Write(b)
+	if e == nil {
+		e = f.Sync()
+	}
+	ce := f.Close()
+	if e != nil || ce != nil {
+		return Err
+	}
+	return nil
+}
+func Authorize(r *os.Root, data, sig []byte) (approval.Verified, error) {
+	b, e := read(r, "owner.pub")
+	if e != nil {
+		return approval.Verified{}, Err
+	}
+	v, e := approval.Verify(data, sig, ed25519.PublicKey(b), time.Now())
+	if e != nil {
+		return approval.Verified{}, Err
+	}
+	return v, nil
+}
+
+// Use consumes a valid approval once and passes only its selected keys to the
+// trusted runtime. There is deliberately no CLI route to retrieve these values.
+func Use(r *os.Root, key []byte, v approval.Verified, run func(map[string]string) error) error {
+	if !v.Current(time.Now()) {
+		return Err
+	}
+	b, e := read(r, "vault.bin")
+	if e != nil {
+		return Err
+	}
+	p, e := open(key, b)
+	if e != nil {
+		return Err
+	}
+	defer clear(p)
+	m, e := dotenv.Parse(bytes.NewReader(p))
+	if e != nil {
+		return Err
+	}
+	selected := map[string]string{}
+	for _, n := range v.Plan().Keys {
+		value, ok := m[n]
+		if !ok {
+			return Err
+		}
+		selected[n] = value
+	}
+	if e = privateWrite(r, "used-"+v.Receipt(), []byte("consumed\n")); e != nil {
+		return Err
+	}
+	return run(selected)
+}
+
+func SignPlan(r *os.Root, data []byte, expected string) ([]byte, error) {
+	h := sha256.Sum256(data)
+	if hex.EncodeToString(h[:]) != expected {
+		return nil, Err
+	}
+	private, e := read(r, "owner.key")
+	if e != nil {
+		return nil, Err
+	}
+	defer clear(private)
+	return approval.Sign(data, ed25519.PrivateKey(private), time.Now())
 }

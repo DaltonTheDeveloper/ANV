@@ -3,14 +3,14 @@
   "classification": "BLOCKED",
   "release_ready": false,
   "blockers": [
-    "Staging and patch export incomplete",
-    "Owner-only approval boundary unresolved; trusted run unavailable",
-    "Full acceptance matrix incomplete",
     "Independent review pending",
-    "Release artifacts and documentation incomplete"
+    "Expanded failure/recovery acceptance pending",
+    "Release artifacts and launch documentation pending",
+    "GitHub push blocked by connector access"
   ],
   "verified_profiles": [
-    "Linux offline synthetic image guard (initial matrix only)"
+    "Linux offline synthetic image guard (initial matrix only)",
+    "Linux offline signed synthetic trusted run (initial matrix only)"
   ],
   "experimental_unverified": [
     "Codex online",

@@ -8,6 +8,7 @@ network_name=${network_name,,}
 cleanup() {
  if [ -n "$server_id" ]; then docker_cmd rm --force "$server_id" >/dev/null; fi
  docker_cmd network rm "$network_name" >/dev/null 2>&1 || true
+ chmod -R u+w "$task_tmp"
  rm -rf "$task_tmp"
 }
 trap cleanup EXIT
@@ -46,3 +47,28 @@ if "$task_tmp/anv" guard "$network_name-probe" /probe; then
  echo 'FAIL: mutable tag accepted' >&2; exit 1
 fi
 echo 'rejected-mutable-tag=true'
+
+# Secret-bearing acceptance uses only disposable synthetic owner material.
+mkdir -m 700 "$task_tmp/owner" "$task_tmp/source"
+printf 'reviewed synthetic fixture\n' > "$task_tmp/source/fixture.txt"
+manifest_digest=$("$task_tmp/anv" stage "$task_tmp/source" "$task_tmp/snapshot" fixture.txt)
+cp harness/probe/Dockerfile "$task_tmp/Dockerfile"
+printf '\nLABEL org.anv.manifest.sha256=%s\n' "$manifest_digest" >> "$task_tmp/Dockerfile"
+docker_cmd build --network=none --tag "$network_name-trusted" "$task_tmp" >/dev/null
+trusted_id=$(docker_cmd image inspect "$network_name-trusted" --format '{{.Id}}')
+head -c 32 /dev/urandom > "$task_tmp/key"
+printf 'API_KEY=synthetic-selected\nOTHER=synthetic-unselected\n' > "$task_tmp/synthetic.env"
+"$task_tmp/anv" import "$task_tmp/synthetic.env" "$task_tmp/owner" "$task_tmp/public.anv" < "$task_tmp/key"
+"$task_tmp/anv" owner-init "$task_tmp/owner"
+plan_digest=$("$task_tmp/anv" plan "$trusted_id" "$manifest_digest" API_KEY "$task_tmp/plan.json" /probe trusted "$server_ip:8080")
+# Harness acts as the synthetic owner; production review happens outside agents.
+"$task_tmp/anv" approve "$task_tmp/owner" "$task_tmp/plan.json" "$plan_digest" "$task_tmp/approval.sig"
+"$task_tmp/anv" trusted-run "$task_tmp/owner" "$task_tmp/plan.json" "$task_tmp/approval.sig" < "$task_tmp/key" > "$task_tmp/trusted.out" 2> "$task_tmp/trusted.err"
+if [ "$(cat "$task_tmp/trusted.out")" != 'trusted run completed' ] || [ -s "$task_tmp/trusted.err" ]; then
+ echo 'FAIL: trusted output not suppressed' >&2;exit 1
+fi
+echo 'trusted-selected-keys-and-suppressed-output=true'
+if "$task_tmp/anv" trusted-run "$task_tmp/owner" "$task_tmp/plan.json" "$task_tmp/approval.sig" < "$task_tmp/key"; then
+ echo 'FAIL: replay accepted' >&2;exit 1
+fi
+echo 'trusted-replay-refused=true'

@@ -2,10 +2,17 @@ package main
 
 import (
 	"context"
+	"crypto/rand"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"fmt"
+	"github.com/DaltonTheDeveloper/ANV/internal/approval"
 	"github.com/DaltonTheDeveloper/ANV/internal/guard"
 	"io"
 	"os"
+	"sort"
+	"strings"
 	"syscall"
 	"time"
 
@@ -16,6 +23,91 @@ import (
 func run(args []string, in io.Reader, out io.Writer) error {
 	if len(args) == 1 && args[0] == "version" {
 		_, e := fmt.Fprintln(out, "anv 0.1.0-dev (experimental; incomplete)")
+		return e
+	}
+	if len(args) >= 6 && args[0] == "plan" {
+		keys := strings.Split(args[3], ",")
+		sort.Strings(keys)
+		nonce := make([]byte, 32)
+		if _, e := rand.Read(nonce); e != nil {
+			return vault.Err
+		}
+		p := approval.Plan{Version: 1, Image: args[1], Manifest: args[2], Keys: keys, Network: "none", Argv: args[5:], Expires: time.Now().Add(15 * time.Minute).Unix(), Nonce: hex.EncodeToString(nonce)}
+		data, e := json.Marshal(p)
+		if e != nil {
+			return vault.Err
+		}
+		if _, e = approval.Decode(data, time.Now()); e != nil {
+			return e
+		}
+		if e = writeNew(args[4], data); e != nil {
+			return e
+		}
+		h := sha256.Sum256(data)
+		_, e = fmt.Fprintln(out, hex.EncodeToString(h[:]))
+		return e
+	}
+	if len(args) == 2 && args[0] == "owner-init" {
+		r, e := vault.PrivateRoot(args[1])
+		if e != nil {
+			return e
+		}
+		defer r.Close()
+		if e = vault.InitOwner(r); e != nil {
+			return e
+		}
+		_, e = fmt.Fprintln(out, "owner authority initialized")
+		return e
+	}
+	if len(args) == 5 && args[0] == "approve" {
+		r, e := vault.PrivateRoot(args[1])
+		if e != nil {
+			return e
+		}
+		defer r.Close()
+		data, e := readPlan(args[2])
+		if e != nil {
+			return e
+		}
+		sig, e := vault.SignPlan(r, data, args[3])
+		if e != nil {
+			return e
+		}
+		if e = writeNew(args[4], sig); e != nil {
+			return e
+		}
+		_, e = fmt.Fprintln(out, "exact plan approved")
+		return e
+	}
+	if len(args) == 4 && args[0] == "trusted-run" {
+		r, e := vault.PrivateRoot(args[1])
+		if e != nil {
+			return e
+		}
+		defer r.Close()
+		data, e := readPlan(args[2])
+		if e != nil {
+			return e
+		}
+		sig, e := readPlan(args[3])
+		if e != nil {
+			return e
+		}
+		v, e := vault.Authorize(r, data, sig)
+		if e != nil {
+			return e
+		}
+		k, e := vault.Key(in)
+		if e != nil {
+			return e
+		}
+		defer clear(k)
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+		defer cancel()
+		if e = vault.Use(r, k, v, func(selected map[string]string) error { return guard.Trusted(ctx, v, selected) }); e != nil {
+			return e
+		}
+		_, e = fmt.Fprintln(out, "trusted run completed")
 		return e
 	}
 	if len(args) >= 3 && args[0] == "guard" {
@@ -130,4 +222,36 @@ func main() {
 		fmt.Fprintln(os.Stderr, "ANV: operation refused (invalid input, permissions, or incomplete feature)")
 		os.Exit(1)
 	}
+}
+
+func readPlan(path string) ([]byte, error) {
+	f, e := os.OpenFile(path, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
+	if e != nil {
+		return nil, vault.Err
+	}
+	defer f.Close()
+	fi, e := f.Stat()
+	if e != nil || !fi.Mode().IsRegular() || fi.Size() > 65536 {
+		return nil, vault.Err
+	}
+	b, e := io.ReadAll(io.LimitReader(f, 65537))
+	if e != nil || len(b) > 65536 {
+		return nil, vault.Err
+	}
+	return b, nil
+}
+func writeNew(path string, b []byte) error {
+	f, e := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL|syscall.O_NOFOLLOW, 0600)
+	if e != nil {
+		return vault.Err
+	}
+	_, e = f.Write(b)
+	if e == nil {
+		e = f.Sync()
+	}
+	ce := f.Close()
+	if e != nil || ce != nil {
+		return vault.Err
+	}
+	return nil
 }

@@ -15,7 +15,7 @@ Status: in development. This is not a completed release candidate and must not b
 
 ## Current work
 
-Signed owner approval and secret-bearing trusted execution are being implemented and tested. These changes are not yet part of the committed baseline. They must bind the immutable image ID, fixed arguments, selected key names, manifest digest and offline policy. The owner authority must remain outside the guarded agent.
+Signed owner approval and the first synthetic secret-bearing trusted execution now pass locally. Independent review and broader failure/recovery testing remain pending. They must bind the immutable image ID, fixed arguments, selected key names, manifest digest and offline policy. The owner authority must remain outside the guarded agent.
 
 ## Remaining release gates
 

@@ -2,14 +2,17 @@
 package guard
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
+	"github.com/DaltonTheDeveloper/ANV/internal/approval"
 	"io"
 	"os"
 	"os/exec"
 	"regexp"
 	"runtime"
+	"sort"
 	"strings"
 	"syscall"
 	"time"
@@ -38,6 +41,7 @@ type image struct {
 		Env     []string
 		Volumes map[string]json.RawMessage
 		OnBuild []string
+		Labels  map[string]string
 	}
 }
 
@@ -47,7 +51,7 @@ func command(ctx context.Context, config string, args ...string) *exec.Cmd {
 	c.Env = []string{"PATH=/usr/local/bin:/usr/bin:/bin"}
 	return c
 }
-func validate(ctx context.Context, config, id string) error {
+func validate(ctx context.Context, config, id, manifest string) error {
 	info, e := command(ctx, config, "info", "--format={{json .SecurityOptions}}").Output()
 	var security []string
 	if e != nil || json.Unmarshal(info, &security) != nil {
@@ -74,6 +78,9 @@ func validate(ctx context.Context, config, id string) error {
 		return Err
 	}
 	v := images[0].Config
+	if manifest != "" && v.Labels["org.anv.manifest.sha256"] != manifest {
+		return Err
+	}
 	if (len(v.Env) != 1 || v.Env[0] != "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin") || len(v.Volumes) != 0 || len(v.OnBuild) != 0 {
 		return Err
 	}
@@ -90,6 +97,30 @@ func Args(id string, argv []string) ([]string, error) {
 // Run has no mount, secret or networking options. Only Docker's canonical PATH
 // default is permitted; other image environment or volumes are refused.
 func Run(ctx context.Context, id string, argv []string, out, stderr io.Writer) error {
+	return run(ctx, id, argv, nil, "", out, stderr)
+}
+
+// Trusted never exposes program output to the agent. Only a current verified
+// owner plan may select secret-bearing environment entries; no mounts exist.
+func Trusted(ctx context.Context, v approval.Verified, secrets map[string]string) error {
+	if !v.Current(time.Now()) {
+		return Err
+	}
+	p := v.Plan()
+	if len(secrets) != len(p.Keys) {
+		return Err
+	}
+	env := make([]string, 0, len(p.Keys))
+	for _, k := range p.Keys {
+		x, ok := secrets[k]
+		if !ok || strings.ContainsAny(x, "\x00\n\r") {
+			return Err
+		}
+		env = append(env, k+"="+x)
+	}
+	return run(ctx, p.Image, p.Argv, env, p.Manifest, io.Discard, io.Discard)
+}
+func run(ctx context.Context, id string, argv []string, secrets []string, manifest string, out, stderr io.Writer) (result error) {
 	if runtime.GOOS != "linux" {
 		return Err
 	}
@@ -102,10 +133,27 @@ func Run(ctx context.Context, id string, argv []string, out, stderr io.Writer) e
 		return Err
 	}
 	defer os.RemoveAll(config)
-	if e = validate(ctx, config, id); e != nil {
+	if e = validate(ctx, config, id, manifest); e != nil {
 		return Err
 	}
-	b, e := command(ctx, config, args...).Output()
+	if len(secrets) > 0 {
+		index := 0
+		for i, a := range args {
+			if a == id {
+				index = i
+				break
+			}
+		}
+		if index == 0 {
+			return Err
+		}
+		args = append(append(append([]string(nil), args[:index]...), "--env-file=/dev/stdin"), args[index:]...)
+	}
+	create := command(ctx, config, args...)
+	if len(secrets) > 0 {
+		create.Stdin = strings.NewReader(strings.Join(secrets, "\n") + "\n")
+	}
+	b, e := create.Output()
 	if e != nil {
 		return Err
 	}
@@ -116,10 +164,12 @@ func Run(ctx context.Context, id string, argv []string, out, stderr io.Writer) e
 	defer func() {
 		cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
-		_ = command(cleanup, config, "rm", "--force", cid).Run()
+		if command(cleanup, config, "rm", "--force", cid).Run() != nil {
+			result = Err
+		}
 	}()
 
-	if e = inspect(ctx, config, cid); e != nil {
+	if e = inspect(ctx, config, cid, secrets); e != nil {
 		return Err
 	}
 	c := command(ctx, config, "start", "--attach", cid)
@@ -136,7 +186,7 @@ func Run(ctx context.Context, id string, argv []string, out, stderr io.Writer) e
 }
 
 // inspect verifies the daemon accepted the restrictions before execution.
-func inspect(ctx context.Context, config, id string) error {
+func inspect(ctx context.Context, config, id string, secrets []string) error {
 	b, e := command(ctx, config, "inspect", id).Output()
 	if e != nil {
 		return Err
@@ -170,7 +220,12 @@ func inspect(ctx context.Context, config, id string) error {
 	}
 	c := v[0]
 	h := c.HostConfig
-	if c.Config.User != "65534:65534" || c.Config.WorkingDir != "/" || len(c.Config.Env) != 1 || c.Config.Env[0] != "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" || len(c.Mounts) != 0 || h.Privileged || !h.ReadonlyRootfs || h.NetworkMode != "none" || h.PidMode != "" || h.UTSMode != "" || h.IpcMode != "none" || h.CgroupnsMode != "private" || len(h.CapAdd) != 0 || len(h.CapDrop) != 1 || h.CapDrop[0] != "ALL" || len(h.Binds) != 0 || len(h.Devices) != 0 || len(h.DeviceRequests) != 0 || h.PublishAllPorts {
+	expected := append([]string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"}, secrets...)
+	sort.Strings(expected)
+	sort.Strings(c.Config.Env)
+	actualJSON, _ := json.Marshal(c.Config.Env)
+	expectedJSON, _ := json.Marshal(expected)
+	if c.Config.User != "65534:65534" || c.Config.WorkingDir != "/" || !bytes.Equal(actualJSON, expectedJSON) || len(c.Mounts) != 0 || h.Privileged || !h.ReadonlyRootfs || h.NetworkMode != "none" || h.PidMode != "" || h.UTSMode != "" || h.IpcMode != "none" || h.CgroupnsMode != "private" || len(h.CapAdd) != 0 || len(h.CapDrop) != 1 || h.CapDrop[0] != "ALL" || len(h.Binds) != 0 || len(h.Devices) != 0 || len(h.DeviceRequests) != 0 || h.PublishAllPorts {
 		return Err
 	}
 	found := false
