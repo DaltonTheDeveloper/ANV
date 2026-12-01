@@ -116,12 +116,35 @@ def main():
         command([binary, 'refs', restored, root / 'repaired.anv'], restored_key)
         assert (root / 'repaired.anv').read_bytes() == (root / 'public.anv').read_bytes()
         assert source.read_bytes() == original
+        prefix = root / 'installation with spaces'
+        digest = hashlib.sha256(binary.read_bytes()).hexdigest()
+        if system == 'windows':
+            installer = ['pwsh', '-NoProfile', '-File', 'packaging/Install-Anv.ps1', '-BinaryPath', binary, '-Sha256', digest, '-Prefix', prefix]
+            uninstaller = ['pwsh', '-NoProfile', '-File', 'packaging/Uninstall-Anv.ps1', '-Prefix', prefix]
+            installed = prefix / 'bin/anv.exe'
+        else:
+            installer = ['/bin/bash', 'packaging/install.sh', binary, digest, prefix]
+            uninstaller = ['/bin/bash', 'packaging/uninstall.sh', prefix]
+            installed = prefix / 'bin/anv'
+        command(installer)
+        command(installer, expected=1)  # no silent replacement of an existing file
+        command([installed, 'version'])
+        user_data = prefix / 'share/anv/retained-owner-data'
+        user_data.write_bytes(b'synthetic retained data\n')
+        installed.write_bytes(installed.read_bytes()+b'synthetic-tamper')
+        command(uninstaller, expected=1)
+        assert installed.exists() and user_data.exists()
+        installed.write_bytes(binary.read_bytes())
+        command(uninstaller)
+        assert not installed.exists() and user_data.read_bytes() == b'synthetic retained data\n'
+        assert source.read_bytes() == original and (owner / 'vault.bin').read_bytes() == original_vault
     result = {'coverage': 'native-core-only; full product contract still pending',
               'target': args.target, 'runner_identity': os.environ.get('RUNNER_NAME', platform.node()),
               'runner_observations': {'system': system, 'architecture': arch, 'kernel': platform.release(), 'execution_method': 'native', 'translated': translated},
               'source_commit': command(['git', 'rev-parse', 'HEAD']).decode().strip(),
               'candidate_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(),
               'two_clean_native_builds_identical': True,
+              'install_uninstall_and_tamper_refusal_verified': True,
               'commands': records}
     (output / 'native-core.json').write_text(json.dumps(result, indent=2))
     print(f'Native {args.target} CLI/core smoke PASS; full completion gates remain pending')

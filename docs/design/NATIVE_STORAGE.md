@@ -3,8 +3,8 @@
 `anv vault-init NEW_PRIVATE_DIRECTORY` creates owner-private storage rather than
 assuming Windows implements Unix chmod. It refuses existing paths. It never
 retrieves or persists the 32-byte random encryption key. Import and public refs
-remain unchanged; migration, rotation, backup/recovery and portable injection are
-separate unfinished contract requirements.
+remain unchanged. Encrypted backup and fresh-authority rotation/recovery are
+implemented in LIFECYCLE.md; migration and portable injection remain unfinished.
 
 Unix opens retain descriptor-relative roots, O_NOFOLLOW, nonblocking type checks,
 single-link regular files, owner UID/mode checks and create-only writes. Linux
