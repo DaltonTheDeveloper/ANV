@@ -1,6 +1,6 @@
 {
-  "phase": 9,
-  "status": "cross_platform_contract_in_progress",
+  "phase": 11,
+  "status": "native_lifecycle_and_remaining_product_work",
   "completed": [
     "foundation",
     "strict parser",
@@ -28,18 +28,23 @@
     "real unsafe-output refusal, CLI cancellation and memory-volume cleanup",
     "public shell/Go workspace demo and supported image recipe",
     "refreshed four-target repeat/cross-host artifacts, binary scans and native Linux smoke at 44f6f90",
-    "updated gate/report/handoff separating baseline review, current acceptance and unsupported scope"
+    "updated gate/report/handoff separating baseline review, current acceptance and unsupported scope",
+    "mandatory full-product 80-gate contract before expanded implementation",
+    "early delegated independent security review; metadata-gate findings fixed and independently retested",
+    "actual six-target native CLI/core/dotenv/storage tests through 2452d03; native records and candidate/service digests verified",
+    "new real multiline env-injection refusal plus preserved V1 historical CLI signal controls",
+    "encrypted backup and fresh-authority key rotation/recovery implementation; local checks passed; native rerun pending"
   ],
-  "next": "Implement native portable filesystem/vault support and matrix; preserve mandatory complete-product contract",
+  "next": "Native lifecycle rerun, secure original migration/portable application injection, then common backend/interactive/online implementations",
   "blocker_turns": 0,
   "external_blockers": [
-    "Runner discovery API HTTP403; no self-hosted inventory verified",
-    "Dedicated online agent test authentication not configured"
+    "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
+    "Repository self-hosted runner inventory HTTP403; standard hosted native six-target core jobs succeeded"
   ],
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
-  "last_verified_commit": "44f6f90d4fcf62ec2cc899444c432011e1394550",
+  "last_verified_commit": "2452d03fa93d84b79b62aa8b6c5bc063a48afdc7",
   "review_target_commit": "f4542198e886093b43ce01d9cf1a335d07621648",
   "review_target_application_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
   "handoff_document": "HANDOFF.md",
@@ -50,5 +55,8 @@
     "Rootless Docker freezer unavailable: cgroup.freeze missing; no unsafe fallback"
   ],
   "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md",
-  "completion_contract": "harness/COMPLETION_CONTRACT.json"
+  "completion_contract": "harness/COMPLETION_CONTRACT.json",
+  "native_core_evidence": "harness/evidence/021-six-native-core.json",
+  "early_review": "harness/evidence/018-early-cross-platform-review.md",
+  "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md"
 }

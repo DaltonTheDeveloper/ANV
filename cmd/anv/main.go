@@ -33,6 +33,10 @@ Commands:
   import INPUT PRIVATE_DIRECTORY PUBLIC_ANV   (32 raw key bytes on stdin)
   list PRIVATE_DIRECTORY                     (32 raw key bytes on stdin)
   doctor PRIVATE_DIRECTORY                   (32 raw key bytes on stdin)
+  refs PRIVATE_DIRECTORY NEW_PUBLIC_ANV       (32 raw key bytes on stdin)
+  backup PRIVATE_DIRECTORY NEW_BACKUP_DIR     (32 raw key bytes on stdin)
+  rotate PRIVATE_DIRECTORY NEW_PRIVATE NEW_PUBLIC_ANV (old+new 32-byte keys on stdin)
+  recover BACKUP_DIRECTORY NEW_PRIVATE NEW_PUBLIC_ANV (backup+new keys on stdin)
   stage SOURCE NEW_SNAPSHOT FILE [FILE...]
   export SNAPSHOT EDITED EXPECTED_DIGEST NEW_PATCH
   guard IMAGE_SHA256 /absolute/program [args...]
@@ -210,6 +214,55 @@ Use synthetic data until release gates and independent review are satisfied.
 	}
 	if len(args) < 2 {
 		return vault.Err
+	}
+	if (args[0] == "backup" || args[0] == "refs") && len(args) == 3 {
+		key, e := vault.Key(in)
+		if e != nil {
+			return e
+		}
+		defer clear(key)
+		r, e := vault.PrivateRoot(args[1])
+		if e != nil {
+			return e
+		}
+		defer r.Close()
+		if args[0] == "backup" {
+			if e = vault.Backup(r, key, args[2]); e != nil {
+				return e
+			}
+			_, e = fmt.Fprintln(out, "encrypted backup created; keep its unlock key separately")
+			return e
+		}
+		refs, e := vault.Public(r, key)
+		if e != nil {
+			return e
+		}
+		if e = writeNew(args[2], []byte(refs)); e != nil {
+			return e
+		}
+		_, e = fmt.Fprintln(out, "inert references created")
+		return e
+	}
+	if (args[0] == "rotate" || args[0] == "recover") && len(args) == 4 {
+		keys, e := io.ReadAll(io.LimitReader(in, 65))
+		if e != nil || len(keys) != 64 {
+			return vault.Err
+		}
+		defer clear(keys)
+		r, e := vault.PrivateRoot(args[1])
+		if e != nil {
+			return e
+		}
+		defer r.Close()
+		refs, e := vault.Generation(r, keys[:32], keys[32:], args[2], args[0] == "recover")
+		if e != nil {
+			return e
+		}
+		if e = writeNew(args[3], []byte(refs)); e != nil {
+			return e
+		}
+		_, e = fmt.Fprintln(out, "new private generation and signing authority created; originals retained")
+		return e
 	}
 	if args[0] != "import" && args[0] != "list" && args[0] != "doctor" {
 		return vault.Err

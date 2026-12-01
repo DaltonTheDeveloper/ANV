@@ -11,8 +11,9 @@ acceptance is recorded separately. Go 1.26+ builds
 Keep original inputs. Create an owner-private directory outside all repositories,
 agent workspaces and container mounts. Generate a random 32-byte encryption key
 using a trusted OS random source; keep it owner-private and outside agent access.
-It is a raw key, not a password. Back up the key and originals: recovery and
-rotation are not implemented. Never pass values or this key on command lines.
+It is a raw key, not a password. Back up keys separately from encrypted backup data. The owner commands in
+[the lifecycle guide](design/LIFECYCLE.md) rotate/restore into fresh generations;
+there is no recovery of a lost random unlock key. Never pass values or this key on command lines.
 
 Import syntax is `anv import INPUT PRIVATE_DIRECTORY PUBLIC_ANV`, with exactly
 32 raw key bytes on stdin through EOF. Existing output files/vaults are refused.

@@ -28,8 +28,9 @@ Unknown/incomplete commands fail closed.
 
 Import is create-only. It preserves INPUT. If public-file creation fails after
 encrypted save, the encrypted vault may remain; ANV reports failure and does not
-roll back or delete source/vault files. Recovery/export/rotation are not yet
-implemented. Do not repeat import expecting overwrite. Key loss means data loss
+roll back or delete source/vault files. Encrypted backup and fresh-generation key rotation/recovery are implemented;
+see LIFECYCLE.md for retained-old-copy and key-loss limits. Secret-value export
+is intentionally absent. Do not repeat import expecting overwrite. Key loss means data loss
 unless the owner retains the original source or an independent backup.
 
 Encryption protects stored bytes, not a compromised owner session. stdin key

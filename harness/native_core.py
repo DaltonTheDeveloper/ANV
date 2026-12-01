@@ -84,6 +84,22 @@ def main():
         command([binary, 'list', owner], os.urandom(32), expected=1)
         command([binary, 'import', source, owner, root / 'overwrite.anv'], key, expected=1)
         command([binary, 'owner-init', owner])
+        original_vault = (owner / 'vault.bin').read_bytes()
+        original_authority = (owner / 'owner.pub').read_bytes()
+        backup, rotated, restored = root / 'backup', root / 'rotated', root / 'restored'
+        rotated_key, restored_key = os.urandom(32), os.urandom(32)
+        command([binary, 'backup', owner, backup], key)
+        assert (backup / 'backup.bin').read_bytes() == original_vault
+        command([binary, 'rotate', owner, rotated, root / 'rotated.anv'], key + rotated_key)
+        command([binary, 'recover', backup, restored, root / 'restored.anv'], key + restored_key)
+        assert (owner / 'vault.bin').read_bytes() == original_vault
+        for directory, unlock in [(rotated, rotated_key), (restored, restored_key)]:
+            assert command([binary, 'list', directory], unlock) == b'API_KEY\nOTHER\n'
+            command([binary, 'list', directory], key, expected=1)
+            assert (directory / 'owner.pub').read_bytes() != original_authority
+        command([binary, 'refs', restored, root / 'repaired.anv'], restored_key)
+        assert (root / 'repaired.anv').read_bytes() == (root / 'public.anv').read_bytes()
+        assert source.read_bytes() == original
     result = {'coverage': 'native-core-only; full product contract still pending',
               'target': args.target, 'runner_identity': os.environ.get('RUNNER_NAME', platform.node()),
               'runner_observations': {'system': system, 'architecture': arch, 'kernel': platform.release(), 'execution_method': 'native', 'translated': translated},

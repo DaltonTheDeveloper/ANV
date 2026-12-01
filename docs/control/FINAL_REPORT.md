@@ -7,6 +7,34 @@ Read harness/COMPLETION_CONTRACT.json and docs/COMPLETION.md. Earlier subset
 readiness below is historical; it does not complete or narrow the new goal.
 No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
+## Current product progress
+
+Mandatory contract: 80 gates; full readiness remains BLOCKED. Native core run
+46746841894 at 2452d03 passes actual Windows/macOS/Linux amd64+arm64 tests. Six
+downloaded native reports/candidate hashes and service ZIP digests verify in 021.
+This is not native WSL2/backend/online/full-product evidence. Verified Linux
+container controls also pass at 2452d03, including multiline env-injection refusal
+and preserved baseline/fixed signal controls.
+
+Common dotenv and authenticated V2 JSON are implemented with exact V1 decoding.
+Encrypted backup, fresh-generation key rotation/recovery and inert refs repair
+are now implemented with local Linux checks; fresh native acceptance is pending.
+Their authorities invalidate old signatures only in new generations; old copies
+are retained, not retroactively revoked. Read docs/design/LIFECYCLE.md.
+
+Early delegated review 018 and separate verification reports fix metadata-gate
+findings, preserve exact scope and do not certify future code. macOS ACL privacy
+uses the native descriptor API after real tests exposed the failed /dev/fd query;
+Windows native ACL/reparse controls pass. Native macOS needs system SDK/cgo.
+
+Next: secure original migration and portable trusted-app injection, common
+Docker/Podman native/VM backend setup/capability/recovery, PTY/general reviewed
+patches, dependency install/explicit network, limited agent auth and actual
+online Codex/Claude/generic acceptance. WSL2, six packages/reproducible artifacts
+and final independent review remain mandatory. Owner defers runner/account
+decisions until those stages; continue achievable work. Do not mark full goal
+complete or replace it with a smaller Linux subset. No merge/publication.
+
 ## Historical milestone report
 
 # ANV offline workspace candidate report
