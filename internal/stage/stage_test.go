@@ -38,7 +38,7 @@ func TestPatchRoundTrip(t *testing.T) {
 	if e != nil {
 		t.Fatal("patch tool required for interoperability check")
 	}
-	c := exec.Command(tool, "--batch", "--fuzz=0", "-p1")
+	c := exec.Command(tool, "-f", "-F", "0", "-p1")
 	c.Dir = src
 	c.Stdin = bytes.NewReader(patch)
 	if b, e := c.CombinedOutput(); e != nil {
