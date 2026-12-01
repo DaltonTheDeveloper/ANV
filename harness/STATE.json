@@ -1,6 +1,6 @@
 {
   "phase": 7,
-  "status": "awaiting_independent_review",
+  "status": "awaiting_independent_reviewer_assignment",
   "completed": [
     "foundation",
     "strict parser",
@@ -19,13 +19,14 @@
     "hard signed-expiry remediation with failing-before/passing-after real test",
     "post-expiry four-target repeated and cross-host byte reproduction"
   ],
-  "next": "independent reviewer signoff and remediation if needed",
-  "blocker_turns": 0,
+  "next": "await owner choice: separate review agent or owner-provided independent reviewer",
+  "blocker_turns": 1,
   "external_blockers": [
-    "Independent security reviewer signoff pending"
+    "Independent security reviewer not assigned; clarification pending"
   ],
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
-  "last_verified_commit": "f523cce5654880f88b6f44b9e6ed5bd64a24803f"
+  "last_verified_commit": "f523cce5654880f88b6f44b9e6ed5bd64a24803f",
+  "review_target_commit": "db68642090899f8926634f2728657068653e73f6"
 }
