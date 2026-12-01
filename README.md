@@ -1,7 +1,7 @@
 # ANV — Access, Not Values
 
 MIT-licensed, local-first experimental credential isolation for coding agents.
-**Release gate: BLOCKED pending review and verification. Use synthetic data only.**
+**Release gate: READY_EXPERIMENTAL for the documented Linux/offline subset. Use synthetic data for evaluation.**
 
 ANV imports a deliberately strict dotenv subset into an encrypted private vault.
 The public `.anv` contains inert `NAME=anv://NAME` references. List and doctor
@@ -13,7 +13,9 @@ The untrusted agent must stay inside the guard. An agent with unrestricted shell
 access to the owner's host can bypass this boundary. Owners must review the
 entire trusted image and exact plan. No universal protection claim is made.
 
-For another Codex taking over, start with [HANDOFF.md](HANDOFF.md).
+Independent automated review fixed a Medium shutdown issue and a Low durability
+issue; current evidence and residual limits are in the [final report](docs/control/FINAL_REPORT.md).
+No merge or publication is authorized. Start with [HANDOFF.md](HANDOFF.md).
 
 ## Try the synthetic demo
 

@@ -1,49 +1,49 @@
-# Current risks and review state
+# Current risks and independent review state
 
-## Open release gate
+## Completed review and remediated findings
 
-Independent security review has not been assigned or performed. Author review,
-known-vulnerability scans and passing tests are recorded; none is independent
-signoff. The goal is paused BLOCKED. See HANDOFF.md for the receiving Codex's
-review scope and exact next steps. Review may find additional implementation gaps.
+Receiving Codex performed a separate automated implementation review of f454219
+and verified fixes through final application source 281986e. No critical/high
+finding was identified inside the documented Linux/offline trusted-host model.
+The same reviewer made the fixes; there is no second independent review of those
+fixes or human certification. Evidence 013 records analysis and reproductions.
 
-## Remediated author findings
-
-- Medium interrupted-create cleanup gap: known random transaction names/labels
-  support bounded cleanup when no ID is returned. Real cancellation test passes.
-- Medium approval-expiry gap: signed expiry now bounds execution, not only initial
-  validation. A real before/after regression fails on old code and passes on fix.
-- Invalid bytes in comment lines are rejected. Root public .anv staging accepts
-  only canonical inert references, while other hidden paths remain unsupported.
-- CI is pinned to Go 1.27.4; pinned govulncheck passes known-vulnerability checks.
-
-Evidence 007, 010, 011 and 012 records commands/results and limitations. Earlier
-HIGH labels included high-priority unfinished implementation work; do not treat
-those old labels as reproduced unresolved findings in the final candidate.
-Independent review must assess the current code and assign its own severities.
+- R1 Medium: ordinary CLI signals skipped deferred cleanup and left a synthetic
+  selected-secret container beyond signed expiry. Signal-derived context now
+  preserves bounded cleanup. Real baseline/fixed controls pass for current code.
+- R2 Low: import omitted parent-directory sync. It now uses the existing durable
+  create-only helper. Native/hosted real filesystem checks pass; physical
+  power-loss recovery is not verified.
+- Stale disabled-feature and unconditional expiry design claims were corrected.
+- Earlier author parser, cancellation and live expiry fixes remain covered by
+  the current hosted acceptance suite. Evidence 001–012 remains historical.
 
 ## Residual model and operational limits
 
-- Owner host, signing authority, daemon and reviewed image are trusted. An agent
-  with unrestricted same-UID host tools bypasses the guarded-agent boundary.
-- Staging/export handles only explicit existing text selections. Guard runs code
-  baked into images; no turnkey named online agent/editing workflow is verified.
-- No guaranteed Go memory erasure, universal side-channel prevention, image build
-  provenance proof, or exhaustive crash/daemon-loss recovery proof.
-- A daemon loss/host crash can require manual orphan inspection. Recovery/rotation
-  and broader patch operations remain unsupported.
-- macOS guard, named online profiles and every native architecture are unverified.
-- Historical pre-expiry-fix binaries are not current. Current provenance/checksums
-  are in evidence/012-expiry-candidate.json and 012-expiry-artifacts.sha256.
+- Unrestricted host agents can read retained originals. This is not automatic
+  protection for existing host Codex/Claude sessions. Only the containerized
+  immutable-image/offline subset is cleared as READY_EXPERIMENTAL.
+- Owner host, authority/key stream, daemon and reviewed image remain trusted.
+  Same-UID hostile host processes and uncontrolled parent directories are outside
+  scope. File modes are not human-owner authentication or immutable storage.
+- Timeout/expiry requires a responsive live supervisor and daemon. SIGKILL,
+  suspension/crash, host/daemon failure and delayed create responses can orphan
+  a running program and selected environment. Recovery is manual and targets a
+  verified individual transaction; no independent daemon expiry watchdog exists.
+- Trusted code and daemon admins see selected values. No guaranteed Go erasure,
+  complete side-channel elimination or image build-provenance attestation.
+- Explicit existing text selections only; no interactive editing/source mounts,
+  named online integrations, macOS guard or broader patch/recovery operations.
+- This review executed the Darwin arm64 candidate natively; other candidate
+  targets were cross-built. Hosted Linux source-built CLI isolation is verified.
+- Vulnerability scans cover known database entries; review/tests are bounded.
 
-## Resolved workflow issues
+## Gate and provenance
 
-Initial local-only commits reduced visibility. GitHub's later HTTP 403 push
-block was resolved by owner connector access changes. PR #1 was merged at an
-older baseline; all later work is in PR #2. Some summary notes lagged successful
-checks; the handoff refreshes them. Tool syntax failures delayed work but were
-not counted as successful tests. Client-visible policy notices were not diagnosed.
+READY_EXPERIMENTAL applies only to the documented subset for synthetic evaluation.
+It does not authorize publication/merge or certify production use. Artifact source
+281986e, run 46710211429 and evidence 014 supersede earlier binaries. Two local
+builds, service ZIP/internal checksums and cross-host binary equality verified.
 
-The previous Cloud workspace's /usr/bin/go was not the Go compiler. The verified
-compiler was /workspace/scratch/toolchain/go/bin/go; do not assume that path exists
-in another environment. Go 1.25 is the API minimum; the candidate compiler is 1.27.4.
+Earlier workflow/access failures are preserved in the original f454219 handoff.
+No additional external review assignment is required to finish this bounded task.

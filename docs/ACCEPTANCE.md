@@ -19,8 +19,12 @@ macOS runtime verification. All fixtures are synthetic.
 | selected keys | approved synthetic key present | unselected key absent | real trusted container |
 | output | probe writes synthetic value | CLI emits status only | real trusted container |
 | expiry | real running trusted container | hard stop and removal at signed expiry; old code regression fails | real Linux Docker |
-| replay | first approved run succeeds | second use fails | real trusted container |
+| replay | first approved run succeeds | second use fails; 16 concurrent callers permit one attempt, failure consumes approval | real trusted container plus race test |
+| CLI shutdown | observe running selected-secret container | baseline SIGTERM survives expiry; revised SIGINT/SIGTERM/SIGHUP remove container | real hosted Linux before/after controls |
 | online profiles | none | no unsafe fallback | unverified; no claims |
 | macOS guard | none | runtime refusal | macOS core CI passes; guard runtime unverified |
 
-Pending: independent review, power-loss/disconnected-daemon fault injection and real macOS guard runtime checks. No mocked test is isolation evidence.
+Independent automated implementation review is complete in evidence 013; final
+artifact verification is in 014. Power-loss/disconnected-daemon recovery and
+macOS guard remain unverified. Expiry needs a responsive live supervisor/daemon.
+No mocked test is isolation evidence.

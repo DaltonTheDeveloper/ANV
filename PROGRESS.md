@@ -1,27 +1,22 @@
 # ANV current progress
 
-**BLOCKED pending independent security review.** This is not a completed or
-published release. Use synthetic credentials only.
+**READY_EXPERIMENTAL: reviewed Linux/offline subset, synthetic evaluation.**
+Original handoff baseline f454219 was independently reviewed by the receiving
+Codex. R1 Medium CLI signal cleanup and R2 Low vault durability were fixed.
+No critical/high finding was identified within the documented trust boundary.
 
-Start with [HANDOFF.md](HANDOFF.md) for the full account of what was implemented,
-what went wrong, exact evidence and next actions for another Codex.
+- Final application/artifact source: 281986e7295972e5fb14badbfd5ba8766e57af3e.
+- Native Mac checks/demo, hosted Linux/macOS checks/scans and real Linux isolation
+  passed, including old-CLI orphan reproduction and revised signal cleanup.
+- Two local four-target builds match; downloaded CI binaries match byte for byte.
+- Full review: harness/evidence/013-independent-review.md; provenance/checksums: 014.
+- Final report: docs/control/FINAL_REPORT.md; current overview: HANDOFF.md.
 
-Implemented and verified within the documented scope:
-- MIT foundation, specification/threat model, strict encrypted dotenv import,
-  inert public references and names/status-only diagnostics.
-- Reviewed selected-text snapshots and safe manual patch export.
-- Offline Linux immutable-image guard and owner-signed selected-key trusted run,
-  including cancellation cleanup and hard signed expiry.
-- Real synthetic Linux controls/negatives, Linux/macOS core CI, known-vulnerability
-  checks, four-target reproducible builds/checksums, demo and release documentation.
+The broader unrestricted-host-agent goal is unfulfilled. macOS guard, named online
+profiles, interactive editing, general patches/recovery and every native target
+remain unsupported or unverified. Expiry requires a responsive host supervisor
+and daemon; abnormal failure can leave a selected-secret container behind.
 
-Current work is on `feat/anv-v0.1-verification` in draft PR #2. The owner merged
-PR #1 at an earlier baseline; main alone lacks later hardening.
-
-Remaining: an independent review, remediation of its findings, review-driven
-reverification/artifact refresh if needed, and a justified final release-gate
-decision. The other Codex can perform that review in a separate workflow.
-
-macOS guard, named online profiles, native execution of every cross-built target,
-and broader agent/editing/recovery capabilities remain unverified or unsupported.
-See HANDOFF.md and docs/control/FINAL_REPORT.md. No universal protection claim.
+Existing verification branch and draft PR #2 are preserved. Nothing was merged,
+released, tagged, packaged or externally announced. Publication/merge requires
+owner authorization even though this bounded review gate is cleared.

@@ -4,6 +4,10 @@ Do not publish or merge while the release gate is blocked. Review role brief:
 harness/roles/REVIEW.md. Record findings, severity, reproduction and remediation.
 The implementation author's checks are not independent review.
 
+Current separate automated implementation review is recorded in evidence 013;
+current artifact verification is 014. READY_EXPERIMENTAL is restricted to the
+Linux/offline subset. Merge/publication still require explicit owner authorization.
+
 1. Use a clean branch and the pinned CI compiler (Go 1.27.4); record exact toolchain and source revision. Go 1.25 is the language/API minimum, not the candidate compiler.
 2. Run make verify, make verify-isolation and the synthetic demo.
 3. Review all trust boundaries and resolve critical/high findings.

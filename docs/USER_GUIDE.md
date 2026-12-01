@@ -1,6 +1,7 @@
 # Experimental user guide
 
-Use synthetic values only while release gates remain blocked. Go 1.25+ builds
+Use synthetic values for experimental evaluation. READY_EXPERIMENTAL covers only
+the reviewed Linux/offline subset and does not certify production use. Go 1.25+ builds
 `./cmd/anv`; `anv help` lists commands. No command prints secret values.
 
 ## Owner preparation
@@ -27,7 +28,8 @@ Select and inspect ordinary text files explicitly. `anv stage SOURCE SNAPSHOT
 FILE...` returns a review digest. Keep that digest outside the agent workspace.
 Work on a separate copy containing only selected files; use `anv export SNAPSHOT
 EDITED EXPECTED_DIGEST NEW_PATCH`. Review and apply patches manually. ANV never
-applies them. Binary files, additions/deletions and hidden paths are unsupported.
+applies them. Binary files, additions/deletions and hidden paths other than canonical root
+.anv references are unsupported.
 See [staging rules](design/STAGING.md).
 
 Build and review an image outside the untrusted agent. `anv guard sha256:ID

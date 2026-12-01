@@ -1,4 +1,7 @@
-# Author review (not independent review)
+# Historical author review (not independent review)
+
+This record predates the receiving Codex review in [evidence 013](evidence/013-independent-review.md).
+Its pending-review statements describe the earlier checkpoint.
 
 Reviewed against harness/roles/REVIEW.md on 2026-12-01. This is a record of
 implementation-author analysis, not a second reviewer or security certification.
