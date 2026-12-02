@@ -44,3 +44,10 @@ bounded candidate receipt preservation without action authority; its exact six-f
 manifest matches this source. Actual native lifecycle and production integration
 remain pending. The manager retains unresolved creates; no private durable V2
 journal or owner recovery command is enabled yet.
+
+Actual first626attempt is now recorded in060: source-free creation/ownership
+controls and five same-process snapshots pass both architectures, but removal
+is unresolved and fixture qualification/cleanup fail. Default StopTimeout10 and
+client header3 expose a source-level budget mismatch; the exact HTTP error was
+not retained. A separately reviewed exact-CID force-removal timeout0 is now
+implemented. New native proof remains mandatory; the old failed runs stay failed.

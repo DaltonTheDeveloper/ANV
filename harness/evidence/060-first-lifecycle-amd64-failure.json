@@ -1,0 +1,161 @@
+{
+  "source_commit": "62632ee7d513d24665a8488b218d943c277400ac",
+  "classification": "FAILED_NATIVE_SOURCE_FREE_LIFECYCLE_REMOVAL",
+  "qualification_pass": false,
+  "production_workspace_admission": false,
+  "artifact": {
+    "id": 15569031411,
+    "name": "podman-discovery-amd64",
+    "digest": "sha256:51e8bb0129138b5a63e81ab100e9f5fdd1aa8c5cfbc01bc43307c9d7c94a6af7"
+  },
+  "archive_sha256": "51e8bb0129138b5a63e81ab100e9f5fdd1aa8c5cfbc01bc43307c9d7c94a6af7",
+  "unmanaged_qualification_pass": true,
+  "managed_qualification_pass": false,
+  "actual_lifecycle": {
+    "checks": {
+      "actual_authenticated_transitions_same_native_process": true,
+      "changed_resource_expectations_refused_without_pause": true,
+      "existing_resources_refused_unchanged": true,
+      "typed_image_volume_container_create_and_prestart_policy": true
+    },
+    "classification": "AUTHENTICATED_SOURCE_FREE_LIFECYCLE_ONLY",
+    "container": "05a40fc961132ec2bcd7af9259f250fc439fefe5fac2ea6d4ebc62d37338b8a8",
+    "kernel_measurements": [
+      {
+        "identity": {
+          "pid": 5583,
+          "birth": "9803",
+          "cgroup": "/libpod_parent/libpod-05a40fc961132ec2bcd7af9259f250fc439fefe5fac2ea6d4ebc62d37338b8a8"
+        },
+        "frozen": false,
+        "checks": {
+          "effective_freezer_state": true,
+          "effective_resources": true,
+          "loopback_only_network": true,
+          "native_proc_and_cgroup2": true,
+          "pidfd_and_birth_binding": true,
+          "private_namespaces": true,
+          "readonly_root_bounded_tmpfs": true,
+          "uid_caps_nnp_seccomp": true
+        }
+      },
+      {
+        "identity": {
+          "pid": 5583,
+          "birth": "9803",
+          "cgroup": "/libpod_parent/libpod-05a40fc961132ec2bcd7af9259f250fc439fefe5fac2ea6d4ebc62d37338b8a8"
+        },
+        "frozen": false,
+        "checks": {
+          "effective_freezer_state": true,
+          "effective_resources": true,
+          "loopback_only_network": true,
+          "native_proc_and_cgroup2": true,
+          "pidfd_and_birth_binding": true,
+          "private_namespaces": true,
+          "readonly_root_bounded_tmpfs": true,
+          "uid_caps_nnp_seccomp": true
+        }
+      },
+      {
+        "identity": {
+          "pid": 5583,
+          "birth": "9803",
+          "cgroup": "/libpod_parent/libpod-05a40fc961132ec2bcd7af9259f250fc439fefe5fac2ea6d4ebc62d37338b8a8"
+        },
+        "frozen": true,
+        "checks": {
+          "effective_freezer_state": true,
+          "effective_resources": true,
+          "loopback_only_network": true,
+          "native_proc_and_cgroup2": true,
+          "pidfd_and_birth_binding": true,
+          "private_namespaces": true,
+          "readonly_root_bounded_tmpfs": true,
+          "uid_caps_nnp_seccomp": true
+        }
+      },
+      {
+        "identity": {
+          "pid": 5583,
+          "birth": "9803",
+          "cgroup": "/libpod_parent/libpod-05a40fc961132ec2bcd7af9259f250fc439fefe5fac2ea6d4ebc62d37338b8a8"
+        },
+        "frozen": false,
+        "checks": {
+          "effective_freezer_state": true,
+          "effective_resources": true,
+          "loopback_only_network": true,
+          "native_proc_and_cgroup2": true,
+          "pidfd_and_birth_binding": true,
+          "private_namespaces": true,
+          "readonly_root_bounded_tmpfs": true,
+          "uid_caps_nnp_seccomp": true
+        }
+      },
+      {
+        "identity": {
+          "pid": 5583,
+          "birth": "9803",
+          "cgroup": "/libpod_parent/libpod-05a40fc961132ec2bcd7af9259f250fc439fefe5fac2ea6d4ebc62d37338b8a8"
+        },
+        "frozen": true,
+        "checks": {
+          "effective_freezer_state": true,
+          "effective_resources": true,
+          "loopback_only_network": true,
+          "native_proc_and_cgroup2": true,
+          "pidfd_and_birth_binding": true,
+          "private_namespaces": true,
+          "readonly_root_bounded_tmpfs": true,
+          "uid_caps_nnp_seccomp": true
+        }
+      }
+    ],
+    "transaction": "50aa176a113f4f65aaae1f4660f1da0f",
+    "unknown_create_retained": false,
+    "volume": "anv-work-50aa176a113f4f65aaae1f4660f1da0f",
+    "workspace_admission": false
+  },
+  "actual_test_stdout": "=== RUN   TestPodmanAuthenticatedLifecycle\n    podman_operations_acceptance_test.go:123: actual direct exact removal/absence guard refused: controlled Podman mutation outcome unresolved\n    podman_operations_acceptance_test.go:41: exact lifecycle cleanup unresolved guard refused: controlled Podman mutation outcome unresolved\nANV_PODMAN_OPERATIONS_OBSERVATION={\"checks\":{\"actual_authenticated_transitions_same_native_process\":true,\"changed_resource_expectations_refused_without_pause\":true,\"existing_resources_refused_unchanged\":true,\"typed_image_volume_container_create_and_prestart_policy\":true},\"classification\":\"AUTHENTICATED_SOURCE_FREE_LIFECYCLE_ONLY\",\"container\":\"05a40fc961132ec2bcd7af9259f250fc439fefe5fac2ea6d4ebc62d37338b8a8\",\"kernel_measurements\":[{\"identity\":{\"pid\":5583,\"birth\":\"9803\",\"cgroup\":\"/libpod_parent/libpod-05a40fc961132ec2bcd7af9259f250fc439fefe5fac2ea6d4ebc62d37338b8a8\"},\"frozen\":false,\"checks\":{\"effective_freezer_state\":true,\"effective_resources\":true,\"loopback_only_network\":true,\"native_proc_and_cgroup2\":true,\"pidfd_and_birth_binding\":true,\"private_namespaces\":true,\"readonly_root_bounded_tmpfs\":true,\"uid_caps_nnp_seccomp\":true}},{\"identity\":{\"pid\":5583,\"birth\":\"9803\",\"cgroup\":\"/libpod_parent/libpod-05a40fc961132ec2bcd7af9259f250fc439fefe5fac2ea6d4ebc62d37338b8a8\"},\"frozen\":false,\"checks\":{\"effective_freezer_state\":true,\"effective_resources\":true,\"loopback_only_network\":true,\"native_proc_and_cgroup2\":true,\"pidfd_and_birth_binding\":true,\"private_namespaces\":true,\"readonly_root_bounded_tmpfs\":true,\"uid_caps_nnp_seccomp\":true}},{\"identity\":{\"pid\":5583,\"birth\":\"9803\",\"cgroup\":\"/libpod_parent/libpod-05a40fc961132ec2bcd7af9259f250fc439fefe5fac2ea6d4ebc62d37338b8a8\"},\"frozen\":true,\"checks\":{\"effective_freezer_state\":true,\"effective_resources\":true,\"loopback_only_network\":true,\"native_proc_and_cgroup2\":true,\"pidfd_and_birth_binding\":true,\"private_namespaces\":true,\"readonly_root_bounded_tmpfs\":true,\"uid_caps_nnp_seccomp\":true}},{\"identity\":{\"pid\":5583,\"birth\":\"9803\",\"cgroup\":\"/libpod_parent/libpod-05a40fc961132ec2bcd7af9259f250fc439fefe5fac2ea6d4ebc62d37338b8a8\"},\"frozen\":false,\"checks\":{\"effective_freezer_state\":true,\"effective_resources\":true,\"loopback_only_network\":true,\"native_proc_and_cgroup2\":true,\"pidfd_and_birth_binding\":true,\"private_namespaces\":true,\"readonly_root_bounded_tmpfs\":true,\"uid_caps_nnp_seccomp\":true}},{\"identity\":{\"pid\":5583,\"birth\":\"9803\",\"cgroup\":\"/libpod_parent/libpod-05a40fc961132ec2bcd7af9259f250fc439fefe5fac2ea6d4ebc62d37338b8a8\"},\"frozen\":true,\"checks\":{\"effective_freezer_state\":true,\"effective_resources\":true,\"loopback_only_network\":true,\"native_proc_and_cgroup2\":true,\"pidfd_and_birth_binding\":true,\"private_namespaces\":true,\"readonly_root_bounded_tmpfs\":true,\"uid_caps_nnp_seccomp\":true}}],\"transaction\":\"50aa176a113f4f65aaae1f4660f1da0f\",\"unknown_create_retained\":false,\"volume\":\"anv-work-50aa176a113f4f65aaae1f4660f1da0f\",\"workspace_admission\":false}\n--- FAIL: TestPodmanAuthenticatedLifecycle (19.60s)\nFAIL\n",
+  "post_failure_owned_inspection": [
+    {
+      "Id": "05a40fc961132ec2bcd7af9259f250fc439fefe5fac2ea6d4ebc62d37338b8a8",
+      "Name": "anv-50aa176a113f4f65aaae1f4660f1da0f",
+      "State": {
+        "OciVersion": "1.1.0",
+        "Status": "stopping",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 5583,
+        "ConmonPid": 5581,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-02T04:00:37.197348463Z",
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "Health": {
+          "Status": "",
+          "FailingStreak": 0,
+          "Log": null
+        },
+        "CheckpointedAt": "0001-01-01T00:00:00Z",
+        "RestoredAt": "0001-01-01T00:00:00Z",
+        "StoppedByUser": true
+      },
+      "StopTimeout": 10,
+      "transaction": "50aa176a113f4f65aaae1f4660f1da0f"
+    }
+  ],
+  "cleanup_errors": [
+    "source-free lifecycle unresolved or failed; original mutation completion not established, exact fixture retained"
+  ],
+  "capabilities": {
+    "managed_service_single_owner_lease": true,
+    "managed_service_authenticated_request_transport": true,
+    "exact_fixture_cleanup": false
+  },
+  "original_service_log": "controlled rootful Podman service ready; supervisor PID 4925; service PID 4934; workspace admission remains disabled\nANV: guard refused\n"
+}

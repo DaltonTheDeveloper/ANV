@@ -60,7 +60,7 @@ func TestPodmanOperationRoutesAndWire(t *testing.T) {
 		{podmanContainerStart, id, "POST", "containers/" + id + "/start", "", "", 204},
 		{podmanContainerPause, id, "POST", "containers/" + id + "/pause", "", "", 204},
 		{podmanContainerUnpause, id, "POST", "containers/" + id + "/unpause", "", "", 204},
-		{podmanContainerRemove, id, "DELETE", "containers/" + id + "?depend=false&force=true&ignore=false&volumes=false", "", "[]", 200},
+		{podmanContainerRemove, id, "DELETE", "containers/" + id + "?depend=false&force=true&ignore=false&timeout=0&volumes=false", "", "[]", 200},
 		{podmanVolumeRemove, "anv-work-" + token, "DELETE", "volumes/anv-work-" + token + "?force=false", "", "", 204},
 	} {
 		t.Run(v.route, func(t *testing.T) {

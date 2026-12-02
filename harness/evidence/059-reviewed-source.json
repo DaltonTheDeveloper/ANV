@@ -1,11 +1,11 @@
 {
   "baseline": "af8cf863d0b2e1dc4ed5839b0eeb63e97aa54800",
   "review_report": "harness/evidence/059-independent-podman-operations-review.md",
-  "review_sha256": "9f7b8b8b2695c7777918ac3be57f47194c095e915c540d4a10c6f0bf40a70aa7",
+  "review_sha256": "f5fd2a2c7fdaefdeceeee9acd11807908b042c3c7fad7988bb5f301639db20c0",
   "files": {
-    "internal/guard/podman_operations.go": "dae38f55d22e54cdd716b15339bc6edfed5f6e2d9c2d4b640092fa97d8bd37cf",
+    "internal/guard/podman_operations.go": "c3e9e22e10fddc40b72bf98eff8808fda99a41a249715d80a02d483c9a106326",
     "internal/guard/podman_operations_acceptance_test.go": "70cb1762c718dca07a09f11c0310df16ffa075d9d5ed8ef772e703ac4dc8504d",
-    "internal/guard/podman_operations_test.go": "307fd0179deaaccba3d5537ee9127a96038d2c0e2fa432538bb73117273eb49f",
+    "internal/guard/podman_operations_test.go": "be3f55214c3d7056b1d377ad1c60690528ee420fc8ff49e9f428f0c28744c5df",
     "internal/guard/podman_profile.go": "3adb419ffbe7df8f9e9bf30919e52a1943937260b338ce2f7f9841024bb5d7c9",
     "harness/podman_discovery.py": "e8f392f660042dc0d93116b10d3392c50cc92f20fb6446d59d9fc7d4447e1e74",
     "harness/native_core.py": "2929c6c06cb60392e9ccf33cbb6167b9232e6003968bfd71416c43ca85d57b24"

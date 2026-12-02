@@ -63,3 +63,40 @@ dae38f55d22e54cdd716b15339bc6edfed5f6e2d9c2d4b640092fa97d8bd37cf  internal/guard
 307fd0179deaaccba3d5537ee9127a96038d2c0e2fa432538bb73117273eb49f  internal/guard/podman_operations_test.go
 3e8b6e4474ce694eae802f0ed409ac69e6b43016ee431a10d853e729d93cd279  internal/guard/reviewer_candidate_test.go (scratch-only reviewer test)
 ```
+
+## Native-failure evidence and narrow removal-timeout addendum
+
+Reviewed the first native attempt at source `62632ee7d513d24665a8488b218d943c277400ac` and the subsequent two-line source/test change, using updated isolated copies. Both downloaded artifact ZIP digests were independently recomputed and matched the manifest. Parsed their `backend-managed-out/discovery.json` records without running any privileged command.
+
+Both amd64 and arm64 lifecycle tests failed at direct exact removal/absence, followed by unresolved cleanup. Before that failure, create/full pre-start/collision/changed-ownership controls were true, and five same-process snapshots `[false,false,true,false,true]` each had all eight kernel checks true. Administrator post-failure inspect recorded `State.Status=stopping` and `Config.StopTimeout=10`; later exact CLI container and volume removals returned zero. Both reports correctly retain `qualification_pass=false` and `exact_fixture_cleanup=false`, including the unresolved-profile barrier. The failed `62632ee` attempt remains failed; these observations do not certify its lifecycle.
+
+The raw API error in the retained test output is generic unresolved mutation. No actual HTTP status, response or detailed transport error was recorded for that failure. Therefore a specific header-timeout diagnosis is **not established**. The observation is consistent with an avoidable grace-wait hypothesis: cached Podman4.9.3 `compat.RemoveContainer` forwards the optional timeout pointer, and `libpod/runtime_ctr.go` uses the container StopTimeout unless that pointer is provided. The client has a three-second response-header deadline.
+
+The sole implementation change adds `timeout=0` to the existing exact full-CID force DELETE:
+
+```text
+?depend=false&force=true&ignore=false&timeout=0&volumes=false
+```
+
+This removes the configured grace wait without changing ownership checks, targets, dependent/volume/ignore settings, authentication, request bounds, unknown-create or candidate-receipt barriers, or production admission. Other stop/reap/engine latency may still exceed the response deadline; this review does not assert that the change resolves the native failure. Actual native amd64/arm64 retry is required.
+
+The updated route test and all four product component tests plus four scratch-only reviewer tests passed under the same isolated race command recorded above: **PASS**, exit 0, 1.228s. The two snapshot hashes were compared again with shared source and match. `git diff --check` exited 0. No daemon, privilege, network or product edit was used by this reviewer. No new confirmed boundary defect was found in this narrow fix.
+
+Latest operative source hashes, superseding the preceding two-file hashes:
+
+```text
+c3e9e22e10fddc40b72bf98eff8808fda99a41a249715d80a02d483c9a106326  internal/guard/podman_operations.go
+be3f55214c3d7056b1d377ad1c60690528ee420fc8ff49e9f428f0c28744c5df  internal/guard/podman_operations_test.go
+```
+
+Reviewed evidence/source SHA-256:
+
+```text
+d489e97a63755194d74cf0d4b499077aa372fd7e29c35bec3bbfd97dc33dd2d1  /workspace/scratch/anv-operations-first-downloads.json
+773f9b33d6ce89bb18435c6ceb321328922825382640fd8e37f27275edb638ba  /workspace/scratch/anv-operations-first-143205961878.log
+4cf97cb5db490a575155dead6cf9c963db067b4326ab972e6a582749036624b0  /workspace/scratch/anv-operations-first-143205962164.log
+cfbb969a4dfd7af6beee0d646d8898364463380878a958763523e991fe1fedf1  artifact15569655581 podman-discovery-arm64.zip
+51e8bb0129138b5a63e81ab100e9f5fdd1aa8c5cfbc01bc43307c9d7c94a6af7  artifact15569031411 podman-discovery-amd64.zip
+8916d514ad29d71899ffd2162eacf1bbb05b15239c1767f24d89d207d3d105d0  Podman v4.9.3 libpod/runtime_ctr.go
+0bf33c1bd5cb5cc31f7c1e76bb76e683d9f25c60f470e27a36d536509891997b  Podman v4.9.3 pkg/api/handlers/compat/containers.go
+```

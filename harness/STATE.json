@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "source_free_libpod_lifecycle_reviewed_native_pending",
+  "status": "source_free_lifecycle_removal_timeout_fix_reviewed_native_retry_pending",
   "completed": [
     "foundation",
     "strict parser",
@@ -52,7 +52,7 @@
     "b3b022a: bounded independently reviewed read-only Podman API authenticates actual request Unix connection; actual rootful Linux amd64+arm64 declaration/changed-expectation checks and managed discovery/lifecycle pass twice; six-native/source/Docker regressions and10ZIP/native clean-build/cross-host bytes verify in049-051. No Podman workspace/kernel/recovery admission.",
     "2d69d6d: independently reviewed internal host-kernel capability measurement passes actual native rootful Linux amd64+arm64 running/frozen and permissive/observer-namespace/volume-mode refusal controls, exact cleanup and service lifecycle twice; Docker/source/six-native core-build regressions pass twice;10ZIP/native bytes verified in055-056. Podman Work/Trusted/recovery remains disabled; all80full cells pending."
   ],
-  "next": "Actual native amd64/arm64 source-free lifecycle proof; then authenticated exec/archive, common Work admission and V2 Podman journal/exact recovery",
+  "next": "Retry actual native amd64/arm64 direct lifecycle with explicit exact-CID removal timeout0; preserve failed626proof, then authenticated exec/archive, common Work and V2journal",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",

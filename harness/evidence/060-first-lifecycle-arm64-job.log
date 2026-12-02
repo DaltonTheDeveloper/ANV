@@ -1,0 +1,252 @@
+﻿2026-12-02T03:59:22.7639831Z Current runner version: '2.338.2'
+2026-12-02T03:59:22.7670438Z ##[group]Runner Image Provisioner
+2026-12-02T03:59:22.7672074Z Hosted Compute Agent
+2026-12-02T03:59:22.7672798Z Version: 20261111.635
+2026-12-02T03:59:22.7673488Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T03:59:22.7674414Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T03:59:22.7675149Z Worker ID: {34adcbac-eb19-477a-841f-964c2cf99cf1}
+2026-12-02T03:59:22.7675970Z Region: northcentralus
+2026-12-02T03:59:22.7676701Z Cloud: Azure
+2026-12-02T03:59:22.7677253Z ##[endgroup]
+2026-12-02T03:59:22.7679591Z ##[group]Operating System
+2026-12-02T03:59:22.7680265Z Ubuntu
+2026-12-02T03:59:22.7681007Z 24.04.5
+2026-12-02T03:59:22.7682005Z LTS
+2026-12-02T03:59:22.7682562Z ##[endgroup]
+2026-12-02T03:59:22.7683235Z ##[group]Runner Image
+2026-12-02T03:59:22.7683879Z Image: ubuntu-24.04-arm
+2026-12-02T03:59:22.7684965Z Version: 20261122.193.1
+2026-12-02T03:59:22.7686563Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24-arm64/20261122.193/images/ubuntu/Ubuntu2404-Arm64-Readme.md
+2026-12-02T03:59:22.7688266Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24-arm64%2F20261122.193
+2026-12-02T03:59:22.7689247Z ##[endgroup]
+2026-12-02T03:59:22.7690523Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T03:59:22.7694026Z Contents: read
+2026-12-02T03:59:22.7694842Z Metadata: read
+2026-12-02T03:59:22.7695437Z ##[endgroup]
+2026-12-02T03:59:22.7698772Z Secret source: Actions
+2026-12-02T03:59:22.7699919Z Cache mode: write
+2026-12-02T03:59:22.7701110Z Prepare workflow directory
+2026-12-02T03:59:22.8089429Z Prepare all required actions
+2026-12-02T03:59:22.8162123Z Getting action download info
+2026-12-02T03:59:23.1595094Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-02T03:59:23.2847434Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-02T03:59:23.6211357Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-02T03:59:23.8225555Z Complete job name: podman-discovery-arm64
+2026-12-02T03:59:23.9249544Z ##[group]Run actions/checkout@v4
+2026-12-02T03:59:23.9251159Z with:
+2026-12-02T03:59:23.9252318Z   repository: DaltonTheDeveloper/ANV
+2026-12-02T03:59:23.9256988Z   token: ***
+2026-12-02T03:59:23.9257682Z   ssh-strict: true
+2026-12-02T03:59:23.9258454Z   ssh-user: git
+2026-12-02T03:59:23.9259120Z   persist-credentials: true
+2026-12-02T03:59:23.9259875Z   clean: true
+2026-12-02T03:59:23.9260638Z   sparse-checkout-cone-mode: true
+2026-12-02T03:59:23.9261406Z   fetch-depth: 1
+2026-12-02T03:59:23.9262489Z   fetch-tags: false
+2026-12-02T03:59:23.9263184Z   show-progress: true
+2026-12-02T03:59:23.9263822Z   lfs: false
+2026-12-02T03:59:23.9264680Z   submodules: false
+2026-12-02T03:59:23.9265411Z   set-safe-directory: true
+2026-12-02T03:59:23.9266215Z   allow-unsafe-pr-checkout: false
+2026-12-02T03:59:23.9267520Z ##[endgroup]
+2026-12-02T03:59:24.0186101Z Syncing repository: DaltonTheDeveloper/ANV
+2026-12-02T03:59:24.0188706Z ##[group]Getting Git version info
+2026-12-02T03:59:24.0190061Z Working directory is '/home/runner/work/ANV/ANV'
+2026-12-02T03:59:24.0191997Z [command]/usr/bin/git version
+2026-12-02T03:59:24.0218621Z git version 2.56.1
+2026-12-02T03:59:24.0237604Z ##[endgroup]
+2026-12-02T03:59:24.0252666Z Temporarily overriding HOME='/home/runner/work/_temp/309da54b-7dcd-40fc-b9be-2926ddd49a6f' before making global git config changes
+2026-12-02T03:59:24.0254526Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T03:59:24.0257265Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ANV/ANV
+2026-12-02T03:59:24.0295544Z Deleting the contents of '/home/runner/work/ANV/ANV'
+2026-12-02T03:59:24.0300146Z ##[group]Initializing the repository
+2026-12-02T03:59:24.0305022Z [command]/usr/bin/git init /home/runner/work/ANV/ANV
+2026-12-02T03:59:24.0395301Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T03:59:24.0397766Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T03:59:24.0399884Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T03:59:24.0401409Z hint: call:
+2026-12-02T03:59:24.0402435Z hint:
+2026-12-02T03:59:24.0403293Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T03:59:24.0404146Z hint:
+2026-12-02T03:59:24.0405066Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T03:59:24.0406252Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T03:59:24.0407276Z hint:
+2026-12-02T03:59:24.0407937Z hint: 	git branch -m <name>
+2026-12-02T03:59:24.0408724Z hint:
+2026-12-02T03:59:24.0409726Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T03:59:24.0411065Z Initialized empty Git repository in /home/runner/work/ANV/ANV/.git/
+2026-12-02T03:59:24.0413663Z [command]/usr/bin/git remote add origin https://github.com/DaltonTheDeveloper/ANV
+2026-12-02T03:59:24.0454221Z ##[endgroup]
+2026-12-02T03:59:24.0455592Z ##[group]Disabling automatic garbage collection
+2026-12-02T03:59:24.0456926Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T03:59:24.0522537Z ##[endgroup]
+2026-12-02T03:59:24.0524410Z ##[group]Setting up auth
+2026-12-02T03:59:24.0525762Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T03:59:24.0531059Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T03:59:24.0863906Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T03:59:24.0905592Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T03:59:24.1116961Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T03:59:24.1151429Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T03:59:24.1372204Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T03:59:24.1415791Z ##[endgroup]
+2026-12-02T03:59:24.1417100Z ##[group]Fetching the repository
+2026-12-02T03:59:24.1425596Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +62632ee7d513d24665a8488b218d943c277400ac:refs/remotes/origin/feat/anv-v0.1-verification
+2026-12-02T03:59:24.5984212Z From https://github.com/DaltonTheDeveloper/ANV
+2026-12-02T03:59:24.5986476Z  * [new ref]         62632ee7d513d24665a8488b218d943c277400ac -> origin/feat/anv-v0.1-verification
+2026-12-02T03:59:24.5990492Z ##[endgroup]
+2026-12-02T03:59:24.5992443Z ##[group]Determining the checkout info
+2026-12-02T03:59:24.5994143Z ##[endgroup]
+2026-12-02T03:59:24.5995215Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T03:59:24.6026856Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T03:59:24.6057321Z ##[group]Checking out the ref
+2026-12-02T03:59:24.6061208Z [command]/usr/bin/git checkout --progress --force -B feat/anv-v0.1-verification refs/remotes/origin/feat/anv-v0.1-verification
+2026-12-02T03:59:24.6297389Z Switched to a new branch 'feat/anv-v0.1-verification'
+2026-12-02T03:59:24.6299692Z branch 'feat/anv-v0.1-verification' set up to track 'origin/feat/anv-v0.1-verification'.
+2026-12-02T03:59:24.6306117Z ##[endgroup]
+2026-12-02T03:59:24.6346169Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T03:59:24.6370200Z 62632ee7d513d24665a8488b218d943c277400ac
+2026-12-02T03:59:24.6718142Z ##[group]Run actions/setup-go@v5
+2026-12-02T03:59:24.6719410Z with:
+2026-12-02T03:59:24.6720207Z   go-version: 1.27.4
+2026-12-02T03:59:24.6721374Z   architecture: arm64
+2026-12-02T03:59:24.6722666Z   check-latest: false
+2026-12-02T03:59:24.6730111Z   token: ***
+2026-12-02T03:59:24.6730855Z   cache: true
+2026-12-02T03:59:24.6732002Z ##[endgroup]
+2026-12-02T03:59:24.7903136Z (node:2256) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T03:59:24.7905126Z Setup go version spec 1.27.4
+2026-12-02T03:59:24.7907710Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T03:59:24.7967577Z Found in cache @ /opt/hostedtoolcache/go/1.27.4/arm64
+2026-12-02T03:59:24.7983550Z Added go to the path
+2026-12-02T03:59:24.7997290Z Successfully set up Go version 1.27.4
+2026-12-02T03:59:24.8460204Z [command]/opt/hostedtoolcache/go/1.27.4/arm64/bin/go env GOMODCACHE
+2026-12-02T03:59:24.8501064Z [command]/opt/hostedtoolcache/go/1.27.4/arm64/bin/go env GOCACHE
+2026-12-02T03:59:24.8514209Z /home/runner/go/pkg/mod
+2026-12-02T03:59:24.8535298Z /home/runner/.cache/go-build
+2026-12-02T03:59:24.9709325Z Cache hit for: setup-go-Linux-arm64-ubuntu24-arm64-go-1.27.4-ce2d2ae18bf71427c9e0c7c2e4424fcba38c9688bf9d22ba1de03f0d173ca060
+2026-12-02T03:59:24.9797464Z (node:2256) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T03:59:25.6760362Z Received 35443175 of 35443175 (100.0%), 60.3 MBs/sec
+2026-12-02T03:59:25.6763071Z Cache Size: ~34 MB (35443175 B)
+2026-12-02T03:59:25.6786419Z [command]/usr/bin/tar -xf /home/runner/work/_temp/4ef45b53-c757-49db-816e-f3fe52334088/cache.tzst -P -C /home/runner/work/ANV/ANV --use-compress-program unzstd
+2026-12-02T03:59:25.8509436Z Cache restored successfully
+2026-12-02T03:59:25.8527199Z Cache restored from key: setup-go-Linux-arm64-ubuntu24-arm64-go-1.27.4-ce2d2ae18bf71427c9e0c7c2e4424fcba38c9688bf9d22ba1de03f0d173ca060
+2026-12-02T03:59:25.8554686Z go version go1.27.4 linux/arm64
+2026-12-02T03:59:25.8555446Z
+2026-12-02T03:59:25.8556558Z ##[group]go env
+2026-12-02T03:59:25.8685913Z AR='ar'
+2026-12-02T03:59:25.8687061Z CC='gcc'
+2026-12-02T03:59:25.8687873Z CGO_CFLAGS='-O2 -g'
+2026-12-02T03:59:25.8688849Z CGO_CPPFLAGS=''
+2026-12-02T03:59:25.8689770Z CGO_CXXFLAGS='-O2 -g'
+2026-12-02T03:59:25.8690623Z CGO_ENABLED='1'
+2026-12-02T03:59:25.8691780Z CGO_FFLAGS='-O2 -g'
+2026-12-02T03:59:25.8692631Z CGO_LDFLAGS='-O2 -g'
+2026-12-02T03:59:25.8693428Z CXX='g++'
+2026-12-02T03:59:25.8694272Z GCCGO='gccgo'
+2026-12-02T03:59:25.8695036Z GO111MODULE=''
+2026-12-02T03:59:25.8695931Z GOARCH='arm64'
+2026-12-02T03:59:25.8696746Z GOARM64='v8.0'
+2026-12-02T03:59:25.8697544Z GOAUTH='netrc'
+2026-12-02T03:59:25.8698406Z GOBIN='/home/runner/go/bin'
+2026-12-02T03:59:25.8699370Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-02T03:59:25.8700417Z GOCACHEPROG=''
+2026-12-02T03:59:25.8701261Z GODEBUG=''
+2026-12-02T03:59:25.8702330Z GOENV='/home/runner/.config/go/env'
+2026-12-02T03:59:25.8703340Z GOEXE=''
+2026-12-02T03:59:25.8704211Z GOEXPERIMENT=''
+2026-12-02T03:59:25.8705103Z GOFIPS140='off'
+2026-12-02T03:59:25.8705852Z GOFLAGS=''
+2026-12-02T03:59:25.8707730Z GOGCCFLAGS='-fPIC -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3924322897=/tmp/go-build -gno-record-gcc-switches'
+2026-12-02T03:59:25.8709787Z GOHOSTARCH='arm64'
+2026-12-02T03:59:25.8710635Z GOHOSTOS='linux'
+2026-12-02T03:59:25.8711442Z GOINSECURE=''
+2026-12-02T03:59:25.8712476Z GOMOD='/home/runner/work/ANV/ANV/go.mod'
+2026-12-02T03:59:25.8713496Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-02T03:59:25.8714548Z GONOPROXY=''
+2026-12-02T03:59:25.8715347Z GONOSUMDB=''
+2026-12-02T03:59:25.8716133Z GOOS='linux'
+2026-12-02T03:59:25.8716867Z GOPACKAGESDRIVER=''
+2026-12-02T03:59:25.8717758Z GOPATH='/home/runner/go'
+2026-12-02T03:59:25.8718633Z GOPRIVATE=''
+2026-12-02T03:59:25.8720080Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-02T03:59:25.8721354Z GOROOT='/opt/hostedtoolcache/go/1.27.4/arm64'
+2026-12-02T03:59:25.8722607Z GOSUMDB='sum.golang.org'
+2026-12-02T03:59:25.8723812Z GOTELEMETRY='local'
+2026-12-02T03:59:25.8724857Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-02T03:59:25.8725890Z GOTMPDIR=''
+2026-12-02T03:59:25.8726726Z GOTOOLCHAIN='auto'
+2026-12-02T03:59:25.8727820Z GOTOOLDIR='/opt/hostedtoolcache/go/1.27.4/arm64/pkg/tool/linux_arm64'
+2026-12-02T03:59:25.8729080Z GOVCS=''
+2026-12-02T03:59:25.8729868Z GOVERSION='go1.27.4'
+2026-12-02T03:59:25.8730660Z GOWORK=''
+2026-12-02T03:59:25.8731643Z PKG_CONFIG='pkg-config'
+2026-12-02T03:59:25.8732146Z
+2026-12-02T03:59:25.8733178Z ##[endgroup]
+2026-12-02T03:59:25.8940218Z ##[group]Run sudo -n /usr/bin/env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/python3 harness/prepare_podman_ci.py
+2026-12-02T03:59:25.8943474Z [36;1msudo -n /usr/bin/env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/python3 harness/prepare_podman_ci.py[0m
+2026-12-02T03:59:25.8981130Z shell: /usr/bin/bash -e {0}
+2026-12-02T03:59:25.8982593Z ##[endgroup]
+2026-12-02T03:59:27.3189116Z ANV_CI_POLICY_NAMESPACE={"path":"/","uid":0,"mode":"0o755","type":16384}
+2026-12-02T03:59:27.3190153Z ANV_CI_POLICY_NAMESPACE={"path":"/usr","uid":0,"mode":"0o755","type":16384}
+2026-12-02T03:59:27.3190796Z ANV_CI_POLICY_NAMESPACE={"path":"/usr/share","uid":0,"mode":"0o777","type":16384}
+2026-12-02T03:59:27.3459007Z ANV_CI_POLICY_PREREQUISITE={"path":"/usr/share/containers/seccomp.json","package":"golang-github-containers-common","manifest_consistency_verified":true,"source_sha256":"cc374cf23846ce1f62f4dc807a8e2b8673c783c6f56cb475467621035d281e6c","namespace_mode_changes":[{"path":"/usr/share","uid":0,"mode":"0o777","type":16384}],"directory_old_mode":"0o777","directory_mode":"0o755","old_mode":"0o777","mode":"0o644","product_performs_this_change":false}
+2026-12-02T03:59:27.3597088Z ##[group]Run python3 harness/podman_discovery.py 'arm64' backend-out
+2026-12-02T03:59:27.3597810Z [36;1mpython3 harness/podman_discovery.py 'arm64' backend-out[0m
+2026-12-02T03:59:27.3619292Z shell: /usr/bin/bash -e {0}
+2026-12-02T03:59:27.3619821Z ##[endgroup]
+2026-12-02T04:00:05.1093371Z ANV_DISCOVERY_JSON={"version":{"Client":{"APIVersion":"4.9.3","Version":"4.9.3","GoVersion":"go1.22.2","GitCommit":"","BuiltTime":"Thu Jan  1 00:00:00 1970","Built":0,"OsArch":"linux/arm64","Os":"linux"},"Server":{"APIVersion":"4.9.3","Version":"4.9.3","GoVersion":"go1.22.2","GitCommit":"","BuiltTime":"Thu Jan  1 00:00:00 1970","Built":0,"OsArch":"linux/arm64","Os":"linux"}},"guard_inspect":{"Id":"32265314dfa3a0d0e53d959b4b00b6170dff9a0be9c78ceac8bd6c7c2cfb8728","Created":"2026-12-02T03:59:38.465028872Z","Path":"/probe","Args":["facts","127.0.0.1:58545"],"State":{"OciVersion":"1.1.0","Status":"created","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":0,"Error":"","StartedAt":"0001-01-01T00:00:00Z","FinishedAt":"0001-01-01T00:00:00Z","Health":{"Status":"","FailingStreak":0,"Log":null},"CheckpointedAt":"0001-01-01T00:00:00Z","RestoredAt":"0001-01-01T00:00:00Z"},"Image":"557e91fbab0ab3f823fadddc868d09ceff9f0cec63d0dd0907d92c04d8102258","ImageDigest":"sha256:20d30251714eb8dd530f9365a726b09608a85165908f58abc6a84020243ea0ea","ImageName":"localhost/anv-discovery:392c75a367744b57a470563f155ff7f1","Rootfs":"","Pod":"","ResolvConfPath":"","HostnamePath":"","HostsPath":"","StaticDir":"/tmp/anv-podman-discovery-meqqtuvr/graph/vfs-containers/32265314dfa3a0d0e53d959b4b00b6170dff9a0be9c78ceac8bd6c7c2cfb8728/userdata","OCIRuntime":"/usr/bin/crun","ConmonPidFile":"/tmp/anv-podman-discovery-meqqtuvr/run/vfs-containers/32265314dfa3a0d0e53d959b4b00b6170dff9a0be9c78ceac8bd6c7c2cfb8728/userdata/conmon.pid","PidFile":"/tmp/anv-podman-discovery-meqqtuvr/run/vfs-containers/32265314dfa3a0d0e53d959b4b00b6170dff9a0be9c78ceac8bd6c7c2cfb8728/userdata/pidfile","Name":"anv-discovery-329ffd0d81254bbd8adfbf8133c73fd9","RestartCount":0,"Driver":"vfs","MountLabel":"","ProcessLabel":"","AppArmorProfile":"containers-default-0.57.4-apparmor1","EffectiveCaps":null,"BoundingCaps":null,"ExecIDs":[],"GraphDriver":{"Name":"vfs","Data":null},"Mounts":[],"Dependencies":[],"NetworkSettings":{"EndpointID":"","Gateway":"","IPAddress":"","IPPrefixLen":0,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"MacAddress":"","Bridge":"","SandboxID":"","HairpinMode":false,"LinkLocalIPv6Address":"","LinkLocalIPv6PrefixLen":0,"Ports":{},"SandboxKey":"","Networks":{"none":{"EndpointID":"","Gateway":"","IPAddress":"","IPPrefixLen":0,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"MacAddress":"","NetworkID":"none","DriverOpts":null,"IPAMConfig":null,"Links":null}}},"Namespace":"","IsInfra":false,"IsService":false,"KubeExitCodePropagation":"invalid","lockNumber":1,"Config":{"Hostname":"anv","Domainname":"","User":"65534:65534","AttachStdin":false,"AttachStdout":false,"AttachStderr":false,"Tty":false,"OpenStdin":false,"StdinOnce":false,"Env":["PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","HOME=/","HOSTNAME=anv"],"Cmd":["facts","127.0.0.1:58545"],"Image":"localhost/anv-discovery:392c75a367744b57a470563f155ff7f1","Volumes":null,"WorkingDir":"/","Entrypoint":"/probe","OnBuild":null,"Labels":{"io.buildah.version":"1.33.7","org.anv.discovery":"392c75a367744b57a470563f155ff7f1"},"Annotations":null,"StopSignal":15,"HealthcheckOnFailureAction":"none","CreateCommand":["/usr/bin/podman","--remote","--url=unix:///tmp/anv-podman-discovery-meqqtuvr/podman.sock","create","--name=anv-discovery-329ffd0d81254bbd8adfbf8133c73fd9","--label=org.anv.discovery=392c75a367744b57a470563f155ff7f1","--network=none","--user=65534:65534","--cap-drop=ALL","--security-opt=no-new-privileges=true","--read-only","--read-only-tmpfs=false","--unsetenv-all","--http-proxy=false","--env=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","--env=HOME=/","--env=HOSTNAME=anv","--ipc=none","--pid=private","--uts=private","--cgroupns=private","--pids-limit=64","--memory=256m","--cpus=1","--workdir=/","--hostname=anv","--log-driver=none","--entrypoint=/probe","557e91fbab0ab3f823fadddc868d09ceff9f0cec63d0dd0907d92c04d8102258","facts","127.0.0.1:58545"],"Umask":"0022","Timeout":0,"StopTimeout":10,"Passwd":true,"sdNotifyMode":"container"},"HostConfig":{"Binds":[],"CgroupManager":"cgroupfs","CgroupMode":"private","ContainerIDFile":"","LogConfig":{"Type":"none","Config":null,"Path":"","Tag":"","Size":"0B"},"NetworkMode":"none","PortBindings":{},"RestartPolicy":{"Name":"","MaximumRetryCount":0},"AutoRemove":false,"VolumeDriver":"","VolumesFrom":null,"CapAdd":[],"CapDrop":["CAP_CHOWN","CAP_DAC_OVERRIDE","CAP_FOWNER","CAP_FSETID","CAP_KILL","CAP_NET_BIND_SERVICE","CAP_SETFCAP","CAP_SETGID","CAP_SETPCAP","CAP_SETUID","CAP_SYS_CHROOT"],"Dns":[],"DnsOptions":[],"DnsSearch":[],"ExtraHosts":[],"GroupAdd":[],"IpcMode":"none","Cgroup":"","Cgroups":"default","Links":null,"OomScoreAdj":0,"PidMode":"private","Privileged":false,"PublishAllPorts":false,"ReadonlyRootfs":true,"SecurityOpt":["no-new-privileges"],"Tmpfs":{},"UTSMode":"private","UsernsMode":"","ShmSize":65536000,"Runtime":"oci","ConsoleSize":[0,0],"Isolation":"","CpuShares":0,"Memory":268435456,"NanoCpus":1000000000,"CgroupParent":"","BlkioWeight":0,"BlkioWeightDevice":null,"BlkioDeviceReadBps":null,"BlkioDeviceWriteBps":null,"BlkioDeviceReadIOps":null,"BlkioDeviceWriteIOps":null,"CpuPeriod":100000,"CpuQuota":100000,"CpuRealtimePeriod":0,"CpuRealtimeRuntime":0,"CpusetCpus":"","CpusetMems":"","Devices":[],"DiskQuota":0,"KernelMemory":0,"MemoryReservation":0,"MemorySwap":536870912,"MemorySwappiness":-1,"OomKillDisable":false,"PidsLimit":64,"Ulimits":[{"Name":"RLIMIT_NPROC","Soft":4194304,"Hard":4194304}],"CpuCount":0,"CpuPercent":0,"IOMaximumIOps":0,"IOMaximumBandwidth":0,"CgroupConf":null}},"guard_facts":{"control_server_reachable":false,"env":["HOME=/","HOSTNAME=anv","PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"],"gid":65534,"limits":{"cpu.max":"100000 100000","memory.max":"268435456","pids.max":"64"},"namespaces":{"cgroup":"cgroup:[4026532327]","ipc":"ipc:[4026532265]","mnt":"mnt:[4026532263]","net":"net:[4026532267]","pid":"pid:[4026532266]","uts":"uts:[4026532264]"},"root_writable":false,"status":{"CapAmb":"0000000000000000","CapBnd":"0000000000000000","CapEff":"0000000000000000","CapInh":"0000000000000000","CapPrm":"0000000000000000","CoreDumping":"0","Cpus_allowed":"f","Cpus_allowed_list":"0-3","FDSize":"64","Gid":"65534\t65534\t65534\t65534","Groups":"65534","HugetlbPages":"0 kB","Kthread":"0","Mems_allowed":"00000000,00000001","Mems_allowed_list":"0","NSpgid":"1","NSpid":"1","NSsid":"1","NStgid":"1","Name":"probe","Ngid":"0","NoNewPrivs":"1","PPid":"0","Pid":"1","RssAnon":"576 kB","RssFile":"2512 kB","RssShmem":"0 kB","Seccomp":"2","Seccomp_filters":"1","ShdPnd":"0000000000000000","SigBlk":"0000000000000000","SigCgt":"fffffffd7fc1feff","SigIgn":"0000000000000000","SigPnd":"0000000000000000","SigQ":"0/58304","SpeculationIndirectBranch":"unknown","Speculation_Store_Bypass":"thread vulnerable","State":"R (running)","THP_enabled":"1","Tgid":"1","Threads":"4","TracerPid":"0","Uid":"65534\t65534\t65534\t65534","Umask":"0022","VmData":"40476 kB","VmExe":"1352 kB","VmHWM":"3088 kB","VmLck":"0 kB","VmLib":"8 kB","VmPTE":"88 kB","VmPeak":"1228352 kB","VmPin":"0 kB","VmRSS":"3088 kB","VmSize":"1228352 kB","VmStk":"132 kB","VmSwap":"0 kB","nonvoluntary_ctxt_switches":"0","untag_mask":"0xffffffffffffff","voluntary_ctxt_switches":"6"},"uid":65534,"work_fs_bytes":0,"work_fs_type":0,"work_writable":false},"workspace_facts":{"control_server_reachable":false,"env":["HOME=/","HOSTNAME=anv","PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"],"gid":65534,"limits":{"cpu.max":"100000 100000","memory.max":"268435456","pids.max":"64"},"namespaces":{"cgroup":"cgroup:[4026532327]","ipc":"ipc:[4026532265]","mnt":"mnt:[4026532263]","net":"net:[4026532267]","pid":"pid:[4026532266]","uts":"uts:[4026532264]"},"root_writable":false,"status":{"CapAmb":"0000000000000000","CapBnd":"0000000000000000","CapEff":"0000000000000000","CapInh":"0000000000000000","CapPrm":"0000000000000000","CoreDumping":"0","Cpus_allowed":"f","Cpus_allowed_list":"0-3","FDSize":"64","Gid":"65534\t65534\t65534\t65534","Groups":"","HugetlbPages":"0 kB","Kthread":"0","Mems_allowed":"00000000,00000001","Mems_allowed_list":"0","NSpgid":"0","NSpid":"5","NSsid":"0","NStgid":"5","Name":"probe","Ngid":"0","NoNewPrivs":"1","PPid":"0","Pid":"5","RssAnon":"600 kB","RssFile":"2512 kB","RssShmem":"0 kB","Seccomp":"2","Seccomp_filters":"1","ShdPnd":"0000000000000000","SigBlk":"0000000000000000","SigCgt":"fffffffd7fc1feff","SigIgn":"0000000000000000","SigPnd":"0000000000000000","SigQ":"0/58304","SpeculationIndirectBranch":"unknown","Speculation_Store_Bypass":"thread vulnerable","State":"S (sleeping)","THP_enabled":"1","Tgid":"5","Threads":"4","TracerPid":"0","Uid":"65534\t65534\t65534\t65534","Umask":"0022","VmData":"40732 kB","VmExe":"1352 kB","VmHWM":"3112 kB","VmLck":"0 kB","VmLib":"8 kB","VmPTE":"84 kB","VmPeak":"1228608 kB","VmPin":"0 kB","VmRSS":"3112 kB","VmSize":"1228608 kB","VmStk":"132 kB","VmSwap":"0 kB","nonvoluntary_ctxt_switches":"0","untag_mask":"0xffffffffffffff","voluntary_ctxt_switches":"3"},"uid":65534,"work_fs_bytes":134217728,"work_fs_type":16914836,"work_writable":true},"writer_inspect":{"Id":"c94f792938eebd4b27d21db18455eb6bd7e0571a12d69c9412a26781eccf796f","Created":"2026-12-02T03:59:38.843749139Z","Path":"/probe","Args":["hold"],"State":{"OciVersion":"1.1.0","Status":"created","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":0,"Error":"","StartedAt":"0001-01-01T00:00:00Z","FinishedAt":"0001-01-01T00:00:00Z","Health":{"Status":"","FailingStreak":0,"Log":null},"CheckpointedAt":"0001-01-01T00:00:00Z","RestoredAt":"0001-01-01T00:00:00Z"},"Image":"557e91fbab0ab3f823fadddc868d09ceff9f0cec63d0dd0907d92c04d8102258","ImageDigest":"sha256:20d30251714eb8dd530f9365a726b09608a85165908f58abc6a84020243ea0ea","ImageName":"localhost/anv-discovery:392c75a367744b57a470563f155ff7f1","Rootfs":"","Pod":"","ResolvConfPath":"","HostnamePath":"","HostsPath":"","StaticDir":"/tmp/anv-podman-discovery-meqqtuvr/graph/vfs-containers/c94f792938eebd4b27d21db18455eb6bd7e0571a12d69c9412a26781eccf796f/userdata","OCIRuntime":"/usr/bin/crun","ConmonPidFile":"/tmp/anv-podman-discovery-meqqtuvr/run/vfs-containers/c94f792938eebd4b27d21db18455eb6bd7e0571a12d69c9412a26781eccf796f/userdata/conmon.pid","PidFile":"/tmp/anv-podman-discovery-meqqtuvr/run/vfs-containers/c94f792938eebd4b27d21db18455eb6bd7e0571a12d69c9412a26781eccf796f/userdata/pidfile","Name":"anv-discovery-4f814e24daee48b6b2ba60d5acd470a2","RestartCount":0,"Driver":"vfs","MountLabel":"","ProcessLabel":"","AppArmorProfile":"containers-default-0.57.4-apparmor1","EffectiveCaps":null,"BoundingCaps":null,"ExecIDs":[],"GraphDriver":{"Name":"vfs","Data":null},"Mounts":[{"Type":"volume","Name":"anv-discovery-392c75a367744b57a470563f155ff7f1","Source":"/tmp/anv-podman-discovery-meqqtuvr/graph/volumes/anv-discovery-392c75a367744b57a470563f155ff7f1/_data","Destination":"/work","Driver":"local","Mode":"","Options":["nocopy","nosuid","nodev","rbind"],"RW":true,"Propagation":"rprivate"}],"Dependencies":[],"NetworkSettings":{"EndpointID":"","Gateway":"","IPAddress":"","IPPrefixLen":0,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"MacAddress":"","Bridge":"","SandboxID":"","HairpinMode":false,"LinkLocalIPv6Address":"","LinkLocalIPv6PrefixLen":0,"Ports":{},"SandboxKey":"","Networks":{"none":{"EndpointID":"","Gateway":"","IPAddress":"","IPPrefixLen":0,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"MacAddress":"","NetworkID":"none","DriverOpts":null,"IPAMConfig":null,"Links":null}}},"Namespace":"","IsInfra":false,"IsService":false,"KubeExitCodePropagation":"invalid","lockNumber":3,"Config":{"Hostname":"anv","Domainname":"","User":"65534:65534","AttachStdin":false,"AttachStdout":false,"AttachStderr":false,"Tty":false,"OpenStdin":false,"StdinOnce":false,"Env":["PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","HOME=/","HOSTNAME=anv"],"Cmd":["hold"],"Image":"localhost/anv-discovery:392c75a367744b57a470563f155ff7f1","Volumes":null,"WorkingDir":"/","Entrypoint":"/probe","OnBuild":null,"Labels":{"io.buildah.version":"1.33.7","org.anv.discovery":"392c75a367744b57a470563f155ff7f1"},"Annotations":null,"StopSignal":15,"HealthcheckOnFailureAction":"none","CreateCommand":["/usr/bin/podman","--remote","--url=unix:///tmp/anv-podman-discovery-meqqtuvr/podman.sock","create","--name=anv-discovery-4f814e24daee48b6b2ba60d5acd470a2","--label=org.anv.discovery=392c75a367744b57a470563f155ff7f1","--network=none","--user=65534:65534","--cap-drop=ALL","--security-opt=no-new-privileges=true","--read-only","--read-only-tmpfs=false","--unsetenv-all","--http-proxy=false","--env=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","--env=HOME=/","--env=HOSTNAME=anv","--ipc=none","--pid=private","--uts=private","--cgroupns=private","--pids-limit=64","--memory=256m","--cpus=1","--workdir=/","--hostname=anv","--log-driver=none","--entrypoint=/probe","--volume=anv-discovery-392c75a367744b57a470563f155ff7f1:/work:rw,nocopy","557e91fbab0ab3f823fadddc868d09ceff9f0cec63d0dd0907d92c04d8102258","hold"],"Umask":"0022","Timeout":0,"StopTimeout":10,"Passwd":true,"sdNotifyMode":"container"},"HostConfig":{"Binds":["anv-discovery-392c75a367744b57a470563f155ff7f1:/work:rw,nocopy,rprivate,nosuid,nodev,rbind"],"CgroupManager":"cgroupfs","CgroupMode":"private","ContainerIDFile":"","LogConfig":{"Type":"none","Config":null,"Path":"","Tag":"","Size":"0B"},"NetworkMode":"none","PortBindings":{},"RestartPolicy":{"Name":"","MaximumRetryCount":0},"AutoRemove":false,"VolumeDriver":"","VolumesFrom":null,"CapAdd":[],"CapDrop":["CAP_CHOWN","CAP_DAC_OVERRIDE","CAP_FOWNER","CAP_FSETID","CAP_KILL","CAP_NET_BIND_SERVICE","CAP_SETFCAP","CAP_SETGID","CAP_SETPCAP","CAP_SETUID","CAP_SYS_CHROOT"],"Dns":[],"DnsOptions":[],"DnsSearch":[],"ExtraHosts":[],"GroupAdd":[],"IpcMode":"none","Cgroup":"","Cgroups":"default","Links":null,"OomScoreAdj":0,"PidMode":"private","Privileged":false,"PublishAllPorts":false,"ReadonlyRootfs":true,"SecurityOpt":["no-new-privileges"],"Tmpfs":{},"UTSMode":"private","UsernsMode":"","ShmSize":65536000,"Runtime":"oci","ConsoleSize":[0,0],"Isolation":"","CpuShares":0,"Memory":268435456,"NanoCpus":1000000000,"CgroupParent":"","BlkioWeight":0,"BlkioWeightDevice":null,"BlkioDeviceReadBps":null,"BlkioDeviceWriteBps":null,"BlkioDeviceReadIOps":null,"BlkioDeviceWriteIOps":null,"CpuPeriod":100000,"CpuQuota":100000,"CpuRealtimePeriod":0,"CpuRealtimeRuntime":0,"CpusetCpus":"","CpusetMems":"","Devices":[],"DiskQuota":0,"KernelMemory":0,"MemoryReservation":0,"MemorySwap":536870912,"MemorySwappiness":-1,"OomKillDisable":false,"PidsLimit":64,"Ulimits":[{"Name":"RLIMIT_NPROC","Soft":4194304,"Hard":4194304}],"CpuCount":0,"CpuPercent":0,"IOMaximumIOps":0,"IOMaximumBandwidth":0,"CgroupConf":null}},"volume_inspect":[{"Name":"anv-discovery-392c75a367744b57a470563f155ff7f1","Driver":"local","Mountpoint":"/tmp/anv-podman-discovery-meqqtuvr/graph/volumes/anv-discovery-392c75a367744b57a470563f155ff7f1/_data","CreatedAt":"2026-12-02T03:59:38.805952064Z","Labels":{"org.anv.discovery":"392c75a367744b57a470563f155ff7f1"},"Scope":"local","Options":{"GID":"65534","SIZE":"134217728","UID":"65534","device":"tmpfs","o":"rw,nosuid,nodev,exec,size=134217728,mode=0700,uid=65534,gid=65534","type":"tmpfs"},"UID":65534,"GID":65534,"MountCount":0,"NeedsCopyUp":true,"LockNumber":2}],"reader_inspect":{"Id":"0b5e185b8211f65f8c09bf655103ef679ee1b6063b9d6841c212fd77ec5d6813","Created":"2026-12-02T03:59:39.458371012Z","Path":"/bin/sleep","Args":["3600"],"State":{"OciVersion":"1.1.0","Status":"created","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":0,"Error":"","StartedAt":"0001-01-01T00:00:00Z","FinishedAt":"0001-01-01T00:00:00Z","Health":{"Status":"","FailingStreak":0,"Log":null},"CheckpointedAt":"0001-01-01T00:00:00Z","RestoredAt":"0001-01-01T00:00:00Z"},"Image":"557e91fbab0ab3f823fadddc868d09ceff9f0cec63d0dd0907d92c04d8102258","ImageDigest":"sha256:20d30251714eb8dd530f9365a726b09608a85165908f58abc6a84020243ea0ea","ImageName":"localhost/anv-discovery:392c75a367744b57a470563f155ff7f1","Rootfs":"","Pod":"","ResolvConfPath":"","HostnamePath":"","HostsPath":"","StaticDir":"/tmp/anv-podman-discovery-meqqtuvr/graph/vfs-containers/0b5e185b8211f65f8c09bf655103ef679ee1b6063b9d6841c212fd77ec5d6813/userdata","OCIRuntime":"/usr/bin/crun","ConmonPidFile":"/tmp/anv-podman-discovery-meqqtuvr/run/vfs-containers/0b5e185b8211f65f8c09bf655103ef679ee1b6063b9d6841c212fd77ec5d6813/userdata/conmon.pid","PidFile":"/tmp/anv-podman-discovery-meqqtuvr/run/vfs-containers/0b5e185b8211f65f8c09bf655103ef679ee1b6063b9d6841c212fd77ec5d6813/userdata/pidfile","Name":"anv-discovery-fb19de27489b47028ab3eb601273b09a","RestartCount":0,"Driver":"vfs","MountLabel":"","ProcessLabel":"","AppArmorProfile":"containers-default-0.57.4-apparmor1","EffectiveCaps":null,"BoundingCaps":null,"ExecIDs":[],"GraphDriver":{"Name":"vfs","Data":null},"Mounts":[{"Type":"volume","Name":"anv-discovery-392c75a367744b57a470563f155ff7f1","Source":"/tmp/anv-podman-discovery-meqqtuvr/graph/volumes/anv-discovery-392c75a367744b57a470563f155ff7f1/_data","Destination":"/work","Driver":"local","Mode":"","Options":["nocopy","nosuid","nodev","rbind"],"RW":false,"Propagation":"rprivate"}],"Dependencies":[],"NetworkSettings":{"EndpointID":"","Gateway":"","IPAddress":"","IPPrefixLen":0,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"MacAddress":"","Bridge":"","SandboxID":"","HairpinMode":false,"LinkLocalIPv6Address":"","LinkLocalIPv6PrefixLen":0,"Ports":{},"SandboxKey":"","Networks":{"none":{"EndpointID":"","Gateway":"","IPAddress":"","IPPrefixLen":0,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"MacAddress":"","NetworkID":"none","DriverOpts":null,"IPAMConfig":null,"Links":null}}},"Namespace":"","IsInfra":false,"IsService":false,"KubeExitCodePropagation":"invalid","lockNumber":4,"Config":{"Hostname":"anv","Domainname":"","User":"65534:65534","AttachStdin":false,"AttachStdout":false,"AttachStderr":false,"Tty":false,"OpenStdin":false,"StdinOnce":false,"Env":["PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","HOME=/","HOSTNAME=anv"],"Cmd":["3600"],"Image":"localhost/anv-discovery:392c75a367744b57a470563f155ff7f1","Volumes":null,"WorkingDir":"/","Entrypoint":"/bin/sleep","OnBuild":null,"Labels":{"io.buildah.version":"1.33.7","org.anv.discovery":"392c75a367744b57a470563f155ff7f1"},"Annotations":null,"StopSignal":15,"HealthcheckOnFailureAction":"none","CreateCommand":["/usr/bin/podman","--remote","--url=unix:///tmp/anv-podman-discovery-meqqtuvr/podman.sock","create","--name=anv-discovery-fb19de27489b47028ab3eb601273b09a","--label=org.anv.discovery=392c75a367744b57a470563f155ff7f1","--network=none","--user=65534:65534","--cap-drop=ALL","--security-opt=no-new-privileges=true","--read-only","--read-only-tmpfs=false","--unsetenv-all","--http-proxy=false","--env=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","--env=HOME=/","--env=HOSTNAME=anv","--ipc=none","--pid=private","--uts=private","--cgroupns=private","--pids-limit=64","--memory=256m","--cpus=1","--workdir=/","--hostname=anv","--log-driver=none","--entrypoint=/bin/sleep","--volume=anv-discovery-392c75a367744b57a470563f155ff7f1:/work:ro,nocopy","557e91fbab0ab3f823fadddc868d09ceff9f0cec63d0dd0907d92c04d8102258","3600"],"Umask":"0022","Timeout":0,"StopTimeout":10,"Passwd":true,"sdNotifyMode":"container"},"HostConfig":{"Binds":["anv-discovery-392c75a367744b57a470563f155ff7f1:/work:ro,nocopy,rprivate,nosuid,nodev,rbind"],"CgroupManager":"cgroupfs","CgroupMode":"private","ContainerIDFile":"","LogConfig":{"Type":"none","Config":null,"Path":"","Tag":"","Size":"0B"},"NetworkMode":"none","PortBindings":{},"RestartPolicy":{"Name":"","MaximumRetryCount":0},"AutoRemove":false,"VolumeDriver":"","VolumesFrom":null,"CapAdd":[],"CapDrop":["CAP_CHOWN","CAP_DAC_OVERRIDE","CAP_FOWNER","CAP_FSETID","CAP_KILL","CAP_NET_BIND_SERVICE","CAP_SETFCAP","CAP_SETGID","CAP_SETPCAP","CAP_SETUID","CAP_SYS_CHROOT"],"Dns":[],"DnsOptions":[],"DnsSearch":[],"ExtraHosts":[],"GroupAdd":[],"IpcMode":"none","Cgroup":"","Cgroups":"default","Links":null,"OomScoreAdj":0,"PidMode":"private","Privileged":false,"PublishAllPorts":false,"ReadonlyRootfs":true,"SecurityOpt":["no-new-privileges"],"Tmpfs":{},"UTSMode":"private","UsernsMode":"","ShmSize":65536000,"Runtime":"oci","ConsoleSize":[0,0],"Isolation":"","CpuShares":0,"Memory":268435456,"NanoCpus":1000000000,"CgroupParent":"","BlkioWeight":0,"BlkioWeightDevice":null,"BlkioDeviceReadBps":null,"BlkioDeviceWriteBps":null,"BlkioDeviceReadIOps":null,"BlkioDeviceWriteIOps":null,"CpuPeriod":100000,"CpuQuota":100000,"CpuRealtimePeriod":0,"CpuRealtimeRuntime":0,"CpusetCpus":"","CpusetMems":"","Devices":[],"DiskQuota":0,"KernelMemory":0,"MemoryReservation":0,"MemorySwap":536870912,"MemorySwappiness":-1,"OomKillDisable":false,"PidsLimit":64,"Ulimits":[{"Name":"RLIMIT_NPROC","Soft":4194304,"Hard":4194304}],"CpuCount":0,"CpuPercent":0,"IOMaximumIOps":0,"IOMaximumBandwidth":0,"CgroupConf":null}},"reader_facts":{"control_server_reachable":false,"env":["HOME=/","HOSTNAME=anv","PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"],"gid":65534,"limits":{"cpu.max":"100000 100000","memory.max":"268435456","pids.max":"64"},"namespaces":{"cgroup":"cgroup:[4026532390]","ipc":"ipc:[4026532330]","mnt":"mnt:[4026532328]","net":"net:[4026532332]","pid":"pid:[4026532331]","uts":"uts:[4026532329]"},"root_writable":false,"status":{"CapAmb":"0000000000000000","CapBnd":"0000000000000000","CapEff":"0000000000000000","CapInh":"0000000000000000","CapPrm":"0000000000000000","CoreDumping":"0","Cpus_allowed":"f","Cpus_allowed_list":"0-3","FDSize":"64","Gid":"65534\t65534\t65534\t65534","Groups":"","HugetlbPages":"0 kB","Kthread":"0","Mems_allowed":"00000000,00000001","Mems_allowed_list":"0","NSpgid":"0","NSpid":"2","NSsid":"0","NStgid":"2","Name":"probe","Ngid":"0","NoNewPrivs":"1","PPid":"0","Pid":"2","RssAnon":"600 kB","RssFile":"2512 kB","RssShmem":"0 kB","Seccomp":"2","Seccomp_filters":"1","ShdPnd":"0000000000000000","SigBlk":"0000000000000000","SigCgt":"fffffffd7fc1feff","SigIgn":"0000000000000000","SigPnd":"0000000000000000","SigQ":"0/58304","SpeculationIndirectBranch":"unknown","Speculation_Store_Bypass":"thread vulnerable","State":"R (running)","THP_enabled":"1","Tgid":"2","Threads":"4","TracerPid":"0","Uid":"65534\t65534\t65534\t65534","Umask":"0022","VmData":"40732 kB","VmExe":"1352 kB","VmHWM":"3112 kB","VmLck":"0 kB","VmLib":"8 kB","VmPTE":"92 kB","VmPeak":"1228608 kB","VmPin":"0 kB","VmRSS":"3112 kB","VmSize":"1228608 kB","VmStk":"132 kB","VmSwap":"0 kB","nonvoluntary_ctxt_switches":"9","untag_mask":"0xffffffffffffff","voluntary_ctxt_switches":"2"},"uid":65534,"work_fs_bytes":134217728,"work_fs_type":16914836,"work_writable":false},"direct_frozen_copy_verified":true,"required_capabilities":{"positive_root_write_and_network":true,"actual_uid_caps_nnp_seccomp":true,"actual_private_namespaces":true,"actual_resources":true,"root_readonly_network_none_clean_env":true,"private_bounded_memory_workspace":true,"freezer_preflight":true,"readonly_peer_policy":true,"frozen_export_via_readonly_peer":true,"actual_podman_metadata_profile":true,"exact_fixture_cleanup":true}}
+2026-12-02T04:00:05.1165549Z Podman synthetic capability discovery: PASS; production support and full native/VM/online gates remain incomplete
+2026-12-02T04:00:05.1215416Z ##[group]Run python3 harness/podman_discovery.py 'arm64' backend-managed-out --managed-service
+2026-12-02T04:00:05.1216289Z [36;1mpython3 harness/podman_discovery.py 'arm64' backend-managed-out --managed-service[0m
+2026-12-02T04:00:05.1236604Z shell: /usr/bin/bash -e {0}
+2026-12-02T04:00:05.1237106Z ##[endgroup]
+2026-12-02T04:00:36.5108241Z ANV_DISCOVERY_JSON={"version":{"Client":{"APIVersion":"4.9.3","Version":"4.9.3","GoVersion":"go1.22.2","GitCommit":"","BuiltTime":"Thu Jan  1 00:00:00 1970","Built":0,"OsArch":"linux/arm64","Os":"linux"},"Server":{"APIVersion":"4.9.3","Version":"4.9.3","GoVersion":"go1.22.2","GitCommit":"","BuiltTime":"Thu Jan  1 00:00:00 1970","Built":0,"OsArch":"linux/arm64","Os":"linux"}},"required_capabilities":{"managed_service_single_owner_lease":true,"managed_service_authenticated_request_transport":true,"exact_fixture_cleanup":false}}
+2026-12-02T04:00:36.5110964Z Podman synthetic capability discovery: FAIL; production support and full native/VM/online gates remain incomplete
+2026-12-02T04:00:36.5114750Z ANV_SERVICE_DEPENDENCY_METADATA={"/usr/bin/podman":{"link_uid":0,"link_mode":"0o100755","uid":0,"mode":"0o100755","links":1,"resolved":"/usr/bin/podman"},"/usr/bin/conmon":{"link_uid":0,"link_mode":"0o100755","uid":0,"mode":"0o100755","links":1,"resolved":"/usr/bin/conmon"},"/usr/bin/crun":{"link_uid":0,"link_mode":"0o100755","uid":0,"mode":"0o100755","links":1,"resolved":"/usr/bin/crun"},"/usr/bin/runc":{"link_uid":0,"link_mode":"0o100755","uid":0,"mode":"0o100755","links":1,"resolved":"/usr/bin/runc"},"/usr/share/containers/seccomp.json":{"link_uid":0,"link_mode":"0o100644","uid":0,"mode":"0o100644","links":1,"resolved":"/usr/share/containers/seccomp.json"}}
+2026-12-02T04:00:36.5119442Z ANV_SERVICE_FAILED_ROLE_METADATA={"home":{"uid":0,"mode":"0o40700","identity":"unix:2049:6042924","entries":[".rpmmacros"]},"hooks":{"uid":0,"mode":"0o40700","identity":"unix:2049:6042925","entries":[]},"engine-run":{"uid":0,"mode":"0o40700","identity":"unix:2049:6042927","entries":["crun"]},"graph":{"uid":0,"mode":"0o40700","identity":"unix:2049:6042928","entries":["vfs-layers","vfs","volumes","storage.lock","libpod","userns.lock","vfs-images","vfs-containers","defaultNetworkBackend","db.sql"]},"run":{"uid":0,"mode":"0o40700","identity":"unix:2049:6042930","entries":["vfs-layers","vfs-containers","vfs-locks"]},"libpod-tmp":{"uid":0,"mode":"0o40700","identity":"unix:2049:6042931","entries":["events","alive","exits","alive.lck"]},"rpmdb":{"uid":0,"mode":"0o40700","identity":"unix:2049:6042932","entries":["data"]}}
+2026-12-02T04:00:36.5136526Z Command refused: {'argv': ['/usr/bin/sudo', '-n', '/usr/bin/env', '-i', 'PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'ANV_PODMAN_SERVICE_PROFILE=/tmp/anv-managed.GTSCcoKc/profile', 'ANV_PODMAN_OPERATIONS_IMAGE=sha256:a4c8e3e9add1eaec4b92696835fd1a904d41c31a656c658368684d2f366120f7', 'ANV_PODMAN_OPERATIONS_TRANSACTION=c38677c4e84a4001afefab20d8a84b3f', '/tmp/anv-podman-discovery-h1sx1vmv/podman-profile.test', '-test.run=^TestPodmanAuthenticatedLifecycle$', '-test.count=1', '-test.v'], 'exit_code': 1, 'stdout_bytes': 3000, 'stdout_sha256': '3d76b91a7e1dfc412b45857acb9c4f3490b72f760689ad61c8bc4b390877d803', 'stderr': '', 'stdout': '=== RUN   TestPodmanAuthenticatedLifecycle\n    podman_operations_acceptance_test.go:123: actual direct exact removal/absence guard refused: controlled Podman mutation outcome unresolved\n    podman_operations_acceptance_test.go:41: exact lifecycle cleanup unresolved guard refused: controlled Podman mutation outcome unresolved\nANV_PODMAN_OPERATIONS_OBSERVATION={"checks":{"actual_authenticated_transitions_same_native_process":true,"changed_resource_expectations_refused_without_pause":true,"existing_resources_refused_unchanged":true,"typed_image_volume_container_create_and_prestart_policy":true},"classification":"AUTHENTICATED_SOURCE_FREE_LIFECYCLE_ONLY","container":"c0444f070fc00ccda1d5a35bde3e0c8a5f8a2f9eb4e9ce66baa11ff25425d71e","kernel_measurements":[{"identity":{"pid":5400,"birth":"10078","cgroup":"/libpod_parent/libpod-c0444f070fc00ccda1d5a35bde3e0c8a5f8a2f9eb4e9ce66baa11ff25425d71e"},"frozen":false,"checks":{"effective_freezer_state":true,"effective_resources":true,"loopback_only_network":true,"native_proc_and_cgroup2":true,"pidfd_and_birth_binding":true,"private_namespaces":true,"readonly_root_bounded_tmpfs":true,"uid_caps_nnp_seccomp":true}},{"identity":{"pid":5400,"birth":"10078","cgroup":"/libpod_parent/libpod-c0444f070fc00ccda1d5a35bde3e0c8a5f8a2f9eb4e9ce66baa11ff25425d71e"},"frozen":false,"checks":{"effective_freezer_state":true,"effective_resources":true,"loopback_only_network":true,"native_proc_and_cgroup2":true,"pidfd_and_birth_binding":true,"private_namespaces":true,"readonly_root_bounded_tmpfs":true,"uid_caps_nnp_seccomp":true}},{"identity":{"pid":5400,"birth":"10078","cgroup":"/libpod_parent/libpod-c0444f070fc00ccda1d5a35bde3e0c8a5f8a2f9eb4e9ce66baa11ff25425d71e"},"frozen":true,"checks":{"effective_freezer_state":true,"effective_resources":true,"loopback_only_network":true,"native_proc_and_cgroup2":true,"pidfd_and_birth_binding":true,"private_namespaces":true,"readonly_root_bounded_tmpfs":true,"uid_caps_nnp_seccomp":true}},{"identity":{"pid":5400,"birth":"10078","cgroup":"/libpod_parent/libpod-c0444f070fc00ccda1d5a35bde3e0c8a5f8a2f9eb4e9ce66baa11ff25425d71e"},"frozen":false,"checks":{"effective_freezer_state":true,"effective_resources":true,"loopback_only_network":true,"native_proc_and_cgroup2":true,"pidfd_and_birth_binding":true,"private_namespaces":true,"readonly_root_bounded_tmpfs":true,"uid_caps_nnp_seccomp":true}},{"identity":{"pid":5400,"birth":"10078","cgroup":"/libpod_parent/libpod-c0444f070fc00ccda1d5a35bde3e0c8a5f8a2f9eb4e9ce66baa11ff25425d71e"},"frozen":true,"checks":{"effective_freezer_state":true,"effective_resources":true,"loopback_only_network":true,"native_proc_and_cgroup2":true,"pidfd_and_birth_binding":true,"private_namespaces":true,"readonly_root_bounded_tmpfs":true,"uid_caps_nnp_seccomp":true}}],"transaction":"c38677c4e84a4001afefab20d8a84b3f","unknown_create_retained":false,"volume":"anv-work-c38677c4e84a4001afefab20d8a84b3f","workspace_admission":false}\n--- FAIL: TestPodmanAuthenticatedLifecycle (14.56s)\nFAIL\n'}
+2026-12-02T04:00:36.5195562Z ##[error]Process completed with exit code 1.
+2026-12-02T04:00:36.5304187Z ##[group]Run actions/upload-artifact@v4
+2026-12-02T04:00:36.5304632Z with:
+2026-12-02T04:00:36.5304898Z   name: podman-discovery-arm64
+2026-12-02T04:00:36.5305464Z   path: backend-out/
+backend-managed-out/
+service-lifecycle-out/
+
+2026-12-02T04:00:36.5305899Z   if-no-files-found: error
+2026-12-02T04:00:36.5306238Z   compression-level: 6
+2026-12-02T04:00:36.5306516Z   overwrite: false
+2026-12-02T04:00:36.5306834Z   include-hidden-files: false
+2026-12-02T04:00:36.5307179Z ##[endgroup]
+2026-12-02T04:00:36.6736632Z (node:5466) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T04:00:36.6737755Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T04:00:36.6824262Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-02T04:00:36.6826145Z The least common ancestor is /home/runner/work/ANV/ANV. This will be the root directory of the artifact
+2026-12-02T04:00:36.6827863Z With the provided path, there will be 5 files uploaded
+2026-12-02T04:00:36.6832376Z Artifact name is valid!
+2026-12-02T04:00:36.6833115Z Root directory input is valid!
+2026-12-02T04:00:36.9333085Z Beginning upload of artifact content to blob storage
+2026-12-02T04:00:36.9593143Z (node:5466) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T04:00:37.1220932Z Uploaded bytes 39690
+2026-12-02T04:00:37.1627206Z Finished uploading artifact content to blob storage!
+2026-12-02T04:00:37.1627964Z SHA256 digest of uploaded artifact zip is cfbb969a4dfd7af6beee0d646d8898364463380878a958763523e991fe1fedf1
+2026-12-02T04:00:37.1629627Z Finalizing artifact upload
+2026-12-02T04:00:37.5252396Z Artifact podman-discovery-arm64.zip successfully finalized. Artifact ID 15569655581
+2026-12-02T04:00:37.5253267Z Artifact podman-discovery-arm64 has been successfully uploaded! Final size is 39690 bytes. Artifact ID is 15569655581
+2026-12-02T04:00:37.5257329Z Artifact download URL: https://github.com/DaltonTheDeveloper/ANV/actions/runs/46806560270/artifacts/15569655581
+2026-12-02T04:00:37.5479355Z Post job cleanup.
+2026-12-02T04:00:37.6237238Z [command]/usr/bin/git version
+2026-12-02T04:00:37.6275295Z git version 2.56.1
+2026-12-02T04:00:37.6310237Z Temporarily overriding HOME='/home/runner/work/_temp/10a5ec05-4901-4bda-b6bd-aa8543f14411' before making global git config changes
+2026-12-02T04:00:37.6311330Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T04:00:37.6312299Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ANV/ANV
+2026-12-02T04:00:37.6374163Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T04:00:37.6389360Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T04:00:37.6647282Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T04:00:37.6665962Z http.https://github.com/.extraheader
+2026-12-02T04:00:37.6678693Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-02T04:00:37.6721760Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T04:00:37.6954991Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T04:00:37.6993531Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T04:00:37.7360743Z Cleaning up orphan processes
+2026-12-02T04:00:37.7945023Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

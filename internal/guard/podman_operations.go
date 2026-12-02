@@ -64,7 +64,7 @@ func podmanEndpoint(op podmanOp, target string) (method, resource string, status
 		}
 	case podmanContainerRemove:
 		if regexpContainerID(target) {
-			return "DELETE", "containers/" + target + "?depend=false&force=true&ignore=false&volumes=false", 200, true
+			return "DELETE", "containers/" + target + "?depend=false&force=true&ignore=false&timeout=0&volumes=false", 200, true
 		}
 	case podmanVolumeRemove:
 		if kernelVolumeName(target) {

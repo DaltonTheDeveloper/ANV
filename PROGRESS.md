@@ -13,6 +13,14 @@ contract. Actual native Linux lifecycle controls are pending. No public Podman W
 selector or project/auth intake is enabled. Current verified proof below remains
 source2d69d6d; this new implementation is not yet native-qualified.
 
+First source62632ee passes native create/pre-start, collision and changed
+ownership controls plus five same-process kernel snapshots on both architectures.
+It fails removal and retains its fixture. Actual stopping/StopTimeout10 and the
+shorter client header deadline expose a timing mismatch; exact HTTP cause was
+not recorded. Explicit timeout=0 for the already authorized exact-CID force
+removal is reviewed; new native acceptance is pending. Evidence060 preserves
+the failed ZIP digests, raw observations and diagnostic limits.
+
 At verified application source `2d69d6d`, internal host-kernel capability measurement
 passes actual rootful Linux amd64+arm64 controls twice. Four running/frozen
 snapshots each pass eight checks while retaining the same PID/birth/cgroup;
