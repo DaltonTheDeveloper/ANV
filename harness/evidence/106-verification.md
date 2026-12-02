@@ -37,8 +37,9 @@ operative product/test/build/workflow/contract/CI-input files remain identical
 (106-operative-source-hashes.json, digest
 80d0f6229d57e62c74c0c858d0a492b7bb89b12b54e61adaf68fb249e3958714).
 
-Producer and offline replay logs are preserved. A further fresh single-branch
-clone replay, without PR merge object/alternates, is checked separately before
-pushing this checkpoint. This proof qualifies the scoped development component,
+Producer and offline replay logs are preserved. A fresh single-branch clone at
+checkpoint400194fef380542bcaab51b6edfdf24c3190063c also passes, with the PR merge
+object absent and no alternates before replay;106-fresh-clone-replay.log records
+the result. This proof qualifies the scoped development component,
 not full provider faults/barriers/recovery/public Work or full-product release.
 All80 full-product requirements remain pending. No merge/publication is authorized.
