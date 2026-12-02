@@ -12,55 +12,56 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
 incomplete until their entire native/backend/online requirements pass.
 
-At application source feabfd6, all six actual Windows/macOS/Linux amd64+arm64
-jobs pass native private storage, common dotenv/V1–V3, copy-only exact-original
-migration, archive-preserving backup/rotation/recovery, signed source projection,
-current-key copy/location refusals and installer/uninstaller controls. Each target
-is built twice with separate empty caches. Both Linux architectures also pass
-actual different-filesystem migration and kernel write-failure preservation.
-Canonical source archives now verify every committed Git blob/mode and match
-across all six native targets. Combined development candidates include source,
-licenses/provenance/checksums and local installer scripts. Evidence029 pins runs,
-logs and artifact metadata; independent scheduled native runs report the same
-candidate SHA256 for all six binaries. Local native Linux matches that checksum.
+At application source ebf3665, both independent hosted native runs pass all six
+Windows/macOS/Linux amd64+arm64 core/lifecycle/migration/projection/installer
+jobs and source-matched development-candidate assembly. Each target is built
+twice with clean caches; all six binary SHA256 values match across the two runs.
+Both Linux architectures retain actual different-filesystem and kernel
+write-failure controls. Exact-Git canonical source archives verify across all
+targets. Evidence033 records current runs, artifact metadata and downloaded-log
+digests; evidence029 remains the previous source's historical proof.
 
-Real Linux Docker migrated edit/test/patch/original-retention and earlier
-isolation/signal/expiry checks pass. Linux/macOS race/vet/build/source scans and
-contract integrity pass; only full-product-completion deliberately fails.
-This is native/core and offline-workspace progress, not complete native trusted
-injection, WSL2, VM/backend/online or package-manager acceptance.
+The closed runtimeClient retains the pinned Docker client through background
+cleanup, validates exact transaction/known immutable IDs before removal, and
+requires present correctly typed resource and false-valued security fields.
+Actual Docker missing-field/ownership controls, synthetic backend-check, migrated
+and legacy edit/test/patch loops, signals, expiry and cleanup pass in hosted Linux.
+The cold Go sample initially exceeded the existing256MiB limit; lower compiler
+GC settings fixed that fixture without changing sandbox limits. Evidence032–033
+records the failure, bounded independent review and actual passing rerun.
 
-Scoped independent Linux reviews026–027 reproduced and verified fixes for mixed
-legacy/archive state, corrupt signing seeds, directory publication consistency,
-current-key copy/location defenses and an empty-source edge case. A Windows test
-assumption was corrected in028 to verify original preservation whether a pinned
-rename is denied by the OS or completed and detected by identity checks. All six
-native jobs now pass that test. These bounded automated reviews do not replace
-final full-product security/native/backend/online review. An initial broader
-review turn was automatically flagged without a specific code finding; subsequent
-read-only correctness review completed. The cause of earlier owner-reported
-policy notices remains unknown.
+Controlled rootful Podman4.9.3 discovery passes on actual Linux amd64+arm64:
+effective resource/namespace/capability/NNP/seccomp checks, positive network and
+write controls, bounded named tmpfs, freeze, edit/subprocess, frozen reads and
+cleanup. Explicit Podman nocopy syntax and synthesized HOME/HOSTNAME were fixed.
+This is discovery only: production still selects Linux Docker, with no Podman
+selector, controlled setup/recovery journal or desktop VM support yet. See
+docs/design/BACKENDS.md and evidence030–031. Rootful is not rootless proof.
 
-The project-stage/project-work path requires an authenticated private migration
-policy and signed V2 snapshot. Known original/current-key exact copies and private
-root overlap refuse; no key/fingerprint is published to the agent. Legacy
-stage/work retain their separate explicit-selection contract without that policy.
-Selection still requires owner review; encoded/embedded/old/unrelated credentials
-are not automatically discovered. See docs/design/MIGRATION.md.
+Scoped migration reviews026–027 and runtime-client review032 are complete within
+their recorded Linux/source scope. Final full-product review remains mandatory.
+The original owner-reported policy notices have no available diagnostic; do not
+invent a cause. Prior access/reviewer blockers are resolved. An initially flagged
+broader automated review was followed by completed ordinary read-only reviews.
 
-Current artifact ZIP blob redirects still return Cloud proxy CONNECT403. GitHub
-job logs/metadata work; CI assembly validates its downloaded native inputs, but
-local current combined ZIP verification is pending. Cross-run binary checksums
-were compared from actual downloaded CI logs, not unverified artifact metadata.
-Older downloaded byte-for-byte proof in023 remains historical.
+The project-stage/project-work path requires private authenticated migration
+policy and a signed V2 snapshot. Known original/current-key exact copies and
+private-root overlap refuse; fingerprints/keys are never published to the agent.
+Legacy stage/work retain explicit selection without migration policy. Owner
+review is required; encoded/embedded/old/unrelated credentials are not DLP-covered.
 
-Next: common Docker/Podman native/VM setup/capability/recovery; portable trusted
-application approval/injection; PTY/full reviewed text operations/dependency
-installation/explicit network and separately limited auth with real online
-Codex/Claude/generic agents. Migration rebind/multiple-original/fault cases, WSL2,
-full attack matrix, Homebrew/WinGet/Linux packages and final artifacts/review
-remain mandatory. Owner defers runner/account choices until needed. Continue
-achievable work; no merge, tag, release, external post or publication is authorized.
+Cloud artifact ZIP redirects still return proxy CONNECT403. CI assembly validates
+downloaded native inputs, and actual independent CI log checksums match, but local
+current combined ZIP byte verification is pending. Historical downloaded proof023
+is not current artifact proof.
+
+Next: strict Podman adapter and controlled setup/recovery, then native VM/WSL2
+verification; portable trusted-application injection; PTY/full reviewed text
+changes/dependency installation/explicit network and separately limited real
+Codex/Claude/generic auth. Migration rebind/multiple-original/fault cases,
+Homebrew/WinGet/Linux packages and final artifacts/review remain mandatory.
+Owner defers runner/account choices until needed. Continue achievable work;
+no merge, tag, release, external post or publication is authorized.
 
 ## Historical milestone report
 

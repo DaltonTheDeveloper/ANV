@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "podman_discovery_verified_docker_adapter_rerun_pending",
+  "status": "docker_common_client_verified_podman_adapter_next",
   "completed": [
     "foundation",
     "strict parser",
@@ -44,9 +44,10 @@
     "Current-key exact-copy and key-file source geometry refusals independently verified on Linux; evidence027; native rerun pending",
     "Source packaging normalized directly from committed blobs; real Git fixture/EOL/binary/mode/tamper controls pass; cross-native assembly rerun pending",
     "feabfd6: six actual native corrected/key-hardened candidate jobs and exact-Git canonical source assembly pass twice; Linux cross-filesystem and real Docker regressions pass; all six CI binary checksums match across independent native hosts",
-    "Rootful controlled Podman4.9.3 synthetic discovery passes actual Linux amd64+arm64 at40dbb9d; discovery only, no production selector"
+    "Rootful controlled Podman4.9.3 synthetic discovery passes actual Linux amd64+arm64 at40dbb9d; discovery only, no production selector",
+    "ebf3665: bounded independent runtime-client review, actual hosted Docker missing-field/ownership/backend-check/legacy+migrated workspace/signal/expiry acceptance; all six native core jobs/assembly pass twice and six binary checksums match; Podman Linux discovery passes"
   ],
-  "next": "Hosted real Docker regression/capability-check acceptance for retained runtimeClient/exact-ID cleanup; independent review; then controlled Podman setup/adapter/recovery and native VM work",
+  "next": "Strict Podman inspect/volume validation from actual native observations, controlled setup/recovery journal; preserve Docker V1 boundary; then native VM/WSL2 and interactive agent work",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
@@ -56,19 +57,19 @@
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
-  "last_verified_commit": "feabfd6f3e312cc8b012120069af6b59b9140082",
+  "last_verified_commit": "ebf36653de87f470e10092603f6ff8f6607d6584",
   "review_target_commit": "f4542198e886093b43ce01d9cf1a335d07621648",
   "review_target_application_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
   "handoff_document": "HANDOFF.md",
   "independent_review_complete": true,
   "review_report": "harness/evidence/013-independent-review.md",
-  "artifact_evidence": "harness/evidence/017-workspace-candidate.json",
+  "artifact_evidence": "harness/evidence/033-runtime-native-hosted.json",
   "local_runtime_limits": [
     "Rootless Docker freezer unavailable: cgroup.freeze missing; no unsafe fallback"
   ],
   "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md",
   "completion_contract": "harness/COMPLETION_CONTRACT.json",
-  "native_core_evidence": "harness/evidence/029-reviewed-six-native-candidates.json",
+  "native_core_evidence": "harness/evidence/033-runtime-native-hosted.json",
   "early_review": "harness/evidence/018-early-cross-platform-review.md",
   "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md",
   "goal_status": "active",
