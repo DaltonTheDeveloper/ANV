@@ -6,8 +6,9 @@ d7cf280 (075/078/079) supplies no deletion or Work authority. Read the complete
 before implementing these gates. It records exact cached4.9.3 source hashes and
 ordering, not installed-runtime attestation or a reproduced survival/race.
 
-The internal [native retirement snapshot component](NATIVE_RETIREMENT.md) is under
-qualification. It has no durable journal or provider/recovery integration. Its
+The internal [native retirement snapshot component](NATIVE_RETIREMENT.md) passes native Linux
+snapshot qualification at153258c. It has no durable journal or provider/recovery
+integration. Its
 read-only snapshots cannot satisfy the action barrier in gate4 below.
 
 1. Add typed Present/Absent/Unknown exact-CID/derived-volume reads on the same

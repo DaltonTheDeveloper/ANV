@@ -1,0 +1,57 @@
+COMMAND ["/workspace/scratch/toolchain/go/bin/go", "test", "-race", "-count=1", "-v", "./internal/guard", "-run", "^Test(Retirement.*|ReviewRetirementImageRepresentation|PodmanImageAndWorkspaceProfileVariants)$"]
+=== RUN   TestPodmanImageAndWorkspaceProfileVariants
+--- PASS: TestPodmanImageAndWorkspaceProfileVariants (0.05s)
+=== RUN   TestRetirementNativeKnownChildAndNoFollow
+--- PASS: TestRetirementNativeKnownChildAndNoFollow (0.00s)
+=== RUN   TestRetirementCanonicalLocatorAndBounds
+=== RUN   TestRetirementCanonicalLocatorAndBounds/missing-node
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-special
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-owner
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-canonical
+=== RUN   TestRetirementCanonicalLocatorAndBounds/zero-mount
+=== RUN   TestRetirementCanonicalLocatorAndBounds/binding
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-zero
+=== RUN   TestRetirementCanonicalLocatorAndBounds/path
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-owner
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-writable
+=== RUN   TestRetirementCanonicalLocatorAndBounds/duplicate-native
+=== RUN   TestRetirementCanonicalLocatorAndBounds/domain
+=== RUN   TestRetirementCanonicalLocatorAndBounds/traversal
+=== RUN   TestRetirementCanonicalLocatorAndBounds/depth
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-writable
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-type
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-inode
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-device
+=== RUN   TestRetirementCanonicalLocatorAndBounds/CID
+=== RUN   TestRetirementCanonicalLocatorAndBounds/pid
+--- PASS: TestRetirementCanonicalLocatorAndBounds (0.01s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/missing-node (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-special (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-owner (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-canonical (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/zero-mount (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/binding (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-zero (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/path (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-owner (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-writable (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/duplicate-native (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/domain (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/traversal (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/depth (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-writable (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-type (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-inode (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-device (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/CID (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/pid (0.00s)
+=== RUN   TestRetirementProcessBirthAndRecursiveEvents
+--- PASS: TestRetirementProcessBirthAndRecursiveEvents (0.00s)
+=== RUN   TestRetirementProcVisibilityMapping
+--- PASS: TestRetirementProcVisibilityMapping (0.00s)
+=== RUN   TestReviewRetirementImageRepresentation
+--- PASS: TestReviewRetirementImageRepresentation (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.083s
+
+EXIT 0

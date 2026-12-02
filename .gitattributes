@@ -8,3 +8,7 @@ harness/evidence/native-core-b28f95a/*.json -text whitespace=cr-at-eol
 harness/evidence/native-core-ce230b8/*.json -text whitespace=cr-at-eol
 harness/evidence/native-core-221bcde/*.json -text whitespace=cr-at-eol
 harness/evidence/native-core-d7cf280/*.json -text whitespace=cr-at-eol
+harness/evidence/native-core-153258c/*.json -text whitespace=cr-at-eol
+harness/evidence/083-retirement-arm64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/083-retirement-amd64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/083-retirement-docker-job.log -text whitespace=-blank-at-eol,-blank-at-eof

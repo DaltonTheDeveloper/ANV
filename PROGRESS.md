@@ -1,19 +1,35 @@
 # Full cross-platform ANV progress
 
-The internal native retirement locator/snapshot component is under qualification.
-It captures original live PID/birth and cgroup2 root/mount/ancestry/leaf identities,
-then performs bounded read-only retired/empty-or-absent observations on the same
-service/boot/profile binding. Local parser/known-child/no-follow tests pass; actual
-native backend and six-platform qualification are pending. No provider mutation,
-durable locator/start-ACK change, action barrier, recovery or public Work is added.
-See docs/design/NATIVE_RETIREMENT.md. All80 full-product cells remain pending.
+At verified source `153258c`, the internal read-only native retirement component
+passes actual rootful Linux amd64+arm64 fixtures twice. A locator captured from the
+original strict live session binds init PID/birth, full CID, cgroup2 root/mount ID
+and each ancestry/leaf identity to the same service/boot/profile/image/transaction.
+Live populated tasks refuse a retirement claim; 7 structurally valid changed native/
+binding expectations refuse. After existing error-free acknowledged teardown and
+controller data-handle closure, the original init/domain retire. A separately
+labelled synthetic native tree proves direct-empty/descendant-populated refusal,
+whole-domain empty and exact-leaf-absent snapshots, replaced leaf and missing/
+replaced ancestor refusals, and checked exact synthetic-tree cleanup. All 14 aggregate
+checks, 14 terminal commands and prior custody/kernel/source-free cleanup pass.
+
+Bounded static core and isolated test/harness reviews in081 preserve exact hashes,
+the corrected cleanup-reporting gap and image-binding fix. All six native core
+suites/build pairs and both assemblies pass; Linux/macOS race/vet/build/pinned
+source scans and both Docker regressions pass. Evidence083 preserves actual native
+results/job logs;084 verifies12 ZIPs, exact Git archives, six native build pairs,
+cross-run/local Linux bytes and runnable offline replay. These are development
+candidates. The component grants no durable locator/start-ACK publication, action
+barrier, provider recovery or public Podman Work/source/auth admission. Full native
+VM/WSL2/PTY/network/online/packages and all 80 complete-scope gates remain pending;
+the full objective is ACTIVE and release BLOCKED. Read docs/design/NATIVE_RETIREMENT.md and080
+before joining snapshots to any authority-bearing caller.
 
 First native retirement attempt4d22ca9 failed closed on both Linux architectures
 and both push/PR runs before native capture. Lifecycle stores the bare image digest,
 whereas the strict V2 binding requires `sha256:`. The caller now converts that format
 at both brackets; the validator is unchanged and the harness requires actual image
 equality. Evidence082 preserves the4failed ZIP digests/test outputs and the generic
-message's diagnostic limit. The corrected source still requires fresh native proof.
+message's diagnostic limit. Fresh153258c native proof is separate in083; the original4d22ca9 attempts remain failed.
 
 Early provider recovery review080 is now recorded with35 exact source hashes.
 Cached4.9.3 code can remove a DB entry despite cleanup errors and uses lazy volume

@@ -1,0 +1,245 @@
+COMMAND ["/workspace/scratch/toolchain/go/bin/go", "test", "-race", "-count=5", "-v", "./internal/guard", "-run", "^TestRetirement"]
+=== RUN   TestRetirementNativeKnownChildAndNoFollow
+--- PASS: TestRetirementNativeKnownChildAndNoFollow (0.01s)
+=== RUN   TestRetirementCanonicalLocatorAndBounds
+=== RUN   TestRetirementCanonicalLocatorAndBounds/duplicate-native
+=== RUN   TestRetirementCanonicalLocatorAndBounds/missing-node
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-owner
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-canonical
+=== RUN   TestRetirementCanonicalLocatorAndBounds/depth
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-writable
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-device
+=== RUN   TestRetirementCanonicalLocatorAndBounds/domain
+=== RUN   TestRetirementCanonicalLocatorAndBounds/pid
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-zero
+=== RUN   TestRetirementCanonicalLocatorAndBounds/traversal
+=== RUN   TestRetirementCanonicalLocatorAndBounds/path
+=== RUN   TestRetirementCanonicalLocatorAndBounds/zero-mount
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-writable
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-special
+=== RUN   TestRetirementCanonicalLocatorAndBounds/binding
+=== RUN   TestRetirementCanonicalLocatorAndBounds/CID
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-owner
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-type
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-inode
+--- PASS: TestRetirementCanonicalLocatorAndBounds (0.02s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/duplicate-native (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/missing-node (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-owner (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-canonical (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/depth (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-writable (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-device (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/domain (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/pid (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-zero (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/traversal (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/path (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/zero-mount (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-writable (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-special (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/binding (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/CID (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-owner (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-type (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-inode (0.00s)
+=== RUN   TestRetirementProcessBirthAndRecursiveEvents
+--- PASS: TestRetirementProcessBirthAndRecursiveEvents (0.00s)
+=== RUN   TestRetirementProcVisibilityMapping
+--- PASS: TestRetirementProcVisibilityMapping (0.00s)
+=== RUN   TestRetirementNativeKnownChildAndNoFollow
+--- PASS: TestRetirementNativeKnownChildAndNoFollow (0.00s)
+=== RUN   TestRetirementCanonicalLocatorAndBounds
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-writable
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-owner
+=== RUN   TestRetirementCanonicalLocatorAndBounds/binding
+=== RUN   TestRetirementCanonicalLocatorAndBounds/path
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-special
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-type
+=== RUN   TestRetirementCanonicalLocatorAndBounds/domain
+=== RUN   TestRetirementCanonicalLocatorAndBounds/missing-node
+=== RUN   TestRetirementCanonicalLocatorAndBounds/duplicate-native
+=== RUN   TestRetirementCanonicalLocatorAndBounds/pid
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-canonical
+=== RUN   TestRetirementCanonicalLocatorAndBounds/traversal
+=== RUN   TestRetirementCanonicalLocatorAndBounds/depth
+=== RUN   TestRetirementCanonicalLocatorAndBounds/zero-mount
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-writable
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-inode
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-device
+=== RUN   TestRetirementCanonicalLocatorAndBounds/CID
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-zero
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-owner
+--- PASS: TestRetirementCanonicalLocatorAndBounds (0.01s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-writable (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-owner (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/binding (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/path (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-special (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-type (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/domain (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/missing-node (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/duplicate-native (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/pid (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-canonical (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/traversal (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/depth (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/zero-mount (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-writable (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-inode (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-device (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/CID (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-zero (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-owner (0.00s)
+=== RUN   TestRetirementProcessBirthAndRecursiveEvents
+--- PASS: TestRetirementProcessBirthAndRecursiveEvents (0.00s)
+=== RUN   TestRetirementProcVisibilityMapping
+--- PASS: TestRetirementProcVisibilityMapping (0.00s)
+=== RUN   TestRetirementNativeKnownChildAndNoFollow
+--- PASS: TestRetirementNativeKnownChildAndNoFollow (0.00s)
+=== RUN   TestRetirementCanonicalLocatorAndBounds
+=== RUN   TestRetirementCanonicalLocatorAndBounds/pid
+=== RUN   TestRetirementCanonicalLocatorAndBounds/depth
+=== RUN   TestRetirementCanonicalLocatorAndBounds/binding
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-zero
+=== RUN   TestRetirementCanonicalLocatorAndBounds/traversal
+=== RUN   TestRetirementCanonicalLocatorAndBounds/missing-node
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-writable
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-special
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-owner
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-writable
+=== RUN   TestRetirementCanonicalLocatorAndBounds/zero-mount
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-owner
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-type
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-inode
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-device
+=== RUN   TestRetirementCanonicalLocatorAndBounds/duplicate-native
+=== RUN   TestRetirementCanonicalLocatorAndBounds/domain
+=== RUN   TestRetirementCanonicalLocatorAndBounds/CID
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-canonical
+=== RUN   TestRetirementCanonicalLocatorAndBounds/path
+--- PASS: TestRetirementCanonicalLocatorAndBounds (0.01s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/pid (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/depth (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/binding (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-zero (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/traversal (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/missing-node (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-writable (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-special (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-owner (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-writable (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/zero-mount (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-owner (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-type (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-inode (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-device (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/duplicate-native (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/domain (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/CID (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-canonical (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/path (0.00s)
+=== RUN   TestRetirementProcessBirthAndRecursiveEvents
+--- PASS: TestRetirementProcessBirthAndRecursiveEvents (0.00s)
+=== RUN   TestRetirementProcVisibilityMapping
+--- PASS: TestRetirementProcVisibilityMapping (0.00s)
+=== RUN   TestRetirementNativeKnownChildAndNoFollow
+--- PASS: TestRetirementNativeKnownChildAndNoFollow (0.00s)
+=== RUN   TestRetirementCanonicalLocatorAndBounds
+=== RUN   TestRetirementCanonicalLocatorAndBounds/binding
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-zero
+=== RUN   TestRetirementCanonicalLocatorAndBounds/traversal
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-special
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-type
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-writable
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-inode
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-device
+=== RUN   TestRetirementCanonicalLocatorAndBounds/CID
+=== RUN   TestRetirementCanonicalLocatorAndBounds/pid
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-owner
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-owner
+=== RUN   TestRetirementCanonicalLocatorAndBounds/domain
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-canonical
+=== RUN   TestRetirementCanonicalLocatorAndBounds/depth
+=== RUN   TestRetirementCanonicalLocatorAndBounds/missing-node
+=== RUN   TestRetirementCanonicalLocatorAndBounds/zero-mount
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-writable
+=== RUN   TestRetirementCanonicalLocatorAndBounds/duplicate-native
+=== RUN   TestRetirementCanonicalLocatorAndBounds/path
+--- PASS: TestRetirementCanonicalLocatorAndBounds (0.02s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/binding (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-zero (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/traversal (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-special (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-type (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-writable (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-inode (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-device (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/CID (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/pid (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-owner (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-owner (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/domain (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-canonical (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/depth (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/missing-node (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/zero-mount (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-writable (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/duplicate-native (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/path (0.00s)
+=== RUN   TestRetirementProcessBirthAndRecursiveEvents
+--- PASS: TestRetirementProcessBirthAndRecursiveEvents (0.00s)
+=== RUN   TestRetirementProcVisibilityMapping
+--- PASS: TestRetirementProcVisibilityMapping (0.00s)
+=== RUN   TestRetirementNativeKnownChildAndNoFollow
+--- PASS: TestRetirementNativeKnownChildAndNoFollow (0.00s)
+=== RUN   TestRetirementCanonicalLocatorAndBounds
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-canonical
+=== RUN   TestRetirementCanonicalLocatorAndBounds/traversal
+=== RUN   TestRetirementCanonicalLocatorAndBounds/depth
+=== RUN   TestRetirementCanonicalLocatorAndBounds/missing-node
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-writable
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-owner
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-writable
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-inode
+=== RUN   TestRetirementCanonicalLocatorAndBounds/binding
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-device
+=== RUN   TestRetirementCanonicalLocatorAndBounds/pid
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-zero
+=== RUN   TestRetirementCanonicalLocatorAndBounds/zero-mount
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-owner
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-special
+=== RUN   TestRetirementCanonicalLocatorAndBounds/duplicate-native
+=== RUN   TestRetirementCanonicalLocatorAndBounds/domain
+=== RUN   TestRetirementCanonicalLocatorAndBounds/CID
+=== RUN   TestRetirementCanonicalLocatorAndBounds/path
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-type
+--- PASS: TestRetirementCanonicalLocatorAndBounds (0.02s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-canonical (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/traversal (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/depth (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/missing-node (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-writable (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-owner (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-writable (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-inode (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/binding (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-device (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/pid (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-zero (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/zero-mount (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-owner (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-special (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/duplicate-native (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/domain (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/CID (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/path (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-type (0.00s)
+=== RUN   TestRetirementProcessBirthAndRecursiveEvents
+--- PASS: TestRetirementProcessBirthAndRecursiveEvents (0.00s)
+=== RUN   TestRetirementProcVisibilityMapping
+--- PASS: TestRetirementProcVisibilityMapping (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.129s
+
+EXIT 0

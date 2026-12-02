@@ -1,0 +1,19 @@
+PASS reject missing_image
+PASS reject bare_image
+PASS reject changed_image
+PASS reject doubled_image_prefix
+PASS reject empty_image
+PASS reject missing_cleanup_fact
+PASS reject false_cleanup_fact
+PASS reject false_descendant_fact
+PASS reject false_identity_refusal
+PASS reject after_populated
+PASS reject after_not_retired
+PASS reject running_marked_retired
+PASS reject action_barrier_claimed
+PASS reject cleanup_authority_claimed
+PASS reject other_transaction
+PASS reject other_container
+PASS reject other_init
+PASS reject zero_mount
+PASS positive synthetic assertion control; assertions=12 negatives=18

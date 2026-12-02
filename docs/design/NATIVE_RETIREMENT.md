@@ -1,6 +1,7 @@
 # Internal native retirement snapshots
 
-This component is under qualification. It adds no public command, journal event,
+At source `153258c`, this read-only component passes native Linux amd64/arm64
+qualification twice. It adds no public command, journal event,
 provider mutation, recovery or Work admission. Full release completion is BLOCKED.
 Read the [provider gates](PODMAN_V2_PROVIDER_GATES.md) and independent review080
 before joining it to any action. A snapshot does not establish a no-further-action
@@ -65,3 +66,11 @@ it never moves the actual container or a foreign process. This synthetic tree is
 not a captured container locator or a provider acceptance result. Neither fixture
 qualifies late actions, lost/error DELETE, locator publication, durable recovery,
 volume completion, VM/WSL2/PTY/network/auth/online or full-product support.
+
+Bounded independent review and its exact scope are preserved in
+[core review081](../../harness/evidence/081-independent-retirement-core-review.md)
+and [fixture review081](../../harness/evidence/081-independent-retirement-fixture-review.md).
+[First failed attempts082](../../harness/evidence/082-first-retirement-binding-failure.json)
+remain failed. [Hosted results083](../../harness/evidence/083-native-retirement-hosted.json)
+and [artifact replay084](../../harness/evidence/084-verification.md) qualify this
+component, without satisfying the remaining provider/action-barrier contracts.

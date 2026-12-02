@@ -1,0 +1,23 @@
+{
+  "head": "4d22ca946de64b7b42ff672148edb1ad97443f61",
+  "snapshot": "/workspace/scratch/anv-retirement-image-review-m2newkcp",
+  "files": {
+    "internal/guard/retirement.go": "73d2e3456e070e3f79a723e1ab760f36ff16332dffcc58a935eaae8a2f20f465",
+    "harness/podman_discovery.py": "a2315884aa2f8cf86c171327201178bcc348290b46e0eb0f20f08b2547c49da8"
+  },
+  "final_head": "153258cc4b9e4dd8d4cd156589aadfcf32e2675c",
+  "unchanged_contract_files": {
+    "internal/guard/podman_operations.go": "05b335bddb8cd154ec958ba5143ff0d1a7cab9c5d1c61cfedc54fe7002be340d",
+    "internal/guard/podman_journal_binding.go": "fa68951d55cd47264038aad4c5fb4b41bb85daaa04777c3f94d4cef1e0ec71fa",
+    "internal/guard/podman_journal_model.go": "d671ff530fb007846fb8682e770c895dffa565c3ad5f7493a7e131fdc3d3e2c9",
+    "internal/guard/guard.go": "285ba6fdceed52fc3aec8a7da1f7b3119e9c30146930a5dd2a4101ae853d2aa4"
+  },
+  "evidence_hashes": {
+    "/workspace/scratch/anv-retirement-image-review-m2newkcp/internal/guard/reviewer_retirement_image_test.go": "67533a62a8d3852be1c53c90b2a943951147c4741c43fd843ee82562170c3fd3",
+    "/workspace/scratch/anv-retirement-image-review-tests.log": "d25b55e6eea00f0b501d482113558acef198744d2bcce9a46804409412275fb1",
+    "/workspace/scratch/anv-retirement-image-harness-controls.py": "6cda270597381dfef4c8d4377caa650f8897fc92847b620d648bb95d13f5c0b7",
+    "/workspace/scratch/anv-retirement-image-harness-controls.log": "49721e1ecc9fbe055c2b768a029d7d05b195d46d47ccb6f18164163041766ea3",
+    "/workspace/scratch/anv-retirement-4d22ca9-failed-downloads.json": "6c525f9b0b34895ca5b0847bee26e36821651e7f882ecffc9f4aee34a5dcf74f",
+    "/workspace/scratch/anv-retirement-image-failed-evidence-summary.json": "4bb032727acbd54a05da56fe684b1aa498567964e685f74d14a38676825eb4ef"
+  }
+}

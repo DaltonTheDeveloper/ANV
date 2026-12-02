@@ -1,0 +1,62 @@
+[
+  {
+    "run_id": 46832527496,
+    "artifact_id": 15580652184,
+    "name": "podman-discovery-amd64",
+    "zip_sha256": "f2ac60710917b490243b6cbfe487425212dc2be4c28bb960c07d15567387a44c",
+    "source_commit": "4d22ca946de64b7b42ff672148edb1ad97443f61",
+    "report_sha256": "e2e95b4ca32f9e10f7affdfb7851970ac121fda3f15a33e77235463b27583fb0",
+    "qualification_pass": false,
+    "lifecycle_exit_codes": [
+      1
+    ],
+    "capture_failure_lines": [
+      "    podman_operations_acceptance_test.go:112: capture actual live retirement locator guard refused"
+    ]
+  },
+  {
+    "run_id": 46832527496,
+    "artifact_id": 15579878136,
+    "name": "podman-discovery-arm64",
+    "zip_sha256": "f7c645fd67d5ec6aee524477ca1b4c268ae18e8233f7019602441bc817d9c137",
+    "source_commit": "4d22ca946de64b7b42ff672148edb1ad97443f61",
+    "report_sha256": "ec9d7d9e91b02bb9e7ca5d2ca79f5414b402f2c4e57ef569dadf238177c13b1f",
+    "qualification_pass": false,
+    "lifecycle_exit_codes": [
+      1
+    ],
+    "capture_failure_lines": [
+      "    podman_operations_acceptance_test.go:112: capture actual live retirement locator guard refused"
+    ]
+  },
+  {
+    "run_id": 46832537221,
+    "artifact_id": 15580813512,
+    "name": "podman-discovery-arm64",
+    "zip_sha256": "ba127f1e5fd2dc54cf3f406b07d54660405546189fdfcd3b2e33adc90c099006",
+    "source_commit": "2263d3ad7d1222ae7826e976c3b3076479bfbe44",
+    "report_sha256": "20c1c8757d9aacf3893af4f649fbb25f762781b1e11645d0b9aab670db1b97c9",
+    "qualification_pass": false,
+    "lifecycle_exit_codes": [
+      1
+    ],
+    "capture_failure_lines": [
+      "    podman_operations_acceptance_test.go:112: capture actual live retirement locator guard refused"
+    ]
+  },
+  {
+    "run_id": 46832537221,
+    "artifact_id": 15579144913,
+    "name": "podman-discovery-amd64",
+    "zip_sha256": "86cd86d5d47fdaa8c0671d752756fd8f47a59871075e2977fb7beb8f65b6258b",
+    "source_commit": "2263d3ad7d1222ae7826e976c3b3076479bfbe44",
+    "report_sha256": "8b9a7cbe34c69cb0e2747edb2efd7ba4cd87ad8c462f0c722276f919c62b6e18",
+    "qualification_pass": false,
+    "lifecycle_exit_codes": [
+      1
+    ],
+    "capture_failure_lines": [
+      "    podman_operations_acceptance_test.go:112: capture actual live retirement locator guard refused"
+    ]
+  }
+]
