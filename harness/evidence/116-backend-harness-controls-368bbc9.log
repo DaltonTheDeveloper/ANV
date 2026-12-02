@@ -1,0 +1,68 @@
+{
+  "busy-success": {
+    "queries": 3,
+    "pump_calls": 350,
+    "elapsed": 0.701,
+    "error": null
+  },
+  "busy-timeout": {
+    "queries": 20,
+    "pump_calls": 2500,
+    "elapsed": 5.002,
+    "error": "guest resize never observed"
+  },
+  "idle-timeout": {
+    "queries": 20,
+    "pump_calls": 60,
+    "elapsed": 5.022,
+    "error": "guest resize never observed"
+  },
+  "near-deadline-success": {
+    "queries": 20,
+    "pump_calls": 2485,
+    "elapsed": 4.971,
+    "error": null
+  },
+  "late-result": {
+    "queries": 20,
+    "pump_calls": 2500,
+    "elapsed": 5.002,
+    "error": "guest resize never observed"
+  },
+  "client-zero": {
+    "accepted": true,
+    "snapshot_outcome": true
+  },
+  "client-1": {
+    "accepted": true,
+    "snapshot_outcome": false
+  },
+  "client-17": {
+    "accepted": true,
+    "snapshot_outcome": false
+  },
+  "client-125": {
+    "accepted": true,
+    "snapshot_outcome": false
+  },
+  "client-signal": {
+    "accepted": true,
+    "snapshot_outcome": false
+  },
+  "nonzero-patch": {
+    "accepted": false,
+    "snapshot_outcome": false
+  },
+  "zero-no-patch": {
+    "accepted": false,
+    "snapshot_outcome": true
+  },
+  "zero-no-status-disclosure": {
+    "accepted": false,
+    "snapshot_outcome": true
+  },
+  "projected-runtime-prefix": {
+    "present": true
+  }
+}
+exit=0

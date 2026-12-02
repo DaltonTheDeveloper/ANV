@@ -261,7 +261,18 @@ func workWithState(ctx context.Context, stateDir, id string, files map[string][]
 	if terminal != nil {
 		c.Stdin, c.Stdout = terminal.input, terminal.output
 	}
-	e = c.Run()
+	if terminal == nil {
+		e = c.Run()
+	} else {
+		e = func() error {
+			if e := c.Start(); e != nil {
+				return e
+			}
+			stop := terminal.refreshResize(c.Process)
+			defer stop()
+			return c.Wait()
+		}()
+	}
 	if terminal != nil && terminal.finish() != nil {
 		return WorkResult{}, workRefused("owner terminal restoration")
 	}

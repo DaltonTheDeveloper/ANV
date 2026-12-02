@@ -107,7 +107,7 @@ grep -q '^+func Greeting() string { return "after" }' "$workspace_tmp/project.pa
 grep -q 'return "before"' "$workspace_tmp/project/greeting.go"
 test "$(cat "$workspace_tmp/project/config.env")" = 'API_KEY=synthetic-workspace-owner-only'
 echo 'workspace-migrated-signed-projection-edit-test-patch-original-retention=true'
-python3 harness/workspace_pty.py "$workspace_tmp/anv" "$workspace_tmp/snapshot" "$digest" "$workspace_tmp/project-snapshot" "$project_digest" "$workspace_tmp/migrated-owner/owner.pub" "$image" "${ANV_PTY_EVIDENCE_DIR:-$workspace_tmp/pty-out}" "$workspace_tmp/config" "$workspace_tmp/source/greeting.go" "$workspace_tmp/project/greeting.go"
+python3 harness/workspace_pty.py "$workspace_tmp/anv" "$workspace_tmp/snapshot" "$digest" "$workspace_tmp/project-snapshot" "$project_digest" "$workspace_tmp/migrated-owner/owner.pub" "$image" "${ANV_PTY_EVIDENCE_DIR:-$workspace_tmp/pty-out}" "$workspace_tmp/config" "$workspace_tmp/source/greeting.go" "$workspace_tmp/project/greeting.go" "$workspace_tmp/runtime"
 for attack in work-link work-oversize; do
  if "$workspace_tmp/anv" work "$workspace_tmp/snapshot" "$digest" "$image" "$workspace_tmp/$attack.patch" /probe "$attack"; then
   echo "FAIL: $attack accepted" >&2;exit 1

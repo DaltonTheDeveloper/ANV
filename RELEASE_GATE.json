@@ -206,7 +206,7 @@
   "podman_publication_matrix_native_evidence": "harness/evidence/111-hosted-runs.json",
   "workspace_pty_implemented": true,
   "workspace_pty_verified": false,
-  "workspace_pty_scope": "Explicit Linux Docker owner-ended PTY sessions implemented, local native terminal/CLI checks pass; actual Docker and fresh native qualification pending. Guest exit status stays unverified. No new/deleted/binary patch, online/auth/network/dependency, Podman/native-VM/WSL2/full-product admission.",
+  "workspace_pty_scope": "Linux Docker owner-ended PTY implemented. First368bbc9 actual attempt is incomplete: two resize failures and separate nonzero-detach refusal;115 preserves exact failed/unrun evidence. Bounded owned-client resize refresh, paced5s fixture, signed runtime-state and local race/vet/build pass;116 core review finds no confirmed defect. Fresh native Docker/source-matched artifacts pending. Client0 snapshot has unverified guest status; every nonzero aborts/no patch; portable detach export unqualified. Full text/online/auth/network/dependencies/Podman/VM/WSL2/full product unsupported.",
   "workspace_pty_design": "docs/design/WORKSPACE_PTY.md",
   "workspace_pty_early_reviews": [
     "harness/evidence/113-security-pty-design.md",
@@ -214,5 +214,8 @@
     "harness/evidence/113-backend-pty-session-addendum.md"
   ],
   "workspace_pty_review": "harness/evidence/114-security-pty-review.md",
-  "workspace_pty_backend_review": "harness/evidence/114-backend-pty-review.md"
+  "workspace_pty_backend_review": "harness/evidence/114-backend-pty-review.md",
+  "workspace_pty_initial_native_evidence": "harness/evidence/115-initial-native-results.json",
+  "workspace_pty_resize_review": "harness/evidence/116-security-pty-resize-review.md",
+  "workspace_pty_resize_backend_review": "harness/evidence/116-backend-pty-resize-review.md"
 }

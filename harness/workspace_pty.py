@@ -18,7 +18,7 @@ import time
 import uuid
 
 p=argparse.ArgumentParser()
-for name in ['binary','legacy','legacy_digest','signed','signed_digest','public','image','output','config','original','project_original']:
+for name in ['binary','legacy','legacy_digest','signed','signed_digest','public','image','output','config','original','project_original','runtime_state']:
     p.add_argument(name)
 a=p.parse_args()
 output=Path(a.output);output.mkdir(mode=0o700,exist_ok=False)
@@ -42,7 +42,7 @@ def resources():
 
 def command(patch,program,project=False):
     if project:
-        return [a.binary,'project-work-pty',a.public,a.signed,a.signed_digest,a.image,str(patch),'/probe',program]
+        return [a.binary,'--runtime-state',a.runtime_state,'project-work-pty',a.public,a.signed,a.signed_digest,a.image,str(patch),'/probe',program]
     return [a.binary,'work-pty',a.legacy,a.legacy_digest,a.image,str(patch),'/probe',program]
 
 def size(fd,rows,cols): fcntl.ioctl(fd,termios.TIOCSWINSZ,struct.pack('HHHH',rows,cols,0,0))
@@ -51,6 +51,7 @@ def session(name,program='work-pty',project=False,action='edit'):
     patch=output/(name+'.patch');before_resources=resources()
     event_since=str(int(time.time())-1);guest_exec=None;container=None
     master,slave=os.openpty();size(slave,24,80);original=termios.tcgetattr(slave)
+    resize_queries=0
     def setup():
         os.setsid();fcntl.ioctl(0,termios.TIOCSCTTY,0)
     process=None;selector=selectors.DefaultSelector();data=bytearray();diagnostics=bytearray()
@@ -84,10 +85,15 @@ def session(name,program='work-pty',project=False,action='edit'):
             assert b'ANV_PTY_GUEST_STDERR' not in diagnostics,'guest stderr not merged into PTY'
             os.write(master,b'size\n');until(lambda:b'ANV_PTY_SIZE=24,80' in data)
             size(slave,40,100)
-            deadline=time.monotonic()+5
+            deadline=time.monotonic()+5;next_query=0
             while b'ANV_PTY_SIZE=40,100' not in data:
-                assert time.monotonic()<deadline,'guest resize never observed'
-                os.write(master,b'size\n');pump(.1)
+                now=time.monotonic()
+                assert now<deadline,'guest resize never observed'
+                if now>=next_query:
+                    os.write(master,b'size\n');resize_queries+=1
+                    assert resize_queries<=21,'resize query rate exceeded'
+                    next_query=now+.25
+                pump(min(.1,max(0,next_query-time.monotonic())))
             if action=='edit':
                 os.write(master,b'\x03');until(lambda:b'ANV_PTY_GUEST_INTERRUPT' in data)
                 os.write(master,b'edit\n');until(lambda:b'ANV_PTY_EDIT_TEST_DONE' in data,90)
@@ -114,7 +120,9 @@ def session(name,program='work-pty',project=False,action='edit'):
         for _ in range(4):pump(.02)
         restored=termios.tcgetattr(slave)==original
         assert restored,'full original termios not restored before fixture cleanup'
-        expected_success=program=='work-pty' and action in ['edit','detach']
+        # CLI versions differ on detach. Never convert a nonzero client status
+        # into success or infer completion from its diagnostic text.
+        expected_success=program=='work-pty' and (action=='edit' or action=='detach' and process.returncode==0)
         if expected_success:
             assert process.returncode==0 and patch.is_file(),repr(bytes(diagnostics))
             assert b'PTY session ended; patch exported for review (guest exit status unverified)' in data
@@ -136,8 +144,12 @@ def session(name,program='work-pty',project=False,action='edit'):
             assert detach_events and all(e.get('Type')=='container' and e.get('Actor',{}).get('ID')==container and type(e.get('timeNano')) is int and e['timeNano']>0 for e in detach_events)
             pauses=[e['timeNano'] for e in detach_events if e.get('Action')=='pause']
             deaths=[e['timeNano'] for e in detach_events if e.get('Action')=='exec_die' and e.get('Actor',{}).get('Attributes',{}).get('execID')==guest_exec]
-            assert pauses and len(deaths)==1 and max(pauses)<deaths[0],'detached guest did not remain live through export freeze'
+            assert len(deaths)==1,'detached execution terminal cleanup event missing'
+            if expected_success:
+                assert pauses and max(pauses)<deaths[0],'detached guest did not remain live through export freeze'
         report['cases'].append(dict(case=name,projected=project,action=action,exit_code=process.returncode,
+            runtime_state_enabled=project,session_outcome='snapshot_for_review' if expected_success else 'refused_without_patch',
+            resize_queries=resize_queries,
             original_termios_restored=restored,patch_exported=patch.exists(),exact_resource_sets_restored=True,
             detached_execution_id=guest_exec,detach_events=detach_events,
             guest_exit_status_verified=False,stdout_sha256=hashlib.sha256(data).hexdigest(),
@@ -151,6 +163,7 @@ def session(name,program='work-pty',project=False,action='edit'):
         except (OSError,termios.error) as state_error:
             terminal_fact={'original_termios_restored':False,'observation_error_type':type(state_error).__name__}
         report['failure']={'case':name,'error_type':type(error).__name__,'message':str(error),
+                           'resize_queries':resize_queries,
                            'before_fixture_repair':terminal_fact,'exit_code':process.poll() if process is not None else None,
                            'patch_exists':patch.exists(),'terminal_output':data.decode(errors='replace'),'diagnostics':diagnostics.decode(errors='replace')}
         raise
@@ -161,8 +174,17 @@ def session(name,program='work-pty',project=False,action='edit'):
             if process is not None and process.poll() is None:
                 process.send_signal(signal.SIGTERM)
                 try:process.wait(timeout=20)
-                except subprocess.TimeoutExpired:process.kill();process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    if 'failure' in report:report['failure']['fixture_forced_supervisor_kill']=True
+                    process.kill();process.wait(timeout=5)
         except (OSError,subprocess.TimeoutExpired) as error:repair_errors.append(type(error).__name__)
+        if report.get('failure',{}).get('case')==name:
+            try:
+                report['failure']['after_process_reap_before_fixture_repair']={
+                    'exit_code':process.poll() if process is not None else None,
+                    'original_termios_restored':termios.tcgetattr(slave)==original}
+            except (OSError,termios.error) as error:
+                report['failure']['after_process_reap_before_fixture_repair']={'observation_error_type':type(error).__name__}
         selector.close()
         try:termios.tcsetattr(slave,termios.TCSANOW,original) # Only AFTER assertions/failure capture.
         except (OSError,termios.error) as error:repair_errors.append(type(error).__name__)
@@ -176,6 +198,8 @@ def session(name,program='work-pty',project=False,action='edit'):
             if not already_failing:raise RuntimeError('synthetic PTY fixture cleanup failed')
 
 try:
+    report['runtime']={'image_id':a.image,'binary_sha256':hashlib.sha256(Path(a.binary).read_bytes()).hexdigest(),
+                       'docker_version':json.loads(call(dc+['version','--format={{json .}}']).stdout)}
     # Independent real event source brackets the rejected pipe. Positive volume
     # events demonstrate the observer was live; resource snapshots supplement it.
     since=str(int(time.time())-1)

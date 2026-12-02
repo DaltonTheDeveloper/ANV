@@ -124,7 +124,8 @@ status/provenance is recorded in RELEASE_GATE.json and docs/control/FINAL_REPORT
 ## PTY workspace sessions (qualification pending)
 
 The new `work-pty` and `project-work-pty` commands provide an explicit disposable
-terminal session. Implementation and local terminal tests are complete; real
+terminal session. Local terminal tests pass; the first real Docker attempt found
+resize and detach-expectation failures, now preserved in evidence 115. Corrected
 Docker/native acceptance is still pending. Do not infer full product readiness.
 The command syntax matches the stream versions:
 
@@ -137,9 +138,10 @@ output, background/foreign terminals and unqualified host paths refuse. The
 existing `--runtime-state PRIVATE_RUNTIME_STATE` prefix is supported. No unlock
 key is accepted by either work mode; the public authority verifies the snapshot.
 
-Edit selected files, run subprocesses and save before exiting. Ctrl-P/Ctrl-Q
-detaches the Docker client and ends this disposable session too. ANV restores
-host termios, freezes the workspace, validates selected output and cleans its
+Edit selected files, run subprocesses and save before exiting normally. Detach
+behavior varies by Docker version: the tested Docker 29.4.2 returns an error on
+Ctrl-P/Ctrl-Q and ANV withholds the patch. Portable detach export is unqualified.
+After client status 0, ANV restores host termios, freezes the workspace, validates selected output and cleans its
 exact resources before exporting the manual-review patch. The guest program's
 exit status remains unverified; a session-end message is not an agent-success
 receipt. Nonzero PTY client status, cancellation, restore failure, unsafe output

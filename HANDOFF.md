@@ -10,12 +10,23 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 ## Current product progress
 
 The current product increment adds explicit `work-pty` and `project-work-pty`
-terminal sessions on the existing Linux Docker workspace. The local implementation,
-native terminal ownership/restoration controls and signed CLI dispatch tests pass;
-bounded product review114 has no unresolved finding. Actual Docker resize, input,
-Ctrl-C, detach, cancellation, frozen export and cleanup acceptance is still pending.
-This new Work/CLI source changes production code, so historical eacea81 artifacts
-and its159-file operative proof do not qualify the new PTY implementation.
+terminal sessions on the existing Linux Docker workspace. Source `368bbc9` is pushed.
+All six native core/build jobs and assembly, both unit/scan jobs, contract, two
+normal backends and four publication shards pass by push job status. PTY is still
+unqualified: both architecture suites stop at resize; the separate isolation job
+passes both edit/test/patch cases then refuses a nonzero Docker detach client.
+Evidence 115 preserves exact failed reports/logs, one patch, unrun membership and
+an earlier `6de2114` pre-injection publication-prelude refusal. Never turn those
+partial attempts into successful qualification.
+
+The corrected source adds a 250 ms resize refresh to the exact owned Docker client,
+joined before terminal restore/export. The harness paces size queries at 250 ms
+inside the same 5 s limit, distinguishes client status 0 snapshot from nonzero detach
+abort, records runtime/binary identities and exercises signed PTY with runtime
+state. Local terminal/race/vet/build pass; bounded review 116 has no confirmed core
+defect. Actual corrected Docker acceptance and source-matched artifact verification
+are next. Historical eacea81 artifacts/159-file proof do not qualify changed
+production Work/CLI. No full-product gate advances.
 
 PTY mode is an owner-ended disposable session. Its typed result leaves guest exit
 status unverified; the CLI never reports detached-client return as agent success.
@@ -25,7 +36,7 @@ the Docker client is reaped and before export. Guard/restore/client/cleanup erro
 withhold the patch. Default stream behavior, isolation, projection and resource
 limits remain unchanged. Read docs/design/WORKSPACE_PTY.md and113–114 reviews.
 The next required step is the new native AMD64/ARM64 Docker acceptance workflow
-plus full regressions. Full release and all80 product gates remain BLOCKED.
+plus full regressions. Full release and all 80 product gates remain BLOCKED.
 
 At verified component source `eacea81`, the scoped local publication matrix
 passes on actual rootful Linux AMD64 and ARM64 twice. Each architecture executes

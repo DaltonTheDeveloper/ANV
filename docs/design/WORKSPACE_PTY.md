@@ -22,13 +22,18 @@ edit selected files and run subprocesses, then exit to receive the ordinary
 validated manual-review patch. New/deleted/binary paths remain unsupported in
 this increment. The UI must say so.
 
-This is an explicit owner-ended disposable SESSION. Normal exit or Docker's
-Ctrl-P/Ctrl-Q detach ends interaction; ANV then freezes, validates and cleans the
-workspace before publishing a patch. Docker client return is not a verified
+This is an explicit owner-ended disposable SESSION. A zero Docker client return
+ends interaction; ANV then freezes, validates and cleans the workspace before
+publishing a patch. Docker client return is not a verified
 guest completion receipt. The distinct WorkPTYResult has no success-looking
 guest exit code: GuestExitStatus stays nil. The CLI says guest exit status is
 unverified. Any nonzero PTY client result is an error with no patch, separate
 from the unchanged stream mode's permitted nonzero-agent review patches.
+Exit the interactive application normally to request a patch. Detach behavior
+depends on Docker CLI version: the tested Docker 29.4.2 returns nonzero on Ctrl-P/Ctrl-Q,
+which aborts without a patch. A different CLI's zero return can only request the
+same validated owner-ended snapshot, never guest completion. Portable successful
+detach export is not qualified; no diagnostic string bypasses the nonzero rule.
 
 ## Terminal ownership
 
@@ -39,7 +44,8 @@ foreground pgrp against getpgrp(), and terminal SID against getsid(0). It captur
 the full original termios. WSL kernel signatures refuse; WSL acceptance remains
 required separately. The supervisor restores through its owned reference even
 if borrowed descriptors close/reuse. It restores immediately after the Docker exec
-command has been fully reaped, including unsuccessful exit and cancellation,
+command has been fully reaped and its resize helper stopped and joined,
+including unsuccessful exit and cancellation,
 using non-draining TCSETS. An idempotent deferred
 restore covers earlier failures and ordinary panic unwind; the first error is
 sticky.
@@ -47,7 +53,8 @@ Nonblocking/asynchronous terminal OFDs refuse before allocation, so a Docker CLI
 File.Fd call cannot silently clear an owner's nonblocking status.
 Restore failure makes Work fail and suppresses its patch result. No unsupported
 device/host fallback is permitted. Hard killing every supervisor cannot promise
-terminal restoration; ordinary SIGINT/SIGTERM/context cancellation is tested.
+terminal restoration. Local helper cancellation controls pass; actual Docker PTY
+supervisor cancellation/restoration still requires the acceptance below.
 
 The existing Docker CLI handles PTY allocation, raw input and resize while its
 foreground `exec --interactive --tty` runs. Guest stdout/stderr share the guest
@@ -55,6 +62,12 @@ terminal; Docker CLI diagnostics keep their normal stderr path. Host terminal
 settings remain the responsibility of the outer supervisor, because cancellation
 may kill the Docker CLI before its own restore defer runs. No raw-mode helper,
 TTY mount, host device, socket mount or privileged container is introduced.
+An owned helper refreshes SIGWINCH to that exact successfully started client at
+250 ms, covering an early resize before the CLI registers its listener. It reads
+no terminal content and signals no raw PID, caller group or guest process. It
+stops and joins after the one Wait and before terminal restoration or export.
+The native delayed-listener test and independent lifecycle review 116 pass;
+actual Docker resize remains a separate required check.
 
 ## Isolation and output
 
@@ -87,11 +100,18 @@ rootless Docker. Unsupported host/backend paths keep their current refusal.
   labelled resource appears; guest SIGINT stays usable; external cancellation
   restores the exact host terminal, emits no patch and cleans exact resources;
   rejected link/oversized output still refuses in PTY mode. Actual detach must
-  show a still-live guest before ending, no guest-success claim, validated frozen
-  export, exact cleanup and restoration. Pipe refusal uses independent allocation
+  show a still-live guest before ending, no guest-success claim, exact cleanup
+  and restoration. Client status 0 requires validated frozen export and a later exact
+  exec-death event; nonzero requires no patch. These outcomes must be recorded
+  separately. Pipe refusal uses independent allocation
   observations with a live positive control, not only an empty resource sample.
 - Existing Docker stream/migration/trusted/isolation/recovery checks, native core
   and vulnerability checks remain required. Exact source, commands, bytes and
   independent review findings are recorded. Full product gate stays blocked.
 
-No real PTY acceptance has executed for this increment yet.
+The first real attempt `368bbc9` is incomplete/unqualified: both architecture suites
+stop at resize, while the separate isolation run completes both edit cases and
+then refuses a nonzero detach client. Evidence 115 preserves failures and unrun
+cases. The fixture now paces resize queries at 250 ms within the unchanged 5 s bound,
+records runtime/source/binary identity and post-reap failure termios, and exercises
+the runtime-state prefix on the signed session. Corrected native acceptance is pending.

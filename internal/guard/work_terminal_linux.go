@@ -6,6 +6,9 @@ import (
 	"io"
 	"os"
 	"strings"
+	"sync"
+	"syscall"
+	"time"
 
 	"golang.org/x/sys/unix"
 )
@@ -17,6 +20,29 @@ type workTerminal struct {
 	state         unix.Termios
 	finished      bool
 	err           error
+}
+
+// Streaming may start before the CLI's resize listener is installed. Refresh
+// only the exact owned child; never read input or signal a guest/caller PID.
+func (t *workTerminal) refreshResize(client *os.Process) func() {
+	stop, joined := make(chan struct{}), make(chan struct{})
+	go func() {
+		defer close(joined)
+		ticker := time.NewTicker(250 * time.Millisecond)
+		defer ticker.Stop()
+		for {
+			select {
+			case <-stop:
+				return
+			case <-ticker.C:
+				// The ordinary CLI monitor reads its current stdout geometry.
+				// Its single-slot channel coalesces these bounded refreshes.
+				_ = client.Signal(syscall.SIGWINCH)
+			}
+		}
+	}()
+	var once sync.Once
+	return func() { once.Do(func() { close(stop) }); <-joined }
 }
 
 func duplicateWorkTerminal(value any) (*os.File, error) {

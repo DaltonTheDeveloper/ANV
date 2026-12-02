@@ -4,13 +4,16 @@ package guard
 
 import (
 	"bytes"
+	"context"
 	"fmt"
 	"os"
 	"os/exec"
+	"os/signal"
 	"reflect"
 	"strings"
 	"syscall"
 	"testing"
+	"time"
 
 	"golang.org/x/sys/unix"
 )
@@ -41,6 +44,20 @@ func terminalFixture(t *testing.T) (*os.File, *os.File) {
 
 func TestWorkPTYNativeTerminalCustody(t *testing.T) {
 	if mode := os.Getenv("ANV_SYNTHETIC_TERMINAL_CHILD"); mode != "" {
+		if mode == "resize-receiver" {
+			signal.Ignore(syscall.SIGWINCH)
+			time.Sleep(600 * time.Millisecond)
+			updates := make(chan os.Signal, 1)
+			signal.Notify(updates, syscall.SIGWINCH)
+			defer signal.Stop(updates)
+			select {
+			case <-updates:
+				fmt.Fprintln(os.Stderr, "TERMINAL_DELAYED_RESIZE_SIGNAL")
+			case <-time.After(2 * time.Second):
+				t.Fatal("no refresh after delayed listener")
+			}
+			return
+		}
 		if mode == "nested" {
 			child := exec.Command(os.Args[0], "-test.run=^TestWorkPTYNativeTerminalCustody$")
 			child.Env = []string{"ANV_SYNTHETIC_TERMINAL_CHILD=regular-job"}
@@ -73,6 +90,24 @@ func TestWorkPTYNativeTerminalCustody(t *testing.T) {
 		}
 		if e != nil {
 			t.Fatal("foreground terminal admission", e)
+		}
+		if mode == "resize-refresh" {
+			ctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
+			defer cancel()
+			child := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestWorkPTYNativeTerminalCustody$")
+			child.Env = []string{"ANV_SYNTHETIC_TERMINAL_CHILD=resize-receiver"}
+			child.Stdin, child.Stdout, child.Stderr = terminal.input, terminal.output, os.Stderr
+			if child.Start() != nil {
+				t.Fatal("resize client start")
+			}
+			stop := terminal.refreshResize(child.Process)
+			err := child.Wait()
+			stop()
+			stop()
+			if err != nil || terminal.finish() != nil {
+				t.Fatal("resize client/restore", err)
+			}
+			return
 		}
 		if mode == "regular-job" {
 			sid, e := unix.Getsid(0)
@@ -110,7 +145,7 @@ func TestWorkPTYNativeTerminalCustody(t *testing.T) {
 		fmt.Fprintln(os.Stderr, "TERMINAL_EXACT_RESTORE")
 		return
 	}
-	for _, mode := range []string{"normal", "nested", "borrowed-close", "owned-close", "no-control", "other-output", "nonblocking"} {
+	for _, mode := range []string{"normal", "nested", "borrowed-close", "owned-close", "no-control", "other-output", "nonblocking", "resize-refresh"} {
 		t.Run(mode, func(t *testing.T) {
 			_, slave := terminalFixture(t)
 			var before *unix.Termios

@@ -1,5 +1,26 @@
 # Full cross-platform ANV progress
 
+Current usable-workflow increment: explicit Linux Docker PTY commands are pushed
+at `368bbc9`, with portable/core builds passing all six native targets. First actual
+PTY acceptance is incomplete: resize fails in both architecture suites, while
+the separate isolation job passes legacy/signed edit-test-patch then correctly
+refuses a nonzero detach client. Exact failed/unrun evidence 115 is preserved.
+Root implemented bounded owned-client resize refresh plus paced fixture queries;
+local race/vet/build and independent bounded review 116 pass. Fresh native Docker
+acceptance and changed-source artifacts are next. No feature or full-product
+qualification is inferred from partial results.
+
+Implemented foundations include the encrypted owner vault, signed migration and
+selected source projection, bounded offline Docker edit/test/manual-patch loop,
+native core coverage and internal Podman custody/protocol components. Remaining
+work includes full reviewed file changes, explicit dependencies/network/limited
+agents, Podman Work/recovery, native/VM/WSL2 backends, portable trusted injection,
+packages and final attack/release acceptance. All 80 full-product cells remain
+pending, goal ACTIVE, release BLOCKED. The owner deferred runner/account choices.
+Keep this branch and draft PR #2; do not merge or publish.
+
+## Earlier component history
+
 Forward provider integration is now implemented internally under qualification.
 A fresh explicit protocol marker separates it from retrospective metadata. Each
 volume/container/exec mutation gets its own durable gate; terminal exec ACK waits
