@@ -1,5 +1,9 @@
 # Full cross-platform ANV progress
 
+Staged next increment: a separate strict Podman4.9.3 metadata parser and live
+response qualification wiring are implemented; current hosted proof and bounded
+review are pending. Production still selects Linux Docker. See evidence034.
+
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
 incomplete until their entire native/backend/online requirements pass.
 

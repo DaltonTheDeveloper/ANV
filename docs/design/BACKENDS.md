@@ -13,6 +13,15 @@ Cleanup checks transaction ownership and an already known ID, then removes the
 immutable ID; an interrupted create can resolve only its exact labelled name.
 There is still no production Podman selector or backend recovery journal.
 
+The staged Podman4.9.3 pre-start metadata parser is separate from Docker. It
+checks required field presence/types, exact container/image/transaction/runtime,
+resource/namespace/capability/environment policy and exact named tmpfs mounts.
+It rejects duplicate JSON keys, additional data, excessive nesting and foreign
+or host-backed volume metadata. Historical actual amd64/arm64 captures exercise
+it in unit tests; discovery also runs it against the current job's real response.
+This parser does not attest the service configuration or effective kernel state,
+does not accept project inputs and is not a production backend selection.
+
 `anv backend-check IMAGE_SHA256` exercises the current Linux Docker workspace
 with generated public text and fixed sleep/tar operations, validates the result
 and requires cleanup. It reads no snapshot/project/original/vault/key, takes no

@@ -59,6 +59,13 @@ class CompletionIntegrity(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn('optimization', result.stderr)
 
+    def test_backend_discovery_change_invalidates_prior_proof(self):
+        # These real revisions differ in Podman discovery but not cmd/internal,
+        # existing Docker harnesses or workflows. Its policy is part of proof.
+        old = completion.source_digest('dc373ab909dcc58b2b9dbc8e22aa3aeaef9802b9')
+        new = completion.source_digest('40dbb9dc079e800565ca53bff38c1e48773798a0')
+        self.assertNotEqual(old, new)
+
 
 if __name__ == '__main__':
     unittest.main()

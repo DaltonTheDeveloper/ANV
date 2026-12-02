@@ -210,6 +210,18 @@ def main():
                 return archive.extractfile(entries[0]).read()
         a = exported('counter'); data = exported('picked.txt'); b = exported('counter')
         caps['frozen_export_via_readonly_peer'] = a == b and data == b'synthetic edited text\nsubprocess verified\n' and inspect(writer)['State']['Paused'] is True
+        # Validate this job's actual Podman schema with the future adapter's
+        # parser. This is still discovery: no production selector/setup exists.
+        capture = output / 'profile-input.json'
+        profile_input = {k: report[k] for k in ['version', 'guard_inspect', 'writer_inspect', 'reader_inspect', 'volume_inspect']}
+        profile_input['profile_expectations'] = {'label': 'org.anv.discovery', 'transaction': token,
+                                                'image': image, 'runtime': runtime_exe,
+                                                'containers': {'guard_inspect': guarded, 'writer_inspect': writer, 'reader_inspect': reader},
+                                                'volume': volume, 'mountpoint': str(temporary / 'graph/volumes' / volume / '_data')}
+        capture.write_text(json.dumps(profile_input))
+        call(['go', 'test', './internal/guard', '-run=^TestPodmanDiscoveryProfile$', '-count=1'],
+             custom_env=dict(build_env, ANV_PODMAN_DISCOVERY_CAPTURE=str(capture)))
+        caps['actual_podman_metadata_profile'] = True
     except Exception as error:
         report['error'] = str(error)
     finally:
