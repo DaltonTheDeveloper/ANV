@@ -120,5 +120,10 @@
   "podman_retained_custody_verified": true,
   "podman_retained_custody_scope": "Internal retained per-operation process/live tmpfs/parent custody; actual rootful native Linux amd64+arm64 twice at221bcde,11checks/14commands/whole-loop fixture/actual unmount/permanent refusal/exact cleanup; review070. No prestart custody,V2journal,public commonWork/Trusted/recovery/project/auth,VM/WSL2 or online admission.",
   "podman_retained_custody_review": "harness/evidence/070-independent-retained-custody-review.md",
-  "podman_retained_custody_evidence": "harness/evidence/072-retained-custody-hosted.json"
+  "podman_retained_custody_evidence": "harness/evidence/072-retained-custody-hosted.json",
+  "podman_v2_metadata_storage_implemented": true,
+  "podman_v2_metadata_storage_verified": false,
+  "podman_v2_metadata_storage_early_review": "harness/evidence/074-early-v2-storage-review.md",
+  "podman_v2_workflow_journal_integration": false,
+  "podman_v2_metadata_storage_scope": "Internal bounded private storage/model plus native service/boot binding implemented; final review and actual native CI pending. No provider journal/recovery/commonWork/CLI/source/auth authority; first-custody/VM/WSL2/online unsupported."
 }

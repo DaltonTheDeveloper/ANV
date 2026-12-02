@@ -80,6 +80,15 @@ def main():
     if system == 'linux':
         assert '--- PASS: TestNativeParentDirectoryNoFollowAndReplacement (' in native_tests, 'native Linux parent directory control did not execute'
     print('Native retained-custody model controls executed=true; actual mount/process lifetime proof is separate')
+    for test in ['TestV2JournalCanonicalStorageLifecycle', 'TestV2JournalUnknownAllocationsAndCleanupOnlyLoading',
+                 'TestV2JournalPublicationFailuresPermanentlyPoison', 'TestV2JournalCanonicalAndNativeCustodyRefusals',
+                 'TestV2JournalV1V2ConcurrentReservation', 'TestV2JournalNativeProcessDeathLease',
+                 'TestV2JournalNativeReplacementAndTailLimits', 'TestV2JournalRecordBudgetPreservesExactCleanup',
+                 'TestV2JournalSharedDirectoryCapacityRefuses', 'TestV2JournalPendingKnownCIDIsCleanupOnly']:
+        assert '--- PASS: '+test+' (' in native_tests, 'native V2 metadata control did not execute: '+test
+    if system == 'linux':
+        assert '--- PASS: TestV2JournalNativeBootEpoch (' in native_tests, 'native procfs boot epoch control did not execute'
+    print('Native V2 private metadata controls executed=true; actual provider journaling/recovery is separate')
     command(['go', 'vet', './...'])
     with tempfile.TemporaryDirectory(prefix='anv-native-clean-builds-') as build_temp:
         for index in ['a', 'b']:

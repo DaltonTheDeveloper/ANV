@@ -1,0 +1,27 @@
+{
+  "baseline": "a6851e9e1302055e8ab542f1374e993012106ee8",
+  "classification": "LOCAL_ONLY_V2_PRIVATE_METADATA",
+  "files": {
+    "harness/native_core.py": "bc517c10871659ed3da3edb3c98b97ee9853de8eadedc783e230cee9956bbc54",
+    "harness/podman_discovery.py": "ce0942938e2e3c4a1ce80af42fd415e2c9bbe7e6a382f097dffd255c87d24fbb",
+    "internal/guard/podman_journal_acceptance_test.go": "0931843a70174a2b4046619f644bb3705f3a27da8758a157bb19942526bfcd2e",
+    "internal/guard/podman_journal_binding.go": "fa68951d55cd47264038aad4c5fb4b41bb85daaa04777c3f94d4cef1e0ec71fa",
+    "internal/guard/podman_journal_binding_linux.go": "1ef5d81ce93d98a0744889bf2ffdbf9709bfe79e7cb76fc4240d57e03757add0",
+    "internal/guard/podman_journal_binding_linux_test.go": "2dc9a52e71b4156ec81635dc5e54da3cf8890dbf210bdf676e637e9b9728ab72",
+    "internal/guard/podman_journal_binding_other.go": "2746f27d844bc998edf5e28499a747b4e730b9a533bf4e75e7f89a5515f4d2d0",
+    "internal/guard/podman_journal_lifetime_test.go": "7cc408e1dcb97efa3383f1c36f4abceb5486a661a6e69f988dddb0f1962b664d",
+    "internal/guard/podman_journal_model.go": "d671ff530fb007846fb8682e770c895dffa565c3ad5f7493a7e131fdc3d3e2c9",
+    "internal/guard/podman_journal_store.go": "71d3009991fb1a6071c86dbf519359f326ad462d4026bfaed7704663b6b7d1a3",
+    "internal/guard/podman_journal_test.go": "1a55ac940b072d13f1b831a1d3bfbfb21c0eb527dd11d3bc96977c7f247bf8bc",
+    "internal/guard/podman_operations_acceptance_test.go": "57f33a168664662e103c70d7ea77727f094706407e773975f5b3ed831d7db98f"
+  },
+  "checks": {
+    "go test -race -count=1 ./... with Go1.27.4 linux/amd64": "PASS; actualprivileged fixtures skip without explicit selection",
+    "make verify": "PASS; race/vet/build and80pending contract",
+    "python3 -m unittest discover -s harness -p test_*.py": "PASS10tests",
+    "python3 -m py_compile harness/native_core.py harness/podman_discovery.py": "PASS",
+    "git diff --check": "PASS",
+    "go test -race -count=1 ./internal/guard -run ^TestV2JournalPublicationFailuresPermanentlyPoison$": "PASS after adding post-publication full-prefix revalidation fault"
+  },
+  "limits": "Synthetic ACK/absence facts model storage only. Real provider journal ordering/recovery/commonWork/first-custody/VM/online unsupported; finalreview and nativeCI pending."
+}

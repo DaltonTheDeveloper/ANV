@@ -42,6 +42,7 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 	checks := map[string]bool{}
 	observations := []kernelMeasurement{}
 	custodyFacts := map[string]any{}
+	v2Facts := map[string]bool{}
 	execObservations := []map[string]any{}
 	defer func() {
 		cleanup, stop := context.WithTimeout(context.Background(), 15*time.Second)
@@ -51,9 +52,11 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 				t.Error("exact lifecycle cleanup unresolved", e)
 			}
 		}
-		b, _ := json.Marshal(map[string]any{"classification": "AUTHENTICATED_SYNTHETIC_RETAINED_CUSTODY_ONLY", "transaction": transaction, "container": w.cid, "volume": w.volume, "checks": checks, "kernel_measurements": observations, "finite_exec": execObservations, "retained_custody": custodyFacts, "exec_unresolved": w.execBlocked, "unknown_create_retained": w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged, "workspace_admission": false})
+		b, _ := json.Marshal(map[string]any{"classification": "AUTHENTICATED_SYNTHETIC_V2_INTENT_STORAGE_ONLY", "transaction": transaction, "container": w.cid, "volume": w.volume, "checks": checks, "kernel_measurements": observations, "finite_exec": execObservations, "retained_custody": custodyFacts, "v2_intent_metadata": v2Facts, "exec_unresolved": w.execBlocked, "unknown_create_retained": w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged, "workspace_admission": false})
 		fmt.Println("ANV_PODMAN_OPERATIONS_OBSERVATION=" + string(b))
 	}()
+	v2Facts = proveV2IntentMetadata(t, ctx, a, image, transaction)
+	checks["actual_service_bound_v2_intent_storage_and_recovered_work_refusal"] = true
 	if e := w.create(ctx); e != nil {
 		// This fixture owns only generated public metadata; retain its actual
 		// shape on failure, before exact cleanup, to qualify native differences.

@@ -9,6 +9,20 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
+The current increment implements V2 private metadata storage and a fixed
+started/ACK/candidate/cleanup state model. Reopening is mechanically cleanup-only;
+unknown allocation and candidate-only prefixes cannot reach teardown or done.
+V1 and V2 share only the existing exclusive TX.lease reservation token; their
+intents remain distinct. Native root/marker/lease/self-file IDs and canonical
+predecessor hashes bind bounded records; ordinary operation budgets reserve five
+teardown slots. Publication failures poison the original writer, with best-effort
+persistent poison and explicit failed-sync/tail/ID-reuse/capacity limits.
+Local race/vet/build/harness tests and initial independent edge controls pass;
+final bounded review and actual native CI acceptance are pending. This adds no
+journaled provider mutation/recovery or public common Work/source/auth admission.
+Historical221bcde proof does not qualify this changed source. Read
+docs/design/PODMAN_V2_FORMAT.md and early review074 for exact semantics and unsupported windows.
+
 At verified source `221bcde`, retained native custody passes actual controlled
 rootful Linux amd64+arm64 Podman tests twice. Each finite exec/export holds its
 original process/live-tmpfs/parent handles through fresh gates; a failed gate

@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "retained_native_custody_verified_canonical_v2_journal_next",
+  "status": "v2_metadata_storage_implemented_review_native_pending",
   "completed": [
     "foundation",
     "strict parser",
@@ -55,7 +55,7 @@
     "ce230b8: bounded reviewed finite captured exec/frozen metadata-bound archive passes actual native rootful Linux amd64+arm64 twice,14terminal commands/9checks/edit-test/subprocess/actual alias refusals/manual patch/original retention/exact cleanup; Docker/source/six-native core-build regressions pass twice;12ZIP/native clean-build/cross-run/local bytes verified067-068. Internal only, no public Podman project/Work/Trusted/recovery;all80full cells pending.",
     "221bcde: bounded reviewed retained native process/live tmpfs/independent parent custody passes actual rootful Linux amd64+arm64 twice,11checks/14commands/whole-loop fixture and actual unmount/permanent-refusal/exact cleanup. Docker/source/six-native core/build regressions pass twice;12ZIP/native clean-build/cross-run/local bytes verified072-073. Internal per-operation only; no public Podman Work/Trusted/recovery, prestart custody or V2journal;all80full cells pending."
   ],
-  "next": "Formalize canonical V2 service/native epoch/custody/intent/started/candidate/ACK/poison state machine; implement durable journal and typed known-CID deletion reconciliation before common Work admission. First-mount custody and all nativeVM/WSL2/online/full-product requirements remain mandatory.",
+  "next": "Finish bounded V2 storage review/native core+actualservicebinding/Docker regressions; integrate durable lifecycle gate ordering and typed exact known-CID recovery before commonWork admission.",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
@@ -100,5 +100,10 @@
   "podman_retained_custody_verified": true,
   "podman_retained_custody_scope": "Internal per-operation retained process/live-data/parent custody and actual fixture whole-loop held session at221bcde, rootful native Linux amd64+arm64 twice;11checks/14commands/actual unmount and permanent refusal/exact cleanup, bounded review070. No prestart/firstmount/V2/common publicWork/VM/online authority.",
   "podman_retained_custody_review": "harness/evidence/070-independent-retained-custody-review.md",
-  "podman_retained_custody_evidence": "harness/evidence/072-retained-custody-hosted.json"
+  "podman_retained_custody_evidence": "harness/evidence/072-retained-custody-hosted.json",
+  "podman_v2_metadata_storage_implemented": true,
+  "podman_v2_metadata_storage_verified": false,
+  "podman_v2_metadata_storage_early_review": "harness/evidence/074-early-v2-storage-review.md",
+  "podman_v2_workflow_journal_integration": false,
+  "podman_v2_metadata_storage_scope": "Internal bounded private storage/model plus native service/boot binding implemented; final review and actual native CI pending. No provider journal/recovery/commonWork/CLI/source/auth authority; first-custody/VM/WSL2/online unsupported."
 }

@@ -1,7 +1,8 @@
 # Proposed Podman V2 recovery and Work admission
 
-V2 is unimplemented. Early independent design review069 identifies prerequisites
-for the next phase; it approves no runtime admission. The verified finite exec
+V2 metadata storage/model/binding are implemented with review/native acceptance
+pending; provider operation journaling, recovery and common Work are unimplemented.
+Early independent design review069 approves no runtime admission. The verified finite exec
 and frozen archive component at ce230b8 remains internal. Public Work/Trusted/
 recovery still select Docker and all80 full-product cells remain pending.
 
@@ -11,6 +12,10 @@ See [retained custody](RETAINED_CUSTODY.md). They do not supply persistent journ
 authority, first-mount custody or a complete common Work loop. The requirements
 below remain the integration contract; completed helper proof must not be silently
 expanded to those missing scopes.
+
+The concrete storage contract and capacity/failure limits are in
+[PODMAN_V2_FORMAT.md](PODMAN_V2_FORMAT.md); early storage review074 is separate
+from final implementation/native proof.
 
 Read [the complete early review](../../harness/evidence/069-early-v2-journal-review.md)
 and its [exact reviewed proposal](../../harness/evidence/069-reviewed-v2-proposal.md)
