@@ -56,20 +56,12 @@ func (w *podmanLifecycle) frozenFile(ctx context.Context, relative string, expec
 		return nil, Err
 	}
 	workspace := kernelWorkspace{Name: w.volume, Label: "org.anv.run", Transaction: w.transaction}
-	before, e := w.api.kernelCheck(ctx, w.cid, workspace, expected, true)
+	_, session, e := w.api.holdKernel(ctx, w.cid, workspace, expected, true)
 	if e != nil {
 		return nil, e
 	}
-	root, e := openKernelVolume(w.api.provision, w.volume)
-	if e != nil {
-		return nil, e
-	}
-	defer root.Close()
-	_, lifetime, e := measureKernel(before.Identity.PID, w.cid, root, &before.Identity, true)
-	if e != nil {
-		return nil, e
-	}
-	defer lifetime.close()
+	defer session.close()
+	root := session.data
 	candidate, identity, e := nativeFrozenCandidate(root, relative)
 	if e != nil {
 		return nil, workRefused("frozen selected path metadata")
@@ -86,13 +78,13 @@ func (w *podmanLifecycle) frozenFile(ctx context.Context, relative string, expec
 	if e != nil || int64(len(content)) != identity.Size {
 		return nil, Err
 	}
-	if nativeFrozenCurrent(root, relative, candidate, identity) != nil || kernelVolumeCurrent(w.api.provision, w.volume, root) != nil || lifetime.current(before.Identity) != nil {
+	if nativeFrozenCurrent(root, relative, candidate, identity) != nil || session.held(ctx) != nil {
 		return nil, Err
 	}
-	if _, e := w.api.kernelCheck(ctx, w.cid, workspace, &before.Identity, true); e != nil {
+	if _, e := session.check(ctx, true); e != nil {
 		return nil, e
 	}
-	if lifetime.current(before.Identity) != nil || w.api.current(ctx) != nil || kernelNamespaceMapping(w.api.peer.PID) != nil {
+	if session.held(ctx) != nil {
 		return nil, Err
 	}
 	return content, nil

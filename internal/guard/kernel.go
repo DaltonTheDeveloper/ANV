@@ -428,60 +428,88 @@ func podmanLivePID(b []byte, id string, paused bool) (int, error) {
 // the exact owned immutable CID and have validated the pre-start policy; the
 // check neither admits a workspace nor executes anything in the container.
 func (a *podmanAPI) kernelCheck(ctx context.Context, id string, workspace kernelWorkspace, expected *kernelIdentity, paused bool) (kernelMeasurement, error) {
+	measurement, session, e := a.holdKernel(ctx, id, workspace, expected, paused)
+	if e != nil {
+		return kernelMeasurement{}, e
+	}
+	defer session.close()
+	return measurement, nil
+}
+
+func (a *podmanAPI) holdKernel(ctx context.Context, id string, workspace kernelWorkspace, expected *kernelIdentity, paused bool) (kernelMeasurement, *kernelSession, error) {
 	if !workspace.valid() {
-		return kernelMeasurement{}, Err
+		return kernelMeasurement{}, nil, Err
 	}
 	if a.current(ctx) != nil || kernelNamespaceMapping(a.peer.PID) != nil {
-		return kernelMeasurement{}, workRefused("native observer/service namespace mapping")
+		return kernelMeasurement{}, nil, workRefused("native observer/service namespace mapping")
 	}
 	b, e := a.readContainer(ctx, id)
 	if e != nil {
-		return kernelMeasurement{}, Err
+		return kernelMeasurement{}, nil, Err
 	}
 	pid, e := podmanLivePID(b, id, paused)
 	if e != nil {
-		return kernelMeasurement{}, workRefused("live container identity/state")
+		return kernelMeasurement{}, nil, workRefused("live container identity/state")
 	}
 	mountpoint := a.provision.path + "/graph/volumes/" + workspace.Name + "/_data"
 	parsed, _ := podmanJSON(b)
 	c := podmanObject(parsed)
 	p := podmanProfile{volume: workspace.Name, mountpoint: mountpoint, transaction: workspace.Transaction, label: workspace.Label}
 	if !podmanFields(podmanObject(podmanObject(c["Config"])["Labels"]), map[string]any{workspace.Label: workspace.Transaction}) || validatePodmanMounts(c, podmanObject(c["HostConfig"]), p) != nil {
-		return kernelMeasurement{}, workRefused("live memory mount ownership")
+		return kernelMeasurement{}, nil, workRefused("live memory mount ownership")
 	}
 	volume, e := a.readVolume(ctx, workspace.Name)
 	if e != nil || validatePodmanVolume(append(append([]byte{'['}, volume...), ']'), workspace.Name, workspace.Label, workspace.Transaction, mountpoint) != nil {
-		return kernelMeasurement{}, workRefused("live memory volume ownership")
+		return kernelMeasurement{}, nil, workRefused("live memory volume ownership")
 	}
 	f, e := openKernelVolume(a.provision, workspace.Name)
 	if e != nil {
-		return kernelMeasurement{}, workRefused("native memory volume metadata")
+		return kernelMeasurement{}, nil, workRefused("native memory volume metadata")
 	}
-	defer f.Close()
+	keep := false
+	defer func() {
+		if !keep {
+			f.Close()
+		}
+	}()
 	measurement, lifetime, e := measureKernel(pid, id, f, expected, paused)
 	if e != nil {
-		return kernelMeasurement{}, e
+		return kernelMeasurement{}, nil, e
 	}
-	defer lifetime.close()
+	defer func() {
+		if !keep {
+			lifetime.close()
+		}
+	}()
 	b, e = a.readContainer(ctx, id)
 	if e != nil {
-		return kernelMeasurement{}, Err
+		return kernelMeasurement{}, nil, Err
 	}
 	end, e := podmanLivePID(b, id, paused)
 	if e != nil || end != pid {
-		return kernelMeasurement{}, workRefused("changed live container identity/state")
+		return kernelMeasurement{}, nil, workRefused("changed live container identity/state")
 	}
 	parsed, _ = podmanJSON(b)
 	c = podmanObject(parsed)
 	if !podmanFields(podmanObject(podmanObject(c["Config"])["Labels"]), map[string]any{workspace.Label: workspace.Transaction}) || validatePodmanMounts(c, podmanObject(c["HostConfig"]), p) != nil {
-		return kernelMeasurement{}, workRefused("changed live memory mount ownership")
+		return kernelMeasurement{}, nil, workRefused("changed live memory mount ownership")
 	}
 	volume, e = a.readVolume(ctx, workspace.Name)
 	if e != nil || validatePodmanVolume(append(append([]byte{'['}, volume...), ']'), workspace.Name, workspace.Label, workspace.Transaction, mountpoint) != nil || kernelVolumeCurrent(a.provision, workspace.Name, f) != nil {
-		return kernelMeasurement{}, workRefused("changed live memory volume ownership")
+		return kernelMeasurement{}, nil, workRefused("changed live memory volume ownership")
 	}
 	if lifetime.current(measurement.Identity) != nil || a.current(ctx) != nil || kernelNamespaceMapping(a.peer.PID) != nil {
-		return kernelMeasurement{}, workRefused("changed native process/service identity")
+		return kernelMeasurement{}, nil, workRefused("changed native process/service identity")
 	}
-	return measurement, nil
+	parent, e := captureVolumeParent(a.provision, workspace.Name)
+	if e != nil {
+		return kernelMeasurement{}, nil, workRefused("native volume parent custody")
+	}
+	session := &kernelSession{api: a, service: a.identity, id: id, workspace: workspace, identity: measurement.Identity, data: f, lifetime: lifetime, parent: parent}
+	keep = true // Ownership passes to session, including failure closure.
+	if session.held(ctx) != nil {
+		session.close()
+		return kernelMeasurement{}, nil, Err
+	}
+	return measurement, session, nil
 }

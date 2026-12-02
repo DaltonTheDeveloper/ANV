@@ -366,6 +366,33 @@ func (w *podmanLifecycle) remove(ctx context.Context) error {
 	if w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged {
 		return errPodmanMutationUnknown
 	}
+	if e := w.removeContainer(ctx); e != nil {
+		return e
+	}
+
+	if w.volumeAcknowledged {
+		if w.checkVolume(ctx) != nil {
+			return Err
+		}
+		if _, _, e := w.api.operation(ctx, podmanVolumeRemove, w.volume, nil); e != nil {
+			return e
+		}
+		status, _, e := w.api.operation(ctx, podmanVolumeExists, w.volume, nil)
+		if e != nil || status != 404 {
+			return Err
+		}
+		w.volumeAcknowledged = false
+		w.volumeAttempted = false
+	}
+	return nil
+}
+
+// In-process acknowledged-resource teardown only; not V2 recovery. Unknown
+// allocation retains its barrier, and an already-absent CID still refuses.
+func (w *podmanLifecycle) removeContainer(ctx context.Context) error {
+	if w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged {
+		return errPodmanMutationUnknown
+	}
 	if w.containerAcknowledged {
 		if w.owned(ctx) != nil {
 			return Err
@@ -385,20 +412,6 @@ func (w *podmanLifecycle) remove(ctx context.Context) error {
 		}
 		w.containerAcknowledged = false
 		w.containerAttempted = false
-	}
-	if w.volumeAcknowledged {
-		if w.checkVolume(ctx) != nil {
-			return Err
-		}
-		if _, _, e := w.api.operation(ctx, podmanVolumeRemove, w.volume, nil); e != nil {
-			return e
-		}
-		status, _, e := w.api.operation(ctx, podmanVolumeExists, w.volume, nil)
-		if e != nil || status != 404 {
-			return Err
-		}
-		w.volumeAcknowledged = false
-		w.volumeAttempted = false
 	}
 	return nil
 }

@@ -210,9 +210,14 @@ func kernelVolumeDevice(f *os.File) (string, error) {
 type linuxKernelLifetime struct {
 	pidfd        int
 	proc, cgroup *os.Root
+	closed       bool
 }
 
 func (l *linuxKernelLifetime) close() {
+	if l == nil || l.closed {
+		return
+	}
+	l.closed = true
 	if l.cgroup != nil {
 		l.cgroup.Close()
 	}
@@ -222,7 +227,7 @@ func (l *linuxKernelLifetime) close() {
 	unix.Close(l.pidfd)
 }
 func (l *linuxKernelLifetime) current(identity kernelIdentity) error {
-	if !pidfdLive(l.pidfd) || l.proc == nil || l.cgroup == nil {
+	if l == nil || l.closed || !pidfdLive(l.pidfd) || l.proc == nil || l.cgroup == nil {
 		return Err
 	}
 	birth, e := kernelBirth(l.proc, identity.PID)

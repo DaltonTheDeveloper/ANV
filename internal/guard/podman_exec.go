@@ -287,10 +287,11 @@ func (w *podmanLifecycle) execFinite(ctx context.Context, argv []string, input [
 		return result, Err
 	}
 	workspace := kernelWorkspace{Name: w.volume, Label: "org.anv.run", Transaction: w.transaction}
-	measurement, e := w.api.kernelCheck(ctx, w.cid, workspace, nil, false)
+	_, session, e := w.api.holdKernel(ctx, w.cid, workspace, nil, false)
 	if e != nil {
 		return result, e
 	}
+	defer session.close()
 	stdin := len(input) > 0
 	spec := podmanExecSpec{AttachStdin: stdin, AttachStdout: true, AttachStderr: true, DetachKeys: execDetachKeys, Cmd: append([]string{}, argv...), Env: []string{}, User: "65534:65534", WorkingDir: "/work"}
 	encoded, encodeErr := json.Marshal(spec)
@@ -342,7 +343,7 @@ func (w *podmanLifecycle) execFinite(ctx context.Context, argv []string, input [
 	if w.owned(ctx) != nil {
 		return result, Err
 	}
-	if _, e = w.api.kernelCheck(ctx, w.cid, workspace, &measurement.Identity, false); e != nil {
+	if _, e = session.check(ctx, false); e != nil {
 		return result, e
 	}
 	w.execBlocked = false

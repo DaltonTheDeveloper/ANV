@@ -28,7 +28,7 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 	if profile == "" || !imageID.MatchString(image) || !podmanTransaction("org.anv.run", transaction) {
 		t.Fatal("incomplete actual lifecycle fixture")
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 180*time.Second)
 	defer cancel()
 	a, e := newPodmanAPI(ctx, profile)
 	if e != nil {
@@ -41,6 +41,7 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 	}
 	checks := map[string]bool{}
 	observations := []kernelMeasurement{}
+	custodyFacts := map[string]any{}
 	execObservations := []map[string]any{}
 	defer func() {
 		cleanup, stop := context.WithTimeout(context.Background(), 15*time.Second)
@@ -50,7 +51,7 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 				t.Error("exact lifecycle cleanup unresolved", e)
 			}
 		}
-		b, _ := json.Marshal(map[string]any{"classification": "AUTHENTICATED_SYNTHETIC_FINITE_EXEC_ARCHIVE_ONLY", "transaction": transaction, "container": w.cid, "volume": w.volume, "checks": checks, "kernel_measurements": observations, "finite_exec": execObservations, "exec_unresolved": w.execBlocked, "unknown_create_retained": w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged, "workspace_admission": false})
+		b, _ := json.Marshal(map[string]any{"classification": "AUTHENTICATED_SYNTHETIC_RETAINED_CUSTODY_ONLY", "transaction": transaction, "container": w.cid, "volume": w.volume, "checks": checks, "kernel_measurements": observations, "finite_exec": execObservations, "retained_custody": custodyFacts, "exec_unresolved": w.execBlocked, "unknown_create_retained": w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged, "workspace_admission": false})
 		fmt.Println("ANV_PODMAN_OPERATIONS_OBSERVATION=" + string(b))
 	}()
 	if e := w.create(ctx); e != nil {
@@ -77,9 +78,16 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 	}
 	workspace := kernelWorkspace{Name: w.volume, Label: "org.anv.run", Transaction: transaction}
 	var identity *kernelIdentity
+	var retained *kernelSession
 	measure := func(frozen bool) {
 		t.Helper()
-		m, e := a.kernelCheck(ctx, w.cid, workspace, identity, frozen)
+		var m kernelMeasurement
+		var e error
+		if retained == nil {
+			m, e = a.kernelCheck(ctx, w.cid, workspace, identity, frozen)
+		} else {
+			m, e = retained.check(ctx, frozen)
+		}
 		if e != nil {
 			t.Fatal("direct lifecycle native measurement", e)
 		}
@@ -90,6 +98,21 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 		}
 	}
 	measure(false)
+	_, retained, e = a.holdKernel(ctx, w.cid, workspace, identity, false)
+	if e != nil {
+		t.Fatal("retained session", e)
+	}
+	defer retained.close()
+	parent, e := captureVolumeParent(a.provision, w.volume)
+	if e != nil {
+		t.Fatal("parent capture", e)
+	}
+	defer parent.close()
+	liveData, e := retained.data.Stat()
+	if e != nil {
+		t.Fatal(e)
+	}
+	custodyFacts["parent_identity"] = parent.identity()
 	run := func(argv []string, input []byte, want int, refused bool) podmanExecResult {
 		t.Helper()
 		result, e := w.execFinite(ctx, argv, input)
@@ -172,6 +195,26 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 		t.Fatal("actual direct pause", e)
 	}
 	measure(true)
+	// Only generated fixture metadata is changed. Test a separate session so
+	// permanent refusal cannot be mistaken for restored admission authority.
+	_, fault, e := a.holdKernel(ctx, w.cid, workspace, identity, true)
+	if e != nil {
+		t.Fatal(e)
+	}
+	parentPath := filepath.Dir(w.mountpoint)
+	if os.Chmod(parentPath, 0755) != nil {
+		t.Fatal("parent mode control")
+	}
+	refused := fault.held(ctx) != nil
+	if os.Chmod(parentPath, 0700) != nil {
+		t.Fatal("restore fixture parent")
+	}
+	stillRefused := fault.held(ctx) != nil
+	fault.close()
+	if !refused || !stillRefused || parent.current(a.provision, w.volume) != nil {
+		t.Fatal("parent mode or permanent session refusal")
+	}
+	custodyFacts["changed_parent_mode_refused_permanently"] = true
 	content, e := w.frozenFile(ctx, "exec-picked.txt", identity)
 	if e != nil {
 		t.Fatal("actual frozen archive", e)
@@ -203,8 +246,8 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 		t.Fatal("actual system patch application")
 	}
 	applied, _ := os.ReadFile(filepath.Join(apply, "exec-picked.txt"))
-	retained, _ := os.ReadFile(filepath.Join(source, "exec-picked.txt"))
-	if !bytes.Equal(applied, content) || !bytes.Equal(retained, original) {
+	retainedOriginal, _ := os.ReadFile(filepath.Join(source, "exec-picked.txt"))
+	if !bytes.Equal(applied, content) || !bytes.Equal(retainedOriginal, original) {
 		t.Fatal("manual patch/original retention")
 	}
 	if _, e := stage.Load(snapshot, digest); e != nil {
@@ -219,12 +262,41 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 		t.Fatal("actual direct final pause", e)
 	}
 	measure(true)
+	checks["retained_kernel_session_through_exec_and_frozen_export"] = true
 	checks["actual_authenticated_transitions_same_native_process"] = true
 	if e := w.transition(ctx, podmanContainerUnpause); e != nil {
 		t.Fatal("actual direct cleanup unpause", e)
 	}
+	// Release live mount/process handles before daemon unmount. Parent metadata
+	// custody has its own lifetime and remains held through exact teardown.
+	retained.close()
+	if retained.held(ctx) == nil {
+		t.Fatal("closed session reused")
+	}
+	custodyFacts["closed_session_refused"] = true
+	if e := w.removeContainer(ctx); e != nil {
+		t.Fatal("container-only teardown", e)
+	}
+	if parent.current(a.provision, w.volume) != nil {
+		t.Fatal("parent changed across actual unmount")
+	}
+	stoppedData, e := os.Stat(w.mountpoint)
+	if e != nil || os.SameFile(liveData, stoppedData) {
+		t.Fatal("actual live tmpfs identity did not retire", e)
+	}
+	if f, e := openKernelVolume(a.provision, w.volume); e == nil {
+		f.Close()
+		t.Fatal("unmounted data accepted as live tmpfs")
+	}
+	custodyFacts["parent_identity_after_unmount"] = parent.identity()
+	custodyFacts["live_data_identity_changed_after_unmount"] = true
 	if e := w.remove(ctx); e != nil {
 		t.Fatal("actual direct exact removal/absence", e)
 	}
+	if parent.current(a.provision, w.volume) == nil {
+		t.Fatal("removed native parent accepted")
+	}
+	custodyFacts["removed_parent_refused"] = true
+	checks["native_parent_custody_survives_unmount_and_refuses_changes"] = true
 	checks["exact_container_then_volume_removal_and_absence"] = true
 }

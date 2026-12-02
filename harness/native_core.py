@@ -76,6 +76,10 @@ def main():
     if system == 'linux':
         assert '--- PASS: TestFrozenNativePathMetadataAndAliasRefusals (' in native_tests, 'native Linux path control did not execute'
     print('Native finite-exec/archive protocol controls executed=true; actual privileged backend acceptance is separate')
+    assert '--- PASS: TestRetainedCustodyPoliciesAndClosedSession (' in native_tests, 'native retained-custody role/session control did not execute'
+    if system == 'linux':
+        assert '--- PASS: TestNativeParentDirectoryNoFollowAndReplacement (' in native_tests, 'native Linux parent directory control did not execute'
+    print('Native retained-custody model controls executed=true; actual mount/process lifetime proof is separate')
     command(['go', 'vet', './...'])
     with tempfile.TemporaryDirectory(prefix='anv-native-clean-builds-') as build_temp:
         for index in ['a', 'b']:

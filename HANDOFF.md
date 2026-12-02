@@ -9,6 +9,18 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
+The current increment implements internal retained process/live-tmpfs/parent
+custody. Each finite exec/export holds its original handles through fresh gate
+checks; failure permanently closes that session. Separate native parent custody
+pins profile/graph/volumes/parent identities without opening _data, for validation
+after the live mount is released. Capture before the first strict live proof is
+still unsupported. The synthetic fixture now retains one original session across
+commands and frozen export, then closes live handles before exact teardown and
+requires stable parent identity across actual unmount. Local race/vet/build and
+harness checks pass; bounded review and actual native acceptance are pending.
+Historical ce230b8 proof does not qualify changed source. No V2 journal, recovery
+resumption or public Podman Work/project/auth authority is added.
+
 At verified source `ce230b8`, internal finite command execution and frozen
 selected-file archive transport pass actual controlled rootful Podman4.9.3 tests
 twice on native Linux amd64 and arm64. All14 commands have bound terminal results,

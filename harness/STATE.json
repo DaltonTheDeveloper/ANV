@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "finite_exec_archive_verified_common_work_v2_journal_next",
+  "status": "retained_native_custody_implemented_review_acceptance_pending",
   "completed": [
     "foundation",
     "strict parser",
@@ -54,7 +54,7 @@
     "b28f95a: reviewed internal authenticated source-free Libpod resource lifecycle passes actual rootful Linux amd64+arm64 creation/ownership/transitions/exact cleanup and five same-process kernel snapshots twice; managed/unmanaged/service lifecycle, Docker/source and six-native core/build regressions pass twice;10ZIP/native bytes verified in061-062. Podman project/Work/Trusted/recovery remains disabled; all80full cells pending.",
     "ce230b8: bounded reviewed finite captured exec/frozen metadata-bound archive passes actual native rootful Linux amd64+arm64 twice,14terminal commands/9checks/edit-test/subprocess/actual alias refusals/manual patch/original retention/exact cleanup; Docker/source/six-native core-build regressions pass twice;12ZIP/native clean-build/cross-run/local bytes verified067-068. Internal only, no public Podman project/Work/Trusted/recovery;all80full cells pending."
   ],
-  "next": "Common Work admission retaining native process/volume custody through intake/export, separate V2 journal and typed exact known-CID deletion reconciliation; unknown late creates remain unresolved. Then mandatory native VM/WSL2/portable injection/PTY/full text/dependencies/network/real agents/packages/final review.",
+  "next": "Finish bounded retained-custody review and actual native mount-cycle/Docker/six-native regressions, then canonical V2 journal and exact known-CID recovery/commonWork admission.",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
@@ -95,5 +95,7 @@
   "finite_exec_archive_review": "harness/evidence/065-independent-finite-exec-archive-review.md",
   "finite_exec_archive_evidence": "harness/evidence/067-finite-exec-hosted.json",
   "podman_v2_journal_early_review": "harness/evidence/069-early-v2-journal-review.md",
-  "podman_v2_journal_implemented": false
+  "podman_v2_journal_implemented": false,
+  "podman_retained_custody_verified": false,
+  "podman_retained_custody_scope": "Internal retained per-operation kernel/live tmpfs plus separate parent metadata handles implemented; review and actual native mount-cycle acceptance pending. First-mount custody, V2journal/common Work/public admission/VM unsupported."
 }
