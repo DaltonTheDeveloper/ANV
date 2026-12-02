@@ -95,9 +95,12 @@ func (w *podmanLifecycle) captureRetirement(ctx context.Context, s *kernelSessio
 	if _, e := s.check(ctx, paused); e != nil {
 		return retirementLocator{}, Err
 	}
-	b, e := makeV2Binding(ctx, w.api, w.image, w.transaction)
+	// Lifecycle/API inspection uses Podman's bare digest; the persisted binding
+	// deliberately requires the canonical immutable image ID with its prefix.
+	image := "sha256:" + w.image
+	b, e := makeV2Binding(ctx, w.api, image, w.transaction)
 	if e != nil {
-		return retirementLocator{}, Err
+		return retirementLocator{}, workRefused("retirement live service/image binding")
 	}
 	l, e := captureNativeRetirement(b, w.cid, s.identity, s.lifetime)
 	if e != nil {
@@ -106,7 +109,7 @@ func (w *podmanLifecycle) captureRetirement(ctx context.Context, s *kernelSessio
 	if !l.valid() || s.held(ctx) != nil || w.owned(ctx) != nil {
 		return retirementLocator{}, Err
 	}
-	end, e := makeV2Binding(ctx, w.api, w.image, w.transaction)
+	end, e := makeV2Binding(ctx, w.api, image, w.transaction)
 	if e != nil || end != b {
 		return retirementLocator{}, Err
 	}

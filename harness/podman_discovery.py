@@ -296,6 +296,7 @@ os.close(procfd);os.close(pidfd)
             assert retirement['locator']['container_id'] == operation['container']
             assert retirement['locator']['init'] == operation['kernel_measurements'][0]['identity']
             assert retirement['locator']['binding']['transaction'] == token
+            assert retirement['locator']['binding']['image'] == 'sha256:'+image
             assert retirement['locator']['cgroup_mount_id'] > 0
             assert retirement['running'] == {'init_retired': False, 'domain': 'populated', 'retired_snapshot': False}
             assert retirement['after_normal_acknowledged_delete']['init_retired'] is True

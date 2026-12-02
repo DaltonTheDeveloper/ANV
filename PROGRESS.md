@@ -8,6 +8,13 @@ native backend and six-platform qualification are pending. No provider mutation,
 durable locator/start-ACK change, action barrier, recovery or public Work is added.
 See docs/design/NATIVE_RETIREMENT.md. All80 full-product cells remain pending.
 
+First native retirement attempt4d22ca9 failed closed on both Linux architectures
+and both push/PR runs before native capture. Lifecycle stores the bare image digest,
+whereas the strict V2 binding requires `sha256:`. The caller now converts that format
+at both brackets; the validator is unchanged and the harness requires actual image
+equality. Evidence082 preserves the4failed ZIP digests/test outputs and the generic
+message's diagnostic limit. The corrected source still requires fresh native proof.
+
 Early provider recovery review080 is now recorded with35 exact source hashes.
 Cached4.9.3 code can remove a DB entry despite cleanup errors and uses lazy volume
 unmount; missing-container DELETE can fall back to external storage removal.
