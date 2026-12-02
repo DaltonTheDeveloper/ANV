@@ -60,7 +60,11 @@ claims and preserved report equality. A private local Git view pins archive
 comparison to5a7e45e. The exact raw PR commit object is preserved as bytes; its
 SHA-256, Git commit OID and tree are verified, so GitHub's temporary PR merge ref
 is not required for offline replay. The narrow -text attribute preserves those
-bytes on Windows. Output: [092-artifact-replay.log](092-artifact-replay.log).
+bytes on Windows. Output: [092-artifact-replay.log](092-artifact-replay.log). A fresh single-branch
+clone with no PR merge commit object or alternate object store also passes the
+full replay after documentation checkpointdd69a79; exact scope/output are in
+[092-fresh-clone-verification.json](092-fresh-clone-verification.json) and
+[092-fresh-clone-replay.log](092-fresh-clone-replay.log).
 
 Review089 covers early API design/native-stop source qualification. Review090
 independently reproduced the initial empty-trace evidence gap and verified its
