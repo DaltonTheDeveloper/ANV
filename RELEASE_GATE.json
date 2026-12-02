@@ -151,5 +151,14 @@
   "podman_api_observations_early_review": "harness/evidence/089-early-api-observation-review.md",
   "podman_api_observations_scope": "Internal API-policy snapshots only at5a7e45e: six native suites twice,3355case unchanged-create differential each; actual rootful Linux amd64+arm64 twice/all18checks/17APIphases, fixed wire/strict raw inspect/safe absence/mixed and wrong-label refusals. Review089/090;12ZIP/native bytes/replay092. No native generation/custody, provider order/journal, action barrier, recovery, publicWork or cleanup authority. VM/WSL2/online/full product pending.",
   "podman_api_observations_review": "harness/evidence/090-independent-api-observation-review.md",
-  "podman_api_observations_evidence": "harness/evidence/091-api-observation-hosted.json"
+  "podman_api_observations_evidence": "harness/evidence/091-api-observation-hosted.json",
+  "podman_v2_provider_protocol_model_implemented": true,
+  "podman_v2_provider_protocol_model_verified": false,
+  "podman_v2_provider_mutation_early_review": "harness/evidence/093-early-provider-mutation-gates-review.md",
+  "podman_v2_provider_protocol_scope": "Under implementation/qualification: explicit fresh provider marker and split exec metadata, legacy byte compatibility,4record reservation, provider cleanup/completion refusal. No actual provider journal integration, action barrier, recovery or Work authority.",
+  "podman_v2_forward_provider_implemented": true,
+  "podman_v2_forward_provider_verified": false,
+  "podman_v2_forward_provider_scope": "Internal forward-only controller underqualification: freshprotocol, separatedallocation/execgates, originalretainedsession, immutablemode/nolegacyfallback, noresult/exportafterfailure. Localmodel/guardtests pass; sixnative/currentactualproducer-order/crash/lostreply/faultfixtures pending. No delete/completion/barrier/recovery/publicWork authority.",
+  "podman_v2_forward_provider_review": "harness/evidence/095-independent-forward-controller-review.md",
+  "podman_v2_provider_protocol_model_review": "harness/evidence/094-independent-provider-model-review.md"
 }

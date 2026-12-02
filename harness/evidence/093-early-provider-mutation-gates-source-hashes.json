@@ -1,0 +1,27 @@
+{
+  "baseline": "52848bc60d9970a1ada3f6286710c9822b73c557",
+  "repository_git_blobs": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "docs/design/PODMAN_V2_PROVIDER_GATES.md": "a0aff9e411fc72b49b256bec459b803f551afb9003d4f4a7bd12db0b43150d6d",
+    "docs/design/PODMAN_V2_JOURNAL.md": "bfc71195937adf1134613875543188d16a4e722c2f733250472518506d165631",
+    "docs/design/PODMAN_V2_FORMAT.md": "6e77de6d4a37b35efbb40d4a2e307bf51409ce53a9202ad579c0e3d6de2c70ac",
+    "harness/evidence/080-early-v2-provider-recovery-review.md": "4fad65b68911e4faa42a02c3ac75223669b7d3e16e29ad69e5564b09b9fba483",
+    "internal/guard/podman_journal_model.go": "75ed36eff36653fb383183ff681492cfc3d7392270f70385973a249db6c5f477",
+    "internal/guard/podman_journal_store.go": "8e7105e0991fb8c54d3f4b64c7f9e8683f7bb8d19ab9bc1a504cff30ce50ce54",
+    "internal/guard/podman_journal_binding.go": "fa68951d55cd47264038aad4c5fb4b41bb85daaa04777c3f94d4cef1e0ec71fa",
+    "internal/guard/podman_operations.go": "8fcf387a45907f94c31942139050ab2e671233203d90cbeaed461d6c3c5c4d95",
+    "internal/guard/podman_exec.go": "029d36fc3832607c80a870eb34de5d04f3f40fd2244bcec209a1a5f4d1ed0800",
+    "internal/guard/podman_archive.go": "a171711e29c69ab638823fb96acc91a925a33e1d880e750e0c6e25f909139084",
+    "internal/guard/podman_observation.go": "43258d5be929df651a399ae1b174acb76820669bbcb12bcd5412d0e302e24e83",
+    "internal/guard/kernel.go": "aae3a97ae1bdfb93575c510f179dd7113dc8cdb217acc7f8a8c1d44a5a4533c1",
+    "internal/guard/kernel_session.go": "72f20efc3620cce80530d7f8ce4304c2e747c90489e580dfaa0f7018a40cf0a5",
+    "internal/guard/podman_operations_acceptance_test.go": "2bda61a692b3131174364a7b8a9ca70e5c25057669f8bbda61cd95caab9bfa04",
+    "internal/guard/podman_journal_acceptance_test.go": "398f7e6cda1ecc9c953a61621ec68022cbb8d90d086f33ede8258d0495bdb011"
+  },
+  "cached_upstream_root": "/home/agent/go/pkg/mod/github.com/containers/podman/v4@v4.9.3",
+  "cached_upstream_sha256": {
+    "pkg/api/handlers/compat/exec.go": "8df13ca5c9661a891ff564be0474ceecba76116bcbc748b8371aae09e64cb16a",
+    "libpod/container_exec.go": "8abc266e7978101c97d5042a59598173a44c4ec99e6dc73444f5c75b173d3fe7",
+    "libpod/oci_conmon_exec_common.go": "c21ee2339bfd5c60f1685995e60ca773c1312b8fcf81710e2ae72e6094508ccd"
+  }
+}

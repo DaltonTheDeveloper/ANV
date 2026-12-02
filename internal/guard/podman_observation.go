@@ -75,7 +75,7 @@ func qualifiedPodmanAbsence(op podmanOp, raw []byte) error {
 	}
 	cause := ""
 	switch op {
-	case podmanObserveContainerExists:
+	case podmanObserveContainerExists, podmanPreallocateContainerAbsent:
 		cause = "no such container"
 	case podmanObserveVolumeExists:
 		cause = "no such volume"

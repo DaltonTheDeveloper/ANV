@@ -104,7 +104,15 @@ def main():
     print('Native locator metadata controls executed=true; captured provenance/provider order/barriers are separate')
     for test in ['TestPodmanObservationClosedWireAndErrorSchema', 'TestPodmanObservationSequencesAndSnapshotLimits',
                  'TestPodmanObservationStateAndStaticPolicyRefusals', 'TestPodmanObservationCreatedGateDifferential',
-                 'TestPodmanObservationRequestIdentityAndCancellation']:
+                 'TestPodmanObservationRequestIdentityAndCancellation',
+                 'TestV2ProviderProtocolMetadataAndLegacyExclusion',
+                 'TestV2ProviderProtocolClosedTransitions',
+                 'TestV2ProviderProtocolCanonicalReceiptsAndBudget',
+                 'TestV2ProviderProtocolPublicationFailureAndNoCleanup',
+                 'TestJournaledPodmanImmutableModeAndNoLegacyCleanup',
+                 'TestJournaledPodmanClosedFailedAndCancellationRefusals',
+                 'TestJournaledPodmanStrictPreallocationEnvelope',
+                 'TestJournaledPodmanTracePrefixAndForwarding']:
         assert '--- PASS: '+test+' (' in native_tests, 'API observation control did not execute: '+test
     assert 'differential_created_cases=3355' in native_tests, 'pinned old/new create acceptance corpus did not execute'
     print('Native API observation models executed=true; actual native response schemas/admission remain separate')

@@ -46,6 +46,7 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 	nativeLocatorFacts := map[string]bool{}
 	retirementFacts := map[string]any{}
 	apiObservations := map[string]any{}
+	forwardPrototype := map[string]any{}
 	execObservations := []map[string]any{}
 	defer func() {
 		cleanup, stop := context.WithTimeout(context.Background(), 15*time.Second)
@@ -55,7 +56,7 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 				t.Error("exact lifecycle cleanup unresolved", e)
 			}
 		}
-		b, _ := json.Marshal(map[string]any{"classification": "AUTHENTICATED_SYNTHETIC_API_OBSERVATIONS_ONLY", "transaction": transaction, "container": w.cid, "volume": w.volume, "checks": checks, "kernel_measurements": observations, "finite_exec": execObservations, "retained_custody": custodyFacts, "v2_intent_metadata": v2Facts, "native_locator_metadata": nativeLocatorFacts, "provider_order_qualified": false, "native_retirement": retirementFacts, "api_observations": apiObservations, "exec_unresolved": w.execBlocked, "unknown_create_retained": w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged, "workspace_admission": false})
+		b, _ := json.Marshal(map[string]any{"classification": "AUTHENTICATED_SYNTHETIC_FORWARD_PROTOTYPE_ONLY", "transaction": transaction, "container": w.cid, "volume": w.volume, "checks": checks, "kernel_measurements": observations, "finite_exec": execObservations, "retained_custody": custodyFacts, "v2_intent_metadata": v2Facts, "native_locator_metadata": nativeLocatorFacts, "provider_order_qualified": false, "native_retirement": retirementFacts, "api_observations": apiObservations, "forward_prototype": forwardPrototype, "exec_unresolved": w.execBlocked, "unknown_create_retained": w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged, "workspace_admission": false})
 		fmt.Println("ANV_PODMAN_OPERATIONS_OBSERVATION=" + string(b))
 	}()
 	v2Facts = proveV2IntentMetadata(t, ctx, a, image, transaction)
@@ -447,4 +448,6 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 	custodyFacts["removed_parent_refused"] = true
 	checks["native_parent_custody_survives_unmount_and_refuses_changes"] = true
 	checks["exact_container_then_volume_removal_and_absence"] = true
+	forwardPrototype = fixtureJournaledForward(t, ctx, a, image, transaction)
+	checks["actual_forward_prototype_basic_durable_order_only"] = true
 }

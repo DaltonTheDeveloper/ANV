@@ -1,5 +1,17 @@
 # Full cross-platform ANV progress
 
+Forward provider integration is now implemented internally under qualification.
+A fresh explicit protocol marker separates it from retrospective metadata. Each
+volume/container/exec mutation gets its own durable gate; terminal exec ACK waits
+for complete IO, exact terminal inspect and original retained custody. The
+controller retains one original native session and refuses legacy fallback and
+all cleanup/completion. Local model/fault/immutable-mode tests pass; six-native
+execution and actual new request-order/crash/lost-reply/fault fixtures are pending.
+Review093/094 covers early design and metadata only; wiring review and actual
+qualification remain separate. No public Work, recovery or release gate advances.
+See `docs/design/PODMAN_PROVIDER_PROTOCOL.md`. The latest verified component
+source remains5a7e45e below. Goal ACTIVE; all80 full-product cells remain pending.
+
 At verified source `5a7e45e`, internal exact API Present/Absent/Unknown snapshots
 pass six native core suites twice, including all five new protocol/state groups
 and the pinned3355-case old/new created-admission comparison. Actual rootful Linux

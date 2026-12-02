@@ -1,0 +1,43 @@
+package guard
+
+import (
+ "bytes"
+ "encoding/json"
+ "errors"
+ "os"
+ "path/filepath"
+ "strings"
+ "testing"
+)
+
+func TestReviewProviderExtensionPreservesOldNativeBytes(t *testing.T){
+ raw,e:=os.ReadFile("/workspace/scratch/anv-provider-review-baseline-native.json");if e!=nil{t.Fatal(e)}
+ r,e:=parseV2Record(raw,"unix:77:106",6,"unix:77:105",strings.Repeat("d",64));if e!=nil{t.Fatal(e)}
+ again,e:=json.Marshal(r);if e!=nil||!bytes.Equal(raw,again)||r.Execution!=""{t.Fatal("old native record bytes changed",e)}
+ l:=retirementTestLocator();s,e:=applyV2Record(v2JournalState{phase:"starting",pending:"start",cid:l.CID},r,l.Binding)
+ if e!=nil||s.provider||s.execution!=""||len(s.executions)!=0||s.retirement==nil{t.Fatal("old native ACK acquired provider authority",e)}
+}
+
+func TestReviewProviderRecoveredPrefixesNeverPromote(t *testing.T){
+ events:=[]string{"provider-gates-begin","volume-start","volume-ack","container-start","container-ack","start-begin","start-ack-native","exec-create-begin","exec-create-ack","exec-start-begin","exec-terminal-ack"}
+ for stop:=1;stop<=len(events);stop++{t.Run(events[stop-1],func(t *testing.T){
+  dir,j:=newV2Fixture(t);l:=retirementTestLocator()
+  for _,kind:=range events[:stop]{switch kind{case "start-ack-native":if e:=j.appendNativeStart(v2TestParent(),&l);e!=nil{t.Fatal(e)};case "exec-create-ack":if e:=j.appendExecCreated(strings.Repeat("d",64));e!=nil{t.Fatal(e)};default:v2Emit(t,j,kind)}}
+  pending:=j.state.pending;count:=len(j.records);j.close();loaded,e:=loadV2Journal(dir,v2TestBinding());if e!=nil{t.Fatal(e)};defer loaded.close()
+  for _,kind:=range events{if loaded.append(kind,"",nil)==nil{t.Fatal("recovered prefix promoted",kind)}}
+  if loaded.appendExecCreated(strings.Repeat("e",64))==nil||loaded.appendNativeStart(v2TestParent(),&l)==nil{t.Fatal("recovered specialized appender promoted")}
+  if !loaded.recovered||!loaded.state.provider||loaded.poisoned||loaded.state.pending!=pending||len(loaded.records)!=count||!loaded.current(){t.Fatal("safe recovered refusal changed valid claim")}
+  if loaded.append("container-remove-begin","",nil)==nil||!loaded.poisoned{t.Fatal("recovered provider prefix admitted cleanup")}
+ })}
+}
+
+func TestReviewProviderMarkerFailedReturnIsInertClaim(t *testing.T){
+ dir,j:=newV2Fixture(t)
+ j.ops.sync=func(*os.File)error{j.base.close();return errors.New("synthetic marker sync/root failure")}
+ if j.append("provider-gates-begin","",nil)==nil||!j.poisoned||j.state.provider||len(j.records)!=1{t.Fatal("failed marker promoted original writer")}
+ j.close();if _,e:=os.Stat(filepath.Join(dir,j.prefix()+"poison"));!errors.Is(e,os.ErrNotExist){t.Fatal("poison unexpectedly persisted",e)}
+ loaded,e:=loadV2Journal(dir,v2TestBinding());if e!=nil{t.Fatal(e)};defer loaded.close()
+ if !loaded.recovered||!loaded.state.provider||len(loaded.records)!=2{t.Fatal("visible marker claim lost")}
+ if loaded.append("volume-start","",nil)==nil||loaded.poisoned||len(loaded.records)!=2{t.Fatal("failed-return marker resumed forward action")}
+ if loaded.append("done","",nil)==nil||!loaded.poisoned{t.Fatal("provider marker admitted completion")}
+}

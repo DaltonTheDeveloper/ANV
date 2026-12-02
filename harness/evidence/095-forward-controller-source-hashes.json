@@ -1,0 +1,50 @@
+{
+  "initial_head": "52848bc60d9970a1ada3f6286710c9822b73c557",
+  "snapshot": "/workspace/scratch/anv-provider-controller-review-_rvjtb8a",
+  "initial_files": {
+    "internal/guard/podman_provider.go": "1e9638f3740e8b0b5b81cf8509c5a8bd0ac656fc734f9b29c73211a360487104",
+    "internal/guard/podman_operations.go": "1b82c1fe975055a4670ebe75568baacafba29aed606111a7910d25fa254f4e11",
+    "internal/guard/podman_exec.go": "3d26111edb8a32135b52cf950236fb306f72c298be07db462ff88d3ec4146dd4",
+    "internal/guard/podman_archive.go": "a649cb165d4f95f3423d6013198d0cc8483f8b4075a685de30aa57326fb4ad71",
+    "internal/guard/podman_journal_model.go": "bd139f6ba2eb41811df370e340381f6885f4c4dda375b3dc2b48fedc484f96c4",
+    "internal/guard/podman_journal_store.go": "7283643565d2df99946708b32f9c681bacedb5a611355ce60ff002676d661d64",
+    "internal/guard/podman_provider_model_test.go": "06bcce7ae829064f89ab5d07cd574b072b50ae295c75ed2041d46638461e81f7"
+  },
+  "final_files": {
+    "internal/guard/podman_provider.go": "c2e99a88a44beb27c28e98097f238f664ffc5d5f29440811f99f2a2d2443247c",
+    "internal/guard/podman_operations.go": "23d201043064a2389cf4012204196c666f3c476f3cf81f5c8cd98156a19465cd",
+    "internal/guard/podman_exec.go": "3d26111edb8a32135b52cf950236fb306f72c298be07db462ff88d3ec4146dd4",
+    "internal/guard/podman_archive.go": "a649cb165d4f95f3423d6013198d0cc8483f8b4075a685de30aa57326fb4ad71",
+    "internal/guard/podman_journal_model.go": "bd139f6ba2eb41811df370e340381f6885f4c4dda375b3dc2b48fedc484f96c4",
+    "internal/guard/podman_journal_store.go": "7283643565d2df99946708b32f9c681bacedb5a611355ce60ff002676d661d64",
+    "internal/guard/podman_provider_model_test.go": "06bcce7ae829064f89ab5d07cd574b072b50ae295c75ed2041d46638461e81f7",
+    "internal/guard/podman_provider_test.go": "1f57fa497e24325b02e332cf356dd594d1889a360f23a353c0ac91cb0ad4b5e8",
+    "internal/guard/podman_observation.go": "e5f1c47ccc9346d0996fc00dd1b5d3582bdd88e8c3d88c2c4cbfc012393b34ac"
+  },
+  "post_native_fix_files": {
+    "internal/guard/podman_provider.go": "3d6ab171dac4662859dc6c5bc02c0025fc2a3a02782d4cd08ba6a6141af55f89",
+    "internal/guard/podman_operations.go": "1b82c1fe975055a4670ebe75568baacafba29aed606111a7910d25fa254f4e11",
+    "internal/guard/podman_exec.go": "3d26111edb8a32135b52cf950236fb306f72c298be07db462ff88d3ec4146dd4",
+    "internal/guard/podman_archive.go": "a649cb165d4f95f3423d6013198d0cc8483f8b4075a685de30aa57326fb4ad71",
+    "internal/guard/podman_journal_model.go": "bd139f6ba2eb41811df370e340381f6885f4c4dda375b3dc2b48fedc484f96c4",
+    "internal/guard/podman_journal_store.go": "7283643565d2df99946708b32f9c681bacedb5a611355ce60ff002676d661d64",
+    "internal/guard/podman_provider_model_test.go": "06bcce7ae829064f89ab5d07cd574b072b50ae295c75ed2041d46638461e81f7",
+    "internal/guard/podman_provider_test.go": "1e3b137b1edff637529c7c00296de4d9ecd510eb148a669cc786f48a1fe4c5b8"
+  },
+  "final_head": "52848bc60d9970a1ada3f6286710c9822b73c557",
+  "scope": "Bounded internal controller/model/operations/exec/archive source and local unit/wire regressions only. Excludes separately added provider acceptance fixture, actual provider requests, native ordering/fault/crash qualification and public admission.",
+  "context_hashes": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e",
+    "internal/guard/kernel_session.go": "72f20efc3620cce80530d7f8ce4304c2e747c90489e580dfaa0f7018a40cf0a5",
+    "internal/guard/podman_api.go": "acf711e379f6f37fb74d381398180a524625cc8f109cebb2ed42a2581eb03e8b",
+    "internal/guard/podman_journal_binding.go": "fa68951d55cd47264038aad4c5fb4b41bb85daaa04777c3f94d4cef1e0ec71fa"
+  },
+  "evidence_hashes": {
+    "/workspace/scratch/anv-provider-controller-review-tests.log": "41ff7f82531627d8901b7927284e2f3338284d76a041e89e4c19e19a7096b495",
+    "/workspace/scratch/anv-provider-controller-review-compile.json": "0306003d72c349b1fa9c5302bd01d60e6d79ee94267239ee9cf88a5e176bf2ac",
+    "/workspace/scratch/anv-provider-controller-review-strict-preflight-tests.log": "99ccee1cb8eed2d7b4fb5596af5f32a8bc98b48fb05ddc057c27f7997ea4a8f8",
+    "/workspace/scratch/anv-provider-controller-review-final-compile.json": "0306003d72c349b1fa9c5302bd01d60e6d79ee94267239ee9cf88a5e176bf2ac",
+    "/workspace/scratch/anv-provider-controller-review-_rvjtb8a/internal/guard/reviewer_provider_preallocation_test.go": "647e5532914163cd048cef6c853968a20a0d0e32900387d23b2056af04708826"
+  }
+}

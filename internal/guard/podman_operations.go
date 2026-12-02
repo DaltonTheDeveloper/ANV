@@ -39,6 +39,7 @@ const (
 	podmanObserveContainerInspect
 	podmanObserveVolumeExists
 	podmanObserveVolumeInspect
+	podmanPreallocateContainerAbsent
 )
 
 func podmanEndpoint(op podmanOp, target string) (method, resource string, status int, mutation bool) {
@@ -99,6 +100,10 @@ func podmanEndpoint(op podmanOp, target string) (method, resource string, status
 			}
 			return "GET", "volumes/" + target + "/json", 200, false
 		}
+	case podmanPreallocateContainerAbsent:
+		if strings.HasPrefix(target, "anv-") && podmanTransaction("org.anv.run", strings.TrimPrefix(target, "anv-")) {
+			return "GET", "containers/" + target + "/exists?external=false", 204, false
+		}
 	}
 	return "", "", 0, false
 }
@@ -150,11 +155,11 @@ func podmanExchange(ctx context.Context, op podmanOp, target string, body []byte
 		// error remains mandatory and the bytes grant no execution authority.
 		return response.StatusCode, b, failure
 	}
-	if podmanObservationOperation(op) {
+	if podmanObservationOperation(op) || op == podmanPreallocateContainerAbsent {
 		if podmanObservationHeaders(response) != nil {
 			return response.StatusCode, nil, Err
 		}
-		if response.StatusCode == 404 && (op == podmanObserveContainerExists || op == podmanObserveVolumeExists) {
+		if response.StatusCode == 404 && (op == podmanObserveContainerExists || op == podmanObserveVolumeExists || op == podmanPreallocateContainerAbsent) {
 			if qualifiedPodmanAbsence(op, b) != nil {
 				return 0, nil, Err
 			}
@@ -182,6 +187,10 @@ func podmanExchange(ctx context.Context, op podmanOp, target string, body []byte
 }
 
 func (a *podmanAPI) operation(ctx context.Context, op podmanOp, target string, input any) (int, []byte, error) {
+	return podmanOperation(ctx, op, target, input, a.dial, a.current)
+}
+
+func podmanOperation(ctx context.Context, op podmanOp, target string, input any, dial func(context.Context, string, string) (net.Conn, error), current func(context.Context) error) (int, []byte, error) {
 	var body []byte
 	if input != nil {
 		var e error
@@ -190,7 +199,7 @@ func (a *podmanAPI) operation(ctx context.Context, op podmanOp, target string, i
 			return 0, nil, Err
 		}
 	}
-	return podmanExchange(ctx, op, target, body, a.dial, a.current)
+	return podmanExchange(ctx, op, target, body, dial, current)
 }
 
 func validatePodmanImage(raw []byte, id, arch string) error {
@@ -273,6 +282,26 @@ type podmanLifecycle struct {
 	volumeAcknowledged, containerAcknowledged         bool
 	candidateCID                                      string // untrusted receipt; never action authority
 	execBlocked                                       bool   // unknown exec forbids a replacement command
+	createPrepared                                    bool
+	journaled                                         bool // immutable mode: never legacy cleanup/fallback
+	// Production provider construction pins this to api.dial. Internal actual
+	// fixtures may tee that same authenticated connection; no user input selects
+	// a dialer, endpoint or routing path.
+	requestDial func(context.Context, string, string) (net.Conn, error)
+}
+
+func (w *podmanLifecycle) dial(ctx context.Context, network, address string) (net.Conn, error) {
+	if w.requestDial != nil {
+		if !w.journaled {
+			return nil, Err
+		}
+		return w.requestDial(ctx, network, address)
+	}
+	return w.api.dial(ctx, network, address)
+}
+
+func (w *podmanLifecycle) operation(ctx context.Context, op podmanOp, target string, input any) (int, []byte, error) {
+	return podmanOperation(ctx, op, target, input, w.dial, w.api.current)
 }
 
 func podmanCandidateCID(b []byte) string {
@@ -308,6 +337,36 @@ func (w *podmanLifecycle) checkVolume(ctx context.Context) error {
 	return nil
 }
 func (w *podmanLifecycle) create(ctx context.Context) error {
+	if w.journaled {
+		return Err
+	}
+	if e := w.prepareCreate(ctx); e != nil {
+		return e
+	}
+	if e := w.createVolume(ctx); e != nil {
+		return e
+	}
+	return w.createContainer(ctx)
+}
+
+// Read-only preflight and the two fixed allocations are separate so a future
+// provider can durably gate each actual POST. These helpers alone are not a
+// journaled provider and never infer durable ACK from in-memory receipt flags.
+func (w *podmanLifecycle) prepareCreate(ctx context.Context) error {
+	if w.journaled {
+		return Err
+	}
+	return w.prepareCreateMode(ctx, false)
+}
+
+func (w *podmanLifecycle) prepareCreateStrict(ctx context.Context) error {
+	if !w.journaled {
+		return Err
+	}
+	return w.prepareCreateMode(ctx, true)
+}
+
+func (w *podmanLifecycle) prepareCreateMode(ctx context.Context, strict bool) error {
 	if w.volumeAttempted || w.containerAttempted {
 		return Err
 	}
@@ -316,30 +375,49 @@ func (w *podmanLifecycle) create(ctx context.Context) error {
 	if ve != nil || ie != nil || podmanAPIReadiness(version, info, w.api.provision) != nil {
 		return workRefused("controlled Podman operation readiness")
 	}
-	_, b, e := w.api.operation(ctx, podmanImageRead, w.image, nil)
+	_, b, e := w.operation(ctx, podmanImageRead, w.image, nil)
 	if e != nil || validatePodmanImage(b, w.image, w.api.provision.profile.Arch) != nil {
 		return workRefused("controlled Podman image policy")
+	}
+	volumeExists, containerExists := podmanVolumeExists, podmanContainerExists
+	if strict {
+		volumeExists, containerExists = podmanObserveVolumeExists, podmanPreallocateContainerAbsent
 	}
 	for _, p := range []struct {
 		op     podmanOp
 		target string
-	}{{podmanVolumeExists, w.volume}, {podmanContainerExists, w.name}} {
-		status, _, e := w.api.operation(ctx, p.op, p.target, nil)
+	}{{volumeExists, w.volume}, {containerExists, w.name}} {
+		status, _, e := w.operation(ctx, p.op, p.target, nil)
 		if e != nil || status != 404 {
 			return workRefused("controlled Podman create-only resource")
 		}
 	}
+	w.createPrepared = true
+	return nil
+}
+
+func (w *podmanLifecycle) createVolume(ctx context.Context) error {
+	if !w.createPrepared || w.volumeAttempted || w.containerAttempted {
+		return Err
+	}
 	w.volumeAttempted = true
-	_, b, e = w.api.operation(ctx, podmanVolumeCreate, "", podmanVolumeSpec{Name: w.volume, Driver: "local", Labels: map[string]string{"org.anv.run": w.transaction}, Options: map[string]string{"type": "tmpfs", "device": "tmpfs", "o": workTmpfs}})
+	_, b, e := w.operation(ctx, podmanVolumeCreate, "", podmanVolumeSpec{Name: w.volume, Driver: "local", Labels: map[string]string{"org.anv.run": w.transaction}, Options: map[string]string{"type": "tmpfs", "device": "tmpfs", "o": workTmpfs}})
 	if e != nil || validatePodmanVolume(append(append([]byte{'['}, b...), ']'), w.volume, "org.anv.run", w.transaction, w.mountpoint) != nil {
 		return errPodmanMutationUnknown
 	}
 	w.volumeAcknowledged = true
+	return nil
+}
+
+func (w *podmanLifecycle) createContainer(ctx context.Context) error {
+	if !w.createPrepared || !w.volumeAttempted || !w.volumeAcknowledged || w.containerAttempted {
+		return Err
+	}
 	if w.checkVolume(ctx) != nil {
 		return Err
 	}
 	w.containerAttempted = true
-	_, b, e = w.api.operation(ctx, podmanContainerCreate, "", w.spec())
+	_, b, e := w.operation(ctx, podmanContainerCreate, "", w.spec())
 	w.candidateCID = podmanCandidateCID(b)
 	if e != nil {
 		return errPodmanMutationUnknown
@@ -376,6 +454,13 @@ func (w *podmanLifecycle) owned(ctx context.Context) error {
 	return nil
 }
 func (w *podmanLifecycle) transition(ctx context.Context, op podmanOp) error {
+	if w.journaled {
+		return Err
+	}
+	return w.transitionPrepared(ctx, op)
+}
+
+func (w *podmanLifecycle) transitionPrepared(ctx context.Context, op podmanOp) error {
 	if op != podmanContainerStart && op != podmanContainerPause && op != podmanContainerUnpause {
 		return Err
 	}
@@ -388,10 +473,13 @@ func (w *podmanLifecycle) transition(ctx context.Context, op podmanOp) error {
 			return Err
 		}
 	}
-	_, _, e := w.api.operation(ctx, op, w.cid, nil)
+	_, _, e := w.operation(ctx, op, w.cid, nil)
 	return e
 }
 func (w *podmanLifecycle) remove(ctx context.Context) error {
+	if w.journaled {
+		return Err
+	}
 	// Never infer completion of an unknown create from a possibly premature404.
 	if w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged {
 		return errPodmanMutationUnknown
@@ -404,10 +492,10 @@ func (w *podmanLifecycle) remove(ctx context.Context) error {
 		if w.checkVolume(ctx) != nil {
 			return Err
 		}
-		if _, _, e := w.api.operation(ctx, podmanVolumeRemove, w.volume, nil); e != nil {
+		if _, _, e := w.operation(ctx, podmanVolumeRemove, w.volume, nil); e != nil {
 			return e
 		}
-		status, _, e := w.api.operation(ctx, podmanVolumeExists, w.volume, nil)
+		status, _, e := w.operation(ctx, podmanVolumeExists, w.volume, nil)
 		if e != nil || status != 404 {
 			return Err
 		}
@@ -420,6 +508,9 @@ func (w *podmanLifecycle) remove(ctx context.Context) error {
 // In-process acknowledged-resource teardown only; not V2 recovery. Unknown
 // allocation retains its barrier, and an already-absent CID still refuses.
 func (w *podmanLifecycle) removeContainer(ctx context.Context) error {
+	if w.journaled {
+		return Err
+	}
 	if w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged {
 		return errPodmanMutationUnknown
 	}
@@ -427,7 +518,7 @@ func (w *podmanLifecycle) removeContainer(ctx context.Context) error {
 		if w.owned(ctx) != nil {
 			return Err
 		}
-		_, b, e := w.api.operation(ctx, podmanContainerRemove, w.cid, nil)
+		_, b, e := w.operation(ctx, podmanContainerRemove, w.cid, nil)
 		v, pe := podmanJSON(b)
 		r, ok := v.([]any)
 		if e != nil || pe != nil || !ok || len(r) != 1 || !podmanFields(podmanObject(r[0]), map[string]any{"Id": w.cid}) {
@@ -436,7 +527,7 @@ func (w *podmanLifecycle) removeContainer(ctx context.Context) error {
 		if problem, present := podmanObject(r[0])["Err"]; present && problem != nil {
 			return errPodmanMutationUnknown
 		}
-		status, _, e := w.api.operation(ctx, podmanContainerExists, w.cid, nil)
+		status, _, e := w.operation(ctx, podmanContainerExists, w.cid, nil)
 		if e != nil || status != 404 {
 			return Err
 		}

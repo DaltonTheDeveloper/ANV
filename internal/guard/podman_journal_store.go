@@ -227,13 +227,19 @@ func (j *v2Journal) poison() {
 }
 
 func (j *v2Journal) append(kind, cid string, parent *volumeParentIdentity) error {
-	return j.appendRecord(kind, cid, parent, nil)
+	return j.appendRecord(kind, cid, parent, nil, "")
 }
 
 // Internal metadata publication only; callers must independently qualify real
 // live capture and mutation ordering. No serialized locator attests its origin.
 func (j *v2Journal) appendNativeStart(parent *volumeParentIdentity, locator *retirementLocator) error {
-	return j.appendRecord("start-ack-native", "", parent, locator)
+	return j.appendRecord("start-ack-native", "", parent, locator, "")
+}
+
+// The receipt is metadata only, never proof that an execution was started or
+// completed. A future provider must verify exact ID/CID/config before this ACK.
+func (j *v2Journal) appendExecCreated(id string) error {
+	return j.appendRecord("exec-create-ack", "", nil, nil, id)
 }
 
 func (j *v2Journal) recordedRetirement() (retirementLocator, error) {
@@ -251,7 +257,7 @@ func (j *v2Journal) recordedRetirement() (retirementLocator, error) {
 	return *l, nil
 }
 
-func (j *v2Journal) appendRecord(kind, cid string, parent *volumeParentIdentity, locator *retirementLocator) error {
+func (j *v2Journal) appendRecord(kind, cid string, parent *volumeParentIdentity, locator *retirementLocator, execution string) error {
 	if j == nil || j.closed || j.poisoned {
 		return Err
 	}
@@ -282,7 +288,7 @@ func (j *v2Journal) appendRecord(kind, cid string, parent *volumeParentIdentity,
 		copy := *parent
 		parentCopy = &copy
 	}
-	r := v2Record{Domain: v2JournalDomain, Sequence: len(j.records), Kind: kind, CID: cid, Parent: parentCopy, Retirement: captured}
+	r := v2Record{Domain: v2JournalDomain, Sequence: len(j.records), Kind: kind, CID: cid, Parent: parentCopy, Retirement: captured, Execution: execution}
 	if r.Sequence == 0 {
 		intent := j.intent
 		r.Intent = &intent

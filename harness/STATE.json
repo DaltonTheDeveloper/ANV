@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "exact_api_observation_component_verified_full_product_incomplete",
+  "status": "provider_protocol_under_implementation",
   "completed": [
     "foundation",
     "strict parser",
@@ -59,7 +59,7 @@
     "35e5c90: reviewed native-start locator metadata passes six native suites twice/all8death stages; actual Linux amd64+arm64 original capture storage/reopen twice and prior15checks/14commands; Docker/source/assembly and12ZIP/native byte/offline proof087-088 pass. No provider order/barrier/recovery/Work admission.",
     "5a7e45e: reviewed internal exact API observations pass6native suites twice/5groups/3355created paritycases each; actual rootful Linux amd64+arm64 twice/18checks/17APIphases plus prior14commands; Docker/source/assembly and12ZIP/native bytes/offline replay091-092 pass. Empty-trace evidence gap fixed/reproduced090. No provider order/native generation/custody/barrier/recovery/Work;all80full gates pending."
   ],
-  "next": "Split durable per-mutation provider gates, then qualify no-further-action/native quiescence/known-resource-only cleanup before recovery/common Work. Typed exact API snapshots and native locator storage exist, but neither settles prior unknown requests or supplies an action barrier. Never DELETE on Absent or retry prior unknown DELETE from Present alone. Legacy histories stay ineligible. All VM/WSL2/portable app/PTY/full text/dependencies/network/online/package gates remain mandatory.",
+  "next": "Qualify internal forward controller: actual same-journal typed-request wire ordering, six-native metadata/process-death controls, begin/ACK storage and custody faults, lost/delayed replies, pending long exec and zero controller cleanup. Then qualify no-further-action/native quiescence before exact cleanup/recovery/common Work. No DELETE on Absent or priorunknownDELETE retry from Present. Keep full VM/WSL2/portable app/PTY/full text/dependencies/network/online/package gates mandatory.",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
@@ -130,5 +130,14 @@
   "podman_api_observations_verified": true,
   "podman_api_observations_review": "harness/evidence/090-independent-api-observation-review.md",
   "podman_api_observations_evidence": "harness/evidence/091-api-observation-hosted.json",
-  "podman_api_observations_scope": "Internal exact API snapshots at5a7e45e,6native suites twice/3355create differential;4actual rootful Linux bundles/all18checks/17APIphases;12ZIP/native bytes/replay092. No native generation/custody/provider order/barrier/recovery/Work authority."
+  "podman_api_observations_scope": "Internal exact API snapshots at5a7e45e,6native suites twice/3355create differential;4actual rootful Linux bundles/all18checks/17APIphases;12ZIP/native bytes/replay092. No native generation/custody/provider order/barrier/recovery/Work authority.",
+  "podman_v2_provider_protocol_model_implemented": true,
+  "podman_v2_provider_protocol_model_verified": false,
+  "podman_v2_provider_mutation_early_review": "harness/evidence/093-early-provider-mutation-gates-review.md",
+  "podman_v2_provider_protocol_scope": "Under implementation/qualification: explicit fresh provider marker and split exec metadata, legacy byte compatibility,4record reservation, provider cleanup/completion refusal. No actual provider journal integration, action barrier, recovery or Work authority.",
+  "podman_v2_forward_provider_implemented": true,
+  "podman_v2_forward_provider_verified": false,
+  "podman_v2_forward_provider_scope": "Internal forward-only controller underqualification: freshprotocol, separatedallocation/execgates, originalretainedsession, immutablemode/nolegacyfallback, noresult/exportafterfailure. Localmodel/guardtests pass; sixnative/currentactualproducer-order/crash/lostreply/faultfixtures pending. No delete/completion/barrier/recovery/publicWork authority.",
+  "podman_v2_forward_provider_review": "harness/evidence/095-independent-forward-controller-review.md",
+  "podman_v2_provider_protocol_model_review": "harness/evidence/094-independent-provider-model-review.md"
 }

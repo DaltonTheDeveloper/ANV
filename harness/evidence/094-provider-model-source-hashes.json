@@ -1,0 +1,32 @@
+{
+  "initial_head": "52848bc60d9970a1ada3f6286710c9822b73c557",
+  "snapshot": "/workspace/scratch/anv-provider-model-review-d17zqvhh",
+  "initial_files": {
+    "internal/guard/podman_journal_model.go": "bd139f6ba2eb41811df370e340381f6885f4c4dda375b3dc2b48fedc484f96c4",
+    "internal/guard/podman_journal_store.go": "7283643565d2df99946708b32f9c681bacedb5a611355ce60ff002676d661d64",
+    "internal/guard/podman_provider_model_test.go": "06bcce7ae829064f89ab5d07cd574b072b50ae295c75ed2041d46638461e81f7"
+  },
+  "final_files": {
+    "internal/guard/podman_journal_model.go": "bd139f6ba2eb41811df370e340381f6885f4c4dda375b3dc2b48fedc484f96c4",
+    "internal/guard/podman_journal_store.go": "7283643565d2df99946708b32f9c681bacedb5a611355ce60ff002676d661d64",
+    "internal/guard/podman_provider_model_test.go": "06bcce7ae829064f89ab5d07cd574b072b50ae295c75ed2041d46638461e81f7"
+  },
+  "final_head": "52848bc60d9970a1ada3f6286710c9822b73c557",
+  "scope": "Only three model/storage files in initial isolated snapshot; excludes later provider.go/operations wiring and future provider actions/native qualification.",
+  "context_hashes": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e",
+    "internal/guard/podman_journal_binding.go": "fa68951d55cd47264038aad4c5fb4b41bb85daaa04777c3f94d4cef1e0ec71fa",
+    "internal/guard/retirement.go": "73d2e3456e070e3f79a723e1ab760f36ff16332dffcc58a935eaae8a2f20f465",
+    "internal/guard/testdata/podman-v2-legacy-4c772ad.jsonl": "0c3873ddd86dd645872f838fc0ec57bd644395fb8e9efebbbae303c101cde1c2"
+  },
+  "evidence_hashes": {
+    "/workspace/scratch/anv-provider-model-review-tests.log": "85c7b4041b9ab740f5dbe1e77bf9e80c8e2b9cf7f5c330a76a883cf4a8b88a31",
+    "/workspace/scratch/anv-provider-model-review-independent-tests.log": "5d4a0ddfde5afb3f6a8d67d3cbd06097c0a9215269cbc4ac64ca074312356876",
+    "/workspace/scratch/anv-provider-model-review-compile.json": "e56222c898ac0908897061d205fe157658568e8a09f0236e42ed5bc4a8c0c34b",
+    "/workspace/scratch/anv-provider-review-old-native-control.json": "10dad67fefdd46cee4add50e33ee58e5748c558643bb0cad657c67d624dc3b39",
+    "/workspace/scratch/anv-provider-review-baseline-native.json": "c5470d5ccf6a1e97d0dc091b1df23b2276ba8a8b550cbddb452597cad824231c",
+    "/workspace/scratch/anv-provider-model-review-d17zqvhh/internal/guard/reviewer_provider_model_test.go": "a24dd6215e0d3d6be1bd6241af7d6d2bca6c210201e0224bc602f71450ed1c6e",
+    "/workspace/scratch/anv-provider-old-model-r1hr0l9c/internal/guard/reviewer_old_native_record_test.go": "b0f762b33afd5a82737c60fdb678b2fb4759aef74899e663218f58b52baac9ca"
+  }
+}

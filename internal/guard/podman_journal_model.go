@@ -33,6 +33,12 @@ func v2BudgetAllows(sequence int, kind string) bool {
 	if strings.HasSuffix(kind, "-begin") {
 		cost = 2
 	} // begin plus its ACK
+	if kind == "provider-gates-begin" {
+		cost = 1 // protocol marker has no matching ACK
+	}
+	if kind == "exec-create-begin" {
+		cost = 4 // create begin/ACK, start begin/terminal ACK
+	}
 	return sequence+cost+5 <= v2RecordCount // exact teardown/absence/done slots
 }
 
@@ -87,6 +93,9 @@ type v2Record struct {
 	// Omission preserves the exact legacy encoding; explicit null is rejected by
 	// canonical roundtrip. Only start-ack-native can carry this extension.
 	Retirement *retirementLocator `json:"retirement,omitempty"`
+	// Only the new provider protocol's exec-create-ack may carry an execution
+	// receipt. Omission preserves all historical canonical record bytes.
+	Execution string `json:"execution_id,omitempty"`
 }
 
 func parseV2Record(raw []byte, file string, sequence int, previousFile, previousSHA string) (v2Record, error) {
@@ -129,9 +138,12 @@ func validV2Parent(p *volumeParentIdentity, b v2Binding) bool {
 type v2JournalState struct {
 	phase, pending                               string
 	cid, candidate                               string
+	execution                                    string
+	executions                                   []string
 	parent                                       *volumeParentIdentity
 	retirement                                   *retirementLocator
 	closing, containerAbsent, volumeAbsent, done bool
+	provider                                     bool
 }
 
 // The model records ordering, not actual daemon facts. Only a future reviewed
@@ -152,12 +164,26 @@ func applyV2Record(s v2JournalState, r v2Record, b v2Binding) (v2JournalState, e
 	if r.Kind != "start-ack-native" && r.Retirement != nil {
 		return s, Err
 	}
+	if r.Kind != "exec-create-ack" && r.Execution != "" {
+		return s, Err
+	}
+	// Provider protocol metadata is not an action barrier. No deletion or
+	// completion event in this protocol is admitted before separate native
+	// late-action/quiescence qualification. Historical metadata stays unchanged.
+	if s.provider && v2RecoveryEvent(r.Kind) {
+		return s, Err
+	}
 	switch r.Kind {
 	case "intent":
 		if s.phase != "" || r.Intent == nil || r.Intent.Binding != b || !b.valid() || !nativeJournalID(r.Intent.Root) || !nativeJournalID(r.Intent.Marker) || !nativeJournalID(r.Intent.Lease) {
 			return s, Err
 		}
 		s.phase = "intent"
+	case "provider-gates-begin":
+		if s.phase != "intent" || s.provider || r.Sequence != 1 {
+			return s, Err
+		}
+		s.provider = true
 	case "volume-start":
 		if s.phase != "intent" {
 			return s, Err
@@ -194,6 +220,9 @@ func applyV2Record(s v2JournalState, r v2Record, b v2Binding) (v2JournalState, e
 		if s.phase != "starting" || s.pending != "start" || !validV2Parent(r.Parent, b) {
 			return s, Err
 		}
+		if s.provider && r.Kind != "start-ack-native" {
+			return s, Err
+		}
 		if r.Kind == "start-ack-native" {
 			locator, e := v2RetirementCopy(r.Retirement, b, s.cid)
 			if e != nil || s.candidate != "" || s.closing {
@@ -209,12 +238,43 @@ func applyV2Record(s v2JournalState, r v2Record, b v2Binding) (v2JournalState, e
 		if s.phase != "running" || s.pending != "" || s.closing {
 			return s, Err
 		}
+		if s.provider && r.Kind == "exec-begin" {
+			return s, Err
+		}
 		s.pending = strings.TrimSuffix(r.Kind, "-begin")
 	case "exec-ack":
-		if s.phase != "running" || s.pending != "exec" {
+		if s.provider || s.phase != "running" || s.pending != "exec" {
 			return s, Err
 		}
 		s.pending = ""
+	case "exec-create-begin":
+		if !s.provider || s.phase != "running" || s.pending != "" || s.execution != "" || s.closing || s.retirement == nil {
+			return s, Err
+		}
+		s.pending = "exec-create"
+	case "exec-create-ack":
+		if !s.provider || s.phase != "running" || s.pending != "exec-create" || s.execution != "" || !regexpContainerID(r.Execution) {
+			return s, Err
+		}
+		for _, id := range s.executions {
+			if id == r.Execution {
+				return s, Err
+			}
+		}
+		s.executions = append(append([]string(nil), s.executions...), r.Execution)
+		s.execution = r.Execution
+		s.pending = "exec-created"
+	case "exec-start-begin":
+		if !s.provider || s.phase != "running" || s.pending != "exec-created" || !regexpContainerID(s.execution) {
+			return s, Err
+		}
+		s.pending = "exec-start"
+	case "exec-terminal-ack":
+		if !s.provider || s.phase != "running" || s.pending != "exec-start" || !regexpContainerID(s.execution) {
+			return s, Err
+		}
+		s.pending = ""
+		s.execution = ""
 	case "pause-ack":
 		if s.phase != "running" || s.pending != "pause" {
 			return s, Err

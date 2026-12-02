@@ -281,45 +281,79 @@ func podmanExecAttach(ctx context.Context, id string, input []byte, dial func(co
 	return wire, out, stderr, nil
 }
 
+type podmanExecGates struct {
+	create   func() error
+	created  func(string) error
+	start    func(string) error
+	terminal func(string) error
+}
+
 func (w *podmanLifecycle) execFinite(ctx context.Context, argv []string, input []byte) (podmanExecResult, error) {
+	if w.journaled {
+		return podmanExecResult{}, Err
+	}
+	return w.execFiniteGated(ctx, argv, input, nil, nil)
+}
+
+func (w *podmanLifecycle) execFiniteGated(ctx context.Context, argv []string, input []byte, held *kernelSession, gates *podmanExecGates) (podmanExecResult, error) {
 	result := podmanExecResult{}
+	if w.journaled && (held == nil || gates == nil) || !w.journaled && (held != nil || gates != nil) || gates != nil && (gates.create == nil || gates.created == nil || gates.start == nil || gates.terminal == nil) {
+		return result, Err
+	}
 	if !validExecInput(argv, input) || w.execBlocked || w.owned(ctx) != nil {
 		return result, Err
 	}
 	workspace := kernelWorkspace{Name: w.volume, Label: "org.anv.run", Transaction: w.transaction}
-	_, session, e := w.api.holdKernel(ctx, w.cid, workspace, nil, false)
-	if e != nil {
-		return result, e
+	session := held
+	if session == nil {
+		_, fresh, e := w.api.holdKernel(ctx, w.cid, workspace, nil, false)
+		if e != nil {
+			return result, e
+		}
+		session = fresh
+		defer session.close()
+	} else {
+		if session.api != w.api || session.id != w.cid || session.workspace != workspace {
+			return result, Err
+		}
+		if _, e := session.check(ctx, false); e != nil {
+			return result, e
+		}
 	}
-	defer session.close()
 	stdin := len(input) > 0
 	spec := podmanExecSpec{AttachStdin: stdin, AttachStdout: true, AttachStderr: true, DetachKeys: execDetachKeys, Cmd: append([]string{}, argv...), Env: []string{}, User: "65534:65534", WorkingDir: "/work"}
 	encoded, encodeErr := json.Marshal(spec)
 	if encodeErr != nil || len(encoded) > 16384 {
 		return result, Err
 	}
+	if gates != nil && gates.create() != nil {
+		return result, Err
+	}
 	w.execBlocked = true
-	_, b, e := w.api.operation(ctx, podmanExecCreate, w.cid, spec)
+	_, b, e := w.operation(ctx, podmanExecCreate, w.cid, spec)
 	result.candidate = podmanCandidateCID(b)
 	if e != nil || result.candidate == "" {
 		return result, errPodmanMutationUnknown
 	}
 	result.id = result.candidate
-	_, b, e = w.api.operation(ctx, podmanExecInspect, result.id, nil)
+	_, b, e = w.operation(ctx, podmanExecInspect, result.id, nil)
 	if e != nil {
 		return result, Err
 	}
 	if _, _, e := podmanExecState(b, result.id, w.cid, argv, stdin, false); e != nil {
 		return result, e
 	}
-	result.wire, result.out, result.stderr, e = podmanExecAttach(ctx, result.id, input, w.api.dial, w.api.current)
+	if gates != nil && (gates.created(result.id) != nil || gates.start(result.id) != nil) {
+		return result, Err
+	}
+	result.wire, result.out, result.stderr, e = podmanExecAttach(ctx, result.id, input, w.dial, w.api.current)
 	if e != nil {
 		return result, e
 	}
 	terminal, cancel := context.WithTimeout(ctx, 3*time.Second)
 	defer cancel()
 	for {
-		_, b, e = w.api.operation(terminal, podmanExecInspect, result.id, nil)
+		_, b, e = w.operation(terminal, podmanExecInspect, result.id, nil)
 		if e != nil {
 			return result, Err
 		}
@@ -345,6 +379,9 @@ func (w *podmanLifecycle) execFinite(ctx context.Context, argv []string, input [
 	}
 	if _, e = session.check(ctx, false); e != nil {
 		return result, e
+	}
+	if gates != nil && gates.terminal(result.id) != nil {
+		return result, Err
 	}
 	w.execBlocked = false
 	if result.code >= 125 {

@@ -5,6 +5,7 @@ No existing containers, storage, owner credentials or project inputs are used.
 Product code never invokes sudo. Missing capabilities make this job fail.
 """
 import argparse
+import base64
 import hashlib
 import io
 import json
@@ -24,6 +25,110 @@ import uuid
 
 PATH = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
 TMPFS = 'rw,nosuid,nodev,exec,size=134217728,mode=0700,uid=65534,gid=65534'
+
+
+def validate_forward_prototype(report, image, original_tx, expected_binding):
+    if not __debug__:
+        raise RuntimeError('Optimized Python cannot verify forward evidence')
+    assert set(report) == {'classification','transaction','container','volume','binding','records','trace','commands','original_identity','same_original_session','selected_export_verified','local_handles_closed','legacy_cleanup_refused','reopened_forward_refused','transaction_reuse_refused','administrator_exact_teardown','administrator_scope','producer_cleanup_requests','provider_order_qualified','full_fault_matrix_qualified','action_barrier','provider_recovery','workspace_admission'}
+    assert report['classification'] == 'BASIC_FORWARD_ORDER_PROTOTYPE_ONLY'
+    tx = hashlib.sha256(('ANV-FORWARD-PROTOTYPE-1/'+original_tx).encode()).hexdigest()[:32]
+    cid, volume = report['container'], 'anv-work-'+tx
+    assert report['transaction'] == tx != original_tx and report['volume'] == volume
+    assert re.fullmatch('[0-9a-f]{64}', cid)
+    for key in ['same_original_session', 'selected_export_verified', 'local_handles_closed', 'legacy_cleanup_refused', 'reopened_forward_refused', 'transaction_reuse_refused', 'administrator_exact_teardown']:
+        assert report[key] is True
+    for key in ['provider_order_qualified', 'full_fault_matrix_qualified', 'action_barrier', 'provider_recovery', 'workspace_admission']:
+        assert report[key] is False
+    assert report['producer_cleanup_requests'] == 0
+    assert report['administrator_scope'] == 'separate-fixture-normal-acknowledged-receipts-only'
+    binding = report['binding']
+    assert binding == dict(expected_binding, transaction=tx)
+    assert binding['image'] == 'sha256:'+image and binding['transaction'] == tx
+    raw = [base64.b64decode(value, validate=True) for value in report['records']]
+    assert len(raw) == 24
+    records = [json.loads(value) for value in raw]
+    kinds = ['intent','provider-gates-begin','volume-start','volume-ack','container-start','container-ack','start-begin','start-ack-native'] + ['exec-create-begin','exec-create-ack','exec-start-begin','exec-terminal-ack']*3 + ['pause-begin','pause-ack','unpause-begin','unpause-ack']
+    assert [r['kind'] for r in records] == kinds
+    for index, (record, value) in enumerate(zip(records, raw)):
+        assert len(value) <= (20480 if index == 7 else 4096)
+        assert record['domain'] == 'ANV-PODMAN-WORKSPACE-JOURNAL-2' and record['sequence'] == index
+        assert re.fullmatch(r'unix:[0-9]+:[0-9]+', record['file_identity'])
+        assert record['previous_file_identity'] == (records[index-1]['file_identity'] if index else '')
+        assert record['previous_sha256'] == (hashlib.sha256(raw[index-1]).hexdigest() if index else '')
+        assert record['container_id'] == (cid if index == 5 else '')
+        assert ('execution_id' in record) == (index in [9,13,17])
+    assert records[0]['intent']['binding'] == binding
+    locator = records[7]['retirement']
+    assert locator['binding'] == binding and locator['container_id'] == cid
+    assert locator['init'] == report['original_identity']
+    commands = report['commands']
+    assert len(commands) == 3 and [x['exit_code'] for x in commands] == [0,1,124]
+    exec_ids = [x['execution_id'] for x in commands]
+    assert len(set(exec_ids)) == 3 and all(re.fullmatch('[0-9a-f]{64}', x) for x in exec_ids)
+    for index, execution in zip([9,13,17], exec_ids):
+        assert records[index]['execution_id'] == execution
+    assert all(x['terminal'] is True and x['wire'] == {'status':101,'content_type':'tcp','upgrade':'application/vnd.docker.multiplexed-stream','connection':'Upgrade'} for x in commands)
+    states = [('intent','', ''),('intent','', ''),('volume-start','', ''),('volume-ack','', ''),('container-start','', ''),('container-ack','', ''),('starting','start',''),('running','','')]
+    for execution in exec_ids:
+        states += [('running','exec-create',''),('running','exec-created',execution),('running','exec-start',execution),('running','','')]
+    states += [('running','pause',''),('paused','',''),('paused','unpause',''),('running','','')]
+    events = report['trace']
+    assert events and len(events) < 4096
+    requests, responses, durability = {}, {}, {}
+    for index, event in enumerate(events):
+        prefix = event['prefix']
+        count = prefix['record_count']
+        assert prefix['valid'] is True and type(count) is int and 2 <= count <= len(records)
+        assert set(prefix) == {'record_count','tail_kind','tail_sha256','phase','pending','execution_id','valid'}
+        assert prefix['tail_kind'] == kinds[count-1] and prefix['tail_sha256'] == hashlib.sha256(raw[count-1]).hexdigest()
+        assert (prefix['phase'],prefix['pending'],prefix['execution_id']) == states[count-1]
+        stage = event['stage']
+        if stage in ['file-sync','file-close','directory-sync']:
+            assert not event.get('connection') and (count,stage) not in durability
+            durability[count,stage] = index
+        else:
+            connection = event['connection']
+            assert type(connection) is int and connection > 0
+            if stage == 'request-write':
+                assert connection not in requests and event['method'] in ['GET','POST']
+                requests[connection] = (index,event)
+            else:
+                assert stage == 'response-header' and connection not in responses
+                responses[connection] = (index,event)
+    assert set(requests) == set(responses) == set(range(1,len(requests)+1))
+    for connection, (index,event) in requests.items():
+        response_index, response = responses[connection]
+        assert response_index > index and response['prefix'] == event['prefix']
+    for count in range(3,25):
+        indexes = [durability[count,stage] for stage in ['file-sync','file-close','directory-sync']]
+        assert indexes == sorted(indexes)
+    posts = [(connection,index,event) for connection,(index,event) in requests.items() if event['method'] == 'POST']
+    posts.sort(key=lambda x:x[1])
+    route = '/v4.9.3/libpod/'
+    resources = ['volumes/create','containers/create','containers/'+cid+'/start']
+    for execution in exec_ids:
+        resources += ['containers/'+cid+'/exec','exec/'+execution+'/start']
+    resources += ['containers/'+cid+'/pause','containers/'+cid+'/unpause']
+    assert len(posts) == 11 and [x[2]['resource'] for x in posts] == [route+x for x in resources]
+    statuses = [201,201,204]+[201,101]*3+[204,204]
+    for (connection,index,event),count,status in zip(posts,[3,5,7,9,11,13,15,17,19,21,23],statuses):
+        assert event['prefix']['record_count'] == count
+        assert durability[count,'directory-sync'] < index
+        response_index,response = responses[connection]
+        assert response['status'] == status
+        assert response_index < durability[count+1,'file-sync']
+        if count in [11,15,19]:
+            assert event['prefix']['execution_id'] == exec_ids[[11,15,19].index(count)]
+            assert event['prefix']['pending'] == 'exec-start'
+    gets = [(connection,index,event) for connection,(index,event) in requests.items() if event['method'] == 'GET']
+    allowed = {'images/'+image+'/json','volumes/'+volume+'/exists','containers/anv-'+tx+'/exists?external=false'} | {'exec/'+execution+'/json' for execution in exec_ids} | {'containers/'+cid+'/archive?path=%2Fwork%2Fselected.txt'}
+    assert all(event['resource'] in {route+x for x in allowed} for _,_,event in gets)
+    initial = [x for x in gets if x[2]['prefix']['record_count'] == 2]
+    assert [x[2]['resource'] for x in initial] == [route+'images/'+image+'/json',route+'volumes/'+volume+'/exists',route+'containers/anv-'+tx+'/exists?external=false']
+    assert [responses[x[0]][1]['status'] for x in initial] == [200,404,404]
+    archives = [x for x in gets if '/archive?' in x[2]['resource']]
+    assert len(archives) == 1 and archives[0][2]['prefix']['record_count'] == 22 and responses[archives[0][0]][1]['status'] == 200
 
 
 def main():
@@ -289,11 +394,12 @@ os.close(procfd);os.close(pidfd)
             assert len(observations) == 1
             operation = observations[0]
             assert operation['transaction'] == token and operation['volume'] == lifecycle_volume
-            assert operation['classification'] == 'AUTHENTICATED_SYNTHETIC_API_OBSERVATIONS_ONLY'
-            assert set(operation['checks']) == {'typed_image_volume_container_create_and_prestart_policy', 'existing_resources_refused_unchanged', 'changed_resource_expectations_refused_without_pause', 'actual_authenticated_transitions_same_native_process', 'exact_container_then_volume_removal_and_absence', 'finite_input_output_environment_and_bound_agent_exits', 'actual_edit_test_before_after_and_subprocess', 'actual_frozen_archive_and_parent_leaf_hardlink_refusals', 'applicable_manual_patch_and_original_snapshot_retention', 'retained_kernel_session_through_exec_and_frozen_export', 'native_parent_custody_survives_unmount_and_refuses_changes', 'actual_service_bound_v2_intent_storage_and_recovered_work_refusal', 'actual_captured_locator_running_snapshot_and_identity_refusals', 'actual_native_retired_snapshot_after_normal_acknowledged_delete', 'actual_captured_locator_private_storage_and_cleanup_only_reopen', 'actual_api_wrong_label_volume_refused_without_adoption', 'actual_api_mixed_exists_inspect_sequence_remains_unknown', 'actual_api_created_running_paused_exited_and_absence_snapshots'} and all(operation['checks'].values())
+            assert operation['classification'] == 'AUTHENTICATED_SYNTHETIC_FORWARD_PROTOTYPE_ONLY'
+            assert set(operation['checks']) == {'typed_image_volume_container_create_and_prestart_policy', 'existing_resources_refused_unchanged', 'changed_resource_expectations_refused_without_pause', 'actual_authenticated_transitions_same_native_process', 'exact_container_then_volume_removal_and_absence', 'finite_input_output_environment_and_bound_agent_exits', 'actual_edit_test_before_after_and_subprocess', 'actual_frozen_archive_and_parent_leaf_hardlink_refusals', 'applicable_manual_patch_and_original_snapshot_retention', 'retained_kernel_session_through_exec_and_frozen_export', 'native_parent_custody_survives_unmount_and_refuses_changes', 'actual_service_bound_v2_intent_storage_and_recovered_work_refusal', 'actual_captured_locator_running_snapshot_and_identity_refusals', 'actual_native_retired_snapshot_after_normal_acknowledged_delete', 'actual_captured_locator_private_storage_and_cleanup_only_reopen', 'actual_api_wrong_label_volume_refused_without_adoption', 'actual_api_mixed_exists_inspect_sequence_remains_unknown', 'actual_api_created_running_paused_exited_and_absence_snapshots', 'actual_forward_prototype_basic_durable_order_only'} and all(operation['checks'].values())
             assert set(operation['v2_intent_metadata']) == {'actual_service_and_native_epoch_binding', 'distinct_metadata_transaction', 'active_lease_refused', 'common_v1_reservation_refused', 'changed_epoch_refused', 'v1_authority_refused', 'reopened_intent_cleanup_only', 'no_resource_started_record_published'} and all(operation['v2_intent_metadata'].values())
             assert set(operation['native_locator_metadata']) == {'actual_original_live_capture', 'same_known_cid_parent_and_binding', 'exclusive_private_publication', 'exact_locator_reopened_after_writer_close', 'recovered_work_and_native_ack_refused', 'synthetic_model_prefix_not_provider_order'} and all(operation['native_locator_metadata'].values())
             assert operation['provider_order_qualified'] is False
+            validate_forward_prototype(operation['forward_prototype'], image, token, operation['native_retirement']['locator']['binding'])
             api = operation['api_observations']
             assert set(api) == {'unallocated_reference_container', 'derived_volume_before_allocation', 'wrong_label_derived_volume', 'created', 'volume_created', 'running', 'wrong_image', 'wrong_transaction', 'changed_binding_refusals_without_resource_request', 'paused', 'administrator_stop', 'exited', 'volume_after_stop', 'removed_between_reads', 'container_removed', 'volume_after_verified_unmount', 'volume_removed'}
             import base64

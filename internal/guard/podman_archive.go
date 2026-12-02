@@ -52,15 +52,36 @@ func podmanArchiveGET(ctx context.Context, id, relative string, dial func(contex
 	return b, nil
 }
 func (w *podmanLifecycle) frozenFile(ctx context.Context, relative string, expected *kernelIdentity) ([]byte, error) {
+	if w.journaled {
+		return nil, Err
+	}
+	return w.frozenFileHeld(ctx, relative, expected, nil)
+}
+
+func (w *podmanLifecycle) frozenFileHeld(ctx context.Context, relative string, expected *kernelIdentity, held *kernelSession) ([]byte, error) {
+	if w.journaled != (held != nil) {
+		return nil, Err
+	}
 	if !workPath(relative) || w.execBlocked || w.owned(ctx) != nil {
 		return nil, Err
 	}
 	workspace := kernelWorkspace{Name: w.volume, Label: "org.anv.run", Transaction: w.transaction}
-	_, session, e := w.api.holdKernel(ctx, w.cid, workspace, expected, true)
-	if e != nil {
-		return nil, e
+	session := held
+	if session == nil {
+		_, fresh, e := w.api.holdKernel(ctx, w.cid, workspace, expected, true)
+		if e != nil {
+			return nil, e
+		}
+		session = fresh
+		defer session.close()
+	} else {
+		if session.api != w.api || session.id != w.cid || session.workspace != workspace || expected == nil || session.identity != *expected {
+			return nil, Err
+		}
+		if _, e := session.check(ctx, true); e != nil {
+			return nil, e
+		}
 	}
-	defer session.close()
 	root := session.data
 	candidate, identity, e := nativeFrozenCandidate(root, relative)
 	if e != nil {
@@ -70,7 +91,7 @@ func (w *podmanLifecycle) frozenFile(ctx context.Context, relative string, expec
 	if !identity.approved() {
 		return nil, workRefused("frozen selected path metadata")
 	}
-	raw, e := podmanArchiveGET(ctx, w.cid, relative, w.api.dial, w.api.current)
+	raw, e := podmanArchiveGET(ctx, w.cid, relative, w.dial, w.api.current)
 	if e != nil {
 		return nil, e
 	}
