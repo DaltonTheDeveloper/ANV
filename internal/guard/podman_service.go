@@ -22,9 +22,9 @@ import (
 	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
 )
 
-const podmanServicePATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+const podmanServicePATH = "/usr/sbin:/usr/bin"
 
-var serviceRoles = []string{"home", "hooks", "engine-run", "graph", "run"}
+var serviceRoles = []string{"home", "hooks", "engine-run", "graph", "run", "libpod-tmp"}
 
 type serviceTool struct {
 	Path, SHA256, Identity string
@@ -183,7 +183,7 @@ func (p *podmanServiceRoot) environment() []string {
 	return []string{"PATH=" + podmanServicePATH, "HOME=" + p.path + "/home", "XDG_RUNTIME_DIR=" + p.path + "/engine-run", "CONTAINERS_CONF=" + p.path + "/containers.conf", "CONTAINERS_STORAGE_CONF=" + p.path + "/storage.conf", "CONTAINERS_REGISTRIES_CONF=" + p.path + "/registries.conf", "REGISTRY_AUTH_FILE=" + p.path + "/auth.json"}
 }
 func (p *podmanServiceRoot) serverArgs() []string {
-	return []string{"--root=" + p.path + "/graph", "--runroot=" + p.path + "/run", "--storage-driver=vfs", "--cgroup-manager=cgroupfs", "--events-backend=file", "--runtime=" + p.profile.Tools["runtime"].Path, "--hooks-dir=" + p.path + "/hooks", "--default-mounts-file=" + p.path + "/mounts.conf", "system", "service", "--time=0", "unix://" + p.path + "/service.sock"}
+	return []string{"--root=" + p.path + "/graph", "--runroot=" + p.path + "/run", "--tmpdir=" + p.path + "/libpod-tmp", "--storage-driver=vfs", "--cgroup-manager=cgroupfs", "--events-backend=file", "--runtime=" + p.profile.Tools["runtime"].Path, "--hooks-dir=" + p.path + "/hooks", "--default-mounts-file=" + p.path + "/mounts.conf", "system", "service", "--time=0", "unix://" + p.path + "/service.sock"}
 }
 func (p *podmanServiceRoot) command(ctx context.Context, args ...string) *exec.Cmd {
 	c := exec.CommandContext(ctx, p.profile.Tools["podman"].Path, args...)
@@ -196,6 +196,9 @@ func (p *podmanServiceRoot) command(ctx context.Context, args ...string) *exec.C
 func InitPodmanService(ctx context.Context, name string) error {
 	if ctx.Err() != nil || runtime.GOOS != "linux" || os.Geteuid() != 0 || !serviceNativeArchitecture() || name == "" {
 		return workRefused("controlled service requires native rootful Linux operator")
+	}
+	if !serviceTrustedParents("/usr/sbin/anv-helper-path") || !serviceTrustedParents("/usr/bin/anv-helper-path") {
+		return workRefused("trusted service helper namespace")
 	}
 	path, e := securefs.NewPath(name)
 	if e != nil || !serviceInputPath(name) || path != name {
@@ -498,6 +501,9 @@ func ServePodman(ctx context.Context, name string, out io.Writer) error {
 	if ctx.Err() != nil || runtime.GOOS != "linux" || os.Geteuid() != 0 || !serviceNativeArchitecture() {
 		return workRefused("controlled service requires native rootful Linux operator")
 	}
+	if !serviceTrustedParents("/usr/sbin/anv-helper-path") || !serviceTrustedParents("/usr/bin/anv-helper-path") {
+		return workRefused("trusted service helper namespace")
+	}
 	p, e := loadPodmanProvision(name)
 	if e != nil {
 		return workRefused("controlled service provision")
@@ -577,8 +583,14 @@ func ServePodman(ctx context.Context, name string, out io.Writer) error {
 			if e := serviceReadiness(v, info, p); e != nil {
 				return e
 			}
-			if p.validate() != nil || !serviceSocketOwned(filepath.Join(p.path, "service.sock")) || p.root.Chmod("service.sock", 0600) != nil {
-				return workRefused("controlled service actual configuration mismatch")
+			if p.validate() != nil {
+				return workRefused("controlled service provision changed during startup")
+			}
+			if !serviceSocketOwned(filepath.Join(p.path, "service.sock")) {
+				return workRefused("controlled service endpoint ownership")
+			}
+			if p.root.Chmod("service.sock", 0600) != nil {
+				return workRefused("controlled service endpoint hardening")
 			}
 			socket, socketErr := p.root.Lstat("service.sock")
 			if socketErr != nil || socket.Mode().Perm()&0077 != 0 || !p.current() {

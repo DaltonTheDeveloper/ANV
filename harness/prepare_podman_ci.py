@@ -47,7 +47,7 @@ for directory in reversed(list(policy.parent.parents)):
         try:
             actual = os.fstat(fd)
             assert (actual.st_dev,actual.st_ino,actual.st_uid)==(info.st_dev,info.st_ino,0)
-            os.fchmod(fd,0o755); os.fsync(fd)
+            os.fchmod(fd,stat.S_IMODE(actual.st_mode) & ~0o022); os.fsync(fd)
         finally:
             os.close(fd)
         namespace_changes.append(metadata)
@@ -55,7 +55,8 @@ directory_fd = os.open(policy.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os
 try:
     directory_info = os.fstat(directory_fd)
     assert stat.S_ISDIR(directory_info.st_mode) and directory_info.st_uid == 0
-    os.fchmod(directory_fd,0o755)
+    directory_mode = stat.S_IMODE(directory_info.st_mode) & ~0o022
+    os.fchmod(directory_fd,directory_mode)
     os.fsync(directory_fd)
 finally:
     os.close(directory_fd)
@@ -70,4 +71,4 @@ with os.fdopen(os.open(policy,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC),'rb') as f
     os.fsync(f.fileno())
     after = os.fstat(f.fileno())
     assert (after.st_dev,after.st_ino,after.st_uid,after.st_nlink) == (info.st_dev,info.st_ino,0,1) and stat.S_IMODE(after.st_mode) == 0o644
-print('ANV_CI_POLICY_PREREQUISITE='+json.dumps({'path':str(policy),'package':package,'manifest_consistency_verified':True,'source_sha256':hashlib.sha256(data).hexdigest(),'namespace_mode_changes':namespace_changes,'directory_old_mode':oct(stat.S_IMODE(directory_info.st_mode)),'directory_mode':'0o755','old_mode':oct(old_mode),'mode':'0o644','product_performs_this_change':False},separators=(',',':')))
+print('ANV_CI_POLICY_PREREQUISITE='+json.dumps({'path':str(policy),'package':package,'manifest_consistency_verified':True,'source_sha256':hashlib.sha256(data).hexdigest(),'namespace_mode_changes':namespace_changes,'directory_old_mode':oct(stat.S_IMODE(directory_info.st_mode)),'directory_mode':oct(directory_mode),'old_mode':oct(old_mode),'mode':'0o644','product_performs_this_change':False},separators=(',',':')))

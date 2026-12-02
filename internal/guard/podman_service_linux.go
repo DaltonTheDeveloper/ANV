@@ -59,7 +59,9 @@ func serviceNativeArchitecture() bool {
 }
 func serviceSocketOwned(path string) bool {
 	var st unix.Stat_t
-	return unix.Lstat(path, &st) == nil && st.Mode&unix.S_IFMT == unix.S_IFSOCK && st.Uid == uint32(os.Geteuid()) && st.Mode&0007 == 0
+	// The enclosing provision is already owner-private. Only an owned socket
+	// may be hardened; Serve verifies0600 before declaring readiness.
+	return unix.Lstat(path, &st) == nil && st.Mode&unix.S_IFMT == unix.S_IFSOCK && st.Uid == uint32(os.Geteuid())
 }
 func startControlledService(c *exec.Cmd) (func(), error) {
 	runtime.LockOSThread()
