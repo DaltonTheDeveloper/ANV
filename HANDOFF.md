@@ -14,6 +14,12 @@ both actual Linux architectures. Bounded independent review035 verified both
 harness fixes; current native/Docker/discovery proof is in036. Production still
 selects Linux Docker; controlled Podman setup and recovery remain unfinished.
 
+New opt-in Docker workspace journal/recovery is implemented and passes local
+synthetic real-Docker ownership/engine/identity/refusal controls. Final scoped
+review and hosted/native process-death/CLI/frozen recovery checks are pending.
+See docs/design/RECOVERY.md and evidence037–038. Existing default workflows and
+Docker V1 trusted execution retain their prior scope; Podman is not enabled.
+
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
 incomplete until their entire native/backend/online requirements pass.
 

@@ -24,6 +24,7 @@ SOURCE_PATHS = ['cmd', 'internal', 'go.mod', 'go.sum', 'scripts', 'packaging',
                 'Makefile', '.github', 'harness/probe', 'harness/isolation.sh',
                 'harness/workspace.sh', 'harness/cli_signals.py',
                 'harness/workspace_signals.py', 'harness/completion.py',
+                'harness/workspace_recovery.py',
                 'harness/native', 'harness/native_core.py', 'harness/backendprobe',
                 'harness/podman_discovery.py', 'examples/workspace/Dockerfile']
 

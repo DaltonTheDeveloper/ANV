@@ -28,6 +28,18 @@ import (
 var version = "0.1.0-rc.1"
 
 func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error {
+	state := ""
+	if len(args) >= 2 && args[0] == "--runtime-state" {
+		state = args[1]
+		args = args[2:]
+		if state == "" || len(args) == 0 || args[0] != "work" && args[0] != "project-work" {
+			return guard.Err
+		}
+	}
+	return runWithState(ctx, args, in, out, state)
+}
+
+func runWithState(ctx context.Context, args []string, in io.Reader, out io.Writer, state string) error {
 	if len(args) >= 2 && args[0] == "--key-file" {
 		oldPath := args[1]
 		args = args[2:]
@@ -88,6 +100,8 @@ func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error 
 Commands:
   keygen NEW_PRIVATE_KEY_FILE
   vault-init NEW_PRIVATE_DIRECTORY
+  runtime-init NEW_PRIVATE_RUNTIME_STATE
+  backend-recover PRIVATE_RUNTIME_STATE TRANSACTION (offline workspace cleanup)
   import INPUT PRIVATE_DIRECTORY PUBLIC_ANV   (32 raw key bytes on stdin)
   migrate SOURCE_ROOT ORIGINAL_RELATIVE NEW_PRIVATE NEW_PUBLIC_ANV (key on stdin)
   project-stage PRIVATE SOURCE_ROOT NEW_SNAPSHOT FILE [FILE...] (key on stdin)
@@ -110,8 +124,25 @@ Commands:
   version
 Owner commands must execute outside the agent. Guarded runtimes currently require Linux Docker.
 Owner input may use --key-file PATH before the command; rotate/recover also require --new-key-file PATH.
+Work/project-work may use --runtime-state PRIVATE_RUNTIME_STATE before the command for crash records.
 Use synthetic data until release gates and independent review are satisfied.
 `)
+		return e
+	}
+	if len(args) == 2 && args[0] == "runtime-init" {
+		if e := guard.InitRuntimeState(args[1]); e != nil {
+			return e
+		}
+		_, e := fmt.Fprintln(out, "owner-private runtime state initialized; keep outside agent inputs")
+		return e
+	}
+	if len(args) == 3 && args[0] == "backend-recover" {
+		ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
+		defer cancel()
+		if e := guard.RecoverWorkspace(ctx, args[1], args[2]); e != nil {
+			return e
+		}
+		_, e := fmt.Fprintln(out, "exact offline workspace resources observed absent; record retained")
 		return e
 	}
 	if len(args) == 2 && args[0] == "vault-init" {
@@ -271,7 +302,7 @@ Use synthetic data until release gates and independent review are satisfied.
 		}
 		ctx, cancel := context.WithTimeout(ctx, 30*time.Minute)
 		defer cancel()
-		result, e := guard.Work(ctx, args[3], baseline.Files(), args[5:], in, out, os.Stderr)
+		result, e := guard.WorkWithState(ctx, state, args[3], baseline.Files(), args[5:], in, out, os.Stderr)
 		if e != nil {
 			return e
 		}

@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "podman_metadata_verified_controlled_setup_recovery_next",
+  "status": "docker_workspace_journal_implemented_hosted_native_review_pending",
   "completed": [
     "foundation",
     "strict parser",
@@ -48,7 +48,7 @@
     "ebf3665: bounded independent runtime-client review, actual hosted Docker missing-field/ownership/backend-check/legacy+migrated workspace/signal/expiry acceptance; all six native core jobs/assembly pass twice and six binary checksums match; Podman Linux discovery passes",
     "d0a3d97: strict Podman schema and live independent-identity acceptance pass actual Linux amd64+arm64; scoped independent review035 fixes C7/C8 Low; six native core+assembly runs pass twice with matching binary checksums; hosted Docker/source regressions pass, all80 full gates pending"
   ],
-  "next": "Implement production Podman client with controlled server setup/service identity and private nonsecret transaction recovery; preserve Docker V1-only trusted path; then native VM/WSL2 and interactive/online agent requirements",
+  "next": "Complete exact-source independent journal/recovery review and actual hosted SIGKILL/paused recovery plus six-native process-lock tests; then production Podman controlled setup and native VM work",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",

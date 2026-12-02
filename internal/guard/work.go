@@ -55,6 +55,13 @@ func workArgs(id, volume string) ([]string, error) {
 	return append(append(append([]string(nil), a[:index]...), extra...), a[index:]...), nil
 }
 func Work(ctx context.Context, id string, files map[string][]byte, argv []string, in io.Reader, out, stderr io.Writer) (result WorkResult, err error) {
+	return WorkWithState(ctx, "", id, files, argv, in, out, stderr)
+}
+
+// WorkWithState optionally records nonsecret transaction identities in an
+// explicitly initialized owner-private runtime state directory. Empty retains
+// the historical nonpersistent workspace API. Neither path supplies vault data.
+func WorkWithState(ctx context.Context, stateDir, id string, files map[string][]byte, argv []string, in io.Reader, out, stderr io.Writer) (result WorkResult, err error) {
 	if runtime.GOOS != "linux" || len(files) == 0 || len(files) > 128 || len(argv) == 0 || len(argv) > 128 || !strings.HasPrefix(argv[0], "/") {
 		return result, Err
 	}
@@ -89,6 +96,28 @@ func Work(ctx context.Context, id string, files map[string][]byte, argv []string
 	name := "anv-" + transaction
 	volume := "anv-work-" + transaction
 	var cid string
+	var journal *workJournal
+	if stateDir != "" {
+		journal, e = newWorkJournal(ctx, stateDir, client, id, transaction)
+		if e != nil {
+			return result, workRefused("private runtime journal")
+		}
+		// Registered before resource cleanup so the OS lease stays held until
+		// the container and volume have both been reconciled.
+		defer func() {
+			defer journal.close()
+			if err == nil {
+				cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+				defer cancel()
+				if !journalAbsent(cleanup, client, journal) || journal.done() != nil {
+					err = workRefused("runtime journal completion")
+				}
+			}
+		}()
+		if _, e := fmt.Fprintf(stderr, "runtime transaction: %s\n", transaction); e != nil {
+			return result, workRefused("runtime transaction status")
+		}
+	}
 	// This is a newly-created, bounded memory volume, never a host source bind.
 	// Cleanup runs after container cleanup, and only for our exact labelled volume.
 	defer func() {
@@ -110,6 +139,9 @@ func Work(ctx context.Context, id string, files map[string][]byte, argv []string
 	mountpoint, e := client.volume(ctx, volume, transaction)
 	if e != nil {
 		return result, workRefused("workspace memory policy")
+	}
+	if journal != nil && journal.volume(mountpoint) != nil {
+		return result, workRefused("workspace memory identity durability")
 	}
 	args, e := client.workArgs(id, volume)
 	if e != nil {
@@ -154,6 +186,9 @@ func Work(ctx context.Context, id string, files map[string][]byte, argv []string
 		return result, workRefused("workspace create identity")
 	}
 	cid = createdID
+	if journal != nil && journal.container(cid) != nil {
+		return result, workRefused("workspace identity durability")
+	}
 	if client.inspect(ctx, cid, nil, volume, mountpoint) != nil {
 		return result, workRefused("workspace runtime policy")
 	}
@@ -351,7 +386,7 @@ func workFile(archive []byte, expected string) ([]byte, error) {
 // Validate actual daemon configuration; a disk-backed or foreign volume is not
 // an acceptable substitute for the requested private memory filesystem.
 func dockerWorkVolume(ctx context.Context, client runtimeClient, name, transaction string) (string, error) {
-	b, e := client.command(ctx, "volume", "inspect", name).Output()
+	b, e := dockerOutput(ctx, client, "volume", "inspect", name)
 	if e != nil {
 		return "", Err
 	}

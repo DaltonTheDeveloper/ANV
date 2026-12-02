@@ -27,6 +27,14 @@ inert; ANV does not resolve it inside agent containers.
 
 ## Agent work and owner review
 
+For optional private Docker workspace crash records, initialize a distinct state
+directory with `anv runtime-init NEW_PRIVATE_STATE`, then put
+`--runtime-state PRIVATE_STATE` before `work` or `project-work`. The supervisor
+reports its transaction ID. `anv backend-recover PRIVATE_STATE TRANSACTION`
+cleans only the identified interrupted workspace and refuses active leases.
+This increment's hosted/native verification is pending. Read the exact scope and
+unresolved fault windows in [recovery](design/RECOVERY.md) before use.
+
 On supported Linux Docker, `anv backend-check IMAGE_SHA256` checks the reviewed
 image's offline memory-workspace/freeze/copy/cleanup path using generated public
 text before using a project. It requires preinstalled `/bin/sleep` and `/bin/tar`

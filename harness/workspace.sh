@@ -45,6 +45,9 @@ docker_work build --network=none --tag "anv-work-fixture-$(basename "$workspace_
 image=$(docker_work image ls --no-trunc --quiet "anv-work-fixture-$(basename "$workspace_tmp" | tr '[:upper:]' '[:lower:]')" | head -n 1)
 "$workspace_tmp/anv" backend-check "$image"
 echo 'workspace-synthetic-backend-check=true'
+ANV_TEST_WORK_IMAGE="$image" "$GO" test -race ./internal/guard -run '^TestRealDockerWorkspaceRecovery$' -count=1 -v
+echo 'workspace-real-journal-ownership-engine-and-unresolved-create-controls=true'
+"$workspace_tmp/anv" runtime-init "$workspace_tmp/runtime"
 docker_work network create "$workspace_network" >/dev/null
 workspace_server=$(docker_work run --detach --network "$workspace_network" "$image" /probe server)
 workspace_ip=$(docker_work inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$workspace_server")
@@ -70,7 +73,7 @@ if [ ! -f "$workspace_tmp/before.patch" ] || [ -s "$workspace_tmp/before.patch" 
  cat "$workspace_tmp/before.log" >&2
  echo "FAIL: initial test did not produce an empty review patch" >&2;exit 1
 fi
-printf 'change greeting\n' | ANV_SYNTHETIC_LEAK=synthetic-only "$workspace_tmp/anv" work "$workspace_tmp/snapshot" "$digest" "$image" "$workspace_tmp/change.patch" /probe work-edit "$workspace_ip:8080" "$workspace_tmp/source/.env" "$workspace_tmp/owner/vault.bin"
+printf 'change greeting\n' | ANV_SYNTHETIC_LEAK=synthetic-only "$workspace_tmp/anv" --runtime-state "$workspace_tmp/runtime" work "$workspace_tmp/snapshot" "$digest" "$image" "$workspace_tmp/change.patch" /probe work-edit "$workspace_ip:8080" "$workspace_tmp/source/.env" "$workspace_tmp/owner/vault.bin"
 grep -q '^+func Greeting() string { return "after" }' "$workspace_tmp/change.patch"
 grep -q 'return "before"' "$workspace_tmp/source/greeting.go"
 test "$(cat "$workspace_tmp/source/.env")" = 'API_KEY=synthetic-workspace-owner-only'
@@ -97,7 +100,7 @@ if "$workspace_tmp/anv" project-work "$workspace_tmp/migrated-owner/owner.pub" "
  echo 'FAIL: migrated workflow accepted legacy snapshot' >&2;exit 1
 fi
 test ! -e "$workspace_tmp/legacy-downgrade.patch"
-printf 'change greeting\n' | ANV_SYNTHETIC_LEAK=synthetic-only "$workspace_tmp/anv" project-work "$workspace_tmp/migrated-owner/owner.pub" "$workspace_tmp/project-snapshot" "$project_digest" "$image" "$workspace_tmp/project.patch" /probe work-edit "$workspace_ip:8080" "$workspace_tmp/project/config.env" "$workspace_tmp/migrated-owner/vault.bin"
+printf 'change greeting\n' | ANV_SYNTHETIC_LEAK=synthetic-only "$workspace_tmp/anv" --runtime-state "$workspace_tmp/runtime" project-work "$workspace_tmp/migrated-owner/owner.pub" "$workspace_tmp/project-snapshot" "$project_digest" "$image" "$workspace_tmp/project.patch" /probe work-edit "$workspace_ip:8080" "$workspace_tmp/project/config.env" "$workspace_tmp/migrated-owner/vault.bin"
 grep -q '^+func Greeting() string { return "after" }' "$workspace_tmp/project.patch"
 grep -q 'return "before"' "$workspace_tmp/project/greeting.go"
 test "$(cat "$workspace_tmp/project/config.env")" = 'API_KEY=synthetic-workspace-owner-only'
@@ -111,6 +114,7 @@ for attack in work-link work-oversize; do
 done
 
 python3 harness/workspace_signals.py "$workspace_tmp/anv" "$workspace_tmp/snapshot" "$digest" "$image" "$workspace_tmp/cancel.patch" "$workspace_tmp/config"
+python3 harness/workspace_recovery.py "$workspace_tmp/anv" "$workspace_tmp/snapshot" "$digest" "$image" "$workspace_tmp/killed.patch" "$workspace_tmp/config" "$workspace_tmp/recovery-runtime"
 
 test "$(docker_work volume ls --quiet --filter=label=org.anv.run | sort)" = "$workspace_volumes_before"
 echo "workspace-private-memory-volume-cleanup=true"
