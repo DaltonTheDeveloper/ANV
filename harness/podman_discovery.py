@@ -273,6 +273,13 @@ def main():
     except Exception as error:
         report['error'] = str(error)
     finally:
+        if args.managed_service and managed_root and 'error' in report:
+            # Only metadata/names in this new fixture's generated role dirs;
+            # no source, credentials or file contents are collected.
+            code = 'import json,os,pathlib,sys;p=pathlib.Path(sys.argv[1]);out={}\nfor n in ["home","hooks","engine-run","graph","run","libpod-tmp"]:\n try:\n  q=p/n;s=q.lstat();out[n]={"uid":s.st_uid,"mode":oct(s.st_mode),"identity":"unix:%d:%d"%(s.st_dev,s.st_ino),"entries":[x.name for x in list(q.iterdir())[:20]]}\n except OSError as e:out[n]={"error_type":type(e).__name__}\nprint(json.dumps(out))'
+            diagnostic = call(['/usr/bin/sudo','-n','/usr/bin/python3','-c',code,managed_root/'profile'],expected=None)
+            if diagnostic.returncode == 0:
+                report['managed_failed_role_metadata'] = json.loads(diagnostic.stdout)
         if service is not None and service.poll() is not None and (names or volume):
             cleanup_ok = False
             report.setdefault('cleanup_errors', []).append('service exited before tracked resources could be reconciled; fixture retained')
@@ -349,6 +356,7 @@ def main():
     if not report['qualification_pass']:
         if args.managed_service:
             print('ANV_SERVICE_DEPENDENCY_METADATA='+json.dumps(report.get('managed_dependency_metadata',{}),separators=(',',':')))
+            print('ANV_SERVICE_FAILED_ROLE_METADATA='+json.dumps(report.get('managed_failed_role_metadata',{}),separators=(',',':')))
         print(report.get('error', json.dumps(caps)))
         raise SystemExit(1)
 

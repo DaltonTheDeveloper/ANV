@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"net"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -260,5 +261,44 @@ func TestPodmanServiceUnsupportedOwnerRefusesBeforeSetup(t *testing.T) {
 	cancel()
 	if InitPodmanService(ctx, path) == nil || ServePodman(ctx, path, &out) == nil {
 		t.Fatal("cancelled setup admitted")
+	}
+}
+
+func TestPodmanServiceFreshOwnedSocketHardening(t *testing.T) {
+	if runtime.GOOS != "linux" {
+		t.Skip("native Linux socket primitive")
+	}
+	dir, e := os.MkdirTemp("", "anv-svc-")
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer os.RemoveAll(dir)
+	path := filepath.Join(dir, "p")
+	if securefs.MkdirPrivate(path) != nil {
+		t.Fatal("private profile")
+	}
+	p, e := openServiceRoot(path)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer p.root.Close()
+	name := filepath.Join(path, "service.sock")
+	l, e := net.Listen("unix", name)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer l.Close()
+	if os.Chmod(name, 0755) != nil || !serviceSocketOwned(name) {
+		t.Fatal("fresh owned socket permission bootstrap")
+	}
+	if p.startAvailable() == nil {
+		t.Fatal("owned preexisting socket was adopted")
+	}
+	if p.root.Chmod("service.sock", 0600) != nil {
+		t.Fatal("socket restriction")
+	}
+	fi, e := p.root.Lstat("service.sock")
+	if e != nil || fi.Mode().Perm()&0077 != 0 {
+		t.Fatal("socket not owner-only")
 	}
 }

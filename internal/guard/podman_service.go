@@ -366,12 +366,12 @@ func (p *podmanServiceRoot) validate() error {
 		}
 		actual, _, e := serviceToolFingerprint(t.Path, key != "seccomp")
 		if e != nil || actual != t {
-			return Err
+			return workRefused("service dependency changed: " + key)
 		}
 	}
 	seccomp, e := p.read("seccomp.json", 2<<20)
 	if e != nil || serviceDigest(seccomp) != v.Tools["seccomp"].SHA256 {
-		return Err
+		return workRefused("service seccomp copy changed")
 	}
 	expected := serviceConfig(p.path, seccomp)
 	if len(v.Files) != len(expected) {
@@ -380,13 +380,13 @@ func (p *podmanServiceRoot) validate() error {
 	for name, want := range expected {
 		actual, e := p.read(name, 2<<20)
 		if e != nil || !bytes.Equal(want, actual) || v.Files[name] != serviceDigest(want) {
-			return Err
+			return workRefused("service config changed: " + name)
 		}
 	}
 	for _, role := range serviceRoles {
 		fi, e := p.root.Lstat(role)
 		if e != nil || !fi.IsDir() || fi.Mode()&os.ModeSymlink != 0 {
-			return Err
+			return workRefused("service role path changed: " + role)
 		}
 		r, e := p.root.OpenRoot(role)
 		if e != nil {
@@ -395,8 +395,11 @@ func (p *podmanServiceRoot) validate() error {
 		id, e := securefs.RootIdentity(r)
 		private := securefs.PrivateRoot(r)
 		r.Close()
-		if e != nil || !private || id != v.Roles[role] {
-			return Err
+		if e != nil || id != v.Roles[role] {
+			return workRefused("service role identity changed: " + role)
+		}
+		if !private {
+			return workRefused("service role no longer private: " + role)
 		}
 		if role == "hooks" || role == "home" {
 			f, e := p.root.Open(role)
@@ -406,7 +409,7 @@ func (p *podmanServiceRoot) validate() error {
 			entries, e := f.ReadDir(1)
 			f.Close()
 			if len(entries) != 0 || e != io.EOF {
-				return Err
+				return workRefused("unexpected service configuration in " + role)
 			}
 		}
 	}
@@ -583,8 +586,8 @@ func ServePodman(ctx context.Context, name string, out io.Writer) error {
 			if e := serviceReadiness(v, info, p); e != nil {
 				return e
 			}
-			if p.validate() != nil {
-				return workRefused("controlled service provision changed during startup")
+			if e := p.validate(); e != nil {
+				return e
 			}
 			if !serviceSocketOwned(filepath.Join(p.path, "service.sock")) {
 				return workRefused("controlled service endpoint ownership")
