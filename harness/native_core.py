@@ -96,6 +96,12 @@ def main():
     if system == 'linux':
         assert '--- PASS: TestRetirementNativeKnownChildAndNoFollow (' in native_tests, 'native Linux known-child/no-follow control did not execute'
     print('Native retirement parser controls executed=true; actual cgroup snapshots and action barriers are separate')
+    for test in ['TestV2NativeStartGoldenLegacyBytes', 'TestV2NativeStartStorageCopiesAndLegacyExclusion',
+                 'TestV2NativeStartCanonicalTransitionRefusals', 'TestV2NativeStartPublicationFailures',
+                 'TestV2NativeStartBoundsAndReservedCleanup', 'TestV2NativeStartProcessDeathBoundaries',
+                 'TestV2NativeStartFailedReturnAndRecordIdentity']:
+        assert '--- PASS: '+test+' (' in native_tests, 'native locator metadata control did not execute: '+test
+    print('Native locator metadata controls executed=true; captured provenance/provider order/barriers are separate')
     command(['go', 'vet', './...'])
     with tempfile.TemporaryDirectory(prefix='anv-native-clean-builds-') as build_temp:
         for index in ['a', 'b']:

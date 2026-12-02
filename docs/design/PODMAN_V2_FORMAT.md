@@ -10,6 +10,50 @@ Early review074 precedes implementation acceptance. Its namespace, case-alias an
 capacity feedback informs this protocol. Bounded implementation review and actual
 native evidence must accompany corresponding claims.
 
+## Native locator extension under qualification
+
+The distinct `start-ack-native` event stores the original captured retirement
+locator with Parent in the same private chained record. Early design review085
+precedes this extension. Its implementation/native acceptance is under
+qualification; no provider ordering, barrier, recovery or public Work is added.
+
+Only this event permits the new `retirement` field. A nil pointer is omitted to
+preserve the exact pre-extension bytes and field order; explicit null still fails
+canonical byte equality. A native ACK requires starting/pending-start, the already
+acknowledged full CID, matching independent intent binding, valid Parent and the
+complete canonical locator. Candidate/closing/done/wrong-stage histories refuse.
+The explicit native appender cannot run from a recovered/blocked view; the generic
+appender supplies no locator and cannot synthesize the native event. Inputs,
+retained state and returned snapshots own separate Nodes/Parent copies. Concurrent
+mutation of supplied objects is outside the serialized ownership contract.
+
+The old 4096-byte limit remains for every old/unknown event. Only the native ACK
+has a 20480-byte envelope bound; its locator independently retains the 16384-byte
+bound. The bounded reader identifies kind before applying the narrower cap. There
+is no sidecar or extra ACK slot: the 128-record ceiling and five cleanup slots
+remain. Publication uses the same exclusive create/write/private check/sync/close/
+directory sync/full-prefix replay before success. Observed invalid custody in the
+native-claim reader permanently poisons the object; a valid legacy/no-proof refusal
+does not. Failed storage can still prevent durable poison.
+
+Legacy parent-only records remain readable inert metadata. They permanently lack
+native proof and cannot be promoted by appending a native ACK, recapture, loading,
+tail loss or derived parent custody. `recordedRetirement` returns a copied recorded
+claim only; successful parsing/publication is not proof of capture provenance,
+provider order, successful original return or a no-further-action barrier. A
+complete valid native claim can survive a failed append/unsynced process death;
+reopening never permits Work/ACK resumption. Old readers intentionally reject the
+new field/kind. There is no automatic upgrade or normalization of old files.
+
+Six-native tests cover pinned old-byte compatibility, maximum-shaped payloads,
+event-specific boundaries, copy ownership, recovered/legacy/state refusals,
+publication/identity faults, reserved cleanup and process death at eight write
+boundaries. The actual Linux fixture stores the unchanged original live locator,
+closes/reopens private storage and uses that loaded locator for later read-only
+retirement. Its earlier model prefix is explicitly retrospective/synthetic:
+`provider_order_qualified=false`. It submits no new provider request and does not
+qualify ordered lifecycle journaling, crash cleanup or late-action exclusion.
+
 ## Binding and native custody
 
 The fixed domain is ANV-PODMAN-WORKSPACE-JOURNAL-2, version2/backend podman/policy
@@ -66,7 +110,7 @@ cannot allocate or resume Work and must freshly verify service/native/provider
 facts before any known-resource teardown. Poison-marker presence always refuses.
 Absent/done records never replace fresh absence checks on repeated recovery.
 
-Each record is at most4096bytes, at most128records, with at most4096entries in the
+Each legacy record is at most4096bytes (native ACK exception above), at most128records, with at most4096entries in the
 shared root scan. Five final record slots are reserved for exact teardown, absence
 and done. New begin/ACK pairs reserve their ACK plus those slots. A pre-write
 record-budget or recovered-mode refusal stops new Work while preserving already

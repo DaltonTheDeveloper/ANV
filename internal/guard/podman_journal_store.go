@@ -165,7 +165,7 @@ func (j *v2Journal) replay() ([][]byte, v2JournalState, error) {
 	records := [][]byte{}
 	previousFile, previousSHA := "", ""
 	for n, name := range names {
-		raw, id, e := v2Read(j.base.root, name, v2RecordLimit)
+		raw, id, e := v2Read(j.base.root, name, v2NativeRecordLimit)
 		if e != nil {
 			return nil, state, Err
 		}
@@ -227,6 +227,31 @@ func (j *v2Journal) poison() {
 }
 
 func (j *v2Journal) append(kind, cid string, parent *volumeParentIdentity) error {
+	return j.appendRecord(kind, cid, parent, nil)
+}
+
+// Internal metadata publication only; callers must independently qualify real
+// live capture and mutation ordering. No serialized locator attests its origin.
+func (j *v2Journal) appendNativeStart(parent *volumeParentIdentity, locator *retirementLocator) error {
+	return j.appendRecord("start-ack-native", "", parent, locator)
+}
+
+func (j *v2Journal) recordedRetirement() (retirementLocator, error) {
+	if j == nil || j.closed || j.poisoned {
+		return retirementLocator{}, Err
+	}
+	if !j.current() {
+		j.poison()
+		return retirementLocator{}, Err
+	}
+	l, e := v2RetirementCopy(j.state.retirement, j.intent.Binding, j.state.cid)
+	if e != nil {
+		return retirementLocator{}, Err // legacy parent-only history is ineligible
+	}
+	return *l, nil
+}
+
+func (j *v2Journal) appendRecord(kind, cid string, parent *volumeParentIdentity, locator *retirementLocator) error {
 	if j == nil || j.closed || j.poisoned {
 		return Err
 	}
@@ -244,7 +269,20 @@ func (j *v2Journal) append(kind, cid string, parent *volumeParentIdentity) error
 		}
 		return refuse()
 	}
-	r := v2Record{Domain: v2JournalDomain, Sequence: len(j.records), Kind: kind, CID: cid, Parent: parent}
+	var captured *retirementLocator
+	if locator != nil {
+		var e error
+		captured, e = v2RetirementCopy(locator, j.intent.Binding, j.state.cid)
+		if e != nil {
+			return refuse()
+		}
+	}
+	var parentCopy *volumeParentIdentity
+	if parent != nil {
+		copy := *parent
+		parentCopy = &copy
+	}
+	r := v2Record{Domain: v2JournalDomain, Sequence: len(j.records), Kind: kind, CID: cid, Parent: parentCopy, Retirement: captured}
 	if r.Sequence == 0 {
 		intent := j.intent
 		r.Intent = &intent
@@ -270,7 +308,7 @@ func (j *v2Journal) append(kind, cid string, parent *volumeParentIdentity) error
 		return refuse()
 	}
 	raw, e := json.Marshal(r)
-	if e != nil || len(raw) > v2RecordLimit {
+	if e != nil || len(raw) > v2RecordBound(kind) {
 		return refuse()
 	}
 	n, e := j.ops.write(f, raw)

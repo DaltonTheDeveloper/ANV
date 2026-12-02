@@ -137,5 +137,9 @@
   "podman_native_retirement_snapshot_scope": "Internal read-only original-live-session locator/retirement snapshots at153258c; actual rootful native Linux amd64+arm64 twice,6native core suites twice, review081/results083/artifacts084. No durable locator/startACK or journal integration, action barrier, provider recovery or Work admission. VM/WSL2/online/full product remain pending.",
   "podman_native_retirement_core_review": "harness/evidence/081-independent-retirement-core-review.md",
   "podman_native_retirement_fixture_review": "harness/evidence/081-independent-retirement-fixture-review.md",
-  "podman_native_retirement_evidence": "harness/evidence/083-native-retirement-hosted.json"
+  "podman_native_retirement_evidence": "harness/evidence/083-native-retirement-hosted.json",
+  "podman_native_locator_storage_implemented": true,
+  "podman_native_locator_storage_verified": false,
+  "podman_native_locator_storage_early_review": "harness/evidence/085-early-native-start-locator-review.md",
+  "podman_native_locator_storage_scope": "Distinct bounded canonical native-start record under qualification; exact legacy bytes and permanent native-proof exclusion, storage/copy/fault/death/budget tests. Actual fixture explicitly retrospective/synthetic; no durable provider order, barrier, recovery or Work admission. Native CI/current implementation review pending."
 }

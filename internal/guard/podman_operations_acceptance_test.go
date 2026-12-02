@@ -43,6 +43,7 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 	observations := []kernelMeasurement{}
 	custodyFacts := map[string]any{}
 	v2Facts := map[string]bool{}
+	nativeLocatorFacts := map[string]bool{}
 	retirementFacts := map[string]any{}
 	execObservations := []map[string]any{}
 	defer func() {
@@ -53,7 +54,7 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 				t.Error("exact lifecycle cleanup unresolved", e)
 			}
 		}
-		b, _ := json.Marshal(map[string]any{"classification": "AUTHENTICATED_SYNTHETIC_RETIREMENT_SNAPSHOT_ONLY", "transaction": transaction, "container": w.cid, "volume": w.volume, "checks": checks, "kernel_measurements": observations, "finite_exec": execObservations, "retained_custody": custodyFacts, "v2_intent_metadata": v2Facts, "native_retirement": retirementFacts, "exec_unresolved": w.execBlocked, "unknown_create_retained": w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged, "workspace_admission": false})
+		b, _ := json.Marshal(map[string]any{"classification": "AUTHENTICATED_SYNTHETIC_DURABLE_LOCATOR_STORAGE_ONLY", "transaction": transaction, "container": w.cid, "volume": w.volume, "checks": checks, "kernel_measurements": observations, "finite_exec": execObservations, "retained_custody": custodyFacts, "v2_intent_metadata": v2Facts, "native_locator_metadata": nativeLocatorFacts, "provider_order_qualified": false, "native_retirement": retirementFacts, "exec_unresolved": w.execBlocked, "unknown_create_retained": w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged, "workspace_admission": false})
 		fmt.Println("ANV_PODMAN_OPERATIONS_OBSERVATION=" + string(b))
 	}()
 	v2Facts = proveV2IntentMetadata(t, ctx, a, image, transaction)
@@ -116,6 +117,8 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 	if e != nil {
 		t.Fatal("actual captured locator canonical roundtrip", e)
 	}
+	locator, nativeLocatorFacts = proveV2NativeLocatorMetadata(t, ctx, a, locator, retained.parent.identity())
+	checks["actual_captured_locator_private_storage_and_cleanup_only_reopen"] = true
 	retirementFacts["locator"] = locator
 	running, e := observeRetirement(ctx, a, locator)
 	if e != nil || running.InitRetired || running.Domain != "populated" || running.RetiredSnapshot {

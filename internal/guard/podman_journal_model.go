@@ -12,7 +12,15 @@ import (
 const v2JournalDomain = "ANV-PODMAN-WORKSPACE-JOURNAL-2"
 const v2JournalPolicy = "native-rootful-linux-offline-1"
 const v2RecordLimit = 4096
+const v2NativeRecordLimit = retirementLimit + 4096
 const v2RecordCount = 128
+
+func v2RecordBound(kind string) int {
+	if kind == "start-ack-native" {
+		return v2NativeRecordLimit
+	}
+	return v2RecordLimit
+}
 
 func v2BudgetAllows(sequence int, kind string) bool {
 	if sequence < 0 || sequence >= v2RecordCount {
@@ -76,16 +84,19 @@ type v2Record struct {
 	Intent       *v2Intent             `json:"intent"`
 	CID          string                `json:"container_id"`
 	Parent       *volumeParentIdentity `json:"parent_custody"`
+	// Omission preserves the exact legacy encoding; explicit null is rejected by
+	// canonical roundtrip. Only start-ack-native can carry this extension.
+	Retirement *retirementLocator `json:"retirement,omitempty"`
 }
 
 func parseV2Record(raw []byte, file string, sequence int, previousFile, previousSHA string) (v2Record, error) {
 	var r v2Record
-	if len(raw) == 0 || len(raw) > v2RecordLimit || sequence < 0 || sequence >= v2RecordCount || !nativeJournalID(file) {
+	if len(raw) == 0 || len(raw) > v2NativeRecordLimit || sequence < 0 || sequence >= v2RecordCount || !nativeJournalID(file) {
 		return r, Err
 	}
 	d := json.NewDecoder(bytes.NewReader(raw))
 	d.DisallowUnknownFields()
-	if d.Decode(&r) != nil {
+	if d.Decode(&r) != nil || len(raw) > v2RecordBound(r.Kind) {
 		return v2Record{}, Err
 	}
 	canonical, e := json.Marshal(r)
@@ -119,6 +130,7 @@ type v2JournalState struct {
 	phase, pending                               string
 	cid, candidate                               string
 	parent                                       *volumeParentIdentity
+	retirement                                   *retirementLocator
 	closing, containerAbsent, volumeAbsent, done bool
 }
 
@@ -134,7 +146,10 @@ func applyV2Record(s v2JournalState, r v2Record, b v2Binding) (v2JournalState, e
 	if r.Kind != "container-ack" && r.Kind != "container-candidate" && r.CID != "" {
 		return s, Err
 	}
-	if r.Kind != "start-ack" && r.Parent != nil {
+	if r.Kind != "start-ack" && r.Kind != "start-ack-native" && r.Parent != nil {
+		return s, Err
+	}
+	if r.Kind != "start-ack-native" && r.Retirement != nil {
 		return s, Err
 	}
 	switch r.Kind {
@@ -175,9 +190,16 @@ func applyV2Record(s v2JournalState, r v2Record, b v2Binding) (v2JournalState, e
 		}
 		s.phase = "starting"
 		s.pending = "start"
-	case "start-ack":
+	case "start-ack", "start-ack-native":
 		if s.phase != "starting" || s.pending != "start" || !validV2Parent(r.Parent, b) {
 			return s, Err
+		}
+		if r.Kind == "start-ack-native" {
+			locator, e := v2RetirementCopy(r.Retirement, b, s.cid)
+			if e != nil || s.candidate != "" || s.closing {
+				return s, Err
+			}
+			s.retirement = locator
 		}
 		copy := *r.Parent
 		s.parent = &copy
@@ -243,6 +265,28 @@ func applyV2Record(s v2JournalState, r v2Record, b v2Binding) (v2JournalState, e
 		return s, Err
 	}
 	return s, nil
+}
+
+// A copy is a recorded metadata claim, never capture provenance or provider
+// authority. Enforce the independent locator limit as well as its envelope bound.
+func v2RetirementCopy(l *retirementLocator, binding v2Binding, cid string) (*retirementLocator, error) {
+	if l == nil {
+		return nil, Err
+	}
+	copy := *l
+	copy.Nodes = append([]retirementNode(nil), l.Nodes...)
+	if copy.Binding != binding || copy.CID != cid || !regexpContainerID(cid) {
+		return nil, Err
+	}
+	raw, e := json.Marshal(copy)
+	if e != nil {
+		return nil, Err
+	}
+	parsed, e := parseRetirementLocator(raw)
+	if e != nil {
+		return nil, Err
+	}
+	return &parsed, nil
 }
 
 func v2RecoveryEvent(kind string) bool {

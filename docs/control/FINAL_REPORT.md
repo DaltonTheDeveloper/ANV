@@ -9,6 +9,20 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
+The native-start locator storage extension is under qualification. A distinct
+`start-ack-native` record binds Parent plus the original locator to the already
+acknowledged CID and independent intent binding. Legacy records retain exact bytes
+and permanently lack native proof; explicit null and locator-bearing other events
+refuse. The new event keeps a bounded payload, private publication/poison gates,
+cleanup-only reopening and reserved teardown capacity. Local tests cover copies,
+legacy golden bytes, size/state/fault/identity controls and eight own-process death
+boundaries. Actual native CI and current implementation review are pending.
+
+This phase stores metadata only. The actual captured-locator fixture explicitly
+uses a retrospective synthetic prefix and reports provider_order_qualified=false;
+it cannot qualify mutation ordering, barriers, recovery or public Work. All 80
+full-product cells remain pending. Read docs/design/PODMAN_V2_FORMAT.md and085.
+
 At verified source `153258c`, the internal read-only native retirement component
 passes actual rootful Linux amd64+arm64 fixtures twice. A locator captured from the
 original strict live session binds init PID/birth, full CID, cgroup2 root/mount ID

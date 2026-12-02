@@ -12,3 +12,4 @@ harness/evidence/native-core-153258c/*.json -text whitespace=cr-at-eol
 harness/evidence/083-retirement-arm64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
 harness/evidence/083-retirement-amd64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
 harness/evidence/083-retirement-docker-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+internal/guard/testdata/podman-v2-legacy-4c772ad.jsonl -text
