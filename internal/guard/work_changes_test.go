@@ -14,7 +14,7 @@ func TestReviewedWorkspaceMountDiagnostics(t *testing.T) {
 		t.Fatal("positive private mount", err)
 	}
 	for _, test := range []struct{ before, after, reason string }{
-		{" - tmpfs", " master:123 - tmpfs", "guest private propagation"},
+		{" - tmpfs", " shared:123 - tmpfs", "guest private propagation"},
 		{"rw,nosuid,nodev", "rw,nodev", "required mount flag nosuid"},
 		{"0:7", "0:8", "work mount device"},
 		{"tmpfs tmpfs", "tmpfs synthetic-untrusted-value", "work mount source"},
@@ -27,6 +27,25 @@ func TestReviewedWorkspaceMountDiagnostics(t *testing.T) {
 		_, err := dockerChangesMount([]byte(raw), "/work", "0:7", true)
 		if !errors.Is(err, Err) || err.Error() != "guard refused: reviewed workspace "+test.reason || strings.Contains(err.Error(), "synthetic-untrusted-value") {
 			t.Fatal("closed phase/refusal contract", test.reason, err)
+		}
+	}
+}
+
+func TestReviewedWorkspacePropagationBinding(t *testing.T) {
+	root := "10 1 0:1 / / ro - overlay overlay ro\n"
+	work := "11 10 0:7 / /work rw,nosuid,nodev master:123 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534\n"
+	guest, err := dockerChangesMount([]byte(root+work), "/work", "0:7", true)
+	if err != nil || guest.Propagation != "master:123" || dockerChangesPropagation("shared:123", guest.Propagation) != nil || dockerChangesPropagation("", "") != nil {
+		t.Fatal("private/bound one-way shape", guest, err)
+	}
+	for _, pair := range [][2]string{{"shared:124", "master:123"}, {"", "master:123"}, {"shared:123", "shared:123"}, {"shared:123", "master:123 shared:4"}, {"shared:123", "master:123 propagate_from:4"}, {"shared:123 master:4", "master:123"}, {"shared:0123", "master:123"}, {"shared:123", "master:0123"}, {"shared:0", "master:0"}} {
+		if err := dockerChangesPropagation(pair[0], pair[1]); !errors.Is(err, Err) {
+			t.Fatal("unbound/shared/ambiguous propagation admitted", pair, err)
+		}
+	}
+	for _, tag := range []string{"shared:123", "master:123 shared:4", "master:123 propagate_from:4", "master:0123", "master:0", "unbindable"} {
+		if _, err := dockerChangesMount([]byte(root+strings.Replace(work, "master:123", tag, 1)), "/work", "0:7", true); !errors.Is(err, Err) {
+			t.Fatal("unsupported guest shape", tag, err)
 		}
 	}
 }

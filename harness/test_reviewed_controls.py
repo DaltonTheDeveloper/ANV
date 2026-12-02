@@ -41,7 +41,7 @@ class ReviewedProofControls(unittest.TestCase):
         guest_raw=('10 1 0:1 / / ro - overlay overlay ro\n'+guest+'\n').encode()
         observation={'scope':'source-free metadata observation only',
                      'original_handles_closed':True,'resources_restored':True,
-                     'original_frozen_brackets_verified':True,'native_capture_pass':False,
+                     'original_frozen_brackets_verified':True,'guest_mount_eperm':True,'native_capture_pass':False,
                      'guest_work_rows':[guest],'host_work_rows':[host],'guest_root_flags':['ro'],
                      'image':'sha256:'+'c'*64,'transaction':tx,'original_cid':'a'*64,
                      'host_mount_id':12,'guest_mount_id':11,'original_tmpfs_device':7,'original_tmpfs_inode':123,
@@ -62,6 +62,16 @@ class ReviewedProofControls(unittest.TestCase):
             changed=dict(observation,**change)
             new_line=b'ANV_REVIEWED_MOUNT_OBSERVATION='+json.dumps(changed).encode()+b'\n'
             with self.subTest(change=change),self.assertRaises(AssertionError):verify_native_prelude(log.replace(observation_line,new_line),guest_raw)
+        controls={'guest_propagation':'master:3','guest_child_observed':True,'guest_marker_visible':True,
+                  'changed_expectation_refused':True,'host_marker_read_positive':True,
+                  'candidate_crossing_refused':True,'current_and_collection_refused':True,'original_state_restored':True}
+        admitted=dict(observation,native_capture_pass=True,propagation_control=controls)
+        admitted_line=b'ANV_REVIEWED_MOUNT_OBSERVATION='+json.dumps(admitted).encode()+b'\n'
+        verify_native_prelude(log.replace(observation_line,admitted_line),guest_raw)
+        for key in ('guest_child_observed','guest_marker_visible','candidate_crossing_refused','current_and_collection_refused','original_state_restored'):
+            broken=dict(admitted,propagation_control=dict(controls,**{key:False}))
+            line=b'ANV_REVIEWED_MOUNT_OBSERVATION='+json.dumps(broken).encode()+b'\n'
+            with self.subTest(key=key),self.assertRaises(AssertionError):verify_native_prelude(log.replace(observation_line,line),guest_raw)
         for bad in (b'PASS\n', b'testing: warning: no tests to run\nPASS\n',
                     log.replace(ROOT_MARKER, b'non-root refusal'),
                     log.replace(observation_line,b''),

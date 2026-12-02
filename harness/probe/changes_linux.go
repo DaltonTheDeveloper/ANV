@@ -15,6 +15,35 @@ import (
 	"golang.org/x/sys/unix"
 )
 
+// Fixed synthetic negative control, not a product setup helper.
+func reviewedMountDenied() int {
+	if os.Geteuid() != 65534 || os.Getegid() != 65534 {
+		return 70
+	}
+	const target = "/work/.anv-mount-denial-control"
+	if os.Mkdir(target, 0700) != nil {
+		return 71
+	}
+	err := unix.Mount("tmpfs", target, "tmpfs", unix.MS_NOSUID|unix.MS_NODEV|unix.MS_NOEXEC, "size=4096,mode=0700,uid=65534,gid=65534")
+	if err == nil {
+		if unix.Unmount(target, 0) != nil { // Only the owned synthetic mount.
+			return 75
+		}
+		if os.Remove(target) != nil {
+			return 74
+		}
+		return 72
+	}
+	if os.Remove(target) != nil {
+		return 74
+	}
+	if err != unix.EPERM {
+		return 73
+	}
+	fmt.Println("ANV_REVIEWED_GUEST_MOUNT_EPERM")
+	return 0
+}
+
 // The identical metadata probe is also run in a separate host-only synthetic
 // ExtraFiles positive. It never opens or prints unknown descriptor contents.
 func reviewedUnexpectedFD() bool {

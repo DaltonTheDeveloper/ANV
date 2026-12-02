@@ -201,6 +201,12 @@ unapproved deletion, cancellation or cleanup failure withhold the entire patch.
 No unlock key is accepted and no project credentials, host files or supervisor
 handles are passed to the tool. Source selection still requires owner review.
 
+Use a trusted host. Supported Docker mounts can receive privileged host mount
+changes while the tool is live. The host must not introduce sensitive mounts or
+content into that workspace. ANV refuses export after detected mount changes;
+that refusal cannot undo content the tool already read. Unrestricted host agents
+and hostile same-UID host processes remain outside this boundary.
+
 `--runtime-state PRIVATE_RUNTIME_DIR` is optional for these commands, using the
 existing separately initialized source-free cleanup journal. A restarted process
 cannot resume original descriptor custody or export an interrupted patch. Follow

@@ -160,6 +160,10 @@ try:
     observation=verify_native_prelude(primitive,(out/'guest-mountinfo.raw').read_bytes())
     assert observation['image']==a.image,'source-free observer used a different image'
     report['source_free_mount_observation_verified']=True
+    report['source_free_mount_capture_pass']=observation['native_capture_pass']
+    report['source_free_propagation_mechanism_controls_verified']=observation['native_capture_pass']
+    report['source_free_mount_observation']=observation
+    assert observation['native_capture_pass'] is True,'diagnostic-only source-free capture cannot qualify the native workflow'
     report['native_root_primitive_controls_verified']=True
     report['native_primitive_log_sha256']=sha(primitive)
     arch={'x86_64':'amd64','aarch64':'arm64'}[platform.machine().lower()]

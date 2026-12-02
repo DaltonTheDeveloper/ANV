@@ -21,6 +21,9 @@ func main() {
 	// Synthetic fixture only: keep its runtime within one CPU without retaining
 	// a runtime-created cpu.max FD that would obscure the inheritance probe.
 	runtime.GOMAXPROCS(1)
+	if len(os.Args) == 2 && os.Args[1] == "reviewed-mount-denied" {
+		os.Exit(reviewedMountDenied())
+	}
 	if len(os.Args) == 2 && os.Args[1] == "reviewed-fd-control" {
 		if reviewedUnexpectedFD() {
 			fmt.Println("ANV_REVIEWED_FD_POSITIVE")

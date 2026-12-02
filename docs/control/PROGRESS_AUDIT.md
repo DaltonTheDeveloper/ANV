@@ -1,29 +1,33 @@
 # Progress and review brief
 
-Updated 2026-12-02, 22:30 UTC. Prepared for independent ChatGPT/Codex review.
+Updated 2026-12-02, 22:55 UTC. Prepared for independent ChatGPT/Codex review.
 
 ## Latest native diagnosis
 
-Actual097d7ca native observations now identify the mismatch: guest /work is a
-sole slave mount (`master:191` AMD64 / `master:323` ARM64), bound to the original
-host's matching shared group. The current parser requires private propagation
-and correctly refuses. Both source-free observer/freeze/cleanup receipts verify;
-both later product capability reports remain false with zero project cases.
-Read [130](../../harness/evidence/130-native-mount-result.md) for exact rows, ZIP digests, raw bytes and limits.
+The bound one-way Docker correction is implemented locally after early review:
+private guest propagation, or sole canonical guest master:N matching the original
+sole host shared:N, with exact original propagation continuity and all prior
+identity/freeze/no-child/noXDEV/UID/caps/seccomp/authority/cleanup gates. No agent
+privilege, namespace helper, volume option, V1 recovery or Podman change is added.
 
-The next implementation has early bounded backend/security review: private guest
-or sole canonical master:N bound to original host shared:N, exact original
-propagation continuity, all existing identity/freeze/no-child/noXDEV/caps gates.
-A slave receives host-originated mounts; final refusal cannot undo prior guest
-access. The trusted host must not introduce sensitive mounts/content while live.
-No private-propagation claim or hostile-host protection is implied. Actual ingress,
-crossing/current refusal and denied guest-mount controls are required before
-qualification. No policy/admission change is implemented by this status commit.
+New source-free controls require guest mount EPERM with checked cleanup, a valid
+synthetic host child-mount marker visible through the original slave guest view,
+then kernel EXDEV/candidate/current/nil-collection refusals and exact restoration.
+Private guest mode requires no host marker visibility. Native capture/control
+positives are mandatory before the producer can qualify or enter project cases;
+a diagnostic-only false capture cannot count as a passing workflow.
 
-All six native/build/assembly, legacy Docker/PTY, unit/scan and both backend jobs
-pass at097d7ca; publication shards were still running at the recorded snapshot.
-These are job receipts; no new downloaded candidate-byte proof is assembled.
-Goal ACTIVE; full release BLOCKED/all80 pending. No merge or publication.
+Both bounded final reviews are complete; fresh native qualification is pending. Local
+race/vet/build and23 Python tests pass. Actual new root controls and21-case stream/
+PTY workflow are unrun at this checkpoint. Slave ingress is an explicit limit:
+the trusted host must not introduce sensitive mounts/content while live, and
+postchecks cannot undo a prior guest read. Read [131](../../harness/evidence/131-bound-propagation.md).
+
+Observed130 raw rows/ZIPs remain the actual basis: both previous product captures
+fail while metadata/freeze/observer cleanup receipts verify. All ordinary097d7ca
+native/build/assembly, Docker/PTY, unit/scan, backend and publication jobs pass;
+no new downloaded candidate-byte proof is assembled. Full release stays
+BLOCKED/all80 pending; goal ACTIVE. No merge or publication is authorized.
 
 ## First hosted result and next diagnostic step
 

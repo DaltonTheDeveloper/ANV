@@ -1,0 +1,27 @@
+{
+  "anv_observed_source": "097d7ca5c0197c3d0d7fb52268151a10bdd9a56e",
+  "moby_reference_commit": "6430e49a55babd9b8f4d08e70ecb2b68900770fe",
+  "linux_reference": "v6.8 semantics documentation/source, not installed-kernel proof",
+  "runc_reference": "v1.2.6 illustrative path, not installed-runtime proof",
+  "scope": "early design + provided artifact consistency replay; no implementation/native execution qualification",
+  "sha256": {
+    "/workspace/scratch/anv-131-backend-propagation-design/anv-at-097d7ca/SECURITY.md": "80b5505403334215b48b88d4c8d9611524c10886bd40a3efafcaed83d78c3123",
+    "/workspace/scratch/anv-131-backend-propagation-design/anv-at-097d7ca/docs/design/THREAT_MODEL.md": "28d7caa2cfd84adf4372f99a65438963c16d409ef9b32afe0577620b3633082a",
+    "/workspace/scratch/anv-131-backend-propagation-design/anv-at-097d7ca/internal/guard/work.go": "1262200b42be6e12fb49be583cc337c0c8f978d50a7a6bc1566f4bcb024c61e1",
+    "/workspace/scratch/anv-131-backend-propagation-design/anv-at-097d7ca/internal/guard/work_changes_metadata.go": "4e2d0f835953bea953fdee80a9a33d9fb521417653bf4e8822a36cd2228c2a5c",
+    "/workspace/scratch/anv-131-backend-propagation-design/anv-at-097d7ca/internal/guard/work_changes_native_linux.go": "2ab30a3f58c6b6f610b01a3c3504ad8f8eb6ee4927773e46ff29f57653ee884c",
+    "/workspace/scratch/anv-131-backend-propagation-design/anv-at-097d7ca/internal/guard/work_changes_read_linux.go": "78d67f8780ebd2562ea325af4c857291c14e415a602e234f325236f479c04a45",
+    "/workspace/scratch/anv-131-backend-propagation-design/daemon_oci_linux.go": "816b53630dca6536a0ea97a2e9156818ec2a855761c887e3b5372c06ca198b3a",
+    "/workspace/scratch/anv-131-backend-propagation-design/linux-v6.8-proc_namespace.c": "2c763d7a7e4c5ecd6f0034f57b1bbed42c99c9989237b039325032811d0032a5",
+    "/workspace/scratch/anv-131-backend-propagation-design/linux-v6.8-sharedsubtree.rst": "cec6fa84db8c754ed0b447ae293bb0885ca4bf59960d293cdf96b8bc634c7c69",
+    "/workspace/scratch/anv-131-backend-propagation-design/moby28_mounter_linux.go": "1e30e28f7f549ce4350b184ce04366c729854fb66e6f11e5f775338e2485f1fe",
+    "/workspace/scratch/anv-131-backend-propagation-design/moby28_vendor_github.com_moby_sys_mount_flags_unix.go": "64c25d24b55a632c99995385d98c1f144970130f8cf50012391319e88cee1a46",
+    "/workspace/scratch/anv-131-backend-propagation-design/moby28_vendor_github.com_moby_sys_mount_mount_unix.go": "db8f92ad287e17e7941bae6e72430957a73c2cb0c768cc866279880767a4f50e",
+    "/workspace/scratch/anv-131-backend-propagation-design/replay-observations.py": "29ede97c529554b8d1398cc0b9fa55afde8e68c749733b34cefece53d9a7620e",
+    "/workspace/scratch/anv-131-backend-propagation-design/replayed-observations.json": "393cada4a84d0481b3a718e4a32332060f10e1135d7826957c771965e15c2de1",
+    "/workspace/scratch/anv-131-backend-propagation-design/reviewed-controls-at-097d7ca.py.txt": "b6808d69942364795bee5f0e6a363ca2b730b1cb0f492bec45f50c6b06dddd2d",
+    "/workspace/scratch/anv-131-backend-propagation-design/runc-v1.2.6_libcontainer_rootfs_linux.go": "29bda7def737b0ccfbcc4ffa42b0090d2aa60334fe93fde5d2e382f771a06184",
+    "/workspace/scratch/anv-131-backend-propagation-design/runc-v1.2.6_libcontainer_specconv_spec_linux.go": "2a406b28501f7800b98a84126bd4d0c2eb8d3e4a55da6a1565116fc630427914",
+    "/workspace/scratch/anv-131-backend-propagation-design/volume_mounts_linux_parser.go": "09359777b76633922e6329abdc2b60a7298f51c45dc26a1c14fc703ed6c02c9f"
+  }
+}

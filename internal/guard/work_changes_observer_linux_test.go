@@ -128,8 +128,16 @@ func TestReviewedWorkspaceNativeMountObservation(t *testing.T) {
 		t.Fatal("container create not acknowledged; do not adopt an unknown result")
 	}
 	cid = created
-	if client.inspect(ctx, cid, nil, volume, mountpoint) != nil || client.command(ctx, "start", cid).Run() != nil || client.command(ctx, "pause", cid).Run() != nil {
-		t.Fatal("original source-free container policy/start/pause")
+	if client.inspect(ctx, cid, nil, volume, mountpoint) != nil || client.command(ctx, "start", cid).Run() != nil {
+		t.Fatal("original source-free container policy/start")
+	}
+	denied, err := dockerOutput(ctx, client, "exec", "--user=65534:65534", "--workdir=/work", cid, "/probe", "reviewed-mount-denied")
+	if err != nil || string(denied) != "ANV_REVIEWED_GUEST_MOUNT_EPERM\n" {
+		t.Fatal("synthetic guest mount denial did not execute")
+	}
+	observation["guest_mount_eperm"] = true
+	if client.command(ctx, "pause", cid).Run() != nil {
+		t.Fatal("original source-free container pause")
 	}
 	paused = true
 	err = native.capture(ctx, cid, volume, mountpoint, tx, image)
@@ -253,4 +261,7 @@ func TestReviewedWorkspaceNativeMountObservation(t *testing.T) {
 	observation["original_frozen_brackets_verified"] = true
 	observation["original_cid"] = cid
 	observation["transaction"] = tx
+	if observation["native_capture_pass"] == true {
+		observation["propagation_control"] = reviewedPropagationControl(t, ctx, native)
+	}
 }

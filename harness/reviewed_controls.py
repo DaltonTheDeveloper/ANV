@@ -38,7 +38,7 @@ def verify_native_prelude(data, guest_raw):
     assert len(observations)==1, 'missing/ambiguous source-free mount observation'
     observation=json.loads(observations[0])
     assert observation['scope']=='source-free metadata observation only'
-    for key in ('original_handles_closed','resources_restored','original_frozen_brackets_verified'):
+    for key in ('original_handles_closed','resources_restored','original_frozen_brackets_verified','guest_mount_eperm'):
         assert observation[key] is True, 'source-free observation lacked '+key
     assert type(observation['native_capture_pass']) is bool
     assert re.fullmatch('[0-9a-f]{32}',observation['transaction'])
@@ -73,6 +73,19 @@ def verify_native_prelude(data, guest_raw):
     root_flags=[line.split()[5].decode() for line in guest_raw.split(b'\n') if len(line.split())>=6 and line.split()[4]==b'/']
     assert type(observation['guest_root_flags']) is list and observation['guest_root_flags']==root_flags
     assert 0<len(root_flags)<=8 and all(len(flags)<=256 for flags in root_flags)
+    if observation['native_capture_pass']:
+        control=observation['propagation_control']
+        assert type(control) is dict
+        propagation=' '.join(guest_fields[6:])
+        assert control['guest_propagation']==propagation
+        if propagation:
+            assert re.fullmatch('master:[1-9][0-9]*',propagation)
+            assert host_fields[6:]==['shared:'+propagation.removeprefix('master:')]
+        assert type(control['guest_child_observed']) is bool and control['guest_child_observed']==bool(propagation)
+        assert type(control['guest_marker_visible']) is bool and control['guest_marker_visible']==bool(propagation)
+        for key in ('changed_expectation_refused','host_marker_read_positive','candidate_crossing_refused',
+                    'current_and_collection_refused','original_state_restored'):
+            assert control[key] is True,'missing actual propagation control '+key
     # These are receipt links, deliberately not a second mount-policy parser.
     # A guest row refused by Work must remain observable without admission.
     return observation

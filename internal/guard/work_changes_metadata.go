@@ -142,7 +142,7 @@ func dockerChangesMount(raw []byte, destination, device string, guest bool) (cha
 		if l[4] != destination {
 			continue
 		}
-		if result.ID != 0 || l[3] != "/" || l[2] != device || r[0] != "tmpfs" || r[1] != "tmpfs" || guest && len(l) != 6 {
+		if result.ID != 0 || l[3] != "/" || l[2] != device || r[0] != "tmpfs" || r[1] != "tmpfs" || guest && len(l) != 6 && (len(l) != 7 || !strings.HasPrefix(l[6], "master:")) {
 			reason := "guest private propagation"
 			switch {
 			case result.ID != 0:
@@ -163,7 +163,7 @@ func dockerChangesMount(raw []byte, destination, device string, guest bool) (cha
 			kind, value, ok := strings.Cut(tag, ":")
 			if tag != "unbindable" {
 				n, e := strconv.ParseUint(value, 10, 64)
-				if !ok || e != nil || n == 0 || kind != "shared" && kind != "master" && kind != "propagate_from" {
+				if !ok || e != nil || n == 0 || kind != "shared" && kind != "master" && kind != "propagate_from" || guest && strconv.FormatUint(n, 10) != value {
 					return changesMount{}, workRefused("reviewed workspace host propagation tag")
 				}
 			}
@@ -214,4 +214,20 @@ func dockerChangesMount(raw []byte, destination, device string, guest bool) (cha
 		return changesMount{}, workRefused("reviewed workspace work mount or guest root cardinality")
 	}
 	return result, nil
+}
+
+// A private guest has no propagation authority. The additional native Docker
+// shape is a one-way slave of the exact original sole host shared group. Host
+// mounts can enter that guest; the existing trusted-host prerequisite applies.
+// Callers retain both original strings and recheck them at every live gate.
+func dockerChangesPropagation(host, guest string) error {
+	if guest == "" {
+		return nil
+	}
+	value, ok := strings.CutPrefix(guest, "master:")
+	n, err := strconv.ParseUint(value, 10, 64)
+	if !ok || err != nil || n == 0 || strconv.FormatUint(n, 10) != value || host != "shared:"+value {
+		return workRefused("reviewed workspace original one-way propagation binding")
+	}
+	return nil
 }

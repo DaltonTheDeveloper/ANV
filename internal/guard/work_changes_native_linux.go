@@ -50,7 +50,7 @@ type nativeChangesSession struct {
 	groupFile, data, guestData, volumeParent *os.File
 	groupStamp, dataStamp                    nativeDirIdentity
 	hostMount, guestMount, groupMount        uint64
-	hostPropagation                          string
+	hostPropagation, guestPropagation        string
 	captured                                 bool
 }
 
@@ -560,9 +560,14 @@ func (s *nativeChangesSession) capture(ctx context.Context, cid, volume, mountpo
 	if e != nil {
 		return workRefused("reviewed workspace original guest mount")
 	}
-	if _, e = dockerChangesMountMustRead(s.init, "mountinfo", "/work", device, true); e != nil {
+	guestMount, e := dockerChangesMountMustRead(s.init, "mountinfo", "/work", device, true)
+	if e != nil {
 		return fmt.Errorf("%w: original guest mountinfo", e)
 	}
+	if e = dockerChangesPropagation(s.hostPropagation, guestMount.Propagation); e != nil {
+		return e
+	}
+	s.guestPropagation = guestMount.Propagation
 	s.captured = true
 	return s.current(ctx, true)
 }
@@ -678,8 +683,11 @@ func (s *nativeChangesSession) current(ctx context.Context, paused bool) error {
 		return workRefused("reviewed workspace init mount correspondence")
 	}
 	workMount, e := dockerChangesMountMustRead(s.init, "mountinfo", "/work", device, true)
+	if e != nil {
+		return fmt.Errorf("%w: current guest mountinfo", e)
+	}
 	self, se := kernelRoot("/proc/self", unix.PROC_SUPER_MAGIC)
-	if e != nil || se != nil {
+	if se != nil {
 		if self != nil {
 			self.Close()
 		}
@@ -688,6 +696,12 @@ func (s *nativeChangesSession) current(ctx context.Context, paused bool) error {
 	hostMount, e := dockerChangesMountMustRead(self, "mountinfo", s.mountpoint, device, false)
 	selfMounts, me := kernelRead(self, "mountinfo", 1<<20)
 	fe = self.Close()
+	if e != nil {
+		return fmt.Errorf("%w: current host mountinfo", e)
+	}
+	if workMount.Propagation != s.guestPropagation || dockerChangesPropagation(hostMount.Propagation, workMount.Propagation) != nil {
+		return workRefused("reviewed workspace original propagation continuity")
+	}
 	if e != nil || me != nil || fe != nil || hostMount.ID != s.hostMount || hostMount.Propagation != s.hostPropagation || workMount.ID != s.guestMount ||
 		kernelCgroupMount(selfMounts, fmt.Sprintf("%d:%d", unix.Major(s.groupStamp.Device), unix.Minor(s.groupStamp.Device))) != nil {
 		return workRefused("reviewed workspace namespace-local mount identity")

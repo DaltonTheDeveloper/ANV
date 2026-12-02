@@ -116,6 +116,24 @@ only for comparison against the original held descriptors, never to replace
 custody. Path substitution, detach/unmount, remount, changed native mapping,
 changed permissions/ACL, proc exit/reuse or unexpected mount refuses.
 
+Actual native evidence130 observes Docker named-volume host `shared:N` and guest
+sole `master:N`. The new closed branch accepts private guest propagation, or
+only that canonical sole guest master bound to the original sole host shared
+group. It stores both original propagation strings and requires exact continuity
+with the original namespace-local mount IDs/inodes. Guest shared, unknown or
+additional tags, wrong groups and changed original state refuse. No volume-option,
+V1 journal authority, default Work or Podman policy changes are made by this branch.
+
+This one-way slave is distinct from private propagation. A privileged host can
+introduce a child mount visible to the guest while it is live. The trusted owner
+host must not introduce sensitive mounts/content during a session. Current-state
+and NO_XDEV checks withhold an unsafe export; they cannot undo earlier guest
+access. This preserves the existing trusted-host/same-UID exclusion and does not
+claim protection against host-originated injection or add guest capabilities.
+Actual source-free controls require a valid marker's host/guest-view ingress,
+kernel EXDEV and candidate refusal, child-mount current/collection refusal, exact
+owned restoration, and guest mount EPERM before native qualification.
+
 ## Integration and qualification
 
 Root implements the whole CLI/guard/native-read/patch workflow after early review.
