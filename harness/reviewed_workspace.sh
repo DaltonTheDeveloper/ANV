@@ -36,11 +36,12 @@ COPY --chmod=0755 go /opt/go
 DOCKER
 docker_reviewed build --network=none --tag "anv-reviewed-$(basename "$fixture_tmp" | tr '[:upper:]' '[:lower:]')" "$fixture_tmp/context" > "$fixture_output/image-build.log"
 fixture_image=$(docker_reviewed image ls --no-trunc --quiet "anv-reviewed-$(basename "$fixture_tmp" | tr '[:upper:]' '[:lower:]')" | head -n 1)
-sudo -n env -i PATH=/usr/local/bin:/usr/bin:/bin "$fixture_tmp/guard.test" -test.v '-test.run=^TestReviewedWorkspaceNative|^TestReviewedWorkspaceClosedStandardInput$' > "$fixture_output/native-primitive.log" 2>&1
+sudo -n env -i PATH=/usr/local/bin:/usr/bin:/bin ANV_TEST_REVIEWED_IMAGE="$fixture_image" ANV_TEST_REVIEWED_EVIDENCE_DIR="$fixture_output" "$fixture_tmp/guard.test" -test.v '-test.run=^TestReviewedWorkspaceNative|^TestReviewedWorkspaceClosedStandardInput$' > "$fixture_output/native-primitive.log" 2>&1
 python3 - "$fixture_output/native-primitive.log" <<'PY'
 import pathlib,sys
 sys.path.insert(0,'harness')
 from reviewed_controls import verify_native_prelude
-verify_native_prelude(pathlib.Path(sys.argv[1]).read_bytes())
+path=pathlib.Path(sys.argv[1])
+verify_native_prelude(path.read_bytes(),path.with_name('guest-mountinfo.raw').read_bytes())
 PY
 sudo -n env -i PATH=/usr/local/bin:/usr/bin:/bin python3 harness/reviewed_workspace.py "$fixture_tmp/anv" "$fixture_tmp/context/probe" "$fixture_image" "$fixture_tmp/config" "$fixture_output" "$(id -u)" "$(id -g)"

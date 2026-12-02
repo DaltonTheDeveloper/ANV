@@ -157,7 +157,9 @@ try:
     assert os.geteuid()==0 and platform.system()=='Linux'
     assert report['source_checkout_clean'],'qualification requires a clean source checkout'
     primitive=(out/'native-primitive.log').read_bytes()
-    verify_native_prelude(primitive)
+    observation=verify_native_prelude(primitive,(out/'guest-mountinfo.raw').read_bytes())
+    assert observation['image']==a.image,'source-free observer used a different image'
+    report['source_free_mount_observation_verified']=True
     report['native_root_primitive_controls_verified']=True
     report['native_primitive_log_sha256']=sha(primitive)
     arch={'x86_64':'amd64','aarch64':'arm64'}[platform.machine().lower()]

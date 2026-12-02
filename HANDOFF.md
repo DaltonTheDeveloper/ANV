@@ -9,15 +9,26 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Latest native diagnosis
 
-Both diagnostic jobs at `05fe379` refuse at **original guest mountinfo** during
-synthetic capability setup, before all21 project cases. The rejected read/parser
-predicate is still undetermined. [128](harness/evidence/128-native-diagnosis.md) preserves both source-linked
-failed ZIPs and their verified digests. The constructor/daemon/host-mount setup
-reaches that stage; this does not qualify later effective-freezer/current checks
-or failure-time cleanup. No patch is produced and qualification remains false.
-Next identify the exact guest mount predicate and reproduce its effective
-protection in the synthetic fixture; preserve private mounts, bounded tmpfs,
-identity, UID/caps/seccomp and fail-closed behavior. Other fresh CI is in progress.
+Both source05fe379 native attempts still refuse original guest mountinfo before
+all21 project cases. Exact rejected metadata is not yet observed. All ordinary
+05fe379 native/core/build/assembly, Docker/PTY, unit/scan, backend and publication
+jobs pass; those are job receipts, not a new downloaded candidate-byte proof.
+
+The next diagnostic increment129 now implements fixed mount-predicate reasons
+and a test-only source-free observer using the same workArgs, fresh labelled
+128MiB memory volume and immutable-image sleep. It records the exact bounded
+guest mountinfo, including kernel-visible public-image layer paths, and selected
+host row only. Original identity/namespace/held-tmpfs/effective-freeze brackets,
+close-before-ACK-only cleanup and exact resource restoration are mandatory.
+The rejected capture remains diagnostic metadata; it cannot qualify Work.
+
+No admission predicate changes. Local race/vet/build and23 Python tests pass;
+independent bounded reviews preserve receipt-shape failures and corrected controls.
+The strengthened prelude binds exact lists/raw bytes/hash/IDs/device/transaction/
+image and requires the fifth executed observation test. Actual root observation
+is still pending. Read [129](harness/evidence/129-mount-observer.md); original failed attempts remain128.
+Next use the actual row and fixed predicate to choose a verified correction.
+Release BLOCKED/all80 pending; no merge or publication authorized.
 
 ## First hosted result and next diagnostic step
 

@@ -1,5 +1,6 @@
 """Closed acceptance controls; these never qualify the full product."""
 import json
+import hashlib
 import os
 import re
 import stat
@@ -19,11 +20,12 @@ PRIMITIVES = (
     'TestReviewedWorkspaceNativeNoInheritance',
     'TestReviewedWorkspaceNativePIDAndClose',
     'TestReviewedWorkspaceClosedStandardInput',
+    'TestReviewedWorkspaceNativeMountObservation',
 )
 ROOT_MARKER = b'native_UID65534_present_empty_absence_verified=true'
 
 
-def verify_native_prelude(data):
+def verify_native_prelude(data, guest_raw):
     assert data.endswith(b'PASS\n'), 'root primitive suite did not pass'
     assert b'no tests to run' not in data and b'--- SKIP:' not in data
     for name in PRIMITIVES:
@@ -32,6 +34,48 @@ def verify_native_prelude(data):
                  'present.txt/child', 'pipe.txt', 'socket.txt', 'nested', 'oversize.txt'):
         assert re.search(rb'^    --- PASS: TestReviewedWorkspaceNativeCandidateRead/'+re.escape(name.encode())+rb' \([0-9.]+s\)$', data, re.M), name
     assert ROOT_MARKER in data, 'root positive controls were not executed'
+    observations=re.findall(rb'ANV_REVIEWED_MOUNT_OBSERVATION=(\{[^\n]*\})$', data, re.M)
+    assert len(observations)==1, 'missing/ambiguous source-free mount observation'
+    observation=json.loads(observations[0])
+    assert observation['scope']=='source-free metadata observation only'
+    for key in ('original_handles_closed','resources_restored','original_frozen_brackets_verified'):
+        assert observation[key] is True, 'source-free observation lacked '+key
+    assert type(observation['native_capture_pass']) is bool
+    assert re.fullmatch('[0-9a-f]{32}',observation['transaction'])
+    assert re.fullmatch('[0-9a-f]{64}',observation['original_cid'])
+    assert re.fullmatch('sha256:[0-9a-f]{64}',observation['image'])
+    for key in ('host_mount_id','guest_mount_id','original_tmpfs_device','original_tmpfs_inode'):
+        assert type(observation[key]) is int and 0<observation[key]<(1<<64),key
+    rows={}
+    for key in ('guest_work_rows','host_work_rows'):
+        value=observation[key]
+        assert type(value) is list and len(value)==1
+        row=value[0]
+        assert isinstance(row,str) and 0<len(row)<=4096 and '\n' not in row and '\r' not in row
+        left,separator,right=row.partition(' - ')
+        fields=left.split()
+        assert separator and right and len(fields)>=6
+        assert re.fullmatch('[1-9][0-9]*',fields[0])
+        rows[key]=(row,fields)
+    assert isinstance(guest_raw,bytes) and 0<len(guest_raw)<=1<<20
+    assert type(observation['guest_table_bytes']) is int and observation['guest_table_bytes']==len(guest_raw)
+    assert observation['guest_table_sha256']==hashlib.sha256(guest_raw).hexdigest()
+    guest,guest_fields=rows['guest_work_rows'];_,host_fields=rows['host_work_rows']
+    assert guest.encode() in guest_raw.split(b'\n'),'declared guest row absent from original bytes'
+    assert int(guest_fields[0])==observation['guest_mount_id'] and int(host_fields[0])==observation['host_mount_id']
+    assert guest_fields[4]=='/work'
+    assert host_fields[4]=='/var/lib/docker/volumes/anv-work-'+observation['transaction']+'/_data'
+    device=observation['original_tmpfs_device']
+    # Linux dev_t encoding, independent of the replay machine's host OS.
+    major=((device>>8)&0xfff)|((device>>32)&0xfffff000)
+    minor=(device&0xff)|((device>>12)&0xffffff00)
+    assert guest_fields[2]==host_fields[2]==str(major)+':'+str(minor)
+    root_flags=[line.split()[5].decode() for line in guest_raw.split(b'\n') if len(line.split())>=6 and line.split()[4]==b'/']
+    assert type(observation['guest_root_flags']) is list and observation['guest_root_flags']==root_flags
+    assert 0<len(root_flags)<=8 and all(len(flags)<=256 for flags in root_flags)
+    # These are receipt links, deliberately not a second mount-policy parser.
+    # A guest row refused by Work must remain observable without admission.
+    return observation
 
 
 def split_runtime_status(data, expected):
@@ -53,7 +97,7 @@ def publish_evidence(directory, uid, gid, report):
     qualified=report['qualification_pass']
     report['qualification_pass']=False
     report['finite_evidence_publication_verified']=False
-    allowed={'image-build.log', 'native-primitive.log'}
+    allowed={'image-build.log', 'native-primitive.log', 'guest-mountinfo.raw'}
     allowed.update(name+'.'+suffix for name, _, _ in CASES for suffix in ('patch', 'stdout', 'stderr'))
     handles=[];result=None;root=None;root_identity=None;result_identity=None;failure=None
     def identity(fd):

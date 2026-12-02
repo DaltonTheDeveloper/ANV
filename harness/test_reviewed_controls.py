@@ -2,6 +2,7 @@
 import ast
 import errno
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -34,17 +35,40 @@ class ReviewedProofControls(unittest.TestCase):
 
     def test_root_suite_cannot_be_zero_tests_or_nonroot(self):
         log=ROOT_MARKER+b'\n'
+        tx='b'*32
+        guest='11 10 0:7 / /work rw,nosuid,nodev master:3 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534'
+        host='12 1 0:7 / /var/lib/docker/volumes/anv-work-'+tx+'/_data rw,nosuid,nodev shared:3 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534'
+        guest_raw=('10 1 0:1 / / ro - overlay overlay ro\n'+guest+'\n').encode()
+        observation={'scope':'source-free metadata observation only',
+                     'original_handles_closed':True,'resources_restored':True,
+                     'original_frozen_brackets_verified':True,'native_capture_pass':False,
+                     'guest_work_rows':[guest],'host_work_rows':[host],'guest_root_flags':['ro'],
+                     'image':'sha256:'+'c'*64,'transaction':tx,'original_cid':'a'*64,
+                     'host_mount_id':12,'guest_mount_id':11,'original_tmpfs_device':7,'original_tmpfs_inode':123,
+                     'guest_table_bytes':len(guest_raw),'guest_table_sha256':hashlib.sha256(guest_raw).hexdigest()}
+        observation_line=b'ANV_REVIEWED_MOUNT_OBSERVATION='+json.dumps(observation).encode()+b'\n'
+        log+=observation_line
         log+=b''.join(('--- PASS: '+name+' (0.01s)\n').encode() for name in PRIMITIVES)
         for name in ('hard.txt', 'link.txt', 'dangling.txt', 'parent-link/child.txt',
                      'present.txt/child', 'pipe.txt', 'socket.txt', 'nested', 'oversize.txt'):
             log+=('    --- PASS: '+PRIMITIVES[0]+'/'+name+' (0.00s)\n').encode()
         log+=b'PASS\n'
-        verify_native_prelude(log)
+        verify_native_prelude(log,guest_raw)
+        with self.assertRaises(AssertionError):verify_native_prelude(log,guest_raw+b'corrupt')
+        for change in ({'guest_work_rows':'x'},{'host_work_rows':'x'},
+                       {'guest_work_rows':[guest+' ']},{'guest_mount_id':999},
+                       {'host_mount_id':True},{'transaction':'a'*32},
+                       {'guest_root_flags':['rw']},{'original_tmpfs_device':8}):
+            changed=dict(observation,**change)
+            new_line=b'ANV_REVIEWED_MOUNT_OBSERVATION='+json.dumps(changed).encode()+b'\n'
+            with self.subTest(change=change),self.assertRaises(AssertionError):verify_native_prelude(log.replace(observation_line,new_line),guest_raw)
         for bad in (b'PASS\n', b'testing: warning: no tests to run\nPASS\n',
                     log.replace(ROOT_MARKER, b'non-root refusal'),
+                    log.replace(observation_line,b''),
+                    log.replace(b'"resources_restored": true',b'"resources_restored": false'),
                     log.replace(b'--- PASS: '+PRIMITIVES[1].encode(), b'--- SKIP: '+PRIMITIVES[1].encode()),
                     log.replace(b'/socket.txt ', b'/other.txt ')):
-            with self.subTest(bad=bad[-120:]), self.assertRaises(AssertionError):verify_native_prelude(bad)
+            with self.subTest(bad=bad[-120:]), self.assertRaises(AssertionError):verify_native_prelude(bad,guest_raw)
 
     def test_finite_publication_and_failure_preserves_false_gate(self):
         with tempfile.TemporaryDirectory() as temp:

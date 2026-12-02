@@ -117,7 +117,7 @@ func dockerChangesListener(raw []byte) (string, error) {
 // existing Docker inspect/profile policy; no Podman incidental allowlist changes.
 func dockerChangesMount(raw []byte, destination, device string, guest bool) (changesMount, error) {
 	if len(raw) == 0 || len(raw) > 1<<20 || destination == "" || path.Clean(destination) != destination || !strings.HasPrefix(destination, "/") {
-		return changesMount{}, Err
+		return changesMount{}, workRefused("reviewed workspace mountinfo envelope")
 	}
 	var result changesMount
 	roots := 0
@@ -125,25 +125,38 @@ func dockerChangesMount(raw []byte, destination, device string, guest bool) (cha
 		left, right, ok := strings.Cut(line, " - ")
 		l, r := strings.Fields(left), strings.Fields(right)
 		if !ok || len(l) < 6 || len(r) != 3 {
-			return changesMount{}, Err
+			return changesMount{}, workRefused("reviewed workspace mountinfo record fields")
 		}
 		if guest && l[4] == "/" {
 			options, e := kernelOptions(l[5])
 			_, ro := options["ro"]
 			_, rw := options["rw"]
 			if e != nil || !ro || rw {
-				return changesMount{}, Err
+				return changesMount{}, workRefused("reviewed workspace guest read-only root")
 			}
 			roots++
 		}
 		if strings.HasPrefix(l[4], destination+"/") {
-			return changesMount{}, Err
+			return changesMount{}, workRefused("reviewed workspace work child mount")
 		}
 		if l[4] != destination {
 			continue
 		}
 		if result.ID != 0 || l[3] != "/" || l[2] != device || r[0] != "tmpfs" || r[1] != "tmpfs" || guest && len(l) != 6 {
-			return changesMount{}, Err
+			reason := "guest private propagation"
+			switch {
+			case result.ID != 0:
+				reason = "duplicate work mount"
+			case l[3] != "/":
+				reason = "work mount root"
+			case l[2] != device:
+				reason = "work mount device"
+			case r[0] != "tmpfs":
+				reason = "work filesystem type"
+			case r[1] != "tmpfs":
+				reason = "work mount source"
+			}
+			return changesMount{}, workRefused("reviewed workspace " + reason)
 		}
 		seenTags := map[string]bool{}
 		for _, tag := range l[6:] {
@@ -151,43 +164,54 @@ func dockerChangesMount(raw []byte, destination, device string, guest bool) (cha
 			if tag != "unbindable" {
 				n, e := strconv.ParseUint(value, 10, 64)
 				if !ok || e != nil || n == 0 || kind != "shared" && kind != "master" && kind != "propagate_from" {
-					return changesMount{}, Err
+					return changesMount{}, workRefused("reviewed workspace host propagation tag")
 				}
 			}
 			if seenTags[kind] {
-				return changesMount{}, Err
+				return changesMount{}, workRefused("reviewed workspace duplicate propagation tag")
 			}
 			seenTags[kind] = true
 		}
 		id, e := strconv.ParseUint(l[0], 10, 64)
 		if e != nil || id == 0 {
-			return changesMount{}, Err
+			return changesMount{}, workRefused("reviewed workspace mount ID")
 		}
 		options, e := kernelOptions(l[5])
 		if e != nil {
-			return changesMount{}, Err
+			return changesMount{}, workRefused("reviewed workspace mount options")
 		}
 		for _, flag := range []string{"rw", "nosuid", "nodev"} {
 			if _, ok := options[flag]; !ok {
-				return changesMount{}, Err
+				return changesMount{}, workRefused("reviewed workspace required mount flag" + " " + flag)
 			}
 		}
 		if _, ok := options["ro"]; ok {
-			return changesMount{}, Err
+			return changesMount{}, workRefused("reviewed workspace read-only work mount")
 		}
 		if _, ok := options["noexec"]; ok {
-			return changesMount{}, Err
+			return changesMount{}, workRefused("reviewed workspace nonexecutable work mount")
 		}
 		super, e := kernelOptions(r[2])
 		mode, me := strconv.ParseUint(super["mode"], 8, 32)
 		if e != nil || me != nil || mode != 0700 || super["uid"] != "65534" || super["gid"] != "65534" ||
 			(super["size"] != "131072k" && super["size"] != "128m" && super["size"] != "134217728") {
-			return changesMount{}, Err
+			reason := "tmpfs size"
+			switch {
+			case e != nil:
+				reason = "tmpfs super options"
+			case me != nil || mode != 0700:
+				reason = "tmpfs private mode"
+			case super["uid"] != "65534":
+				reason = "tmpfs user"
+			case super["gid"] != "65534":
+				reason = "tmpfs group"
+			}
+			return changesMount{}, workRefused("reviewed workspace " + reason)
 		}
 		result = changesMount{ID: id, Device: device, Propagation: strings.Join(l[6:], " ")}
 	}
 	if result.ID == 0 || guest && roots != 1 {
-		return changesMount{}, Err
+		return changesMount{}, workRefused("reviewed workspace work mount or guest root cardinality")
 	}
 	return result, nil
 }

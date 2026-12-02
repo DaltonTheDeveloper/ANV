@@ -2,9 +2,34 @@ package guard
 
 import (
 	"encoding/json"
+	"errors"
 	"strings"
 	"testing"
 )
+
+func TestReviewedWorkspaceMountDiagnostics(t *testing.T) {
+	root := "10 1 0:1 / / ro - overlay overlay ro\n"
+	work := "11 10 0:7 / /work rw,nosuid,nodev - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534\n"
+	if _, err := dockerChangesMount([]byte(root+work), "/work", "0:7", true); err != nil {
+		t.Fatal("positive private mount", err)
+	}
+	for _, test := range []struct{ before, after, reason string }{
+		{" - tmpfs", " master:123 - tmpfs", "guest private propagation"},
+		{"rw,nosuid,nodev", "rw,nodev", "required mount flag nosuid"},
+		{"0:7", "0:8", "work mount device"},
+		{"tmpfs tmpfs", "tmpfs synthetic-untrusted-value", "work mount source"},
+		{"mode=700", "mode=755", "tmpfs private mode"},
+		{"uid=65534", "uid=synthetic-untrusted-value", "tmpfs user"},
+		{"gid=65534", "gid=synthetic-untrusted-value", "tmpfs group"},
+		{"size=131072k", "size=1k", "tmpfs size"},
+	} {
+		raw := root + strings.Replace(work, test.before, test.after, 1)
+		_, err := dockerChangesMount([]byte(raw), "/work", "0:7", true)
+		if !errors.Is(err, Err) || err.Error() != "guard refused: reviewed workspace "+test.reason || strings.Contains(err.Error(), "synthetic-untrusted-value") {
+			t.Fatal("closed phase/refusal contract", test.reason, err)
+		}
+	}
+}
 
 func changesInspection(t *testing.T) (map[string]any, string, string, string, string, string) {
 	t.Helper()

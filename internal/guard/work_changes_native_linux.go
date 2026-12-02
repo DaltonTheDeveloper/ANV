@@ -561,7 +561,7 @@ func (s *nativeChangesSession) capture(ctx context.Context, cid, volume, mountpo
 		return workRefused("reviewed workspace original guest mount")
 	}
 	if _, e = dockerChangesMountMustRead(s.init, "mountinfo", "/work", device, true); e != nil {
-		return workRefused("reviewed workspace original guest mountinfo")
+		return fmt.Errorf("%w: original guest mountinfo", e)
 	}
 	s.captured = true
 	return s.current(ctx, true)
@@ -587,7 +587,7 @@ func (s *nativeChangesSession) openGuestWork() (*os.File, error) {
 func dockerChangesMountMustRead(root *os.Root, name, destination, device string, guest bool) (changesMount, error) {
 	b, e := kernelRead(root, name, 1<<20)
 	if e != nil {
-		return changesMount{}, Err
+		return changesMount{}, workRefused("reviewed workspace mountinfo read")
 	}
 	return dockerChangesMount(b, destination, device, guest)
 }
