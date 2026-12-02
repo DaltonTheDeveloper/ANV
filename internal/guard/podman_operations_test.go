@@ -62,6 +62,8 @@ func TestPodmanOperationRoutesAndWire(t *testing.T) {
 		{podmanContainerUnpause, id, "POST", "containers/" + id + "/unpause", "", "", 204},
 		{podmanContainerRemove, id, "DELETE", "containers/" + id + "?depend=false&force=true&ignore=false&timeout=0&volumes=false", "", "[]", 200},
 		{podmanVolumeRemove, "anv-work-" + token, "DELETE", "volumes/anv-work-" + token + "?force=false", "", "", 204},
+		{podmanExecCreate, id, "POST", "containers/" + id + "/exec", "{}", "{}", 201},
+		{podmanExecInspect, id, "GET", "exec/" + id + "/json", "", "{}", 200},
 	} {
 		t.Run(v.route, func(t *testing.T) {
 			dial, count := operationWire(t, operationResponse(v.status, v.response), func(r *http.Request) {

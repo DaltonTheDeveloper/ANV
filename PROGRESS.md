@@ -1,5 +1,20 @@
 # Full cross-platform ANV progress
 
+The current increment adds internal finite command input/output and frozen selected-file
+archive transport for the controlled rootful Linux service. It is not exposed by
+Work/Trusted/recovery. Complete physical TAR/PAX framing now precedes normalized
+parsing; bounded independent review064 found three issues, all fixed and reverified.
+The new path uses native O_PATH/openat2 metadata to reject parent/leaf links,
+hardlinks, changed identity and foreign ownership while contents arrive through
+the authenticated daemon. Exec uses a bounded captured stream, explicit detach
+keys, final bound terminal status and unresolved-operation barriers. It borrows
+no input descriptor and admits no project/auth data. Implementation review and
+actual native Linux backend acceptance are pending; historical b28f95a proof does
+not verify these changes or changed Docker archive compatibility. Six-native,
+Docker regression and native Podman jobs must rerun. Full goal remains ACTIVE;
+all80 mandatory cells remain pending. PTY, common Work/V2journal, VM/WSL2,
+network/auth/real agents and full product packaging remain required.
+
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
 incomplete until their complete native/backend/online requirements pass.
 

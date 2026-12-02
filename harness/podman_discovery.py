@@ -55,8 +55,8 @@ def main():
     env = {'PATH': PATH, 'HOME': str(temporary / 'home'), 'CONTAINERS_CONF': str(temporary / 'containers.conf'),
            'CONTAINERS_REGISTRIES_CONF': str(temporary / 'registries.conf'), 'REGISTRY_AUTH_FILE': str(temporary / 'auth.json')}
     client = ['/usr/bin/podman', '--remote', '--url=unix://'+str(temporary / 'podman.sock')]
-    def call(argv, stdin=None, expected=0, custom_env=None):
-        p = subprocess.run(list(map(str, argv)), input=stdin, capture_output=True, timeout=60, env=custom_env if custom_env is not None else env)
+    def call(argv, stdin=None, expected=0, custom_env=None, timeout=60):
+        p = subprocess.run(list(map(str, argv)), input=stdin, capture_output=True, timeout=timeout, env=custom_env if custom_env is not None else env)
         entry = {'argv': list(map(str, argv)), 'exit_code': p.returncode, 'stdout_bytes': len(p.stdout),
                  'stdout_sha256': hashlib.sha256(p.stdout).hexdigest(), 'stderr': p.stderr.decode(errors='replace')[:16000]}
         if b'\0' not in p.stdout:
@@ -284,12 +284,14 @@ os.close(procfd);os.close(pidfd)
                                    'ANV_PODMAN_SERVICE_PROFILE='+str(profile),
                                    'ANV_PODMAN_OPERATIONS_IMAGE=sha256:'+image,
                                    'ANV_PODMAN_OPERATIONS_TRANSACTION='+token,
-                                   profile_test,'-test.run=^TestPodmanAuthenticatedLifecycle$','-test.count=1','-test.v'])
+                                   profile_test,'-test.run=^TestPodmanAuthenticatedLifecycle$','-test.count=1','-test.v'], timeout=120)
             observations = [json.loads(line.split('ANV_PODMAN_OPERATIONS_OBSERVATION=',1)[1]) for line in operation_test.stdout.decode().splitlines() if line.startswith('ANV_PODMAN_OPERATIONS_OBSERVATION=')]
             assert len(observations) == 1
             operation = observations[0]
             assert operation['transaction'] == token and operation['volume'] == lifecycle_volume
-            assert len(operation['checks']) == 5 and all(operation['checks'].values())
+            assert set(operation['checks']) == {'typed_image_volume_container_create_and_prestart_policy', 'existing_resources_refused_unchanged', 'changed_resource_expectations_refused_without_pause', 'actual_authenticated_transitions_same_native_process', 'exact_container_then_volume_removal_and_absence', 'finite_input_output_environment_and_bound_agent_exits', 'actual_edit_test_before_after_and_subprocess', 'actual_frozen_archive_and_parent_leaf_hardlink_refusals', 'applicable_manual_patch_and_original_snapshot_retention'} and all(operation['checks'].values())
+            assert operation['exec_unresolved'] is False
+            assert len(operation['finite_exec']) == 14 and all(x['terminal_verified'] for x in operation['finite_exec'])
             assert operation['workspace_admission'] is False and operation['unknown_create_retained'] is False
             assert [x['frozen'] for x in operation['kernel_measurements']] == [False,False,True,False,True]
             assert all(len(x['checks']) == 8 and all(x['checks'].values()) for x in operation['kernel_measurements'])

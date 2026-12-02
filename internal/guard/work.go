@@ -359,13 +359,17 @@ func workPath(p string) bool {
 	return true
 }
 func workFile(archive []byte, expected string) ([]byte, error) {
-	if len(archive) > workFileLimit+65536 {
+	physicalSize, framingErr := workTarFraming(archive, expected)
+	if framingErr != nil {
 		return nil, Err
 	}
 	raw := bytes.NewReader(archive)
 	tr := tar.NewReader(raw)
 	h, e := tr.Next()
-	if e != nil || h.Name != expected || h.Typeflag != tar.TypeReg || h.Linkname != "" || h.Size < 0 || h.Size > workFileLimit {
+	if e != nil || h.Name != expected || h.Typeflag != tar.TypeReg || h.Linkname != "" || h.Size < 0 || h.Size != physicalSize {
+		return nil, Err
+	}
+	if h.Format != tar.FormatUSTAR && h.Format != tar.FormatPAX || len(h.Xattrs) != 0 {
 		return nil, Err
 	}
 	b, e := io.ReadAll(io.LimitReader(tr, workFileLimit+1))
@@ -374,11 +378,6 @@ func workFile(archive []byte, expected string) ([]byte, error) {
 	}
 	if _, e = tr.Next(); e != io.EOF {
 		return nil, Err
-	}
-	for _, v := range archive[len(archive)-raw.Len():] {
-		if v != 0 {
-			return nil, Err
-		}
 	}
 	return b, nil
 }

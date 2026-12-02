@@ -1,10 +1,18 @@
 package guard
 
 import (
+	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"github.com/DaltonTheDeveloper/ANV/internal/stage"
 	"os"
+	"os/exec"
+	"path/filepath"
+	"reflect"
+	"sort"
 	"strings"
 	"testing"
 	"time"
@@ -20,7 +28,7 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 	if profile == "" || !imageID.MatchString(image) || !podmanTransaction("org.anv.run", transaction) {
 		t.Fatal("incomplete actual lifecycle fixture")
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Second)
 	defer cancel()
 	a, e := newPodmanAPI(ctx, profile)
 	if e != nil {
@@ -33,6 +41,7 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 	}
 	checks := map[string]bool{}
 	observations := []kernelMeasurement{}
+	execObservations := []map[string]any{}
 	defer func() {
 		cleanup, stop := context.WithTimeout(context.Background(), 15*time.Second)
 		defer stop()
@@ -41,7 +50,7 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 				t.Error("exact lifecycle cleanup unresolved", e)
 			}
 		}
-		b, _ := json.Marshal(map[string]any{"classification": "AUTHENTICATED_SOURCE_FREE_LIFECYCLE_ONLY", "transaction": transaction, "container": w.cid, "volume": w.volume, "checks": checks, "kernel_measurements": observations, "unknown_create_retained": w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged, "workspace_admission": false})
+		b, _ := json.Marshal(map[string]any{"classification": "AUTHENTICATED_SYNTHETIC_FINITE_EXEC_ARCHIVE_ONLY", "transaction": transaction, "container": w.cid, "volume": w.volume, "checks": checks, "kernel_measurements": observations, "finite_exec": execObservations, "exec_unresolved": w.execBlocked, "unknown_create_retained": w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged, "workspace_admission": false})
 		fmt.Println("ANV_PODMAN_OPERATIONS_OBSERVATION=" + string(b))
 	}()
 	if e := w.create(ctx); e != nil {
@@ -81,6 +90,62 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 		}
 	}
 	measure(false)
+	run := func(argv []string, input []byte, want int, refused bool) podmanExecResult {
+		t.Helper()
+		result, e := w.execFinite(ctx, argv, input)
+		execObservations = append(execObservations, map[string]any{"argv": argv, "input_bytes": len(input), "wire": result.wire, "exec_id": result.id, "terminal_verified": result.terminal, "exit_code": result.code, "refused": e != nil})
+		if (e != nil) != refused || !result.terminal || want >= 0 && result.code != want || want < 0 && (result.code < 125 || result.code > 127) {
+			if result.id != "" {
+				if _, raw, inspectErr := a.operation(ctx, podmanExecInspect, result.id, nil); inspectErr == nil {
+					t.Log("synthetic exec inspect", string(raw))
+				}
+			}
+			t.Fatalf("actual finite exec status: %v terminal=%v code=%d wire=%+v", e, result.terminal, result.code, result.wire)
+		}
+		return result
+	}
+	for _, input := range [][]byte{nil, []byte("synthetic input\n"), append(bytes.Repeat([]byte("synthetic block\n"), 4000), []byte{0, 17, 31, 127, 255}...)} {
+		result := run([]string{"/probe", "exec-io"}, input, 0, false)
+		var facts struct {
+			UID, GID   int
+			Cwd        string
+			Env        []string
+			StdinBytes int    `json:"stdin_bytes"`
+			StdinSHA   string `json:"stdin_sha256"`
+		}
+		if json.Unmarshal(result.out, &facts) != nil {
+			t.Fatal("actual exec environment/cwd probe")
+		}
+		h := sha256.Sum256(input)
+		wantEnv := []string{workHome, workTemp, "HOSTNAME=anv", "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"}
+		sort.Strings(wantEnv)
+		if facts.UID != 65534 || facts.GID != 65534 || facts.Cwd != "/work" || !reflect.DeepEqual(facts.Env, wantEnv) || facts.StdinBytes != len(input) || facts.StdinSHA != hex.EncodeToString(h[:]) || string(result.stderr) != "synthetic exec stderr\n" {
+			t.Fatal("actual input/env/workdir differs from constructed request")
+		}
+	}
+	for _, code := range []int{1, 124, 125, 126, 127} {
+		run([]string{"/probe", "exec-io", fmt.Sprint(code)}, nil, code, code >= 125)
+	}
+	checks["finite_input_output_environment_and_bound_agent_exits"] = true
+	fixture := t.TempDir()
+	source := filepath.Join(fixture, "source")
+	snapshot := filepath.Join(fixture, "snapshot")
+	os.Mkdir(source, 0700)
+	original := []byte("synthetic original\n")
+	if os.WriteFile(filepath.Join(source, "exec-picked.txt"), original, 0600) != nil {
+		t.Fatal("original control")
+	}
+	digest, e := stage.Create(source, snapshot, []string{"exec-picked.txt"})
+	if e != nil {
+		t.Fatal(e)
+	}
+	run([]string{"/probe", "exec-seed"}, original, 0, false)
+	run([]string{"/probe", "exec-test"}, nil, 1, false)
+	run([]string{"/probe", "exec-edit"}, []byte("synthetic edited\n"), 0, false)
+	run([]string{"/probe", "exec-test"}, nil, 0, false)
+	run([]string{"/probe", "exec-aliases"}, nil, 0, false)
+	checks["actual_edit_test_before_after_and_subprocess"] = true
+	run([]string{"/nonexistent-anv-synthetic-command"}, nil, -1, true)
 	for _, fault := range []string{"transaction", "image", "name", "mountpoint", "cid"} {
 		old := *w
 		switch fault {
@@ -107,6 +172,45 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 		t.Fatal("actual direct pause", e)
 	}
 	measure(true)
+	content, e := w.frozenFile(ctx, "exec-picked.txt", identity)
+	if e != nil {
+		t.Fatal("actual frozen archive", e)
+	}
+	if string(content) != "synthetic edited\nsynthetic child verified\n" {
+		t.Fatal("actual archive bytes")
+	}
+	for _, relative := range []string{"parent-alias/file.txt", "leaf-alias", "hard-original.txt", "hard-alias.txt"} {
+		if _, e := w.frozenFile(ctx, relative, identity); e == nil || !strings.Contains(e.Error(), "frozen selected path metadata") {
+			t.Fatal("actual frozen alias did not reach expected refusal", relative, e)
+		}
+	}
+	checks["actual_frozen_archive_and_parent_leaf_hardlink_refusals"] = true
+	baseline, e := stage.Load(snapshot, digest)
+	if e != nil {
+		t.Fatal(e)
+	}
+	patch, e := baseline.Patch(map[string][]byte{"exec-picked.txt": content})
+	if e != nil || len(patch) == 0 {
+		t.Fatal("validated patch", e)
+	}
+	apply := filepath.Join(fixture, "manual-apply")
+	os.Mkdir(apply, 0700)
+	os.WriteFile(filepath.Join(apply, "exec-picked.txt"), original, 0600)
+	command := exec.CommandContext(ctx, "/usr/bin/patch", "--batch", "--forward", "-p1")
+	command.Dir = apply
+	command.Stdin = bytes.NewReader(patch)
+	if command.Run() != nil {
+		t.Fatal("actual system patch application")
+	}
+	applied, _ := os.ReadFile(filepath.Join(apply, "exec-picked.txt"))
+	retained, _ := os.ReadFile(filepath.Join(source, "exec-picked.txt"))
+	if !bytes.Equal(applied, content) || !bytes.Equal(retained, original) {
+		t.Fatal("manual patch/original retention")
+	}
+	if _, e := stage.Load(snapshot, digest); e != nil {
+		t.Fatal("retained snapshot changed", e)
+	}
+	checks["applicable_manual_patch_and_original_snapshot_retention"] = true
 	if e := w.transition(ctx, podmanContainerUnpause); e != nil {
 		t.Fatal("actual direct unpause", e)
 	}

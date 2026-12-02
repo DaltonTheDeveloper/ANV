@@ -33,6 +33,8 @@ const (
 	podmanContainerUnpause
 	podmanContainerRemove
 	podmanVolumeRemove
+	podmanExecCreate
+	podmanExecInspect
 )
 
 func podmanEndpoint(op podmanOp, target string) (method, resource string, status int, mutation bool) {
@@ -70,6 +72,14 @@ func podmanEndpoint(op podmanOp, target string) (method, resource string, status
 		if kernelVolumeName(target) {
 			return "DELETE", "volumes/" + target + "?force=false", 204, true
 		}
+	case podmanExecCreate:
+		if regexpContainerID(target) {
+			return "POST", "containers/" + target + "/exec", 201, true
+		}
+	case podmanExecInspect:
+		if regexpContainerID(target) {
+			return "GET", "exec/" + target + "/json", 200, false
+		}
 	}
 	return "", "", 0, false
 }
@@ -83,7 +93,7 @@ func podmanExchange(ctx context.Context, op podmanOp, target string, body []byte
 	if method == "" || len(body) > 16384 || current(ctx) != nil || ctx.Err() != nil {
 		return 0, nil, Err
 	}
-	if op == podmanVolumeCreate || op == podmanContainerCreate {
+	if op == podmanVolumeCreate || op == podmanContainerCreate || op == podmanExecCreate {
 		v, e := podmanJSON(body)
 		if e != nil || podmanObject(v) == nil {
 			return 0, nil, Err
@@ -232,6 +242,7 @@ type podmanLifecycle struct {
 	volumeAttempted, containerAttempted               bool
 	volumeAcknowledged, containerAcknowledged         bool
 	candidateCID                                      string // untrusted receipt; never action authority
+	execBlocked                                       bool   // unknown exec forbids a replacement command
 }
 
 func podmanCandidateCID(b []byte) string {

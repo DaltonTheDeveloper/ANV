@@ -107,5 +107,8 @@
   "podman_internal_lifecycle_verified": true,
   "podman_internal_lifecycle_early_review": "harness/evidence/057-early-podman-operations-review.md",
   "podman_internal_lifecycle_review": "harness/evidence/059-independent-podman-operations-review.md",
-  "podman_internal_lifecycle_evidence": "harness/evidence/061-authenticated-lifecycle-hosted.json"
+  "podman_internal_lifecycle_evidence": "harness/evidence/061-authenticated-lifecycle-hosted.json",
+  "podman_finite_exec_archive_verified": false,
+  "podman_finite_exec_archive_scope": "Internal bounded finite exec and frozen metadata-bound archive implemented; independent review and actual native backend/Docker regressions pending. No public Work/Trusted/recovery/project/auth admission, PTY or V2journal.",
+  "archive_framing_review": "harness/evidence/064-independent-archive-framing-review.md"
 }

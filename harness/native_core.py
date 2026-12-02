@@ -67,6 +67,15 @@ def main():
                  'TestPodmanDelayedCreateRemainsUnresolved', 'TestPodmanImageAndWorkspaceProfileVariants']:
         assert '--- PASS: '+test+' (' in native_tests, 'native operation protocol control did not execute: '+test
     print('Native resource-operation protocol controls executed=true; actual privileged lifecycle is separate')
+    for test in ['TestWorkFileRequiresCompletePhysicalFraming', 'TestWorkFilePOSIXMetadataAndExtensionRefusals',
+                 'TestWorkFilePhysicalPAXPaddingAndRecords', 'TestPodmanExecRequiresBoundTerminalState',
+                 'TestPodmanExecFrameBoundsAndClosure', 'TestPodmanExecUpgradeRetainsBufferedFirstFrame',
+                 'TestPodmanExecCancellationAndInputScope', 'TestPodmanFiniteInputHalfCloseAndBlockedPumpCancellation',
+                 'TestPodmanArchiveClosedPathAndBoundedResponse', 'TestFrozenFileOwnerPolicy']:
+        assert '--- PASS: '+test+' (' in native_tests, 'native finite-exec/archive control did not execute: '+test
+    if system == 'linux':
+        assert '--- PASS: TestFrozenNativePathMetadataAndAliasRefusals (' in native_tests, 'native Linux path control did not execute'
+    print('Native finite-exec/archive protocol controls executed=true; actual privileged backend acceptance is separate')
     command(['go', 'vet', './...'])
     with tempfile.TemporaryDirectory(prefix='anv-native-clean-builds-') as build_temp:
         for index in ['a', 'b']:

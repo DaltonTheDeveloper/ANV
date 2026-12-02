@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "source_free_libpod_lifecycle_verified_exec_archive_next",
+  "status": "finite_exec_archive_implemented_review_native_acceptance_pending",
   "completed": [
     "foundation",
     "strict parser",
@@ -53,7 +53,7 @@
     "2d69d6d: independently reviewed internal host-kernel capability measurement passes actual native rootful Linux amd64+arm64 running/frozen and permissive/observer-namespace/volume-mode refusal controls, exact cleanup and service lifecycle twice; Docker/source/six-native core-build regressions pass twice;10ZIP/native bytes verified in055-056. Podman Work/Trusted/recovery remains disabled; all80full cells pending.",
     "b28f95a: reviewed internal authenticated source-free Libpod resource lifecycle passes actual rootful Linux amd64+arm64 creation/ownership/transitions/exact cleanup and five same-process kernel snapshots twice; managed/unmanaged/service lifecycle, Docker/source and six-native core/build regressions pass twice;10ZIP/native bytes verified in061-062. Podman project/Work/Trusted/recovery remains disabled; all80full cells pending."
   ],
-  "next": "Authenticated exec/archive and safe input/output cancellation, common Work integration and V2 Podman journal/exact recovery before project intake; then native VM/WSL2 and remaining full goal",
+  "next": "Finish bounded finite exec/archive implementation review and actual native backend/Docker/six-native CI; integrate common Work and separate V2journal only after proof. Full platform/backend/online goal remains mandatory.",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
@@ -88,5 +88,7 @@
   "host_kernel_review": "harness/evidence/053-independent-native-kernel-review.md",
   "host_kernel_evidence": "harness/evidence/055-native-kernel-hosted.json",
   "source_free_lifecycle_review": "harness/evidence/059-independent-podman-operations-review.md",
-  "exec_archive_early_review": "harness/evidence/063-early-exec-archive-review.md"
+  "exec_archive_early_review": "harness/evidence/063-early-exec-archive-review.md",
+  "archive_framing_review": "harness/evidence/064-independent-archive-framing-review.md",
+  "finite_exec_archive_verified": false
 }
