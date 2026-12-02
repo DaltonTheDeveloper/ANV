@@ -1,0 +1,5 @@
+Native private journal and process-death lease controls executed=true
+Native resource-operation protocol controls executed=true; actual privileged lifecycle is separate
+Native finite-exec/archive protocol controls executed=true; actual privileged backend acceptance is separate
+Native retained-custody model controls executed=true; actual mount/process lifetime proof is separate
+Native linux/amd64 CLI/core smoke PASS; full completion gates remain pending

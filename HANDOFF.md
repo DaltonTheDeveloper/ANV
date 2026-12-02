@@ -9,17 +9,27 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
-The current increment implements internal retained process/live-tmpfs/parent
-custody. Each finite exec/export holds its original handles through fresh gate
-checks; failure permanently closes that session. Separate native parent custody
-pins profile/graph/volumes/parent identities without opening _data, for validation
-after the live mount is released. Capture before the first strict live proof is
-still unsupported. The synthetic fixture now retains one original session across
-commands and frozen export, then closes live handles before exact teardown and
-requires stable parent identity across actual unmount. Local race/vet/build and
-harness checks pass; bounded review and actual native acceptance are pending.
-Historical ce230b8 proof does not qualify changed source. No V2 journal, recovery
-resumption or public Podman Work/project/auth authority is added.
+At verified source `221bcde`, retained native custody passes actual controlled
+rootful Linux amd64+arm64 Podman tests twice. Each finite exec/export holds its
+original process/live-tmpfs/parent handles through fresh gates; a failed gate
+permanently closes the session. The fixture additionally holds one original
+session across14commands and frozen export. It then releases live handles before
+exact teardown, verifies parent identity survives actual unmount while the live
+tmpfs identity retires, and refuses changed metadata, a restored failed session,
+an unmounted directory as live tmpfs, and the removed parent. All11checks and
+five same-process kernel snapshots pass. Bounded independent review070 found no
+remaining confirmed defect; an observed-descriptor-reuse test was strengthened
+and independently reverified.
+
+Both Docker regressions, all six uncached native core/build/assembly runs and
+Linux/macOS race/vet/build/pinned source scans pass twice. Evidence072 preserves
+actual results;073 verifies12ZIP digests/internal checksums/exact Git source,
+six native build pairs/cross-run binaries and additional local Linux clean builds.
+These are development candidates. Production custody remains per operation;
+common Work must retain one original session across its entire workflow. Parent
+capture before the first strict live proof, persistent V2 records/recovery and
+public Podman project/Work/Trusted/auth intake remain unsupported. Native VM/WSL2
+and every other mandatory full-product gate remain required.
 
 At verified source `ce230b8`, internal finite command execution and frozen
 selected-file archive transport pass actual controlled rootful Podman4.9.3 tests

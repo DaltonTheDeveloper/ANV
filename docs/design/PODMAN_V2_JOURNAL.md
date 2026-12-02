@@ -5,6 +5,13 @@ for the next phase; it approves no runtime admission. The verified finite exec
 and frozen archive component at ce230b8 remains internal. Public Work/Trusted/
 recovery still select Docker and all80 full-product cells remain pending.
 
+The retained per-operation session and independent post-first-mount parent helper
+now pass bounded review070 and actual native Linux controls at221bcde (072–073).
+See [retained custody](RETAINED_CUSTODY.md). They do not supply persistent journal
+authority, first-mount custody or a complete common Work loop. The requirements
+below remain the integration contract; completed helper proof must not be silently
+expanded to those missing scopes.
+
 Read [the complete early review](../../harness/evidence/069-early-v2-journal-review.md)
 and its [exact reviewed proposal](../../harness/evidence/069-reviewed-v2-proposal.md)
 before editing. The next implementation must make these choices concrete:

@@ -25,5 +25,6 @@
     "go test -race -count=30 ./internal/guard -run ^TestNativeParentDirectoryNoFollowAndReplacement$": "PASS; actual descriptor reuse asserted before second close"
   },
   "scope": "No actual native mount-cycle/backend proof from local models; bounded implementation review and CI pending. Public Podman Work/Trusted/recovery and V2journal remain disabled.",
-  "review_development": "Review caught a potentially vacuous descriptor-reuse test; now requires actual fd-number reuse. This is a test-strength issue, not demonstrated production bug."
+  "review_development": "Review caught a potentially vacuous descriptor-reuse test; now requires actual fd-number reuse. This is a test-strength issue, not demonstrated production bug.",
+  "follow_up": "Same source independently reviewed070 and actual native/Docker/six-native acceptance passes072;12ZIP/native reproduction verified073. Initial local-only scope above is preserved."
 }
