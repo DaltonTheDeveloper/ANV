@@ -43,7 +43,10 @@ Self-IDs reject replacement when identity changes. They cannot guarantee detecti
 of eventual inode/FileID reuse, malicious trusted-root rewriting or a deleted
 valid tail. A live writer compares its whole held byte prefix; every reopened
 view is cleanup-only. New creation never adopts/reuses a retained common lease.
-Native root objects are bound; an in-process path replacement refuses. An owner
+Native root objects are bound; an in-process path replacement refuses. A native
+OS may prevent renaming a live opened root. That protection is qualified by
+unchanged custody and successful same-owner rename after handles close; genuine
+byte-identical copied-root identity refusal is independently required. An owner
 explicitly reopening the same native directory under a new path is not a portable
 backup/clone authority and never permits Work resumption.
 

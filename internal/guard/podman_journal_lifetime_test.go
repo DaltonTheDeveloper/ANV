@@ -3,10 +3,13 @@ package guard
 import (
 	"bufio"
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
+	"syscall"
 	"testing"
 	"time"
 
@@ -81,10 +84,53 @@ func TestV2JournalNativeProcessDeathLease(t *testing.T) {
 }
 
 func TestV2JournalNativeReplacementAndTailLimits(t *testing.T) {
-	for _, kind := range []string{"root", "marker", "lease", "tail"} {
+	for _, kind := range []string{"root", "copied-root", "marker", "lease", "tail"} {
 		t.Run(kind, func(t *testing.T) {
 			dir, j := newV2Fixture(t)
 			v2Live(t, j)
+			if kind == "copied-root" {
+				j.close()
+				copyDir := dir + "-copy"
+				if InitRuntimeState(copyDir) != nil {
+					t.Fatal("copied-root fixture")
+				}
+				root, e := os.OpenRoot(copyDir)
+				if e != nil {
+					t.Fatal(e)
+				}
+				defer root.Close()
+				id, e := securefs.RootIdentity(root)
+				if e != nil || id == j.intent.Root {
+					t.Fatal("native root replacement not observed")
+				}
+				entries, e := os.ReadDir(dir)
+				if e != nil {
+					t.Fatal(e)
+				}
+				for _, entry := range entries {
+					if entry.Name() == ".anv-runtime-state" {
+						continue
+					}
+					raw, e := os.ReadFile(filepath.Join(dir, entry.Name()))
+					if e != nil {
+						t.Fatal(e)
+					}
+					f, e := securefs.OpenRootFile(root, entry.Name(), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+					if e != nil {
+						t.Fatal(e)
+					}
+					_, writeErr := f.Write(raw)
+					closeErr := f.Close()
+					if writeErr != nil || closeErr != nil {
+						t.Fatal("copy fixture write", writeErr, closeErr)
+					}
+				}
+				if loaded, e := loadV2Journal(copyDir, v2TestBinding()); e == nil {
+					loaded.close()
+					t.Fatal("copied native root granted cleanup view")
+				}
+				return
+			}
 			if kind == "tail" {
 				v2Emit(t, j, "exec-begin", "exec-ack")
 				n := len(j.records)
@@ -106,8 +152,26 @@ func TestV2JournalNativeReplacementAndTailLimits(t *testing.T) {
 				return
 			}
 			if kind == "root" {
-				if os.Rename(dir, dir+"-retained") != nil || InitRuntimeState(dir) != nil {
-					t.Fatal("root replacement fixture")
+				renameErr := os.Rename(dir, dir+"-retained")
+				if renameErr != nil {
+					// Windows can prohibit renaming a live opened root. Qualify
+					// that protection, retain the unchanged object, and separately
+					// require copied-root identity refusal on every native target.
+					if runtime.GOOS != "windows" || (!errors.Is(renameErr, syscall.Errno(5)) && !errors.Is(renameErr, syscall.Errno(32))) {
+						t.Fatal("native root rename", renameErr)
+					}
+					if _, e := os.Lstat(dir + "-retained"); !os.IsNotExist(e) || !j.current() {
+						t.Fatal("blocked rename changed native custody", e)
+					}
+					j.close()
+					if e := os.Rename(dir, dir+"-retained"); e != nil {
+						t.Fatal("quiescent owner rename did not succeed", e)
+					}
+					t.Logf("synthetic-live-root rename_blocked=true unchanged_custody=true quiescent_rename_succeeded=true error=%v", renameErr)
+					return
+				}
+				if e := InitRuntimeState(dir); e != nil {
+					t.Fatal("fresh replacement root initialization", e)
 				}
 			} else {
 				name := ".anv-runtime-state"

@@ -48,5 +48,6 @@
   ],
   "symptom": "Both actual native Windows targets refuse V2 intent construction. Generic guard errors do not preserve exact original failing OS operation. Tests failing at fixture creation do not qualify their later controls.",
   "suspected_cause": "baseCurrent read the empty common lease through a second handle while native LockFileEx holds its byte range. A metadata-only size/native-identity check avoids any competing content read; exact native behavior/new-source qualification pending.",
-  "remediation_scope": "Empty private reservation checked by Stat.Size and actual named/held private native identity; lock, owner ACL, single link and nonreuse preserved. Windows-only synthetic diagnostic records competing empty read outcome separately. No public/provider authority added."
+  "remediation_scope": "Empty private reservation checked by Stat.Size and actual named/held private native identity; lock, owner ACL, single link and nonreuse preserved. Windows-only synthetic diagnostic records competing empty read outcome separately. No public/provider authority added.",
+  "follow_up": "Actual be812 Windows lock/metadata probe and narrowed remaining fixture failure preserved in077-second-windows-root-fixture-failure.json. Initial failed6fa outcomes remain failed."
 }

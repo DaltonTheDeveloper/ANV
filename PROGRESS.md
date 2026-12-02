@@ -1,5 +1,13 @@
 # Full cross-platform ANV progress
 
+Atbe812b5, both Windows targets now pass the native locked-lease metadata probe
+and V2 construction controls. The probe records ERROR_LOCK_VIOLATION for the old
+competing empty read. One root fixture still failed its combined rename/init
+assertion; those failed attempts remain in077. The new test separately qualifies
+recognized native live-root rename prevention with unchanged custody and a
+successful same-owner quiescent rename, plus actual copied-root ID refusal on
+all targets. Product checks are unchanged; full native retry remains pending.
+
 First6fa7850 native Windows amd64+arm64 attempts refused V2 intent creation;
 their failed logs remain failed in077. The empty locked reservation is now
 validated through size/native-identity metadata without a competing content read.

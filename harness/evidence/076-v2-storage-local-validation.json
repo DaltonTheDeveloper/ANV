@@ -10,7 +10,7 @@
     "internal/guard/podman_journal_binding_linux_test.go": "2dc9a52e71b4156ec81635dc5e54da3cf8890dbf210bdf676e637e9b9728ab72",
     "internal/guard/podman_journal_binding_other.go": "2746f27d844bc998edf5e28499a747b4e730b9a533bf4e75e7f89a5515f4d2d0",
     "internal/guard/podman_journal_binding_windows_test.go": "5972b1aefda7a3f643d7b1fcd1b656bb6acc44975d3fb18b489c6eb6b68e3bbc",
-    "internal/guard/podman_journal_lifetime_test.go": "7cc408e1dcb97efa3383f1c36f4abceb5486a661a6e69f988dddb0f1962b664d",
+    "internal/guard/podman_journal_lifetime_test.go": "b1b39d7c1a33b16e8bee1eccf751a4b7c1e30af78af3c414aa4fd424b12de6f5",
     "internal/guard/podman_journal_model.go": "d671ff530fb007846fb8682e770c895dffa565c3ad5f7493a7e131fdc3d3e2c9",
     "internal/guard/podman_journal_store.go": "18a67940806e6df64e6625ff270040cc440c3a10ab3812e4c784468f3b9ab86d",
     "internal/guard/podman_journal_test.go": "0a1454c978578ff57157a31b917b4c386e20bc88813af9773f58046887fecac6",
@@ -25,8 +25,9 @@
     "go test -race -count=1 ./internal/guard -run ^TestV2JournalPublicationFailuresPermanentlyPoison$": "PASS after adding post-publication full-prefix revalidation fault",
     "go test -race -count=1 ./internal/guard -run ^TestV2Journal aftermetadatafix": "PASS",
     "make verify aftermetadatafix": "PASS",
-    "GOOS=windows GOARCH=arm64 CGO_ENABLED=0 go test -c ./internal/guard": "PASS compile only; not native proof"
+    "GOOS=windows GOARCH=arm64 CGO_ENABLED=0 go test -c ./internal/guard": "PASS compile only; not native proof",
+    "go test -race -count=1 ./internal/guard -run ^TestV2JournalNativeReplacementAndTailLimits$": "PASS after native-root fixture qualification/copy control (Linux path)"
   },
   "limits": "Synthetic ACK/absence facts model storage only. Real provider journal ordering/recovery/commonWork/first-custody/VM/online unsupported; finalreview and nativeCI pending.",
-  "native_failure_follow_up": "First6fa Windows constructor failures preserved077. Metadata-only lease check added; independent refresh and native rerun pending. No Linux subset completion."
+  "native_failure_follow_up": "6fa constructor andbe812 rootfixture failures preserved077. be812 actual Windows confirms locked-read incompatibility and metadata-only check. Test-only live-root denial/quiescent positive and copied-root negative qualification pending native rerun; product unchangedfrombe812."
 }
