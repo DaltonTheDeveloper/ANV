@@ -70,7 +70,7 @@ network-interface and cgroup metadata; no process environment, memory, project
 file or container-root traversal is used. Proc and cgroup roots must have the
 actual Linux kernel filesystem types. All reads and parsers are bounded.
 
-Required host measurements: all UID/GID values65534, no supplementary groups or
+Required host measurements: all UID/GID values65534, no additional group authority or
 capabilities, NNP1/seccomp2, namespace identities distinct from the supervisor,
 only the loopback interface, read-only root, exact bounded rw/nosuid/nodev tmpfs
 at /work with uid/gid65534/mode0700/128MiB, actual cgroup-v2 memory256MiB/1CPU/

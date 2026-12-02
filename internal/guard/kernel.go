@@ -65,7 +65,9 @@ func kernelStatus(b []byte) error {
 			}
 		}
 	}
-	if groups, ok := values["Groups"]; !ok || groups != "" {
+	// crun may redundantly list the already fixed primary GID. It grants no
+	// additional POSIX group authority; every other/mixed/duplicate ID refuses.
+	if groups, ok := values["Groups"]; !ok || groups != "" && groups != "65534" {
 		return workRefused("native kernel status Groups")
 	}
 	for _, key := range []string{"CapInh", "CapPrm", "CapEff", "CapBnd", "CapAmb"} {

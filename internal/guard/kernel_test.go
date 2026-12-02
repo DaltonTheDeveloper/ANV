@@ -14,6 +14,15 @@ func TestKernelRequiredStatusAndPrivilegeRefusals(t *testing.T) {
 	if kernelStatus([]byte(kernelTestStatus)) != nil {
 		t.Fatal("status parser positive control")
 	}
+	primary := strings.Replace(kernelTestStatus, "Groups:\t\n", "Groups:\t65534\n", 1)
+	if kernelStatus([]byte(primary)) != nil {
+		t.Fatal("redundant primary GID control")
+	}
+	for _, groups := range []string{"0", "12345", "65534 0", "65534 65534", "065534", "65534 12345"} {
+		if kernelStatus([]byte(strings.Replace(kernelTestStatus, "Groups:\t\n", "Groups:\t"+groups+"\n", 1))) == nil {
+			t.Fatal("additional/noncanonical group authority accepted")
+		}
+	}
 	for _, key := range []string{"Uid", "Gid", "Groups", "CapInh", "CapPrm", "CapEff", "CapBnd", "CapAmb", "NoNewPrivs", "Seccomp", "NSpid"} {
 		for _, fault := range []string{"missing", "duplicate", "unsafe"} {
 			t.Run(key+"/"+fault, func(t *testing.T) {
@@ -28,6 +37,9 @@ func TestKernelRequiredStatusAndPrivilegeRefusals(t *testing.T) {
 							changed = append(changed, line)
 						} else {
 							line = key + ":\t65534"
+							if key == "Groups" {
+								line = key + ":\t0"
+							}
 							if strings.HasPrefix(key, "Cap") {
 								line = key + ":\t0000000000000001"
 							}

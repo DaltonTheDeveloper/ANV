@@ -114,23 +114,47 @@ def main():
                 report['kernel_failed_volume_metadata'] = json.loads(diagnostic.stdout)
             actual = inspect(cid)
             assert actual['Id'] == cid and isinstance(actual['State']['Pid'],int) and actual['State']['Pid'] > 0
-            code = '''import json,pathlib,sys
-p=pathlib.Path('/proc')/sys.argv[1]
+            code = '''import json,os,pathlib,select,stat,sys
+pid=int(sys.argv[1]);cid=sys.argv[2]
+assert pid>0 and len(cid)==64 and all(c in '0123456789abcdef' for c in cid)
+pidfd=os.pidfd_open(pid,0);poll=select.poll();poll.register(pidfd,select.POLLIN)
+procfd=os.open('/proc/'+str(pid),os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC)
+def read(name,limit):
+ fd=os.open(name,os.O_RDONLY|os.O_CLOEXEC|os.O_NOFOLLOW,dir_fd=procfd)
+ with os.fdopen(fd,'rb') as f:
+  assert stat.S_ISREG(os.fstat(f.fileno()).st_mode)
+  b=f.read(limit+1);assert len(b)<=limit
+ return b.decode()
+def birth():
+ s=read('stat',16384);assert s.startswith(str(pid)+' (');f=s.rsplit(')',1)[1].split()
+ assert len(f)>=20 and f[0] not in ['Z','X'] and f[19].isdecimal()
+ return f[19]
+def group():
+ s=read('cgroup',4096).removesuffix('\\n');assert s.startswith('0::/') and '\\n' not in s
+ p=pathlib.PurePosixPath(s[3:]);assert p.name=='libpod-'+cid and str(p)==s[3:] and '..' not in p.parts
+ return s
+assert not poll.poll(0)
+before=(birth(),group())
+raw_status=read('status',32768);raw_mounts=read('mountinfo',131072)
+after=(birth(),group());assert before==after and not poll.poll(0)
 out=[]
-for line in (p/'mountinfo').read_text().splitlines():
+for line in raw_mounts.splitlines():
  left,right=line.split(' - ',1);l=left.split();r=right.split();super_options={}
  for entry in r[2].split(','):
   k,_,v=entry.partition('=');super_options[k]=v if k in ['size','mode','uid','gid','ptmxmode'] else '<present>'
  out.append({'target':l[4],'root':l[3] if l[3] in ['/','/null','/sys','/bus','/fs','/irq','/sysrq-trigger'] else '<subpath>','device':l[2],'filesystem':r[0],'source':r[1] if '/' not in r[1] else '<path>','flags':l[5],'propagation':l[6:],'super_options':super_options})
 status={}
-for line in (p/'status').read_text().splitlines():
+for line in raw_status.splitlines():
  k,_,v=line.partition(':')
  if k in ['Name','Pid','PPid','Uid','Gid','Groups','CapInh','CapPrm','CapEff','CapBnd','CapAmb','NoNewPrivs','Seccomp','NSpid']:status[k]=v.strip()
-print(json.dumps({'mounts':out,'status_fields':status,'cgroup':(p/'cgroup').read_text().strip()}))
+print(json.dumps({'mounts':out,'status_fields':status,'cgroup':before[1],'pid':pid,'birth':before[0],'binding_stable':True}))
+os.close(procfd);os.close(pidfd)
 '''
-            diagnostic = call(['/usr/bin/sudo','-n','/usr/bin/python3','-c',code,str(actual['State']['Pid'])],expected=None)
+            diagnostic = call(['/usr/bin/sudo','-n','/usr/bin/python3','-c',code,str(actual['State']['Pid']),cid],expected=None)
             if diagnostic.returncode == 0:
-                report['kernel_failed_host_fields'] = json.loads(diagnostic.stdout)
+                after = inspect(cid)
+                if after['Id']==cid and after['State']['Pid']==actual['State']['Pid'] and after['State']['StartedAt']==actual['State']['StartedAt']:
+                    report['kernel_failed_host_fields'] = json.loads(diagnostic.stdout)
             raise RuntimeError('Actual host kernel fixture refused: '+p.stdout.decode(errors='replace')[:4000])
         observations = [json.loads(line.split('ANV_KERNEL_OBSERVATION=',1)[1]) for line in p.stdout.decode().splitlines() if line.startswith('ANV_KERNEL_OBSERVATION=')]
         assert len(observations) == 1 and observations[0]['phase'] == phase
