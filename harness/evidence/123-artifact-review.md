@@ -1,0 +1,29 @@
+# 123 independent offline artifact-checker review
+
+Read-only bounded review of the uncommitted `harness/verify_workspace_candidate.py` over product source332e4010bcc5fc7702c6f8d3bfa873b2968d16b3. Only scratch source snapshots, corruption ZIPs, controls and logs were written. No downloaded executable was run or extracted to a host file; source TAR members were inspected as bytes through the reused verifier. No daemon, network, privilege, production edits, commits or delegation occurred.
+
+## Result and corrected findings
+
+No unresolved confirmed finding remains in the final scoped checker (SHA256 `72b2acb96aa21e65124a0044b3568f48661bb4e6099cd9cb5386ba3b911f37c7`).
+
+- **F1 Medium, false-positive manual CLI proof, fixed and verified.** The initial checker accepted command-name tokens anywhere in argv. Replacing both successful manual operations with `echo` records still passed the complete nine-role checker after intentionally rebinding the changed native report, assembly link/checksum and ZIP digests. This is a semantic corruption control, not a claim that the trusted published digests were bypassed. Final `manual_commands` derives the candidate path from repeated build output paths, requires exact subcommand position/shape, signer/snapshot/edited/plan/patch relationships, the reconstructed canonical plan digest and exact output, plus exclusive-output/wrong-digest/key-bearing negatives and manual Git commands. The same full corruption now refuses; the unchanged nine actual artifacts still pass.
+- **F2 Low, successful-build predicate, fixed and verified.** The first F1 fix selected two build-release records without requiring status0. Records changed to exit1/expected1 were accepted by that helper and compatible with the general expected-status predicate. Final build selection explicitly requires typed integer0/0. The independent residual control now refuses, while all six actual native manual-command records pass.
+- **Withdrawn concern, not a bypass:** I initially suggested build-b could add a checksum-covered extra member. The comparison also compared SHA256SUMS bytes, and each checksum file had exact coverage; therefore the original predicates already rejected that mutation. The preserved initial negative confirms refusal. The author added explicit member-set equality for clarity; it is not described as remediation of a reproduced bypass.
+
+The initial PTY-rule lookup selected a tested product commit predating the evidence helper and would fail before verification. The final immutable helper commit27950d8a89e4bd682fc2cdd1e6f476289f4734f1 contains that function; its SOURCE parameter remains the separately selected332 product source. Exact source verification is loaded from332 and compared against that exact Git tree, with checksum/digest caching after successful validation. Missing helpers are not silently substituted.
+
+## Actually executed controls
+
+Controls and exact source variants are under `/workspace/scratch/anv-security-123-artifact-hvfju8nt`; the full hash manifest is `/workspace/scratch/anv-123-artifact-review.hashes.json`.
+
+- Complete nine-role replay of the downloaded push artifacts: PASS before and after fixes. Index `/workspace/scratch/anv-332-nine-index.json` binds native run46950318731, PTY run46950318837 and exact nine ZIP digests. Results retain all six native targets,16 captured Linux Docker PTY cases, matching Linux PTY/candidate byte hashes, and full_product_completion=false/publication_authorized=false. This is offline evidence replay, not a new native execution by this reviewer.
+- Complete replay rejects missing/duplicate roles, a role assigned to the wrong run, and the F1 forged-argv artifact after the fix. The pre-fix full forgery acceptance and post-fix refusal are preserved in separate logs, without overwriting history.
+- Exact-AST isolated native-branch controls accept the real native payload and reject missing required symlink/socket child PASS markers, changed source, runner architecture, false manual flag, the build-b extra checksum-covered member and final failed-build control. Their assembly row is an explicitly synthetic link made from the same actual report, not a separate assembly attestation.
+- Final narrow manual-command checks accept all six real reports and reject echo plan/export, changed plan digest, failed build records, wrong positive status and missing exclusive/key/Git-apply evidence.
+- ZIP reader checks accept the actual PTY ZIP and reject changed digest, duplicate names, traversal/absolute/dot/backslash/directory names, link/device types and an oversized central-directory size. CLI `python3 -O` refuses with its specific optimized-mode RuntimeError before argument parsing or verification.
+
+Reproduction sources are `full-controls.py`/`full-controls-final.py`, `native-branch-controls.py`/`native-branch-controls-final.py` `manual-command-controls-final.py` and `zip-controls.py`; logs/results are adjacent. They reuse the checker functions rather than copying the broad backend proof or executing candidate binaries. Report mutations rebind integrity metadata only to reach the semantic predicates being tested. Original downloaded ZIPs remain unchanged.
+
+## Scope of the successful claim
+
+The checker enforces exact roles, artifact digest/member constraints, required fresh native test/child markers, manual CLI relationships, build-pair content, source trees, assembly report/candidate links, pinned PTY predicates and Linux byte equality. It verifies consistency of an owner-supplied artifact index and captured reports; it does not independently attest a GitHub host or authenticate live run metadata. All six actual CI/native facts remain those of the captured runs. No Podman, online agent, native sandbox creates/deletes, VM/WSL2, packaging-completeness or full-release gate advances from this component replay. The full product remains blocked.

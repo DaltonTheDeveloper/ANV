@@ -3,44 +3,37 @@
 For an independent review of the results, mistakes, unfinished work and ways to
 speed up execution, start with [the progress audit](docs/control/PROGRESS_AUDIT.md).
 
-Latest CI correction: `7deb5f0` failed the new CLI key fixture on all six native
-targets, before candidate builds; separate Docker isolation, both PTY/backend
-jobs and all four publication shards passed. The fixture now uses public
-`vault-init` before `keygen`. The failure reproduces locally under umask022;
-the corrected local race/vet/build passes. Fresh native qualification is still
-required. See [121 diagnosis and reproduction](harness/evidence/121-fixture-repair.md).
+The manual reviewed create/edit/delete workflow now passes actual native
+Windows/macOS/Linux AMD64+ARM64 suites, compiled signed-command fixtures, two
+clean builds per target and assembly at `332e401`. Both actual Linux Docker PTY
+suites pass16 cases, and their tested bytes equal packaged native candidates.
+Nine downloaded ZIPs, exact source/build/report relationships and standalone
+offline replay pass [123](harness/evidence/123-native-manual-and-pty.md).
 
-The current product increment implements manual reviewed create/edit/delete.
-New `change-plan` / `export-changes` and signed `project-` forms render Git patches
-from a separate quiescent owner copy, including nested/empty files and authorized
-all-file deletion. Canonical owner digests bind snapshot and permissions; no key
-is accepted. Bounded native directory reads and checked Lstat distinguish absent
-from error/special/link; plans, source and signed authority are revalidated before
-exclusive output. Original files are never changed or automatically patched.
+The initial generic temporary-directory key fixture failed under hosted privacy
+rules; the public `vault-init` repair is verified on all six native targets.
+Original failures and the independent correction remain in121. The new reusable
+offline checker also has independent semantic-corruption review; its two proof
+gaps were fixed and original controls preserved. No downloaded binary is run.
 
-Local final race/vet/build,18 Python groups, focused Git/alias/IO/cancellation
-controls and actual compiled native Linux legacy/signed command fixtures pass.
-Independent120 reviews preserve fixed cancellation, reserved-name/prefix and
-fixture-isolation/qualification findings. Captured before/after source/controls
-are compressed into a shared bundle to reduce evidence duplication. The usage
-and runnable demonstration are in `examples/changes/README.md`.
+Overall CI is still red: three separate Podman attempts failed at allocation or
+preparation, before their intended fault coverage. Exact causes remain unknown;
+see [bounded diagnosis](harness/evidence/123-backend-ci-failures.md). Push Docker,
+unit/contract and all four publication shards pass; that does not erase failed
+PR/backend attempts or complete a broader backend gate.
 
-Six-target native/current-source Docker acceptance is pending. The native driver
-now runs the real signed workflow through each compiled candidate and requires
-individual link/socket negative passes. Docker PTY uses the candidate recipe,
-with exact export-negative and zero-detach-order controls. Read120-local-verification.
-These application/build/harness changes invalidate affected current qualification;
-8d9f6d7 remains the last source-pinned verified component, not the new binary.
+Sandbox create/delete remains unimplemented and disabled. Next implement the
+whole four-command sandbox flow in [the native retained-memory proposal](docs/design/NATIVE_REVIEWED_WORKSPACE.md),
+following early backend122 and security124 review. Direct bounded reads from an
+original supervisor-held tmpfs root avoid TAR omission/HTTP error ambiguity.
+Keep the existing trusted-host boundary, no inherited host handles, whole-cgroup
+freeze, exact identity/error/cleanup checks and manual patch publication.
 
-Sandbox create/delete remains unimplemented and disabled. Next specify/review/
-qualify the independent exact-CID Engine path-status/ancestor/error contract,
-then integrate the frozen-export/CLI workflow. A successful Docker TAR can omit
-sockets; it never authorizes absence. Manual owner-copy Lstat is not a substitute
-for that container proof. Continue all remaining native/VM/WSL2/Podman/injection/
-network/dependencies/limited-online/package work; no Linux subset completes the
-mandatory goal. Goal ACTIVE, blocker_turns0, release BLOCKED/all80 cells pending.
-Owner defers runner/account choices until needed. Keep branch and draft PR #2;
-no merge, publication, external post or force push is authorized.
+Goal ACTIVE; release BLOCKED/all80 mandatory cells pending. Native/VM/WSL2/Podman,
+portable trusted injection, explicit dependencies/network, limited real agents,
+packages and final attack/review work remain required. Runner/account choices
+remain deferred until needed. Keep this branch and draft PR #2; no merge,
+publication, external post or force push is authorized.
 
 ## Last verified component (historical)
 

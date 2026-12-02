@@ -1,36 +1,48 @@
 # Progress and review brief
 
-Updated 2026-12-02, 19:15 UTC. Prepared for an independent ChatGPT/Codex review.
+Updated 2026-12-02, 19:45 UTC. Prepared for an independent ChatGPT/Codex review.
 
-Subsequent implementation update: manual change-plan and separate-copy export
-commands now exist, with local race/Git/native-CLI checks and bounded independent
-review120. Current source `7deb5f0` then failed the new CLI key fixture on all six
-native targets; no candidate assembly was produced. Separate Docker isolation,
-both PTY/backend jobs and all four publication shards passed. Local umask022
-reproduces the fixture failure; the correction uses public `vault-init` and
-passes local race/vet/build. Fresh native qualification remains pending; read
-[the diagnosis, commands and CI links](../../harness/evidence/121-fixture-repair.md), the
-[current handoff](../../HANDOFF.md) and [120 results](../../harness/evidence/120-local-verification.md).
-The timestamped counts/status below describe the earlier checkpoint and are
-preserved as history. Sandbox create/delete is still disabled.
+Latest scoped verified source: `332e401`. The manual owner-copy create/edit/delete
+workflow passes six actual native Windows/macOS/Linux AMD64+ARM64 suites,
+compiled signed CLI/Git fixtures, build pairs and assembly. Both actual native
+Linux Docker PTY suites pass16 cases with packaged candidate-byte equality.
+Nine-ZIP/exact-source and standalone replay pass; read
+[123 results and reproducible commands](../../harness/evidence/123-native-manual-and-pty.md).
 
-Latest product source with downloaded evidence: `8d9f6d7`.
-Latest evidence/handoff checkpoint before this documentation update: `27950d8`.
+Overall CI remains red: three separate Podman attempts fail at allocation or
+preparation before their intended fault coverage, with exact causes unknown.
+[The bounded diagnosis](../../harness/evidence/123-backend-ci-failures.md) preserves
+those failures and distinguishes them from the earlier pause-prelude failure.
+The repaired key fixture is verified on all six native targets; original failures
+remain121. The reusable artifact checker has two reproduced, fixed proof gaps
+with independent controls123. No downloaded executable is run.
+
+Next is the complete sandbox create/edit/delete flow using original retained
+memory-volume custody and direct bounded candidate reads, following early
+backend122/security124 review. It remains unimplemented/disabled. This avoids
+TAR omission and Docker HTTP error ambiguity without adding a proxy or agent
+socket. The existing trusted-host/same-UID limitation remains explicit; a protected
+host pathname is not an all-host-writers guarantee.
+
 Branch: `feat/anv-v0.1-verification`; [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
-The goal is ACTIVE; the full-product release gate is BLOCKED. No merge, tag,
-release, publication or external post is authorized.
+Goal ACTIVE; full-product release BLOCKED/all80 cells pending. No merge, tag,
+release, publication or external post is authorized. The later historical CI and
+size measurements describe their named checkpoints and do not replace current
+results. Read [the current handoff](../../HANDOFF.md) before continuing.
 
 ## What actually works
 
 | Area | Implemented and verified scope | Important limit |
 | --- | --- | --- |
 | CLI/vault/migration | Six native Windows/macOS/Linux AMD64/ARM64 core suites; common dotenv, private encrypted storage, retained originals, migration/archive/rotation/recovery and signed projection controls | Full native product gates include additional unfinished behavior; WSL2 and portable trusted-app injection remain incomplete |
+| Manual reviewed text changes | New plan/export and signed forms pass six native CLI/Git/core/build suites, including nested/empty creates/deletes, all-authorized deletion and key/error refusals | Quiescent separate owner copy; original executable modes unverified; sandbox create/delete still disabled |
 | Offline Docker workspace | Selected-source stream edit/test/manual-patch flow; synthetic isolation, signed projection, signals and transaction recovery tests | Native Linux Docker only; existing selected text paths |
-| Interactive Docker workspace | All 16 dedicated AMD64/ARM64 PTY cases pass: input/resize/interrupt/subprocess, legacy/signed edit/test/patch, actual signed runtime-state use, cancellation/error/EOF/unsafe-output refusal, exact terminal restoration and cleanup | Guest completion stays unverified; actual detach returns an error/no patch; successful portable detach export is unqualified |
-| Native development artifacts | Six native build pairs, exact source archives and assembly checked; two extra clean local Linux AMD64 builds match CI | PTY used a development recipe with different bytes from packaged candidates; candidate-byte PTY acceptance and final packages remain pending |
+| Interactive Docker workspace | At332e401, all16 dedicated AMD64/ARM64 PTY cases pass: input/resize/interrupt/subprocess, legacy/signed edit/test/patch, actual signed runtime-state use, cancellation/error/EOF/unsafe-output refusal, exact terminal restoration and cleanup | Guest completion stays unverified; actual detach returns an error/no patch; successful portable detach export is unqualified |
+| Native development artifacts | At332e401, six native build pairs, exact source archives/assembly and Linux PTY packaged-byte equality checked | No new all-target independent cross-host claim; final packages remain pending |
 | Podman | Internal service, custody, protocol, journal-model, finite-exec/archive and scoped publication components have recorded native tests | Public Podman coding workflow/recovery/auth/online admission remains disabled |
 
-Evidence: [actual PTY results](../../harness/evidence/117-native-pty-summary.md),
+Current evidence: [123](../../harness/evidence/123-native-manual-and-pty.md).
+Historical evidence: [actual PTY results](../../harness/evidence/117-native-pty-summary.md),
 [artifact proof/replay](../../harness/evidence/118-verification.md),
 [full gate](../../RELEASE_GATE.json), [mandatory contract](../../harness/COMPLETION_CONTRACT.json).
 All 80 full-product cells remain pending because each cell aggregates requirements
@@ -64,17 +76,30 @@ artifact proof. [Native run](https://github.com/DaltonTheDeveloper/ANV/actions/r
    an error. ANV correctly refused a patch. The fixture and docs now distinguish
    the observed abort from unverified successful detach behavior.
 3. Review found evidence-validator schema/phase holes and a hypothetical
-   zero-detach ordering gap. The offline checker was corrected with 25 targeted
-   controls. The unexercised production-harness zero-detach branch still needs
-   stronger exec-start/export-pause/death ordering before any future claim.
+   zero-detach ordering gap. The offline checker was corrected with25 targeted
+   controls; the production harness now requires exact exec-start/final-pause/death
+   ordering. A successful detach was not observed and remains unqualified.
 4. The PTY harness used a different build recipe from native packaging. The
-   distinction is recorded rather than pretending the bytes match. Use the
-   candidate recipe for the next real workflow to remove this avoidable gap.
+   distinction remains historical118. The recipe is now corrected, and123
+   verifies actual PTY/native candidate-byte equality on both Linux architectures.
 5. Early review found the proposed full-directory export cannot prove deletion:
    pinned Docker/Moby can silently omit a socket and still finish a valid TAR.
-   That new mode is not implemented or enabled. It needs independent exact-CID
-   path/type/ancestor observations with an error-distinguishing absence contract.
-   A plain failed copy, diagnostic string or archive omission is insufficient.
+   That mode stays disabled. Review122 also finds HTTP setup ENOENT and missing
+   candidate errors can be indistinguishable. The reviewed next proposal uses
+   original native tmpfs handles and raw bounded candidate reads instead.
+
+6. The new CLI test generated a key beneath generic TempDir permissions. Local
+   restrictive umask hid the mistake; hosted022/privacy checks refused. Public
+   vault-init setup repairs the test, and six native reruns pass121/123. Production
+   private storage was not relaxed.
+7. New offline-checker review reproduced token-anywhere manual CLI proof and
+   accepted failed-build-record gaps. Exact candidate/argument/digest/Git/negative
+   relationships and typed successful builds now refuse those corruptions. Full
+   nine-role replay and independent controls pass123; initial failures remain.
+8. Current three Podman attempts remain red with unknown precise causes. Request-
+   write tracing is not a submission receipt; null mutation trace is not proof of
+   no read-only service calls. Add bounded stage/error diagnostics next while
+   preserving unknown-create/no-retry/retention and all existing bounds.
 
 Original failed runs remain in [115](../../harness/evidence/115-initial-native-summary.md).
 Review findings/fixes are in [117](../../harness/evidence/117-backend-evidence-review.md)
@@ -114,16 +139,15 @@ Concrete improvements to apply:
 
 ## Next implementation and review targets
 
-1. Finish native qualification of the implemented owner-digest-bound manual
-   change-plan/export workflow, including the hosted fixture correction121.
-   Existing V1/V2 commands keep their current strict behavior. Local-only results
-   do not replace candidate command execution on all six actual native targets.
-2. Specify/review/qualify the bounded read-only Docker path-status adapter, then
-   integrate complete frozen export and CLI workflow. No new mode admission until
-   candidate/ancestor types and proven absence are independent of TAR omission.
-3. Run the complete candidate-byte stream/PTY create/edit/delete workflow on both
-   native Linux architectures and all six native core targets; apply patches only
-   to separate synthetic repositories and preserve original files.
+1. Implement the whole reviewed native sandbox change flow after the completed
+   early122/124 reviews, using original supervisor-held tmpfs custody and bounded
+   candidate reads. Preserve old commands and Podman policies unchanged.
+2. Qualify actual canonical-candidate stream/PTY create/edit/delete/test/manual
+   patch flows on native Linux AMD64+ARM64, with meaningful custody/error/mount/
+   freeze/handle/cleanup negatives. Other platform/VM modes stay disabled until
+   their equivalent real acceptance exists.
+3. Add narrowly scoped diagnostics for the three failed backend attempts without
+   guessing a cause or retrying unknown creates. Keep failed preludes unqualified.
 4. Continue explicit dependencies/network/limited real-agent auth, common Podman
    Work/recovery, native/VM/WSL2 backends, portable trusted injection, final attack
    matrices, packages and full-product review. Runner/account choices remain

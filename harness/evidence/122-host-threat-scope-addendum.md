@@ -1,0 +1,9 @@
+# 122 backend host-threat scope clarification
+
+The original122 report remains unchanged. Its proposed Docker data-root permission/ACL barrier can protect ordinary pathname access; it **does not establish that all unrelated host UID65534 writers are excluded**. Protected pathnames alone do not rule out `/proc/PID/root`, cwd/fd aliases or other retained handles. My earlier phrase requiring that barrier to prevent unrelated host UID65534 writes overstates the inference and is superseded by this clarification.
+
+SECURITY.md8–10 explicitly assumes a trusted owner host, Docker daemon and reviewed image, and excludes unrestricted/same-UID hostile host processes and compromised daemons. THREAT_MODEL.md repeats that modes cannot authenticate an owner against another process under the same UID. The native-only increment retains that existing prerequisite; it need not solve a new hostile-host multiuser model to implement its bounded flow, and cannot advertise that protection.
+
+Ordinary protected-root/path/inode/mount checks remain useful custody and pathname-integrity checks. Effective container freeze is evidence about the owned sandbox process tree, not a global host filesystem writer barrier. Agent-in-sandbox threats remain in scope: private proc/namespace mapping, exact CID/PID/birth/cgroup/frozen state, no extra work mounts, immutable original handles, safe relative candidate reads, no host source/socket exposure, and fail-closed changed custody still require implementation and actual controls. This clarification does not excuse an in-scope agent escaping its group or accessing a host proc alias.
+
+No product edits or runtime tests. Original122 SHA256 `1b38e9cf29570a4c71b6885bb03a0a18367a90ebcd12a1586b67f586aec0e4c6`; SECURITY.md SHA256 `80b5505403334215b48b88d4c8d9611524c10886bd40a3efafcaed83d78c3123`; THREAT_MODEL.md SHA256 `28d7caa2cfd84adf4372f99a65438963c16d409ef9b32afe0577620b3633082a`. No platform/full-product gate advances.
