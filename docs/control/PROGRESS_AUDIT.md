@@ -2,6 +2,18 @@
 
 Updated 2026-12-02, 21:49 UTC. Prepared for independent ChatGPT/Codex review.
 
+## Latest native diagnosis
+
+Both diagnostic jobs at `05fe379` refuse at **original guest mountinfo** during
+synthetic capability setup, before all21 project cases. The rejected read/parser
+predicate is still undetermined. [128](../../harness/evidence/128-native-diagnosis.md) preserves both source-linked
+failed ZIPs and their verified digests. The constructor/daemon/host-mount setup
+reaches that stage; this does not qualify later effective-freezer/current checks
+or failure-time cleanup. No patch is produced and qualification remains false.
+Next identify the exact guest mount predicate and reproduce its effective
+protection in the synthetic fixture; preserve private mounts, bounded tmpfs,
+identity, UID/caps/seccomp and fail-closed behavior. Other fresh CI is in progress.
+
 ## First hosted result and next diagnostic step
 
 At `55a24c5`, all six native core/build jobs and assembly, both legacy Linux
