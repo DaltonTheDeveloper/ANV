@@ -15,6 +15,9 @@ import (
 )
 
 func main() {
+	if len(os.Args) == 2 && os.Args[1] == "work-pty" {
+		os.Exit(ptyWorkspaceProbe())
+	}
 
 	if len(os.Args) == 3 && os.Args[1] == "reachable" {
 		c, e := net.DialTimeout("tcp", os.Args[2], 3*time.Second)

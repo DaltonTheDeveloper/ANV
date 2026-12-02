@@ -1,0 +1,22 @@
+=== RUN   TestSecurityPTYBorrowedStatusFlags
+--- PASS: TestSecurityPTYBorrowedStatusFlags (1.02s)
+=== RUN   TestWorkPTYNativeTerminalCustody
+=== RUN   TestWorkPTYNativeTerminalCustody/normal
+=== RUN   TestWorkPTYNativeTerminalCustody/nested
+=== RUN   TestWorkPTYNativeTerminalCustody/borrowed-close
+=== RUN   TestWorkPTYNativeTerminalCustody/owned-close
+=== RUN   TestWorkPTYNativeTerminalCustody/no-control
+=== RUN   TestWorkPTYNativeTerminalCustody/other-output
+=== RUN   TestWorkPTYNativeTerminalCustody/nonblocking
+--- PASS: TestWorkPTYNativeTerminalCustody (8.21s)
+    --- PASS: TestWorkPTYNativeTerminalCustody/normal (1.02s)
+    --- PASS: TestWorkPTYNativeTerminalCustody/nested (2.06s)
+    --- PASS: TestWorkPTYNativeTerminalCustody/borrowed-close (1.02s)
+    --- PASS: TestWorkPTYNativeTerminalCustody/owned-close (1.03s)
+    --- PASS: TestWorkPTYNativeTerminalCustody/no-control (1.02s)
+    --- PASS: TestWorkPTYNativeTerminalCustody/other-output (1.03s)
+    --- PASS: TestWorkPTYNativeTerminalCustody/nonblocking (1.03s)
+=== RUN   TestWorkPTYRequiresOwnerTerminal
+--- PASS: TestWorkPTYRequiresOwnerTerminal (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	10.253s

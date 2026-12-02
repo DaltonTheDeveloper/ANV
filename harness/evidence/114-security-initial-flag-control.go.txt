@@ -1,0 +1,20 @@
+//go:build linux
+package guard
+import("bytes";"fmt";"os";"os/exec";"syscall";"testing";"golang.org/x/sys/unix")
+func TestSecurityPTYBorrowedStatusFlags(t *testing.T){
+ if os.Getenv("ANV_SECURITY_PTY_FLAGS_CHILD")=="1"{
+  flags:=func()int{n:=-1;if terminalControl(os.Stdin,func(fd int)error{var e error;n,e=unix.FcntlInt(uintptr(fd),unix.F_GETFL,0);return e})!=nil{t.Fatal("read borrowed flags")};return n}
+  if terminalControl(os.Stdin,func(fd int)error{n,e:=unix.FcntlInt(uintptr(fd),unix.F_GETFL,0);if e!=nil{return e};_,e=unix.FcntlInt(uintptr(fd),unix.F_SETFL,n|unix.O_NONBLOCK);return e})!=nil{t.Fatal("set own synthetic terminal flag")}
+  before:=flags();term,e:=prepareWorkTerminal(os.Stdin,os.Stdout)
+  if e!=nil{if flags()!=before{t.Fatal("refusal changed borrowed flags")};fmt.Fprintln(os.Stderr,"NONBLOCK_REFUSED_SAFELY");return}
+  if flags()!=before{t.Fatal("preparation changed borrowed flags")}
+  // Standard Go File.Fd behavior used by terminal clients; own duplicate still
+  // shares the borrowed open-file-description's status flags.
+  _=term.input.Fd()
+  if term.finish()!=nil{t.Fatal("termios finish")}
+  after:=flags();if after!=before{t.Fatalf("borrowed terminal status flags changed across accepted session: before=%#x after=%#x",before,after)}
+  return
+ }
+ _,slave:=terminalFixture(t);child:=exec.Command(os.Args[0],"-test.run=^TestSecurityPTYBorrowedStatusFlags$");child.Env=[]string{"ANV_SECURITY_PTY_FLAGS_CHILD=1"};child.Stdin,child.Stdout=slave,slave;child.SysProcAttr=&syscall.SysProcAttr{Setsid:true,Setctty:true,Ctty:0};var diagnostic bytes.Buffer;child.Stderr=&diagnostic
+ if e:=child.Run();e!=nil{t.Fatal("own-PTY flag custody",e,diagnostic.String())}
+}

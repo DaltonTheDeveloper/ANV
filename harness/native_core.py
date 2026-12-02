@@ -121,10 +121,14 @@ def main():
                  'TestPublicationMatrixClosedPlan',
                  'TestPublicationMatrixReceiptAndPartialWrite',
                  'TestPublicationMatrixTerminalReceiptEOFAndBounds',
+                 'TestWorkPTYRequiresOwnerTerminal',
+                 'TestPTYCLISelectionAndProjection',
                  'TestPodmanLivePublicationClosedKindsAndFreshBinding',
                  'TestPodmanLivePublicationFullBoundaryPreservation']:
         assert '--- PASS: '+test+' (' in native_tests, 'API observation control did not execute: '+test
     assert 'differential_created_cases=3355' in native_tests, 'pinned old/new create acceptance corpus did not execute'
+    if system == 'linux':
+        assert '--- PASS: TestWorkPTYNativeTerminalCustody (' in native_tests, 'actual native PTY custody controls did not execute'
     print('Native API observation models executed=true; actual native response schemas/admission remain separate')
     command(['go', 'vet', './...'])
     with tempfile.TemporaryDirectory(prefix='anv-native-clean-builds-') as build_temp:

@@ -32,7 +32,7 @@ func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error 
 	if len(args) >= 2 && args[0] == "--runtime-state" {
 		state = args[1]
 		args = args[2:]
-		if state == "" || len(args) == 0 || args[0] != "work" && args[0] != "project-work" {
+		if state == "" || len(args) == 0 || args[0] != "work" && args[0] != "project-work" && args[0] != "work-pty" && args[0] != "project-work-pty" {
 			return guard.Err
 		}
 	}
@@ -109,6 +109,7 @@ Commands:
   migrate SOURCE_ROOT ORIGINAL_RELATIVE NEW_PRIVATE NEW_PUBLIC_ANV (key on stdin)
   project-stage PRIVATE SOURCE_ROOT NEW_SNAPSHOT FILE [FILE...] (key on stdin)
   project-work OWNER_PUBLIC SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...]
+  project-work-pty OWNER_PUBLIC SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...]
   list PRIVATE_DIRECTORY                     (32 raw key bytes on stdin)
   doctor PRIVATE_DIRECTORY                   (32 raw key bytes on stdin)
   refs PRIVATE_DIRECTORY NEW_PUBLIC_ANV       (32 raw key bytes on stdin)
@@ -120,6 +121,7 @@ Commands:
   guard IMAGE_SHA256 /absolute/program [args...]
   backend-check IMAGE_SHA256                  (synthetic Linux Docker check)
   work SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...] (legacy)
+  work-pty SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...] (legacy PTY session)
   owner-init PRIVATE_DIRECTORY
   plan IMAGE_SHA256 MANIFEST_DIGEST KEY_CSV NEW_PLAN /program [args...]
   approve PRIVATE_DIRECTORY PLAN REVIEW_DIGEST NEW_SIGNATURE
@@ -127,7 +129,8 @@ Commands:
   version
 Owner commands must execute outside the agent. Guarded runtimes currently require Linux Docker.
 Owner input may use --key-file PATH before the command; rotate/recover also require --new-key-file PATH.
-Work/project-work may use --runtime-state PRIVATE_RUNTIME_STATE before the command for crash records.
+Work commands may use --runtime-state PRIVATE_RUNTIME_STATE before the command for crash records.
+PTY sessions require the foreground Linux Docker terminal on stdin/stdout; guest exit status is unverified.
 Use synthetic data until release gates and independent review are satisfied.
 `)
 		return e
@@ -304,9 +307,10 @@ Use synthetic data until release gates and independent review are satisfied.
 		_, e = fmt.Fprintln(out, "trusted run completed")
 		return e
 	}
-	if len(args) >= 6 && args[0] == "work" || len(args) >= 7 && args[0] == "project-work" {
+	if len(args) >= 6 && (args[0] == "work" || args[0] == "work-pty") || len(args) >= 7 && (args[0] == "project-work" || args[0] == "project-work-pty") {
+		pty := args[0] == "work-pty" || args[0] == "project-work-pty"
 		load := stage.Load
-		if args[0] == "project-work" {
+		if args[0] == "project-work" || args[0] == "project-work-pty" {
 			pub, e := readPlan(args[1])
 			if e != nil || len(pub) != ed25519.PublicKeySize {
 				return vault.Err
@@ -324,26 +328,41 @@ Use synthetic data until release gates and independent review are satisfied.
 		}
 		ctx, cancel := context.WithTimeout(ctx, 30*time.Minute)
 		defer cancel()
-		result, e := guard.WorkWithState(ctx, state, args[3], baseline.Files(), args[5:], in, out, os.Stderr)
-		if e != nil {
-			return e
+		var edited map[string][]byte
+		var agentStatus int
+		if pty {
+			result, e := guard.WorkPTYWithState(ctx, state, args[3], baseline.Files(), args[5:], in, out, os.Stderr)
+			if e != nil {
+				return e
+			}
+			edited = result.Files
+		} else {
+			result, e := guard.WorkWithState(ctx, state, args[3], baseline.Files(), args[5:], in, out, os.Stderr)
+			if e != nil {
+				return e
+			}
+			edited, agentStatus = result.Files, result.ExitCode
 		}
 		// Revalidate the retained baseline before exporting any patch.
 		baseline, e = load(args[1], args[2])
 		if e != nil {
 			return e
 		}
-		patch, e := baseline.Patch(result.Files)
+		patch, e := baseline.Patch(edited)
 		if e != nil {
 			return e
 		}
 		if e = writeNew(args[4], patch); e != nil {
 			return e
 		}
-		if _, e = fmt.Fprintf(out, "patch exported for review (agent exit status %d)\n", result.ExitCode); e != nil {
+		if pty {
+			_, e = fmt.Fprintln(out, "PTY session ended; patch exported for review (guest exit status unverified)")
 			return e
 		}
-		if result.ExitCode != 0 {
+		if _, e = fmt.Fprintf(out, "patch exported for review (agent exit status %d)\n", agentStatus); e != nil {
+			return e
+		}
+		if agentStatus != 0 {
 			return guard.ErrAgentExit
 		}
 		return nil

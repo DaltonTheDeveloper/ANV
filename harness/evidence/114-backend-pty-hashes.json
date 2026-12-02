@@ -1,0 +1,62 @@
+{
+  "baseline": "6de2114f8e24047d6dceb4a434ed22b2445dfab8",
+  "snapshot": "/workspace/scratch/anv-backend-work-pty-izha_kww",
+  "initial_files": {
+    "harness/workspace_pty.py": "7bdbd6d2c41e77d0c5ec94bdc28b9810bfbba1ea035c707a0f408459d3aaaa13",
+    "harness/probe/pty_linux.go": "68b9282d5186392c6075c3e4eb9861dfd096a32044126c2ce082831476288dc6",
+    "harness/probe/main.go": "c201e037f8f67148abf88986afad3b0370ad5e239f723849b0c5735b4b0af591",
+    "harness/workspace.sh": "1278c47ee0ebd822d1b5b87ff5b7ec263d0948025ef391c58afcb6fbfc4dde9b",
+    ".github/workflows/pty-workspace.yml": "2e9f5eecd921204c4a70b52faaaa4b47f0917229f9b697c87e4db7b10ef4ed58",
+    "harness/native_core.py": "ffe5d482a591c98e47c9ecc9438840bb495ce4e5394b0c8101b25025e3e4006e",
+    "cmd/anv/main.go": "6bc8af3a9fe46e7f0f3f354eeb9d419c01b5244a62fb06d2e426a2cdb1d8da87",
+    "cmd/anv/work_pty_test.go": "80f3d923251967eb3d76ab1d9efd4ab0e8047c351595c9ff98e82535ed70c70d",
+    "internal/guard/work.go": "673e287c8e26b107cb43515c4e9878a398f0511f791c817e2a88ab84217cdaae",
+    "internal/guard/work_terminal_linux.go": "3d3173e139cb6aa6b912cb707b2c3253ce977662abba464d62bed29676353faf",
+    "internal/guard/work_terminal_linux_test.go": "aa8417e833fc612659af9648e652ce81d2f48b5369ddf6a5d543effbf9d2a5a0",
+    "internal/guard/work_terminal_other.go": "e22d7944f124d7a13770cf115eab17d09a9e0b6bbe6b4d48891053d6566e835f",
+    "internal/guard/work_terminal_test.go": "8d1f995d4178016bf731aa416f2bda087f0b1f19cf4443c6bdf3470be3dd0342",
+    "docs/design/WORKSPACE_PTY.md": "b686b1ac95cf38df72cd9142eda2f9eeb644016d6856a1753031aed3819fc560"
+  },
+  "scope": "PTYfixture/probe/workflow/CLIintegration; productterminal custody independently reviewed separately.",
+  "first_fix_harness_copy": "/workspace/scratch/anv-backend-work-pty-first-fix.py.txt",
+  "first_fix_harness_sha256": "dd19467bcc7da4d95f89fd94d1d5d18c269305656e9780e286a6ebc8e00fd36e",
+  "final_snapshot": "/workspace/scratch/anv-backend-work-pty-final-akpa07cg",
+  "final_files": {
+    "harness/workspace_pty.py": "ba43f6cb7c82ed0678e6e54e192fe7f281914ca5517c355b80708680e62e8a7d",
+    "harness/probe/pty_linux.go": "68b9282d5186392c6075c3e4eb9861dfd096a32044126c2ce082831476288dc6",
+    "harness/probe/main.go": "c201e037f8f67148abf88986afad3b0370ad5e239f723849b0c5735b4b0af591",
+    "harness/workspace.sh": "1278c47ee0ebd822d1b5b87ff5b7ec263d0948025ef391c58afcb6fbfc4dde9b",
+    ".github/workflows/pty-workspace.yml": "2e9f5eecd921204c4a70b52faaaa4b47f0917229f9b697c87e4db7b10ef4ed58",
+    "harness/native_core.py": "ffe5d482a591c98e47c9ecc9438840bb495ce4e5394b0c8101b25025e3e4006e",
+    "cmd/anv/main.go": "6bc8af3a9fe46e7f0f3f354eeb9d419c01b5244a62fb06d2e426a2cdb1d8da87",
+    "cmd/anv/work_pty_test.go": "80f3d923251967eb3d76ab1d9efd4ab0e8047c351595c9ff98e82535ed70c70d",
+    "internal/guard/work.go": "673e287c8e26b107cb43515c4e9878a398f0511f791c817e2a88ab84217cdaae",
+    "internal/guard/work_terminal_linux.go": "3d3173e139cb6aa6b912cb707b2c3253ce977662abba464d62bed29676353faf",
+    "internal/guard/work_terminal_linux_test.go": "aa8417e833fc612659af9648e652ce81d2f48b5369ddf6a5d543effbf9d2a5a0",
+    "internal/guard/work_terminal_other.go": "e22d7944f124d7a13770cf115eab17d09a9e0b6bbe6b4d48891053d6566e835f",
+    "internal/guard/work_terminal_test.go": "8d1f995d4178016bf731aa416f2bda087f0b1f19cf4443c6bdf3470be3dd0342",
+    "docs/design/WORKSPACE_PTY.md": "8696b4a71218f660971cbd769fe10df5325c3b4f6eb0b18ae799d8a29a31e5bc"
+  },
+  "capture_note": "First isolated copy already included concurrent initial diagnostic/event fixes; first read190-line pre-fix source is only in tool history. Initial-copy hashes attest captured bytes, not earlier unpreserved source.",
+  "evidence": {
+    "anv-backend-work-pty-failure-controls-6de2114.py": "510ad869eea3d1cd437a8259f30fd5f18e35f1d7ec48c0e358de6576b7b8e0f1",
+    "anv-backend-work-pty-failure-controls-6de2114.log": "c9c3e862cd05adb4888d9a82c746f341cfe8658e84f95c550dffb62ff836a4bf",
+    "anv-backend-work-pty-event-controls-6de2114.py": "287df0dba3d0d5345329ac80e7a4c30e8937a8073dfd35cb963beb3eec3aca0c",
+    "anv-backend-work-pty-event-controls-6de2114.log": "3c4303df7f0bee076d13f7a0ab3e56e951aeee419c1aad0485c128cc12f1c9b3",
+    "anv-backend-work-pty-final-failure-controls-6de2114.py": "9d15c9249fb6342bf71db88bd702346ab1ea883ec743f84d5ecdabcfe40256c0",
+    "anv-backend-work-pty-final-failure-controls-6de2114.log": "5f2dcb9d9fae7dbdac19908605d087555948ddd6f16f32280b5f068f68198408",
+    "anv-backend-work-pty-final-event-controls-6de2114.py": "2c1da530eb4a182553b473fc09bdb86d19ec40dd4699b1409dbd3c46e41bc49b",
+    "anv-backend-work-pty-final-event-controls-6de2114.log": "1f648610eea75d9c242c9b4de16cc8ef2109f1d7dd7d5947feb1112f5fb61b57",
+    "anv-backend-work-pty-detach-controls-6de2114.py": "d092636330490c2d795d9d61b4b6c430011293c1a578648d222a95cab6d4570c",
+    "anv-backend-work-pty-detach-controls-6de2114.log": "013ef962cd30ca811a36ae648c9ad281184a2a667ab2286d602375db776a1fdb",
+    "anv-backend-work-pty-cli-tests-6de2114.log": "c41b771961e39220056b61051bfcfacb040fa37fbed513bd1b7056720c87624b",
+    "anv-backend-work-pty-probe-builds-6de2114.json": "9fc2220dd8059caebd8d44a02c1eed3f6cd11201241977e7061894f60e7d87c0",
+    "anv-backend-work-pty-static-controls-6de2114.json": "f86fa74a227565f05e28c355d4f572a987430f9cced8be268d1cb96baa6ac5d8"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-backend-work-pty-implementation-review-6de2114.md",
+    "sha256": "8c1c759c3bcd0f310569a8858fcb264657a4507c94c6faeb8e341cc5d9376d72"
+  },
+  "observed_head": "6de2114f8e24047d6dceb4a434ed22b2445dfab8",
+  "final_shared_matches": true
+}

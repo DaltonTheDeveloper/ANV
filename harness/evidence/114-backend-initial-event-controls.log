@@ -1,0 +1,37 @@
+{
+  "fragmented-positive": {
+    "exception_type": null,
+    "read_calls": 18,
+    "controls": 1,
+    "remaining_partial_bytes": 0
+  },
+  "partial-line": {
+    "exception_type": "AssertionError",
+    "read_calls": 1,
+    "controls": 0,
+    "remaining_partial_bytes": 13
+  },
+  "observer-eof": {
+    "exception_type": "AssertionError",
+    "read_calls": 1,
+    "controls": 0,
+    "remaining_partial_bytes": 0
+  },
+  "observer-exited": {
+    "exception_type": "AssertionError",
+    "read_calls": 0,
+    "controls": 0,
+    "remaining_partial_bytes": 0
+  },
+  "wrong-type": {
+    "exception_type": "AssertionError",
+    "read_calls": 1,
+    "controls": 0,
+    "remaining_partial_bytes": 0
+  },
+  "unexpected-create-diagnostics": {
+    "pipe_evidence_persisted": false,
+    "qualification": false
+  }
+}
+exit=0

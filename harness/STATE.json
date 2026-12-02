@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "scoped_native_publication_matrix_qualified_full_faults_pending",
+  "status": "workspace_pty_implemented_native_docker_acceptance_pending",
   "completed": [
     "foundation",
     "strict parser",
@@ -61,7 +61,7 @@
     "b60adf6: scoped fresh tool streaming/core metadata and basic forward order pass6native suites twice and actual Linux amd64+arm64 twice/all4tool parity/18checks/17APIphases/14oldcommands/24record11POST3command basic and2scopedfaults. Docker/source/scans/assemblies pass twice;12ZIP/nativebytes/offlineproof105-106. No fullfault/barrier/recovery/public Work or fullproduct admission.",
     "eacea81: 16 scoped local publication cases on actual rootful Linux amd64 and arm64 twice, 64 cases across 8 shards. Original receipts, full finite IO/EOF, wire attempts, original closure, live outer probes and separate known-receipt fixture administration pass. Six native core/build suites and both assemblies pass twice, along with four baseline bundles, Docker, source, contract and scans. Twenty ZIPs, exact Git archives, native build pairs, cross-run bytes and offline proof 111\u2013112 pass. Runtime Go and all six binaries equal b60adf6. Full faults, barriers, recovery, public Work and full-product admission remain unsupported."
   ],
-  "next": "Qualify remaining actual forward custody/context/crash/lostreply/late-action failures and no-further-action/native quiescence before exact cleanup/recovery/common Work. Preserve verified16localpublicationcases and full request/result boundaries. Never DELETE on API Absent or retry priorunknownDELETE from Present. Continue all80 mandatory native/VM/WSL2/trusted-app/PTY/text/dependencies/network/online/packages gates.",
+  "next": "Finish bounded PTY harness review and actual Linux amd64/arm64 terminal sessions plus fresh native/real-backend regressions. Then continue full text changes/dependencies/network/online workflow and remaining Podman crash/lostreply/action barriers before common admission/recovery. All80 full-platform/VM/WSL2/online/package gates remain mandatory.",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
@@ -182,5 +182,16 @@
   "podman_publication_matrix_backend_review": "harness/evidence/108-backend-publication-matrix-review.md",
   "podman_publication_matrix_initial_native_evidence": "harness/evidence/109-initial-native-results.json",
   "podman_publication_matrix_reason_fix_review": "harness/evidence/110-backend-reason-review.md",
-  "podman_publication_matrix_native_evidence": "harness/evidence/111-hosted-runs.json"
+  "podman_publication_matrix_native_evidence": "harness/evidence/111-hosted-runs.json",
+  "workspace_pty_implemented": true,
+  "workspace_pty_verified": false,
+  "workspace_pty_scope": "Explicit Linux Docker owner-ended PTY sessions implemented, local native terminal/CLI checks pass; actual Docker and fresh native qualification pending. Guest exit status stays unverified. No new/deleted/binary patch, online/auth/network/dependency, Podman/native-VM/WSL2/full-product admission.",
+  "workspace_pty_design": "docs/design/WORKSPACE_PTY.md",
+  "workspace_pty_early_reviews": [
+    "harness/evidence/113-security-pty-design.md",
+    "harness/evidence/113-backend-pty-design.md",
+    "harness/evidence/113-backend-pty-session-addendum.md"
+  ],
+  "workspace_pty_review": "harness/evidence/114-security-pty-review.md",
+  "workspace_pty_backend_review": "harness/evidence/114-backend-pty-review.md"
 }

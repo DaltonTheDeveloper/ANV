@@ -33,6 +33,15 @@ type WorkResult struct {
 	ExitCode int
 }
 
+// WorkPTYResult represents an owner-ended disposable terminal session, not a
+// receipt of guest completion. The CLI can detach while guest code is live;
+// GuestExitStatus therefore remains nil. Files appear only after frozen export
+// and successful exact cleanup. No guard failure returns a usable result.
+type WorkPTYResult struct {
+	Files           map[string][]byte
+	GuestExitStatus *int
+}
+
 func workRefused(phase string) error { return fmt.Errorf("%w: %s", Err, phase) }
 
 var ErrAgentExit = errors.New("agent exited unsuccessfully; review patch saved")
@@ -62,6 +71,18 @@ func Work(ctx context.Context, id string, files map[string][]byte, argv []string
 // explicitly initialized owner-private runtime state directory. Empty retains
 // the historical nonpersistent workspace API. Neither path supplies vault data.
 func WorkWithState(ctx context.Context, stateDir, id string, files map[string][]byte, argv []string, in io.Reader, out, stderr io.Writer) (result WorkResult, err error) {
+	return workWithState(ctx, stateDir, id, files, argv, in, out, stderr, false)
+}
+
+func WorkPTYWithState(ctx context.Context, stateDir, id string, files map[string][]byte, argv []string, in io.Reader, out, stderr io.Writer) (WorkPTYResult, error) {
+	r, e := workWithState(ctx, stateDir, id, files, argv, in, out, stderr, true)
+	if e != nil {
+		return WorkPTYResult{}, e
+	}
+	return WorkPTYResult{Files: r.Files}, nil
+}
+
+func workWithState(ctx context.Context, stateDir, id string, files map[string][]byte, argv []string, in io.Reader, out, stderr io.Writer, pty bool) (result WorkResult, err error) {
 	if runtime.GOOS != "linux" || len(files) == 0 || len(files) > 128 || len(argv) == 0 || len(argv) > 128 || !strings.HasPrefix(argv[0], "/") {
 		return result, Err
 	}
@@ -74,6 +95,24 @@ func WorkWithState(ctx context.Context, stateDir, id string, files map[string][]
 	}
 	if size > 16384 {
 		return result, Err
+	}
+	var terminal *workTerminal
+	if pty {
+		var e error
+		terminal, e = prepareWorkTerminal(in, out)
+		if e != nil {
+			return result, workRefused("PTY requires the foreground owner terminal on stdin and stdout")
+		}
+		// Registered before resource cleanup so final cleanup errors suppress
+		// the result too. The normal path restores immediately after exec.
+		defer func() {
+			if terminal.finish() != nil {
+				err = workRefused("owner terminal restoration")
+			}
+			if err != nil {
+				result = WorkResult{}
+			}
+		}()
 	}
 	payload, e := workArchive(files)
 	if e != nil {
@@ -210,13 +249,27 @@ func WorkWithState(ctx context.Context, stateDir, id string, files map[string][]
 	if copyIn.Run() != nil {
 		return result, workRefused("workspace input copy")
 	}
-	c := client.command(ctx, append([]string{"exec", "--interactive", "--user=65534:65534", "--workdir=/work", "--", cid}, argv...)...)
+	execArgs := []string{"exec", "--interactive", "--user=65534:65534", "--workdir=/work"}
+	if pty {
+		execArgs = append(execArgs, "--tty", "--detach-keys=ctrl-p,ctrl-q")
+	}
+	execArgs = append(execArgs, "--", cid)
+	c := client.command(ctx, append(execArgs, argv...)...)
 	c.Stdin = in
 	c.Stdout = out
 	c.Stderr = stderr
+	if terminal != nil {
+		c.Stdin, c.Stdout = terminal.input, terminal.output
+	}
 	e = c.Run()
+	if terminal != nil && terminal.finish() != nil {
+		return WorkResult{}, workRefused("owner terminal restoration")
+	}
 	if ctx.Err() != nil {
 		return result, Err
+	}
+	if pty && e != nil {
+		return WorkResult{}, workRefused("PTY client session failed")
 	}
 	if e != nil {
 		var exit *exec.ExitError

@@ -1,0 +1,53 @@
+{
+  "fragmented-positive": {
+    "exception_type": null,
+    "read_calls": 18,
+    "controls": 1,
+    "remaining_partial_bytes": 0
+  },
+  "partial-line": {
+    "exception_type": "AssertionError",
+    "read_calls": 1,
+    "controls": 0,
+    "remaining_partial_bytes": 13
+  },
+  "observer-eof": {
+    "exception_type": "AssertionError",
+    "read_calls": 1,
+    "controls": 0,
+    "remaining_partial_bytes": 0
+  },
+  "observer-exited": {
+    "exception_type": "AssertionError",
+    "read_calls": 0,
+    "controls": 0,
+    "remaining_partial_bytes": 0
+  },
+  "wrong-type": {
+    "exception_type": "AssertionError",
+    "read_calls": 1,
+    "controls": 0,
+    "remaining_partial_bytes": 0
+  },
+  "bracket-valid-bracket": {
+    "refused_truth": true,
+    "failure_persisted": false,
+    "events_preserved": 2
+  },
+  "bracket-unexpected-create": {
+    "refused_truth": false,
+    "failure_persisted": true,
+    "events_preserved": 3
+  },
+  "bracket-marker-failure": {
+    "refused_truth": false,
+    "failure_persisted": true,
+    "events_preserved": 2
+  },
+  "bracket-pipe-unexpected-success": {
+    "refused_truth": false,
+    "failure_persisted": true,
+    "events_preserved": 2
+  }
+}
+exit=0

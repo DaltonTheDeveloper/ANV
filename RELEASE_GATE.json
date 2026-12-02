@@ -71,7 +71,7 @@
   "reviewed_baseline_classification": "READY_EXPERIMENTAL",
   "independent_review_scope": "Recorded baseline and reviewer fixes at 281986e; not the new workspace increment",
   "workspace_independent_review_complete": false,
-  "artifact_current_scope": "eacea81 scoped development candidates:20ZIP digests/internal sums/exact Git source/six native clean-build and cross-run binaries, allsameb60runtimebytes, offline replay112. Checkpoint docs/evidence has different fullarchive;159selected operative files identical. Not official packages, full fault/barrier/recovery/Work or fullproduct readiness.",
+  "artifact_current_scope": "Historical eacea81 development artifacts and20ZIP/source/native/offline proof112 remain pinned. The new PTY Work/CLI implementation changes production source and is not qualified by those artifacts; fresh native and actual Docker acceptance/artifacts are pending. No official package or release.",
   "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md",
   "completion_contract": "harness/COMPLETION_CONTRACT.json",
   "completion_contract_version": 1,
@@ -203,5 +203,16 @@
   "podman_publication_matrix_backend_review": "harness/evidence/108-backend-publication-matrix-review.md",
   "podman_publication_matrix_initial_native_evidence": "harness/evidence/109-initial-native-results.json",
   "podman_publication_matrix_reason_fix_review": "harness/evidence/110-backend-reason-review.md",
-  "podman_publication_matrix_native_evidence": "harness/evidence/111-hosted-runs.json"
+  "podman_publication_matrix_native_evidence": "harness/evidence/111-hosted-runs.json",
+  "workspace_pty_implemented": true,
+  "workspace_pty_verified": false,
+  "workspace_pty_scope": "Explicit Linux Docker owner-ended PTY sessions implemented, local native terminal/CLI checks pass; actual Docker and fresh native qualification pending. Guest exit status stays unverified. No new/deleted/binary patch, online/auth/network/dependency, Podman/native-VM/WSL2/full-product admission.",
+  "workspace_pty_design": "docs/design/WORKSPACE_PTY.md",
+  "workspace_pty_early_reviews": [
+    "harness/evidence/113-security-pty-design.md",
+    "harness/evidence/113-backend-pty-design.md",
+    "harness/evidence/113-backend-pty-session-addendum.md"
+  ],
+  "workspace_pty_review": "harness/evidence/114-security-pty-review.md",
+  "workspace_pty_backend_review": "harness/evidence/114-backend-pty-review.md"
 }

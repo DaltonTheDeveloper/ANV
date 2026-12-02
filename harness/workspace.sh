@@ -14,7 +14,9 @@ mkdir -m 700 "$workspace_tmp/config" "$workspace_tmp/context" "$workspace_tmp/so
 docker_work() { env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_TLS -u DOCKER_TLS_VERIFY -u DOCKER_CERT_PATH docker --config "$workspace_tmp/config" --host=unix:///var/run/docker.sock "$@"; }
 workspace_volumes_before=$(docker_work volume ls --quiet --filter=label=org.anv.run | sort)
 "$GO" build -trimpath -o "$workspace_tmp/anv" ./cmd/anv
-CGO_ENABLED=0 GOOS=linux GOARCH=amd64 "$GO" build -trimpath -o "$workspace_tmp/context/probe" ./harness/probe
+workspace_arch=$("$GO" env GOHOSTARCH)
+case "$workspace_arch" in amd64|arm64) ;; *) exit 2 ;; esac
+CGO_ENABLED=0 GOOS=linux GOARCH="$workspace_arch" "$GO" build -trimpath -o "$workspace_tmp/context/probe" ./harness/probe
 chmod 0755 "$workspace_tmp/context/probe"
 workspace_goroot=$("$GO" env GOROOT)
 cp -a "$workspace_goroot" "$workspace_tmp/context/go"
@@ -105,6 +107,7 @@ grep -q '^+func Greeting() string { return "after" }' "$workspace_tmp/project.pa
 grep -q 'return "before"' "$workspace_tmp/project/greeting.go"
 test "$(cat "$workspace_tmp/project/config.env")" = 'API_KEY=synthetic-workspace-owner-only'
 echo 'workspace-migrated-signed-projection-edit-test-patch-original-retention=true'
+python3 harness/workspace_pty.py "$workspace_tmp/anv" "$workspace_tmp/snapshot" "$digest" "$workspace_tmp/project-snapshot" "$project_digest" "$workspace_tmp/migrated-owner/owner.pub" "$image" "${ANV_PTY_EVIDENCE_DIR:-$workspace_tmp/pty-out}" "$workspace_tmp/config" "$workspace_tmp/source/greeting.go" "$workspace_tmp/project/greeting.go"
 for attack in work-link work-oversize; do
  if "$workspace_tmp/anv" work "$workspace_tmp/snapshot" "$digest" "$image" "$workspace_tmp/$attack.patch" /probe "$attack"; then
   echo "FAIL: $attack accepted" >&2;exit 1

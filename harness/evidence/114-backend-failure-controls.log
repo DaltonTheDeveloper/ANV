@@ -1,0 +1,63 @@
+{
+  "valid-negative": {
+    "exception_type": null,
+    "failure_preserved": false,
+    "fds_closed": [
+      10,
+      11
+    ],
+    "stderr_closed": true,
+    "cleanup_errors": false
+  },
+  "body-error": {
+    "exception_type": "AssertionError",
+    "failure_preserved": true,
+    "fds_closed": [
+      10,
+      11
+    ],
+    "stderr_closed": true,
+    "cleanup_errors": false
+  },
+  "termios-observation-error": {
+    "exception_type": "AssertionError",
+    "failure_preserved": true,
+    "fds_closed": [
+      10,
+      11
+    ],
+    "stderr_closed": true,
+    "cleanup_errors": false
+  },
+  "repair-error": {
+    "exception_type": "AssertionError",
+    "failure_preserved": true,
+    "fds_closed": [
+      10,
+      11
+    ],
+    "stderr_closed": true,
+    "cleanup_errors": true
+  },
+  "close-error": {
+    "exception_type": "AssertionError",
+    "failure_preserved": true,
+    "fds_closed": [
+      10,
+      11
+    ],
+    "stderr_closed": true,
+    "cleanup_errors": true
+  },
+  "cleanup-only-error": {
+    "exception_type": "RuntimeError",
+    "failure_preserved": false,
+    "fds_closed": [
+      10,
+      11
+    ],
+    "stderr_closed": true,
+    "cleanup_errors": true
+  }
+}
+exit=0

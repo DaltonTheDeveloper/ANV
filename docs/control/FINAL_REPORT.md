@@ -9,6 +9,24 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
+The current product increment adds explicit `work-pty` and `project-work-pty`
+terminal sessions on the existing Linux Docker workspace. The local implementation,
+native terminal ownership/restoration controls and signed CLI dispatch tests pass;
+bounded product review114 has no unresolved finding. Actual Docker resize, input,
+Ctrl-C, detach, cancellation, frozen export and cleanup acceptance is still pending.
+This new Work/CLI source changes production code, so historical eacea81 artifacts
+and its159-file operative proof do not qualify the new PTY implementation.
+
+PTY mode is an owner-ended disposable session. Its typed result leaves guest exit
+status unverified; the CLI never reports detached-client return as agent success.
+Only blocking stdin/stdout on the same foreground native terminal are admitted.
+Owned descriptors prevent close/reuse redirection; full termios is restored after
+the Docker client is reaped and before export. Guard/restore/client/cleanup errors
+withhold the patch. Default stream behavior, isolation, projection and resource
+limits remain unchanged. Read docs/design/WORKSPACE_PTY.md and113–114 reviews.
+The next required step is the new native AMD64/ARM64 Docker acceptance workflow
+plus full regressions. Full release and all80 product gates remain BLOCKED.
+
 At verified component source `eacea81`, the scoped local publication matrix
 passes on actual rootful Linux AMD64 and ARM64 twice. Each architecture executes
 all eight exec/pause/unpause publication events with both a synthetic storage
@@ -32,9 +50,9 @@ checks pass twice. The two full-product checks fail for 80 unfinished requiremen
 Twenty downloaded ZIP digests, internal checksums, exact Git archives, six native
 clean-build pairs and cross-run binary equality verify in 112. All six binaries also
 match the earlier b60adf6 runtime bytes; production Go is unchanged by this phase.
-Artifacts are development candidates pinned to eacea81. This docs/evidence
-checkpoint has a different full archive; 159 selected operative files remain
-identical to the tested source. No official packages or release are published.
+Artifacts are historical development candidates pinned to eacea81. Its prior
+checkpoint preserved159 selected operative files. The new PTY increment above
+changes production source and requires fresh native/real-backend qualification. No official packages or release are published.
 
 Early plan 107 and bounded implementation 108 reviews preserve exact sources and
 fixed command/canonical/type/header findings. Initial 11bbd4b passed all phase

@@ -116,10 +116,40 @@ this live working copy: the owner must separately review/build an immutable
 image and approve its exact plan before supplying selected values.
 
 Read examples/workspace/README.md and scripts/demo-workspace.sh for a complete
-synthetic shell/Go example. This is streamed program interaction, not a verified
-online Codex/Claude integration or a full pseudo-terminal. Container freezing is
+synthetic shell/Go example. These stream commands do not allocate a PTY. Named
+online Codex/Claude integration remains unsupported. Container freezing is
 required; unsupported runtimes fail before source intake. Current acceptance
 status/provenance is recorded in RELEASE_GATE.json and docs/control/FINAL_REPORT.md.
+
+## PTY workspace sessions (qualification pending)
+
+The new `work-pty` and `project-work-pty` commands provide an explicit disposable
+terminal session. Implementation and local terminal tests are complete; real
+Docker/native acceptance is still pending. Do not infer full product readiness.
+The command syntax matches the stream versions:
+
+```sh
+anv project-work-pty OWNER_PUBLIC SNAPSHOT REVIEW_DIGEST sha256:IMAGE_ID NEW_PATCH /bin/sh
+```
+
+Use blocking stdin/stdout on the same foreground Linux terminal. Pipes, redirected
+output, background/foreign terminals and unqualified host paths refuse. The
+existing `--runtime-state PRIVATE_RUNTIME_STATE` prefix is supported. No unlock
+key is accepted by either work mode; the public authority verifies the snapshot.
+
+Edit selected files, run subprocesses and save before exiting. Ctrl-P/Ctrl-Q
+detaches the Docker client and ends this disposable session too. ANV restores
+host termios, freezes the workspace, validates selected output and cleans its
+exact resources before exporting the manual-review patch. The guest program's
+exit status remains unverified; a session-end message is not an agent-success
+receipt. Nonzero PTY client status, cancellation, restore failure, unsafe output
+or cleanup failure withhold the patch. The separate stream mode retains its
+existing nonzero-agent review-patch behavior.
+
+Only the original selected text paths export. New/deleted/binary files, online
+agent auth/network/dependency installation, Podman and Windows/macOS/WSL2 backend
+PTY admission remain unsupported. Termios restoration does not reset arbitrary
+terminal-emulator display sequences. Read [PTY scope and tests](design/WORKSPACE_PTY.md).
 
 Atb28f95a, the internal fixed source-free Libpod resource lifecycle also passes
 actual rootful Linux amd64+arm64 tests (review059, actual061, artifacts062).
