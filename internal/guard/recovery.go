@@ -83,7 +83,9 @@ func journalAbsent(ctx context.Context, c runtimeClient, j *workJournal) bool {
 	return e == nil && !present
 }
 
-// RecoverWorkspace never resumes code or exports a patch. The retained private
+// RecoverWorkspace never starts a new session or exports a patch. A paused
+// orphan may briefly resume its existing processes while it is being removed.
+// The retained private
 // journal/lease and responsive, unchanged trusted Docker engine are prerequisites.
 // Unknown create outcome with no observable container remains unresolved.
 func RecoverWorkspace(ctx context.Context, directory, transaction string) error {

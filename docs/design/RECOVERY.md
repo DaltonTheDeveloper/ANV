@@ -35,7 +35,9 @@ keys, agent auth, full inspect response or provider material is journaled. These
 are owner-private cleanup records, not portable backups or signed approvals.
 Copying them to another directory changes their native identities and refuses.
 
-Recovery never resumes code or exports a patch. It requires the same responsive
+Recovery never starts a new session or exports a patch. A paused orphan may
+briefly resume its existing processes during unpause and force-removal; its
+offline isolation remains in place. Recovery requires the same responsive
 trusted Docker engine, rechecks the generated name, transaction label, image and
 any recorded immutable ID, and validates the exact named tmpfs volume/path before
 destruction. It removes only that ID and, after confirming container absence,

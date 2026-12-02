@@ -57,7 +57,12 @@ def main():
         return p.stdout
     assert command(['go', 'env', 'GOHOSTOS', 'GOHOSTARCH', 'GOOS', 'GOARCH']).decode().split() == [system, expected_arch, system, expected_arch], 'Go toolchain/target is not native'
     command([sys.executable, '-m', 'unittest', 'discover', '-s', 'harness', '-p', 'test_source_archive.py'])
-    command(['go', 'test', '-v', './...'])
+    native_tests = command(['go', 'test', '-count=1', '-v', './...']).decode(errors='replace')
+    for test in ['TestJournalPrivateCanonicalLifecycle', 'TestJournalRequiresDistinctExplicitInitialization',
+                 'TestJournalRefusesCorruptOrNoncanonicalRecords', 'TestJournalNativeProcessDeathReleasesLease',
+                 'TestRuntimeStateCLIInitializationAndScope']:
+        assert '--- PASS: '+test+' (' in native_tests, 'native journal control did not execute: '+test
+    print('Native private journal and process-death lease controls executed=true')
     command(['go', 'vet', './...'])
     with tempfile.TemporaryDirectory(prefix='anv-native-clean-builds-') as build_temp:
         for index in ['a', 'b']:
@@ -91,6 +96,11 @@ def main():
         source.write_bytes(original)
         key = os.urandom(32)
         command([binary, 'version'])
+        runtime_state = root / 'runtime-state'
+        command([binary, 'runtime-init', runtime_state])
+        assert (runtime_state / '.anv-runtime-state').read_bytes() == b'ANV-RUNTIME-STATE-1'
+        command([binary, 'runtime-init', runtime_state], expected=1)
+        command([binary, '--runtime-state', '', 'work'], expected=1)
         command([binary, 'vault-init', owner])
         command([binary, 'import', source, owner, root / 'public.anv'], key)
         assert source.read_bytes() == original
@@ -199,6 +209,7 @@ def main():
               'two_clean_native_builds_identical': True,
               'install_uninstall_and_tamper_refusal_verified': True,
               'migration_archive_lifecycle_and_signed_projection_verified': True,
+              'workspace_journal_native_storage_lease_and_cli_verified': True,
               'commands': records}
     (output / 'native-core.json').write_text(json.dumps(result, indent=2))
     print(f'Native {args.target} CLI/core smoke PASS; full completion gates remain pending')

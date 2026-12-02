@@ -75,6 +75,8 @@ def main():
             assert report['two_clean_native_builds_identical'] is True
             assert report['install_uninstall_and_tamper_refusal_verified'] is True
             assert report['migration_archive_lifecycle_and_signed_projection_verified'] is True
+            assert report['workspace_journal_native_storage_lease_and_cli_verified'] is True
+            assert any(c['argv'] == ['go', 'test', '-count=1', '-v', './...'] and c['exit_code'] == 0 for c in report['commands']), 'uncached native tests required'
             observed = report['runner_observations']
             assert observed['system'] == system and observed['architecture'] == arch
             assert observed['execution_method'] == 'native' and observed['translated'] is False
