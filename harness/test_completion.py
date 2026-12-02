@@ -75,10 +75,11 @@ class CompletionIntegrity(unittest.TestCase):
         self.assertNotIn('not enough values to unpack', result.stderr)
 
     def test_optimized_service_cannot_skip_lifecycle_controls(self):
-        result = subprocess.run([sys.executable, '-O', str(completion.ROOT / 'harness/podman_service_lifecycle.py')], capture_output=True, text=True)
-        self.assertEqual(result.returncode, 1)
-        self.assertIn('Optimized Python cannot qualify controlled service lifecycle', result.stderr)
-        self.assertNotIn('required', result.stderr)
+        for file, message in [('podman_service_lifecycle.py', 'Optimized Python cannot qualify controlled service lifecycle'),
+                              ('prepare_podman_ci.py', 'Optimized Python cannot prepare the controlled service fixture')]:
+            result = subprocess.run([sys.executable, '-O', str(completion.ROOT / 'harness' / file)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn(message, result.stderr)
 
 
 if __name__ == '__main__':

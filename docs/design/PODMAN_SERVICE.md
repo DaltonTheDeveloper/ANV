@@ -10,8 +10,10 @@ The operator runs ANV outside agents as root on a trusted native Linux amd64 or
 arm64 host. Product code never invokes sudo or changes identity. This first
 provisioner does not support rootless or native macOS/Windows/VM transports.
 Those remain mandatory work. Use a trusted ANV binary; do not elevate an agent or
-agent-modifiable application. The service accepts no project/source/key/auth
-input. Container/agent execution remains unadmitted until its separate verified
+agent-modifiable application. These ANV provisioning commands accept no
+project/source/key/auth arguments. The underlying Podman API retains full trusted
+administrator authority; its socket must never be exposed to an agent.
+Container/agent execution remains unadmitted until its separate verified
 client, capability and recovery paths exist.
 
 Prerequisites are root-owned, non-writable system Podman4.9.3 at /usr/bin/podman,
@@ -70,3 +72,11 @@ build a public scratch probe image and delete only its newly allocated temporary
 profiles after exact process/resource checks. It runs both native Linux
 architectures, actual effective isolation and normal/forced-supervisor lifecycle
 controls. Those results and their source hashes will be recorded separately.
+
+Both initial hosted runs refused their world-writable installed seccomp JSON.
+The CI-only preparation helper checks that fixed public policy against its
+protected installed-package manifest, then hardens the fixed root-owned package
+directory to0755 and policy to0644 without replacing policy bytes. This is a
+manifest-consistency check, not a package signature or host
+attestation. Product initialization never changes system dependencies or accepts
+a writable policy. Exact prerequisite metadata is retained in CI logs.
