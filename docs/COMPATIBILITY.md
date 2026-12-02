@@ -4,7 +4,7 @@ Every row is mandatory. A core PASS is not an advertised complete-platform gate.
 Full-platform requirements also include migration, portable injection, complete
 backend/VM/agent attack matrices, install/uninstall/packages and final review.
 
-| Native target | Core/lifecycle/migration/projection/installers at `2d69d6d` | Full required product gate |
+| Native target | Core/lifecycle/migration/projection/installers at `b28f95a` | Full required product gate |
 | --- | --- | --- |
 | Linux amd64 | PASS on ubuntu-24.04 | Incomplete |
 | Linux arm64 | PASS on ubuntu-24.04-arm | Incomplete |
@@ -15,7 +15,7 @@ backend/VM/agent attack matrices, install/uninstall/packages and final review.
 | WSL2 amd64 | Not yet executed | Incomplete |
 | WSL2 arm64 | Not yet executed | Incomplete |
 
-Evidence055–056 records actual six-native runs46801548569/46801554945, two clean
+Evidence061–062 records actual six-native runs46807547562/46807554411, two clean
 builds per target, Linux cross-filesystem controls, canonical source verification
 and matching binary checksums across independently scheduled native hosts.
 Current combined ZIPs were downloaded through the GitHub connector and their
@@ -48,3 +48,11 @@ builds require cgo/system SDK; API-less cross-builds refuse private storage and
 must not be packaged as usable macOS candidates. Build prerequisites differ from
 runtime dependencies: ANV itself needs no account, telemetry or cloud service;
 optional online agents necessarily use separately provisioned provider accounts.
+
+Atb28f95a, the internal fixed source-free Libpod resource lifecycle also passes
+actual rootful Linux amd64+arm64 tests (review059, actual061, artifacts062).
+Creation, ownership refusals, authenticated running/frozen transitions and exact
+container/volume removal are verified within that scope. It adds no public
+Podman coding session, project/auth input, exec/archive or recovery selector.
+Common Work and V2 journal integration, native VM/WSL2 and online/full-product
+gates remain mandatory. First626removal failures remain failed in060.

@@ -12,23 +12,28 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
 incomplete until their complete native/backend/online requirements pass.
 
-The next internal source-free Libpod lifecycle is implemented with fixed typed
-image/volume/container operations, exact per-request authentication and ownership,
-create-only resources, bounded receipts/statuses and unresolved-create barriers.
-Local protocol/cancellation/image/profile and race/vet/build checks pass. Early
-independent review057 shaped these rules; bounded implementation review059
-verified the narrow deletion-query correction and candidate-without-authority
-contract. Actual native Linux lifecycle controls are pending. No public Podman Work/Trusted/recovery
-selector or project/auth intake is enabled. Current verified proof below remains
-source2d69d6d; this new implementation is not yet native-qualified.
+At verified source `b28f95a`, the internal source-free Libpod lifecycle passes
+actual native rootful Linux amd64+arm64 tests twice. It creates only a fixed
+sleeping container and bounded labelled tmpfs, validates full pre-start policy,
+refuses existing resources/changed ownership expectations, performs authenticated
+start/freeze/unfreeze and removes the exact container then volume with verified
+absence. Five kernel snapshots retain one PID/birth/cgroup and pass all eight
+checks. Both complete managed/unmanaged/service-lifecycle fixtures pass in061.
 
-First source62632ee passes native create/pre-start, collision and changed
-ownership controls plus five same-process kernel snapshots on both architectures.
-It fails removal and retains its fixture. Actual stopping/StopTimeout10 and the
-shorter client header deadline expose a timing mismatch; exact HTTP cause was
-not recorded. Explicit timeout=0 for the already authorized exact-CID force
-removal is reviewed; new native acceptance is pending. Evidence060 preserves
-the failed ZIP digests, raw observations and diagnostic limits.
+Bounded independent review057/059 verifies typed routes/statuses/receipts,
+explicit narrow deletion, strict image/profile variants and unresolved-create
+barriers. Candidate receipts grant no action authority. Local wire cancellation
+and an observed delayed-commit control pass. These are source-free primitives;
+there is no public Podman Work/Trusted/recovery selector, project/auth intake,
+exec/archive stream, PTY or persistent V2 journal yet. Docker remains the usable
+offline coding workspace and secret-bearing trusted execution backend.
+
+First626native attempts passed creation/ownership and five kernel snapshots but
+failed removal and retained their fixtures. Actual stopping/StopTimeout10 exposed
+a mismatch with the shorter client header deadline; the precise HTTP error was
+not retained. Reviewed timeout=0 preserves exact-CID force removal with dependent,
+implicit-volume and ignore-missing behavior disabled. New-source runs pass; the
+earlier failed ZIPs/observations remain failed in060.
 
 At verified application source `2d69d6d`, internal host-kernel capability measurement
 passes actual rootful Linux amd64+arm64 controls twice. Four running/frozen
@@ -66,7 +71,7 @@ strict pre-start policy, mutating operations and journal integration are still
 required before source intake. The API does not implement the
 runtimeClient; Work, Trusted and recovery still select Docker.
 
-At current verified application source `2d69d6d`, controlled rootful Linux Podman4.9.3 service
+At current verified application source `b28f95a`, controlled rootful Linux Podman4.9.3 service
 provisioning passes actual amd64 and arm64 readiness, effective isolation and
 lifecycle tests. The two owner commands create and supervise a private pinned
 profile, reject existing endpoints and changed configuration, exclude concurrent
@@ -114,7 +119,7 @@ Both current hosted Docker runs pass original guard/trusted-run, expiry/signals,
 legacy and migrated edit/test/manual-patch/original-retention, active lease,
 actual CLI SIGKILL orphan, paused/idempotent recovery and exact resource cleanup.
 The local rootless Docker freezer is still unavailable; there is no bypass.
-Evidence037/040/045 is historical journal proof;055 records current regressions.
+Evidence037/040/045 is historical journal proof;061 records current regressions.
 
 Two independent current native runs pass all six Windows/macOS/Linux amd64+arm64
 core, dotenv/V1–V3, migration/archive lifecycle, signed projection, key defenses,
@@ -128,8 +133,8 @@ Ten downloaded ZIP digests match GitHub metadata: six native reports/build pairs
 two independently assembled candidates and two backend observation bundles.
 Internal checksums and exact-Git source archives verify; both clean native builds
 per target match candidate bytes, all six binaries match across independent runs,
-and local Linux bytes match CI. Full reports are in native-core-2d69d6d/ and
-evidence056. The GitHub connector resolved the prior ZIP redirect blocker.
+and local Linux bytes match CI. Full reports are in native-core-b28f95a/ and
+evidence062. The GitHub connector resolved the prior ZIP redirect blocker.
 These are development candidates; full-product packages and final artifacts
 remain pending. The full completion job is intentionally red with all80 pending.
 
@@ -140,7 +145,15 @@ required; encoded/embedded/old/unrelated credentials are not automatically found
 Earlier owner-reported policy notices have no available diagnostic; do not invent
 a cause. Old access/reviewer blockers are resolved.
 
-Next: direct authenticated mutating Libpod operations, common Work admission and
+Early exec/archive review063 records concrete input/upgrade/exit/archive contracts
+and synthetic probes. Borrowed input must not change descriptor flags or replay
+regular-file prefixes. Actual pinned-service upgrade/detach behavior and complete
+frozen archive framing/parent paths must be verified before integration. No new
+streaming support is claimed; the current no-host-mount/no-project-secret boundary
+remains. Review063 also separates existing archive-helper framing limits from
+future requirements, without demonstrating an owner-secret or host escape.
+
+Next: authenticated exec/archive with safe stream cancellation, common Work admission and
 a separate V2 Podman journal/exact recovery, with real edit/test/patch and attack
 acceptance, then native VM/WSL2 acceptance; portable trusted-application injection;
 PTY/full reviewed text changes/dependencies/explicit network and separately limited

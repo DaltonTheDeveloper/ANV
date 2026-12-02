@@ -120,3 +120,11 @@ synthetic shell/Go example. This is streamed program interaction, not a verified
 online Codex/Claude integration or a full pseudo-terminal. Container freezing is
 required; unsupported runtimes fail before source intake. Current acceptance
 status/provenance is recorded in RELEASE_GATE.json and docs/control/FINAL_REPORT.md.
+
+Atb28f95a, the internal fixed source-free Libpod resource lifecycle also passes
+actual rootful Linux amd64+arm64 tests (review059, actual061, artifacts062).
+Creation, ownership refusals, authenticated running/frozen transitions and exact
+container/volume removal are verified within that scope. It adds no public
+Podman coding session, project/auth input, exec/archive or recovery selector.
+Common Work and V2 journal integration, native VM/WSL2 and online/full-product
+gates remain mandatory. First626removal failures remain failed in060.

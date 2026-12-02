@@ -1,0 +1,10 @@
+package main
+import("go/ast";"go/parser";"go/token";"strconv";"fmt";"strings";"bufio";"net/http";"encoding/json";"os")
+func main(){
+ f,e:=parser.ParseFile(token.NewFileSet(),"/home/agent/go/pkg/mod/github.com/containers/podman/v4@v4.9.3/libpod/util.go",nil,0);if e!=nil{panic(e)}
+ format:="";argumentOrder:=false
+ for _,d:=range f.Decls {fn,ok:=d.(*ast.FuncDecl);if !ok || fn.Name.Name!="writeHijackHeader"{continue};ast.Inspect(fn,func(n ast.Node)bool{c,ok:=n.(*ast.CallExpr);if !ok || len(c.Args)!=4{return true};s,ok:=c.Args[1].(*ast.BasicLit);if !ok{return true};v,_:=strconv.Unquote(s.Value);if !strings.HasPrefix(v,"HTTP/1.1 101"){return true};format=v;a,ok1:=c.Args[2].(*ast.Ident);b,ok2:=c.Args[3].(*ast.Ident);argumentOrder=ok1&&ok2&&a.Name=="proto"&&b.Name=="header";return true})}
+ if format=="" || !argumentOrder {panic("source shape changed")}
+ response,e:=http.ReadResponse(bufio.NewReader(strings.NewReader(fmt.Sprintf(format,"tcp","application/vnd.docker.multiplexed-stream"))),&http.Request{Method:"POST"});if e!=nil{panic(e)}
+ json.NewEncoder(os.Stdout).Encode(map[string]any{"scope":"exact cached upstream fmt literal, no server or socket","status":response.StatusCode,"content_type":response.Header.Get("Content-Type"),"upgrade":response.Header.Get("Upgrade")})
+}

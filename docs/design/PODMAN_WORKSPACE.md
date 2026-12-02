@@ -1,13 +1,14 @@
 # Controlled native Linux Podman workspace admission
 
-Implementation plan at baseline03a92ca. This document does not enable a backend
-or claim acceptance. Docker V1 trusted execution and default Docker work remain
+Plan began at baseline03a92ca. Verified internal components below do not enable
+a production backend or complete workspace acceptance. Docker V1 trusted execution and default Docker work remain
 unchanged. Rootless, desktop VM, WSL2, PTY and online paths remain mandatory work.
 
 The next internal fixed source-free lifecycle is implemented: bounded typed
 Libpod image/volume/container calls use the actual authenticated request
-connection and exact independent ownership. Local tests and bounded implementation
-review059 pass; actual native proof is pending (early review057, local058). An unknown create
+connection and exact independent ownership. Local tests, bounded implementation
+review059 and actual native Linux amd64+arm64 proof061 pass atb28f95a. Development
+artifacts verify in062; failed first626attempts and timing limits remain in060. An unknown create
 stays unresolved and blocks cleanup completion/retry, including after an early
 absence probe. No project/auth input, public selector or runtimeClient integration
 is enabled by this component. The verified historical kernel scope follows.
@@ -147,8 +148,8 @@ agent exit status, cancellation and selected-client background cleanup. A
 separate peer preflight followed by a Podman CLI connection is insufficient.
 Docker V1 secret approvals must never be reinterpreted as Podman authority.
 
-Implement bounded typed Libpod4.9.3 image/container/volume/create/start/freeze/
-exec/archive/removal operations; expose no arbitrary URL or public process probe.
+Typed resource lifecycle is verified in061. Next implement bounded authenticated
+exec/archive operations; expose no arbitrary URL or public process probe.
 Validate the independently supplied native image ID and exact generated resource
 identity. Exec must authenticate its upgraded connection and bound stream frames,
 handle stdin half-close and cancellation, and never close borrowed user stdin.
@@ -175,3 +176,10 @@ lease, interruption and exact recovery controls; preserve six-native/core/Docker
 regressions. Then continue equivalent VM/WSL2, portable trusted application,
 PTY/full-text/dependency/network/limited-auth/real-agent and final package gates.
 These steps are implementation guidance, not evidence that the paths exist.
+
+Read early review063 before implementing exec/archive: same authenticated upgraded
+connection, actual pinned-service headers/detach behavior, buffered first-frame
+retention, bound terminal exec identity/status, finite/pollable owned IO and
+complete frozen archive framing/parent-path rules are explicit prerequisites.
+Synthetic descriptor/footer/header probes are recorded separately; they add no
+source intake, streaming, PTY, VM or recovery support.

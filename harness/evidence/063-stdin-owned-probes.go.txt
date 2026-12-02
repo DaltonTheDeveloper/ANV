@@ -1,0 +1,56 @@
+package main
+
+import (
+ "encoding/json"
+ "os"
+ "strconv"
+ "time"
+ "golang.org/x/sys/unix"
+)
+
+func flags(f *os.File) int {
+ raw,e:=f.SyscallConn();if e!=nil {panic(e)}
+ value:=0;var problem error
+ if e=raw.Control(func(fd uintptr){value,problem=unix.FcntlInt(fd,unix.F_GETFL,0)});e!=nil {panic(e)}
+ if problem!=nil {panic(problem)};return value
+}
+func independent(f *os.File) int {
+ raw,e:=f.SyscallConn();if e!=nil {panic(e)}
+ result:=-1;var problem error
+ if e=raw.Control(func(fd uintptr){result,problem=unix.Open("/proc/self/fd/"+strconv.Itoa(int(fd)),unix.O_RDONLY|unix.O_CLOEXEC|unix.O_NONBLOCK|unix.O_NOCTTY,0)});e!=nil {panic(e)}
+ if problem!=nil {panic(problem)};return result
+}
+func main() {
+ results:=map[string]any{"scope":"new synthetic pipe/file handles only; inherited stdin never touched","native":"linux-amd64 Go1.27.4"}
+ r,w,e:=os.Pipe();if e!=nil {panic(e)}
+ before:=flags(r);_ = r.Fd();after:=flags(r)
+ results["Fd_cleared_borrowed_pipe_nonblock"] = before&unix.O_NONBLOCK!=0 && after&unix.O_NONBLOCK==0
+ r.Close();w.Close()
+ r,w,e=os.Pipe();if e!=nil {panic(e)}
+ before=flags(r);fd:=independent(r)
+ var a,b unix.Stat_t
+ raw,_:=r.SyscallConn();raw.Control(func(n uintptr){unix.Fstat(int(n),&a)})
+ unix.Fstat(fd,&b)
+ results["reopened_pipe_identity_matches"]=a.Dev==b.Dev && a.Ino==b.Ino && a.Mode&unix.S_IFMT==b.Mode&unix.S_IFMT
+ results["reopened_pipe_preserves_borrowed_flags"]=flags(r)==before
+ owned:=os.NewFile(uintptr(fd),"synthetic-owned-input")
+ results["owned_pipe_deadline_supported"]=owned.SetReadDeadline(time.Now().Add(time.Minute))==nil
+ done:=make(chan error,1);go func(){var one [1]byte;_,e:=owned.Read(one[:]);done<-e}()
+ time.Sleep(20*time.Millisecond);owned.Close()
+ select {case e:= <-done: results["owned_close_unblocked_read"]=e!=nil;case <-time.After(time.Second):results["owned_close_unblocked_read"]=false}
+ w.Write([]byte{120});var one [1]byte;n,e:=r.Read(one[:])
+ results["borrowed_pipe_still_usable"]=e==nil && n==1 && one[0]==120 && flags(r)==before
+ r.Close();w.Close()
+ d,e:=os.MkdirTemp("","anv-synthetic-offset-");if e!=nil {panic(e)};defer os.RemoveAll(d)
+ f,e:=os.CreateTemp(d,"input");if e!=nil {panic(e)}
+ f.Write([]byte("AAAABBBB"));f.Seek(4,0);fd=independent(f);owned=os.NewFile(uintptr(fd),"synthetic-owned-file")
+ var four [4]byte;owned.Read(four[:]);offset,_:=f.Seek(0,1)
+ results["regular_reopen_replays_consumed_prefix"]=string(four[:])=="AAAA" && offset==4
+ results["regular_deadline_unsupported"]=owned.SetReadDeadline(time.Now().Add(time.Second))!=nil
+ owned.Close();f.Close()
+ r,w,e=os.Pipe();if e!=nil {panic(e)};fd=independent(w)
+ acc,_:=unix.FcntlInt(uintptr(fd),unix.F_GETFL,0)
+ results["write_only_handle_can_reopen_readable"]=flags(w)&unix.O_ACCMODE==unix.O_WRONLY && acc&unix.O_ACCMODE==unix.O_RDONLY
+ unix.Close(fd);r.Close();w.Close()
+ if e:=json.NewEncoder(os.Stdout).Encode(results);e!=nil {panic(e)}
+}

@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "source_free_lifecycle_removal_timeout_fix_reviewed_native_retry_pending",
+  "status": "source_free_libpod_lifecycle_verified_exec_archive_next",
   "completed": [
     "foundation",
     "strict parser",
@@ -50,9 +50,10 @@
     "d2938d9: reviewed opt-in private Docker workspace journals and exact recovery; actual active/SIGKILL/paused/idempotent controls and journaled edit/test/patch pass twice; all6uncached native lease/CLI/core jobs + assembly pass twice;8downloaded ZIPs and six cross-host/clean-build binary pairs verified locally; local Linux bytes match",
     "dfab641: bounded independently reviewed controlled rootful Linux Podman4.9.3 service provisioning, actual amd64+arm64 readiness/lifecycle/effective-control discovery pass twice; Docker/source regressions and six uncached native core/build jobs pass twice;10downloaded ZIPs and6clean-build/cross-host binary pairs verified in045-046. Production Podman Work/Trusted remains disabled.",
     "b3b022a: bounded independently reviewed read-only Podman API authenticates actual request Unix connection; actual rootful Linux amd64+arm64 declaration/changed-expectation checks and managed discovery/lifecycle pass twice; six-native/source/Docker regressions and10ZIP/native clean-build/cross-host bytes verify in049-051. No Podman workspace/kernel/recovery admission.",
-    "2d69d6d: independently reviewed internal host-kernel capability measurement passes actual native rootful Linux amd64+arm64 running/frozen and permissive/observer-namespace/volume-mode refusal controls, exact cleanup and service lifecycle twice; Docker/source/six-native core-build regressions pass twice;10ZIP/native bytes verified in055-056. Podman Work/Trusted/recovery remains disabled; all80full cells pending."
+    "2d69d6d: independently reviewed internal host-kernel capability measurement passes actual native rootful Linux amd64+arm64 running/frozen and permissive/observer-namespace/volume-mode refusal controls, exact cleanup and service lifecycle twice; Docker/source/six-native core-build regressions pass twice;10ZIP/native bytes verified in055-056. Podman Work/Trusted/recovery remains disabled; all80full cells pending.",
+    "b28f95a: reviewed internal authenticated source-free Libpod resource lifecycle passes actual rootful Linux amd64+arm64 creation/ownership/transitions/exact cleanup and five same-process kernel snapshots twice; managed/unmanaged/service lifecycle, Docker/source and six-native core/build regressions pass twice;10ZIP/native bytes verified in061-062. Podman project/Work/Trusted/recovery remains disabled; all80full cells pending."
   ],
-  "next": "Retry actual native amd64/arm64 direct lifecycle with explicit exact-CID removal timeout0; preserve failed626proof, then authenticated exec/archive, common Work and V2journal",
+  "next": "Authenticated exec/archive and safe input/output cancellation, common Work integration and V2 Podman journal/exact recovery before project intake; then native VM/WSL2 and remaining full goal",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
@@ -61,19 +62,19 @@
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
-  "last_verified_commit": "2d69d6dc22f9d1a424100e4a9ddd6e27afd9e10d",
+  "last_verified_commit": "b28f95a55224684819b9eb9b9aef229a4b9c7d79",
   "review_target_commit": "f4542198e886093b43ce01d9cf1a335d07621648",
   "review_target_application_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
   "handoff_document": "HANDOFF.md",
   "independent_review_complete": true,
   "review_report": "harness/evidence/013-independent-review.md",
-  "artifact_evidence": "harness/evidence/056-native-kernel-artifact-verification.json",
+  "artifact_evidence": "harness/evidence/062-authenticated-lifecycle-artifacts.json",
   "local_runtime_limits": [
     "Rootless Docker freezer unavailable: cgroup.freeze missing; no unsafe fallback"
   ],
   "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md",
   "completion_contract": "harness/COMPLETION_CONTRACT.json",
-  "native_core_evidence": "harness/evidence/055-native-kernel-hosted.json",
+  "native_core_evidence": "harness/evidence/061-authenticated-lifecycle-hosted.json",
   "early_review": "harness/evidence/018-early-cross-platform-review.md",
   "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md",
   "goal_status": "active",
@@ -81,10 +82,11 @@
   "migration_evidence": "harness/evidence/025-migration-acceptance.md",
   "migration_independent_review_complete": true,
   "migration_independent_review_scope": "Ordinary Linux correctness/data retention and owner key-projection reviews026-027 at recorded hashes; final product/native/VM/online review pending",
-  "resolved_artifact_download": "Connected GitHub+Sediment download;10current ZIPs verified in056. No direct blob redirect dependency.",
+  "resolved_artifact_download": "Connected GitHub+Sediment;10current ZIPs verified in062, no direct redirect blocker",
   "controlled_service_review": "harness/evidence/044-controlled-service-implementation-review.md",
   "authenticated_api_review": "harness/evidence/049-independent-authenticated-api-review.md",
   "host_kernel_review": "harness/evidence/053-independent-native-kernel-review.md",
   "host_kernel_evidence": "harness/evidence/055-native-kernel-hosted.json",
-  "source_free_lifecycle_review": "harness/evidence/059-independent-podman-operations-review.md"
+  "source_free_lifecycle_review": "harness/evidence/059-independent-podman-operations-review.md",
+  "exec_archive_early_review": "harness/evidence/063-early-exec-archive-review.md"
 }

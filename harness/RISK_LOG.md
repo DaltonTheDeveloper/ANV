@@ -1,5 +1,23 @@
 # Current risks and review provenance
 
+## Current resource operations and next streaming review
+
+Sourceb28f95a passes actual internal source-free Podman resource lifecycle on both
+native Linux architectures twice, including exact cleanup (061); reviewed057/059
+scope and failed first626attempts (060) remain separate. No project/auth intake,
+public Podman Work/Trusted/recovery selector or persistent V2 journal exists.
+
+Early review063 records input ownership/cancellation, exact upgrade framing,
+exec identity/exit and frozen archive requirements. Synthetic probes show borrowed
+Fd() can change pipe flags, regular reopen can replay consumed input, and the
+current TAR helper can accept a missing footer after a complete member. The
+report separates these parser/descriptor facts from demonstrated impact: no
+owner-secret or host escape was shown within current no-host-mount/no-project-
+secret scope. Strengthen full framing/parent-path handling with Docker regressions
+before new streaming admission; do not advertise archive completeness from the
+existing helper. Real pinned-service wire/detach observations and final integration
+review remain mandatory. All80complete-product gates stay pending.
+
 ## Current kernel component
 
 At application source2d69d6d, evidence055 records actual rootful Linux amd64+arm64

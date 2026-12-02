@@ -1,0 +1,35 @@
+package main
+import("archive/tar";"bytes";"encoding/json";"errors";"io";"os")
+const workFileLimit=1<<20
+var Err=errors.New("refused")
+func workFile(archive []byte, expected string) ([]byte, error) {
+	if len(archive) > workFileLimit+65536 {
+		return nil, Err
+	}
+	raw := bytes.NewReader(archive)
+	tr := tar.NewReader(raw)
+	h, e := tr.Next()
+	if e != nil || h.Name != expected || h.Typeflag != tar.TypeReg || h.Linkname != "" || h.Size < 0 || h.Size > workFileLimit {
+		return nil, Err
+	}
+	b, e := io.ReadAll(io.LimitReader(tr, workFileLimit+1))
+	if e != nil || int64(len(b)) != h.Size {
+		return nil, Err
+	}
+	if _, e = tr.Next(); e != io.EOF {
+		return nil, Err
+	}
+	for _, v := range archive[len(archive)-raw.Len():] {
+		if v != 0 {
+			return nil, Err
+		}
+	}
+	return b, nil
+}
+
+func main(){
+ var b bytes.Buffer;w:=tar.NewWriter(&b);payload:=[]byte("synthetic\n")
+ w.WriteHeader(&tar.Header{Name:"file.txt",Typeflag:tar.TypeReg,Mode:0600,Size:int64(len(payload))});w.Write(payload);w.Close()
+ full:=b.Bytes();a,e:=workFile(full,"file.txt");short:=full[:len(full)-1024];c,f:=workFile(short,"file.txt")
+ json.NewEncoder(os.Stdout).Encode(map[string]any{"scope":"copied current workFile and synthetic tar only","complete_archive_accepted":e==nil && bytes.Equal(a,payload),"missing_two_end_blocks_accepted":f==nil && bytes.Equal(c,payload)})
+}

@@ -130,3 +130,11 @@ implementation, final independent review and full native/online gates remain
 distinct. Missing freezer, seccomp, resources, private namespaces, controlled
 service configuration or effective frozen export always refuses before source
 or authentication intake.
+
+Atb28f95a, the internal fixed source-free Libpod resource lifecycle also passes
+actual rootful Linux amd64+arm64 tests (review059, actual061, artifacts062).
+Creation, ownership refusals, authenticated running/frozen transitions and exact
+container/volume removal are verified within that scope. It adds no public
+Podman coding session, project/auth input, exec/archive or recovery selector.
+Common Work and V2 journal integration, native VM/WSL2 and online/full-product
+gates remain mandatory. First626removal failures remain failed in060.
