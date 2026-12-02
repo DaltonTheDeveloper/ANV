@@ -42,6 +42,12 @@ Podman `work`, `project-work`, trusted execution or common recovery. Keep its fu
 administrator socket outside agents. Rootless, macOS/Windows VM and WSL2 service
 paths remain unfinished.
 
+With that controlled service running, a trusted native rootful Linux operator can
+run `anv podman-service-check PRIVATE_PROFILE`. It authenticates the actual Unix
+request peer and checks bounded service version/info declarations (049–050).
+It takes no project/key/image/auth input, does not pull an image or run a coding
+session, and leaves Podman workspace/recovery admission disabled.
+
 On supported Linux Docker, `anv backend-check IMAGE_SHA256` checks the reviewed
 image's offline memory-workspace/freeze/copy/cleanup path using generated public
 text before using a project. It requires preinstalled `/bin/sleep` and `/bin/tar`

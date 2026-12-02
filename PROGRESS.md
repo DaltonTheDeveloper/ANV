@@ -3,15 +3,19 @@
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
 incomplete until their complete native/backend/online requirements pass.
 
-New read-only podman-service-check now authenticates the actual Unix HTTP
-request connection and binds it to the exact provision/attempt/socket/peer. It
-accepts no project/auth/image data and exposes only bounded version/info reads.
-Local race/vet/build, actual Unix transport refusal tests and completion integrity
-checks pass; real hosted checks and bounded implementation review are pending.
-The early review requirement for trusted host kernel/resource/PID measurements
-remains pending before workspace admission. See PODMAN_WORKSPACE.md and047–048.
+At source b3b022a, read-only podman-service-check passes actual native Linux
+amd64+arm64 request-bound API checks twice. Each request uses the same authenticated
+Unix socket checked with SO_PEERCRED, pinned service executable/argv/PID/birth,
+socket inode, active attempt, lease and exact provision/configuration. Only bounded
+version/info reads are exposed; there is no proxy, TCP, redirect or mutating API.
+It accepts no project/auth/image/key data. Bounded independent review049 found no
+confirmed defect within this scope; early review047 remains separate. Evidence050
+records actual results and negative-test limits;051 verifies current artifacts.
+Host-trusted kernel/resource/freezer measurements bound to the container PID/birth
+are still required before workspace admission. The API does not implement the
+runtimeClient; Work, Trusted and recovery still select Docker.
 
-At application source dfab641, controlled rootful Linux Podman4.9.3 service
+At current verified application source b3b022a, controlled rootful Linux Podman4.9.3 service
 provisioning passes actual amd64 and arm64 readiness, effective isolation and
 lifecycle tests. The two owner commands create and supervise a private pinned
 profile, reject existing endpoints and changed configuration, exclude concurrent
@@ -19,7 +23,7 @@ supervisors, and retain a durable restart block after unknown termination.
 They accept no project/auth inputs. The underlying API has full trusted
 administrator authority and must never be exposed to an agent. Production
 Work/Trusted still select Docker; Podman workspace admission is unfinished.
-See docs/design/PODMAN_SERVICE.md and evidence042–046.
+See docs/design/PODMAN_SERVICE.md and evidence042–051.
 
 Both managed and separate unmanaged synthetic Podman fixtures pass positive
 write/network controls, actual UID/caps/NNP/seccomp/private namespaces, resource
@@ -59,7 +63,7 @@ Both current hosted Docker runs pass original guard/trusted-run, expiry/signals,
 legacy and migrated edit/test/manual-patch/original-retention, active lease,
 actual CLI SIGKILL orphan, paused/idempotent recovery and exact resource cleanup.
 The local rootless Docker freezer is still unavailable; there is no bypass.
-Evidence037/040 is historical journal proof;045 records current regressions.
+Evidence037/040/045 is historical journal proof;050 records current regressions.
 
 Two independent current native runs pass all six Windows/macOS/Linux amd64+arm64
 core, dotenv/V1–V3, migration/archive lifecycle, signed projection, key defenses,
@@ -73,8 +77,8 @@ Ten downloaded ZIP digests match GitHub metadata: six native reports/build pairs
 two independently assembled candidates and two backend observation bundles.
 Internal checksums and exact-Git source archives verify; both clean native builds
 per target match candidate bytes, all six binaries match across independent runs,
-and local Linux bytes match CI. Full reports are in native-core-dfab641/ and
-evidence046. The GitHub connector resolved the prior ZIP redirect blocker.
+and local Linux bytes match CI. Full reports are in native-core-b3b022a/ and
+evidence051. The GitHub connector resolved the prior ZIP redirect blocker.
 These are development candidates; full-product packages and final artifacts
 remain pending. The full completion job is intentionally red with all80 pending.
 
@@ -85,8 +89,8 @@ required; encoded/embedded/old/unrelated credentials are not automatically found
 Earlier owner-reported policy notices have no available diagnostic; do not invent
 a cause. Old access/reviewer blockers are resolved.
 
-Next: strict controlled Podman workspace client/capability admission and common
-recovery, then native VM/WSL2 acceptance; portable trusted-application injection;
+Next: trusted host-kernel/PID/resource/freezer measurement, direct authenticated
+mutating Podman workspace client/capability admission and common recovery, then native VM/WSL2 acceptance; portable trusted-application injection;
 PTY/full reviewed text changes/dependencies/explicit network and separately limited
 real Codex/Claude/generic auth. Full migration fault/rebind/multiple-original cases,
 Homebrew/WinGet/Linux packages, final artifacts and full independent review remain

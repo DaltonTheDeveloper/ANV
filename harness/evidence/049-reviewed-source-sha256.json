@@ -1,0 +1,17 @@
+{
+  "source_commit": "b3b022a7329664476616592f7a5bd55ad9fb4e3d",
+  "files": {
+    "internal/guard/podman_api.go": "e3f06deb693c6ee994b32a5c6d1e510842c6183dd6755f66177b8a47c6e62144",
+    "internal/guard/podman_api_acceptance_test.go": "760d56c7ca989f2d5ac3c0691bea345ab12ab3add8d22938b3d0e5c8a95c7aa2",
+    "internal/guard/podman_api_linux.go": "ce351581741a1d8ae434b04f6e2894308240dbb3a371bf2da0c89122d0e24f30",
+    "internal/guard/podman_api_linux_test.go": "61cb488a6ac7926632fafe9d8d691e9a65ff1b2b6d453971c49165fc8c9b64e7",
+    "internal/guard/podman_api_other.go": "bc62f048ead3e9b40639b3ad2fd289f8036e3247a15b6050aadf019a942b57a6",
+    "internal/guard/podman_api_test.go": "a11f1d78a250b424593245cd698f4252c4635f8f25ca23b347a1d8da083718e2",
+    "internal/guard/podman_service.go": "25a460cb7c344108adc61e85df4525d06a59f3dec8df6c6ef31c5918ed0c756b",
+    "cmd/anv/main.go": "e75ca43d294dee20d54d0a905286bfda9f0554534d9222c1597fcd2259a49bfe",
+    "cmd/anv/runtime_state_test.go": "b47b766bebc652d2b6353e0ecdf4dcfeb30f8df5856abfde29bae9f86f2b22ea",
+    "harness/podman_discovery.py": "537cb7500011db42f42976ff8f019fae455a09c396b03e2705d88d1671810248",
+    "docs/design/PODMAN_WORKSPACE.md": "dce891bd9b2c9c639b869d971b6e0875f669f626ef67a7395e85ed2ce4912980"
+  },
+  "scope": "Read-only authenticated Unix service API; subsequent documentation checkpoint is separate from reviewed source; no kernel workspace admission or full-product review"
+}

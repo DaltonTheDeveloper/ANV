@@ -6,10 +6,11 @@ unchanged. Rootless, desktop VM, WSL2, PTY and online paths remain mandatory wor
 
 The first implementation is the read-only `podman-service-check PRIVATE_PROFILE`
 command. It authenticates the actual Unix HTTP request connection and checks
-bounded service version/info declarations. No runtimeClient/Work/Trusted or
-recovery selector uses this transport yet. Real hosted proof and bounded
-implementation review are pending; native kernel workspace measurements below
-remain an admission prerequisite, not an implemented feature.
+bounded service version/info declarations. At b3b022a, actual native Linux
+amd64+arm64 checks pass in050, bounded independent implementation review049 is
+complete, and six-native development artifacts verify in051. No runtimeClient,
+Work/Trusted or recovery selector uses this transport yet. Native kernel workspace
+measurements below remain an admission prerequisite, not an implemented feature.
 
 The first Podman workspace path will require an explicit native rootful Linux
 operator, a running ANV-controlled service profile and a distinct initialized

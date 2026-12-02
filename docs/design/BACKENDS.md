@@ -12,6 +12,13 @@ Linux amd64+arm64 readiness/lifecycle/effective-control tests pass in045 and
 bounded independent implementation review044 is complete. It does not enable
 Podman Work/Trusted; full native/backend/VM/online gates remain incomplete.
 
+The follow-up read-only `podman-service-check` authenticates the actual Unix HTTP
+request connection and pins the provision/attempt/lease/socket/peer identity.
+Actual Linux amd64+arm64 checks and bounded review pass at b3b022a in049–050;
+six-native candidate bytes verify in051. This API transport is not a runtimeClient
+or workspace/recovery selector. Trusted kernel/PID/resource/freezer measurements
+and closed mutating API operations remain prerequisites for that admission.
+
 The first implementation introduces a closed runtimeClient interface with a
 Docker adapter. A transaction retains its selected executable/config/client for
 ordinary operations and background cleanup. Docker parsing explicitly requires

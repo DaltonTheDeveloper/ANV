@@ -1,5 +1,11 @@
 # Authenticated read-only Podman API: local checkpoint
 
+Follow-up at b3b022a: actual native Linux amd64+arm64 request-bound API checks,
+managed discovery/lifecycle and six-native/source/Docker regressions pass twice.
+Bounded implementation review049 found no confirmed defect in the read-only
+scope; actual proof050 and downloaded native artifact verification051 remain
+separate. Host-kernel workspace admission is still unimplemented.
+
 Baseline03a92ca. Early independent review047 identified the separate preflight
 socket/CLI connection gap and required host-trusted PID-bound kernel/resource
 checks before workspace admission. This first increment resolves the transport

@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "authenticated_service_api_implemented_native_review_pending",
+  "status": "authenticated_service_api_verified_kernel_workspace_admission_next",
   "completed": [
     "foundation",
     "strict parser",
@@ -48,9 +48,10 @@
     "ebf3665: bounded independent runtime-client review, actual hosted Docker missing-field/ownership/backend-check/legacy+migrated workspace/signal/expiry acceptance; all six native core jobs/assembly pass twice and six binary checksums match; Podman Linux discovery passes",
     "d0a3d97: strict Podman schema and live independent-identity acceptance pass actual Linux amd64+arm64; scoped independent review035 fixes C7/C8 Low; six native core+assembly runs pass twice with matching binary checksums; hosted Docker/source regressions pass, all80 full gates pending",
     "d2938d9: reviewed opt-in private Docker workspace journals and exact recovery; actual active/SIGKILL/paused/idempotent controls and journaled edit/test/patch pass twice; all6uncached native lease/CLI/core jobs + assembly pass twice;8downloaded ZIPs and six cross-host/clean-build binary pairs verified locally; local Linux bytes match",
-    "dfab641: bounded independently reviewed controlled rootful Linux Podman4.9.3 service provisioning, actual amd64+arm64 readiness/lifecycle/effective-control discovery pass twice; Docker/source regressions and six uncached native core/build jobs pass twice;10downloaded ZIPs and6clean-build/cross-host binary pairs verified in045-046. Production Podman Work/Trusted remains disabled."
+    "dfab641: bounded independently reviewed controlled rootful Linux Podman4.9.3 service provisioning, actual amd64+arm64 readiness/lifecycle/effective-control discovery pass twice; Docker/source regressions and six uncached native core/build jobs pass twice;10downloaded ZIPs and6clean-build/cross-host binary pairs verified in045-046. Production Podman Work/Trusted remains disabled.",
+    "b3b022a: bounded independently reviewed read-only Podman API authenticates actual request Unix connection; actual rootful Linux amd64+arm64 declaration/changed-expectation checks and managed discovery/lifecycle pass twice; six-native/source/Docker regressions and10ZIP/native clean-build/cross-host bytes verify in049-051. No Podman workspace/kernel/recovery admission."
   ],
-  "next": "Complete actual request-bound API native Linux tests and bounded review; then host-trusted PID-bound kernel measurements and direct API workspace operations/common recovery",
+  "next": "Trusted host-side PID/birth-bound kernel/resource/freezer checks, closed mutating Libpod operations and common Work loop, V2 Podman journal and backend-specific exact recovery, real workflow/attack acceptance; then mandatory VM/WSL2 and remaining scopes",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
@@ -59,19 +60,19 @@
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
-  "last_verified_commit": "dfab64135f32254a6b5e2071b6710b45c8ac64c6",
+  "last_verified_commit": "b3b022a7329664476616592f7a5bd55ad9fb4e3d",
   "review_target_commit": "f4542198e886093b43ce01d9cf1a335d07621648",
   "review_target_application_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
   "handoff_document": "HANDOFF.md",
   "independent_review_complete": true,
   "review_report": "harness/evidence/013-independent-review.md",
-  "artifact_evidence": "harness/evidence/046-controlled-service-native-artifacts.json",
+  "artifact_evidence": "harness/evidence/051-authenticated-api-native-artifacts.json",
   "local_runtime_limits": [
     "Rootless Docker freezer unavailable: cgroup.freeze missing; no unsafe fallback"
   ],
   "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md",
   "completion_contract": "harness/COMPLETION_CONTRACT.json",
-  "native_core_evidence": "harness/evidence/045-controlled-service-hosted.json",
+  "native_core_evidence": "harness/evidence/050-authenticated-api-hosted.json",
   "early_review": "harness/evidence/018-early-cross-platform-review.md",
   "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md",
   "goal_status": "active",
@@ -79,6 +80,7 @@
   "migration_evidence": "harness/evidence/025-migration-acceptance.md",
   "migration_independent_review_complete": true,
   "migration_independent_review_scope": "Ordinary Linux correctness/data retention and owner key-projection reviews026-027 at recorded hashes; final product/native/VM/online review pending",
-  "resolved_artifact_download": "Connected GitHub artifact download returns Sediment file;10current ZIPs downloaded/digest-verified in046. Direct Cloud blob redirects need not be used.",
-  "controlled_service_review": "harness/evidence/044-controlled-service-implementation-review.md"
+  "resolved_artifact_download": "Connected GitHub+Sediment download;10current ZIPs verified in051. No direct blob redirect dependency.",
+  "controlled_service_review": "harness/evidence/044-controlled-service-implementation-review.md",
+  "authenticated_api_review": "harness/evidence/049-independent-authenticated-api-review.md"
 }
