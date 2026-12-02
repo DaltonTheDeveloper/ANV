@@ -23,6 +23,7 @@ import (
 )
 
 const podmanServicePATH = "/usr/sbin:/usr/bin"
+const serviceToolByteLimit = 128 << 20
 
 var serviceRoles = []string{"home", "hooks", "engine-run", "graph", "run", "libpod-tmp", "rpmdb"}
 
@@ -144,28 +145,65 @@ func serviceDigest(data []byte) string {
 	return hex.EncodeToString(h[:])
 }
 
-func serviceToolFingerprint(path string, executable bool) (serviceTool, []byte, error) {
+// Shared trust/open/metadata predicates for provisioning and fresh validation.
+// Callers own the returned handle; no fingerprint or successful check is cached.
+func openServiceTool(path string, executable bool) (*os.File, string, error) {
 	if !serviceTrustedParents(path) {
-		return serviceTool{}, nil, Err
+		return nil, "", Err
 	}
 	f, e := securefs.OpenFile(path, os.O_RDONLY, 0)
+	if e != nil {
+		return nil, "", Err
+	}
+	fi, e := f.Stat()
+	if e != nil || !securefs.TrustedExecutable(fi) || executable && fi.Mode().Perm()&0111 == 0 || fi.Size() > serviceToolByteLimit {
+		f.Close()
+		return nil, "", Err
+	}
+	id, e := securefs.Identity(f)
+	if e != nil {
+		f.Close()
+		return nil, "", Err
+	}
+	return f, id, nil
+}
+
+func serviceToolFingerprint(path string, executable bool) (serviceTool, []byte, error) {
+	f, id, e := openServiceTool(path, executable)
 	if e != nil {
 		return serviceTool{}, nil, Err
 	}
 	defer f.Close()
-	fi, e := f.Stat()
-	if e != nil || !securefs.TrustedExecutable(fi) || executable && fi.Mode().Perm()&0111 == 0 || fi.Size() > 128<<20 {
-		return serviceTool{}, nil, Err
-	}
-	id, e := securefs.Identity(f)
-	if e != nil {
-		return serviceTool{}, nil, Err
-	}
-	b, e := io.ReadAll(io.LimitReader(f, (128<<20)+1))
-	if e != nil || len(b) > 128<<20 {
+	b, e := io.ReadAll(io.LimitReader(f, serviceToolByteLimit+1))
+	if e != nil || len(b) > serviceToolByteLimit {
 		return serviceTool{}, nil, Err
 	}
 	return serviceTool{Path: path, SHA256: serviceDigest(b), Identity: id}, b, nil
+}
+
+// Read to EOF or max+1 exactly as the full-byte path does. Never trust stat size
+// as a read boundary: a file can grow after stat. Read errors have no digest.
+func streamServiceToolDigest(source io.Reader) (string, error) {
+	h := sha256.New()
+	var buffer [64 << 10]byte
+	n, e := io.CopyBuffer(h, io.LimitReader(source, serviceToolByteLimit+1), buffer[:])
+	if e != nil || n > serviceToolByteLimit {
+		return "", Err
+	}
+	return hex.EncodeToString(h.Sum(nil)), nil
+}
+
+func currentServiceToolFingerprint(path string, executable bool) (serviceTool, error) {
+	f, id, e := openServiceTool(path, executable)
+	if e != nil {
+		return serviceTool{}, Err
+	}
+	defer f.Close()
+	digest, e := streamServiceToolDigest(f)
+	if e != nil {
+		return serviceTool{}, Err
+	}
+	return serviceTool{Path: path, SHA256: digest, Identity: id}, nil
 }
 
 func serviceConfig(path string, seccomp []byte) map[string][]byte {
@@ -365,7 +403,7 @@ func (p *podmanServiceRoot) validate() error {
 		if !found {
 			return Err
 		}
-		actual, _, e := serviceToolFingerprint(t.Path, key != "seccomp")
+		actual, e := currentServiceToolFingerprint(t.Path, key != "seccomp")
 		if e != nil || actual != t {
 			return workRefused("service dependency changed: " + key)
 		}

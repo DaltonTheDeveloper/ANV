@@ -33,3 +33,6 @@ harness/evidence/097-initial-failed-arm64-push-job.log -text whitespace=-blank-a
 harness/evidence/097-initial-failed-arm64-pr-job.log -text whitespace=-blank-at-eol,-blank-at-eof
 harness/evidence/101-initial-windows-*-job.log -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
 harness/evidence/101-19da819-amd64-*-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/102-profile-*.pprof -text
+harness/evidence/102-native-windows-*.json -text whitespace=cr-at-eol
+harness/evidence/102-pr-merge-commit.txt -text whitespace=-blank-at-eol

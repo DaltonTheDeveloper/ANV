@@ -115,6 +115,9 @@ def main():
                  'TestJournaledPodmanTracePrefixAndForwarding',
                  'TestPodmanLivePublicationOriginalAssociation',
                  'TestPodmanLivePublicationOriginalHandleClosure',
+                 'TestServiceToolStreamingDigestParity',
+                 'TestServiceToolStreamingDigestBoundsAndFaults',
+                 'TestServiceToolStreamingFreshSameHandle',
                  'TestPodmanLivePublicationClosedKindsAndFreshBinding',
                  'TestPodmanLivePublicationFullBoundaryPreservation']:
         assert '--- PASS: '+test+' (' in native_tests, 'API observation control did not execute: '+test

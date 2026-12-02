@@ -479,6 +479,29 @@ os.close(procfd);os.close(pidfd)
             assert len(observations) == 1 and observations[0]['same_authenticated_request_connection'] is True and observations[0]['changed_authority_refused'] is True
             report['authenticated_service_api'] = observations[0]
             caps['managed_service_authenticated_request_transport'] = True
+            tool_test = call(['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,
+                              'ANV_PODMAN_SERVICE_PROFILE='+str(profile),profile_test,
+                              '-test.run=^TestPodmanToolFingerprintParity$','-test.count=1','-test.v'])
+            tool_rows = [json.loads(line.split('ANV_TOOL_FINGERPRINT_PARITY=',1)[1]) for line in tool_test.stdout.decode().splitlines() if line.startswith('ANV_TOOL_FINGERPRINT_PARITY=')]
+            assert len(tool_rows) == 1
+            tool_durations = re.findall(r'(?m)^--- PASS: TestPodmanToolFingerprintParity \(([0-9.]+)s\)$', tool_test.stdout.decode())
+            assert len(tool_durations) == 1
+            tool_row = tool_rows[0]
+            assert set(tool_row) == {'classification','service_identity_sha256','tools','seccomp_original_copy_matches','resource_requests_submitted','workspace_admission','provider_order_qualified','full_product_completion'}
+            assert tool_row['classification'] == 'NATIVE_FRESH_TOOL_HASH_PARITY_ONLY'
+            assert tool_row['service_identity_sha256'] == observations[0]['identity_sha256']
+            assert tool_row['seccomp_original_copy_matches'] is True
+            assert type(tool_row['resource_requests_submitted']) is int and tool_row['resource_requests_submitted'] == 0
+            assert all(tool_row[key] is False for key in ['workspace_admission','provider_order_qualified','full_product_completion'])
+            assert set(tool_row['tools']) == {'podman','conmon','runtime','seccomp'}
+            for key, row in tool_row['tools'].items():
+                assert set(row) == {'fingerprint','raw_bytes','two_fresh_streams_match','wrong_expected_hash_refused'}
+                assert row['fingerprint'] == report['managed_provision']['tools'][key]
+                assert type(row['raw_bytes']) is int and 0 < row['raw_bytes'] <= (2*1024*1024 if key == 'seccomp' else 128*1024*1024)
+                assert row['two_fresh_streams_match'] is True and row['wrong_expected_hash_refused'] is True
+            report['native_tool_fingerprint_parity'] = tool_row
+            report['tool_fingerprint_parity_fixture_seconds'] = float(tool_durations[0])
+            caps['managed_fresh_stream_full_tool_parity_only'] = True
         else:
             with (output / 'server.log').open('wb') as server_log:
                 service = subprocess.Popen(['/usr/bin/sudo', '-n', '/usr/bin/env', '-i', *(k+'='+v for k, v in server_env.items()), *server_argv], stdout=server_log, stderr=subprocess.STDOUT)

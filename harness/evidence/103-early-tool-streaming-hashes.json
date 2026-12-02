@@ -1,0 +1,22 @@
+{
+  "baseline": "da935b563933bd0bf6ff4c3704500cb35054893f",
+  "repository_sha256": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "internal/guard/podman_service.go": "25a460cb7c344108adc61e85df4525d06a59f3dec8df6c6ef31c5918ed0c756b",
+    "internal/guard/podman_service_linux.go": "839f8edfd211f4ade0c016331fbe9253dc6db7792b34589a6ba21168e7faa023",
+    "internal/guard/podman_service_other.go": "724849b99af7754b4f2909d580e5cb22144308bd752d54960ca955fa1a9cf80b",
+    "internal/guard/podman_api.go": "acf711e379f6f37fb74d381398180a524625cc8f109cebb2ed42a2581eb03e8b",
+    "internal/securefs/fs.go": "bfd3985c0e337e430d10b9e70de5409a60b10b7c2825853028078141e445dac3",
+    "internal/securefs/fs_unix.go": "d9a6f3db12b6502136a90571d7f3dbb3223a20bdf46ee1fac3ed5e2a703841f3",
+    "internal/securefs/fs_windows.go": "5ed142877f0d4966fa44520610b957c6dd35d5684c0cfae760ac41d8fd91c337",
+    "internal/securefs/identity_unix.go": "0f6f0af74781c79d2f18e64aadc19f0ee014ecd14f535b2f9f7ade540a29fdef",
+    "internal/securefs/identity_windows.go": "855ec5d23e76a75b568363c7045caa126c44aca4621135c48021df1ce0e093fc",
+    "docs/design/PODMAN_SERVICE.md": "27bc0fe833a03570daa16bd22da02d6b9faa04c9116602f0deb8617c940c1322"
+  },
+  "archived_profile_summaries_sha256": {
+    "/workspace/scratch/anv-da935b5-x86_64-cpu-top.txt": "396a1611357d7d7fc6fde8def063075d2174f73fb848b34234302ab7c69d5e73",
+    "/workspace/scratch/anv-da935b5-x86_64-cpu-cumulative.txt": "b8ba07e803f79e06b872394df98c93f41afdd19abd9931fad8a5c10476da4e9e",
+    "/workspace/scratch/anv-da935b5-aarch64-cpu-top.txt": "e5042b9febd6e7c90b064e401781b1e3149437ec44981289502f86dd0958e623",
+    "/workspace/scratch/anv-da935b5-aarch64-cpu-cumulative.txt": "cd2ad923cd0263c38b799e3cef84ab394f49ad7685b63f0659acc79de7f7c6a8"
+  }
+}

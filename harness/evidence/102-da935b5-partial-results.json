@@ -1,0 +1,129 @@
+{
+  "classification": "PARTIAL_NATIVE_AND_CPU_DIAGNOSTIC_EVIDENCE_ONLY",
+  "source_commit": "da935b563933bd0bf6ff4c3704500cb35054893f",
+  "git_tree": "3e951544808c536a59cd63129b07e81ced811001",
+  "all_backend_probes_qualified": false,
+  "full_fault_matrix_qualified": false,
+  "action_barrier": false,
+  "provider_recovery": false,
+  "public_work_admission": false,
+  "full_product_completion": false,
+  "artifacts": [
+    {
+      "run_id": 46884952538,
+      "id": 15605851540,
+      "name": "podman-discovery-amd64",
+      "digest": "sha256:78ef71b2176bd3babb4b213cf89cd3c8cefb548da13dab6c0fa6298a6c6deb94",
+      "path": "harness/evidence/102-da935b5-amd64-pr-discovery.json",
+      "sha256": "e0eb94db5cb28b4ce408bf77f97fbaebe6f304e63feed2a62991f670e019137c",
+      "source_commit": "6dfea07c8ba12c30279057ea7fa3c04f95ca189f",
+      "basic_forward_positive": false,
+      "deadline_exceeded": true,
+      "published_records": 23,
+      "pending": "unpause",
+      "diagnostic_path": "harness/evidence/102-da935b5-amd64-pr-incomplete.json",
+      "diagnostic_sha256": "30375afad7506a984cf3a9fbf79e2e803e95f32b5bde022afaaeb72f19b563fb",
+      "cpu_profile_path": "harness/evidence/102-profile-amd64-pr.pprof",
+      "cpu_profile_sha256": "b64610ad04465b87f87f06a533d759f7a1486b90f3a6ad5ae2002d82c40000fa"
+    },
+    {
+      "run_id": 46884952538,
+      "id": 15604733097,
+      "name": "podman-discovery-arm64",
+      "digest": "sha256:7defd82237f1f6d61f8300cf09790686ccf1e81537c11adc6b5c5c57c7df3368",
+      "path": "harness/evidence/102-da935b5-arm64-pr-discovery.json",
+      "sha256": "29f221e7eea8efac7a2ea8f86f4f808a91708d87751b94e3053b605f37bcddd0",
+      "source_commit": "6dfea07c8ba12c30279057ea7fa3c04f95ca189f",
+      "basic_forward_positive": true,
+      "forward_seconds": 117.77,
+      "two_scoped_refusals": true,
+      "fault_seconds": {
+        "sync-before-exec": 28.25,
+        "phase-during-ack": 35.17
+      },
+      "cpu_profile_path": "harness/evidence/102-profile-arm64-pr.pprof",
+      "cpu_profile_sha256": "6f309fe33960beea7db2c6b94ddbd8c6e1a6b8c486b32f57556e58fac40d5013"
+    },
+    {
+      "run_id": 46884939767,
+      "id": 15607325494,
+      "name": "podman-discovery-amd64",
+      "digest": "sha256:5133eab31df482527453cfa333ecf5de03b70137644da69484d3fbc8b1fb14ff",
+      "path": "harness/evidence/102-da935b5-amd64-push-discovery.json",
+      "sha256": "88333c93e4314b6dc2a50a8c1c6186b373d0a220647da6c496062537878592e4",
+      "source_commit": "da935b563933bd0bf6ff4c3704500cb35054893f",
+      "basic_forward_positive": true,
+      "forward_seconds": 172.82,
+      "two_scoped_refusals": true,
+      "fault_seconds": {
+        "sync-before-exec": 51.66,
+        "phase-during-ack": 64.83
+      },
+      "cpu_profile_path": "harness/evidence/102-profile-amd64-push.pprof",
+      "cpu_profile_sha256": "6ca3e80cf05e3bca1905dcf3c90f0229b7c8ebd83e2ce723038093843f98bb00"
+    },
+    {
+      "run_id": 46884939767,
+      "id": 15604113977,
+      "name": "podman-discovery-arm64",
+      "digest": "sha256:54424b400808fe973f8b7e8f8ddcf52a1460f5941ae12c52439447986ecba553",
+      "path": "harness/evidence/102-da935b5-arm64-push-discovery.json",
+      "sha256": "a6cea181095fe9d43f31ec34a9a4db0ebc0690c29867c8411b9d031c10914b45",
+      "source_commit": "da935b563933bd0bf6ff4c3704500cb35054893f",
+      "basic_forward_positive": true,
+      "forward_seconds": 123.97,
+      "two_scoped_refusals": true,
+      "fault_seconds": {
+        "sync-before-exec": 28.93,
+        "phase-during-ack": 35.83
+      },
+      "cpu_profile_path": "harness/evidence/102-profile-arm64-push.pprof",
+      "cpu_profile_sha256": "0115e401da02d9566621e0eb9552986d0d516e7a891fa1052c0178ba62327eef"
+    },
+    {
+      "run_id": 46884939430,
+      "id": 15604338437,
+      "name": "native-core-windows-arm64",
+      "digest": "sha256:eaf540cbe391220c079d569c09ed48928298c20803fd32248b0a5bec8441f981",
+      "path": "harness/evidence/102-native-windows-arm64.json",
+      "sha256": "3e28079e9dfbfce904410b84869d0b221a168aed93b0a206574a7e0fe7464a82",
+      "source_commit": "da935b563933bd0bf6ff4c3704500cb35054893f",
+      "all_commands_pass": true,
+      "strict_native_closed_read_verified": true,
+      "stat_diagnostic_differs": true,
+      "diagnostics": [
+        "podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=false stat_error=GetFileType C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestPodmanLivePublicationOriginalHandleClosuredata341514253\\003\\synthetic-data-3512220056: The handle is invalid.",
+        "podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=false stat_error=GetFileType C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestPodmanLivePublicationOriginalHandleClosurelifetime121359587\\003\\synthetic-data-2411801183: The handle is invalid.",
+        "podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=false stat_error=GetFileType C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestPodmanLivePublicationOriginalHandleClosureparent3642660139\\003\\synthetic-data-4029659863: The handle is invalid.",
+        "podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=false stat_error=GetFileType C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestPodmanLivePublicationOriginalHandleClosuresession3203935707\\003\\synthetic-data-1287991891: The handle is invalid.",
+        "podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=false stat_error=GetFileType C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestPodmanLivePublicationOriginalHandleClosurejournal1798091277\\003\\synthetic-data-3375907582: The handle is invalid.",
+        "podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=false stat_error=GetFileType C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestPodmanLivePublicationOriginalHandleClosureseal2433076285\\003\\synthetic-data-276018922: The handle is invalid."
+      ]
+    },
+    {
+      "run_id": 46884939430,
+      "id": 15604173680,
+      "name": "native-core-windows-amd64",
+      "digest": "sha256:679262d88502b8b98a89ed13b73b2d8dc4e79285af11f559d09775e6c8a2ab76",
+      "path": "harness/evidence/102-native-windows-amd64.json",
+      "sha256": "5989ed2155dc36b8f82a3c652cf6484dd84962f252493e607cd66a547df4ca44",
+      "source_commit": "da935b563933bd0bf6ff4c3704500cb35054893f",
+      "all_commands_pass": true,
+      "strict_native_closed_read_verified": true,
+      "stat_diagnostic_differs": true,
+      "diagnostics": [
+        "podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=false stat_error=GetFileType C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestPodmanLivePublicationOriginalHandleClosuredata3873522887\\003\\synthetic-data-2298677541: The handle is invalid.",
+        "podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=false stat_error=GetFileType C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestPodmanLivePublicationOriginalHandleClosurelifetime2992076264\\003\\synthetic-data-218079606: The handle is invalid.",
+        "podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=false stat_error=GetFileType C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestPodmanLivePublicationOriginalHandleClosureparent1131935617\\003\\synthetic-data-2532617673: The handle is invalid.",
+        "podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=false stat_error=GetFileType C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestPodmanLivePublicationOriginalHandleClosuresession2613070034\\003\\synthetic-data-2124671563: The handle is invalid.",
+        "podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=false stat_error=GetFileType C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestPodmanLivePublicationOriginalHandleClosurejournal4073422557\\003\\synthetic-data-2065231403: The handle is invalid.",
+        "podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=false stat_error=GetFileType C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestPodmanLivePublicationOriginalHandleClosureseal3880542825\\003\\synthetic-data-2903296433: The handle is invalid."
+      ]
+    }
+  ],
+  "pr_merge_commit_object": {
+    "oid": "6dfea07c8ba12c30279057ea7fa3c04f95ca189f",
+    "path": "harness/evidence/102-pr-merge-commit.txt",
+    "sha256": "36ff16394d06b176a9be161813f281acee8cb0edb49d20e8467cc895378667c5"
+  }
+}

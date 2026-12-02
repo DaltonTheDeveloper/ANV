@@ -9,54 +9,38 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
-At19da819, the local publisher passed the actual ARM64 basic probe twice in
-115.77/115.98s, plus both new scoped native refusal probes twice. AMD64 still
-expired at180s with21published records/pause pending; neither fault probe ran
-there. Source-tree/ZIP digests/raw chains/traces were checked and retained in
-101-19da819-backend-partial-results.json. This improves the observed ARM64 timing
-but does not diagnose AMD64 or qualify the provider. Linux/macOS native core and
-Docker/source CI pass twice; all four Windows jobs fail only the new ownership
-test's Stat/os.ErrClosed assertion. The generic leak label is not a native leak
-diagnosis. Go's Windows Stat implementation lacks that error normalization.
+This increment streams fresh trusted-tool fingerprints during revalidation,
+using a fixed64KiB buffer instead of retaining whole executable byte slices.
+The shared trusted-parent/open/permission/size/identity predicates and every
+validation caller remain in place. Each invocation still freshly hashes all
+bytes through EOF or the unchanged128MiB+1 bound; errors/oversize expose no
+partial digest. Provisioning retains original full bytes for seccomp validation
+and copying. No cache, relaxed deadline, removed gate or public admission.
 
-The test now first proves the open empty file reads0/EOF, then strictly requires
-0/os.ErrClosed from File.Read after closure. Stat is diagnostic; six original/
-foreign/repeated-cleanup controls remain. Independent test-only review101 passes
-on Linux; native Windows rerun is required. Production code is unchanged. The
-next fixture adds Go CPU stack sampling (no server/heap/auth) to the same
-source-free basic probe under unchanged180/210 bounds, to measure the remaining
-cost before another implementation change. Optional bounded no-follow profile
-collection catches errors and cannot bypass pending retention/final reporting.
-See101 initial failures and review; the sampler supplies no qualification authority.
+Actual diagnostic source da935b5 passes all six native core CI jobs and assemblies
+twice, including the corrected Windows ownership test. Two downloaded Windows
+native reports confirm all six cases return closed_read=true while Stat's OS
+error does not match os.ErrClosed. Docker/source/contract CI passes twice. Of
+four actual backend bundles, both ARM64 and AMD64 push pass the basic trace and
+two scoped local-publication refusal probes; AMD64 PR expires at180s with23records/
+unpause pending. Six ZIP digests/source reports and four CPU samples are checked
+in102. This is partial backend evidence, not full provider/artifact qualification.
 
-Forward provider integration remains internal and under qualification. Source46cf61e
-split the previous shared-budget fixture into separate unchanged180s contexts
-(210s driver caps). Both actual Linux ARM64 runs passed the basic24-record,
-11POST,3-command probe; both AMD64 runs expired at180s. The AMD64 PR run had a
-visible terminal ACK at20records but correctly withheld success after the full
-postcheck/deadline. Prior18-check/14-command lifecycle regressions passed on all
-four. The six native core CI jobs and assemblies passed twice; their artifacts
-are not newly qualified here. Evidence098 preserves source-bound raw results and
-deadline diagnostics. No all-platform/provider or full release gate advances.
+The AMD64 PR CPU profile attributes80.10% cumulative sampled CPU to tool
+fingerprinting and38.02% to io.ReadAll; these overlap and are not predicted wall
+savings. Early review103 preceded the stream implementation. Bounded core and
+native-fixture reviews104 preserve exact hashes, edge controls and the corrected
+strict-integer evidence gap. Full local race/vet/build passes (guard33.641s).
+Pure byte tests include empty/short/finalEOF, independently generated exact128MiB
+hashes, cap+1 growth/error refusal, fixed-buffer/WriterTo bounds and fresh
+same-inode changes. These do not replace actual trusted native tool parity.
 
-The next implementation uses a separate local publisher for exactly eight
-exec/pause/unpause events. It freshly checks complete journal, independent binding
-and original held custody on both sides of unchanged append durability; full
-current/native function bodies and all request/result check order remain pinned.
-No successful-check cache or deadline increase. It removes duplicate resource
-API snapshots during fsync, changing that sampling window; it is no continuous
-policy or action barrier. Actual timing benefit is unverified. Early reviews099
-and bounded implementation reviews100 preserve exact scopes and hashes.
-
-Review100 reproduced an initial cleanup-ownership defect under synthetic handle
-substitution. The fix retains original owned handles independently of live
-eligibility and closes those exact handles once; repeated failure/close cannot
-close foreign replacements. Targeted race tests and full make verify pass locally.
-Two new actual native probes are implemented: local error after real file sync
-before exec, and separate fixture-administrator phase change during pause ACK.
-Their validator has two synthetic positives and30 rejection controls; CI also
-runs prior9 controls. Native success/refusal execution remains pending. Any
-failed/unvalidated probe retains the exact profile, without adoption by name.
+Next native runs must prove original full-byte/profile/stream metadata+hash
+parity for all four selected tools twice, seccomp original-copy identity and
+wrong expected hash refusal, then the unchanged full lifecycle/forward/fault
+probes on both architectures and six native core suites. The45s tool fixture
+has its own existing-default60s process cap; forward remains180/210. Actual
+performance improvement and full current-source qualification remain pending.
 
 No public Podman Work, recovery, deletion or completion is enabled. Full
 crash/lost-reply/late-action/native quiescence must qualify before common Work.
@@ -64,9 +48,14 @@ Read docs/design/PODMAN_PROVIDER_PROTOCOL.md and evidence080 before that work.
 All80 full-product cells remain pending; goal ACTIVE, release BLOCKED. Full
 VM/WSL2, portable trusted-app injection, PTY/full text/dependencies/network,
 limited real online agents, installers/packages and final review remain required.
-The owner deferred runner/account decisions until needed; keep implementing
-independent work without requesting credentials. Last fully verified component
-and12-ZIP proof remains5a7e45e (091-092), separately from this new controller.
+The owner deferred runner/account decisions until needed. Last fully verified
+component/12-ZIP proof remains5a7e45e (091-092), separate from this new controller.
+
+Earlier failed4b7e983 combined probes,46cf61e split results,19da819 timing/Windows
+test failures and all fixes remain in097-102. A visible terminal ACK never
+supplies success after a failed postcheck or deadline. Local publication retains
+original owned handles after eligibility loss, refuses further IO/results/export
+and closes those exact handles; no compensating cleanup or name adoption.
 
 At verified source `5a7e45e`, internal exact API Present/Absent/Unknown snapshots
 pass six native core suites twice, including all five new protocol/state groups

@@ -1,0 +1,16 @@
+{
+  "source_comparison": {
+    "InitPodmanService": true,
+    "createPodmanProvision": true,
+    "serviceConfig": true,
+    "serviceDigest": true,
+    "loadPodmanProvision": true,
+    "serviceReadiness": true,
+    "ServePodman": true,
+    "validate_only_discarded_bytes_call_changed": true
+  },
+  "hashlib_goldens": {
+    "134217727": "b45542b945159c42079edc0122130457f5cf1ace5d34a5bff0ac26377d1ab33c",
+    "134217728": "254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917"
+  }
+}

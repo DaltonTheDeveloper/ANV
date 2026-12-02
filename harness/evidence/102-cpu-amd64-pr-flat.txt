@@ -1,0 +1,119 @@
+File: podman-profile.test
+Build ID: 2bccc7fa9a871004e4ba5393181f28b2842bce4e
+Type: cpu
+Time: 2026-12-02 12:52:05 UTC
+Duration: 180.05s, Total samples = 219.30s (121.80%)
+Showing nodes accounting for 207.85s, 94.78% of 219.30s total
+Dropped 632 nodes (cum <= 1.10s)
+      flat  flat%   sum%        cum   cum%
+    92.04s 41.97% 41.97%     92.04s 41.97%  crypto/internal/fips140/sha256.blockSHANI
+    43.50s 19.84% 61.81%     43.50s 19.84%  runtime.memclrNoHeapPointers
+    25.80s 11.76% 73.57%     25.80s 11.76%  internal/runtime/syscall/linux.Syscall6
+    14.29s  6.52% 80.09%     14.29s  6.52%  runtime.memmove
+    12.27s  5.60% 85.68%     12.27s  5.60%  runtime.procyieldAsm
+     5.51s  2.51% 88.19%      5.51s  2.51%  runtime.madvise
+     2.78s  1.27% 89.46%      2.78s  1.27%  runtime.nanotime (inline)
+     2.62s  1.19% 90.66%      2.92s  1.33%  runtime.(*bucket).mp
+     1.91s  0.87% 91.53%      1.98s   0.9%  runtime.unlock2
+     1.68s  0.77% 92.29%      1.80s  0.82%  runtime.lock2
+     1.45s  0.66% 92.95%      4.14s  1.89%  runtime.scanObject
+     1.41s  0.64% 93.60%      1.41s  0.64%  runtime.(*memRecordCycle).add (inline)
+     0.67s  0.31% 93.90%      1.13s  0.52%  runtime.tryDeferToSpanScan
+     0.38s  0.17% 94.08%     16.65s  7.59%  runtime.suspendG
+     0.35s  0.16% 94.24%      4.68s  2.13%  runtime.mProf_FlushLocked
+     0.31s  0.14% 94.38%     12.58s  5.74%  runtime.procyield (inline)
+     0.11s  0.05% 94.43%      4.81s  2.19%  runtime.bgsweep
+     0.10s 0.046% 94.47%      1.90s  0.87%  runtime.lockWithRank (inline)
+     0.09s 0.041% 94.51%      1.12s  0.51%  runtime.freeDeadSpanSPMCs
+     0.08s 0.036% 94.55%      1.42s  0.65%  runtime.freeSomeWbufs
+     0.06s 0.027% 94.58%     23.43s 10.68%  runtime.gcDrain
+     0.06s 0.027% 94.61%      1.96s  0.89%  runtime.lock (inline)
+     0.04s 0.018% 94.62%     24.38s 11.12%  os.(*File).read (inline)
+     0.04s 0.018% 94.64%     30.63s 13.97%  runtime.systemstack
+     0.03s 0.014% 94.66%     83.38s 38.02%  io.ReadAll
+     0.03s 0.014% 94.67%      1.53s   0.7%  runtime.mallocgc
+     0.03s 0.014% 94.68%      5.54s  2.53%  runtime.sysUnusedOS
+     0.02s 0.0091% 94.69%    177.33s 80.86%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanServiceRoot).validate
+     0.02s 0.0091% 94.70%      5.65s  2.58%  runtime.(*pageAlloc).scavenge.func1
+     0.01s 0.0046% 94.71%     92.05s 41.97%  crypto/internal/fips140/sha256.block
+     0.01s 0.0046% 94.71%      1.50s  0.68%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanServiceRoot).read
+     0.01s 0.0046% 94.72%      1.12s  0.51%  github.com/DaltonTheDeveloper/ANV/internal/guard.openServiceRoot
+     0.01s 0.0046% 94.72%     47.05s 21.45%  github.com/DaltonTheDeveloper/ANV/internal/guard.podmanExchange
+     0.01s 0.0046% 94.72%     92.12s 42.01%  github.com/DaltonTheDeveloper/ANV/internal/guard.serviceDigest
+     0.01s 0.0046% 94.73%    175.65s 80.10%  github.com/DaltonTheDeveloper/ANV/internal/guard.serviceToolFingerprint
+     0.01s 0.0046% 94.73%     24.34s 11.10%  internal/poll.(*FD).Read
+     0.01s 0.0046% 94.74%     24.42s 11.14%  io.(*LimitedReader).Read
+     0.01s 0.0046% 94.74%     24.39s 11.12%  os.(*File).Read
+     0.01s 0.0046% 94.75%      5.63s  2.57%  runtime.(*pageAlloc).scavengeOne
+     0.01s 0.0046% 94.75%      5.70s  2.60%  runtime.(*scavengerState).init.func2
+     0.01s 0.0046% 94.76%     28.67s 13.07%  runtime.gcBgMarkWorker
+     0.01s 0.0046% 94.76%      5.09s  2.32%  runtime.gcMarkTermination
+     0.01s 0.0046% 94.77%      1.49s  0.68%  runtime.growslice
+     0.01s 0.0046% 94.77%     18.04s  8.23%  runtime.markroot
+     0.01s 0.0046% 94.77%      1.10s   0.5%  runtime.schedule
+     0.01s 0.0046% 94.78%     25.01s 11.40%  syscall.Syscall
+         0     0% 94.78%     92.05s 41.97%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0% 94.78%     92.06s 41.98%  crypto/sha256.Sum256
+         0     0% 94.78%      5.49s  2.50%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).apiState
+         0     0% 94.78%     11.33s  5.17%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).create
+         0     0% 94.78%     85.88s 39.16%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).current
+         0     0% 94.78%     66.10s 30.14%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).execFinite
+         0     0% 94.78%      8.62s  3.93%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).execFinite.func1
+         0     0% 94.78%      8.62s  3.93%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).execFinite.func2
+         0     0% 94.78%     16.29s  7.43%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).execFinite.func3
+         0     0% 94.78%      8.82s  4.02%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).execFinite.func4
+         0     0% 94.78%      7.25s  3.31%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).frozenFile
+         0     0% 94.78%      4.24s  1.93%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).liveCurrent
+         0     0% 94.78%     79.49s 36.25%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).native
+         0     0% 94.78%      7.09s  3.23%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).publish
+         0     0% 94.78%      4.28s  1.95%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).publishLive
+         0     0% 94.78%     28.13s 12.83%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).transition
+         0     0% 94.78%     17.16s  7.82%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*kernelSession).check
+         0     0% 94.78%     10.40s  4.74%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*kernelSession).held
+         0     0% 94.78%    178.01s 81.17%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).current
+         0     0% 94.78%     65.45s 29.84%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).dial
+         0     0% 94.78%     13.75s  6.27%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).holdKernel
+         0     0% 94.78%     13.38s  6.10%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).kernelCheck
+         0     0% 94.78%     45.41s 20.71%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).operation
+         0     0% 94.78%      4.68s  2.13%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).readContainer
+         0     0% 94.78%      4.56s  2.08%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).readVolume
+         0     0% 94.78%      1.91s  0.87%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanLifecycle).dial
+         0     0% 94.78%     47.12s 21.49%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanLifecycle).execFiniteGated
+         0     0% 94.78%      1.22s  0.56%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanLifecycle).frozenFileHeld
+         0     0% 94.78%      1.64s  0.75%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanLifecycle).operation
+         0     0% 94.78%      1.17s  0.53%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanLifecycle).owned
+         0     0% 94.78%      1.46s  0.67%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanServiceRoot).current
+         0     0% 94.78%    113.24s 51.64%  github.com/DaltonTheDeveloper/ANV/internal/guard.TestPodmanJournaledForward
+         0     0% 94.78%     29.98s 13.67%  github.com/DaltonTheDeveloper/ANV/internal/guard.boundPodmanObserver.func1
+         0     0% 94.78%     45.41s 20.71%  github.com/DaltonTheDeveloper/ANV/internal/guard.boundPodmanObserver.func2
+         0     0% 94.78%    113.12s 51.58%  github.com/DaltonTheDeveloper/ANV/internal/guard.fixtureJournaledForward
+         0     0% 94.78%      1.91s  0.87%  github.com/DaltonTheDeveloper/ANV/internal/guard.fixtureJournaledForward.func2
+         0     0% 94.78%     41.58s 18.96%  github.com/DaltonTheDeveloper/ANV/internal/guard.makeV2Binding
+         0     0% 94.78%     37.24s 16.98%  github.com/DaltonTheDeveloper/ANV/internal/guard.observePodmanContainer
+         0     0% 94.78%     38.16s 17.40%  github.com/DaltonTheDeveloper/ANV/internal/guard.observePodmanVolume
+         0     0% 94.78%      9.37s  4.27%  github.com/DaltonTheDeveloper/ANV/internal/guard.podmanGET
+         0     0% 94.78%     37.24s 16.98%  github.com/DaltonTheDeveloper/ANV/internal/guard.podmanObserver.container
+         0     0% 94.78%     75.40s 34.38%  github.com/DaltonTheDeveloper/ANV/internal/guard.podmanObserver.resource
+         0     0% 94.78%     38.16s 17.40%  github.com/DaltonTheDeveloper/ANV/internal/guard.podmanObserver.volume
+         0     0% 94.78%     47.05s 21.45%  github.com/DaltonTheDeveloper/ANV/internal/guard.podmanOperation
+         0     0% 94.78%     24.34s 11.10%  internal/poll.ignoringEINTRIO (inline)
+         0     0% 94.78%     65.17s 29.72%  net/http.(*Transport).dial
+         0     0% 94.78%     65.17s 29.72%  net/http.(*Transport).dialConn
+         0     0% 94.78%     65.17s 29.72%  net/http.(*Transport).dialConnFor
+         0     0% 94.78%     65.17s 29.72%  net/http.(*Transport).startDialConnForLocked.func1
+         0     0% 94.78%      5.66s  2.58%  runtime.(*pageAlloc).scavenge
+         0     0% 94.78%      5.70s  2.60%  runtime.(*scavengerState).run
+         0     0% 94.78%      5.72s  2.61%  runtime.bgscavenge
+         0     0% 94.78%     23.44s 10.69%  runtime.gcBgMarkWorker.func2
+         0     0% 94.78%     10.60s  4.83%  runtime.gcDrainMarkWorkerDedicated (inline)
+         0     0% 94.78%     12.83s  5.85%  runtime.gcDrainMarkWorkerIdle (inline)
+         0     0% 94.78%      5.23s  2.38%  runtime.gcMarkDone
+         0     0% 94.78%      4.68s  2.13%  runtime.mProf_Flush
+         0     0% 94.78%     17.15s  7.82%  runtime.markroot.func1
+         0     0% 94.78%      5.54s  2.53%  runtime.sysUnused (inline)
+         0     0% 94.78%      1.98s   0.9%  runtime.unlock (inline)
+         0     0% 94.78%      1.98s   0.9%  runtime.unlockWithRank (inline)
+         0     0% 94.78%     25.69s 11.71%  syscall.RawSyscall6
+         0     0% 94.78%     24.27s 11.07%  syscall.Read (inline)
+         0     0% 94.78%     24.27s 11.07%  syscall.read
+         0     0% 94.78%    113.24s 51.64%  testing.tRunner
