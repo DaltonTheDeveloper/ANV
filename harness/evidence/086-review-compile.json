@@ -1,0 +1,80 @@
+[
+  {
+    "target": "linux/amd64",
+    "argv": [
+      "/workspace/scratch/toolchain/go/bin/go",
+      "test",
+      "-c",
+      "-o",
+      "/workspace/scratch/anv-native-start-review-hrhk9dgi/review-builds/linux-amd64.test",
+      "./internal/guard"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "target": "linux/arm64",
+    "argv": [
+      "/workspace/scratch/toolchain/go/bin/go",
+      "test",
+      "-c",
+      "-o",
+      "/workspace/scratch/anv-native-start-review-hrhk9dgi/review-builds/linux-arm64.test",
+      "./internal/guard"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "target": "darwin/amd64",
+    "argv": [
+      "/workspace/scratch/toolchain/go/bin/go",
+      "test",
+      "-c",
+      "-o",
+      "/workspace/scratch/anv-native-start-review-hrhk9dgi/review-builds/darwin-amd64.test",
+      "./internal/guard"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "target": "darwin/arm64",
+    "argv": [
+      "/workspace/scratch/toolchain/go/bin/go",
+      "test",
+      "-c",
+      "-o",
+      "/workspace/scratch/anv-native-start-review-hrhk9dgi/review-builds/darwin-arm64.test",
+      "./internal/guard"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "target": "windows/amd64",
+    "argv": [
+      "/workspace/scratch/toolchain/go/bin/go",
+      "test",
+      "-c",
+      "-o",
+      "/workspace/scratch/anv-native-start-review-hrhk9dgi/review-builds/windows-amd64.exe",
+      "./internal/guard"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "target": "windows/arm64",
+    "argv": [
+      "/workspace/scratch/toolchain/go/bin/go",
+      "test",
+      "-c",
+      "-o",
+      "/workspace/scratch/anv-native-start-review-hrhk9dgi/review-builds/windows-arm64.exe",
+      "./internal/guard"
+    ],
+    "exit_code": 0,
+    "output": ""
+  }
+]

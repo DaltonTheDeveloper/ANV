@@ -10,12 +10,14 @@ Early review074 precedes implementation acceptance. Its namespace, case-alias an
 capacity feedback informs this protocol. Bounded implementation review and actual
 native evidence must accompany corresponding claims.
 
-## Native locator extension under qualification
+## Qualified native locator metadata extension
 
 The distinct `start-ack-native` event stores the original captured retirement
 locator with Parent in the same private chained record. Early design review085
-precedes this extension. Its implementation/native acceptance is under
-qualification; no provider ordering, barrier, recovery or public Work is added.
+precedes this extension; implementation review086 records exact scope/hashes and
+the fixed getter-poisoning gap. At source35e5c90, all six native metadata suites and
+actual rootful Linux amd64/arm64 captured-locator storage pass twice (087/088).
+No provider ordering, barrier, recovery or public Work is added.
 
 Only this event permits the new `retirement` field. A nil pointer is omitted to
 preserve the exact pre-extension bytes and field order; explicit null still fails

@@ -1,0 +1,261 @@
+COMMAND ["/workspace/scratch/toolchain/go/bin/go", "test", "-race", "-count=1", "-v", "./internal/guard", "-run", "^Test(V2NativeStart|V2Journal|Retirement|ReviewNativeCompleteBytesWithoutPoisonRemainCleanupOnly)"]
+=== RUN   TestV2JournalNativeBootEpoch
+--- PASS: TestV2JournalNativeBootEpoch (0.00s)
+=== RUN   TestV2JournalNativeProcessDeathLease
+--- PASS: TestV2JournalNativeProcessDeathLease (0.03s)
+=== RUN   TestV2JournalNativeReplacementAndTailLimits
+=== RUN   TestV2JournalNativeReplacementAndTailLimits/root
+=== RUN   TestV2JournalNativeReplacementAndTailLimits/copied-root
+=== RUN   TestV2JournalNativeReplacementAndTailLimits/marker
+=== RUN   TestV2JournalNativeReplacementAndTailLimits/lease
+=== RUN   TestV2JournalNativeReplacementAndTailLimits/tail
+--- PASS: TestV2JournalNativeReplacementAndTailLimits (0.19s)
+    --- PASS: TestV2JournalNativeReplacementAndTailLimits/root (0.04s)
+    --- PASS: TestV2JournalNativeReplacementAndTailLimits/copied-root (0.03s)
+    --- PASS: TestV2JournalNativeReplacementAndTailLimits/marker (0.03s)
+    --- PASS: TestV2JournalNativeReplacementAndTailLimits/lease (0.03s)
+    --- PASS: TestV2JournalNativeReplacementAndTailLimits/tail (0.07s)
+=== RUN   TestV2JournalRecordBudgetPreservesExactCleanup
+--- PASS: TestV2JournalRecordBudgetPreservesExactCleanup (3.07s)
+=== RUN   TestV2JournalSharedDirectoryCapacityRefuses
+--- PASS: TestV2JournalSharedDirectoryCapacityRefuses (0.68s)
+=== RUN   TestV2JournalPendingKnownCIDIsCleanupOnly
+=== RUN   TestV2JournalPendingKnownCIDIsCleanupOnly/exec-begin
+=== RUN   TestV2JournalPendingKnownCIDIsCleanupOnly/pause-begin
+=== RUN   TestV2JournalPendingKnownCIDIsCleanupOnly/unpause-begin
+=== RUN   TestV2JournalPendingKnownCIDIsCleanupOnly/container-remove-begin
+--- PASS: TestV2JournalPendingKnownCIDIsCleanupOnly (0.30s)
+    --- PASS: TestV2JournalPendingKnownCIDIsCleanupOnly/exec-begin (0.07s)
+    --- PASS: TestV2JournalPendingKnownCIDIsCleanupOnly/pause-begin (0.06s)
+    --- PASS: TestV2JournalPendingKnownCIDIsCleanupOnly/unpause-begin (0.10s)
+    --- PASS: TestV2JournalPendingKnownCIDIsCleanupOnly/container-remove-begin (0.07s)
+=== RUN   TestV2JournalCanonicalStorageLifecycle
+--- PASS: TestV2JournalCanonicalStorageLifecycle (0.11s)
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/#00
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack/container-start
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack/container-start/container-candidate
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack/container-start/container-ack/start-begin
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/volume-start
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/container-start
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/container-ack
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/start-begin
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/exec-begin
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/pause-begin
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/unpause-begin
+--- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading (0.31s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/#00 (0.01s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start (0.01s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack (0.01s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack/container-start (0.02s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack/container-start/container-candidate (0.02s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack/container-start/container-ack/start-begin (0.02s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/volume-start (0.03s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/container-start (0.03s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/container-ack (0.03s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/start-begin (0.03s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/exec-begin (0.03s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/pause-begin (0.03s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/unpause-begin (0.03s)
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/open
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/write
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/short
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/sync
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/close
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/directory
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/revalidation
+--- PASS: TestV2JournalPublicationFailuresPermanentlyPoison (0.05s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/open (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/write (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/short (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/sync (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/close (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/directory (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/revalidation (0.01s)
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/duplicate
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/unknown
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/missing
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/null
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/trailing
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/whitespace
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/oversize
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/kind
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/domain
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/sequence
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/own-id
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/service
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/boot
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/profile
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/root
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/marker
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/lease
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/lease-data
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/previous
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/replacement
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/hardlink
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/mixed-v1
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/case-alias
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/hole
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/poison
+--- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals (0.24s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/duplicate (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/unknown (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/missing (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/null (0.02s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/trailing (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/whitespace (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/oversize (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/kind (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/domain (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/sequence (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/own-id (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/service (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/boot (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/profile (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/root (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/marker (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/lease (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/lease-data (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/previous (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/replacement (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/hardlink (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/mixed-v1 (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/case-alias (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/hole (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/poison (0.01s)
+=== RUN   TestV2JournalV1V2ConcurrentReservation
+--- PASS: TestV2JournalV1V2ConcurrentReservation (0.01s)
+=== RUN   TestV2NativeStartProcessDeathBoundaries
+=== RUN   TestV2NativeStartProcessDeathBoundaries/before-open
+=== RUN   TestV2NativeStartProcessDeathBoundaries/created
+=== RUN   TestV2NativeStartProcessDeathBoundaries/partial
+=== RUN   TestV2NativeStartProcessDeathBoundaries/complete-unsynced
+=== RUN   TestV2NativeStartProcessDeathBoundaries/file-synced
+=== RUN   TestV2NativeStartProcessDeathBoundaries/file-closed
+=== RUN   TestV2NativeStartProcessDeathBoundaries/directory-synced
+=== RUN   TestV2NativeStartProcessDeathBoundaries/published
+--- PASS: TestV2NativeStartProcessDeathBoundaries (0.43s)
+    --- PASS: TestV2NativeStartProcessDeathBoundaries/before-open (0.05s)
+    --- PASS: TestV2NativeStartProcessDeathBoundaries/created (0.05s)
+    --- PASS: TestV2NativeStartProcessDeathBoundaries/partial (0.04s)
+    --- PASS: TestV2NativeStartProcessDeathBoundaries/complete-unsynced (0.07s)
+    --- PASS: TestV2NativeStartProcessDeathBoundaries/file-synced (0.05s)
+    --- PASS: TestV2NativeStartProcessDeathBoundaries/file-closed (0.05s)
+    --- PASS: TestV2NativeStartProcessDeathBoundaries/directory-synced (0.06s)
+    --- PASS: TestV2NativeStartProcessDeathBoundaries/published (0.06s)
+=== RUN   TestV2NativeStartGoldenLegacyBytes
+--- PASS: TestV2NativeStartGoldenLegacyBytes (0.00s)
+=== RUN   TestV2NativeStartBoundsAndReservedCleanup
+--- PASS: TestV2NativeStartBoundsAndReservedCleanup (3.81s)
+=== RUN   TestV2NativeStartStorageCopiesAndLegacyExclusion
+--- PASS: TestV2NativeStartStorageCopiesAndLegacyExclusion (0.10s)
+=== RUN   TestV2NativeStartCanonicalTransitionRefusals
+=== RUN   TestV2NativeStartCanonicalTransitionRefusals/missing
+=== RUN   TestV2NativeStartCanonicalTransitionRefusals/empty
+=== RUN   TestV2NativeStartCanonicalTransitionRefusals/CID
+=== RUN   TestV2NativeStartCanonicalTransitionRefusals/binding
+=== RUN   TestV2NativeStartCanonicalTransitionRefusals/parent
+=== RUN   TestV2NativeStartCanonicalTransitionRefusals/running
+=== RUN   TestV2NativeStartCanonicalTransitionRefusals/candidate
+=== RUN   TestV2NativeStartCanonicalTransitionRefusals/closing
+=== RUN   TestV2NativeStartCanonicalTransitionRefusals/done
+--- PASS: TestV2NativeStartCanonicalTransitionRefusals (0.03s)
+    --- PASS: TestV2NativeStartCanonicalTransitionRefusals/missing (0.00s)
+    --- PASS: TestV2NativeStartCanonicalTransitionRefusals/empty (0.00s)
+    --- PASS: TestV2NativeStartCanonicalTransitionRefusals/CID (0.00s)
+    --- PASS: TestV2NativeStartCanonicalTransitionRefusals/binding (0.00s)
+    --- PASS: TestV2NativeStartCanonicalTransitionRefusals/parent (0.00s)
+    --- PASS: TestV2NativeStartCanonicalTransitionRefusals/running (0.00s)
+    --- PASS: TestV2NativeStartCanonicalTransitionRefusals/candidate (0.00s)
+    --- PASS: TestV2NativeStartCanonicalTransitionRefusals/closing (0.00s)
+    --- PASS: TestV2NativeStartCanonicalTransitionRefusals/done (0.00s)
+=== RUN   TestV2NativeStartPublicationFailures
+=== RUN   TestV2NativeStartPublicationFailures/open
+=== RUN   TestV2NativeStartPublicationFailures/write
+=== RUN   TestV2NativeStartPublicationFailures/short
+=== RUN   TestV2NativeStartPublicationFailures/sync
+=== RUN   TestV2NativeStartPublicationFailures/close
+=== RUN   TestV2NativeStartPublicationFailures/directory
+=== RUN   TestV2NativeStartPublicationFailures/revalidation
+--- PASS: TestV2NativeStartPublicationFailures (0.16s)
+    --- PASS: TestV2NativeStartPublicationFailures/open (0.02s)
+    --- PASS: TestV2NativeStartPublicationFailures/write (0.02s)
+    --- PASS: TestV2NativeStartPublicationFailures/short (0.02s)
+    --- PASS: TestV2NativeStartPublicationFailures/sync (0.02s)
+    --- PASS: TestV2NativeStartPublicationFailures/close (0.02s)
+    --- PASS: TestV2NativeStartPublicationFailures/directory (0.02s)
+    --- PASS: TestV2NativeStartPublicationFailures/revalidation (0.02s)
+=== RUN   TestV2NativeStartFailedReturnAndRecordIdentity
+=== RUN   TestV2NativeStartFailedReturnAndRecordIdentity/failed-sync-no-durable-poison
+=== RUN   TestV2NativeStartFailedReturnAndRecordIdentity/native-record
+=== RUN   TestV2NativeStartFailedReturnAndRecordIdentity/previous-record
+=== RUN   TestV2NativeStartFailedReturnAndRecordIdentity/hardlink
+=== RUN   TestV2NativeStartFailedReturnAndRecordIdentity/lost-native-tail
+=== RUN   TestV2NativeStartFailedReturnAndRecordIdentity/unobserved-native-record
+=== RUN   TestV2NativeStartFailedReturnAndRecordIdentity/unobserved-native-tail
+--- PASS: TestV2NativeStartFailedReturnAndRecordIdentity (0.20s)
+    --- PASS: TestV2NativeStartFailedReturnAndRecordIdentity/failed-sync-no-durable-poison (0.03s)
+    --- PASS: TestV2NativeStartFailedReturnAndRecordIdentity/native-record (0.02s)
+    --- PASS: TestV2NativeStartFailedReturnAndRecordIdentity/previous-record (0.02s)
+    --- PASS: TestV2NativeStartFailedReturnAndRecordIdentity/hardlink (0.03s)
+    --- PASS: TestV2NativeStartFailedReturnAndRecordIdentity/lost-native-tail (0.03s)
+    --- PASS: TestV2NativeStartFailedReturnAndRecordIdentity/unobserved-native-record (0.03s)
+    --- PASS: TestV2NativeStartFailedReturnAndRecordIdentity/unobserved-native-tail (0.03s)
+=== RUN   TestRetirementNativeKnownChildAndNoFollow
+--- PASS: TestRetirementNativeKnownChildAndNoFollow (0.00s)
+=== RUN   TestRetirementCanonicalLocatorAndBounds
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-canonical
+=== RUN   TestRetirementCanonicalLocatorAndBounds/missing-node
+=== RUN   TestRetirementCanonicalLocatorAndBounds/path
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-special
+=== RUN   TestRetirementCanonicalLocatorAndBounds/traversal
+=== RUN   TestRetirementCanonicalLocatorAndBounds/zero-mount
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-owner
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-inode
+=== RUN   TestRetirementCanonicalLocatorAndBounds/duplicate-native
+=== RUN   TestRetirementCanonicalLocatorAndBounds/domain
+=== RUN   TestRetirementCanonicalLocatorAndBounds/binding
+=== RUN   TestRetirementCanonicalLocatorAndBounds/CID
+=== RUN   TestRetirementCanonicalLocatorAndBounds/pid
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-writable
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-writable
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-device
+=== RUN   TestRetirementCanonicalLocatorAndBounds/depth
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-owner
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-type
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-zero
+--- PASS: TestRetirementCanonicalLocatorAndBounds (0.01s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-canonical (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/missing-node (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/path (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-special (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/traversal (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/zero-mount (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-owner (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-inode (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/duplicate-native (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/domain (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/binding (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/CID (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/pid (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-writable (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-writable (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-device (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/depth (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-owner (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-type (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-zero (0.00s)
+=== RUN   TestRetirementProcessBirthAndRecursiveEvents
+--- PASS: TestRetirementProcessBirthAndRecursiveEvents (0.00s)
+=== RUN   TestRetirementProcVisibilityMapping
+--- PASS: TestRetirementProcVisibilityMapping (0.00s)
+=== RUN   TestReviewNativeCompleteBytesWithoutPoisonRemainCleanupOnly
+--- PASS: TestReviewNativeCompleteBytesWithoutPoisonRemainCleanupOnly (0.06s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	10.811s
+
+EXIT 0

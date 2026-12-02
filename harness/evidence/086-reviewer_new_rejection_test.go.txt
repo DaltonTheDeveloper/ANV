@@ -1,0 +1,6 @@
+package guard
+import("os";"strings";"testing")
+func TestReviewOldReaderRejectsNativeEnvelope(t *testing.T){
+ raw,e:=os.ReadFile("/workspace/scratch/anv-native-start-review-native-envelope.json");if e!=nil{t.Fatal(e)}
+ if _,e:=parseV2Record(raw,"unix:77:106",6,"unix:77:105",strings.Repeat("d",64));e==nil{t.Fatal("old strict reader accepted native extension")}
+}

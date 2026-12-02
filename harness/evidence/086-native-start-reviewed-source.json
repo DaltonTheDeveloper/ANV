@@ -1,0 +1,64 @@
+{
+  "initial_head": "4c772ad7c345b1be14e81485b6a8b35bf15c60b3",
+  "snapshot": "/workspace/scratch/anv-native-start-review-hrhk9dgi",
+  "initial_files": {
+    "internal/guard/podman_journal_model.go": "75ed36eff36653fb383183ff681492cfc3d7392270f70385973a249db6c5f477",
+    "internal/guard/podman_journal_store.go": "40617b9eb8e781fdbeafede491c052133c010bf5c1c3fcdb0b93b2db8d19ff54",
+    "internal/guard/podman_native_start_test.go": "e22ec8db2db9798177faf6c4dfb97fd63f65cd98549e2273d722fc9edc8dd5f0",
+    "internal/guard/testdata/podman-v2-legacy-4c772ad.jsonl": "0c3873ddd86dd645872f838fc0ec57bd644395fb8e9efebbbae303c101cde1c2",
+    "internal/guard/testdata/podman-v2-legacy-generator.go.txt": "092d1f2f5d6e6ff2a53c9c1b8621c8e3474d433be0f7b2176ebe9b44d97b4f7a",
+    "internal/guard/testdata/podman-v2-legacy-provenance.json": "aabd12c0a6b53c123ac92691fab5460156a2b082ce654938e254e6d4de74195a"
+  },
+  "final_files": {
+    ".gitattributes": "a39437041c95c094b10619ef8225de94d988238eee54fa7ad7c39565982d33b1",
+    "harness/native_core.py": "59a5568fa5c01cb22ee43399abecd14260f7945bbb0b83ecf004182a08eb7319",
+    "harness/podman_discovery.py": "b222a765443b73d6c66ff67b2bbcc77cdec809b7c74cd48761ae0792c7845ee9",
+    "internal/guard/podman_journal_acceptance_test.go": "398f7e6cda1ecc9c953a61621ec68022cbb8d90d086f33ede8258d0495bdb011",
+    "internal/guard/podman_journal_model.go": "75ed36eff36653fb383183ff681492cfc3d7392270f70385973a249db6c5f477",
+    "internal/guard/podman_journal_store.go": "8e7105e0991fb8c54d3f4b64c7f9e8683f7bb8d19ab9bc1a504cff30ce50ce54",
+    "internal/guard/podman_native_start_lifetime_test.go": "6600981105b3a90d2849ee3c47e231942f85045231a4c698847e86d7942b0ecd",
+    "internal/guard/podman_native_start_test.go": "15c8a1f05620e27be84e6f61877112f6ced016bcfd031a19fbac4ba5a984f6b8",
+    "internal/guard/podman_operations_acceptance_test.go": "5564ef583d0f2e73f34391932965e4b97584dc3d26426f2b61dc6e06db1624d8",
+    "internal/guard/testdata/podman-v2-legacy-4c772ad.jsonl": "0c3873ddd86dd645872f838fc0ec57bd644395fb8e9efebbbae303c101cde1c2",
+    "internal/guard/testdata/podman-v2-legacy-generator.go.txt": "092d1f2f5d6e6ff2a53c9c1b8621c8e3474d433be0f7b2176ebe9b44d97b4f7a",
+    "internal/guard/testdata/podman-v2-legacy-provenance.json": "aabd12c0a6b53c123ac92691fab5460156a2b082ce654938e254e6d4de74195a",
+    "docs/design/PODMAN_V2_FORMAT.md": "5987ee74731fe17dcfee334426a3754874ac564c51f44330dd7a66ffb6345440"
+  },
+  "pre_getter_poison_files": {
+    ".gitattributes": "a39437041c95c094b10619ef8225de94d988238eee54fa7ad7c39565982d33b1",
+    "harness/native_core.py": "59a5568fa5c01cb22ee43399abecd14260f7945bbb0b83ecf004182a08eb7319",
+    "harness/podman_discovery.py": "b222a765443b73d6c66ff67b2bbcc77cdec809b7c74cd48761ae0792c7845ee9",
+    "internal/guard/podman_journal_acceptance_test.go": "398f7e6cda1ecc9c953a61621ec68022cbb8d90d086f33ede8258d0495bdb011",
+    "internal/guard/podman_journal_model.go": "75ed36eff36653fb383183ff681492cfc3d7392270f70385973a249db6c5f477",
+    "internal/guard/podman_journal_store.go": "40617b9eb8e781fdbeafede491c052133c010bf5c1c3fcdb0b93b2db8d19ff54",
+    "internal/guard/podman_native_start_lifetime_test.go": "6600981105b3a90d2849ee3c47e231942f85045231a4c698847e86d7942b0ecd",
+    "internal/guard/podman_native_start_test.go": "6db8d51d097e331a872a7ccab03d996a7a1cd3b0f1cbb91f5e1d83f466e82716",
+    "internal/guard/podman_operations_acceptance_test.go": "5564ef583d0f2e73f34391932965e4b97584dc3d26426f2b61dc6e06db1624d8",
+    "internal/guard/testdata/podman-v2-legacy-4c772ad.jsonl": "0c3873ddd86dd645872f838fc0ec57bd644395fb8e9efebbbae303c101cde1c2",
+    "internal/guard/testdata/podman-v2-legacy-generator.go.txt": "092d1f2f5d6e6ff2a53c9c1b8621c8e3474d433be0f7b2176ebe9b44d97b4f7a",
+    "internal/guard/testdata/podman-v2-legacy-provenance.json": "aabd12c0a6b53c123ac92691fab5460156a2b082ce654938e254e6d4de74195a"
+  },
+  "final_head": "35e5c90ac0c47781b63686ce2f0dd91a8147b11a",
+  "context_hashes": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e"
+  },
+  "evidence_hashes": {
+    "/workspace/scratch/anv-native-start-review-tests.log": "d7f7e0c5cdc7ae64886abe1480b83b31cd1bfc26e9152526864f8cd7338ed061",
+    "/workspace/scratch/anv-native-start-review-final-tests.log": "2d70e9976061dcdad3dbdad80c0167279e7dc6f604a336599f36843600f7e435",
+    "/workspace/scratch/anv-native-start-review-getter-poison-tests.log": "63b8e7b47371e7c8cea8d1d23389993c69ee5648018b63d4821a1e0efecebc0b",
+    "/workspace/scratch/anv-native-start-review-legacy-controls.json": "ba8532a53030a67c5c5bc94b7c2dbbb04a9e87212464ca76d495ae73c44f40ba",
+    "/workspace/scratch/anv-native-start-review-compile.json": "a74ac5e7366ac720afaaacbf161ff234ad38332c166d6f146ff281f2206540fa",
+    "/workspace/scratch/anv-native-start-review-final-compile.json": "49466f3d461635cfa951ba89aef89aab2a2767b1a38428ed371b6520e69e272a",
+    "/workspace/scratch/anv-native-start-review-poison-control.log": "072ccc16dd0538e7f1ed1e5c45a56218c042dcf2e62496483e8524431d17eb93",
+    "/workspace/scratch/anv-native-start-review-harness-controls.py": "5ce3de0044fe92ebc3ee6e7d3b790ff0ba1f37f0fad48c74c575e1e16b46aabe",
+    "/workspace/scratch/anv-native-start-review-harness-controls.log": "e0bc1d760e9c076be27adbc2a0eb297e54515931b1ade0e49f60780ae7c8f4bf",
+    "/workspace/scratch/anv-native-start-review-hrhk9dgi/internal/guard/reviewer_native_fixture_test.go": "3c9f86228e384dc9f5024162abe3fe16d480b8fce6e0b82b25c8b4d345cdc572",
+    "/workspace/scratch/anv-native-start-review-hrhk9dgi/internal/guard/reviewer_native_poison_test.go": "6901b36b4d23a2cefd6b3f16ca0bba3a0a07082e1b817b794c774425bc926c98",
+    "/workspace/scratch/anv-native-start-old-reader-0dziu4dy/internal/guard/reviewer_old_generator_test.go": "7c7f6114dcdafa3b0c9b93e2699038eb28ecc86e8d66564ecd5d7aa3105a0f02",
+    "/workspace/scratch/anv-native-start-old-reader-0dziu4dy/internal/guard/reviewer_new_rejection_test.go": "70f8de320a726651a9397afcb8a68e97f915457627bc7c3aa3bdceb4e898b33c",
+    "/workspace/scratch/anv-native-start-review-native-envelope.json": "c5470d5ccf6a1e97d0dc091b1df23b2276ba8a8b550cbddb452597cad824231c",
+    "/workspace/scratch/anv-native-start-review-regenerated-legacy.jsonl": "0c3873ddd86dd645872f838fc0ec57bd644395fb8e9efebbbae303c101cde1c2"
+  },
+  "final_files_match_commit": true
+}

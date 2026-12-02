@@ -1,0 +1,37 @@
+package guard
+
+import (
+ "bytes"
+ "encoding/json"
+ "errors"
+ "os"
+ "path/filepath"
+ "testing"
+)
+
+// A filesystem fault cannot promise a persistent poison marker. Complete
+// bytes are claims, not evidence that the failed caller saw publication success.
+func TestReviewNativeCompleteBytesWithoutPoisonRemainCleanupOnly(t *testing.T) {
+ dir,j:=newV2Fixture(t)
+ v2Starting(t,j)
+ retained:=dir+"-review-retained"
+ fault:=errors.New("synthetic failed publication after complete file sync")
+ j.ops.sync=func(f *os.File)error{
+  if e:=f.Sync();e!=nil{return e}
+  if e:=os.Rename(dir,retained);e!=nil{return e}
+  return fault
+ }
+ locator:=retirementTestLocator()
+ want,_:=json.Marshal(locator)
+ if e:=j.appendNativeStart(v2TestParent(),&locator);e==nil||!j.poisoned||j.state.retirement!=nil||len(j.records)!=6 {t.Fatal("failed original native writer promoted")}
+ if _,e:=os.Stat(filepath.Join(retained,j.prefix()+"poison"));!errors.Is(e,os.ErrNotExist){t.Fatal("poison unexpectedly available",e)}
+ if _,e:=os.Stat(filepath.Join(retained,j.recordName(6)));e!=nil{t.Fatal("full ACK bytes missing",e)}
+ j.close()
+ if e:=os.Rename(retained,dir);e!=nil{t.Fatal(e)}
+ loaded,e:=loadV2Journal(dir,v2TestBinding());if e!=nil{t.Fatal("complete claim must remain readable in cleanup mode",e)}
+ defer loaded.close()
+ got,e:=loaded.recordedRetirement();raw,_:=json.Marshal(got)
+ if e!=nil||!bytes.Equal(raw,want)||!loaded.recovered{t.Fatal("claim changed or recovered mode absent",e)}
+ if loaded.append("exec-begin","",nil)==nil||loaded.appendNativeStart(v2TestParent(),&locator)==nil||loaded.poisoned||len(loaded.records)!=7{t.Fatal("failed-return claim resumed Work or republished")}
+ v2Emit(t,loaded,"container-remove-begin","container-absent","volume-remove-begin","volume-absent","done")
+}

@@ -37,8 +37,11 @@ whole-domain emptiness/absence. The observations remain sequential snapshots.
 The locator is metadata, without cryptographic provenance or antirollback. Only a
 future reviewed caller may consume a locator durably bound to its independently
 validated exact known-CID history. Parsing arbitrary metadata does not attest that
-it was captured. Current V2 start ACK stores parent custody only; this component
-does not extend/reinterpret that protocol or grant old histories new authority.
+it was captured. Legacy V2 start ACK stores parent custody only and remains
+permanently ineligible for native proof. The distinct `start-ack-native` metadata
+extension can store the original locator with Parent; see
+[the format](PODMAN_V2_FORMAT.md). It does not attest provider ordering or supply
+an action barrier, and never upgrades or recaptures an old history's proof.
 
 Local checks:
 

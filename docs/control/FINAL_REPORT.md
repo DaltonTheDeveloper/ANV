@@ -9,19 +9,31 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
-The native-start locator storage extension is under qualification. A distinct
-`start-ack-native` record binds Parent plus the original locator to the already
-acknowledged CID and independent intent binding. Legacy records retain exact bytes
-and permanently lack native proof; explicit null and locator-bearing other events
-refuse. The new event keeps a bounded payload, private publication/poison gates,
-cleanup-only reopening and reserved teardown capacity. Local tests cover copies,
-legacy golden bytes, size/state/fault/identity controls and eight own-process death
-boundaries. Actual native CI and current implementation review are pending.
+At verified source `35e5c90`, the distinct native-start locator metadata record
+passes all six native core suites twice, including all seven new groups and all
+eight own-process death boundaries on each target. The new event binds the original
+locator and Parent to the already acknowledged CID and independent intent. Legacy
+records preserve exact bytes and permanently lack native proof. Golden baseline
+bytes, old-reader rejection, copies, canonical/state/size bounds, publication and
+native identity faults, failed-return/poison limits and reserved teardown pass.
 
-This phase stores metadata only. The actual captured-locator fixture explicitly
-uses a retrospective synthetic prefix and reports provider_order_qualified=false;
-it cannot qualify mutation ordering, barriers, recovery or public Work. All 80
-full-product cells remain pending. Read docs/design/PODMAN_V2_FORMAT.md and085.
+Actual rootful Linux amd64+arm64 fixtures pass twice. They store the unchanged
+original live locator and Parent, close/reopen private storage, refuse recovered
+Work/native ACK, and use the loaded locator for subsequent retirement observations.
+All 15 aggregate checks and 14 terminal commands pass. Their prefix is explicitly
+retrospective/synthetic and provider_order_qualified=false: this is captured-locator
+storage proof, not journaled provider order, a barrier or recovery admission.
+
+Early review085 and bounded implementation review086 preserve exact hashes and
+the corrected getter-poisoning consistency gap. Docker/source regressions and
+six-native assembly pass twice. Results087 preserve four actual backend bundles;
+088 verifies 12 ZIP digests, manifests, exact Git archives, six native build pairs,
+cross-run/local Linux bytes and offline replay. These are development candidates.
+Next: typed exact Present/Absent/Unknown observations, per-mutation durable gates
+and independently qualified action barriers before recovery/common Work. Full
+VM/WSL2/portable trusted-app/PTY/full text/dependencies/network/limited real online
+agents/packages and every other full-product requirement remain mandatory. The
+full objective is ACTIVE, release BLOCKED, and all 80 complete-scope cells pending.
 
 At verified source `153258c`, the internal read-only native retirement component
 passes actual rootful Linux amd64+arm64 fixtures twice. A locator captured from the
