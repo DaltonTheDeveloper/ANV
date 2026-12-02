@@ -2,9 +2,9 @@
 
 This opt-in increment covers Linux Docker `work` and `project-work` only. It
 does not implement common Podman/VM recovery or change Docker V1 trusted approval.
-The full product remains BLOCKED. Current hosted/native proof and bounded final
-review for this increment are pending; local synthetic acceptance is recorded
-separately from platform or release claims.
+The full product remains BLOCKED. Actual hosted Docker recovery and six-native private-state/lease/CLI proof are
+recorded in evidence040–041. Bounded independent implementation review039 is
+complete within its recorded scope; final full-product review remains pending.
 
 Create a new owner-private state directory outside agent inputs, retained
 originals and vault/backup directories. Initialization never adopts or repairs an

@@ -34,3 +34,11 @@ actual CLI SIGKILL orphan/paused recovery, six-native lock tests, independent
 final review and exact-source CI acceptance are pending at this checkpoint.
 The hosted harness requires those real positive controls; no bypass is added.
 Early read-only primitive review038 is distinct from final implementation review.
+
+## Follow-up
+
+Final scoped review039 verified C9/C10 Low fixes. Exact-source d2938d9 hosted
+Docker SIGKILL/paused recovery, journaled edit/test/patch, all6uncached native
+state/lease/CLI/core jobs and two independent assemblies pass; evidence040.
+Eight ZIPs, clean native pairs, exact source and cross-host6binary equality were
+downloaded and verified locally in041. Full80-gate product remains BLOCKED.

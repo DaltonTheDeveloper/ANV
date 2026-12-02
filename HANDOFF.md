@@ -9,69 +9,67 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
-The strict Podman4.9.3 metadata parser now passes live response qualification on
-both actual Linux architectures. Bounded independent review035 verified both
-harness fixes; current native/Docker/discovery proof is in036. Production still
-selects Linux Docker; controlled Podman setup and recovery remain unfinished.
-
-New opt-in Docker workspace journal/recovery is implemented and passes local
-synthetic real-Docker ownership/engine/identity/refusal controls. Final scoped
-review and hosted/native process-death/CLI/frozen recovery checks are pending.
-See docs/design/RECOVERY.md and evidence037–038. Existing default workflows and
-Docker V1 trusted execution retain their prior scope; Podman is not enabled.
-
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
-incomplete until their entire native/backend/online requirements pass.
+incomplete until their complete native/backend/online requirements pass.
 
-At application source d0a3d97, both independent hosted native runs pass all six
-Windows/macOS/Linux amd64+arm64 core/lifecycle/migration/projection/installer
-jobs and source-matched development-candidate assembly. Each target is built
-twice with clean caches; all six binary SHA256 values match across the two runs.
-Both Linux architectures retain actual different-filesystem and kernel
-write-failure controls. Exact-Git canonical source archives verify across all
-targets. Evidence036 records current runs, artifact metadata and downloaded-log
-digests; evidence029/033 remains historical proof.
+At application source d2938d9, optional private runtime state is usable for Linux
+Docker work/project-work: runtime-init creates a distinct owner-private directory;
+--runtime-state records only fixed engine/image/transaction/native identities;
+backend-recover refuses active leases or changed identity, removes only the exact
+owned container and memory volume, and retains records. Defaults remain
+nonpersistent; Docker V1 secret-bearing trusted execution is unchanged. Unknown
+create outcomes, missing volume identity or corrupt records stay unresolved.
+A paused orphan may briefly resume existing isolated processes during removal;
+recovery never creates a new coding session or patch. See docs/design/RECOVERY.md.
 
-The closed runtimeClient retains the pinned Docker client through background
-cleanup, validates exact transaction/known immutable IDs before removal, and
-requires present correctly typed resource and false-valued security fields.
-Actual Docker missing-field/ownership controls, synthetic backend-check, migrated
-and legacy edit/test/patch loops, signals, expiry and cleanup pass in hosted Linux.
-The cold Go sample initially exceeded the existing 256 MiB limit; lower compiler
-GC settings fixed that fixture without changing sandbox limits. Evidence032–033
-records the failure, bounded independent review and actual passing rerun.
+Both hosted Docker runs pass real nine-case recovery/ownership/engine/CID/path
+controls, journaled legacy and migrated edit/test/manual-patch/original-retention,
+active lease refusal, actual CLI SIGKILL orphan positive control, paused recovery,
+idempotence and no-patch/complete resource cleanup. Original guard/trusted-run,
+expiry/signals/output/namespace controls pass. The local freezer remains absent;
+there is no local bypass. Evidence037/040 distinguishes local stopped-container
+controls from actual hosted running/frozen workflow proof.
 
-Controlled rootful Podman4.9.3 discovery passes on actual Linux amd64+arm64:
-effective resource/namespace/capability/NNP/seccomp checks, positive network and
-write controls, bounded named tmpfs, freeze, edit/subprocess, frozen reads and
-cleanup. Explicit Podman nocopy syntax and synthesized HOME/HOSTNAME were fixed.
-This is discovery only: production still selects Linux Docker, with no Podman
-selector, controlled setup/recovery journal or desktop VM support yet. See
-docs/design/BACKENDS.md and evidence030–031. Rootful is not rootless proof.
+Two independent native runs pass all six Windows/macOS/Linux amd64+arm64 core,
+dotenv/V1–V3, migration/archive lifecycle, signed projection, key defenses,
+installers and native journal/lease tests. Tests now use -count=1 and require
+specific executed PASS markers, including actual process-death lock release.
+Each packaged native binary also passes runtime-init/overwrite/empty-state
+controls. Each target builds twice with empty caches; assembly passes.
 
-Scoped migration reviews026–027, runtime-client review032 and metadata review035
-are complete within their recorded Linux/source scope. Final full-product review remains mandatory.
-The original owner-reported policy notices have no available diagnostic; do not
-invent a cause. Prior access/reviewer blockers are resolved. An initially flagged
-broader automated review was followed by completed ordinary read-only reviews.
+The connected GitHub artifact download tool resolved the earlier Cloud ZIP
+redirect blocker. Eight downloaded ZIP digests match service metadata. Both
+combined internal checksum sets and exact-Git source archives verify locally;
+both clean native builds per target match their downloaded candidate bytes, all
+six binaries match between independent runs, and local Linux bytes match CI.
+Six full native reports and proof are in harness/evidence/native-core-d2938d9/ and evidence041.
+This is a development candidate; full-product package-manager artifacts are pending.
 
-The project-stage/project-work path requires private authenticated migration
-policy and a signed V2 snapshot. Known original/current-key exact copies and
-private-root overlap refuse; fingerprints/keys are never published to the agent.
-Legacy stage/work retain explicit selection without migration policy. Owner
-review is required; encoded/embedded/old/unrelated credentials are not DLP-covered.
+Bounded independent journal review039 verified fixes for C9 Low optimized-Python
+qualification and C10 Low inaccurate no-resume prose. Isolated Linux file/lease/
+CLI and protocol-model tests pass; actual daemon/native proof is separately in040.
+Earlier scoped reviews026–027/032/035 remain historical at their recorded sources.
+Final full-product independent/native/backend/online review remains mandatory.
 
-Cloud artifact ZIP redirects still return proxy CONNECT403. CI assembly validates
-downloaded native inputs, and actual independent CI log checksums match, but local
-current combined ZIP byte verification is pending. Historical downloaded proof023
-is not current artifact proof.
+Controlled rootful Podman4.9.3 discovery still passes actual Linux amd64+arm64,
+including effective controls, positive controls, bounded tmpfs, freeze, subprocess,
+frozen export, strict backend-specific metadata validation and cleanup. Production
+Podman selection/setup/recovery is not enabled. Rootful Linux discovery does not
+attest rootless, macOS/Windows VM or WSL2 enforcement.
 
-Next: production Podman client with controlled setup/recovery, then native VM/WSL2
-verification; portable trusted-application injection; PTY/full reviewed text
-changes/dependency installation/explicit network and separately limited real
-Codex/Claude/generic auth. Migration rebind/multiple-original/fault cases,
-Homebrew/WinGet/Linux packages and final artifacts/review remain mandatory.
-Owner defers runner/account choices until needed. Continue achievable work;
+The signed project-stage/project-work path excludes known originals/current-key
+exact copies and private-vault overlap without publishing fingerprints or keys.
+Legacy explicit selection lacks that migration policy. Owner source review is
+required; encoded/embedded/old/unrelated credentials are not automatically found.
+Earlier owner-reported policy notices have no available diagnostic; do not invent
+a cause. Old access/reviewer blockers are resolved.
+
+Next: controlled production Podman client/setup/service identity and common
+recovery, then native VM/WSL2 acceptance; portable trusted-application injection;
+PTY/full reviewed text changes/dependencies/explicit network and separately limited
+real Codex/Claude/generic auth. Full migration fault/rebind/multiple-original cases,
+Homebrew/WinGet/Linux packages, final artifacts and full independent review remain
+mandatory. Owner defers runner/account choices until needed. Keep branch and PR2;
 no merge, tag, release, external post or publication is authorized.
 
 ## Historical milestone report

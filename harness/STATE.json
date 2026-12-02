@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "docker_workspace_journal_implemented_hosted_native_review_pending",
+  "status": "docker_journal_native_hosted_verified_podman_controlled_setup_next",
   "completed": [
     "foundation",
     "strict parser",
@@ -46,36 +46,37 @@
     "feabfd6: six actual native corrected/key-hardened candidate jobs and exact-Git canonical source assembly pass twice; Linux cross-filesystem and real Docker regressions pass; all six CI binary checksums match across independent native hosts",
     "Rootful controlled Podman4.9.3 synthetic discovery passes actual Linux amd64+arm64 at40dbb9d; discovery only, no production selector",
     "ebf3665: bounded independent runtime-client review, actual hosted Docker missing-field/ownership/backend-check/legacy+migrated workspace/signal/expiry acceptance; all six native core jobs/assembly pass twice and six binary checksums match; Podman Linux discovery passes",
-    "d0a3d97: strict Podman schema and live independent-identity acceptance pass actual Linux amd64+arm64; scoped independent review035 fixes C7/C8 Low; six native core+assembly runs pass twice with matching binary checksums; hosted Docker/source regressions pass, all80 full gates pending"
+    "d0a3d97: strict Podman schema and live independent-identity acceptance pass actual Linux amd64+arm64; scoped independent review035 fixes C7/C8 Low; six native core+assembly runs pass twice with matching binary checksums; hosted Docker/source regressions pass, all80 full gates pending",
+    "d2938d9: reviewed opt-in private Docker workspace journals and exact recovery; actual active/SIGKILL/paused/idempotent controls and journaled edit/test/patch pass twice; all6uncached native lease/CLI/core jobs + assembly pass twice;8downloaded ZIPs and six cross-host/clean-build binary pairs verified locally; local Linux bytes match"
   ],
-  "next": "Complete exact-source independent journal/recovery review and actual hosted SIGKILL/paused recovery plus six-native process-lock tests; then production Podman controlled setup and native VM work",
+  "next": "Implement controlled production Podman setup/client and service identity with private common recovery; keep Docker V1 trusted scope; then native VM/WSL2 and interactive/online requirements",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
-    "Repository self-hosted runner inventory HTTP403; standard hosted native six-target core jobs succeeded",
-    "Cloud proxy CONNECT403 to normal GitHub artifact blob redirect; GitHub job logs/metadata and pushes work; current local ZIP verification pending"
+    "Repository self-hosted runner inventory HTTP403; standard hosted native six-target core jobs succeeded"
   ],
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
-  "last_verified_commit": "d0a3d976afdeea64d4689d7b131c3038ca2a7872",
+  "last_verified_commit": "d2938d987afbc0809c3cb7abe8b712036d7e725e",
   "review_target_commit": "f4542198e886093b43ce01d9cf1a335d07621648",
   "review_target_application_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
   "handoff_document": "HANDOFF.md",
   "independent_review_complete": true,
   "review_report": "harness/evidence/013-independent-review.md",
-  "artifact_evidence": "harness/evidence/036-podman-metadata-hosted.json",
+  "artifact_evidence": "harness/evidence/041-journal-native-artifact-verification.json",
   "local_runtime_limits": [
     "Rootless Docker freezer unavailable: cgroup.freeze missing; no unsafe fallback"
   ],
   "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md",
   "completion_contract": "harness/COMPLETION_CONTRACT.json",
-  "native_core_evidence": "harness/evidence/036-podman-metadata-hosted.json",
+  "native_core_evidence": "harness/evidence/040-journal-hosted-native.json",
   "early_review": "harness/evidence/018-early-cross-platform-review.md",
   "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md",
   "goal_status": "active",
   "original_goal_complete": false,
   "migration_evidence": "harness/evidence/025-migration-acceptance.md",
   "migration_independent_review_complete": true,
-  "migration_independent_review_scope": "Ordinary Linux correctness/data retention and owner key-projection reviews026-027 at recorded hashes; final product/native/VM/online review pending"
+  "migration_independent_review_scope": "Ordinary Linux correctness/data retention and owner key-projection reviews026-027 at recorded hashes; final product/native/VM/online review pending",
+  "resolved_artifact_download": "Connected GitHub artifact download returns Sediment file;8current ZIPs downloaded/digest-verified in041. Direct Cloud blob redirects need not be used."
 }

@@ -13,7 +13,8 @@ Cleanup checks transaction ownership and an already known ID, then removes the
 immutable ID; an interrupted create can resolve only its exact labelled name.
 There is still no production Podman selector or common backend recovery journal.
 An opt-in Docker workspace journal/recovery increment is described in RECOVERY.md;
-its final hosted/native verification is pending and does not admit Podman.
+its hosted Docker and six-native state/lease/CLI checks pass in040–041. It does
+not admit Podman or complete common backend recovery.
 
 The staged Podman4.9.3 pre-start metadata parser is separate from Docker. It
 checks required field presence/types, exact container/image/transaction/runtime,

@@ -4,7 +4,7 @@ Every row is mandatory. A core PASS is not an advertised complete-platform gate.
 Full-platform requirements also include migration, portable injection, complete
 backend/VM/agent attack matrices, install/uninstall/packages and final review.
 
-| Native target | Core/lifecycle/migration/projection/installers at d0a3d97 | Full required product gate |
+| Native target | Core/lifecycle/migration/projection/installers at d2938d9 | Full required product gate |
 | --- | --- | --- |
 | Linux amd64 | PASS on ubuntu-24.04 | Incomplete |
 | Linux arm64 | PASS on ubuntu-24.04-arm | Incomplete |
@@ -15,11 +15,11 @@ backend/VM/agent attack matrices, install/uninstall/packages and final review.
 | WSL2 amd64 | Not yet executed | Incomplete |
 | WSL2 arm64 | Not yet executed | Incomplete |
 
-Evidence036 records actual six-native runs46776441263/46776450461, two clean
+Evidence040–041 records actual six-native runs46779866965/46779875834, two clean
 builds per target, Linux cross-filesystem controls, canonical source verification
 and matching binary checksums across independently scheduled native hosts.
-Current local combined artifact ZIP verification is blocked by a blob proxy403;
-service metadata alone is not a verified local ZIP. No emulation or cross-build
+Current combined ZIPs were downloaded through the GitHub connector and their
+service digests, internal checksums, exact Git source and six binary pairs verified. No emulation or cross-build
 stands in for another OS; full native/backend/online gates remain incomplete.
 Online Codex/Claude/generic PTY sessions and Podman/native VM isolation have not
 passed their required matrix. Docker Linux offline evidence exists, but does not
@@ -30,6 +30,8 @@ Controlled rootful Podman4.9.3 synthetic discovery passes actual Linux amd64 and
 arm64 (evidence031/036). That proves the recorded fixture's effective controls;
 production Podman setup, selection, recovery and native VM paths are unfinished.
 The separate staged metadata parser is not a supported runtime backend.
+Optional Docker workspace journals/recovery pass actual hosted tests; native
+private-state/process-death lease and packaged CLI checks pass all six targets.
 
 Private Linux/WSL vaults must use known local POSIX filesystems; DrvFS/9P/NTFS/FUSE
 mode substitutes refuse. Native Windows requires real DACL support. Native macOS

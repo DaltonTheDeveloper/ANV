@@ -1,0 +1,299 @@
+{
+  "application_source": "d2938d987afbc0809c3cb7abe8b712036d7e725e",
+  "classification": "PARTIAL_NATIVE_CORE_AND_OFFLINE_DOCKER_WORKSPACE_JOURNAL_ONLY",
+  "full_product_completion": false,
+  "runs": [
+    {
+      "run_id": 46779866965,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46779866965",
+      "jobs": [
+        {
+          "id": 143114904080,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114904213,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114904272,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114904335,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114904375,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114904504,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143115891103,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 46779875834,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46779875834",
+      "jobs": [
+        {
+          "id": 143114935439,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114935820,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114935832,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114935888,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114936001,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114936060,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143115758730,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 46779867038,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46779867038",
+      "jobs": [
+        {
+          "id": 143114935409,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114935890,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114935927,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114935936,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114936182,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143116547066,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 46779875859,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46779875859",
+      "jobs": [
+        {
+          "id": 143114935933,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114936073,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143114936087,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114936088,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114936159,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143116838323,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 46779866982,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46779866982",
+      "jobs": [
+        {
+          "id": 143114903580,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114904053,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 46779875744,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46779875744",
+      "jobs": [
+        {
+          "id": 143114935948,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143114936449,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "actual_docker_logs": [
+    {
+      "log_path": "harness/evidence/040-journal-hosted-push.log",
+      "log_sha256": "a447900ade8ac815269513847ba69c4f1502b5c3c611f36f3e3617a181c031b4",
+      "required_markers": [
+        "workspace-real-journal-ownership-engine-and-unresolved-create-controls=true",
+        "workspace-edit-test-patch-original-retention=true",
+        "workspace-migrated-signed-projection-edit-test-patch-original-retention=true",
+        "workspace-private-journal-active-refusal-sigkill-paused-recovery-no-patch=true",
+        "workspace-private-memory-volume-cleanup=true",
+        "workspace-streamed-shell-demo=true"
+      ]
+    },
+    {
+      "log_path": "harness/evidence/040-journal-hosted-pr.log",
+      "log_sha256": "6fe1406436e42bbc13468e363f7c57aec2524eef933ccbedfc2907c2c2928873",
+      "required_markers": [
+        "workspace-real-journal-ownership-engine-and-unresolved-create-controls=true",
+        "workspace-edit-test-patch-original-retention=true",
+        "workspace-migrated-signed-projection-edit-test-patch-original-retention=true",
+        "workspace-private-journal-active-refusal-sigkill-paused-recovery-no-patch=true",
+        "workspace-private-memory-volume-cleanup=true",
+        "workspace-streamed-shell-demo=true"
+      ]
+    }
+  ],
+  "podman_discovery_only": [
+    {
+      "job_id": 143114903580,
+      "name": "podman-discovery-amd64",
+      "capabilities": {
+        "positive_root_write_and_network": true,
+        "actual_uid_caps_nnp_seccomp": true,
+        "actual_private_namespaces": true,
+        "actual_resources": true,
+        "root_readonly_network_none_clean_env": true,
+        "private_bounded_memory_workspace": true,
+        "freezer_preflight": true,
+        "readonly_peer_policy": true,
+        "frozen_export_via_readonly_peer": true,
+        "actual_podman_metadata_profile": true,
+        "exact_fixture_cleanup": true
+      },
+      "direct_frozen_copy_verified": true
+    },
+    {
+      "job_id": 143114904053,
+      "name": "podman-discovery-arm64",
+      "capabilities": {
+        "positive_root_write_and_network": true,
+        "actual_uid_caps_nnp_seccomp": true,
+        "actual_private_namespaces": true,
+        "actual_resources": true,
+        "root_readonly_network_none_clean_env": true,
+        "private_bounded_memory_workspace": true,
+        "freezer_preflight": true,
+        "readonly_peer_policy": true,
+        "frozen_export_via_readonly_peer": true,
+        "actual_podman_metadata_profile": true,
+        "exact_fixture_cleanup": true
+      },
+      "direct_frozen_copy_verified": true
+    }
+  ],
+  "independent_review": {
+    "report": "harness/evidence/039-independent-workspace-journal.md",
+    "sha256": "add7e67242e885c9957edd5217277297089eeee25bba37067c6c0fdd19968cd7",
+    "scope": "Bounded independent Linux journal/CLI/lease/parser/control-flow review and no-daemon protocol model; C9/C10 Low fixed. Native/runtime results are separate author/CI evidence."
+  },
+  "artifacts": "harness/evidence/041-journal-native-artifact-verification.json",
+  "preserved_limits": [
+    "Docker workspace journal is opt-in; default flows remain nonpersistent",
+    "Unobservable create or incomplete volume identity/corrupt state/changed service stays unresolved and retains records",
+    "Paused orphan may briefly resume existing isolated code while being removed; no new session or patch",
+    "No Podman production setup/selection/recovery, native VM/WSL2, online agents, portable trusted injection or full final packages/review"
+  ]
+}

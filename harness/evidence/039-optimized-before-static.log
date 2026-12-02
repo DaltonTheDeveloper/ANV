@@ -1,0 +1,1 @@
+Actual pre-fix source 1cfa4cbfed745c74d441aa7ab6ef2e6160b8ef3f SHA256 c83fbd7057fc7c7d0b1a26b859ba16a7174a8783f052e67d3d467e06c4d1b812 has no __debug__ guard. Normal bytecode includes runtime-init; optimize=1 removes it because its call is inside assert. No script/process/daemon execution was performed for the before-state demonstration.
