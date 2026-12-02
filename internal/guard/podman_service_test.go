@@ -302,3 +302,43 @@ func TestPodmanServiceFreshOwnedSocketHardening(t *testing.T) {
 		t.Fatal("socket not owner-only")
 	}
 }
+
+func TestPodmanServiceExactHomeAndHooksContents(t *testing.T) {
+	if runtime.GOOS != "linux" {
+		t.Skip("native Linux private service roles")
+	}
+	dir, e := os.MkdirTemp("", "anv-svc-")
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer os.RemoveAll(dir)
+	path := filepath.Join(dir, "p")
+	if securefs.MkdirPrivate(path) != nil {
+		t.Fatal("profile")
+	}
+	p, e := openServiceRoot(path)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer p.root.Close()
+	for _, role := range []string{"home", "hooks"} {
+		if securefs.MkdirPrivate(filepath.Join(path, role)) != nil {
+			t.Fatal(role)
+		}
+	}
+	if p.roleContents("home") == nil {
+		t.Fatal("missing pinned home configuration accepted")
+	}
+	if p.write("home/.rpmmacros", []byte("%_dbpath /synthetic/cache\n")) != nil {
+		t.Fatal("pinned config")
+	}
+	if p.roleContents("home") != nil || p.roleContents("hooks") != nil {
+		t.Fatal("valid bounded directory read refused")
+	}
+	if p.write("home/extra", []byte("synthetic")) != nil || p.roleContents("home") == nil {
+		t.Fatal("unexpected home config accepted")
+	}
+	if p.write("hooks/extra", []byte("synthetic")) != nil || p.roleContents("hooks") == nil {
+		t.Fatal("hook input accepted")
+	}
+}

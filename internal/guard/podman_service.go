@@ -403,22 +403,28 @@ func (p *podmanServiceRoot) validate() error {
 			return workRefused("service role no longer private: " + role)
 		}
 		if role == "hooks" || role == "home" {
-			f, e := p.root.Open(role)
-			if e != nil {
-				return Err
-			}
-			entries, e := f.ReadDir(2)
-			f.Close()
-			valid := len(entries) == 0
-			if role == "home" {
-				valid = len(entries) == 1 && entries[0].Name() == ".rpmmacros" && entries[0].Type().IsRegular()
-			}
-			if !valid || e != io.EOF {
+			if p.roleContents(role) != nil {
 				return workRefused("unexpected service configuration in " + role)
 			}
 		}
 	}
 	return nil
+}
+
+func (p *podmanServiceRoot) roleContents(role string) error {
+	f, e := p.root.Open(role)
+	if e != nil {
+		return Err
+	}
+	defer f.Close()
+	entries, e := f.ReadDir(2)
+	if role == "hooks" && len(entries) == 0 && e == io.EOF {
+		return nil
+	}
+	if role == "home" && len(entries) == 1 && entries[0].Name() == ".rpmmacros" && entries[0].Type().IsRegular() && (e == nil || e == io.EOF) {
+		return nil
+	}
+	return Err
 }
 
 func serviceOutput(c *exec.Cmd) ([]byte, error) {
