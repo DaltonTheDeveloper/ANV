@@ -1,0 +1,207 @@
+{
+  "base": "55a24c518c6e44ede4e3731984af4e5cae874604",
+  "source_sha256": "d5ef453a83cf997d50c9a91bbdd0a94ce7097836d8804d1bffa906de5cc3fd0a",
+  "changed_file_only": [
+    "internal/guard/work_changes_native_linux.go"
+  ],
+  "exact_bare_to_fixed_label_substitutions": 49,
+  "labels": [
+    {
+      "line": 238,
+      "label": "reviewed workspace current socket reopen"
+    },
+    {
+      "line": 259,
+      "label": "reviewed workspace current peer proc root"
+    },
+    {
+      "line": 269,
+      "label": "reviewed workspace current peer lifetime"
+    },
+    {
+      "line": 279,
+      "label": "reviewed workspace original daemon FD directory"
+    },
+    {
+      "line": 284,
+      "label": "reviewed workspace original daemon FD enumeration"
+    },
+    {
+      "line": 288,
+      "label": "reviewed workspace listener association context"
+    },
+    {
+      "line": 302,
+      "label": "reviewed workspace original listener FD association"
+    },
+    {
+      "line": 310,
+      "label": "reviewed workspace current engine metadata"
+    },
+    {
+      "line": 314,
+      "label": "reviewed workspace rootful engine policy"
+    },
+    {
+      "line": 319,
+      "label": "reviewed workspace final daemon lifetime"
+    },
+    {
+      "line": 345,
+      "label": "reviewed workspace native proc root"
+    },
+    {
+      "line": 355,
+      "label": "reviewed workspace protected filesystem root"
+    },
+    {
+      "line": 359,
+      "label": "reviewed workspace protected var parent"
+    },
+    {
+      "line": 363,
+      "label": "reviewed workspace protected lib parent"
+    },
+    {
+      "line": 367,
+      "label": "reviewed workspace protected Docker root"
+    },
+    {
+      "line": 371,
+      "label": "reviewed workspace protected volume parent"
+    },
+    {
+      "line": 383,
+      "label": "reviewed workspace original daemon proc root"
+    },
+    {
+      "line": 388,
+      "label": "reviewed workspace original daemon birth"
+    },
+    {
+      "line": 392,
+      "label": "reviewed workspace original daemon executable"
+    },
+    {
+      "line": 398,
+      "label": "reviewed workspace original daemon namespaces"
+    },
+    {
+      "line": 404,
+      "label": "reviewed workspace original daemon pidfd"
+    },
+    {
+      "line": 409,
+      "label": "reviewed workspace original socket open"
+    },
+    {
+      "line": 415,
+      "label": "reviewed workspace original socket metadata"
+    },
+    {
+      "line": 421,
+      "label": "reviewed workspace original socket connection"
+    },
+    {
+      "line": 426,
+      "label": "reviewed workspace original socket peer"
+    },
+    {
+      "line": 431,
+      "label": "reviewed workspace original peer proc root"
+    },
+    {
+      "line": 441,
+      "label": "reviewed workspace original peer lifetime"
+    },
+    {
+      "line": 445,
+      "label": "reviewed workspace original peer pidfd"
+    },
+    {
+      "line": 451,
+      "label": "reviewed workspace original listener table"
+    },
+    {
+      "line": 456,
+      "label": "reviewed workspace original engine metadata"
+    },
+    {
+      "line": 468,
+      "label": "reviewed workspace initial daemon state"
+    },
+    {
+      "line": 478,
+      "label": "reviewed workspace original volume parent"
+    },
+    {
+      "line": 483,
+      "label": "reviewed workspace original tmpfs handle"
+    },
+    {
+      "line": 492,
+      "label": "reviewed workspace original tmpfs metadata"
+    },
+    {
+      "line": 496,
+      "label": "reviewed workspace original host mount ID"
+    },
+    {
+      "line": 500,
+      "label": "reviewed workspace original host proc root"
+    },
+    {
+      "line": 505,
+      "label": "reviewed workspace original host mountinfo"
+    },
+    {
+      "line": 510,
+      "label": "reviewed workspace original init proc root"
+    },
+    {
+      "line": 515,
+      "label": "reviewed workspace original init birth"
+    },
+    {
+      "line": 521,
+      "label": "reviewed workspace original init namespaces"
+    },
+    {
+      "line": 527,
+      "label": "reviewed workspace original init pidfd"
+    },
+    {
+      "line": 533,
+      "label": "reviewed workspace original init cgroup layout"
+    },
+    {
+      "line": 537,
+      "label": "reviewed workspace original cgroup root"
+    },
+    {
+      "line": 542,
+      "label": "reviewed workspace original cgroup descriptor"
+    },
+    {
+      "line": 547,
+      "label": "reviewed workspace original cgroup metadata"
+    },
+    {
+      "line": 551,
+      "label": "reviewed workspace original cgroup mount"
+    },
+    {
+      "line": 555,
+      "label": "reviewed workspace original guest work"
+    },
+    {
+      "line": 561,
+      "label": "reviewed workspace original guest mount"
+    },
+    {
+      "line": 564,
+      "label": "reviewed workspace original guest mountinfo"
+    }
+  ],
+  "control_flow_and_nonreturn_text_identical": true
+}

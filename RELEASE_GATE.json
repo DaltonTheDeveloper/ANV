@@ -262,5 +262,8 @@
     "harness/evidence/126-backend-final.md"
   ],
   "reviewed_text_changes_native_harness": "harness/reviewed_workspace.sh",
-  "reviewed_text_changes_local_evidence": "harness/evidence/126-implementation.md"
+  "reviewed_text_changes_local_evidence": "harness/evidence/126-implementation.md",
+  "reviewed_text_changes_first_native_attempt": "harness/evidence/127-first-reviewed-results.json",
+  "reviewed_text_changes_first_native_attempt_status": "Both native architectures at55a24c5 pass actual root primitive prelude but fail synthetic capability with bare guard refusal before all21 project cases. Exact branch unknown; whole-workflow and failure-time cleanup unqualified. Next49constantdiagnosticlabels preserve all conditions/policies.",
+  "reviewed_text_changes_diagnostic_review": "harness/evidence/127-diagnostic-review.md"
 }

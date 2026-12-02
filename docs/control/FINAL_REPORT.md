@@ -7,6 +7,26 @@ Read harness/COMPLETION_CONTRACT.json and docs/COMPLETION.md. Earlier subset
 readiness below is historical; it does not complete or narrow the new goal.
 No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
+## First hosted result and next diagnostic step
+
+At `55a24c5`, all six native core/build jobs and assembly, both legacy Linux
+Docker PTY jobs, Docker isolation, Linux/macOS unit/scan, contract and both
+backend jobs pass. These are job receipts; a fresh downloaded candidate-byte
+proof has not been assembled. All four publication shards now also pass; their
+earlier running snapshot is preserved. The full-product gate correctly fails.
+
+Both new native reviewed-workspace jobs pass actual root UID65534 present/empty/
+absence/type and owned-handle/pidfd/closed-stdio primitive groups, then fail the
+synthetic capability check with a generic guard refusal. Both reports are false,
+with zero project cases. Exact refusal branch is still unknown; no whole-workflow
+or failure-time cleanup qualification follows. Original ZIP digests/source and
+prelude links are checked and preserved in [127](../../harness/evidence/127-first-hosted.md).
+
+The next change adds49 fixed diagnostic labels to formerly bare native errors.
+Independent diff review confirms every condition, command, deadline, policy,
+success path and cleanup operation is unchanged. Focused race tests pass. Fresh
+hosted diagnostic results remain pending; no guard is weakened to make CI pass.
+
 ## Current product progress
 
 The complete reviewed sandbox text workflow is implemented experimentally:

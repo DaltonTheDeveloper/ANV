@@ -235,7 +235,7 @@ func (s *nativeChangesSession) daemonCurrent(ctx context.Context) error {
 	}
 	fd, e := changeOpen(s.run, "docker.sock", false, true)
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace current socket reopen")
 	}
 	f := os.NewFile(uintptr(fd), "anv-native-socket-current")
 	stamp, e := changesStamp(f)
@@ -256,7 +256,7 @@ func (s *nativeChangesSession) daemonCurrent(ctx context.Context) error {
 	}
 	peer, e := kernelRoot(fmt.Sprintf("/proc/%d", s.peerPID), unix.PROC_SUPER_MAGIC)
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace current peer proc root")
 	}
 	peerBirth, e := kernelBirth(peer, s.peerPID)
 	ce = peer.Close()
@@ -266,7 +266,7 @@ func (s *nativeChangesSession) daemonCurrent(ctx context.Context) error {
 	}
 	peerExe, pe := changesExecutable(s.peerPID, peerName)
 	if e != nil || ce != nil || pe != nil || peerBirth != s.peerBirth || peerExe != s.peerExe || kernelNamespaceMapping(s.peerPID) != nil {
-		return Err
+		return workRefused("reviewed workspace current peer lifetime")
 	}
 	unixTable, e := kernelRead(s.daemon, "net/unix", 1<<20)
 	listener, le := dockerChangesListener(unixTable)
@@ -276,16 +276,16 @@ func (s *nativeChangesSession) daemonCurrent(ctx context.Context) error {
 	if s.listenerFD == "" {
 		directory, e := s.daemon.Open("fd")
 		if e != nil {
-			return Err
+			return workRefused("reviewed workspace original daemon FD directory")
 		}
 		entries, e := directory.ReadDir(8193)
 		ce = directory.Close()
 		if e != nil && e != io.EOF || ce != nil || len(entries) > 8192 {
-			return Err
+			return workRefused("reviewed workspace original daemon FD enumeration")
 		}
 		for _, entry := range entries {
 			if ctx.Err() != nil {
-				return Err
+				return workRefused("reviewed workspace listener association context")
 			}
 			value, e := s.daemon.Readlink("fd/" + entry.Name())
 			// Association is an existential positive, not complete FD-set
@@ -299,7 +299,7 @@ func (s *nativeChangesSession) daemonCurrent(ctx context.Context) error {
 	}
 	value, e := s.daemon.Readlink("fd/" + s.listenerFD)
 	if s.listenerFD == "" || e != nil || value != "socket:["+s.listener+"]" {
-		return Err
+		return workRefused("reviewed workspace original listener FD association")
 	}
 	raw, e := s.output(ctx, "info", "--format={{json .}}")
 	var info struct {
@@ -307,16 +307,16 @@ func (s *nativeChangesSession) daemonCurrent(ctx context.Context) error {
 		SecurityOptions   []string
 	}
 	if e != nil || json.Unmarshal(raw, &info) != nil || info.ID != s.engine || info.DockerRootDir != "/var/lib/docker" {
-		return Err
+		return workRefused("reviewed workspace current engine metadata")
 	}
 	for _, option := range info.SecurityOptions {
 		if strings.Contains(option, "rootless") || strings.Contains(option, "userns") {
-			return Err
+			return workRefused("reviewed workspace rootful engine policy")
 		}
 	}
 	endBirth, e := kernelBirth(s.daemon, s.daemonPID)
 	if e != nil || endBirth != s.daemonBirth || !changesPIDLive(s.daemonPIDFD) || s.prefixes() != nil {
-		return Err
+		return workRefused("reviewed workspace final daemon lifetime")
 	}
 	return nil
 }
@@ -342,7 +342,7 @@ func prepareNativeChanges(ctx context.Context, client runtimeClient) (_ *nativeC
 	}()
 	proc, e := kernelRoot("/proc/self", unix.PROC_SUPER_MAGIC)
 	if e != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace native proc root")
 	}
 	_, e = kernelBirth(proc, os.Getpid())
 	ce := proc.Close()
@@ -352,23 +352,23 @@ func prepareNativeChanges(ctx context.Context, client runtimeClient) (_ *nativeC
 	}
 	s.root, e = s.pin(nil, "/")
 	if e != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace protected filesystem root")
 	}
 	varDir, e := s.pin(s.root, "var")
 	if e != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace protected var parent")
 	}
 	lib, e := s.pin(varDir, "lib")
 	if e != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace protected lib parent")
 	}
 	s.graph, e = s.pin(lib, "docker")
 	if e != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace protected Docker root")
 	}
 	s.volumes, e = s.pin(s.graph, "volumes")
 	if e != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace protected volume parent")
 	}
 	s.run, e = s.pin(s.root, "run")
 	if e != nil || s.prefixes() != nil {
@@ -380,55 +380,55 @@ func prepareNativeChanges(ctx context.Context, client runtimeClient) (_ *nativeC
 	}
 	s.daemon, e = kernelRoot(fmt.Sprintf("/proc/%d", s.daemonPID), unix.PROC_SUPER_MAGIC)
 	if e != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace original daemon proc root")
 	}
 	s.handles.roots = append(s.handles.roots, s.daemon)
 	s.daemonBirth, e = kernelBirth(s.daemon, s.daemonPID)
 	if e != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace original daemon birth")
 	}
 	s.daemonExe, e = changesExecutable(s.daemonPID, "dockerd")
 	if e != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace original daemon executable")
 	}
 	s.daemonNamespaces = map[string]string{}
 	for _, ns := range []string{"pid", "mnt", "net", "user", "cgroup"} {
 		value, e := s.daemon.Readlink("ns/" + ns)
 		if e != nil || value == "" {
-			return nil, Err
+			return nil, workRefused("reviewed workspace original daemon namespaces")
 		}
 		s.daemonNamespaces[ns] = value
 	}
 	fd, e := unix.PidfdOpen(s.daemonPID, 0)
 	if e != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace original daemon pidfd")
 	}
 	s.daemonPIDFD = s.handles.file(fd, "anv-original-dockerd-pidfd")
 	fd, e = changeOpen(s.run, "docker.sock", false, true)
 	if e != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace original socket open")
 	}
 	s.socket = s.handles.file(fd, "anv-original-docker-socket")
 	s.socketStamp, e = changesStamp(s.socket)
 	if e != nil || s.socketStamp.Mode&unix.S_IFMT != unix.S_IFSOCK || s.socketStamp.UID != 0 ||
 		(s.socketStamp.Mode&07777 != 0600 && s.socketStamp.Mode&07777 != 0660) {
-		return nil, Err
+		return nil, workRefused("reviewed workspace original socket metadata")
 	}
 	child, cancel := context.WithTimeout(ctx, 2*time.Second)
 	conn, e := (&net.Dialer{}).DialContext(child, "unix", "/var/run/docker.sock")
 	cancel()
 	if e != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace original socket connection")
 	}
 	cred, e := unixPeerCredentials(conn)
 	ce = conn.Close()
 	if e != nil || ce != nil || cred.Uid != 0 || int(cred.Pid) != s.daemonPID && cred.Pid != 1 {
-		return nil, Err
+		return nil, workRefused("reviewed workspace original socket peer")
 	}
 	s.peerPID = int(cred.Pid)
 	peer, e := kernelRoot(fmt.Sprintf("/proc/%d", s.peerPID), unix.PROC_SUPER_MAGIC)
 	if e != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace original peer proc root")
 	}
 	s.peerBirth, e = kernelBirth(peer, s.peerPID)
 	ce = peer.Close()
@@ -438,22 +438,22 @@ func prepareNativeChanges(ctx context.Context, client runtimeClient) (_ *nativeC
 	}
 	s.peerExe, re = changesExecutable(s.peerPID, name)
 	if e != nil || ce != nil || re != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace original peer lifetime")
 	}
 	fd, e = unix.PidfdOpen(s.peerPID, 0)
 	if e != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace original peer pidfd")
 	}
 	s.socketPIDFD = s.handles.file(fd, "anv-original-socket-creator-pidfd")
 	table, e := kernelRead(s.daemon, "net/unix", 1<<20)
 	s.listener, re = dockerChangesListener(table)
 	if e != nil || re != nil {
-		return nil, Err
+		return nil, workRefused("reviewed workspace original listener table")
 	}
 	raw, e := s.output(ctx, "info", "--format={{json .}}")
 	var info struct{ ID, DockerRootDir string }
 	if e != nil || json.Unmarshal(raw, &info) != nil || info.DockerRootDir != "/var/lib/docker" || len(info.ID) < 16 || len(info.ID) > 128 {
-		return nil, Err
+		return nil, workRefused("reviewed workspace original engine metadata")
 	}
 	s.engine = info.ID
 	if e = s.daemonCurrent(ctx); e != nil {
@@ -465,7 +465,7 @@ func prepareNativeChanges(ctx context.Context, client runtimeClient) (_ *nativeC
 
 func (s *nativeChangesSession) capture(ctx context.Context, cid, volume, mountpoint, transaction, image string) error {
 	if s.captured || s.daemonCurrent(ctx) != nil {
-		return Err
+		return workRefused("reviewed workspace initial daemon state")
 	}
 	raw, e := s.output(ctx, "inspect", cid)
 	pid, pe := dockerChangesPID(raw, cid, transaction, image, volume, mountpoint, true)
@@ -475,12 +475,12 @@ func (s *nativeChangesSession) capture(ctx context.Context, cid, volume, mountpo
 	s.cid, s.volume, s.mountpoint, s.transaction, s.image, s.initPID = cid, volume, mountpoint, transaction, image, pid
 	parent, e := s.pin(s.volumes, volume)
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace original volume parent")
 	}
 	s.volumeParent = parent
 	fd, e := changeOpen(parent, "_data", true, false)
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace original tmpfs handle")
 	}
 	s.data = s.handles.file(fd, "anv-original-workspace-tmpfs")
 	device, e := kernelVolumeDevice(s.data)
@@ -489,79 +489,79 @@ func (s *nativeChangesSession) capture(ctx context.Context, cid, volume, mountpo
 	}
 	s.dataStamp, e = changesStamp(s.data)
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace original tmpfs metadata")
 	}
 	s.hostMount, e = retirementFSMount(s.data, unix.TMPFS_MAGIC)
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace original host mount ID")
 	}
 	self, e := kernelRoot("/proc/self", unix.PROC_SUPER_MAGIC)
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace original host proc root")
 	}
 	initialMount, e := dockerChangesMountMustRead(self, "mountinfo", mountpoint, device, false)
 	ce := self.Close()
 	if e != nil || ce != nil || initialMount.ID != s.hostMount {
-		return Err
+		return workRefused("reviewed workspace original host mountinfo")
 	}
 	s.hostPropagation = initialMount.Propagation
 	s.init, e = kernelRoot(fmt.Sprintf("/proc/%d", pid), unix.PROC_SUPER_MAGIC)
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace original init proc root")
 	}
 	s.handles.roots = append(s.handles.roots, s.init)
 	s.initBirth, e = kernelBirth(s.init, pid)
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace original init birth")
 	}
 	s.initNamespaces = map[string]string{}
 	for _, ns := range []string{"pid", "mnt", "net", "uts", "ipc", "cgroup", "user"} {
 		value, e := s.init.Readlink("ns/" + ns)
 		if e != nil || value == "" {
-			return Err
+			return workRefused("reviewed workspace original init namespaces")
 		}
 		s.initNamespaces[ns] = value
 	}
 	fd, e = unix.PidfdOpen(pid, 0)
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace original init pidfd")
 	}
 	s.initPIDFD = s.handles.file(fd, "anv-original-workspace-init-pidfd")
 	cg, e := kernelRead(s.init, "cgroup", 4096)
 	s.cgroup, pe = dockerChangesCgroup(cg, cid)
 	if e != nil || pe != nil {
-		return Err
+		return workRefused("reviewed workspace original init cgroup layout")
 	}
 	s.group, e = kernelRoot("/sys/fs/cgroup"+s.cgroup, unix.CGROUP2_SUPER_MAGIC)
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace original cgroup root")
 	}
 	s.handles.roots = append(s.handles.roots, s.group)
 	s.groupFile, e = s.group.Open(".")
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace original cgroup descriptor")
 	}
 	s.handles.files = append(s.handles.files, s.groupFile)
 	s.groupStamp, e = changesStamp(s.groupFile)
 	if e != nil || !s.groupStamp.approved(false) {
-		return Err
+		return workRefused("reviewed workspace original cgroup metadata")
 	}
 	s.groupMount, e = retirementFSMount(s.groupFile, unix.CGROUP2_SUPER_MAGIC)
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace original cgroup mount")
 	}
 	guest, e := s.openGuestWork()
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace original guest work")
 	}
 	s.guestData = guest
 	s.handles.files = append(s.handles.files, guest)
 	s.guestMount, e = retirementFSMount(guest, unix.TMPFS_MAGIC)
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace original guest mount")
 	}
 	if _, e = dockerChangesMountMustRead(s.init, "mountinfo", "/work", device, true); e != nil {
-		return Err
+		return workRefused("reviewed workspace original guest mountinfo")
 	}
 	s.captured = true
 	return s.current(ctx, true)
