@@ -13,6 +13,7 @@ import (
 	"go/format"
 	"go/parser"
 	"go/token"
+	"io"
 	"os"
 	"path"
 	"path/filepath"
@@ -80,6 +81,10 @@ func TestPodmanLivePublicationOriginalHandleClosure(t *testing.T) {
 		t.Run(substitute, func(t *testing.T) {
 			g := livePublicationMetadata(t)
 			original := g.owned
+			var probe [1]byte
+			if n, e := original.data.Read(probe[:]); n != 0 || !errors.Is(e, io.EOF) {
+				t.Fatal("original empty-file read positive control", n, e)
+			}
 			foreign, e := os.CreateTemp(t.TempDir(), "foreign-owned-")
 			if e != nil {
 				t.Fatal(e)
@@ -104,8 +109,14 @@ func TestPodmanLivePublicationOriginalHandleClosure(t *testing.T) {
 			if g.publishLive(context.Background(), "exec-create-begin", "") == nil || !g.failed || g.live != nil || !original.closed || !original.session.closed || !original.journal.closed || !original.lifetime.(*liveTestLifetime).closed || !original.parent.(*liveTestParent).closed {
 				t.Fatal("original ownership not closed after local refusal")
 			}
-			if _, e := original.data.Stat(); !errors.Is(e, os.ErrClosed) {
-				t.Fatal("original data handle leaked")
+			// Windows Stat uses statHandle directly and need not map the OS
+			// invalid-handle error to os.ErrClosed. File.Read uses the portable
+			// poll/closed-file path; a failed metadata read alone is not proof.
+			n, readError := original.data.Read(probe[:])
+			_, statError := original.data.Stat()
+			t.Logf("synthetic-owned-file closed_read=%t stat_closed=%t stat_error=%v", errors.Is(readError, os.ErrClosed), errors.Is(statError, os.ErrClosed), statError)
+			if n != 0 || !errors.Is(readError, os.ErrClosed) {
+				t.Fatal("original data handle leaked", n, readError)
 			}
 			g.fail()
 			g.close()

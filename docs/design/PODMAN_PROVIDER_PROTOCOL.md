@@ -81,3 +81,11 @@ only ordinary error-free receipts. They do not claim hardware power-loss/error
 testing, all publication faults, crash/lost-reply coverage or cleanup authority.
 Each uses its own unchanged180s context/210s process cap. Failed or unvalidated
 fixtures retain the exact dedicated profile; no resource adoption by name.
+
+At19da819 those two scoped fixtures and the basic forward trace pass twice on
+actual ARM64; AMD64 still expires at180s with21records/pause pending before
+either fault fixture executes. Evidence101 is partial, not provider qualification.
+The next test-only CPU stack sample uses the same finite context/process limits
+and fixed synthetic test selection. Collection is bounded/no-follow/nonblocking,
+and diagnostic failure cannot suppress pending-profile retention or final reports.
+No profile server, heap sampling or production hook is introduced.

@@ -1,0 +1,63 @@
+{
+  "classification": "INITIAL_NATIVE_TEST_FAILURES_NOT_QUALIFICATION",
+  "source_commit": "19da819401b5a1e9ea0ead627e9fdcbdd716b2fd",
+  "source_tree": "44f4d71d775f14f34e878151e6944b34fef8d6bd",
+  "all_six_native_pass": false,
+  "native_windows_fix_verified": false,
+  "production_code_changed_by_test_correction": false,
+  "diagnosis_scope": "All four actual Windows runs fail only six ownership subcases using Stat/ErrClosed. Go source supports portable Read correction; original generic message does not contain actual Windows Stat error. New native diagnostic/rerun required.",
+  "rows": [
+    {
+      "run_id": 46882459007,
+      "job_id": 143464819789,
+      "architecture": "amd64",
+      "event": "push",
+      "path": "harness/evidence/101-initial-windows-amd64-push-job.log",
+      "sha256": "ee22a8f78b747c2a017b02305d183afcd722ea0d3aca2635440c9e9bfe558964",
+      "decoded_go_test_path": "harness/evidence/101-initial-windows-amd64-push-go-test.json",
+      "decoded_go_test_sha256": "79124670fbb58f399c3985e4dc2e995bb0e467ccbef3f7f5c155b552708ede76",
+      "failed_group": "TestPodmanLivePublicationOriginalHandleClosure",
+      "failed_subcases": 6,
+      "runtime_error_detail_unavailable": true
+    },
+    {
+      "run_id": 46882459007,
+      "job_id": 143464819923,
+      "architecture": "arm64",
+      "event": "push",
+      "path": "harness/evidence/101-initial-windows-arm64-push-job.log",
+      "sha256": "08f4e15880ff580ad62e66b9133ef3f0386ffd41bf4e199cc0b1d44876ad386d",
+      "decoded_go_test_path": "harness/evidence/101-initial-windows-arm64-push-go-test.json",
+      "decoded_go_test_sha256": "2196327ce4c0cfac84eae458e5ef21882fbc19784e7f6dc12e4ce91698f76723",
+      "failed_group": "TestPodmanLivePublicationOriginalHandleClosure",
+      "failed_subcases": 6,
+      "runtime_error_detail_unavailable": true
+    },
+    {
+      "run_id": 46882473642,
+      "job_id": 143464867876,
+      "architecture": "amd64",
+      "event": "pr",
+      "path": "harness/evidence/101-initial-windows-amd64-pr-job.log",
+      "sha256": "6240c2f5eff9c3b6ccf0d7835ffdcc1201e89e7957b76b3fba87c3625a2ccf39",
+      "decoded_go_test_path": "harness/evidence/101-initial-windows-amd64-pr-go-test.json",
+      "decoded_go_test_sha256": "f508d01695bd9d6027db4ce9a9331fd0cbffd659e4387f88f0784d5e297a088d",
+      "failed_group": "TestPodmanLivePublicationOriginalHandleClosure",
+      "failed_subcases": 6,
+      "runtime_error_detail_unavailable": true
+    },
+    {
+      "run_id": 46882473642,
+      "job_id": 143464868602,
+      "architecture": "arm64",
+      "event": "pr",
+      "path": "harness/evidence/101-initial-windows-arm64-pr-job.log",
+      "sha256": "5bb5c6285893d47262f900cd6ab0495829cf3a0b6fd98fb4686afaee7be6437e",
+      "decoded_go_test_path": "harness/evidence/101-initial-windows-arm64-pr-go-test.json",
+      "decoded_go_test_sha256": "2915bda10f63e7193a765cf87e5429a454c7368c3516cae5318ddac0ac0712ef",
+      "failed_group": "TestPodmanLivePublicationOriginalHandleClosure",
+      "failed_subcases": 6,
+      "runtime_error_detail_unavailable": true
+    }
+  ]
+}

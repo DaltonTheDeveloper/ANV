@@ -9,6 +9,26 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
+At19da819, the local publisher passed the actual ARM64 basic probe twice in
+115.77/115.98s, plus both new scoped native refusal probes twice. AMD64 still
+expired at180s with21published records/pause pending; neither fault probe ran
+there. Source-tree/ZIP digests/raw chains/traces were checked and retained in
+101-19da819-backend-partial-results.json. This improves the observed ARM64 timing
+but does not diagnose AMD64 or qualify the provider. Linux/macOS native core and
+Docker/source CI pass twice; all four Windows jobs fail only the new ownership
+test's Stat/os.ErrClosed assertion. The generic leak label is not a native leak
+diagnosis. Go's Windows Stat implementation lacks that error normalization.
+
+The test now first proves the open empty file reads0/EOF, then strictly requires
+0/os.ErrClosed from File.Read after closure. Stat is diagnostic; six original/
+foreign/repeated-cleanup controls remain. Independent test-only review101 passes
+on Linux; native Windows rerun is required. Production code is unchanged. The
+next fixture adds Go CPU stack sampling (no server/heap/auth) to the same
+source-free basic probe under unchanged180/210 bounds, to measure the remaining
+cost before another implementation change. Optional bounded no-follow profile
+collection catches errors and cannot bypass pending retention/final reporting.
+See101 initial failures and review; the sampler supplies no qualification authority.
+
 Forward provider integration remains internal and under qualification. Source46cf61e
 split the previous shared-budget fixture into separate unchanged180s contexts
 (210s driver caps). Both actual Linux ARM64 runs passed the basic24-record,

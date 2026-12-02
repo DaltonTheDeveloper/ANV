@@ -611,11 +611,18 @@ os.close(procfd);os.close(pidfd)
             #180-second context on this additional workflow. Product deadlines
             # and all request/custody/refusal checks stay unchanged.
             forward_pending = True
+            # Go's CPU sampler records stacks/function names, not heap/input
+            # contents. This dedicated source-free synthetic test has no auth.
+            # No profiling server, product instrumentation or timeout change.
+            report['forward_cpu_profile'] = {'classification': 'SYNTHETIC_FIXTURE_CPU_SAMPLES_ONLY',
+                                             'path': 'forward-cpu.pprof', 'qualification_authority': False,
+                                             'deadline_change': False, 'available': False}
             forward_test = call(['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,
                                  'ANV_PODMAN_SERVICE_PROFILE='+str(profile),
                                  'ANV_PODMAN_OPERATIONS_IMAGE=sha256:'+image,
                                  'ANV_PODMAN_OPERATIONS_TRANSACTION='+token,
-                                 profile_test,'-test.run=^TestPodmanJournaledForward$','-test.count=1','-test.v'], timeout=210)
+                                 profile_test,'-test.run=^TestPodmanJournaledForward$','-test.count=1','-test.v',
+                                 '-test.cpuprofile='+str(output/'forward-cpu.pprof')], timeout=210)
             forward_rows = [json.loads(line.split('ANV_PODMAN_FORWARD_PROTOTYPE_OBSERVATION=',1)[1]) for line in forward_test.stdout.decode().splitlines() if line.startswith('ANV_PODMAN_FORWARD_PROTOTYPE_OBSERVATION=')]
             assert len(forward_rows) == 1
             forward = forward_rows[0]
@@ -760,6 +767,26 @@ os.close(procfd);os.close(pidfd)
     except Exception as error:
         report['error'] = str(error)
     finally:
+        if 'forward_cpu_profile' in report:
+            try:
+                profile_output = output / 'forward-cpu.pprof'
+                profile_fd = os.open(profile_output, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+                try:
+                    if not stat.S_ISREG(os.fstat(profile_fd).st_mode):
+                        raise ValueError('profile is not a regular file')
+                    with os.fdopen(profile_fd, 'rb', closefd=False) as profile_stream:
+                        profile_bytes = profile_stream.read(4*1024*1024+1)
+                finally:
+                    # The raw descriptor stays ours even if fdopen refuses.
+                    os.close(profile_fd)
+                if not 0 < len(profile_bytes) <= 4*1024*1024:
+                    raise ValueError('profile byte bound')
+                report['forward_cpu_profile'].update(available=True, size_bytes=len(profile_bytes),
+                                                     sha256=hashlib.sha256(profile_bytes).hexdigest())
+            except (OSError, ValueError) as profile_error:
+                # Optional diagnostics must never prevent pending retention,
+                # existing teardown or publication of the actual failed report.
+                report['forward_cpu_profile']['diagnostic_error_type'] = type(profile_error).__name__
         if forward_pending:
             # Neither a failed producer nor its incomplete trace authorizes
             # reconciling forward resources by name or deleting their profile.

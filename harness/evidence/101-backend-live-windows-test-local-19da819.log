@@ -1,0 +1,168 @@
+go test -race -count=1 -v ./internal/guard -run ^Test(PodmanLivePublication|JournaledPodman)
+=== RUN   TestPodmanLivePublicationFault
+    podman_live_publication_acceptance_test.go:178: actual controlled local publication fault fixture required
+--- SKIP: TestPodmanLivePublicationFault (0.00s)
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/data
+    podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=true stat_error=stat /tmp/TestPodmanLivePublicationOriginalHandleClosuredata3542809691/003/synthetic-data-2142242569: file already closed
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/lifetime
+    podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=true stat_error=stat /tmp/TestPodmanLivePublicationOriginalHandleClosurelifetime2979647873/003/synthetic-data-1565767618: file already closed
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/parent
+    podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=true stat_error=stat /tmp/TestPodmanLivePublicationOriginalHandleClosureparent2658150937/003/synthetic-data-460426544: file already closed
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/session
+    podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=true stat_error=stat /tmp/TestPodmanLivePublicationOriginalHandleClosuresession1345321810/003/synthetic-data-117172022: file already closed
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/journal
+    podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=true stat_error=stat /tmp/TestPodmanLivePublicationOriginalHandleClosurejournal1420035955/003/synthetic-data-4027174999: file already closed
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/seal
+    podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=true stat_error=stat /tmp/TestPodmanLivePublicationOriginalHandleClosureseal846828939/003/synthetic-data-744513561: file already closed
+--- PASS: TestPodmanLivePublicationOriginalHandleClosure (0.34s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/data (0.05s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/lifetime (0.08s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/parent (0.06s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/session (0.04s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/journal (0.06s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/seal (0.05s)
+=== RUN   TestPodmanLivePublicationOriginalAssociation
+=== RUN   TestPodmanLivePublicationOriginalAssociation/reacquired-parent
+=== RUN   TestPodmanLivePublicationOriginalAssociation/foreign-service
+=== RUN   TestPodmanLivePublicationOriginalAssociation/foreign-workspace
+=== RUN   TestPodmanLivePublicationOriginalAssociation/poisoned
+=== RUN   TestPodmanLivePublicationOriginalAssociation/done
+=== RUN   TestPodmanLivePublicationOriginalAssociation/legacy-metadata
+=== RUN   TestPodmanLivePublicationOriginalAssociation/wrong-transaction
+=== RUN   TestPodmanLivePublicationOriginalAssociation/missing-seal
+=== RUN   TestPodmanLivePublicationOriginalAssociation/foreign-journal
+=== RUN   TestPodmanLivePublicationOriginalAssociation/foreign-cid
+=== RUN   TestPodmanLivePublicationOriginalAssociation/changed-parent
+=== RUN   TestPodmanLivePublicationOriginalAssociation/legacy-mode
+=== RUN   TestPodmanLivePublicationOriginalAssociation/reacquired-session
+=== RUN   TestPodmanLivePublicationOriginalAssociation/data-nil
+=== RUN   TestPodmanLivePublicationOriginalAssociation/closed-session
+=== RUN   TestPodmanLivePublicationOriginalAssociation/changed-recorded-parent
+=== RUN   TestPodmanLivePublicationOriginalAssociation/recovered
+=== RUN   TestPodmanLivePublicationOriginalAssociation/wrong-name
+=== RUN   TestPodmanLivePublicationOriginalAssociation/closing
+=== RUN   TestPodmanLivePublicationOriginalAssociation/container-absent
+=== RUN   TestPodmanLivePublicationOriginalAssociation/foreign-init
+=== RUN   TestPodmanLivePublicationOriginalAssociation/changed-recorded-locator
+=== RUN   TestPodmanLivePublicationOriginalAssociation/closed-writer
+=== RUN   TestPodmanLivePublicationOriginalAssociation/wrong-binding
+=== RUN   TestPodmanLivePublicationOriginalAssociation/wrong-mount
+=== RUN   TestPodmanLivePublicationOriginalAssociation/lost-receipt
+=== RUN   TestPodmanLivePublicationOriginalAssociation/missing-parent-record
+=== RUN   TestPodmanLivePublicationOriginalAssociation/changed-locator
+=== RUN   TestPodmanLivePublicationOriginalAssociation/blocked
+=== RUN   TestPodmanLivePublicationOriginalAssociation/wrong-image
+=== RUN   TestPodmanLivePublicationOriginalAssociation/candidate
+=== RUN   TestPodmanLivePublicationOriginalAssociation/volume-absent
+=== RUN   TestPodmanLivePublicationOriginalAssociation/foreign-api
+=== RUN   TestPodmanLivePublicationOriginalAssociation/reacquired-lifetime
+=== RUN   TestPodmanLivePublicationOriginalAssociation/missing-native-record
+=== RUN   TestPodmanLivePublicationOriginalAssociation/wrong-volume
+--- PASS: TestPodmanLivePublicationOriginalAssociation (2.11s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/reacquired-parent (0.05s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/foreign-service (0.04s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/foreign-workspace (0.07s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/poisoned (0.04s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/done (0.05s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/legacy-metadata (0.04s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/wrong-transaction (0.05s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/missing-seal (0.06s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/foreign-journal (0.07s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/foreign-cid (0.06s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/changed-parent (0.11s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/legacy-mode (0.08s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/reacquired-session (0.08s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/data-nil (0.07s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/closed-session (0.07s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/changed-recorded-parent (0.04s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/recovered (0.04s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/wrong-name (0.08s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/closing (0.07s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/container-absent (0.04s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/foreign-init (0.07s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/changed-recorded-locator (0.05s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/closed-writer (0.06s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/wrong-binding (0.07s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/wrong-mount (0.07s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/lost-receipt (0.05s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/missing-parent-record (0.05s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/changed-locator (0.04s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/blocked (0.04s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/wrong-image (0.05s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/candidate (0.05s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/volume-absent (0.08s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/foreign-api (0.08s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/reacquired-lifetime (0.05s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/missing-native-record (0.04s)
+    --- PASS: TestPodmanLivePublicationOriginalAssociation/wrong-volume (0.04s)
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/#00
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/intent
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/provider-gates-begin
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/volume-start
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/volume-ack
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/container-start
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/container-ack
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/start-begin
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/start-ack
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/start-ack-native
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/exec-begin
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/exec-ack
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/container-remove-begin
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/container-absent
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/volume-remove-begin
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/volume-absent
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/done
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/export
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/exec-start-begin-extra
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/no-native-service
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/canceled
+=== RUN   TestPodmanLivePublicationClosedKindsAndFreshBinding/closed
+--- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding (1.32s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/#00 (0.08s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/intent (0.06s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/provider-gates-begin (0.04s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/volume-start (0.06s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/volume-ack (0.05s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/container-start (0.06s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/container-ack (0.05s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/start-begin (0.07s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/start-ack (0.08s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/start-ack-native (0.05s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/exec-begin (0.06s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/exec-ack (0.04s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/container-remove-begin (0.05s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/container-absent (0.05s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/volume-remove-begin (0.07s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/volume-absent (0.07s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/done (0.04s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/export (0.07s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/exec-start-begin-extra (0.09s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/no-native-service (0.09s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/canceled (0.05s)
+    --- PASS: TestPodmanLivePublicationClosedKindsAndFreshBinding/closed (0.04s)
+=== RUN   TestPodmanLivePublicationFullBoundaryPreservation
+--- PASS: TestPodmanLivePublicationFullBoundaryPreservation (0.01s)
+=== RUN   TestJournaledPodmanTracePrefixAndForwarding
+--- PASS: TestJournaledPodmanTracePrefixAndForwarding (0.07s)
+=== RUN   TestJournaledPodmanImmutableModeAndNoLegacyCleanup
+--- PASS: TestJournaledPodmanImmutableModeAndNoLegacyCleanup (0.00s)
+=== RUN   TestJournaledPodmanStrictPreallocationEnvelope
+--- PASS: TestJournaledPodmanStrictPreallocationEnvelope (0.02s)
+=== RUN   TestJournaledPodmanClosedFailedAndCancellationRefusals
+=== RUN   TestJournaledPodmanClosedFailedAndCancellationRefusals/closed
+=== RUN   TestJournaledPodmanClosedFailedAndCancellationRefusals/failed
+=== RUN   TestJournaledPodmanClosedFailedAndCancellationRefusals/canceled
+=== RUN   TestJournaledPodmanClosedFailedAndCancellationRefusals/missing-api
+=== RUN   TestJournaledPodmanClosedFailedAndCancellationRefusals/recovered
+--- PASS: TestJournaledPodmanClosedFailedAndCancellationRefusals (0.06s)
+    --- PASS: TestJournaledPodmanClosedFailedAndCancellationRefusals/closed (0.02s)
+    --- PASS: TestJournaledPodmanClosedFailedAndCancellationRefusals/failed (0.01s)
+    --- PASS: TestJournaledPodmanClosedFailedAndCancellationRefusals/canceled (0.01s)
+    --- PASS: TestJournaledPodmanClosedFailedAndCancellationRefusals/missing-api (0.01s)
+    --- PASS: TestJournaledPodmanClosedFailedAndCancellationRefusals/recovered (0.01s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	4.952s
+
+exit=0
