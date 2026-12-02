@@ -166,8 +166,10 @@ archive omission does not gain absence authority through these manual APIs.
 
 ## Experimental sandbox create/edit/delete
 
-Four separate commands now implement the complete reviewed text loop. Actual
-hosted qualification of this changed source is pending. They initially require
+Four separate commands implement the reviewed text loop. Source94db03a passes
+42actual native Linux AMD64/ARM64 cases with matching packaged candidate bytes;
+this is a bounded component milestone, and prior pre-tool refusals remain
+unexplained. They require
 an explicitly root-run native Linux AMD64/ARM64 operator and rootful Docker at
 the fixed local socket, protected default data root, native procfs/cgroup-v2,
 pidfds/openat2/statx and effective whole-container freezing. No automatic

@@ -7,32 +7,30 @@ Read harness/COMPLETION_CONTRACT.json and docs/COMPLETION.md. Earlier subset
 readiness below is historical; it does not complete or narrow the new goal.
 No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
-## Latest native result and next step
+## Latest verified coding workflow milestone
 
-AMD64 passes all21 actual reviewed-workspace cases twice (9f8101e and8a345f9).
-At8a345f9 ARM64 completes four cases, then refuses before signed-PTY execution
-with empty stdout/no patch and `initial daemon state`. This wrapper still hid the
-inner daemon error; the next four-line diagnostic delta preserves it without
-changing predicates, call order, deadlines, cleanup or retries. The previous9f
-ARM failure after11cases at running custody also remains failed. The precise
-causes and any relationship between them are unknown; unreached checks are
-unqualified. Both architectures pass source-free mechanism/capability controls.
+Source94db03a passes all21 actual reviewed-workspace cases on both native Linux
+architectures (42total): full create/edit/delete/test/manual patches, signed and
+PTY flows, subprocess/writer controls, refusals, cancellation and exact
+original/EOF/terminal/resource checks. The complete11-artifact proof passes:
+six native Windows/macOS/Linux core/manual CLI/build pairs and exact source,
+assembly,16 legacy PTY cases and42 reviewed cases linked to canonical Linux
+candidate bytes, with16 safe fixed-tree patch replays. Independent replay
+reproduces the same proof. Read [phase135](../../harness/evidence/135-native-workflow-milestone.md).
 
-All six native core/build jobs and assembly, ordinary Docker/PTY/unit/scan/backend
-jobs and four publication shards pass at8a345f9. These are job receipts, not a
-fresh complete downloaded candidate-byte proof. Read [phase134](../../harness/evidence/134-workflow-progress.md).
+Overall CI remains red: ordinary Podman AMD64 fails its frozen-alias negative at
+an earlier native process/service identity guard, with unresolved source-free
+cleanup; precise cause is unknown. ARM64 backend and all other ordinary jobs,
+including four publication shards, pass. Full-product completion correctly fails.
+The earlier9f/8a ARM pre-tool failures remain unexplained and preserved; a later
+successful run does not diagnose them or prove long-term reliability.
 
-The reusable artifact checker now optionally requires both native reviewed
-reports linked to the canonical Linux candidate bytes, validates all21 exact
-case/transcript/status facts and safely reapplies all eight positive patches.
-Historical nine-ZIP compatibility and actual AMD64 receipt replay pass; incomplete
-ARM64 and evidence corruptions refuse. Review found substring-marker/footer and
-counter-rewind proof gaps; exact-line/status and monotonic-counter checks fix
-them. A true eleven-artifact/two-architecture proof still requires ARM64 success.
-
-Full product remains BLOCKED/all80 aggregate cells pending; goal ACTIVE. No merge
-or publication. Next checkpoint: expose the exact daemon refusal or complete the
-native cases, then qualify current candidate bytes before broader integration.
+This is an explicit-root, protected-default-rootful native Linux Docker component
+milestone. VM/WSL2/rootless/nondefault-root/Podman, portable trusted injection,
+dependency/network policies, real limited online agents, final packages and review
+remain required unfinished scope. All80 aggregate full-product cells remain
+pending; goal ACTIVE. No merge or publication. Next: diagnose the evidenced
+Podman failure and integrate a whole usable Podman coding/recovery workflow.
 
 ## Historical first hosted result (superseded above)
 
@@ -54,7 +52,7 @@ Independent diff review confirms every condition, command, deadline, policy,
 success path and cleanup operation is unchanged. Focused race tests pass. Fresh
 hosted diagnostic results remain pending; no guard is weakened to make CI pass.
 
-## Current product progress
+## Phase126 implementation context (historical)
 
 The complete reviewed sandbox text workflow is implemented experimentally:
 `work-changes`, `work-changes-pty` and both signed `project-` forms, plus a

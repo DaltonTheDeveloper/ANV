@@ -1,0 +1,144 @@
+{
+  "source_commit": "94db03a98f1a2e7ad3f24ce4a39d74ef4136be2f",
+  "snapshot": "/workspace/scratch/anv-security-135-eleven-cdk9s442",
+  "verifier_source_sha256": {
+    "harness/verify_workspace_candidate.py": "e19efaec514f26575100a70535d02d727b1c399d9afc38064a6a8c4590923125",
+    "harness/reviewed_candidate.py": "28d113b70dde9e2ad0aa56010a1aa4b3125a40942b088fcd33f5ca3763be9d4b"
+  },
+  "index_sha256": "f8320a41134e52d0368aa6a5c4a2edbc2fb5a81960381ad5ed79aedd0ae5419c",
+  "parent_proof_sha256": "25de065d1461a613563ad6ac31a96f18093877eb5115f2bff3934318c3ab85c8",
+  "artifacts": [
+    {
+      "id": 15668605777,
+      "name": "native-core-windows-arm64",
+      "run_id": 46996749717,
+      "digest": "sha256:6b4247d8adc7b28734092bd06d7ad50d6a235d49acdd99244e13d481e2bc808d"
+    },
+    {
+      "id": 15668456946,
+      "name": "native-core-darwin-amd64",
+      "run_id": 46996749717,
+      "digest": "sha256:03af658d8a8b387e3f5b1956fd24e428ce31d3df321e8e0f14893e53eb66ab4f"
+    },
+    {
+      "id": 15668165465,
+      "name": "native-core-linux-arm64",
+      "run_id": 46996749717,
+      "digest": "sha256:055d5f9c418d00aede6d2508ed0337d8c9437546e010391c158d799b42dc406d"
+    },
+    {
+      "id": 15667706037,
+      "name": "native-core-linux-amd64",
+      "run_id": 46996749717,
+      "digest": "sha256:50f259f03a3e2f042687d4c978d96f4c49b302c2c64dfc555713281b620e2837"
+    },
+    {
+      "id": 15666014745,
+      "name": "anv-six-native-development-candidate",
+      "run_id": 46996749717,
+      "digest": "sha256:757bf43a870dc13f141ee5f8ce22577b77cc505db624dc7f4b6b40e7cd47510b"
+    },
+    {
+      "id": 15665779362,
+      "name": "native-core-windows-amd64",
+      "run_id": 46996749717,
+      "digest": "sha256:d8d9033343e6a04c78d4d5f0533bac0baf6eb689235000bdd02a2f5b3d798dda"
+    },
+    {
+      "id": 15665349774,
+      "name": "native-core-darwin-arm64",
+      "run_id": 46996749717,
+      "digest": "sha256:9d5725a7bf493ea63acd054baab3de4eff228742a899a4a8b7f5e4a3984edb48"
+    },
+    {
+      "id": 15668416341,
+      "name": "pty-workspace-amd64",
+      "run_id": 46996749161,
+      "digest": "sha256:1684e9b17e1d6431860ea920ace1b3731c2360c4d0c774972aa140a98883c913"
+    },
+    {
+      "id": 15666633850,
+      "name": "pty-workspace-arm64",
+      "run_id": 46996749161,
+      "digest": "sha256:8629bec522b517883ed6bc03a1b5a0db7697d5bf9bd2a9b6e083f47af69a20a3"
+    },
+    {
+      "id": 15667901187,
+      "name": "reviewed-workspace-amd64",
+      "run_id": 46996749138,
+      "digest": "sha256:b45a922d6eb6559cc95f325cff3cf7a4b14215e3687f88caa048cf0bd013a71e"
+    },
+    {
+      "id": 15666164168,
+      "name": "reviewed-workspace-arm64",
+      "run_id": 46996749138,
+      "digest": "sha256:ac85381fb21629c21213067ad0d8cd544365066db261e6d9bb11d79fc8933093"
+    }
+  ],
+  "independent_proof_sha256": "25de065d1461a613563ad6ac31a96f18093877eb5115f2bff3934318c3ab85c8",
+  "parent_proof_bytes_identical": true,
+  "control_results": [
+    {
+      "control": "wrong-reviewed-run",
+      "refused": true,
+      "assertion": "assert {item['name']: item['run_id'] for item in items} == expected",
+      "message": "",
+      "repaired_zip_digest": false
+    },
+    {
+      "control": "missing-reviewed-role",
+      "refused": true,
+      "assertion": "assert len(items) == len(expected) and len({item['id'] for item in items}) == len(expected)",
+      "message": "",
+      "repaired_zip_digest": false
+    },
+    {
+      "control": "reviewed-source-mismatch",
+      "refused": true,
+      "assertion": "assert report['source_commit'] == source",
+      "message": "",
+      "repaired_zip_digest": true
+    },
+    {
+      "control": "reviewed-candidate-mismatch",
+      "refused": true,
+      "assertion": "assert report['binary_sha256'] == binary_digest",
+      "message": "",
+      "repaired_zip_digest": true
+    },
+    {
+      "control": "negative-empty-patch",
+      "refused": true,
+      "assertion": "assert set(archive.namelist()) == expected, 'reviewed artifact member set differs'",
+      "message": "reviewed artifact member set differs",
+      "repaired_zip_digest": true
+    },
+    {
+      "control": "preserved-actual-incomplete-arm64",
+      "refused": true,
+      "assertion": "assert set(archive.namelist()) == expected, 'reviewed artifact member set differs'",
+      "message": "reviewed artifact member set differs",
+      "repaired_zip_digest": true
+    },
+    {
+      "control": "assembly-candidate-byte-changed-checksums-repaired",
+      "refused": true,
+      "assertion": "assert linked['candidate_sha256'] == report['candidate_sha256'] == sha(candidates[target])",
+      "message": "",
+      "repaired_zip_digest": true
+    }
+  ],
+  "file_sha256": {
+    "parent-index.json": "f8320a41134e52d0368aa6a5c4a2edbc2fb5a81960381ad5ed79aedd0ae5419c",
+    "parent-proof.json": "25de065d1461a613563ad6ac31a96f18093877eb5115f2bff3934318c3ab85c8",
+    "independent-proof.json": "25de065d1461a613563ad6ac31a96f18093877eb5115f2bff3934318c3ab85c8",
+    "independent-replay.log": "e71a447fc7ac5d4609ab1e50eb8cf199de87c4556da0b49e7f1491181c72ea0b",
+    "pipeline_controls.py": "c981d76b1d971f610b753e967d15fb35bd67eadd508f51bf219343769238bc7a",
+    "pipeline-controls.json": "3dc18fb5c931bf4875486d6e56d5fcf981fa9c76ed9834519a72207db4a5dc5a",
+    "pipeline-controls.log": "156ae02d96a9276de8c78067ba72f0f1931c713195a6817ba218a63fb1a56910"
+  },
+  "report_sha256": "35e0481d4977e83e5c027e0deeb4b0415f4890caa03b458a80aca8fc2fdda9bb",
+  "native_execution_by_reviewer": false,
+  "full_product_completion": false,
+  "publication_authorized": false
+}

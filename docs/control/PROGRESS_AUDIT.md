@@ -1,33 +1,31 @@
 # Progress and review brief
 
-Updated 2026-12-02, 23:38 UTC. Prepared for independent ChatGPT/Codex review.
+Updated 2026-12-02, 23:54 UTC. Prepared for independent ChatGPT/Codex review.
 
-## Latest native result and next step
+## Latest verified coding workflow milestone
 
-AMD64 passes all21 actual reviewed-workspace cases twice (9f8101e and8a345f9).
-At8a345f9 ARM64 completes four cases, then refuses before signed-PTY execution
-with empty stdout/no patch and `initial daemon state`. This wrapper still hid the
-inner daemon error; the next four-line diagnostic delta preserves it without
-changing predicates, call order, deadlines, cleanup or retries. The previous9f
-ARM failure after11cases at running custody also remains failed. The precise
-causes and any relationship between them are unknown; unreached checks are
-unqualified. Both architectures pass source-free mechanism/capability controls.
+Source94db03a passes all21 actual reviewed-workspace cases on both native Linux
+architectures (42total): full create/edit/delete/test/manual patches, signed and
+PTY flows, subprocess/writer controls, refusals, cancellation and exact
+original/EOF/terminal/resource checks. The complete11-artifact proof passes:
+six native Windows/macOS/Linux core/manual CLI/build pairs and exact source,
+assembly,16 legacy PTY cases and42 reviewed cases linked to canonical Linux
+candidate bytes, with16 safe fixed-tree patch replays. Independent replay
+reproduces the same proof. Read [phase135](../../harness/evidence/135-native-workflow-milestone.md).
 
-All six native core/build jobs and assembly, ordinary Docker/PTY/unit/scan/backend
-jobs and four publication shards pass at8a345f9. These are job receipts, not a
-fresh complete downloaded candidate-byte proof. Read [phase134](../../harness/evidence/134-workflow-progress.md).
+Overall CI remains red: ordinary Podman AMD64 fails its frozen-alias negative at
+an earlier native process/service identity guard, with unresolved source-free
+cleanup; precise cause is unknown. ARM64 backend and all other ordinary jobs,
+including four publication shards, pass. Full-product completion correctly fails.
+The earlier9f/8a ARM pre-tool failures remain unexplained and preserved; a later
+successful run does not diagnose them or prove long-term reliability.
 
-The reusable artifact checker now optionally requires both native reviewed
-reports linked to the canonical Linux candidate bytes, validates all21 exact
-case/transcript/status facts and safely reapplies all eight positive patches.
-Historical nine-ZIP compatibility and actual AMD64 receipt replay pass; incomplete
-ARM64 and evidence corruptions refuse. Review found substring-marker/footer and
-counter-rewind proof gaps; exact-line/status and monotonic-counter checks fix
-them. A true eleven-artifact/two-architecture proof still requires ARM64 success.
-
-Full product remains BLOCKED/all80 aggregate cells pending; goal ACTIVE. No merge
-or publication. Next checkpoint: expose the exact daemon refusal or complete the
-native cases, then qualify current candidate bytes before broader integration.
+This is an explicit-root, protected-default-rootful native Linux Docker component
+milestone. VM/WSL2/rootless/nondefault-root/Podman, portable trusted injection,
+dependency/network policies, real limited online agents, final packages and review
+remain required unfinished scope. All80 aggregate full-product cells remain
+pending; goal ACTIVE. No merge or publication. Next: diagnose the evidenced
+Podman failure and integrate a whole usable Podman coding/recovery workflow.
 
 ## Historical first hosted result (superseded above)
 
@@ -91,13 +89,13 @@ Branch: `feat/anv-v0.1-verification`; [draft PR #2](https://github.com/DaltonThe
 | Area | Implemented and verified scope | Important limit |
 | --- | --- | --- |
 | CLI/vault/migration | Six native Windows/macOS/Linux AMD64/ARM64 core suites; common dotenv, private encrypted storage, retained originals, migration/archive/rotation/recovery and signed projection controls | Full native product gates include additional unfinished behavior; WSL2 and portable trusted-app injection remain incomplete |
-| Manual reviewed text changes | New plan/export and signed forms pass six native CLI/Git/core/build suites, including nested/empty creates/deletes, all-authorized deletion and key/error refusals | Quiescent separate owner copy; original executable modes unverified; new native-root Docker sandbox text flow implemented; actual qualification pending |
+| Manual reviewed text changes | New plan/export and signed forms pass six native CLI/Git/core/build suites, including nested/empty creates/deletes, all-authorized deletion and key/error refusals | Quiescent separate owner copy; original executable modes unverified; native Linux Docker text flow now has42actual candidate-byte cases; broader platform/backend scope remains incomplete |
 | Offline Docker workspace | Selected-source stream edit/test/manual-patch flow; synthetic isolation, signed projection, signals and transaction recovery tests | Native Linux Docker only; existing selected text paths |
 | Interactive Docker workspace | At332e401, all16 dedicated AMD64/ARM64 PTY cases pass: input/resize/interrupt/subprocess, legacy/signed edit/test/patch, actual signed runtime-state use, cancellation/error/EOF/unsafe-output refusal, exact terminal restoration and cleanup | Guest completion stays unverified; actual detach returns an error/no patch; successful portable detach export is unqualified |
-| Native development artifacts | At332e401, six native build pairs, exact source archives/assembly and Linux PTY packaged-byte equality checked | No new all-target independent cross-host claim; final packages remain pending |
+| Native development artifacts | At94db03a, six native build pairs, exact source archives/assembly and Linux PTY/reviewed-workflow candidate-byte equality checked | No new all-target independent cross-host claim; final packages remain pending |
 | Podman | Internal service, custody, protocol, journal-model, finite-exec/archive and scoped publication components have recorded native tests | Public Podman coding workflow/recovery/auth/online admission remains disabled |
 
-Current evidence: [123](../../harness/evidence/123-native-manual-and-pty.md).
+Current component evidence: [135](../../harness/evidence/135-native-workflow-milestone.md).
 Historical evidence: [actual PTY results](../../harness/evidence/117-native-pty-summary.md),
 [artifact proof/replay](../../harness/evidence/118-verification.md),
 [full gate](../../RELEASE_GATE.json), [mandatory contract](../../harness/COMPLETION_CONTRACT.json).
@@ -195,19 +193,16 @@ Concrete improvements to apply:
 
 ## Next implementation and review targets
 
-1. Resolve the exact ARM64 pre-tool daemon refusal using the preserved inner
-   error; keep failed runs46992573771/46994781988 unqualified. AMD64 all21 passes twice.
-   Do not loosen assertions or retry unknown mutations to obtain green CI.
-2. Qualify actual canonical-candidate stream/PTY create/edit/delete/test/manual
-   patch flows on native Linux AMD64+ARM64, with meaningful custody/error/mount/
-   freeze/handle/cleanup negatives. Other platform/VM modes stay disabled until
-   their equivalent real acceptance exists.
-3. Add narrowly scoped diagnostics for the three failed backend attempts without
-   guessing a cause or retrying unknown creates. Keep failed preludes unqualified.
-4. Continue explicit dependencies/network/limited real-agent auth, common Podman
-   Work/recovery, native/VM/WSL2 backends, portable trusted injection, final attack
-   matrices, packages and full-product review. Runner/account choices remain
-   deferred until needed; no real credentials are requested now.
+1. Diagnose the actual94db Podman AMD64 frozen-alias prelude refusal; preserve
+   original failed ZIP/unknown completion and keep the intended negative unqualified.
+2. Join existing Podman transport/custody/journal components into a whole usable
+   coding flow with stream/PTY, reviewed create/edit/delete, exact cleanup/recovery
+   and actual positive/negative tests. Avoid another isolated model-only layer.
+3. Preserve the verified native Linux Docker workflow and reusable11-artifact
+   proof while extending required native/VM/WSL2 paths.
+4. Continue portable trusted injection, dependency/network/limited real-agent
+   sessions, packages and final full-product review. Runner/account decisions
+   remain deferred until needed; no real credentials are requested now.
 
 Please review the authority/error contracts and prioritization, not just green
 job counts. Suggest smaller safe implementation paths or redundant work to remove.
