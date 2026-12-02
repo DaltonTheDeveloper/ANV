@@ -1,0 +1,24 @@
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/data
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/lifetime
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/parent
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/session
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/journal
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/seal
+--- PASS: TestPodmanLivePublicationOriginalHandleClosure (0.31s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/data (0.07s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/lifetime (0.05s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/parent (0.05s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/session (0.05s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/journal (0.05s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/seal (0.05s)
+=== RUN   TestJournaledPodmanTracePrefixAndForwarding
+--- PASS: TestJournaledPodmanTracePrefixAndForwarding (0.07s)
+=== RUN   TestReviewFaultRowsCanonical
+=== RUN   TestReviewFaultRowsCanonical/phase-during-ack
+=== RUN   TestReviewFaultRowsCanonical/sync-before-exec
+--- PASS: TestReviewFaultRowsCanonical (0.01s)
+    --- PASS: TestReviewFaultRowsCanonical/phase-during-ack (0.00s)
+    --- PASS: TestReviewFaultRowsCanonical/sync-before-exec (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.419s

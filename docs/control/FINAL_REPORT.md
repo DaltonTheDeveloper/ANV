@@ -9,27 +9,44 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
-Forward provider integration is now implemented internally under qualification.
-A fresh explicit protocol marker separates it from retrospective metadata. Each
-volume/container/exec mutation gets its own durable gate; terminal exec ACK waits
-for complete IO, exact terminal inspect and original retained custody. The
-controller retains one original native session and refuses legacy fallback and
-all cleanup/completion. Local model/fault/immutable-mode tests pass; six-native
-execution and actual new request-order/crash/lost-reply/fault fixtures are pending.
-Review093/094 covers early design and metadata only; wiring review and actual
-qualification remain separate. No public Work, recovery or release gate advances.
-See `docs/design/PODMAN_PROVIDER_PROTOCOL.md`. The latest verified component
-source remains5a7e45e below. Goal ACTIVE; all80 full-product cells remain pending.
+Forward provider integration remains internal and under qualification. Source46cf61e
+split the previous shared-budget fixture into separate unchanged180s contexts
+(210s driver caps). Both actual Linux ARM64 runs passed the basic24-record,
+11POST,3-command probe; both AMD64 runs expired at180s. The AMD64 PR run had a
+visible terminal ACK at20records but correctly withheld success after the full
+postcheck/deadline. Prior18-check/14-command lifecycle regressions passed on all
+four. The six native core CI jobs and assemblies passed twice; their artifacts
+are not newly qualified here. Evidence098 preserves source-bound raw results and
+deadline diagnostics. No all-platform/provider or full release gate advances.
 
-Initial source4b7e983 failed all four combined native forward probes at180s,
-after the prior18-check/14-command lifecycle completed. The generic errors do
-not identify the underlying invariant. Review097 finds shared-budget exhaustion
-strongly consistent with the timings; a separate native rerun is required. The
-corrected harness gives old/new fixtures independent unchanged180s/210s test/process
-bounds, requires both reports, and retains the dedicated profile on forward
-failure. Production checks/deadlines are unchanged. Fixture review096 also closes
-three reproduced trace-validation gaps; all nine portable synthetic controls pass.
-The corrected native workflow remains unqualified. See097-initial-failed-native.json.
+The next implementation uses a separate local publisher for exactly eight
+exec/pause/unpause events. It freshly checks complete journal, independent binding
+and original held custody on both sides of unchanged append durability; full
+current/native function bodies and all request/result check order remain pinned.
+No successful-check cache or deadline increase. It removes duplicate resource
+API snapshots during fsync, changing that sampling window; it is no continuous
+policy or action barrier. Actual timing benefit is unverified. Early reviews099
+and bounded implementation reviews100 preserve exact scopes and hashes.
+
+Review100 reproduced an initial cleanup-ownership defect under synthetic handle
+substitution. The fix retains original owned handles independently of live
+eligibility and closes those exact handles once; repeated failure/close cannot
+close foreign replacements. Targeted race tests and full make verify pass locally.
+Two new actual native probes are implemented: local error after real file sync
+before exec, and separate fixture-administrator phase change during pause ACK.
+Their validator has two synthetic positives and30 rejection controls; CI also
+runs prior9 controls. Native success/refusal execution remains pending. Any
+failed/unvalidated probe retains the exact profile, without adoption by name.
+
+No public Podman Work, recovery, deletion or completion is enabled. Full
+crash/lost-reply/late-action/native quiescence must qualify before common Work.
+Read docs/design/PODMAN_PROVIDER_PROTOCOL.md and evidence080 before that work.
+All80 full-product cells remain pending; goal ACTIVE, release BLOCKED. Full
+VM/WSL2, portable trusted-app injection, PTY/full text/dependencies/network,
+limited real online agents, installers/packages and final review remain required.
+The owner deferred runner/account decisions until needed; keep implementing
+independent work without requesting credentials. Last fully verified component
+and12-ZIP proof remains5a7e45e (091-092), separately from this new controller.
 
 At verified source `5a7e45e`, internal exact API Present/Absent/Unknown snapshots
 pass six native core suites twice, including all five new protocol/state groups

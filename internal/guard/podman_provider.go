@@ -16,6 +16,8 @@ type journaledPodman struct {
 	j        *v2Journal
 	binding  v2Binding
 	session  *kernelSession
+	live     *podmanLivePublication
+	owned    *podmanLivePublication // original ownership, retained after live refusal
 	failed   bool
 	closed   bool
 }
@@ -48,15 +50,11 @@ func newJournaledPodman(ctx context.Context, a *podmanAPI, image, transaction, d
 // No legacy lifecycle cleanup is reachable here, including after known ACKs.
 func (g *journaledPodman) fail() error {
 	g.failed = true
+	g.live = nil
 	if g.cancel != nil {
 		g.cancel()
 	}
-	if g.session != nil {
-		g.session.close()
-	}
-	if g.j != nil {
-		g.j.close()
-	}
+	g.closeLocal()
 	return Err
 }
 
@@ -74,10 +72,8 @@ func (g *journaledPodman) close() {
 		return
 	}
 	g.closed = true
-	if g.session != nil {
-		g.session.close()
-	}
-	g.j.close()
+	g.live = nil
+	g.closeLocal()
 }
 
 func (g *journaledPodman) context(ctx context.Context) (context.Context, func()) {
@@ -222,9 +218,15 @@ func (g *journaledPodman) transition(ctx context.Context, op podmanOp) error {
 			return g.fail()
 		}
 		parent := session.parent.identity()
+		copy, e := v2RetirementCopy(&locator, g.binding, g.w.cid)
+		if e != nil {
+			return g.fail()
+		}
+		live := &podmanLivePublication{journal: g.j, api: g.w.api, session: session, data: session.data, lifetime: session.lifetime, parent: session.parent, identity: parent, locator: *copy}
 		if g.j.appendNativeStart(&parent, &locator) != nil || g.native(ctx, false) != nil {
 			return g.fail()
 		}
+		g.owned, g.live = live, live
 		return nil
 	case podmanContainerPause, podmanContainerUnpause:
 		paused := op == podmanContainerPause
@@ -232,13 +234,13 @@ func (g *journaledPodman) transition(ctx context.Context, op podmanOp) error {
 		if !paused {
 			begin, ack = "unpause-begin", "unpause-ack"
 		}
-		if g.native(ctx, !paused) != nil || g.publish(ctx, begin, "") != nil || g.native(ctx, !paused) != nil {
+		if g.native(ctx, !paused) != nil || g.publishLive(ctx, begin, "") != nil || g.native(ctx, !paused) != nil {
 			return g.fail()
 		}
 		if g.w.transitionPrepared(ctx, op) != nil || g.native(ctx, paused) != nil {
 			return g.fail()
 		}
-		if g.publish(ctx, ack, "") != nil || g.native(ctx, paused) != nil {
+		if g.publishLive(ctx, ack, "") != nil || g.native(ctx, paused) != nil {
 			return g.fail()
 		}
 		return nil
@@ -260,7 +262,7 @@ func (g *journaledPodman) execFinite(ctx context.Context, argv []string, input [
 	}
 	hooks := &podmanExecGates{
 		create: func() error {
-			if g.publish(ctx, "exec-create-begin", "") != nil || g.native(ctx, false) != nil {
+			if g.publishLive(ctx, "exec-create-begin", "") != nil || g.native(ctx, false) != nil {
 				return g.fail()
 			}
 			return nil
@@ -269,13 +271,13 @@ func (g *journaledPodman) execFinite(ctx context.Context, argv []string, input [
 			if g.native(ctx, false) != nil {
 				return g.fail()
 			}
-			return g.publish(ctx, "exec-create-ack", id)
+			return g.publishLive(ctx, "exec-create-ack", id)
 		},
 		start: func(id string) error {
 			if id != g.j.state.execution || g.native(ctx, false) != nil {
 				return g.fail()
 			}
-			if g.publish(ctx, "exec-start-begin", "") != nil || g.native(ctx, false) != nil {
+			if g.publishLive(ctx, "exec-start-begin", "") != nil || g.native(ctx, false) != nil {
 				return g.fail()
 			}
 			return nil
@@ -284,7 +286,7 @@ func (g *journaledPodman) execFinite(ctx context.Context, argv []string, input [
 			if id != g.j.state.execution || g.native(ctx, false) != nil {
 				return g.fail()
 			}
-			return g.publish(ctx, "exec-terminal-ack", "")
+			return g.publishLive(ctx, "exec-terminal-ack", "")
 		},
 	}
 	result, e := g.w.execFiniteGated(ctx, argv, input, g.session, hooks)

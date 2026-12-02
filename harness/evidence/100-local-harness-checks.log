@@ -1,0 +1,147 @@
+COMMAND ['python3', 'harness/completion.py']
+Full product incomplete: 80/80 gates remain
+COMMAND ['python3', '-m', 'unittest', 'discover', '-s', 'harness', '-p', 'test_completion.py']
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.900s
+
+OK
+COMMAND ['python3', '-m', 'unittest', 'discover', '-s', 'harness', '-p', 'test_source_archive.py']
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.226s
+
+OK
+COMMAND ['python3', 'harness/evidence/096-validator-regressions.py']
+PASS unchanged synthetic positive; not native evidence
+PASS rejected all-exec-reads-absent
+PASS rejected created-read-absent
+PASS rejected terminal-read-absent
+PASS rejected created-read404
+PASS rejected terminal-read404
+PASS rejected preflight-after-create
+PASS rejected prior-ack-after-next-request
+PASS rejected ack-directory-before-close
+PASS rejected inspect-before-create-reply
+PASS all9 synthetic trace regressions
+COMMAND ['python3', 'harness/evidence/100-publication-validator-regressions.py']
+PASS synthetic positive sync-before-exec; not native evidence
+PASS rejected sync-before-exec/empty-trace
+PASS rejected sync-before-exec/missing-post
+PASS rejected sync-before-exec/bad-status
+PASS rejected sync-before-exec/prefix-hash
+PASS rejected sync-before-exec/early-next-record
+PASS rejected sync-before-exec/missing-directory
+PASS rejected sync-before-exec/missing-preflight
+PASS rejected sync-before-exec/deadline
+PASS rejected sync-before-exec/subsequent-io
+PASS rejected sync-before-exec/result-leak
+PASS rejected sync-before-exec/cleanup-missing
+PASS rejected sync-before-exec/promoted-tail
+PASS rejected sync-before-exec/authority
+PASS rejected sync-before-exec/wrong-phase
+PASS rejected sync-before-exec/wrong-check-name
+PASS synthetic positive phase-during-ack; not native evidence
+PASS rejected phase-during-ack/empty-trace
+PASS rejected phase-during-ack/missing-post
+PASS rejected phase-during-ack/bad-status
+PASS rejected phase-during-ack/prefix-hash
+PASS rejected phase-during-ack/early-next-record
+PASS rejected phase-during-ack/missing-directory
+PASS rejected phase-during-ack/missing-preflight
+PASS rejected phase-during-ack/deadline
+PASS rejected phase-during-ack/subsequent-io
+PASS rejected phase-during-ack/result-leak
+PASS rejected phase-during-ack/cleanup-missing
+PASS rejected phase-during-ack/promoted-tail
+PASS rejected phase-during-ack/authority
+PASS rejected phase-during-ack/wrong-phase
+PASS rejected phase-during-ack/wrong-check-name
+PASS both synthetic positives and30 negative controls; no native acceptance
+EXPECTED INCOMPLETE ['python3', 'harness/completion.py', '--require-complete']
+Full product incomplete: 80/80 gates remain
+native:linux/amd64
+isolation:linux/amd64:docker
+agent:linux/amd64:docker:codex
+agent:linux/amd64:docker:claude
+agent:linux/amd64:docker:generic
+isolation:linux/amd64:podman
+agent:linux/amd64:podman:codex
+agent:linux/amd64:podman:claude
+agent:linux/amd64:podman:generic
+native:linux/arm64
+isolation:linux/arm64:docker
+agent:linux/arm64:docker:codex
+agent:linux/arm64:docker:claude
+agent:linux/arm64:docker:generic
+isolation:linux/arm64:podman
+agent:linux/arm64:podman:codex
+agent:linux/arm64:podman:claude
+agent:linux/arm64:podman:generic
+native:darwin/amd64
+isolation:darwin/amd64:docker
+agent:darwin/amd64:docker:codex
+agent:darwin/amd64:docker:claude
+agent:darwin/amd64:docker:generic
+isolation:darwin/amd64:podman
+agent:darwin/amd64:podman:codex
+agent:darwin/amd64:podman:claude
+agent:darwin/amd64:podman:generic
+native:darwin/arm64
+isolation:darwin/arm64:docker
+agent:darwin/arm64:docker:codex
+agent:darwin/arm64:docker:claude
+agent:darwin/arm64:docker:generic
+isolation:darwin/arm64:podman
+agent:darwin/arm64:podman:codex
+agent:darwin/arm64:podman:claude
+agent:darwin/arm64:podman:generic
+native:windows/amd64
+isolation:windows/amd64:docker
+agent:windows/amd64:docker:codex
+agent:windows/amd64:docker:claude
+agent:windows/amd64:docker:generic
+isolation:windows/amd64:podman
+agent:windows/amd64:podman:codex
+agent:windows/amd64:podman:claude
+agent:windows/amd64:podman:generic
+native:windows/arm64
+isolation:windows/arm64:docker
+agent:windows/arm64:docker:codex
+agent:windows/arm64:docker:claude
+agent:windows/arm64:docker:generic
+isolation:windows/arm64:podman
+agent:windows/arm64:podman:codex
+agent:windows/arm64:podman:claude
+agent:windows/arm64:podman:generic
+native:wsl2/amd64
+isolation:wsl2/amd64:docker
+agent:wsl2/amd64:docker:codex
+agent:wsl2/amd64:docker:claude
+agent:wsl2/amd64:docker:generic
+isolation:wsl2/amd64:podman
+agent:wsl2/amd64:podman:codex
+agent:wsl2/amd64:podman:claude
+agent:wsl2/amd64:podman:generic
+native:wsl2/arm64
+isolation:wsl2/arm64:docker
+agent:wsl2/arm64:docker:codex
+agent:wsl2/arm64:docker:claude
+agent:wsl2/arm64:docker:generic
+isolation:wsl2/arm64:podman
+agent:wsl2/arm64:podman:codex
+agent:wsl2/arm64:podman:claude
+agent:wsl2/arm64:podman:generic
+artifact:linux/amd64
+artifact:linux/arm64
+artifact:darwin/amd64
+artifact:darwin/arm64
+artifact:windows/amd64
+artifact:windows/arm64
+review:final
+docs:product
+PASS full gate refuses incomplete80cells
+EXPECTED OPTIMIZATION REFUSAL ['python3', '-O', 'harness/evidence/100-publication-validator-regressions.py']
+PASS refused optimized Python
+EXPECTED OPTIMIZATION REFUSAL ['python3', '-O', 'harness/podman_discovery.py']
+PASS refused optimized Python

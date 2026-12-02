@@ -112,7 +112,11 @@ def main():
                  'TestJournaledPodmanImmutableModeAndNoLegacyCleanup',
                  'TestJournaledPodmanClosedFailedAndCancellationRefusals',
                  'TestJournaledPodmanStrictPreallocationEnvelope',
-                 'TestJournaledPodmanTracePrefixAndForwarding']:
+                 'TestJournaledPodmanTracePrefixAndForwarding',
+                 'TestPodmanLivePublicationOriginalAssociation',
+                 'TestPodmanLivePublicationOriginalHandleClosure',
+                 'TestPodmanLivePublicationClosedKindsAndFreshBinding',
+                 'TestPodmanLivePublicationFullBoundaryPreservation']:
         assert '--- PASS: '+test+' (' in native_tests, 'API observation control did not execute: '+test
     assert 'differential_created_cases=3355' in native_tests, 'pinned old/new create acceptance corpus did not execute'
     print('Native API observation models executed=true; actual native response schemas/admission remain separate')

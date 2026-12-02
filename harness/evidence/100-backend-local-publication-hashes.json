@@ -1,0 +1,59 @@
+{
+  "initial_head": "46cf61e2b6ac4a78dfba9d61b929959e232ec65f",
+  "snapshot": "/workspace/scratch/anv-live-publication-review-9n0gnplu",
+  "initial_files": {
+    "internal/guard/podman_live_publication.go": "50a2db9a628325e60ca6eff3432843ca892fbd33fae6c360dcf3bd9334e98d08",
+    "internal/guard/podman_live_publication_test.go": "fc7cbe2370c606dc208c27260765dc935203bb05831e3c398d9262131aca7f96",
+    "internal/guard/podman_provider.go": "b6a38e4bd90b5b44193e79a3ed2637a66ad128b73681538ba8b0b68cdf32e7d8"
+  },
+  "initial_reviewed_files": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e",
+    "internal/guard/podman_live_publication.go": "50a2db9a628325e60ca6eff3432843ca892fbd33fae6c360dcf3bd9334e98d08",
+    "internal/guard/podman_live_publication_test.go": "fc7cbe2370c606dc208c27260765dc935203bb05831e3c398d9262131aca7f96",
+    "internal/guard/podman_provider.go": "b6a38e4bd90b5b44193e79a3ed2637a66ad128b73681538ba8b0b68cdf32e7d8",
+    "internal/guard/kernel_session.go": "72f20efc3620cce80530d7f8ce4304c2e747c90489e580dfaa0f7018a40cf0a5",
+    "internal/guard/podman_journal_store.go": "7283643565d2df99946708b32f9c681bacedb5a611355ce60ff002676d661d64",
+    "internal/guard/podman_journal_model.go": "bd139f6ba2eb41811df370e340381f6885f4c4dda375b3dc2b48fedc484f96c4",
+    "internal/guard/podman_journal_binding.go": "fa68951d55cd47264038aad4c5fb4b41bb85daaa04777c3f94d4cef1e0ec71fa",
+    "internal/guard/podman_operations.go": "23d201043064a2389cf4012204196c666f3c476f3cf81f5c8cd98156a19465cd",
+    "internal/guard/podman_exec.go": "3d26111edb8a32135b52cf950236fb306f72c298be07db462ff88d3ec4146dd4",
+    "internal/guard/podman_archive.go": "a649cb165d4f95f3423d6013198d0cc8483f8b4075a685de30aa57326fb4ad71"
+  },
+  "evidence": {
+    "anv-live-publication-original-handle-control.go.txt": "907a8787aea05e2c48b81e3a3a050eb88302ef8bd6c892a5c2ac283ded7a54ed",
+    "anv-live-publication-original-handle-control.log": "a26bfd19a2a2124460feb1f7f446e480ce63a1baf9c80a1b1589944422824f69",
+    "anv-live-publication-initial-component-tests.log": "301bc316ff60a760eb3948511d64cdec4af9cec79cd170193e90847c3a1778ab",
+    "anv-live-publication-original-full-functions.json": "5c858a18f5500bb0baeb3df6e223116e3aab36e8ac3595a49a48174ebefa78e2",
+    "anv-backend-live-publication-fixed-handle-control.go.txt": "a3b88aa20055db24387c88a4ce15a671bbb91beaf1fdaf35b514e77ed2e1a794",
+    "anv-backend-live-publication-final-component-tests.log": "69070c6b649935bdaf223ebd98a11c8be57209baf4d16f29087bfd454296f133",
+    "anv-backend-live-publication-final-full-functions.json": "5c858a18f5500bb0baeb3df6e223116e3aab36e8ac3595a49a48174ebefa78e2"
+  },
+  "toolchain": "go version go1.27.4 linux/amd64",
+  "final_snapshot": "/workspace/scratch/anv-backend-live-publication-final-sr4_o57n",
+  "final_observed_head": "46cf61e2b6ac4a78dfba9d61b929959e232ec65f",
+  "final_files": {
+    "internal/guard/podman_live_publication.go": "a759ef8a3157e1e67eac73b3b158f61595896eb0a90e1667796d183701598dec",
+    "internal/guard/podman_live_publication_test.go": "f14e988a7a2e37ec2a5bbe4d96bf75e1da7d5da6e7acbf20c74855a216d581ca",
+    "internal/guard/podman_provider.go": "febc7254b0a8c96e21aa7ae95ede8433edc522b76af87c39d177c8929606ed6b"
+  },
+  "final_reviewed_files": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e",
+    "internal/guard/podman_live_publication.go": "a759ef8a3157e1e67eac73b3b158f61595896eb0a90e1667796d183701598dec",
+    "internal/guard/podman_live_publication_test.go": "f14e988a7a2e37ec2a5bbe4d96bf75e1da7d5da6e7acbf20c74855a216d581ca",
+    "internal/guard/podman_provider.go": "febc7254b0a8c96e21aa7ae95ede8433edc522b76af87c39d177c8929606ed6b",
+    "internal/guard/kernel_session.go": "72f20efc3620cce80530d7f8ce4304c2e747c90489e580dfaa0f7018a40cf0a5",
+    "internal/guard/podman_journal_store.go": "7283643565d2df99946708b32f9c681bacedb5a611355ce60ff002676d661d64",
+    "internal/guard/podman_journal_model.go": "bd139f6ba2eb41811df370e340381f6885f4c4dda375b3dc2b48fedc484f96c4",
+    "internal/guard/podman_journal_binding.go": "fa68951d55cd47264038aad4c5fb4b41bb85daaa04777c3f94d4cef1e0ec71fa",
+    "internal/guard/podman_operations.go": "23d201043064a2389cf4012204196c666f3c476f3cf81f5c8cd98156a19465cd",
+    "internal/guard/podman_exec.go": "3d26111edb8a32135b52cf950236fb306f72c298be07db462ff88d3ec4146dd4",
+    "internal/guard/podman_archive.go": "a649cb165d4f95f3423d6013198d0cc8483f8b4075a685de30aa57326fb4ad71"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-backend-live-publication-implementation-review-46cf61e.md",
+    "sha256": "984c563a013dc454660da29342489d65734a69c295052488b5590fea953c6f21"
+  },
+  "outcome": "Initial owned-handle cleanup finding corrected and independently retested; no additional confirmed main implementation defect; actual native fault/timing qualification pending."
+}

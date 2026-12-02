@@ -155,14 +155,24 @@
   "podman_v2_provider_protocol_model_implemented": true,
   "podman_v2_provider_protocol_model_verified": false,
   "podman_v2_provider_mutation_early_review": "harness/evidence/093-early-provider-mutation-gates-review.md",
-  "podman_v2_provider_protocol_scope": "Under implementation/qualification: explicit fresh provider marker and split exec metadata, legacy byte compatibility,4record reservation, provider cleanup/completion refusal. No actual provider journal integration, action barrier, recovery or Work authority.",
+  "podman_v2_provider_protocol_scope": "Internal explicit fresh provider marker/splitexec metadata and local model tests; legacy bytes/exclusion,4record reservation and provider cleanup/completion refusal preserved. Full actual provider fault/crash/recovery and Work qualification pending.",
   "podman_v2_forward_provider_implemented": true,
   "podman_v2_forward_provider_verified": false,
-  "podman_v2_forward_provider_scope": "Internal forward-only controller underqualification: freshprotocol, separatedallocation/execgates, originalretainedsession, immutablemode/nolegacyfallback, noresult/exportafterfailure. Localmodel/guardtests pass; sixnative/currentactualproducer-order/crash/lostreply/faultfixtures pending. No delete/completion/barrier/recovery/publicWork authority.",
+  "podman_v2_forward_provider_scope": "Internal forward-only controller under qualification, with separate local8event publication and preserved full request/result checks; immutable mode/no legacy fallback and no result/export after failure.46cf ARM64 basic positives only; full corrected native/current6core and fault/crash/lostreply/barrier matrices pending. No deletion/completion/recovery/publicWork authority.",
   "podman_v2_forward_provider_review": "harness/evidence/095-independent-forward-controller-review.md",
   "podman_v2_provider_protocol_model_review": "harness/evidence/094-independent-provider-model-review.md",
   "podman_v2_forward_fixture_review": "harness/evidence/096-independent-fixture-review.md",
   "podman_v2_forward_fixture_review_fix": "harness/evidence/096-fixture-F1-verification.md",
   "podman_v2_forward_initial_failed_evidence": "harness/evidence/097-initial-failed-native.json",
-  "podman_v2_forward_initial_failed_scope": "4b7e983 four actual native combined probes failed at180s; prior18checks/14commands complete, no forwardqualification. Specific invariant unavailable; cumulative shared budget strongly consistent, not diagnosed. Corrected separate bounded probes and monotonic retained-profile failure path require native rerun."
+  "podman_v2_forward_initial_failed_scope": "4b7e983 four actual native combined probes failed at180s; prior18checks/14commands complete, no forwardqualification. Specific invariant unavailable; cumulative shared budget strongly consistent, not diagnosed. Corrected separate bounded probes and monotonic retained-profile failure path require native rerun.",
+  "podman_v2_forward_split_partial_evidence": "harness/evidence/098-split-partial-results.json",
+  "podman_v2_forward_split_partial_scope": "46cf61e actual ARM64 basic forward passes twice; AMD64 unchanged180s deadline refusal twice, including20record visible ACK with withheld result. Prior lifecycle and six-native core CI job status pass twice; not all-platform/provider qualification. Original failures retained.",
+  "podman_live_publication_implemented": true,
+  "podman_live_publication_verified": false,
+  "podman_live_publication_early_reviews": [
+    "harness/evidence/099-security-local-publication-design.md",
+    "harness/evidence/099-backend-local-publication-design.md"
+  ],
+  "podman_live_publication_review": "harness/evidence/100-backend-local-publication-review.md",
+  "podman_live_publication_scope": "Under qualification: exact8local-events, fresh journal/binding/original-held brackets; unchanged full native/current predicates and request/result order; no cache/deadline increase. Original ownership cleanup finding fixed and independently retested. Full make verify and synthetic2positive/30negative parser controls pass; new actual timing/fault probes pending. Reduced duplicate API sampling is not continuous policy or barrier. No publicWork/recovery/cleanup/online/platform admission."
 }

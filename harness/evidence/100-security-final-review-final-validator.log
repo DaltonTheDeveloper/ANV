@@ -1,0 +1,20 @@
+{
+  "sync-before-exec_positive": true,
+  "sync-before-exec_not_injected_rejected": true,
+  "sync-before-exec_deadline_rejected": true,
+  "sync-before-exec_wrong_poison_rejected": true,
+  "sync-before-exec_wrong_binding_rejected": true,
+  "sync-before-exec_missing_begin_durability_rejected": true,
+  "sync-before-exec_wrong_route_rejected": true,
+  "phase-during-ack_positive": true,
+  "phase-during-ack_not_injected_rejected": true,
+  "phase-during-ack_deadline_rejected": true,
+  "phase-during-ack_wrong_poison_rejected": true,
+  "phase-during-ack_wrong_binding_rejected": true,
+  "phase-during-ack_missing_begin_durability_rejected": true,
+  "phase-during-ack_wrong_route_rejected": true,
+  "sync_missing_unpromoted_tail_rejected": true,
+  "phase_still_frozen_rejected": true,
+  "phase_wrong_original_identity_rejected": true,
+  "phase_eight_unrelated_check_names_accepted": false
+}

@@ -145,6 +145,108 @@ def validate_forward_prototype(report, image, original_tx, expected_binding):
     assert len(archives) == 1 and archives[0][2]['prefix']['record_count'] == 22 and responses[archives[0][0]][1]['status'] == 200
 
 
+def validate_local_publication_fault(report, scenario, image, original_tx, expected_binding):
+    """Two scoped native probes; never full fault/barrier/recovery authority."""
+    if not __debug__:
+        raise RuntimeError('Optimized Python cannot verify publication evidence')
+    assert scenario in ['sync-before-exec', 'phase-during-ack']
+    assert set(report) == {'classification','scenario','transaction','container','binding','original_identity','injected','published_records','unpromoted_tail','journal_poisoned','fixture_deadline_exceeded','phase_observation','administrator_unpause','trace','producer_post_count','subsequent_requests','result_withheld','export_withheld','local_handles_closed','immutable_cleanup_refused','administrator_exact_teardown','administrator_scope','full_fault_matrix_qualified','action_barrier','provider_recovery','workspace_admission'}
+    assert report['classification'] == 'SCOPED_NATIVE_LOCAL_PUBLICATION_REFUSAL_ONLY' and report['scenario'] == scenario
+    tx = hashlib.sha256(('ANV-LIVE-PUBLICATION-FAULT-1/'+scenario+'/'+original_tx).encode()).hexdigest()[:32]
+    cid, volume = report['container'], 'anv-work-'+tx
+    assert report['transaction'] == tx != original_tx and re.fullmatch('[0-9a-f]{64}', cid)
+    assert report['binding'] == dict(expected_binding, transaction=tx)
+    assert report['binding']['image'] == 'sha256:'+image
+    for key in ['injected','result_withheld','export_withheld','local_handles_closed','immutable_cleanup_refused','administrator_exact_teardown']:
+        assert report[key] is True
+    for key in ['fixture_deadline_exceeded','full_fault_matrix_qualified','action_barrier','provider_recovery','workspace_admission']:
+        assert report[key] is False
+    assert report['subsequent_requests'] == 0
+    assert report['administrator_scope'] == 'separate-fixture-normal-acknowledged-receipts-only'
+    sync = scenario == 'sync-before-exec'
+    assert report['journal_poisoned'] is sync and report['administrator_unpause'] is (not sync)
+    raw = [base64.b64decode(value, validate=True) for value in report['published_records']]
+    assert len(raw) == (8 if sync else 10)
+    if sync:
+        raw.append(base64.b64decode(report['unpromoted_tail'], validate=True))
+        assert report['phase_observation'] == {'identity':{'pid':0,'birth':'','cgroup':''},'frozen':False,'checks':None}
+    else:
+        assert report['unpromoted_tail'] is None
+        observation = report['phase_observation']
+        assert set(observation) == {'identity','frozen','checks'}
+        assert observation['identity'] == report['original_identity'] and observation['frozen'] is False
+        assert set(observation['checks']) == {'native_proc_and_cgroup2','pidfd_and_birth_binding','uid_caps_nnp_seccomp','private_namespaces','loopback_only_network','readonly_root_bounded_tmpfs','effective_resources','effective_freezer_state'}
+        assert all(value is True for value in observation['checks'].values())
+    records = [json.loads(value) for value in raw]
+    kinds = ['intent','provider-gates-begin','volume-start','volume-ack','container-start','container-ack','start-begin','start-ack-native'] + (['exec-create-begin'] if sync else ['pause-begin','pause-ack'])
+    assert [record['kind'] for record in records] == kinds
+    for index, (record,value) in enumerate(zip(records,raw)):
+        assert len(value) <= (20480 if index == 7 else 4096)
+        assert record['domain'] == 'ANV-PODMAN-WORKSPACE-JOURNAL-2' and record['sequence'] == index
+        assert re.fullmatch(r'unix:[0-9]+:[0-9]+',record['file_identity'])
+        assert record['previous_file_identity'] == (records[index-1]['file_identity'] if index else '')
+        assert record['previous_sha256'] == (hashlib.sha256(raw[index-1]).hexdigest() if index else '')
+        assert record['container_id'] == (cid if index == 5 else '') and 'execution_id' not in record
+    assert records[0]['intent']['binding'] == report['binding']
+    locator = records[7]['retirement']
+    assert locator['binding'] == report['binding'] and locator['container_id'] == cid and locator['init'] == report['original_identity']
+    assert report['original_identity']['pid'] > 0 and report['original_identity']['birth']
+    assert report['original_identity']['cgroup'].endswith('/libpod-'+cid)
+    states = [('intent','',''),('intent','',''),('volume-start','',''),('volume-ack','',''),('container-start','',''),('container-ack','',''),('starting','start',''),('running','','')]
+    states += [('running','exec-create','')] if sync else [('running','pause',''),('paused','','')]
+    events, durability, requests, responses = report['trace'], {}, {}, {}
+    assert events and len(events) < 4096
+    assert [e['prefix']['record_count'] for e in events] == sorted(e['prefix']['record_count'] for e in events)
+    for index,event in enumerate(events):
+        prefix = event['prefix']
+        count = prefix['record_count']
+        assert set(prefix) == {'record_count','tail_kind','tail_sha256','phase','pending','execution_id','valid'}
+        assert prefix['valid'] is True and type(count) is int and 2 <= count <= len(raw)
+        assert prefix['tail_kind'] == kinds[count-1] and prefix['tail_sha256'] == hashlib.sha256(raw[count-1]).hexdigest()
+        assert (prefix['phase'],prefix['pending'],prefix['execution_id']) == states[count-1]
+        stage = event['stage']
+        if stage in ['file-sync','file-close','directory-sync']:
+            assert not event.get('connection') and (count,stage) not in durability
+            durability[count,stage] = index
+        else:
+            connection = event['connection']
+            assert type(connection) is int and connection > 0
+            if stage == 'request-write':
+                assert connection not in requests and event['method'] in ['GET','POST']
+                requests[connection] = (index,event)
+            else:
+                assert stage == 'response-header' and connection not in responses
+                responses[connection] = (index,event)
+    assert set(requests) == set(responses) == set(range(1,len(requests)+1))
+    for connection,(index,event) in requests.items():
+        response_index,response = responses[connection]
+        assert response_index > index and response['prefix'] == event['prefix']
+    last = 8 if sync else 10
+    expected_durability = {(count,stage) for count in range(3,last+1) for stage in ['file-sync','file-close','directory-sync']}
+    if sync:
+        expected_durability.add((9,'file-sync'))
+    assert set(durability) == expected_durability
+    for count in range(3,last+1):
+        indexes = [durability[count,stage] for stage in ['file-sync','file-close','directory-sync']]
+        assert indexes == sorted(indexes)
+        if count < len(raw):
+            assert durability[count,'directory-sync'] < durability[count+1,'file-sync']
+    route = '/v4.9.3/libpod/'
+    posts = sorted([(index,event,connection) for connection,(index,event) in requests.items() if event['method'] == 'POST'])
+    resources = ['volumes/create','containers/create','containers/'+cid+'/start'] + ([] if sync else ['containers/'+cid+'/pause'])
+    assert report['producer_post_count'] == len(posts) == len(resources)
+    assert [event['resource'] for _,event,_ in posts] == [route+x for x in resources]
+    for (index,event,connection),count,status in zip(posts,[3,5,7,9],[201,201,204,204]):
+        assert event['prefix']['record_count'] == count and durability[count,'directory-sync'] < index
+        response_index,response = responses[connection]
+        assert response['status'] == status and response_index < durability[count+1,'file-sync']
+    gets = [(index,event,connection) for connection,(index,event) in requests.items() if event['method'] == 'GET']
+    initial = ['images/'+image+'/json','volumes/'+volume+'/exists','containers/anv-'+tx+'/exists?external=false']
+    assert [event['resource'] for _,event,_ in gets] == [route+x for x in initial]
+    assert [responses[connection][1]['status'] for _,_,connection in gets] == [200,404,404]
+    assert all(event['prefix']['record_count'] == 2 and responses[connection][0] < durability[3,'file-sync'] for _,event,connection in gets)
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Optimized Python cannot qualify a backend')
@@ -524,6 +626,29 @@ os.close(procfd);os.close(pidfd)
             report['authenticated_forward_prototype'] = forward
             caps['managed_forward_prototype_basic_order_only'] = True
             forward_pending = False
+            faults = []
+            fault_seconds = {}
+            for scenario in ['sync-before-exec', 'phase-during-ack']:
+                # Unknown/failed fault probes retain their dedicated profile,
+                # just like the basic producer. No adoption by derived name.
+                forward_pending = True
+                fault_test = call(['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,
+                                   'ANV_PODMAN_SERVICE_PROFILE='+str(profile),
+                                   'ANV_PODMAN_OPERATIONS_IMAGE=sha256:'+image,
+                                   'ANV_PODMAN_OPERATIONS_TRANSACTION='+token,
+                                   'ANV_PODMAN_PUBLICATION_FAULT='+scenario,
+                                   profile_test,'-test.run=^TestPodmanLivePublicationFault$','-test.count=1','-test.v'], timeout=210)
+                fault_rows = [json.loads(line.split('ANV_PODMAN_LOCAL_PUBLICATION_OBSERVATION=',1)[1]) for line in fault_test.stdout.decode().splitlines() if line.startswith('ANV_PODMAN_LOCAL_PUBLICATION_OBSERVATION=')]
+                assert len(fault_rows) == 1
+                durations = re.findall(r'(?m)^--- PASS: TestPodmanLivePublicationFault \(([0-9.]+)s\)$', fault_test.stdout.decode())
+                assert len(durations) == 1
+                validate_local_publication_fault(fault_rows[0], scenario, image, token, operation['native_retirement']['locator']['binding'])
+                faults.append(fault_rows[0])
+                fault_seconds[scenario] = float(durations[0])
+                forward_pending = False
+            report['native_local_publication_faults'] = faults
+            report['local_publication_fault_fixture_seconds'] = fault_seconds
+            caps['managed_local_publication_two_refusals_only'] = True
         server_socket = socket.socket()
         server_socket.bind(('127.0.0.1', 0))
         server_socket.listen()
@@ -639,7 +764,7 @@ os.close(procfd);os.close(pidfd)
             # Neither a failed producer nor its incomplete trace authorizes
             # reconciling forward resources by name or deleting their profile.
             cleanup_ok = False
-            report.setdefault('cleanup_errors', []).append('forward prototype unresolved or failed; exact dedicated profile retained, no forward resource adoption/cleanup')
+            report.setdefault('cleanup_errors', []).append('forward/publication probe unresolved or failed; exact dedicated profile retained, no forward resource adoption/cleanup')
         if lifecycle_pending:
             # A timed-out create can commit after an absence probe. Later
             # best-effort administrator cleanup cannot settle that original

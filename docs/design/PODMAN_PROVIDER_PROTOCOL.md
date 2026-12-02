@@ -5,7 +5,10 @@ records to actual operations. The metadata and internal forward controller are u
 controller separates actual allocation/transition/exec submission, retains the
 original live session, and closes local handles on failure. It has no public
 caller and performs no deletion, recovery, completion, Work, source, auth or online
-admission. A basic same-journal native request-order probe is implemented but has not run.
+admission. At46cf61e the separate basic same-journal probe passed twice on actual
+Linux ARM64, but failed twice on AMD64 at the unchanged180s deadline. One failed
+AMD64 run had a visible terminal ACK yet correctly returned failure after the
+deadline. This is partial evidence098, never all-platform/provider qualification.
 The full crash/lost-reply/fault matrix remains unimplemented. Complete release stays BLOCKED.
 
 Fresh intent may be followed exactly once at sequence1 by provider-gates-begin.
@@ -42,3 +45,39 @@ Any synthetic administrator teardown is separately labelled and cannot settle
 unknown producer outcomes. Full provider trace/crash/lost-reply/late-exec/storage
 fault tests on actual native Linux amd64+arm64 remain required before qualification.
 Six native metadata tests do not replace these service results.
+
+## Local publication under qualification
+
+Early reviews099 allow only eight exec/pause/unpause events to use a separate
+local durability path after successful native start. Allocation/native-start
+publication, full current/native function bodies and the full request/result
+validation call order remain unchanged. The local path checks the complete fresh
+journal, independently recomputed binding and original held session on both sides
+of unchanged append durability. It keeps no successful validation cache and adds
+no deadline. Its process-local association binds the original writer/API/session,
+data/lifetime/Parent handles, original locator/identity and acknowledged CID.
+Recovered or legacy metadata cannot construct it. Export retains its full checks.
+
+This reduces duplicate API policy snapshots around local fsync; it does not
+preserve identical refusal sampling for a change visible only during those
+removed duplicate snapshots. Full before-request and post-ACK result checks stay
+mandatory. Local publication supplies durability, not current API authority,
+continuous policy, action retirement or an atomic barrier. The AMD64 timing cause
+is not measured; success under the original budgets still needs a native rerun.
+
+Separate ownership remains after local eligibility is lost. Review100 reproduced
+a substitution-cleanup defect in the first implementation: the original file
+could remain open while a substituted file was closed. Corrected closeLocal
+releases the exact captured handles and original journal, restores original
+closed owner fields, and refuses repeated fallback cleanup. Synthetic substitution
+tests are defensive internal ownership controls, not proof against a hostile host
+or arbitrary memory writes. Full session.held behavior is unchanged.
+
+Two new bounded native fixtures await execution: an injected local error after a
+real file sync before exec-create, and an explicit fixture-administrator unpause
+during pause-ACK directory publication. They require no usable result/export or
+further producer IO, exact prefixes and separate administrator teardown using
+only ordinary error-free receipts. They do not claim hardware power-loss/error
+testing, all publication faults, crash/lost-reply coverage or cleanup authority.
+Each uses its own unchanged180s context/210s process cap. Failed or unvalidated
+fixtures retain the exact dedicated profile; no resource adoption by name.
