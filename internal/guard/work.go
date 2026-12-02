@@ -83,6 +83,10 @@ func WorkPTYWithState(ctx context.Context, stateDir, id string, files map[string
 }
 
 func workWithState(ctx context.Context, stateDir, id string, files map[string][]byte, argv []string, in io.Reader, out, stderr io.Writer, pty bool) (result WorkResult, err error) {
+	return workWithOptions(ctx, stateDir, id, files, nil, argv, in, out, stderr, pty)
+}
+
+func workWithOptions(ctx context.Context, stateDir, id string, files map[string][]byte, candidates []string, argv []string, in io.Reader, out, stderr io.Writer, pty bool) (result WorkResult, err error) {
 	if runtime.GOOS != "linux" || len(files) == 0 || len(files) > 128 || len(argv) == 0 || len(argv) > 128 || !strings.HasPrefix(argv[0], "/") {
 		return result, Err
 	}
@@ -124,6 +128,28 @@ func workWithState(ctx context.Context, stateDir, id string, files map[string][]
 	}
 	defer os.RemoveAll(config)
 	client := newDockerClient(config)
+	var native *nativeChangesSession
+	closeNative := func() {
+		if native != nil && native.close() != nil {
+			err = workRefused("reviewed workspace native handle close")
+			result = WorkResult{}
+		}
+	}
+	if candidates != nil {
+		if !validChangeCandidates(files, candidates) {
+			return result, workRefused("reviewed workspace candidates")
+		}
+		native, e = prepareNativeChanges(ctx, client)
+		if e != nil {
+			return result, e
+		}
+		defer closeNative()
+		defer func() {
+			if err != nil {
+				result = WorkResult{}
+			}
+		}()
+	}
 	if client.validate(ctx, id, "") != nil {
 		return result, workRefused("workspace image policy")
 	}
@@ -160,6 +186,7 @@ func workWithState(ctx context.Context, stateDir, id string, files map[string][]
 	// This is a newly-created, bounded memory volume, never a host source bind.
 	// Cleanup runs after container cleanup, and only for our exact labelled volume.
 	defer func() {
+		closeNative()
 		cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
 		if _, e := client.volume(cleanup, volume, transaction); e != nil {
@@ -189,6 +216,7 @@ func workWithState(ctx context.Context, stateDir, id string, files map[string][]
 	index := len(args) - 2
 	args = append(append(append([]string(nil), args[:index]...), "--name="+name, "--label=org.anv.run="+transaction), args[index:]...)
 	defer func() {
+		closeNative()
 		cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
 		ownedID, e := ownedContainer(cleanup, client, name, transaction, cid)
@@ -238,6 +266,11 @@ func workWithState(ctx context.Context, stateDir, id string, files map[string][]
 	if client.command(ctx, "pause", cid).Run() != nil {
 		return result, workRefused("workspace requires container freeze support")
 	}
+	if native != nil {
+		if e := native.capture(ctx, cid, volume, mountpoint, transaction, id); e != nil {
+			return WorkResult{}, e
+		}
+	}
 	if client.command(ctx, "unpause", cid).Run() != nil {
 		return result, workRefused("workspace unfreeze")
 	}
@@ -248,6 +281,9 @@ func workWithState(ctx context.Context, stateDir, id string, files map[string][]
 	copyIn.Stdin = bytes.NewReader(payload)
 	if copyIn.Run() != nil {
 		return result, workRefused("workspace input copy")
+	}
+	if native != nil && native.current(ctx, false) != nil {
+		return WorkResult{}, workRefused("reviewed workspace running custody")
 	}
 	execArgs := []string{"exec", "--interactive", "--user=65534:65534", "--workdir=/work"}
 	if pty {
@@ -297,6 +333,14 @@ func workWithState(ctx context.Context, stateDir, id string, files map[string][]
 	state, e := client.command(ctx, "inspect", "--format={{.State.Paused}}", cid).Output()
 	if e != nil || strings.TrimSpace(string(state)) != "true" {
 		return result, workRefused("workspace freeze verification")
+	}
+	if native != nil {
+		result.Files, e = native.collect(ctx, candidates)
+		if e != nil {
+			return WorkResult{}, e
+		}
+		closeNative()
+		return result, err
 	}
 	result.Files = make(map[string][]byte, len(files))
 	names := make([]string, 0, len(files))

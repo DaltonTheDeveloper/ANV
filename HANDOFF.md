@@ -9,37 +9,40 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
-The manual reviewed create/edit/delete workflow now passes actual native
-Windows/macOS/Linux AMD64+ARM64 suites, compiled signed-command fixtures, two
-clean builds per target and assembly at `332e401`. Both actual Linux Docker PTY
-suites pass16 cases, and their tested bytes equal packaged native candidates.
-Nine downloaded ZIPs, exact source/build/report relationships and standalone
-offline replay pass [123](harness/evidence/123-native-manual-and-pty.md).
+The complete reviewed sandbox text workflow is implemented experimentally:
+`work-changes`, `work-changes-pty` and both signed `project-` forms, plus a
+synthetic `backend-check-changes`. Original supervisor-held tmpfs custody and
+bounded native candidate reads distinguish absence from sockets/IO errors;
+freeze/identity/close/cleanup and owner-plan checks withhold unsafe patches.
+No project key, agent host mount/socket, proxy, online policy or host patch apply
+was added. This first path requires an explicitly root-run native Linux
+AMD64/ARM64 operator and protected default rootful Docker. Other required
+platform/backend paths remain unfinished and refuse.
 
-The initial generic temporary-directory key fixture failed under hosted privacy
-rules; the public `vault-init` repair is verified on all six native targets.
-Original failures and the independent correction remain in121. The new reusable
-offline checker also has independent semantic-corruption review; its two proof
-gaps were fixed and original controls preserved. No downloaded binary is run.
+Local Go1.27.4 race/vet/build passes, including20 closed CLI authority/status
+cases;23 Python proof/archive/contract tests pass. Read-only early and final
+review126 preserves original findings and corrected controls. Five harness groups
+include actual complete pipe/PTY transcripts and failed publication write/sync/
+close tests. UID1000 local execution cannot qualify root Docker/UID65534 positives.
+The new two-architecture hosted workflow is runnable, with21 real synthetic cases,
+canonical candidate builds, actual Go create/edit/delete/tests, separate Git apply,
+root primitive controls, paired FD exposure controls, live writer freeze/resume,
+original retention and exact resource/terminal restoration. **Actual new hosted
+results are pending; implemented is not verified.** Read [126](harness/evidence/126-implementation.md).
 
-Overall CI is still red: three separate Podman attempts failed at allocation or
-preparation, before their intended fault coverage. Exact causes remain unknown;
-see [bounded diagnosis](harness/evidence/123-backend-ci-failures.md). Push Docker,
-unit/contract and all four publication shards pass; that does not erase failed
-PR/backend attempts or complete a broader backend gate.
+Historical332e401 manual six-native and16 candidate-byte PTY results remain
+[123](harness/evidence/123-native-manual-and-pty.md). Current common Work/CLI/stage changes require fresh six-native,
+legacy Docker/PTY and new-root-flow qualification; historical verified flags are
+not carried forward. The three prior Podman attempts remain failed, with exact
+causes unresolved in123. No unknown allocation is retried or adopted.
 
-Sandbox create/delete remains unimplemented and disabled. Next implement the
-whole four-command sandbox flow in [the native retained-memory proposal](docs/design/NATIVE_REVIEWED_WORKSPACE.md),
-following early backend122 and security124 review. Direct bounded reads from an
-original supervisor-held tmpfs root avoid TAR omission/HTTP error ambiguity.
-Keep the existing trusted-host boundary, no inherited host handles, whole-cgroup
-freeze, exact identity/error/cleanup checks and manual patch publication.
-
-Goal ACTIVE; release BLOCKED/all80 mandatory cells pending. Native/VM/WSL2/Podman,
-portable trusted injection, explicit dependencies/network, limited real agents,
-packages and final attack/review work remain required. Runner/account choices
-remain deferred until needed. Keep this branch and draft PR #2; no merge,
-publication, external post or force push is authorized.
+Goal ACTIVE; full release BLOCKED/all80 mandatory cells pending. Common Podman
+Work/recovery, native/VM/WSL2 equivalence, portable trusted injection, explicit
+dependencies/network, separately limited real Codex/Claude/generic agents,
+packages and final attack/review gates remain required. Runner/account choices
+are deferred until needed. Keep this branch and draft PR #2; no merge, publication,
+external post or force push is authorized. There is no reliable full-product
+completion date yet; the next checkpoint is actual native acceptance.
 
 ### Last verified component (historical)
 

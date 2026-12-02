@@ -1,10 +1,14 @@
 # Complete reviewed sandbox changes: native retained-memory export proposal
 
-Status: early review, unimplemented and disabled. The manual owner-copy workflow
-already exists. This proposal replaces the new sandbox mode's proposed whole-TAR
+Status: experimental implementation present; actual hosted qualification pending.
+The four distinct commands, native reader, capability check and synthetic
+acceptance driver are implemented following early122/124/125 and bounded126
+review. Local tests do not qualify native root Docker or the full product.
+The manual owner-copy workflow already exists. This design replaces the new sandbox mode's proposed whole-TAR
 export in REVIEWED_TEXT_CHANGES.md; it does not change existing commands or
 complete the full cross-platform contract. Source-pinned backend review122
-examines the transport alternatives. No new product admission follows from it.
+examines the transport alternatives. Experimental commands are callable only on
+the narrowly checked native rootful path; no release qualification follows.
 
 ## Smallest usable flow
 

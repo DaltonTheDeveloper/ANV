@@ -9,20 +9,40 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
-Current manual create/edit/delete is verified on all six actual native targets
-at `332e401`, including compiled signed CLI, build pairs and assembly.16 actual
-Linux Docker PTY cases pass with packaged candidate-byte equality. Nine-ZIP and
-standalone replay plus independent checker controls pass
-[123](../../harness/evidence/123-native-manual-and-pty.md).
+The complete reviewed sandbox text workflow is implemented experimentally:
+`work-changes`, `work-changes-pty` and both signed `project-` forms, plus a
+synthetic `backend-check-changes`. Original supervisor-held tmpfs custody and
+bounded native candidate reads distinguish absence from sockets/IO errors;
+freeze/identity/close/cleanup and owner-plan checks withhold unsafe patches.
+No project key, agent host mount/socket, proxy, online policy or host patch apply
+was added. This first path requires an explicitly root-run native Linux
+AMD64/ARM64 operator and protected default rootful Docker. Other required
+platform/backend paths remain unfinished and refuse.
 
-The original CLI fixture failure/repair remains121. Three other Podman attempts
-remain failures with unknown precise causes; read the
-[diagnosis](../../harness/evidence/123-backend-ci-failures.md). Current backend
-regression qualification is false. Sandbox full changes are still disabled:
-implement the independently reviewed native retained-memory flow next, preserving
-the existing trusted-host boundary. Full native/VM/WSL2/online/Podman/injection/
-package/final-review requirements remain. Goal ACTIVE; all80 full-product cells
-pending; no merge or publication authorized. See [current handoff](../../HANDOFF.md).
+Local Go1.27.4 race/vet/build passes, including20 closed CLI authority/status
+cases;23 Python proof/archive/contract tests pass. Read-only early and final
+review126 preserves original findings and corrected controls. Five harness groups
+include actual complete pipe/PTY transcripts and failed publication write/sync/
+close tests. UID1000 local execution cannot qualify root Docker/UID65534 positives.
+The new two-architecture hosted workflow is runnable, with21 real synthetic cases,
+canonical candidate builds, actual Go create/edit/delete/tests, separate Git apply,
+root primitive controls, paired FD exposure controls, live writer freeze/resume,
+original retention and exact resource/terminal restoration. **Actual new hosted
+results are pending; implemented is not verified.** Read [126](../../harness/evidence/126-implementation.md).
+
+Historical332e401 manual six-native and16 candidate-byte PTY results remain
+[123](../../harness/evidence/123-native-manual-and-pty.md). Current common Work/CLI/stage changes require fresh six-native,
+legacy Docker/PTY and new-root-flow qualification; historical verified flags are
+not carried forward. The three prior Podman attempts remain failed, with exact
+causes unresolved in123. No unknown allocation is retried or adopted.
+
+Goal ACTIVE; full release BLOCKED/all80 mandatory cells pending. Common Podman
+Work/recovery, native/VM/WSL2 equivalence, portable trusted injection, explicit
+dependencies/network, separately limited real Codex/Claude/generic agents,
+packages and final attack/review gates remain required. Runner/account choices
+are deferred until needed. Keep this branch and draft PR #2; no merge, publication,
+external post or force push is authorized. There is no reliable full-product
+completion date yet; the next checkpoint is actual native acceptance.
 
 ### Last verified component (historical)
 

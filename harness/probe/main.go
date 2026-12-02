@@ -1,5 +1,7 @@
 //go:build linux
 
+//go:debug containermaxprocs=0
+
 // Synthetic Linux acceptance probe. Never use real credentials.
 package main
 
@@ -9,12 +11,34 @@ import (
 	"net"
 	"os"
 	"os/exec"
+	"runtime"
 	"strings"
 	"syscall"
 	"time"
 )
 
 func main() {
+	// Synthetic fixture only: keep its runtime within one CPU without retaining
+	// a runtime-created cpu.max FD that would obscure the inheritance probe.
+	runtime.GOMAXPROCS(1)
+	if len(os.Args) == 2 && os.Args[1] == "reviewed-fd-control" {
+		if reviewedUnexpectedFD() {
+			fmt.Println("ANV_REVIEWED_FD_POSITIVE")
+			return
+		}
+		os.Exit(40)
+	}
+	if len(os.Args) == 2 && os.Args[1] == "reviewed-writer" {
+		for counter := 0; ; counter++ {
+			if os.WriteFile("/work/.anv-tmp/counter-next", []byte(fmt.Sprint(counter)), 0600) != nil || os.Rename("/work/.anv-tmp/counter-next", "/work/.anv-tmp/counter") != nil {
+				os.Exit(41)
+			}
+			time.Sleep(2 * time.Millisecond)
+		}
+	}
+	if len(os.Args) >= 3 && os.Args[1] == "reviewed-change" {
+		os.Exit(reviewedChangeProbe(os.Args[2], os.Args[3:]))
+	}
 	if len(os.Args) == 2 && os.Args[1] == "work-pty" {
 		os.Exit(ptyWorkspaceProbe())
 	}
@@ -197,8 +221,10 @@ func main() {
 	}
 }
 
-func runWorkspaceTests() error {
-	c := exec.Command("/opt/go/bin/go", "test", "-p=1", "./...")
+func runWorkspaceTests(extra ...string) error {
+	args := append([]string{"test", "-p=1"}, extra...)
+	args = append(args, "./...")
+	c := exec.Command("/opt/go/bin/go", args...)
 	// Keep the public cold-cache compiler fixture within the existing sandbox
 	// budget; do not enlarge resource limits to make an acceptance test pass.
 	c.Env = append(os.Environ(), "CGO_ENABLED=0", "GOMAXPROCS=1", "GOMEMLIMIT=96MiB", "GOGC=25")

@@ -1,0 +1,36 @@
+name: reviewed-workspace
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: reviewed-workspace-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reviewed:
+    name: reviewed-workspace-${{ matrix.arch }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          architecture: ${{ matrix.arch }}
+      - name: Actual synthetic root-run reviewed text workflow
+        run: bash harness/reviewed_workspace.sh
+        env:
+          ANV_REVIEWED_EVIDENCE_DIR: ${{ runner.temp }}/anv-reviewed-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reviewed-workspace-${{ matrix.arch }}
+          path: ${{ runner.temp }}/anv-reviewed-evidence/
+          if-no-files-found: error

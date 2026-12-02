@@ -32,7 +32,7 @@ func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error 
 	if len(args) >= 2 && args[0] == "--runtime-state" {
 		state = args[1]
 		args = args[2:]
-		if state == "" || len(args) == 0 || args[0] != "work" && args[0] != "project-work" && args[0] != "work-pty" && args[0] != "project-work-pty" {
+		if state == "" || len(args) == 0 || args[0] != "work" && args[0] != "project-work" && args[0] != "work-pty" && args[0] != "project-work-pty" && !isWorkChanges(args[0]) {
 			return guard.Err
 		}
 	}
@@ -124,14 +124,20 @@ Commands:
   project-export-changes OWNER_PUBLIC SNAPSHOT EDITED DIGEST PLAN PLAN_DIGEST NEW_PATCH
   guard IMAGE_SHA256 /absolute/program [args...]
   backend-check IMAGE_SHA256                  (synthetic Linux Docker check)
+  backend-check-changes IMAGE_SHA256          (synthetic native-root reviewed-workspace check)
   work SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...] (legacy)
   work-pty SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...] (legacy PTY session)
+  work-changes SNAPSHOT DIGEST IMAGE_SHA256 PLAN PLAN_DIGEST NEW_PATCH /program [args...]
+  work-changes-pty SNAPSHOT DIGEST IMAGE_SHA256 PLAN PLAN_DIGEST NEW_PATCH /program [args...]
+  project-work-changes OWNER_PUBLIC SNAPSHOT DIGEST IMAGE_SHA256 PLAN PLAN_DIGEST NEW_PATCH /program [args...]
+  project-work-changes-pty OWNER_PUBLIC SNAPSHOT DIGEST IMAGE_SHA256 PLAN PLAN_DIGEST NEW_PATCH /program [args...]
   owner-init PRIVATE_DIRECTORY
   plan IMAGE_SHA256 MANIFEST_DIGEST KEY_CSV NEW_PLAN /program [args...]
   approve PRIVATE_DIRECTORY PLAN REVIEW_DIGEST NEW_SIGNATURE
   trusted-run PRIVATE_DIRECTORY PLAN SIGNATURE (32 raw key bytes on stdin)
   version
 Owner commands must execute outside the agent. Guarded runtimes currently require Linux Docker.
+Reviewed sandbox changes require a native rootful Linux operator/default Docker layout; no automatic elevation.
 Owner input may use --key-file PATH before the command; rotate/recover also require --new-key-file PATH.
 Work commands may use --runtime-state PRIVATE_RUNTIME_STATE before the command for crash records.
 PTY sessions require the foreground Linux Docker terminal on stdin/stdout; guest exit status is unverified.
@@ -313,6 +319,9 @@ Use synthetic data until release gates and independent review are satisfied.
 		_, e = fmt.Fprintln(out, "trusted run completed")
 		return e
 	}
+	if len(args) > 0 && isWorkChanges(args[0]) {
+		return runWorkChanges(ctx, args, in, out, state)
+	}
 	if len(args) >= 6 && (args[0] == "work" || args[0] == "work-pty") || len(args) >= 7 && (args[0] == "project-work" || args[0] == "project-work-pty") {
 		pty := args[0] == "work-pty" || args[0] == "project-work-pty"
 		load := stage.Load
@@ -377,6 +386,15 @@ Use synthetic data until release gates and independent review are satisfied.
 		ctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
 		defer cancel()
 		return guard.Run(ctx, args[1], args[2:], out, os.Stderr)
+	}
+	if len(args) == 2 && args[0] == "backend-check-changes" {
+		ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
+		defer cancel()
+		if e := guard.CheckChanges(ctx, args[1]); e != nil {
+			return e
+		}
+		_, e := fmt.Fprintln(out, "native Linux Docker reviewed workspace capability/cleanup check passed; synthetic data only")
+		return e
 	}
 	if len(args) == 2 && args[0] == "backend-check" {
 		ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)

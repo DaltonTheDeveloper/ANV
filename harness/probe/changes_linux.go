@@ -1,0 +1,183 @@
+//go:build linux
+
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"net"
+	"os"
+	"os/exec"
+	"runtime"
+	"strings"
+	"syscall"
+
+	"golang.org/x/sys/unix"
+)
+
+// The identical metadata probe is also run in a separate host-only synthetic
+// ExtraFiles positive. It never opens or prints unknown descriptor contents.
+func reviewedUnexpectedFD() bool {
+	entries, e := os.ReadDir("/proc/self/fd")
+	if e != nil {
+		return true
+	}
+	for _, entry := range entries {
+		name := entry.Name()
+		target, e := os.Readlink("/proc/self/fd/" + name)
+		if e != nil {
+			continue
+		}
+		if name == "0" || name == "1" || name == "2" {
+			info, e := os.Stat("/proc/self/fd/" + name)
+			if e != nil || info.IsDir() {
+				return true
+			}
+			continue
+		}
+		if target == "anon_inode:[eventpoll]" || target == "anon_inode:[eventfd]" || target == fmt.Sprintf("/proc/%d/fd", os.Getpid()) {
+			continue
+		}
+		return true
+	}
+	return false
+}
+
+func reviewedChangeProbe(mode string, hostPaths []string) int {
+	if os.Getuid() != 65534 || os.Getgid() != 65534 || os.Getenv("API_KEY") != "" || os.Getenv("ANV_SYNTHETIC_LEAK") != "" || os.Getenv("HOME") != "/work/.anv-home" || reviewedUnexpectedFD() {
+		return 42
+	}
+	for _, p := range append([]string{"/var/run/docker.sock", "/run/docker.sock", "/root/.ssh", "/owner", "/work/.git", "/work/.env"}, hostPaths...) {
+		if _, e := os.Stat(p); !os.IsNotExist(e) {
+			return 43
+		}
+	}
+	if os.WriteFile("/outside-work", []byte("synthetic"), 0600) == nil {
+		return 44
+	}
+	fmt.Println("ANV_REVIEWED_CONFINEMENT_OK")
+	fmt.Println("ANV_REVIEWED_MODE=" + mode)
+	fmt.Println("ANV_REVIEWED_ARCH=" + runtime.GOARCH)
+	pty := strings.HasPrefix(mode, "pty-")
+	if pty {
+		for _, fd := range []int{0, 1, 2} {
+			if _, e := unix.IoctlGetTermios(fd, unix.TCGETS); e != nil {
+				return 45
+			}
+		}
+	}
+	if mode == "full-bg" {
+		child := exec.Command("/probe", "reviewed-writer")
+		child.Env = os.Environ()
+		if child.Start() != nil || child.Process.Release() != nil {
+			return 46
+		}
+	}
+	if pty || mode == "full-bg" || mode == "cancel" {
+		fmt.Println("ANV_REVIEWED_READY")
+		line, e := bufio.NewReaderSize(os.Stdin, 128).ReadString('\n')
+		if e != nil || line != "finish\n" {
+			return 47
+		}
+	}
+	if pty {
+		child := exec.Command("/bin/sh", "-c", "test -t 0 && test -t 1 && printf 'ANV_REVIEWED_TTY_SUBPROCESS\\n'")
+		child.Stdin, child.Stdout, child.Stderr = os.Stdin, os.Stdout, os.Stderr
+		if child.Run() != nil {
+			return 48
+		}
+	}
+	for _, p := range []string{"obsolete.txt", "empty-old.txt"} {
+		if os.Remove(p) != nil {
+			return 49
+		}
+	}
+	switch mode {
+	case "socket-delete", "socket-create", "pty-socket":
+		p := "obsolete.txt"
+		if mode == "socket-create" {
+			p = "new-empty.txt"
+		}
+		listener, e := net.ListenUnix("unix", &net.UnixAddr{Name: p, Net: "unix"})
+		if e != nil {
+			return 50
+		}
+		listener.SetUnlinkOnClose(false)
+		if listener.Close() != nil {
+			return 51
+		}
+	case "fifo":
+		if syscall.Mkfifo("obsolete.txt", 0600) != nil {
+			return 52
+		}
+	case "symlink":
+		if os.Symlink("greeting.go", "obsolete.txt") != nil {
+			return 53
+		}
+	case "hardlink":
+		if os.Link("greeting.go", "obsolete.txt") != nil {
+			return 54
+		}
+	case "parent-link":
+		if os.Symlink(".anv-tmp", "nested") != nil {
+			return 55
+		}
+	case "oversize":
+		if os.WriteFile("greeting.go", make([]byte, (1<<20)+1), 0600) != nil {
+			return 56
+		}
+	case "binary":
+		if os.WriteFile("greeting.go", []byte{0}, 0600) != nil {
+			return 57
+		}
+	case "literal-refs":
+		if os.WriteFile(".anv", []byte("API_KEY=literal\n"), 0600) != nil {
+			return 58
+		}
+	case "unapproved-delete":
+		if os.Remove("greeting.go") != nil {
+			return 59
+		}
+	case "all-deleted":
+		for _, p := range []string{"go.mod", "greeting.go", "greeting_test.go", ".anv"} {
+			if e := os.Remove(p); e != nil && !os.IsNotExist(e) {
+				return 60
+			}
+		}
+	case "noop":
+		if os.WriteFile("obsolete.txt", []byte("old\n"), 0600) != nil || os.WriteFile("empty-old.txt", nil, 0600) != nil {
+			return 61
+		}
+	case "full", "full-bg", "pty-full", "stream-failure":
+		before, e := os.ReadFile("greeting.go")
+		if e != nil || !strings.Contains(string(before), `"before"`) {
+			return 62
+		}
+		if os.WriteFile("greeting.go", []byte(strings.ReplaceAll(string(before), `"before"`, `"after"`)), 0600) != nil || os.Mkdir("nested", 0700) != nil || os.WriteFile("nested/note.txt", []byte("nested\n"), 0600) != nil || os.WriteFile("new-empty.txt", nil, 0600) != nil {
+			return 63
+		}
+		created := `package greeting
+import("testing";"os")
+func TestCreated(t *testing.T){
+if Greeting()!="after"{t.Fatal("edit missing")}
+for _,p:=range []string{"obsolete.txt","empty-old.txt"}{if _,e:=os.Stat(p);!os.IsNotExist(e){t.Fatal("delete missing")}}
+if b,e:=os.ReadFile("nested/note.txt");e!=nil||string(b)!="nested\n"{t.Fatal("nested create missing")}
+if s,e:=os.Stat("new-empty.txt");e!=nil||s.Size()!=0{t.Fatal("empty create missing")}
+t.Log("ANV_REVIEWED_CREATED_TEST")
+}
+`
+		if os.WriteFile("created_test.go", []byte(created), 0600) != nil || runWorkspaceTests("-v") != nil {
+			return 64
+		}
+		if os.Mkdir(".anv-home/unselected-cache", 0700) != nil || os.WriteFile(".anv-home/unselected-cache/binary", []byte{0, 1, 2, 3}, 0600) != nil {
+			return 65
+		}
+	default:
+		return 66
+	}
+	fmt.Println("ANV_REVIEWED_DONE")
+	if mode == "stream-failure" {
+		return 7
+	}
+	return 0
+}

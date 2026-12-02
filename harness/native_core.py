@@ -68,7 +68,16 @@ def main():
         assert '--- PASS: '+test+' (' in native_tests, 'reviewed manual change control did not execute: '+test
     if system != 'windows':
         assert '--- PASS: TestReviewedChangesSocketIsNotAbsence (' in native_tests, 'actual socket/candidate refusal control did not execute'
-    print('Native reviewed manual plan/patch controls executed=true; sandbox create/delete admission remains disabled')
+    print('Native reviewed manual plan/patch and closed CLI controls executed=true; experimental rootful Linux Docker sandbox changes require separate actual acceptance')
+    for test in ['TestReviewedChangePathsAreCopiedAndBound', 'TestReviewedWorkspaceDockerMetadata',
+                 'TestReviewedWorkspaceListenerAndMounts', 'TestReviewedWorkspaceCandidateEnvelope',
+                 'TestReviewedWorkspaceCLIFlowAndRevalidation', 'TestReviewedWorkspaceCLIRejectsUnlockInput']:
+        assert '--- PASS: '+test+' (' in native_tests, 'new reviewed-workspace core control did not execute: '+test
+    if system == 'linux':
+        for test in ['TestReviewedWorkspaceNativeCandidateRead', 'TestReviewedWorkspaceNativeNoInheritance',
+                     'TestReviewedWorkspaceNativePIDAndClose', 'TestReviewedWorkspaceClosedStandardInput']:
+            assert '--- PASS: '+test+' (' in native_tests, 'native capability/handle control did not execute: '+test
+    print('Reviewed workspace CLI/metadata/capability controls executed=true; root Docker workflow is qualified separately')
     for child in ['symlink', 'hardlink', 'parent-link']:
         assert '--- PASS: TestReviewedChangesManualRefusals/'+child+' (' in native_tests, 'native link refusal was skipped/unrun: '+child
     if system != 'windows':
@@ -258,6 +267,15 @@ def main():
         command(change_args[:-1] + ['0'*64, refused_patch], expected=1)
         command([binary, '--key-file', file_key] + change_args[1:] + [refused_patch], expected=1)
         assert not refused_patch.exists()
+        # Hosted native-core jobs use their ordinary account. New native-root
+        # sandbox admission is a separate real root-run workflow, never inferred
+        # from these portable owner CLI/metadata/refusal controls.
+        if system != 'linux' or os.geteuid() != 0:
+            for command_name in ['project-work-changes', 'project-work-changes-pty']:
+                command([binary, command_name, migrated / 'owner.pub', snapshot, projected_digest,
+                         'sha256:'+'f'*64, change_plan, plan_digest, refused_patch, '/probe', 'reviewed-change', 'full'], expected=1)
+                assert 'reviewed changes require native rootful Linux operator' in records[-1]['stderr']
+                assert not refused_patch.exists()
         # Applying is confined to a separate synthetic copy. Scrub Git ambient
         # authority so even the test cannot redirect into an inherited Git dir.
         applied, hooks = root / 'manual-apply', root / 'empty-hooks'
@@ -327,6 +345,7 @@ def main():
               'migration_archive_lifecycle_and_signed_projection_verified': True,
               'workspace_journal_native_storage_lease_and_cli_verified': True,
               'manual_reviewed_changes_native_cli_verified': True,
+              'reviewed_workspace_cli_and_metadata_controls_verified': True,
               'commands': records}
     (output / 'native-core.json').write_text(json.dumps(result, indent=2))
     print(f'Native {args.target} CLI/core smoke PASS; full completion gates remain pending')

@@ -77,6 +77,7 @@ def main():
             assert report['migration_archive_lifecycle_and_signed_projection_verified'] is True
             assert report['workspace_journal_native_storage_lease_and_cli_verified'] is True
             assert report['manual_reviewed_changes_native_cli_verified'] is True
+            assert report['reviewed_workspace_cli_and_metadata_controls_verified'] is True
             assert any(c['argv'] == ['go', 'test', '-count=1', '-v', './...'] and c['exit_code'] == 0 for c in report['commands']), 'uncached native tests required'
             observed = report['runner_observations']
             assert observed['system'] == system and observed['architecture'] == arch
@@ -118,6 +119,7 @@ def main():
                             'source_tar_sha256': tar_digest,
                             'linux_cross_filesystem_verified': crossfs is not None,
                             'manual_reviewed_changes_native_cli_verified': True,
+                            'reviewed_workspace_cli_and_metadata_controls_verified': True,
                             'report_sha256': hashlib.sha256((directory / 'native-core.json').read_bytes()).hexdigest()})
             binaries.append((candidate, name))
     output.mkdir(parents=True)

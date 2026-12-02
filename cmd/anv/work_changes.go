@@ -1,0 +1,142 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"crypto/ed25519"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"github.com/DaltonTheDeveloper/ANV/internal/guard"
+	"github.com/DaltonTheDeveloper/ANV/internal/stage"
+)
+
+func isWorkChanges(command string) bool {
+	return command == "work-changes" || command == "work-changes-pty" || command == "project-work-changes" || command == "project-work-changes-pty"
+}
+
+type changesWorkRunner func(context.Context, string, string, map[string][]byte, []string, []string, io.Reader, io.Writer, bool) (map[string][]byte, int, error)
+
+func invokeChangesWork(ctx context.Context, state, image string, files map[string][]byte, candidates, argv []string, in io.Reader, out io.Writer, pty bool) (map[string][]byte, int, error) {
+	if pty {
+		result, e := guard.WorkChangesPTYWithState(ctx, state, image, files, candidates, argv, in, out, os.Stderr)
+		return result.Files, 0, e
+	}
+	result, e := guard.WorkChangesWithState(ctx, state, image, files, candidates, argv, in, out, os.Stderr)
+	return result.Files, result.ExitCode, e
+}
+
+func runWorkChanges(ctx context.Context, args []string, in io.Reader, out io.Writer, state string) error {
+	return runWorkChangesUsing(ctx, args, in, out, state, invokeChangesWork)
+}
+
+// The explicit function parameter is a closed unit-test seam, never a runtime
+// plugin, environment hook or user-selectable backend.
+func runWorkChangesUsing(ctx context.Context, args []string, in io.Reader, out io.Writer, state string, work changesWorkRunner) error {
+	if ctx.Err() != nil || len(args) == 0 || !isWorkChanges(args[0]) {
+		return stage.Err
+	}
+	project, pty := strings.HasPrefix(args[0], "project-"), strings.HasSuffix(args[0], "-pty")
+	minimum := 8
+	if project {
+		minimum++
+	}
+	if len(args) < minimum {
+		return stage.Err
+	}
+	load := stage.Load
+	var publicPath string
+	var public []byte
+	if project {
+		publicPath = args[1]
+		var e error
+		public, e = readPlan(publicPath)
+		if e != nil || len(public) != ed25519.PublicKeySize {
+			return stage.Err
+		}
+		load = func(snapshot, digest string) (*stage.Snapshot, error) {
+			return stage.LoadProjected(snapshot, digest, ed25519.PublicKey(public))
+		}
+		args = append([]string{args[0]}, args[2:]...)
+	}
+	parent, e := os.OpenRoot(filepath.Dir(args[6]))
+	if e != nil {
+		return e
+	}
+	_, exists := parent.Lstat(filepath.Base(args[6]))
+	closeErr := parent.Close()
+	if !os.IsNotExist(exists) || closeErr != nil {
+		return stage.Err
+	}
+	baseline, e := load(args[1], args[2])
+	if e != nil {
+		return e
+	}
+	raw, e := readPlan(args[4])
+	if e != nil {
+		return e
+	}
+	plan, e := baseline.LoadChangePlan(raw, args[5])
+	if e != nil {
+		return e
+	}
+	candidates, e := baseline.ChangePaths(plan)
+	if e != nil {
+		return e
+	}
+	ctx, cancel := context.WithTimeout(ctx, 30*time.Minute)
+	defer cancel()
+	edited, status, e := work(ctx, state, args[3], baseline.Files(), candidates, args[7:], in, out, pty)
+	if e != nil {
+		return e
+	}
+	if status < 0 || status >= 125 || pty && status != 0 {
+		return guard.Err
+	}
+	if ctx.Err() != nil {
+		return ctx.Err()
+	}
+	if project {
+		current, e := readPlan(publicPath)
+		if e != nil || !bytes.Equal(current, public) {
+			return stage.Err
+		}
+	}
+	baseline, e = load(args[1], args[2])
+	if e != nil {
+		return e
+	}
+	raw, e = readPlan(args[4])
+	if e != nil {
+		return e
+	}
+	plan, e = baseline.LoadChangePlan(raw, args[5])
+	if e != nil {
+		return e
+	}
+	patch, e := baseline.PatchChanges(plan, edited)
+	if e != nil {
+		return e
+	}
+	if e = ctx.Err(); e != nil {
+		return e
+	}
+	if e = writeNew(args[6], patch); e != nil {
+		return e
+	}
+	if pty {
+		_, e = fmt.Fprintln(out, "PTY session ended; reviewed patch exported (guest exit status unverified; text-100644 convention; original modes unverified)")
+		return e
+	}
+	if _, e = fmt.Fprintf(out, "reviewed patch exported (agent exit status %d; text-100644 convention; original modes unverified)\n", status); e != nil {
+		return e
+	}
+	if status != 0 {
+		return guard.ErrAgentExit
+	}
+	return nil
+}

@@ -11,7 +11,7 @@
     "All 80 full-product gates must pass; core/lifecycle/native candidate proof cannot replace missing scopes",
     "Full migration fault/rebind/multiple-original coverage and portable trusted-application injection pending; reviewed core migration/projection passes six-native and real Linux Docker tests",
     "Common Docker/Podman native/VM workspace admission and recovery pending; rootful native Linux service provisioning verified in045, opt-in Docker workspace recovery verified in040/045",
-    "Complete cross-platform PTY/full reviewed sandbox changes/dependency/network/real online-agent workflow pending; manual text changes pass six-native and bounded native LinuxDocker PTY passes with candidate-byte equality123",
+    "Complete cross-platform PTY/full reviewed sandbox changes/dependency/network/real online-agent workflow pending; native-root Linux Docker text workflow implemented experimentally in126 but actual fresh qualification pending; historical332 manual/six-native and bounded candidate-byte LinuxDocker PTY verified123",
     "Actual WSL2 and full native/backend/profile positive-negative attack matrix pending",
     "Homebrew/WinGet/Linux package-manager artifacts/tests, final source-matched packages and independent final review pending"
   ],
@@ -41,7 +41,7 @@
     "Named Codex/Claude online integrations and live language model demonstration",
     "macOS guard implementation",
     "Pseudo-TTY/job control and broader terminal integration",
-    "General added/deleted/binary patches",
+    "Cross-platform reviewed sandbox create/edit/delete text qualification; binary patches remain unsupported",
     "Exhaustive power-loss/daemon-disconnect recovery",
     "Full native trusted-application/backend/online gates including WSL2",
     "Migration multi-original/rebind and exhaustive native filesystem/fault cases"
@@ -207,8 +207,8 @@
   "podman_publication_matrix_reason_fix_review": "harness/evidence/110-backend-reason-review.md",
   "podman_publication_matrix_native_evidence": "harness/evidence/111-hosted-runs.json",
   "workspace_pty_implemented": true,
-  "workspace_pty_verified": true,
-  "workspace_pty_scope": "Bounded native LinuxDocker at332e401:16 actual AMD64/ARM64 cases and exact canonical packaged/native candidate bytes,9ZIP/exactsource/standalone replay123. Guest completion and successful portable detach export stay unverified. No other platform/VM/online/full-product qualification.",
+  "workspace_pty_verified": false,
+  "workspace_pty_scope": "Historical332e401 candidate-byte/16case scope verified123. New common Work/native-reader/CLI changes require fresh source-matched actual acceptance; current source unqualified.",
   "workspace_pty_design": "docs/design/WORKSPACE_PTY.md",
   "workspace_pty_early_reviews": [
     "harness/evidence/113-security-pty-design.md",
@@ -221,20 +221,20 @@
   "workspace_pty_resize_review": "harness/evidence/116-security-pty-resize-review.md",
   "workspace_pty_resize_backend_review": "harness/evidence/116-backend-pty-resize-review.md",
   "workspace_pty_verified_source": "332e4010bcc5fc7702c6f8d3bfa873b2968d16b3",
-  "workspace_pty_candidate_binary_acceptance": true,
+  "workspace_pty_candidate_binary_acceptance": false,
   "workspace_pty_native_evidence": "harness/evidence/123-current-jobs.json",
   "workspace_pty_artifact_evidence": "harness/evidence/123-native-manual-and-pty.json",
   "reviewed_text_changes_design": "docs/design/REVIEWED_TEXT_CHANGES.md",
   "reviewed_text_changes_early_review": "harness/evidence/119-security-reviewed-text-design.md",
-  "reviewed_text_changes_implemented": false,
+  "reviewed_text_changes_implemented": true,
   "workspace_pty_evidence_review": "harness/evidence/117-backend-evidence-review.md",
   "workspace_pty_successful_detach_export_verified": false,
   "reviewed_text_changes_backend_early_review": "harness/evidence/119-backend-reviewed-text-design.md",
   "reviewed_text_changes_archive_absence_authority": false,
-  "reviewed_text_changes_known_archive_absence_blocker": "PinnedDocker/Moby28 archive producer can omit a socket and complete successfully. No create/delete absence or type admission from TAR alone. Qualify separately reviewed read-only exact-CID path-stat/ancestor/error schemas before enabling new mode; portable plan/patch work can proceed.",
+  "reviewed_text_changes_known_archive_absence_blocker": "Historical pinnedDocker/Moby28 TAR can omit sockets and complete successfully; no archive absence/type authority. New mode uses original retained tmpfs and direct bounded native reads, implemented experimentally in126; actual native/root/backend qualification pending.",
   "manual_reviewed_changes_implemented": true,
-  "manual_reviewed_changes_native_verified": true,
-  "manual_reviewed_changes_scope": "Manual owner-copy plan/export forms at332e401 pass six actual native core/compiled signed CLI/Git/private key rejection/build pairs/assembly;9ZIP/exactsource/standalone replay and independent checker controls123. Quiescent native copy only; no atomic snapshot/original-mode/container absence or sandbox create-delete admission. Full native product gates remain pending.",
+  "manual_reviewed_changes_native_verified": false,
+  "manual_reviewed_changes_scope": "Historical332e401 six-native manual workflow/build/assembly verified123. New Stage.ChangePaths and common CLI/Work/native-reader changes require fresh source-matched actual acceptance.",
   "manual_reviewed_changes_evidence": "harness/evidence/123-native-manual-and-pty.md",
   "manual_reviewed_changes_review": "harness/evidence/120-security-final.md",
   "manual_reviewed_changes_backend_review": "harness/evidence/120-backend-review.md",
@@ -251,5 +251,16 @@
     "harness/evidence/122-backend-native-options.md",
     "harness/evidence/122-host-threat-scope-addendum.md",
     "harness/evidence/124-native-changes-early-security.md"
-  ]
+  ],
+  "reviewed_text_changes_native_verified": false,
+  "reviewed_text_changes_native_scope": "Experimental callable native-root LinuxAMD64/ARM64 four-command whole workflow plus synthetic capability check, reviewed126. Original held tmpfs/direct reads, no agent host mounts/socket/keys. Local unit/refusal/CLI/harness controls pass; actual21case two-architecture workflow and fresh six-native/legacy regression receipts pending. VM/WSL2/rootless/nondefault-root/Podman unsupported; no release/full-product claim.",
+  "reviewed_text_changes_native_reviews": [
+    "harness/evidence/125-daemon-identity-review.md",
+    "harness/evidence/126-security-initial.md",
+    "harness/evidence/126-security-final.md",
+    "harness/evidence/126-backend-initial.md",
+    "harness/evidence/126-backend-final.md"
+  ],
+  "reviewed_text_changes_native_harness": "harness/reviewed_workspace.sh",
+  "reviewed_text_changes_local_evidence": "harness/evidence/126-implementation.md"
 }

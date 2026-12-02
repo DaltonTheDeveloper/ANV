@@ -125,8 +125,8 @@ status/provenance is recorded in RELEASE_GATE.json and docs/control/FINAL_REPORT
 
 The manual change commands operate outside the agent on a separate, quiescent
 owner-controlled copy. They do not run a coding agent or admit sandbox
-create/delete exports. Implementation/local checks are present; fresh native
-qualification is pending. Existing `export` and work commands keep their strict
+create/delete exports. Six-native verification at332e401 is recorded in123;
+the changed source requires fresh qualification. Existing `export` and work commands keep their strict
 existing-file behavior.
 
 For a signed migrated project:
@@ -163,6 +163,69 @@ Only raw checked Lstat absence can permit omission, never a failed secure read.
 
 Run the [synthetic complete example](../examples/changes/README.md). Docker
 archive omission does not gain absence authority through these manual APIs.
+
+## Experimental sandbox create/edit/delete
+
+Four separate commands now implement the complete reviewed text loop. Actual
+hosted qualification of this changed source is pending. They initially require
+an explicitly root-run native Linux AMD64/ARM64 operator and rootful Docker at
+the fixed local socket, protected default data root, native procfs/cgroup-v2,
+pidfds/openat2/statx and effective whole-container freezing. No automatic
+elevation or permission repair occurs. Windows/macOS VM, WSL2, rootless,
+nondefault Docker roots and Podman paths refuse and remain required product work.
+
+First use only a reviewed local immutable image containing `/bin/sleep`,
+`/bin/tar` and all tools/dependencies. As that native operator, run the synthetic
+setup/cleanup check; it receives no project, vault or key:
+
+```sh
+anv backend-check-changes sha256:IMAGE_ID
+```
+
+Prepare the explicit snapshot and public change plan as above. Review the plan
+and retain both digests outside the agent. Run either legacy or signed commands:
+
+```sh
+anv work-changes SNAPSHOT SNAPSHOT_DIGEST sha256:IMAGE_ID PLAN PLAN_DIGEST NEW_PATCH /absolute/coding-tool ARGS...
+anv project-work-changes OWNER_PUBLIC SNAPSHOT SNAPSHOT_DIGEST sha256:IMAGE_ID PLAN PLAN_DIGEST NEW_PATCH /absolute/coding-tool ARGS...
+```
+
+Add `-pty` to either command for an explicit owner terminal. The same reviewed
+plan authorizes nested/empty creations and selected-file deletions; unrelated
+build caches are ignored. Only bounded text candidates are read from the original
+supervisor-held memory volume after effective freeze. Raw checked native ENOENT
+can establish absence; Docker archive omission cannot. The supervisor closes its
+retained handles before cleanup and rechecks the signer, snapshot and plan after
+cleanup before exclusively creating NEW_PATCH. Unsafe types, lost identity,
+unapproved deletion, cancellation or cleanup failure withhold the entire patch.
+No unlock key is accepted and no project credentials, host files or supervisor
+handles are passed to the tool. Source selection still requires owner review.
+
+`--runtime-state PRIVATE_RUNTIME_DIR` is optional for these commands, using the
+existing separately initialized source-free cleanup journal. A restarted process
+cannot resume original descriptor custody or export an interrupted patch. Follow
+the existing exact-transaction recovery procedure; never adopt unknown resources.
+If setup refuses, diagnose the fixed daemon/data-root/kernel prerequisites rather
+than changing their protections or substituting a rootless/VM runtime.
+
+Stream tool exit1–124 may still save a validated patch while returning failure.
+PTY client/restore failure refuses; successful client completion still does not
+verify guest exit status. Text100644 headers do not verify original executable
+modes. Review/check/apply the patch manually outside the agent to the intended
+revision, then restage. The owner host and daemon remain trusted, including the
+documented same-UID host-process limitation. Online agents and installation/
+network-policy workflows remain unsupported.
+
+Actual synthetic acceptance is runnable on a fresh supported native runner with
+Docker, Go1.27.4, Python3, Git and noninteractive operator sudo:
+
+```sh
+ANV_REVIEWED_EVIDENCE_DIR=/absolute/new-evidence-directory bash harness/reviewed_workspace.sh
+```
+
+The driver refuses a dirty checkout, builds canonical native bytes, explicitly
+runs its own synthetic fixture as root, and uploads only a finite evidence set.
+This is component acceptance, not completion of the full cross-platform gate.
 
 ## PTY workspace sessions (Linux Docker)
 

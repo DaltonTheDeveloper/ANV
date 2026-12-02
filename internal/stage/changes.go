@@ -172,6 +172,15 @@ func (s *Snapshot) boundChanges(plan *ChangePlan) bool {
 	return plan != nil && plan.snapshot != "" && plan.snapshot == s.fingerprint()
 }
 
+// ChangePaths returns a copy of the already validated, snapshot-bound output
+// union. It grants no additional source intake or host filesystem authority.
+func (s *Snapshot) ChangePaths(plan *ChangePlan) ([]string, error) {
+	if !s.boundChanges(plan) {
+		return nil, Err
+	}
+	return append([]string(nil), plan.paths...), nil
+}
+
 // PatchChanges renders untrusted candidate bytes; it never applies the patch.
 // Empty-present and absent are distinct. All-authorized deletion is valid.
 func (s *Snapshot) PatchChanges(plan *ChangePlan, edits map[string][]byte) ([]byte, error) {
