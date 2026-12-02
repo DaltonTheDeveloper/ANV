@@ -42,7 +42,9 @@ only status. No print blacklist or proxy is used.
 The owner must trust reviewed code not to misuse its selected values. Output
 suppression does not eliminate timing, exit-status or other side channels.
 Do not use real credentials before the experimental release gate is satisfied.
-Signing-key recovery/rotation and online network policies are not implemented.
+Vault/authority generation rotation and recovery are implemented as described in
+[lifecycle](LIFECYCLE.md); retained old generations are not revoked, and provider
+credentials are not rotated. Online network policies remain unimplemented.
 
 The signed expiry bounds the live owner-side supervisor: with that process and
 the daemon responsive, a trusted run is stopped and cleaned up when it expires,
