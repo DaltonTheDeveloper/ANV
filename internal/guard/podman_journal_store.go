@@ -76,6 +76,26 @@ func v2Read(root *os.Root, name string, limit int64) ([]byte, string, error) {
 	return b, id, nil
 }
 
+// A common lease is an empty reservation/lock object, not a data record. Check
+// size/identity on the actual private handle without issuing a competing read
+// against the Windows mandatory byte-range lock held by this transaction.
+func v2LeaseIdentity(root *os.Root, name string) (string, error) {
+	f, e := securefs.OpenRootFile(root, name, os.O_RDONLY, 0)
+	if e != nil {
+		return "", Err
+	}
+	defer f.Close()
+	info, e := f.Stat()
+	if e != nil || info.Size() != 0 || !securefs.Private(f, false) {
+		return "", Err
+	}
+	id, e := securefs.Identity(f)
+	if e != nil {
+		return "", Err
+	}
+	return id, nil
+}
+
 // A global bound prevents unbounded traversal of a shared private state root.
 // Every same-transaction suffix is interpreted; mixed V1/unknown/holey sets refuse.
 func (j *v2Journal) names() ([]string, error) {
@@ -127,9 +147,10 @@ func (j *v2Journal) baseCurrent() bool {
 	if e != nil || string(marker) != "ANV-RUNTIME-STATE-1" || id != j.intent.Marker || j.base.rootID != j.intent.Root {
 		return false
 	}
-	lease, id, e := v2Read(j.base.root, j.leaseName(), 1)
+	id, e = v2LeaseIdentity(j.base.root, j.leaseName())
 	held, he := securefs.Identity(j.lease)
-	return e == nil && he == nil && len(lease) == 0 && securefs.Private(j.lease, false) && id == held && id == j.intent.Lease
+	info, ie := j.lease.Stat()
+	return e == nil && he == nil && ie == nil && info.Size() == 0 && securefs.Private(j.lease, false) && id == held && id == j.intent.Lease
 }
 
 func (j *v2Journal) replay() ([][]byte, v2JournalState, error) {

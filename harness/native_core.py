@@ -88,6 +88,8 @@ def main():
         assert '--- PASS: '+test+' (' in native_tests, 'native V2 metadata control did not execute: '+test
     if system == 'linux':
         assert '--- PASS: TestV2JournalNativeBootEpoch (' in native_tests, 'native procfs boot epoch control did not execute'
+    if system == 'windows':
+        assert '--- PASS: TestV2JournalNativeLockedLeaseMetadata (' in native_tests, 'native Windows locked-lease metadata control did not execute'
     print('Native V2 private metadata controls executed=true; actual provider journaling/recovery is separate')
     command(['go', 'vet', './...'])
     with tempfile.TemporaryDirectory(prefix='anv-native-clean-builds-') as build_temp:

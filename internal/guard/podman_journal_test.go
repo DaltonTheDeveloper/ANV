@@ -190,7 +190,7 @@ func TestV2JournalPublicationFailuresPermanentlyPoison(t *testing.T) {
 }
 
 func TestV2JournalCanonicalAndNativeCustodyRefusals(t *testing.T) {
-	for _, fault := range []string{"duplicate", "unknown", "missing", "null", "trailing", "whitespace", "oversize", "kind", "domain", "sequence", "own-id", "service", "boot", "profile", "root", "marker", "lease", "previous", "replacement", "hardlink", "mixed-v1", "case-alias", "hole", "poison"} {
+	for _, fault := range []string{"duplicate", "unknown", "missing", "null", "trailing", "whitespace", "oversize", "kind", "domain", "sequence", "own-id", "service", "boot", "profile", "root", "marker", "lease", "lease-data", "previous", "replacement", "hardlink", "mixed-v1", "case-alias", "hole", "poison"} {
 		t.Run(fault, func(t *testing.T) {
 			dir, j := newV2Fixture(t)
 			v2Emit(t, j, "volume-start")
@@ -244,6 +244,10 @@ func TestV2JournalCanonicalAndNativeCustodyRefusals(t *testing.T) {
 				r.Intent.Marker = "unix:1:999"
 			case "lease":
 				r.Intent.Lease = "unix:1:999"
+			case "lease-data":
+				name = j.leaseName()
+				raw = []byte("x")
+				modified = false
 			case "previous":
 				r.PreviousSHA = strings.Repeat("f", 64)
 			case "replacement":

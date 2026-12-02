@@ -26,7 +26,9 @@ identity are bound. The existing empty TX.lease is the shared create-only native
 reservation across V1 and V2. Exactly one same-TX creator can win; sharing the
 reservation token does not make either version's intent valid for the other.
 The transaction lease stays locked through storage/retention decisions and is
-released on process death. A released lease says nothing about daemon outcomes.
+released on process death. Its empty size and named/held native identities are
+checked as metadata, without reading through a competing Windows locked handle.
+A released lease says nothing about daemon outcomes.
 
 V2 records are TX.podman-v2.NNN.json, sequence000–127. Each canonical bounded JSON
 object embeds its own actual file identity, sequence/domain, prior file identity

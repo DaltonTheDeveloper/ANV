@@ -9,6 +9,13 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
+First6fa7850 native Windows amd64+arm64 attempts refused V2 intent creation;
+their failed logs remain failed in077. The empty locked reservation is now
+validated through size/native-identity metadata without a competing content read.
+A Windows-only synthetic probe will record that read's actual behavior separately;
+exact native qualification and independent refresh are pending. No native gate is
+waived or reclassified as a Linux subset.
+
 The current increment implements V2 private metadata storage and a fixed
 started/ACK/candidate/cleanup state model. Reopening is mechanically cleanup-only;
 unknown allocation and candidate-only prefixes cannot reach teardown or done.
