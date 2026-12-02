@@ -21,6 +21,8 @@ or host-backed volume metadata. Historical actual amd64/arm64 captures exercise
 it in unit tests; discovery also runs it against the current job's real response.
 This parser does not attest the service configuration or effective kernel state,
 does not accept project inputs and is not a production backend selection.
+Discovery precompiles that acceptance binary before starting its15s-idle service,
+so cold compilation cannot expire the service while its resources await cleanup.
 
 `anv backend-check IMAGE_SHA256` exercises the current Linux Docker workspace
 with generated public text and fixed sleep/tar operations, validates the result
@@ -71,6 +73,27 @@ Actual discovery at40dbb9d passed on both native Linux architectures with Podman
 HOME/HOSTNAME because Podman synthesizes them after clearing default variables.
 Raw observations and exact scope are in evidence031. Those facts guide a future
 strict Podman adapter; the Docker inspect schema is not reused for Podman.
+
+To reproduce this discovery, use a disposable native Ubuntu24.04 amd64 or arm64
+VM with Podman4.9.3 at /usr/bin/podman, Go1.27.4 on PATH, Python3, public system
+tar/sleep/sh+ldd, crun or runc, cgroup-v2 resource/freezer support and passwordless
+sudo for this synthetic fixture's administrator. It starts a separate empty
+rootful service with private storage; it does not attach to an existing engine.
+Do not run the fixture against owner projects or give it project credentials.
+
+```sh
+python3 harness/podman_discovery.py amd64 /tmp/anv-discovery-report-amd64
+# On a native ARM64 VM, use arm64 and a new output directory instead.
+```
+
+The output directory must not exist. discovery.json records commands, actual
+capability results and cleanup status; profile-input.json contains only generated
+fixture metadata and independently recorded identities for the compiled parser
+acceptance. Success is explicitly discovery-only. A failed cleanup retains the
+exact fixture for administrator inspection; no unrelated prune is permitted.
+Product code never invokes sudo. Rootless and desktop-VM prerequisites will be
+recorded with their implementation and actual native tests; they are unsupported
+until then, and this command cannot complete their release gates.
 
 The early independent design review is recorded separately in evidence030.
 It is not runtime or final-product certification. Discovery results, production

@@ -3,6 +3,7 @@ package guard
 import (
 	"encoding/json"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -72,9 +73,12 @@ func podmanExpected(t *testing.T, capture map[string]json.RawMessage, key string
 	return p, b
 }
 
-func verifyPodmanCapture(t *testing.T, file string) {
+func verifyPodmanCapture(t *testing.T, file string, requireExpected bool) {
 	t.Helper()
 	capture := podmanCapture(t, file)
+	if _, present := capture["profile_expectations"]; requireExpected && !present {
+		t.Fatal("live acceptance requires independently recorded profile expectations")
+	}
 	for _, key := range []string{"guard_inspect", "writer_inspect", "reader_inspect"} {
 		p, raw := podmanExpected(t, capture, key)
 		if validatePodmanInspection(raw, p) != nil {
@@ -89,7 +93,7 @@ func verifyPodmanCapture(t *testing.T, file string) {
 func TestPodmanNativeCapturedProfiles(t *testing.T) {
 	for _, arch := range []string{"amd64", "arm64"} {
 		t.Run(arch, func(t *testing.T) {
-			verifyPodmanCapture(t, filepath.Join("..", "..", "harness", "evidence", "031-podman-"+arch+"-discovery.json"))
+			verifyPodmanCapture(t, filepath.Join("..", "..", "harness", "evidence", "031-podman-"+arch+"-discovery.json"), false)
 		})
 	}
 }
@@ -101,7 +105,35 @@ func TestPodmanDiscoveryProfile(t *testing.T) {
 	if file == "" {
 		t.Skip("actual Podman discovery capture required")
 	}
-	verifyPodmanCapture(t, file)
+	verifyPodmanCapture(t, file, true)
+}
+
+func TestPodmanLiveCaptureRequiresExpectedIdentity(t *testing.T) {
+	capture := podmanCapture(t, filepath.Join("..", "..", "harness", "evidence", "031-podman-amd64-discovery.json"))
+	delete(capture, "profile_expectations")
+	raw, e := json.Marshal(capture)
+	if e != nil {
+		t.Fatal(e)
+	}
+	file := filepath.Join(t.TempDir(), "missing-expected.json")
+	if e = os.WriteFile(file, raw, 0600); e != nil {
+		t.Fatal(e)
+	}
+	executable, e := os.Executable()
+	if e != nil {
+		t.Fatal(e)
+	}
+	c := exec.Command(executable, "-test.run=^TestPodmanDiscoveryProfile$", "-test.count=1")
+	for _, env := range os.Environ() {
+		if !strings.HasPrefix(env, "ANV_PODMAN_DISCOVERY_CAPTURE=") {
+			c.Env = append(c.Env, env)
+		}
+	}
+	c.Env = append(c.Env, "ANV_PODMAN_DISCOVERY_CAPTURE="+file)
+	out, e := c.CombinedOutput()
+	if e == nil || !strings.Contains(string(out), "live acceptance requires independently recorded profile expectations") {
+		t.Fatal("live fixture without independent identity expectations did not refuse")
+	}
 }
 
 func TestPodmanProfileRefusesMetadataFaults(t *testing.T) {
