@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/anv-kernel-cleanup-review-nzuq9q2i/podman_discovery.py", line 471, in <module>
+    main()
+  File "/workspace/scratch/anv-kernel-cleanup-review-nzuq9q2i/podman_discovery.py", line 31, in main
+    raise RuntimeError('Optimized Python cannot qualify a backend')
+RuntimeError: Optimized Python cannot qualify a backend

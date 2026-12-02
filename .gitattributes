@@ -1,0 +1,6 @@
+# Preserve exact imported evidence bytes, including Windows report CRLF and
+# timestamped empty log lines. Whitespace allowances apply only to these captures.
+harness/evidence/native-core-2d69d6d/*.json -text whitespace=cr-at-eol
+harness/evidence/055-docker-regression.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/055-kernel-amd64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/055-kernel-arm64-job.log -text whitespace=-blank-at-eol,-blank-at-eof

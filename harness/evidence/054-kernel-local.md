@@ -50,3 +50,15 @@ named parent/data correspondence, without repair/chown. Additional cgroup mount
 root/device/membership/domain/freeze checks and honest non-atomic/swap scope are
 recorded. Current full local verify/integrity pass in054-kernel-remediated logs;
 actual remediated native qualification remains pending.
+
+Final checkpoint at2d69d6d: the actual native Linux amd64+arm64 managed kernel
+controls, exact fixture cleanup and service lifecycle now pass twice in055.
+Review053 verifies C15/C16 and native-schema/fixture fixes; earlier pending/failed
+checkpoints above remain historical. Empty Groups or exactly the redundant
+primary65534 is accepted; foreign/zero/mixed/duplicate/noncanonical entries refuse.
+Final local make verify passes in054-kernel-final-verify.log; corrected direct
+harness scripts pass9+1 tests in054-kernel-final-*-tests.log. An initial module-style
+invocation failed an import and is retained separately, not counted as a pass.
+Full required completion still returns1 with all80pending. Evidence056 records
+ten verified ZIPs and a runnable byte-proof replay. No Podman Work/recovery,
+non-Linux privileged kernel, VM/WSL2 or online admission is implied.

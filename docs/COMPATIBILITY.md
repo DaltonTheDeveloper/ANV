@@ -4,7 +4,7 @@ Every row is mandatory. A core PASS is not an advertised complete-platform gate.
 Full-platform requirements also include migration, portable injection, complete
 backend/VM/agent attack matrices, install/uninstall/packages and final review.
 
-| Native target | Core/lifecycle/migration/projection/installers at b3b022a | Full required product gate |
+| Native target | Core/lifecycle/migration/projection/installers at `2d69d6d` | Full required product gate |
 | --- | --- | --- |
 | Linux amd64 | PASS on ubuntu-24.04 | Incomplete |
 | Linux arm64 | PASS on ubuntu-24.04-arm | Incomplete |
@@ -15,7 +15,7 @@ backend/VM/agent attack matrices, install/uninstall/packages and final review.
 | WSL2 amd64 | Not yet executed | Incomplete |
 | WSL2 arm64 | Not yet executed | Incomplete |
 
-Evidence050–051 records actual six-native runs46792620981/46792628196, two clean
+Evidence055–056 records actual six-native runs46801548569/46801554945, two clean
 builds per target, Linux cross-filesystem controls, canonical source verification
 and matching binary checksums across independently scheduled native hosts.
 Current combined ZIPs were downloaded through the GitHub connector and their
@@ -33,10 +33,12 @@ independent implementation review044 is complete. Production Podman workspace
 selection/admission, common recovery, rootless and native VM paths are unfinished.
 The staged metadata parser and ready administrator service do not admit Work/Trusted.
 Read-only request-bound Unix API checks pass on both native Linux architectures
-at b3b022a (bounded review049, actual050). Other native targets compile/test its
-portable syntax/refusal paths; no privileged service support is claimed there.
-Host-trusted kernel workspace measurements and mutating API integration remain
-pending before Podman workspace admission.
+at `2d69d6d` (bounded review049, current actual055). Internal host-kernel
+PID/volume/resource/freezer checks pass actual rootful Linux amd64+arm64 controls
+in055, with bounded implementation review053. Other native targets compile/test
+portable syntax/refusal paths; no privileged service/kernel support is claimed
+there. Mutating API, common Work and V2 journal integration remain pending
+before Podman workspace admission.
 Optional Docker workspace journals/recovery pass actual hosted tests; native
 private-state/process-death lease and packaged CLI checks pass all six targets.
 

@@ -1,0 +1,109 @@
+['/workspace/scratch/toolchain/go/bin/go', 'test', '-race', '-count=1', '-v', './internal/guard', '-run', '^(TestKernel.*|TestPodmanLivePID.*|TestReviewer.*)$']
+=== RUN   TestKernelNativeOwnProcessAndFilesystemControls
+--- PASS: TestKernelNativeOwnProcessAndFilesystemControls (0.00s)
+=== RUN   TestKernelNativeStatusFormattingControl
+--- PASS: TestKernelNativeStatusFormattingControl (0.00s)
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Uid/missing
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Uid/duplicate
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Uid/unsafe
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Gid/missing
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Gid/duplicate
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Gid/unsafe
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Groups/missing
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Groups/duplicate
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Groups/unsafe
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapInh/missing
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapInh/duplicate
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapInh/unsafe
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapPrm/missing
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapPrm/duplicate
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapPrm/unsafe
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapEff/missing
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapEff/duplicate
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapEff/unsafe
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapBnd/missing
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapBnd/duplicate
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapBnd/unsafe
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapAmb/missing
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapAmb/duplicate
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapAmb/unsafe
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/NoNewPrivs/missing
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/NoNewPrivs/duplicate
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/NoNewPrivs/unsafe
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Seccomp/missing
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Seccomp/duplicate
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Seccomp/unsafe
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/NSpid/missing
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/NSpid/duplicate
+=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/NSpid/unsafe
+--- PASS: TestKernelRequiredStatusAndPrivilegeRefusals (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Uid/missing (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Uid/duplicate (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Uid/unsafe (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Gid/missing (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Gid/duplicate (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Gid/unsafe (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Groups/missing (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Groups/duplicate (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Groups/unsafe (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapInh/missing (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapInh/duplicate (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapInh/unsafe (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapPrm/missing (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapPrm/duplicate (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapPrm/unsafe (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapEff/missing (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapEff/duplicate (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapEff/unsafe (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapBnd/missing (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapBnd/duplicate (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapBnd/unsafe (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapAmb/missing (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapAmb/duplicate (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapAmb/unsafe (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/NoNewPrivs/missing (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/NoNewPrivs/duplicate (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/NoNewPrivs/unsafe (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Seccomp/missing (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Seccomp/duplicate (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Seccomp/unsafe (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/NSpid/missing (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/NSpid/duplicate (0.00s)
+    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/NSpid/unsafe (0.00s)
+=== RUN   TestKernelMountAndNetworkRefusals
+--- PASS: TestKernelMountAndNetworkRefusals (0.00s)
+=== RUN   TestKernelExplicitIncidentalMountSchema
+--- PASS: TestKernelExplicitIncidentalMountSchema (0.00s)
+=== RUN   TestKernelCgroupRootAndMembershipRefusals
+--- PASS: TestKernelCgroupRootAndMembershipRefusals (0.00s)
+=== RUN   TestKernelCgroupAndFrozenStateBindings
+--- PASS: TestKernelCgroupAndFrozenStateBindings (0.00s)
+=== RUN   TestPodmanLivePIDRequiresExactNativeState
+--- PASS: TestPodmanLivePIDRequiresExactNativeState (0.00s)
+=== RUN   TestReviewerNoAdditionalGroupAuthority
+--- PASS: TestReviewerNoAdditionalGroupAuthority (0.00s)
+=== RUN   TestReviewerKernelUnexpectedMountRefusal
+=== RUN   TestReviewerKernelUnexpectedMountRefusal//unexpected
+=== RUN   TestReviewerKernelUnexpectedMountRefusal//etc/hostname
+=== RUN   TestReviewerKernelUnexpectedMountRefusal//work/shadow
+--- PASS: TestReviewerKernelUnexpectedMountRefusal (0.00s)
+    --- PASS: TestReviewerKernelUnexpectedMountRefusal//unexpected (0.00s)
+    --- PASS: TestReviewerKernelUnexpectedMountRefusal//etc/hostname (0.00s)
+    --- PASS: TestReviewerKernelUnexpectedMountRefusal//work/shadow (0.00s)
+=== RUN   TestReviewerKnownResourcePathSelection
+--- PASS: TestReviewerKnownResourcePathSelection (0.00s)
+=== RUN   TestReviewerKernelPropagationRefusal
+=== RUN   TestReviewerKernelPropagationRefusal/shared:10
+=== RUN   TestReviewerKernelPropagationRefusal/master:10
+=== RUN   TestReviewerKernelPropagationRefusal/propagate_from:10
+--- PASS: TestReviewerKernelPropagationRefusal (0.00s)
+    --- PASS: TestReviewerKernelPropagationRefusal/shared:10 (0.00s)
+    --- PASS: TestReviewerKernelPropagationRefusal/master:10 (0.00s)
+    --- PASS: TestReviewerKernelPropagationRefusal/propagate_from:10 (0.00s)
+=== RUN   TestReviewerCuratedNativeMaskFormats
+--- PASS: TestReviewerCuratedNativeMaskFormats (0.00s)
+=== RUN   TestReviewerStatusDiagnosticDoesNotEchoPayload
+--- PASS: TestReviewerStatusDiagnosticDoesNotEchoPayload (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.036s

@@ -44,9 +44,11 @@ paths remain unfinished.
 
 With that controlled service running, a trusted native rootful Linux operator can
 run `anv podman-service-check PRIVATE_PROFILE`. It authenticates the actual Unix
-request peer and checks bounded service version/info declarations (049–050).
+request peer and checks bounded service version/info declarations (049–050/055).
 It takes no project/key/image/auth input, does not pull an image or run a coding
-session, and leaves Podman workspace/recovery admission disabled.
+session, and leaves Podman workspace/recovery admission disabled. Internal native
+Linux kernel measurements pass their synthetic controls in055; they add no public
+process-probe command or Podman project session. Development artifacts verify in056.
 
 On supported Linux Docker, `anv backend-check IMAGE_SHA256` checks the reviewed
 image's offline memory-workspace/freeze/copy/cleanup path using generated public

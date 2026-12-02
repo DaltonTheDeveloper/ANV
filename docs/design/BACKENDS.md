@@ -14,10 +14,13 @@ Podman Work/Trusted; full native/backend/VM/online gates remain incomplete.
 
 The follow-up read-only `podman-service-check` authenticates the actual Unix HTTP
 request connection and pins the provision/attempt/lease/socket/peer identity.
-Actual Linux amd64+arm64 checks and bounded review pass at b3b022a in049–050;
-six-native candidate bytes verify in051. This API transport is not a runtimeClient
-or workspace/recovery selector. Trusted kernel/PID/resource/freezer measurements
-and closed mutating API operations remain prerequisites for that admission.
+Actual Linux amd64+arm64 request checks pass (bounded review049, actual050/055).
+At `2d69d6d`, the internal known-CID host-kernel component also passes running/frozen
+and permissive/observer-namespace/volume-mode refusal controls on both Linux
+architectures (bounded review053, actual055); six-native candidate bytes verify
+in056. This transport is not a runtimeClient or workspace/recovery selector.
+Closed mutating operations, full pre-start policy and Work/V2 journal integration
+remain prerequisites for that admission. See PODMAN_WORKSPACE.md for exact scope.
 
 The first implementation introduces a closed runtimeClient interface with a
 Docker adapter. A transaction retains its selected executable/config/client for
@@ -116,8 +119,8 @@ recorded with their implementation and actual native tests; they are unsupported
 until then, and this command cannot complete their release gates.
 
 For actual controlled-product-service discovery and lifecycle instructions, see
-[PODMAN_SERVICE.md](PODMAN_SERVICE.md). Current evidence045 includes both manual
-and product-managed service tests on each Linux architecture;046 separately
+[PODMAN_SERVICE.md](PODMAN_SERVICE.md). Current evidence055 includes both manual
+and product-managed service/kernel tests on each Linux architecture;056 separately
 verifies downloaded native artifacts. A ready administrator service is a setup
 primitive, not permission to pass projects/authentication to Podman Work.
 

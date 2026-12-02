@@ -3,12 +3,28 @@
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
 incomplete until their complete native/backend/online requirements pass.
 
-New internal host-kernel capability measurement is implemented, with native
-process/namespace mapping, pidfd/birth binding, exact volume/mount correlation,
-current tmpfs inode metadata and host status/resource/freezer checks. Local tests
-pass; actual privileged native Linux controls are pending. Bounded independent
-review053 verifies C15/C16 fixes; early review052 remains separate. This has no public process-probe command and enables no Podman Work
-or recovery. Source intake still requires the future full adapter and journal.
+At verified application source `2d69d6d`, internal host-kernel capability measurement
+passes actual rootful Linux amd64+arm64 controls twice. Four running/frozen
+snapshots each pass eight checks while retaining the same PID/birth/cgroup;
+actual permissive container, changed observer namespace and tmpfs mode0755
+controls refuse. Exact fixture cleanup and service lifecycle pass. Evidence055
+preserves raw observations, failed development attempts and their fixes.
+
+Earlier attempts refused incorrect assumptions about the engine-created volume
+parent and redundant primary group, then exposed fixture cleanup tracking after
+an intentionally removed control. Those attempts remain failed. The current
+strict schema and exact-CID absence check pass; no runtime security bypass was
+added. This known development history does not explain the earlier undiagnosed
+owner-reported policy notices.
+
+The collector binds authenticated API state to native proc/cgroup filesystems,
+pidfd/birth, private namespaces, status/resources/freezer and an exact named
+tmpfs inode/mount. Handles remain live through final API checks. Independent
+review053 verifies C15/C16 lifetime/mount fixes and narrow native-schema/fixture
+corrections; early review052 remains separate. This is an internal capability
+component, with no public process-probe command. Work/Trusted/recovery still
+select Docker; full Podman workspace admission and its journal remain unfinished.
+Running reads are sequential snapshots, not continuous/atomic attestation.
 
 At source b3b022a, read-only podman-service-check passes actual native Linux
 amd64+arm64 request-bound API checks twice. Each request uses the same authenticated
@@ -17,12 +33,13 @@ socket inode, active attempt, lease and exact provision/configuration. Only boun
 version/info reads are exposed; there is no proxy, TCP, redirect or mutating API.
 It accepts no project/auth/image/key data. Bounded independent review049 found no
 confirmed defect within this scope; early review047 remains separate. Evidence050
-records actual results and negative-test limits;051 verifies current artifacts.
-Host-trusted kernel/resource/freezer measurements bound to the container PID/birth
-are still required before workspace admission. The API does not implement the
+records that earlier source and negative-test limits;055–056 record current
+regressions and artifacts. The internal kernel check now passes its native fixture;
+strict pre-start policy, mutating operations and journal integration are still
+required before source intake. The API does not implement the
 runtimeClient; Work, Trusted and recovery still select Docker.
 
-At current verified application source b3b022a, controlled rootful Linux Podman4.9.3 service
+At current verified application source `2d69d6d`, controlled rootful Linux Podman4.9.3 service
 provisioning passes actual amd64 and arm64 readiness, effective isolation and
 lifecycle tests. The two owner commands create and supervise a private pinned
 profile, reject existing endpoints and changed configuration, exclude concurrent
@@ -30,7 +47,7 @@ supervisors, and retain a durable restart block after unknown termination.
 They accept no project/auth inputs. The underlying API has full trusted
 administrator authority and must never be exposed to an agent. Production
 Work/Trusted still select Docker; Podman workspace admission is unfinished.
-See docs/design/PODMAN_SERVICE.md and evidence042–051.
+See docs/design/PODMAN_SERVICE.md and evidence042–056.
 
 Both managed and separate unmanaged synthetic Podman fixtures pass positive
 write/network controls, actual UID/caps/NNP/seccomp/private namespaces, resource
@@ -70,7 +87,7 @@ Both current hosted Docker runs pass original guard/trusted-run, expiry/signals,
 legacy and migrated edit/test/manual-patch/original-retention, active lease,
 actual CLI SIGKILL orphan, paused/idempotent recovery and exact resource cleanup.
 The local rootless Docker freezer is still unavailable; there is no bypass.
-Evidence037/040/045 is historical journal proof;050 records current regressions.
+Evidence037/040/045 is historical journal proof;055 records current regressions.
 
 Two independent current native runs pass all six Windows/macOS/Linux amd64+arm64
 core, dotenv/V1–V3, migration/archive lifecycle, signed projection, key defenses,
@@ -78,14 +95,14 @@ installers and journal/lease tests with -count=1 and required executed markers.
 Packaged runtime-init controls and two empty-cache builds per target pass.
 Linux/macOS race/vet/build/source vulnerability scans and assembly also pass.
 Service parser/CLI/readiness models run natively on all six; actual privileged
-service provisioning is supported and tested only on native Linux.
+service provisioning and host-kernel measurement are tested only on native Linux.
 
 Ten downloaded ZIP digests match GitHub metadata: six native reports/build pairs,
 two independently assembled candidates and two backend observation bundles.
 Internal checksums and exact-Git source archives verify; both clean native builds
 per target match candidate bytes, all six binaries match across independent runs,
-and local Linux bytes match CI. Full reports are in native-core-b3b022a/ and
-evidence051. The GitHub connector resolved the prior ZIP redirect blocker.
+and local Linux bytes match CI. Full reports are in native-core-2d69d6d/ and
+evidence056. The GitHub connector resolved the prior ZIP redirect blocker.
 These are development candidates; full-product packages and final artifacts
 remain pending. The full completion job is intentionally red with all80 pending.
 
@@ -96,8 +113,9 @@ required; encoded/embedded/old/unrelated credentials are not automatically found
 Earlier owner-reported policy notices have no available diagnostic; do not invent
 a cause. Old access/reviewer blockers are resolved.
 
-Next: trusted host-kernel/PID/resource/freezer measurement, direct authenticated
-mutating Podman workspace client/capability admission and common recovery, then native VM/WSL2 acceptance; portable trusted-application injection;
+Next: direct authenticated mutating Libpod operations, common Work admission and
+a separate V2 Podman journal/exact recovery, with real edit/test/patch and attack
+acceptance, then native VM/WSL2 acceptance; portable trusted-application injection;
 PTY/full reviewed text changes/dependencies/explicit network and separately limited
 real Codex/Claude/generic auth. Full migration fault/rebind/multiple-original cases,
 Homebrew/WinGet/Linux packages, final artifacts and full independent review remain

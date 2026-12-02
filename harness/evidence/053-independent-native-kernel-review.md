@@ -57,11 +57,11 @@ isolated snapshot. component-tests-before.log preserves exact results.
 The implementation agent reports that the first actual managed runs at 463b430
 on both Linux architectures stopped at native volume metadata: the code required
 a UID0 named volume parent, while pinned Podman4.9.3 creates that exact parent
-UID/GID65534 mode0700. No kernel PASS is attributed to those failed runs.
+UID/GID 65534 mode 0700. No kernel PASS is attributed to those failed runs.
 
 The revised schema is reasonable with protected root-private UID0 profile/graph
 ancestors, UID0 nonwritable graph/volumes, independent name/label/transaction,
-exact UID/GID65534 mode0700 named parent and _data-only agent mount. The host
+exact UID/GID 65534 mode 0700 named parent and _data-only agent mount. The host
 parent is unreachable through those private ancestors and is not passed to the
 agent. Pin/open the parent natively, refuse links, compare native identity and
 open _data through it; revalidate named data/API volume/mount correspondence
@@ -223,3 +223,221 @@ No critical/high finding was identified within this bounded component review.
 This does not certify the full product, future common Work/recovery integration,
 other platforms/VMs or online agent authentication/network behavior. Full 80
 completion gates and future actual acceptance requirements remain in force.
+
+## Native observed-schema follow-up at 22d9ccc
+
+Source 22d9ccccdc7808d51cc998c67669f8675514b3ee was reviewed using a separate
+isolated archive at /workspace/scratch/anv-kernel-native-schema-review-coz_l26c.
+No production edits, network, daemon, sudo or target-process collection was
+performed. Original C15/C16 history and their verified fixes above remain intact.
+
+The new /dev rule requires RO+nosuid rather than RW. Known null masks require
+RO rather than relying on a nosuid flag absent from actual observed null binds.
+Only the fixed additional /sys/dev/block mask is admitted, with the same RO
+tmpfs root and exact 0k mask size as other approved empty masked directories.
+Unknown destinations/duplicates, /work descendants/nonprivate propagation, RW
+system/masked paths, wrong size/mode/flags and independent API provenance remain
+subject to their prior refusal policy. This is an observed read-only schema
+adjustment, not a writable fallback or admission of Podman Work. The current
+RO null mask condition replaces a nosuid condition; it should not be described
+as a strict syntactic subset of all previously accepted inputs.
+
+Status parsing now returns only fixed field-specific diagnostic labels and
+forwards those errors through measureKernel. Policy assertions are unchanged:
+all four UID/GID values 65534, empty Groups, all five zero capability words,
+NNP 1/Seccomp 2 and namespaced init PID. Missing/malformed/duplicate data still
+refuse. The own-native-status test preserves actual local unrelated formatting
+while substituting policy values: it proves parser compatibility only, not this
+process or any container satisfying isolation policy. An independent synthetic
+value-echo regression confirms malformed values are absent from errors.
+
+Actual local component command (offline toolchain/environment as above):
+
+```
+go test -race -count=1 -v ./internal/guard -run '^(TestKernel.*|TestPodmanLivePID.*|TestReviewer.*)$'
+```
+
+Exit 0, 1.033s. tests.log retains the exact invocation and PASS markers. It includes
+all kernel parsers, own-process controls, native status-format control, live-state
+parsers, retained C15/C16 reviewer fixtures and independent curated-format replay.
+For each architecture, replay used the nine recorded /dev/null/masked-directory
+formats against a synthetic root+/work control. Recorded RO formats pass; RW
+/dev, RW null and RW /sys/dev/block substitutions and nonzero mask size refuse.
+This consumes historical redacted descriptors; it is not a live native run.
+Python syntax and -O explicit refusal pass (harness-offline.log).
+
+Both downloaded artifact ZIP SHA256 digests were independently recomputed:
+
+- Artifact 15564597514: sha256:f1d15b8e72114185bc7360ccc87fa6cc28507db2df3b3824a394f501f0a8e62b; qualification_pass=false.
+- Artifact 15563299795: sha256:134ec3dc37916dbdc26f2410c355ea4c446c008e932fef9100af99fcc824c2c7; qualification_pass=false.
+
+Their backend-managed-out/discovery.json source is 8d0919de0e78dc8c0ae65316142bf85b5623184c.
+The reports show protected root-owned graph/volumes, UID/GID 65534 mode 0700 exact
+named parent and tmpfs_data mode 0700/UID/GID 65534, 32768*4096=128MiB. The code
+advanced past volume metadata and then refused native UID/caps/NNP/seccomp.
+These are failed qualification attempts; passing guest self-reports and partial
+volume observations do not imply host kernel qualification. Later measurements,
+frozen transitions and source/Work/recovery/VM/online admission remain unproven
+by this review.
+
+Fixture-only recommendation: the new Python diagnostic collector reopens a
+fresh numeric PID from CLI inspect and reads status/cgroup/mountinfo through
+pathnames without explicit read bounds. Keep that diagnostic tied to the exact
+synthetic CID/birth/native proc handle, impose native size limits and suppress
+all output until identity remains verified. No wrong-target read was observed,
+and this recommendation does not describe the production pidfd-based collector.
+The reviewed artifact descriptors are curated/redacted as intended.
+
+Exact 22d9ccc source SHA256 manifest:
+
+```json
+{
+  "internal/guard/kernel.go": "f58881c7f9f615173e6e3a5446613155dfc9af93d2734731657c2ed227c70775",
+  "internal/guard/kernel_linux.go": "cc91693bcd70acf4071b72a15517ca84f25e3dc38b41b711e3fe12c305edf13a",
+  "internal/guard/kernel_other.go": "81ebe0ea2160f8b5a5d19245d84002c5979b1746680e0d2a2018e2cf8dbc3542",
+  "internal/guard/kernel_test.go": "8f7378af75a19c880e5eb968d66b64366d5ed7b3c42d41a2c2f5417dcccf7b48",
+  "internal/guard/kernel_linux_test.go": "279f6978d5e4f39f63b409c222c6ea45b311863436c380948d8e42626a5325f8",
+  "internal/guard/kernel_acceptance_test.go": "374f383a0c8f03b516940ff6217076f2cde4382a2ed4158688bf1ccf66133771",
+  "internal/guard/podman_api.go": "acf711e379f6f37fb74d381398180a524625cc8f109cebb2ed42a2581eb03e8b",
+  "internal/guard/podman_api_linux.go": "ce351581741a1d8ae434b04f6e2894308240dbb3a371bf2da0c89122d0e24f30",
+  "internal/guard/podman_profile.go": "722834aece365c7d55c1c91b58d5c0224a7ad3a94675ff24cba5983e0f46f690",
+  "harness/podman_discovery.py": "737a47540009e215ead928f16f72aad007ef8b1246a6bdc2482af515927c53df",
+  "docs/design/PODMAN_WORKSPACE.md": "7b9b8b2fb8657107705bc06a8ecf0b5174f96939e8a740a7c055023c507be8ef",
+  "internal/guard/kernel_status_native_test.go": "eeb7743936ed447c583d72c5f5b324d7706d8682ba9513e604bb2ebbfc8f9214"
+}
+```
+
+## Redundant-primary group and bound diagnostics follow-up
+
+Reviewed working-tree source over 22d9ccc, identified by the exact manifest below.
+The revised native policy accepts an empty Groups list or exactly one literal
+65534 after whitespace trimming. All four real/effective/saved/filesystem GIDs
+are still independently required to be 65534 first. A redundant supplementary
+entry matching the already-authorized primary/filesystem group adds no POSIX
+group access authority. Every foreign, mixed, duplicate, missing or noncanonical
+group representation refuses. Capability/UID/NNP/seccomp checks remain unchanged.
+This helper is called by the internal Podman measurement; no Docker/default
+guard call site uses kernelStatus. The docs now say no additional group authority
+rather than claiming a literally empty native getgroups result.
+
+The independent reviewer fixture was preserved unchanged between snapshots. At
+22d9ccc it failed only its legitimate redundant-primary positives; after the
+change both empty/primary positives and all negatives pass. Negatives include
+zero/foreign/mixed/duplicate/noncanonical/missing groups and a mismatch in each
+of the four primary GID slots. The final isolated offline command was:
+
+```
+go test -race -count=1 -v ./internal/guard -run '^(TestKernel.*|TestPodmanLivePID.*|TestReviewer.*)$'
+```
+
+Exit 0, 1.036s. Logs: group-before.log and group-diagnostic-tests.log in the existing
+coz_l26c snapshot. C15/C16 regressions, native-status-format control, curated
+mask replay and non-echo diagnostics continue to pass.
+
+The previous fixture-only diagnostic recommendation is addressed: the embedded
+collector holds pidfd plus a proc directory, opens fixed files FD-relative with
+O_NOFOLLOW, bounds stat/cgroup/status/mountinfo, verifies exact CID cgroup leaf
+before status/mount reads and checks live pidfd/stable birth/cgroup after.
+Dedicated kernel_failed_host_fields is retained only after a second exact API
+CID/PID/StartedAt agreement. The general command transcript can already contain
+the inner-bound diagnostic output before that outer check; it is failed-run
+diagnostic metadata, not a successful full outer attestation.
+
+The exact embedded program was AST-parsed and exercised only against this
+reviewer's own unprivileged native process with a deliberately wrong synthetic
+CID. It read only stat and cgroup and refused before status/mountinfo/output.
+Its read function was separately exercised on synthetic temporary regular files:
+exact bound accepted, bound+1 refused, final symlink refused. No target process,
+daemon, network, privileged action, process environment/memory or contents of
+any project/volume were read. Saved derived results: diagnostic-own-negative.json
+and diagnostic-bounds.json. This is negative/parser proof only; no successful
+managed target diagnostic or runtime isolation is attested by this reviewer.
+
+Third actual failure artifacts were independently digest-checked:
+
+- Artifact 15566260182: sha256:3d740219c6e59f229bd7c679d0e7051e2eaba59758d7f969c95f2d793036cbbb; source 22d9ccc; qualification_pass=false.
+- Artifact 15565037342: sha256:03562873f67e59ba185850d0a6bf6582b80b53351230deb09be94c6292c89be6; source 22d9ccc; qualification_pass=false.
+
+Both approved status captures report Groups=65534, all UID/GID slots 65534, all
+five capability words zero, NNP 1/seccomp 2, namespaced init and exact full-CID
+cgroup leaf. These facts explain the prior Groups refusal; they do not convert
+the prior failed job into a pass. Final new-source native running/frozen/resource
+checks and future Work/recovery/platform/online gates remain pending.
+
+Reviewed group/diagnostic source SHA256 manifest:
+
+```json
+{
+  "internal/guard/kernel.go": "36665c8788719568b16d7eb05d2bdea238211c2fc81319135d1ebe30cddcb272",
+  "internal/guard/kernel_linux.go": "cc91693bcd70acf4071b72a15517ca84f25e3dc38b41b711e3fe12c305edf13a",
+  "internal/guard/kernel_other.go": "81ebe0ea2160f8b5a5d19245d84002c5979b1746680e0d2a2018e2cf8dbc3542",
+  "internal/guard/kernel_test.go": "b5355e3dba77cca581a5ae5d4a6c92eecb25f1b36b9a6ec6a24f5e30c33d94ac",
+  "internal/guard/kernel_linux_test.go": "279f6978d5e4f39f63b409c222c6ea45b311863436c380948d8e42626a5325f8",
+  "internal/guard/kernel_acceptance_test.go": "374f383a0c8f03b516940ff6217076f2cde4382a2ed4158688bf1ccf66133771",
+  "internal/guard/podman_api.go": "acf711e379f6f37fb74d381398180a524625cc8f109cebb2ed42a2581eb03e8b",
+  "internal/guard/podman_api_linux.go": "ce351581741a1d8ae434b04f6e2894308240dbb3a371bf2da0c89122d0e24f30",
+  "internal/guard/podman_profile.go": "722834aece365c7d55c1c91b58d5c0224a7ad3a94675ff24cba5983e0f46f690",
+  "harness/podman_discovery.py": "007894e4774fe2a1700c64c835f2e5a149db824dddbdc7645a0a28c991d93ad0",
+  "docs/design/PODMAN_WORKSPACE.md": "ef5e44f637812634dc11418e3440e9f862f98f062bef57b932ed17198d167248",
+  "internal/guard/kernel_status_native_test.go": "eeb7743936ed447c583d72c5f5b324d7706d8682ba9513e604bb2ebbfc8f9214"
+}
+```
+
+## Fourth actual attempt and narrow cleanup-bookkeeping correction
+
+Both downloaded fourth managed-discovery artifacts were independently rehashed:
+
+- Artifact 15566124141: sha256:3f38fbe0a02498c192f5c8ff42d0a407c4b4f42bef0582f0894042dc93b120eb.
+- Artifact 15565617462: sha256:f246439451656a7fb66bffa0bba1f4f1974bd957735fb922eb14ec9d35bffc45.
+
+Both identify source 14a29f51d5874b332c68c36320618b7b89d6568a and explicitly
+qualification_pass=false. Their seven host observations comprise four positive
+measurements (running/frozen/running/frozen) with all eight checks true and the
+same native process identity, plus three expected negative controls (permissive,
+observer namespace, actual volume mode). Workspace admission is false. Direct
+frozen copy is verified; all capability flags except exact_fixture_cleanup are
+true. No main error is recorded. The sole cleanup error is "cannot establish
+container absence".
+
+The command transcripts confirm the permissive control was intentionally
+removed successfully by exact CID before writer freeze, then its still-tracked
+generated name was later inspected during final cleanup. That generic inspect
+returns 125/"no such object". The existing conservative absence test does not
+recognize that result and records cleanup failure. These are partial native
+positives inside failed overall qualification attempts, not retrospective passes
+or this reviewer's runtime execution.
+
+The sole new fixture change records CID->generated-name after validated create
+output. After the intentional successful exact-CID removal it requires
+container exists for that same CID to return exactly 1, then retires only its
+exact mapped name. A present result 0 or engine/transport result 125 raises before
+retiring the name. A removal error also leaves it tracked. It does not broaden
+any stderr absence heuristic, perform name-based deletion, prune, change a
+backend or alter product Go. Reviewed Go source hashes still match the previous
+component verification. No new concrete issue was identified in this narrow
+bookkeeping change.
+
+Offline control-flow verification used the exact AST-extracted call/pod/create
+functions and retirement statements with an in-memory command-result provider;
+no CLI client, daemon, socket or privileged process was executed. Successful
+removal+exists 1 retires only the control name while preserving the writer name.
+exists 0, exists 125 (even with "no such object" text) and rm 125 all fail and retain
+tracking. Python AST and explicit -O refusal also pass. These are bookkeeping
+unit checks, not substitutes for actual native cleanup proof.
+
+Evidence directory: /workspace/scratch/anv-kernel-cleanup-review-nzuq9q2i.
+artifact-summary.json retains derived artifact checks; bookkeeping-tests.json
+retains four control outcomes; optimized-refusal.log and exact extracted source
+statements are preserved. The tested harness bytes were rehashed against the
+shared repository after testing and remain identical:
+
+```json
+{
+  "harness/podman_discovery.py": "2be054a374765ced7806eebdd4c1a6de126bbeb0eb66d0fb36b5157d4c6c08c4"
+}
+```
+
+A full actual new-source run including managed cleanup and service lifecycle is
+still required before the new fixture qualifies. Product Podman Work/recovery,
+VM/desktop platforms, online sessions and the full completion contract remain
+separate pending gates; this review supplies no release certification.

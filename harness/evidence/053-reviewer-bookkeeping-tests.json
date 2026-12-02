@@ -1,0 +1,30 @@
+[
+  {
+    "case": "absent",
+    "only_exact_cid_used": true,
+    "tracker_retired": true,
+    "other_name_preserved": true,
+    "error125_not_accepted_as_absence": true
+  },
+  {
+    "case": "still-present",
+    "only_exact_cid_used": true,
+    "tracker_retired": false,
+    "other_name_preserved": true,
+    "error125_not_accepted_as_absence": true
+  },
+  {
+    "case": "engine-error",
+    "only_exact_cid_used": true,
+    "tracker_retired": false,
+    "other_name_preserved": true,
+    "error125_not_accepted_as_absence": true
+  },
+  {
+    "case": "rm-error",
+    "only_exact_cid_used": true,
+    "tracker_retired": false,
+    "other_name_preserved": true,
+    "error125_not_accepted_as_absence": true
+  }
+]

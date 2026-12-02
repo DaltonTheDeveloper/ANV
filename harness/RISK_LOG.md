@@ -1,5 +1,22 @@
 # Current risks and review provenance
 
+## Current kernel component
+
+At application source2d69d6d, evidence055 records actual rootful Linux amd64+arm64
+running/frozen kernel controls, actual permissive/observer-namespace/volume-mode
+refusals, exact cleanup and service lifecycle. Separate bounded review053 found
+and verified C15 Medium retained process-handle lifetime and C16 Medium strict
+incidental mount/propagation fixes. Review052 is early design provenance.
+
+The component grants no Podman Work/Trusted/recovery admission. Full pre-start
+metadata and controlled-runtime policy remain independently required. Sequential
+running measurements are not atomic/continuous attestation; memory.max does not
+bound combined RAM+swap or promise erasure. Only-loopback/init status cannot
+replace the complete network/subprocess/agent attack matrix. Native rootful Linux
+does not attest rootless, VM/WSL2 or online scope. All80 complete-product cells
+remain pending; no final full-product review or release certification is claimed.
+The prior failed metadata/status/fixture attempts and corrections remain in055.
+
 ## Completed baseline review
 
 Receiving Codex independently reviewed f454219 and verified fixes through 281986e.

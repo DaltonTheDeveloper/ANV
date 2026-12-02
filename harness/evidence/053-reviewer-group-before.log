@@ -1,0 +1,8 @@
+['/workspace/scratch/toolchain/go/bin/go', 'test', '-race', '-count=1', '-v', './internal/guard', '-run', '^TestReviewerNoAdditionalGroupAuthority$']
+=== RUN   TestReviewerNoAdditionalGroupAuthority
+    reviewer_group_authority_test.go:8: empty or redundant primary group refused
+    reviewer_group_authority_test.go:8: empty or redundant primary group refused
+--- FAIL: TestReviewerNoAdditionalGroupAuthority (0.00s)
+FAIL
+FAIL	github.com/DaltonTheDeveloper/ANV/internal/guard	0.013s
+FAIL

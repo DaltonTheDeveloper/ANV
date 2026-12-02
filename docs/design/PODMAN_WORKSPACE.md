@@ -6,11 +6,12 @@ unchanged. Rootless, desktop VM, WSL2, PTY and online paths remain mandatory wor
 
 The first implementation is the read-only `podman-service-check PRIVATE_PROFILE`
 command. It authenticates the actual Unix HTTP request connection and checks
-bounded service version/info declarations. At b3b022a, actual native Linux
-amd64+arm64 checks pass in050, bounded independent implementation review049 is
-complete, and six-native development artifacts verify in051. No runtimeClient,
-Work/Trusted or recovery selector uses this transport yet. Native kernel workspace
-measurements below remain an admission prerequisite, not an implemented feature.
+bounded service version/info declarations (review049, actual050). At `2d69d6d`,
+the internal known-CID host-kernel component below passes actual rootful Linux
+amd64+arm64 controls in055, with bounded independent review053 and six-native
+development artifacts verified in056. No runtimeClient, Work/Trusted or recovery
+selector uses this transport yet. Integration and mutating operations remain
+admission prerequisites; the kernel component alone admits no source.
 
 The first Podman workspace path will require an explicit native rootful Linux
 operator, a running ANV-controlled service profile and a distinct initialized
@@ -60,7 +61,7 @@ or final package/review proof.
 
 ## Trusted native kernel measurement contract
 
-The next internal read-only capability check obtains the known container's live
+The implemented internal read-only capability check obtains the known container's live
 PID from the authenticated service, pins its PID/birth with a pidfd and an open
 native proc directory, and compares the same daemon PID/state before and after
 measurement. The observer and service must first share PID/mount/user/cgroup
@@ -116,11 +117,53 @@ API/no-host-bind and controlled service/runtime policy remain independent.
 Unrecognized native layout refuses until actual observations qualify a reviewed
 schema; it cannot silently broaden this allowlist.
 
-Initially only the synthetic managed-service fixture invokes this internal
-measurement against its exact writer before/after freeze, and against its own
-permissive negative control. It is not a public CID/process inspection command
+Only the synthetic managed-service fixture invokes this internal measurement.
+At `2d69d6d`, actual Linux amd64+arm64 runs pass four running/frozen snapshots with
+eight checks each and the same process identity. Its actual permissive control,
+changed observer mount namespace and changed tmpfs mode refuse; cleanup and
+service lifecycle pass. Evidence055 retains exact scope and earlier failed runs.
+It is not a public CID/process inspection command
 or permission to run Podman Work. Before source intake, the future common Work
 adapter must perform strict pre-start metadata validation, these live kernel
 measurements and actual freezer transitions, then preserve and recheck that same
 process identity before frozen export. Recovery still requires its separate exact
 authority and journal protocol.
+
+
+## Next implementation sequence (planned, unsupported)
+
+Replace only runtimeClient's internal operation result with an IO/Run/Output
+abstraction so Docker can retain its existing exec adapter and Podman can use
+direct HTTP on the same authenticated connection for each request. Preserve
+agent exit status, cancellation and selected-client background cleanup. A
+separate peer preflight followed by a Podman CLI connection is insufficient.
+Docker V1 secret approvals must never be reinterpreted as Podman authority.
+
+Implement bounded typed Libpod4.9.3 image/container/volume/create/start/freeze/
+exec/archive/removal operations; expose no arbitrary URL or public process probe.
+Validate the independently supplied native image ID and exact generated resource
+identity. Exec must authenticate its upgraded connection and bound stream frames,
+handle stdin half-close and cancellation, and never close borrowed user stdin.
+PTY remains separately pending. No host process, socket or endpoint fallback.
+
+Integrate full pre-start metadata with actual running/frozen/unfrozen checks
+before intake and same-identity frozen checks before bounded archive export.
+Retain one selected service/client and exact image/CID/volume/transaction through
+every phase. Workspaces accept no project secret or vault/key. Initially preserve
+the existing reviewed-text limitation until broader patches are implemented.
+
+Add a canonical V2 Podman journal binding backend, protected profile, provision
+and generation, active attempt, peer PID/birth and socket identity. Preserve
+Docker V1 intent semantics. Recovery first handles a workspace supervisor crash
+with the same responsive controlled service. Before removal, require exact
+backend-specific presence/ownership and known immutable resource identity;
+unknown create/volume identity, replaced service or corrupt state stays unresolved.
+No prune, automatic unknown-service adoption or blind marker/socket removal.
+Service/VM loss needs its own explicit verified reconciliation protocol.
+
+Require early and final bounded independent review, real native Linux amd64+arm64
+edit/test/applicable-patch/subprocess/original-retention plus tampering, active
+lease, interruption and exact recovery controls; preserve six-native/core/Docker
+regressions. Then continue equivalent VM/WSL2, portable trusted application,
+PTY/full-text/dependency/network/limited-auth/real-agent and final package gates.
+These steps are implementation guidance, not evidence that the paths exist.

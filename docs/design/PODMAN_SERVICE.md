@@ -44,11 +44,13 @@ Unix API connection. It checks SO_PEERCRED on that same connection before sendin
 the HTTP request, binds the peer PID/birth/executable/argv and private socket to
 the active provision/attempt/lease, bounds version/info output and refuses
 redirects, proxies or changed identity. It exposes no arbitrary API, project,
-key, image or auth input and does not admit Work/Trusted/recovery. At b3b022a,
-actual native Linux amd64+arm64 request-transport checks pass in050 and bounded
-independent implementation review049 is complete. The changed-expectation tests
-do not prove live service-replacement behavior. Host-trusted container kernel/
-resource/PID/freezer checks remain required before workspace admission.
+key, image or auth input and does not admit Work/Trusted/recovery. Actual native
+Linux amd64+arm64 request checks pass (review049, actual050/current055). Internal
+known-CID kernel/resource/PID/freezer measurement now also passes actual rootful
+Linux controls at `2d69d6d` (review053, actual055). The public command exposes only
+version/info; no arbitrary CID probe is added. Changed-expectation tests do not
+prove live service replacement. Mutating operations, strict pre-start policy and
+common Work/journal integration remain required before workspace admission.
 See [workspace admission plan](PODMAN_WORKSPACE.md) for the remaining work.
 
 The second command stays in the foreground. Its status identifies the supervisor

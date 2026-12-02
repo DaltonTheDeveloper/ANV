@@ -1,0 +1,763 @@
+{
+  "source_commit": "2d69d6dc22f9d1a424100e4a9ddd6e27afd9e10d",
+  "classification": "ROOTFUL_NATIVE_LINUX_KERNEL_CAPABILITY_MEASUREMENT_ONLY",
+  "full_product_completion": false,
+  "mandatory_completion_cells_pending": 80,
+  "podman_workspace_admission": false,
+  "podman_trusted_execution": false,
+  "common_recovery_enabled": false,
+  "scope": "Internal known-CID host-kernel measurements via the actual authenticated controlled native rootful Podman4.9.3 request connection; actual Linux amd64+arm64 fixture only. CLI Work/Trusted/recovery still select Docker.",
+  "workflow_runs": [
+    {
+      "id": 46801548615,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46801548615",
+      "jobs": [
+        {
+          "id": 143188966916,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188967545,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46801554937,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46801554937",
+      "jobs": [
+        {
+          "id": 143188988857,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188989115,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46801548569,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46801548569",
+      "jobs": [
+        {
+          "id": 143188966364,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188966665,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188966734,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188966746,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188966855,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188966977,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143190376472,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46801554945,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46801554945",
+      "jobs": [
+        {
+          "id": 143188989336,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188989673,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188989677,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188989687,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188989775,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188989802,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143190080760,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46801548600,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46801548600",
+      "jobs": [
+        {
+          "id": 143188966687,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188966989,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143188967060,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188967156,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188967393,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143190264866,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46801555032,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46801555032",
+      "jobs": [
+        {
+          "id": 143188989284,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188989650,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188989681,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143188989704,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143188989973,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143190527462,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "expected_full_product_failure": "Both full-product-completion jobs fail deliberately: all80 full required native/backend/agent/package/review gates remain pending. Core/component passes cannot satisfy incomplete full cells.",
+  "actual_kernel_observations": [
+    {
+      "architecture": "amd64",
+      "path": "harness/evidence/055-kernel-service-amd64-actual.json",
+      "sha256": "7813100fd4fa974e38bf8ed8c07816deb087fd267e2edb61e270f8de3e72d1c4",
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1018-aws"
+      },
+      "measurements": [
+        {
+          "changed_expected_identity_refused": true,
+          "measurement": {
+            "identity": {
+              "pid": 5366,
+              "birth": "12360",
+              "cgroup": "/libpod_parent/libpod-27d9428a7a946d4002d93dd836cf2575c8d476b082cfb469cc9f85da2121ddd9"
+            },
+            "frozen": false,
+            "checks": {
+              "effective_freezer_state": true,
+              "effective_resources": true,
+              "loopback_only_network": true,
+              "native_proc_and_cgroup2": true,
+              "pidfd_and_birth_binding": true,
+              "private_namespaces": true,
+              "readonly_root_bounded_tmpfs": true,
+              "uid_caps_nnp_seccomp": true
+            }
+          },
+          "phase": "running",
+          "workspace_admission": false,
+          "wrong_actual_frozen_phase_refused": true
+        },
+        {
+          "phase": "permissive",
+          "actual_host_measurement_refused": true,
+          "workspace_admission": false
+        },
+        {
+          "phase": "observer-namespace",
+          "actual_native_fault_refused": true,
+          "workspace_admission": false
+        },
+        {
+          "changed_expected_identity_refused": true,
+          "measurement": {
+            "identity": {
+              "pid": 5366,
+              "birth": "12360",
+              "cgroup": "/libpod_parent/libpod-27d9428a7a946d4002d93dd836cf2575c8d476b082cfb469cc9f85da2121ddd9"
+            },
+            "frozen": true,
+            "checks": {
+              "effective_freezer_state": true,
+              "effective_resources": true,
+              "loopback_only_network": true,
+              "native_proc_and_cgroup2": true,
+              "pidfd_and_birth_binding": true,
+              "private_namespaces": true,
+              "readonly_root_bounded_tmpfs": true,
+              "uid_caps_nnp_seccomp": true
+            }
+          },
+          "phase": "frozen",
+          "workspace_admission": false,
+          "wrong_actual_frozen_phase_refused": true
+        },
+        {
+          "phase": "volume-mode",
+          "actual_native_fault_refused": true,
+          "workspace_admission": false
+        },
+        {
+          "changed_expected_identity_refused": true,
+          "measurement": {
+            "identity": {
+              "pid": 5366,
+              "birth": "12360",
+              "cgroup": "/libpod_parent/libpod-27d9428a7a946d4002d93dd836cf2575c8d476b082cfb469cc9f85da2121ddd9"
+            },
+            "frozen": false,
+            "checks": {
+              "effective_freezer_state": true,
+              "effective_resources": true,
+              "loopback_only_network": true,
+              "native_proc_and_cgroup2": true,
+              "pidfd_and_birth_binding": true,
+              "private_namespaces": true,
+              "readonly_root_bounded_tmpfs": true,
+              "uid_caps_nnp_seccomp": true
+            }
+          },
+          "phase": "running",
+          "workspace_admission": false,
+          "wrong_actual_frozen_phase_refused": true
+        },
+        {
+          "changed_expected_identity_refused": true,
+          "measurement": {
+            "identity": {
+              "pid": 5366,
+              "birth": "12360",
+              "cgroup": "/libpod_parent/libpod-27d9428a7a946d4002d93dd836cf2575c8d476b082cfb469cc9f85da2121ddd9"
+            },
+            "frozen": true,
+            "checks": {
+              "effective_freezer_state": true,
+              "effective_resources": true,
+              "loopback_only_network": true,
+              "native_proc_and_cgroup2": true,
+              "pidfd_and_birth_binding": true,
+              "private_namespaces": true,
+              "readonly_root_bounded_tmpfs": true,
+              "uid_caps_nnp_seccomp": true
+            }
+          },
+          "phase": "frozen",
+          "workspace_admission": false,
+          "wrong_actual_frozen_phase_refused": true
+        }
+      ],
+      "managed_controls": {
+        "managed_service_single_owner_lease": true,
+        "managed_service_authenticated_request_transport": true,
+        "positive_root_write_and_network": true,
+        "actual_uid_caps_nnp_seccomp": true,
+        "actual_private_namespaces": true,
+        "actual_resources": true,
+        "root_readonly_network_none_clean_env": true,
+        "private_bounded_memory_workspace": true,
+        "freezer_preflight": true,
+        "host_trusted_kernel_pid_resource_freezer_binding": true,
+        "readonly_peer_policy": true,
+        "frozen_export_via_readonly_peer": true,
+        "actual_podman_metadata_profile": true,
+        "exact_fixture_cleanup": true
+      },
+      "unmanaged_controls": {
+        "positive_root_write_and_network": true,
+        "actual_uid_caps_nnp_seccomp": true,
+        "actual_private_namespaces": true,
+        "actual_resources": true,
+        "root_readonly_network_none_clean_env": true,
+        "private_bounded_memory_workspace": true,
+        "freezer_preflight": true,
+        "readonly_peer_policy": true,
+        "frozen_export_via_readonly_peer": true,
+        "actual_podman_metadata_profile": true,
+        "exact_fixture_cleanup": true
+      },
+      "lifecycle": {
+        "create_only_private_provision": true,
+        "all_preexisting_endpoint_types_refused_unchanged": true,
+        "config_tamper_refused": true,
+        "nonempty_hook_directory_refused": true,
+        "active_service_lease_refused": true,
+        "normal_cancel_reaps_child_and_retains_profile": true,
+        "supervisor_death_attempt_marker_blocks_restart": true,
+        "actual_supervisor_sigkill_direct_child_termination_observed": true,
+        "exact_synthetic_fixture_cleanup": true
+      },
+      "qualification_pass": true,
+      "production_workspace_admission": false
+    },
+    {
+      "architecture": "arm64",
+      "path": "harness/evidence/055-kernel-service-arm64-actual.json",
+      "sha256": "209642dc0cf24778fd1c6001df4eb6b22ad08638f28dea0cb270c928fda0538c",
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "measurements": [
+        {
+          "changed_expected_identity_refused": true,
+          "measurement": {
+            "identity": {
+              "pid": 5456,
+              "birth": "32869",
+              "cgroup": "/libpod_parent/libpod-fb6776b4cf8e4e725af47703f657915b45f709685e8e40d4d79c3cf0164fdce1"
+            },
+            "frozen": false,
+            "checks": {
+              "effective_freezer_state": true,
+              "effective_resources": true,
+              "loopback_only_network": true,
+              "native_proc_and_cgroup2": true,
+              "pidfd_and_birth_binding": true,
+              "private_namespaces": true,
+              "readonly_root_bounded_tmpfs": true,
+              "uid_caps_nnp_seccomp": true
+            }
+          },
+          "phase": "running",
+          "workspace_admission": false,
+          "wrong_actual_frozen_phase_refused": true
+        },
+        {
+          "phase": "permissive",
+          "actual_host_measurement_refused": true,
+          "workspace_admission": false
+        },
+        {
+          "phase": "observer-namespace",
+          "actual_native_fault_refused": true,
+          "workspace_admission": false
+        },
+        {
+          "changed_expected_identity_refused": true,
+          "measurement": {
+            "identity": {
+              "pid": 5456,
+              "birth": "32869",
+              "cgroup": "/libpod_parent/libpod-fb6776b4cf8e4e725af47703f657915b45f709685e8e40d4d79c3cf0164fdce1"
+            },
+            "frozen": true,
+            "checks": {
+              "effective_freezer_state": true,
+              "effective_resources": true,
+              "loopback_only_network": true,
+              "native_proc_and_cgroup2": true,
+              "pidfd_and_birth_binding": true,
+              "private_namespaces": true,
+              "readonly_root_bounded_tmpfs": true,
+              "uid_caps_nnp_seccomp": true
+            }
+          },
+          "phase": "frozen",
+          "workspace_admission": false,
+          "wrong_actual_frozen_phase_refused": true
+        },
+        {
+          "phase": "volume-mode",
+          "actual_native_fault_refused": true,
+          "workspace_admission": false
+        },
+        {
+          "changed_expected_identity_refused": true,
+          "measurement": {
+            "identity": {
+              "pid": 5456,
+              "birth": "32869",
+              "cgroup": "/libpod_parent/libpod-fb6776b4cf8e4e725af47703f657915b45f709685e8e40d4d79c3cf0164fdce1"
+            },
+            "frozen": false,
+            "checks": {
+              "effective_freezer_state": true,
+              "effective_resources": true,
+              "loopback_only_network": true,
+              "native_proc_and_cgroup2": true,
+              "pidfd_and_birth_binding": true,
+              "private_namespaces": true,
+              "readonly_root_bounded_tmpfs": true,
+              "uid_caps_nnp_seccomp": true
+            }
+          },
+          "phase": "running",
+          "workspace_admission": false,
+          "wrong_actual_frozen_phase_refused": true
+        },
+        {
+          "changed_expected_identity_refused": true,
+          "measurement": {
+            "identity": {
+              "pid": 5456,
+              "birth": "32869",
+              "cgroup": "/libpod_parent/libpod-fb6776b4cf8e4e725af47703f657915b45f709685e8e40d4d79c3cf0164fdce1"
+            },
+            "frozen": true,
+            "checks": {
+              "effective_freezer_state": true,
+              "effective_resources": true,
+              "loopback_only_network": true,
+              "native_proc_and_cgroup2": true,
+              "pidfd_and_birth_binding": true,
+              "private_namespaces": true,
+              "readonly_root_bounded_tmpfs": true,
+              "uid_caps_nnp_seccomp": true
+            }
+          },
+          "phase": "frozen",
+          "workspace_admission": false,
+          "wrong_actual_frozen_phase_refused": true
+        }
+      ],
+      "managed_controls": {
+        "managed_service_single_owner_lease": true,
+        "managed_service_authenticated_request_transport": true,
+        "positive_root_write_and_network": true,
+        "actual_uid_caps_nnp_seccomp": true,
+        "actual_private_namespaces": true,
+        "actual_resources": true,
+        "root_readonly_network_none_clean_env": true,
+        "private_bounded_memory_workspace": true,
+        "freezer_preflight": true,
+        "host_trusted_kernel_pid_resource_freezer_binding": true,
+        "readonly_peer_policy": true,
+        "frozen_export_via_readonly_peer": true,
+        "actual_podman_metadata_profile": true,
+        "exact_fixture_cleanup": true
+      },
+      "unmanaged_controls": {
+        "positive_root_write_and_network": true,
+        "actual_uid_caps_nnp_seccomp": true,
+        "actual_private_namespaces": true,
+        "actual_resources": true,
+        "root_readonly_network_none_clean_env": true,
+        "private_bounded_memory_workspace": true,
+        "freezer_preflight": true,
+        "readonly_peer_policy": true,
+        "frozen_export_via_readonly_peer": true,
+        "actual_podman_metadata_profile": true,
+        "exact_fixture_cleanup": true
+      },
+      "lifecycle": {
+        "create_only_private_provision": true,
+        "all_preexisting_endpoint_types_refused_unchanged": true,
+        "config_tamper_refused": true,
+        "nonempty_hook_directory_refused": true,
+        "active_service_lease_refused": true,
+        "normal_cancel_reaps_child_and_retains_profile": true,
+        "supervisor_death_attempt_marker_blocks_restart": true,
+        "actual_supervisor_sigkill_direct_child_termination_observed": true,
+        "exact_synthetic_fixture_cleanup": true
+      },
+      "qualification_pass": true,
+      "production_workspace_admission": false
+    }
+  ],
+  "logs": [
+    {
+      "path": "harness/evidence/055-kernel-amd64-job.log",
+      "sha256": "5ed3075b5a46421b2334040d0d455ae3cb59ea9c0af34d3dfeb6b1bba7039d99"
+    },
+    {
+      "path": "harness/evidence/055-kernel-arm64-job.log",
+      "sha256": "c301c88223db6a9a4b915e507120f2922f111791dcc03ba400199e9e95f7b8da"
+    },
+    {
+      "path": "harness/evidence/055-docker-regression.log",
+      "sha256": "7fa6e5a7776e793393aaff8699297d50b2a2f1d7791fff33564d71c487e781b6"
+    },
+    {
+      "path": "harness/evidence/054-kernel-final-verify.log",
+      "sha256": "ed81bca3d1e4d5a7cd915aa027e4d48f05329f57f342bd9582b19590a21bba8e"
+    }
+  ],
+  "independent_early_review": {
+    "path": "harness/evidence/052-early-native-kernel-review.md",
+    "sha256": "872745ac7d8eb19d75f23f91bc31c639b23e5829480b6428b4df8f467759bfab"
+  },
+  "independent_implementation_review": {
+    "path": "harness/evidence/053-independent-native-kernel-review.md",
+    "sha256": "ec2e8d04fcd72a95468049a01b1cbec7b079e442e0cc6e180d46fd000294fcef",
+    "source_manifest": "harness/evidence/053-final-reviewed-source.json",
+    "fixed_findings": [
+      "C15 Medium: retain pidfd/proc/cgroup ownership through final authenticated API checks",
+      "C16 Medium: reject unknown/writable incidental mounts and all optional /work propagation tags"
+    ],
+    "logs": [
+      {
+        "path": "harness/evidence/053-reviewer-component-tests-final.log",
+        "sha256": "ae61c755b3244df60cd6fd7c6b439a5d7efb87d9ad605de54e5085bdf927bd30"
+      },
+      {
+        "path": "harness/evidence/053-reviewer-incidental-propagation-before.log",
+        "sha256": "40020d7ff8bf8a817a003fc9070a38ad0a9de4a9b8a0aae70252efea48e78d62"
+      },
+      {
+        "path": "harness/evidence/053-reviewer-harness-offline-final.log",
+        "sha256": "aec1f5dcc1a4ec0966eb27dc21a23989cb5336f6d16f0cc9d880f06a608eca3b"
+      },
+      {
+        "path": "harness/evidence/053-reviewer-group-before.log",
+        "sha256": "5c9fd200cb5dfa40eb73cfd4357c7f9fcf2ac8c006b811985ab0b6edcc361bee"
+      },
+      {
+        "path": "harness/evidence/053-reviewer-group-diagnostic-tests.log",
+        "sha256": "cb321d845edb896d387df68c7f7740bc76928629254af51a92a18199b2d7129d"
+      },
+      {
+        "path": "harness/evidence/053-reviewer-diagnostic-own-negative.json",
+        "sha256": "cd3774f9d02325596091a8e964d1d1025c0fc92adbb68b026f2832a7220ecc81"
+      },
+      {
+        "path": "harness/evidence/053-reviewer-diagnostic-bounds.json",
+        "sha256": "7a3c9bec7b1dba9c3888cfbe1d45fe80c33c5d91f9ef8f47bbf7d8f9fa13e397"
+      },
+      {
+        "path": "harness/evidence/053-reviewer-bookkeeping-tests.json",
+        "sha256": "e32011e78f3204a8350f999a3faeffdc44e0837b1d2c1e998ddb7ca15df73b88"
+      },
+      {
+        "path": "harness/evidence/053-reviewer-optimized-refusal.log",
+        "sha256": "1f021d67f4d2ee6886b6c10536304656f151e697620b2ab62bc40ea62525ff56"
+      }
+    ],
+    "scope": "Separate read-only bounded component/remediation/fixture review; exact successive source snapshots. Final actual hosted proof is separate; no final full-product security certification."
+  },
+  "development_failures": [
+    {
+      "source_commit": "463b430825fb06eb26f29a2fb68a0c3f7204418a",
+      "push_run": 46795514681,
+      "pr_run": 46795521890,
+      "failure": "Volume metadata predicate wrongly required root ownership of the exact named parent. Actual Podman parent is UID/GID65534 behind root-private profile/graph ancestors. Strict exact parent/data schema was corrected; no chown or host isolation bypass.",
+      "qualification_pass": false
+    },
+    {
+      "source_commit": "8d0919de0e78dc8c0ae65316142bf85b5623184c",
+      "push_run": 46798036427,
+      "pr_run": 46798046965,
+      "failure": "Host status refused with a generic UID/capability message. Actual read-only /dev and null-mask observations also qualified a stricter typed incidental mount schema. Bounded field-specific status diagnostics were added; failed attempt remains failed.",
+      "qualification_pass": false
+    },
+    {
+      "source_commit": "22d9ccccdc7808d51cc998c67669f8675514b3ee",
+      "push_run": 46798965778,
+      "pr_run": 46798973940,
+      "failure": "Literal empty Groups predicate refused redundant primary GID65534. Empty or exactly one canonical primary65534 has no additional POSIX group authority; foreign/zero/mixed/duplicate/noncanonical groups remain rejected. Independent before/after review verifies that equivalence.",
+      "qualification_pass": false
+    },
+    {
+      "source_commit": "14a29f51d5874b332c68c36320618b7b89d6568a",
+      "push_run": 46800366006,
+      "pr_run": 46800372730,
+      "failure": "All seven kernel phases passed, but fixture cleanup still tracked the intentionally removed permissive control. After successful exact-CID rm, exactly container-exists exit1 now retires only its mapped name. Present0, transport125 or failed rm retain tracking/fail; no broad absence heuristic.",
+      "qualification_pass": false
+    }
+  ],
+  "failed_attempt_evidence": [
+    {
+      "path": "harness/evidence/055-first-kernel-amd64-failure.log",
+      "sha256": "e78a59c74b0a039021ce79d97a958b07204dbe30b915ec8e8b6c1ab96a809ef8"
+    },
+    {
+      "path": "harness/evidence/055-first-kernel-arm64-failure.log",
+      "sha256": "6013c0972c6a5673df9ff90830a6c02ea40be900b47429472b6dca3c17000680"
+    },
+    {
+      "path": "harness/evidence/055-fourth-amd64-cleanup-failure.log",
+      "sha256": "3dde2f527e20ccf6744bd4bd0f9457404ebb9ef4dd50d8b4aa1b3d7e233870b2"
+    },
+    {
+      "path": "harness/evidence/055-fourth-arm64-cleanup-failure.log",
+      "sha256": "ba29fbdf6422387e4335ea62edcf7898982d6026026dd50baaa6062a71223db9"
+    },
+    {
+      "path": "harness/evidence/055-second-kernel-amd64-failure.log",
+      "sha256": "af63e9fc3714743fdd02075f88183dcf7e9b4723c9ae154a6cce27501c1b53de"
+    },
+    {
+      "path": "harness/evidence/055-second-kernel-arm64-failure.log",
+      "sha256": "fe47a1459ff4a4c574618b05d6ba2a59e96f1f5c4d19f7fbbca2c3bf9a281bbf"
+    },
+    {
+      "path": "harness/evidence/055-third-kernel-amd64-failure.log",
+      "sha256": "73bebec5fc0cab9ad270c2c92a26487eb02ac1fdbcd19c27d792f470bf0208ff"
+    },
+    {
+      "path": "harness/evidence/055-third-kernel-arm64-failure.log",
+      "sha256": "24acedff4dd995606d349a9caf79d27f3ccf6a14d2d7b4312480e1ee2b47a5c9"
+    },
+    {
+      "path": "harness/evidence/055-fourth-kernel-amd64-metadata.json",
+      "sha256": "07210b69abb937f2c86d4e28d19235eb9af1ce40cd974dc5f2fdb4b8e41dfebb"
+    },
+    {
+      "path": "harness/evidence/055-fourth-kernel-arm64-metadata.json",
+      "sha256": "95c2d932dc79491591ad52924e799d5475cda34e842596c47ceec47911c7fe0f"
+    },
+    {
+      "path": "harness/evidence/055-second-kernel-amd64-metadata.json",
+      "sha256": "ed0a4fe085a80bef4672eb1770f1afa3e1fa5323d10ca84c334c0d1e357ed867"
+    },
+    {
+      "path": "harness/evidence/055-second-kernel-arm64-metadata.json",
+      "sha256": "815b8b9bb46cdbbf11733a5616627c44f4f8d5d3aa946ac557ff58ee87599d2c"
+    },
+    {
+      "path": "harness/evidence/055-third-kernel-amd64-metadata.json",
+      "sha256": "06c4dab95324402751f937033c9e20466333827ab4ecdb90b845a4bdafa2be8f"
+    },
+    {
+      "path": "harness/evidence/055-third-kernel-arm64-metadata.json",
+      "sha256": "11d467208ee128cb95b3a4db42fbe1308d4007a0a0afd8c905582b3739bf36ba"
+    }
+  ],
+  "negative_scope": [
+    "Actual permissive container refusal tests combined native privilege/root/network deviation, not independent live mutation of every field",
+    "Actual observer unshare-mount refusal occurs before target metadata reads",
+    "Actual frozen tmpfs mode0755 refusal restores0700 in finally; no volume content read",
+    "Wrong expected PID/birth/cgroup and wrong actual frozen phase are exact acceptance controls, not live PID recycling/service-replacement proof",
+    "Parser/independent tests exercise additional status/mount/cgroup/identity refusals; no substitute for future full backend/agent attack matrix"
+  ],
+  "measurement_limits": [
+    "Running snapshots are sequential and non-atomic; frozen export must rebind the same process/service/volume",
+    "Memory upper bound is memory.max, not combined RAM+swap or secure erasure",
+    "Only-loopback/init status does not replace real network/subprocess attack assertions",
+    "Full strict pre-start metadata/no-host-bind and controlled runtime/service policy remain independently mandatory",
+    "No environment, memory, target-root traversal or volume-content reads by the kernel collector",
+    "Failure diagnostic output is inner pidfd/proc/birth/CID bound; general command transcript can precede the second outer API identity check, while dedicated accepted fields follow it"
+  ],
+  "artifact_evidence": "harness/evidence/056-native-kernel-artifact-verification.json",
+  "regressions": "Two actual six-native core/install/migration/journal runs and assembly; Linux/macOS race/vet/build/pinned source vulnerability scans; Docker guard/trusted expiry/signals/legacy+migrated workspace/journal/SIGKILL/paused/idempotent recovery pass. No new native non-Linux privileged service support.",
+  "local_runtime_limit": "Local rootless Docker has no freezer; it still refuses before source intake. No bypass.",
+  "next": "Closed authenticated mutating Libpod operations, common Work admission and separate V2 Podman journal/exact recovery, then real edit/test/patch/attack/lifecycle proof and native VM/WSL2/online/full-package work.",
+  "earlier_policy_notices": "Owner reported earlier notices; no diagnostic establishes their cause. Do not attribute these known fixture failures to those notices.",
+  "checkpoint_validation": {
+    "make_verify": "pass at exact source2d69d6d; completion reports80pending, race/vet/build pass",
+    "review_manifest": "12 exact file hashes checked against reviewed source2d69d6d; subsequent documentation changes do not expand reviewer scope",
+    "native_zip_digest_count": 10,
+    "full_product_ready": false,
+    "completion_harness_tests": "9pass, direct script; initial module import failed and was rerun correctly",
+    "source_archive_tests": "1pass",
+    "require_complete_exit_code": 1,
+    "diff_check": "pass"
+  },
+  "runnable_artifact_verification": {
+    "script": "harness/evidence/056-verify-artifacts.py",
+    "script_sha256": "73e54108e3e5059cfce502bbd924c131bc1d510503f3bd6f7ae81985fd513ed1",
+    "instructions": "harness/evidence/056-verification.md",
+    "result": "harness/evidence/056-artifact-replay.log",
+    "result_sha256": "ba5a97d554d0af684b67a32c67547b28e2e2d7c2edd609fc5356c082ff9e6da9",
+    "pass": true
+  },
+  "source_critical_tree_digest": "5a6b8227cfc5e97061a2443f13bf5269b63c0d926e9795776aae510cdcab01dc",
+  "push_and_pr_full_git_tree_identical": {
+    "push_commit": "2d69d6dc22f9d1a424100e4a9ddd6e27afd9e10d",
+    "pr_merge_commit": "a4014c94e629149cb8a8667bd79f07bb05252195",
+    "tree": "cc26f1e2760ec2ec6803d89ab3290281ffecfcdb"
+  }
+}
