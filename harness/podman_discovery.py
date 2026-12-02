@@ -122,11 +122,15 @@ for line in (p/'mountinfo').read_text().splitlines():
  for entry in r[2].split(','):
   k,_,v=entry.partition('=');super_options[k]=v if k in ['size','mode','uid','gid','ptmxmode'] else '<present>'
  out.append({'target':l[4],'root':l[3] if l[3] in ['/','/null','/sys','/bus','/fs','/irq','/sysrq-trigger'] else '<subpath>','device':l[2],'filesystem':r[0],'source':r[1] if '/' not in r[1] else '<path>','flags':l[5],'propagation':l[6:],'super_options':super_options})
-print(json.dumps(out))
+status={}
+for line in (p/'status').read_text().splitlines():
+ k,_,v=line.partition(':')
+ if k in ['Name','Pid','PPid','Uid','Gid','Groups','CapInh','CapPrm','CapEff','CapBnd','CapAmb','NoNewPrivs','Seccomp','NSpid']:status[k]=v.strip()
+print(json.dumps({'mounts':out,'status_fields':status,'cgroup':(p/'cgroup').read_text().strip()}))
 '''
             diagnostic = call(['/usr/bin/sudo','-n','/usr/bin/python3','-c',code,str(actual['State']['Pid'])],expected=None)
             if diagnostic.returncode == 0:
-                report['kernel_failed_mount_schema'] = json.loads(diagnostic.stdout)
+                report['kernel_failed_host_fields'] = json.loads(diagnostic.stdout)
             raise RuntimeError('Actual host kernel fixture refused: '+p.stdout.decode(errors='replace')[:4000])
         observations = [json.loads(line.split('ANV_KERNEL_OBSERVATION=',1)[1]) for line in p.stdout.decode().splitlines() if line.startswith('ANV_KERNEL_OBSERVATION=')]
         assert len(observations) == 1 and observations[0]['phase'] == phase

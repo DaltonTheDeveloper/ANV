@@ -300,8 +300,11 @@ func measureKernel(pid int, id string, volume *os.File, expected *kernelIdentity
 		return refuse("changed process binding")
 	}
 	status, e := kernelRead(r, "status", 32768)
-	if e != nil || kernelStatus(status) != nil {
-		return refuse("uid/caps/nnp/seccomp")
+	if e != nil {
+		return refuse("status read")
+	}
+	if e := kernelStatus(status); e != nil {
+		return kernelMeasurement{}, nil, e
 	}
 	for _, ns := range []string{"pid", "mnt", "net", "uts", "ipc", "cgroup"} {
 		actual, e := r.Readlink("ns/" + ns)

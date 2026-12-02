@@ -41,45 +41,48 @@ type kernelMeasurement struct {
 
 func kernelStatus(b []byte) error {
 	if len(b) == 0 || len(b) > 32768 {
-		return Err
+		return workRefused("native kernel status bound")
 	}
 	values := map[string]string{}
 	for _, line := range strings.Split(strings.TrimSuffix(string(b), "\n"), "\n") {
 		key, value, ok := strings.Cut(line, ":")
 		if !ok || key == "" {
-			return Err
+			return workRefused("native kernel status format")
 		}
 		if _, exists := values[key]; exists {
-			return Err
+			return workRefused("native kernel status duplicate field")
 		}
 		values[key] = strings.TrimSpace(value)
 	}
 	for _, key := range []string{"Uid", "Gid"} {
 		fields := strings.Fields(values[key])
 		if len(fields) != 4 {
-			return Err
+			return workRefused("native kernel status " + key)
 		}
 		for _, v := range fields {
 			if v != "65534" {
-				return Err
+				return workRefused("native kernel status " + key)
 			}
 		}
 	}
 	if groups, ok := values["Groups"]; !ok || groups != "" {
-		return Err
+		return workRefused("native kernel status Groups")
 	}
 	for _, key := range []string{"CapInh", "CapPrm", "CapEff", "CapBnd", "CapAmb"} {
 		s, ok := values[key]
 		if !ok || len(s) != 16 || s != "0000000000000000" {
-			return Err
+			return workRefused("native kernel status " + key)
 		}
 	}
-	if values["NoNewPrivs"] != "1" || values["Seccomp"] != "2" {
-		return Err
+	if values["NoNewPrivs"] != "1" {
+		return workRefused("native kernel status NoNewPrivs")
+	}
+	if values["Seccomp"] != "2" {
+		return workRefused("native kernel status Seccomp")
 	}
 	pids := strings.Fields(values["NSpid"])
 	if len(pids) < 2 || pids[len(pids)-1] != "1" {
-		return Err
+		return workRefused("native kernel status NSpid")
 	}
 	return nil
 }
@@ -271,7 +274,7 @@ func kernelIncidentalMount(l, r []string, options map[string]string, rootDevice,
 			return nil
 		}
 	case "/dev":
-		if fs == "tmpfs" && source == "tmpfs" && l[3] == "/" && has("rw", "nosuid") && super["size"] == "65536k" && super["mode"] == "755" && zeroIDs() {
+		if fs == "tmpfs" && source == "tmpfs" && l[3] == "/" && has("ro", "nosuid") && super["size"] == "65536k" && super["mode"] == "755" && zeroIDs() {
 			return nil
 		}
 	case "/dev/pts":
@@ -294,11 +297,11 @@ func kernelIncidentalMount(l, r []string, options map[string]string, rootDevice,
 			return nil
 		}
 	case "/proc/kcore", "/proc/keys", "/proc/timer_list", "/proc/latency_stats", "/proc/sched_debug", "/proc/interrupts":
-		if (fs == "tmpfs" || fs == "devtmpfs") && l[3] == "/null" && has("nosuid") {
+		if (fs == "tmpfs" || fs == "devtmpfs") && l[3] == "/null" && readOnly() {
 			return nil
 		}
-	case "/proc/acpi", "/proc/scsi", "/proc/asound", "/sys/firmware", "/sys/devices/virtual/powercap":
-		if fs == "tmpfs" && source == "tmpfs" && l[3] == "/" && readOnly() {
+	case "/proc/acpi", "/proc/scsi", "/proc/asound", "/sys/firmware", "/sys/dev/block", "/sys/devices/virtual/powercap":
+		if fs == "tmpfs" && source == "tmpfs" && l[3] == "/" && readOnly() && super["size"] == "0k" {
 			return nil
 		}
 	}

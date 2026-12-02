@@ -89,16 +89,23 @@ func TestKernelExplicitIncidentalMountSchema(t *testing.T) {
 		"41 40 0:40 /sys /proc/sys ro,nosuid,nodev,noexec,relatime - proc proc rw\n" +
 		"42 24 0:42 / /sys ro,nosuid,nodev,noexec,relatime - sysfs sysfs ro\n" +
 		"43 42 0:43 / /sys/fs/cgroup ro,nosuid,nodev,noexec,relatime - cgroup2 cgroup2 rw\n" +
-		"44 24 0:44 / /dev rw,nosuid - tmpfs tmpfs rw,size=65536k,mode=755\n" +
+		"44 24 0:44 / /dev ro,nosuid - tmpfs tmpfs rw,size=65536k,mode=755\n" +
 		"45 44 0:45 / /dev/pts rw,nosuid,noexec - devpts devpts rw,gid=5,mode=620,ptmxmode=666\n" +
 		"46 44 0:46 / /dev/shm rw,nosuid,nodev,noexec - tmpfs shm rw,size=65536k,mode=1777\n" +
 		"47 24 0:21 /generated/hostname /etc/hostname ro - overlay overlay rw\n"
+	incidental += "48 40 0:7 /null /proc/kcore ro,relatime - devtmpfs udev rw,mode=755\n" +
+		"49 42 0:49 / /sys/dev/block ro,relatime - tmpfs tmpfs rw,size=0k\n"
 	if kernelMountsBound([]byte(kernelTestMounts+incidental), "0:22") != nil {
 		t.Fatal("explicit incidental schema control")
 	}
 	for _, bad := range []string{strings.Replace(incidental, "/sys ro,", "/sys rw,", 1), strings.Replace(incidental, "/etc/hostname ro", "/etc/hostname rw", 1), strings.Replace(incidental, "size=65536k,mode=1777", "size=0,mode=1777", 1), strings.Replace(incidental, "mode=755", "mode=777", 1), strings.Replace(incidental, "/dev/pts rw,nosuid,noexec", "/dev/pts rw,nosuid", 1)} {
 		if kernelMounts([]byte(kernelTestMounts+bad)) == nil {
 			t.Fatal("unsafe incidental mount accepted")
+		}
+	}
+	for _, bad := range []string{strings.Replace(incidental, "/dev ro,", "/dev rw,", 1), strings.Replace(incidental, "/proc/kcore ro,", "/proc/kcore rw,", 1), strings.Replace(incidental, "size=0k", "size=1m", 1)} {
+		if kernelMounts([]byte(kernelTestMounts+bad)) == nil {
+			t.Fatal("writable/nonempty masked kernel mount accepted")
 		}
 	}
 }
