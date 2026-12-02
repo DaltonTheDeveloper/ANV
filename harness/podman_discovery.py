@@ -46,6 +46,7 @@ def main():
     service, server_socket, server_thread = None, None, None
     managed_root, managed_pid, managed_child, managed_binary = None, None, None, None
     names = []
+    container_names = {}
     volume = None
     token = uuid.uuid4().hex
     env = {'PATH': PATH, 'HOME': str(temporary / 'home'), 'CONTAINERS_CONF': str(temporary / 'containers.conf'),
@@ -72,6 +73,7 @@ def main():
         names.append(name)
         cid = pod('create', '--name='+name, '--label=org.anv.discovery='+token, *argv).stdout.decode().strip()
         assert len(cid) == 64 and all(c in '0123456789abcdef' for c in cid)
+        container_names[cid] = name
         return cid
     def strict(image, entry='/probe', command_args=(), mount=None):
         flags = ['--network=none', '--user=65534:65534', '--cap-drop=ALL', '--security-opt=no-new-privileges=true',
@@ -308,6 +310,11 @@ os.close(procfd);os.close(pidfd)
             pod('start',permissive)
             host_kernel(permissive,'permissive')
             pod('rm','--force',permissive)
+            # This control is intentionally removed before writer freeze. Only
+            # a documented absent result for its exact immutable CID retires
+            # its tracked name; transport/engine errors still retain cleanup.
+            pod('container','exists',permissive,expected=1)
+            names.remove(container_names[permissive])
             host_kernel(writer,'observer-namespace',observer_namespace=True)
         pod('pause', writer)
         caps['freezer_preflight'] = inspect(writer)['State']['Paused'] is True
