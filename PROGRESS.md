@@ -3,6 +3,14 @@
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
 incomplete until their complete native/backend/online requirements pass.
 
+New read-only podman-service-check now authenticates the actual Unix HTTP
+request connection and binds it to the exact provision/attempt/socket/peer. It
+accepts no project/auth/image data and exposes only bounded version/info reads.
+Local race/vet/build, actual Unix transport refusal tests and completion integrity
+checks pass; real hosted checks and bounded implementation review are pending.
+The early review requirement for trusted host kernel/resource/PID measurements
+remains pending before workspace admission. See PODMAN_WORKSPACE.md and047–048.
+
 At application source dfab641, controlled rootful Linux Podman4.9.3 service
 provisioning passes actual amd64 and arm64 readiness, effective isolation and
 lifecycle tests. The two owner commands create and supervise a private pinned

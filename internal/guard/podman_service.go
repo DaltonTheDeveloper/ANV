@@ -457,13 +457,17 @@ func serviceReadiness(version, info []byte, p *podmanServiceRoot) error {
 			return workRefused("controlled service version/native schema")
 		}
 	}
-	v, e = podmanJSON(info)
+	return serviceHostReadiness(info, p, true)
+}
+
+func serviceHostReadiness(info []byte, p *podmanServiceRoot, clientRemote bool) error {
+	v, e := podmanJSON(info)
 	if e != nil {
 		return Err
 	}
 	actual := podmanObject(v)
 	host := podmanObject(actual["host"])
-	if !podmanFields(host, map[string]any{"arch": p.profile.Arch, "os": "linux", "cgroupManager": "cgroupfs", "cgroupVersion": "v2", "serviceIsRemote": true}) || !podmanFields(podmanObject(host["ociRuntime"]), map[string]any{"path": p.profile.Tools["runtime"].Path}) || !podmanFields(podmanObject(host["conmon"]), map[string]any{"path": p.profile.Tools["conmon"].Path}) || !podmanFields(podmanObject(host["security"]), map[string]any{"rootless": false, "seccompEnabled": true, "seccompProfilePath": p.path + "/seccomp.json"}) {
+	if !podmanFields(host, map[string]any{"arch": p.profile.Arch, "os": "linux", "cgroupManager": "cgroupfs", "cgroupVersion": "v2", "serviceIsRemote": clientRemote}) || !podmanFields(podmanObject(host["ociRuntime"]), map[string]any{"path": p.profile.Tools["runtime"].Path}) || !podmanFields(podmanObject(host["conmon"]), map[string]any{"path": p.profile.Tools["conmon"].Path}) || !podmanFields(podmanObject(host["security"]), map[string]any{"rootless": false, "seccompEnabled": true, "seccompProfilePath": p.path + "/seccomp.json"}) {
 		return workRefused("controlled service host/security declaration")
 	}
 	if !podmanFields(podmanObject(actual["store"]), map[string]any{"configFile": p.path + "/storage.conf", "graphDriverName": "vfs", "graphRoot": p.path + "/graph", "runRoot": p.path + "/run", "volumePath": p.path + "/graph/volumes", "transientStore": false}) {

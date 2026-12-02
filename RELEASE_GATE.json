@@ -91,5 +91,6 @@
   "controlled_podman_service_provisioning_verified": true,
   "controlled_podman_service_scope": "Rootful native Linux amd64+arm64 Podman4.9.3 provisioning/lifecycle and synthetic effective-control discovery; production Work/Trusted admission remains disabled; rootless/VM/WSL2 unsupported",
   "controlled_podman_service_evidence": "harness/evidence/045-controlled-service-hosted.json",
-  "controlled_podman_service_review": "harness/evidence/044-controlled-service-implementation-review.md"
+  "controlled_podman_service_review": "harness/evidence/044-controlled-service-implementation-review.md",
+  "authenticated_podman_api_scope": "Read-only actual-connection-authenticated version/info client implemented; actual hosted checks and bounded implementation review pending; no project/auth/image/Work/Trusted/recovery admission"
 }

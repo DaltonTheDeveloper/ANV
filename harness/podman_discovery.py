@@ -180,6 +180,15 @@ def main():
             p = call(['/usr/bin/sudo', '-n', '/usr/bin/env', '-i', 'PATH='+PATH, managed_binary, 'podman-service', profile], expected=None)
             assert p.returncode != 0
             caps['managed_service_single_owner_lease'] = True
+            # The product read-only API authenticates SO_PEERCRED on the actual
+            # HTTP connection, rather than preflighting one CLI socket and then
+            # trusting a second, separately opened connection.
+            call(['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,managed_binary,'podman-service-check',profile])
+            api_test = call(['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,'ANV_PODMAN_SERVICE_PROFILE='+str(profile),profile_test,'-test.run=^TestPodmanAuthenticatedAPIService$','-test.count=1','-test.v'])
+            observations = [json.loads(line.split('ANV_AUTHENTICATED_API_OBSERVATION=',1)[1]) for line in api_test.stdout.decode().splitlines() if line.startswith('ANV_AUTHENTICATED_API_OBSERVATION=')]
+            assert len(observations) == 1 and observations[0]['same_authenticated_request_connection'] is True and observations[0]['changed_authority_refused'] is True
+            report['authenticated_service_api'] = observations[0]
+            caps['managed_service_authenticated_request_transport'] = True
         else:
             with (output / 'server.log').open('wb') as server_log:
                 service = subprocess.Popen(['/usr/bin/sudo', '-n', '/usr/bin/env', '-i', *(k+'='+v for k, v in server_env.items()), *server_argv], stdout=server_log, stderr=subprocess.STDOUT)

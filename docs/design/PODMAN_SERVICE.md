@@ -39,6 +39,15 @@ anv podman-service-init /var/lib/anv-services/test
 anv podman-service /var/lib/anv-services/test
 ```
 
+The new read-only `anv podman-service-check PRIVATE_PROFILE` command uses a direct
+Unix API connection. It checks SO_PEERCRED on that same connection before sending
+the HTTP request, binds the peer PID/birth/executable/argv and private socket to
+the active provision/attempt/lease, bounds version/info output and refuses
+redirects, proxies or changed identity. It exposes no arbitrary API, project,
+key, image or auth input and does not admit Work/Trusted/recovery. Actual hosted
+request-transport proof and bounded implementation review are pending.
+See [workspace admission plan](PODMAN_WORKSPACE.md) for the remaining work.
+
 The second command stays in the foreground. Its status identifies the supervisor
 and direct service PIDs for the operator. It binds only the private Unix socket
 under that profile. There is no TCP listener, telemetry, account or cloud service.

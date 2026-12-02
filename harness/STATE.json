@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "controlled_podman_service_verified_work_admission_next",
+  "status": "authenticated_service_api_implemented_native_review_pending",
   "completed": [
     "foundation",
     "strict parser",
@@ -50,7 +50,7 @@
     "d2938d9: reviewed opt-in private Docker workspace journals and exact recovery; actual active/SIGKILL/paused/idempotent controls and journaled edit/test/patch pass twice; all6uncached native lease/CLI/core jobs + assembly pass twice;8downloaded ZIPs and six cross-host/clean-build binary pairs verified locally; local Linux bytes match",
     "dfab641: bounded independently reviewed controlled rootful Linux Podman4.9.3 service provisioning, actual amd64+arm64 readiness/lifecycle/effective-control discovery pass twice; Docker/source regressions and six uncached native core/build jobs pass twice;10downloaded ZIPs and6clean-build/cross-host binary pairs verified in045-046. Production Podman Work/Trusted remains disabled."
   ],
-  "next": "Strict controlled Podman runtimeClient/workspace capability admission and exact common journal/recovery; then mandatory VM/WSL2 and remaining product scopes",
+  "next": "Complete actual request-bound API native Linux tests and bounded review; then host-trusted PID-bound kernel measurements and direct API workspace operations/common recovery",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",

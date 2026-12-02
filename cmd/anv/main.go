@@ -104,6 +104,7 @@ Commands:
   backend-recover PRIVATE_RUNTIME_STATE TRANSACTION (offline workspace cleanup)
   podman-service-init NEW_PRIVATE_PROFILE     (explicit rootful Linux operator)
   podman-service PRIVATE_PROFILE              (foreground controlled service only)
+  podman-service-check PRIVATE_PROFILE        (authenticated read-only service check)
   import INPUT PRIVATE_DIRECTORY PUBLIC_ANV   (32 raw key bytes on stdin)
   migrate SOURCE_ROOT ORIGINAL_RELATIVE NEW_PRIVATE NEW_PUBLIC_ANV (key on stdin)
   project-stage PRIVATE SOURCE_ROOT NEW_SNAPSHOT FILE [FILE...] (key on stdin)
@@ -147,6 +148,15 @@ Use synthetic data until release gates and independent review are satisfied.
 	}
 	if len(args) == 2 && args[0] == "podman-service" {
 		return guard.ServePodman(ctx, args[1], out)
+	}
+	if len(args) == 2 && args[0] == "podman-service-check" {
+		ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
+		defer cancel()
+		if e := guard.CheckPodmanService(ctx, args[1]); e != nil {
+			return e
+		}
+		_, e := fmt.Fprintln(out, "authenticated controlled Podman service check passed; workspace admission remains disabled")
+		return e
 	}
 	if len(args) == 3 && args[0] == "backend-recover" {
 		ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
