@@ -26,14 +26,16 @@ readiness additionally requires native matching architecture, cgroup-v2/cgroupfs
 seccomp and the exact configured private graph/run/runtime paths. This readiness
 does not attest container isolation; actual kernel/freezer tests remain separate.
 
-Fresh tool-hash streaming is under qualification (reviews103-104). Provisioning
+Fresh tool-hash streaming has bounded component qualification atb60adf6
+(reviews103-104, native results105, artifact/replay106). Provisioning
 still retains original bytes for seccomp validation/copy; revalidation streams
 the same fresh standard SHA256 through a fixed64KiB buffer. Both paths share the
 unchanged trusted-parent/secure-open/stat/permission/128MiB-size/native-identity
 checks, and both read through EOF or128MiB+1, refusing errors/oversize. No result
 is cached, no caller or time budget is removed, and this is no atomic file-change
-proof. Actual selected-tool full/profile/stream parity on both native architectures
-and complete backend regressions are required before current-source qualification.
+proof. Actual selected-tool full/profile/stream parity and wrong expected hashes
+pass on both native architectures twice, with complete prior backend regressions.
+This does not qualify full provider faults, public Work/recovery or VM/WSL2 paths.
 
 The profile's parent must already be operator-private. Its ancestors must belong
 to the operator or root and must not be writable except through a trusted sticky

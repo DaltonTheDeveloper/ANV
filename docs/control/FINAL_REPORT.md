@@ -9,53 +9,54 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
-This increment streams fresh trusted-tool fingerprints during revalidation,
-using a fixed64KiB buffer instead of retaining whole executable byte slices.
-The shared trusted-parent/open/permission/size/identity predicates and every
-validation caller remain in place. Each invocation still freshly hashes all
-bytes through EOF or the unchanged128MiB+1 bound; errors/oversize expose no
-partial digest. Provisioning retains original full bytes for seccomp validation
-and copying. No cache, relaxed deadline, removed gate or public admission.
+At verified component source `b60adf6`, fresh tool hashing and the internal basic
+forward protocol pass all six native core/build suites twice. Actual rootful
+Linux AMD64 and ARM64 fixtures also pass twice: four protected tools match the
+original full-byte fingerprints, streamed hashes and native identities; original
+seccomp bytes match their copy; and changed expected hashes refuse. The prior
+18 checks, 17 API phases and 14 commands pass, along with the basic loop's
+24 records, 11 POSTs, three commands and two scoped refusal cases. Basic runs
+take about 103 seconds on AMD64 and 92–94 seconds on ARM64 under the unchanged
+180-second context and 210-second process limits.
 
-Actual diagnostic source da935b5 passes all six native core CI jobs and assemblies
-twice, including the corrected Windows ownership test. Two downloaded Windows
-native reports confirm all six cases return closed_read=true while Stat's OS
-error does not match os.ErrClosed. Docker/source/contract CI passes twice. Of
-four actual backend bundles, both ARM64 and AMD64 push pass the basic trace and
-two scoped local-publication refusal probes; AMD64 PR expires at180s with23records/
-unpause pending. Six ZIP digests/source reports and four CPU samples are checked
-in102. This is partial backend evidence, not full provider/artifact qualification.
+Revalidation now uses a fixed 64 KiB buffer instead of retaining whole tool
+binaries. It still freshly hashes every tool at every existing check, with the
+same trusted open, permissions, identity and byte bounds. Provisioning retains
+original bytes. There is no cache or timeout increase. Early review 103 and
+bounded implementation/fixture reviews 104 preserve exact sources, independent
+error/EOF/growth/hash controls and the fixed evidence-schema gap. Earlier
+ownership and Windows test findings/fixes remain in 099–102.
 
-The AMD64 PR CPU profile attributes80.10% cumulative sampled CPU to tool
-fingerprinting and38.02% to io.ReadAll; these overlap and are not predicted wall
-savings. Early review103 preceded the stream implementation. Bounded core and
-native-fixture reviews104 preserve exact hashes, edge controls and the corrected
-strict-integer evidence gap. Full local race/vet/build passes (guard33.641s).
-Pure byte tests include empty/short/finalEOF, independently generated exact128MiB
-hashes, cap+1 growth/error refusal, fixed-buffer/WriterTo bounds and fresh
-same-inode changes. These do not replace actual trusted native tool parity.
+Docker/source/contract and pinned Linux/macOS vulnerability checks pass twice.
+All 12 downloaded ZIP digests, internal checksums, exact Git source archives,
+six native clean-build/cross-run binary pairs and additional local Linux builds
+verify in 106. Standalone offline replay is provided. Artifacts are development
+candidates pinned to `b60adf6`; this evidence/docs checkpoint has a different
+full archive while preserving the tested operative code. No official package
+or release is published. Read 105-tool-stream-hosted.json and 106-verification.md.
 
-Next native runs must prove original full-byte/profile/stream metadata+hash
-parity for all four selected tools twice, seccomp original-copy identity and
-wrong expected hash refusal, then the unchanged full lifecycle/forward/fault
-probes on both architectures and six native core suites. The45s tool fixture
-has its own existing-default60s process cap; forward remains180/210. Actual
-performance improvement and full current-source qualification remain pending.
+These results qualify basic order and two local faults. Full publication,
+custody, cancellation, crash, lost-reply and late-action coverage remains open.
+Provider cleanup/recovery/completion, public Podman Work, project/auth intake and
+online admission remain disabled. Next finish those actual forward failures and
+native quiescence/action barriers before common Work and exact recovery. Never
+DELETE on API Absent or retry a prior unknown DELETE from Present alone; read
+080 and docs/design/PODMAN_PROVIDER_PROTOCOL.md first.
 
-No public Podman Work, recovery, deletion or completion is enabled. Full
-crash/lost-reply/late-action/native quiescence must qualify before common Work.
-Read docs/design/PODMAN_PROVIDER_PROTOCOL.md and evidence080 before that work.
-All80 full-product cells remain pending; goal ACTIVE, release BLOCKED. Full
-VM/WSL2, portable trusted-app injection, PTY/full text/dependencies/network,
-limited real online agents, installers/packages and final review remain required.
-The owner deferred runner/account decisions until needed. Last fully verified
-component/12-ZIP proof remains5a7e45e (091-092), separate from this new controller.
+All 80 full-product cells remain pending; the goal is ACTIVE and release BLOCKED.
+Native/VM/WSL2 backends, portable trusted-app injection, PTY/full reviewed text,
+dependencies/network, limited real online agents, packages and final review
+remain mandatory. The owner deferred runner/account decisions until needed;
+continue independent work without requesting credentials. Keep this branch and
+draft PR #2. No merge, publication or force push is authorized.
 
-Earlier failed4b7e983 combined probes,46cf61e split results,19da819 timing/Windows
-test failures and all fixes remain in097-102. A visible terminal ACK never
-supplies success after a failed postcheck or deadline. Local publication retains
-original owned handles after eligibility loss, refuses further IO/results/export
-and closes those exact handles; no compensating cleanup or name adoption.
+Earlier failed and partial runs remain preserved in 097–102. CPU profiles
+identified whole-file allocation overhead; the stream change retains fresh SHA
+and every validation point. A visible ACK never overrides a failed postcheck or
+deadline. Unknown or unvalidated producers retain their exact profile, block
+further IO/results/export and never adopt resources by name.
+
+## Earlier component checkpoints (historical)
 
 At verified source `5a7e45e`, internal exact API Present/Absent/Unknown snapshots
 pass six native core suites twice, including all five new protocol/state groups

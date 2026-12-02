@@ -1,4 +1,4 @@
-# Forward provider protocol under implementation
+# Forward provider protocol under qualification
 
 Read early review093 and the deletion/barrier contract080 before joining these
 records to actual operations. The metadata and internal forward controller are under qualification. The
@@ -10,6 +10,12 @@ Linux ARM64, but failed twice on AMD64 at the unchanged180s deadline. One failed
 AMD64 run had a visible terminal ACK yet correctly returned failure after the
 deadline. This is partial evidence098, never all-platform/provider qualification.
 The full crash/lost-reply/fault matrix remains unimplemented. Complete release stays BLOCKED.
+
+At b60adf6 the basic forward-order probe and both scoped local-publication
+refusal cases pass on actual rootful Linux amd64+arm64 twice. All six native core
+suites/assemblies, Docker/source checks and12ZIP/native-byte/offline proof pass
+105-106. This qualifies only basic order and those two faults. Full provider
+faults, action barriers, recovery/deletion and public Work remain disabled.
 
 Fresh intent may be followed exactly once at sequence1 by provider-gates-begin.
 This marker is an explicit protocol claim, never proof of actual dispatch. Legacy
@@ -63,7 +69,11 @@ preserve identical refusal sampling for a change visible only during those
 removed duplicate snapshots. Full before-request and post-ACK result checks stay
 mandatory. Local publication supplies durability, not current API authority,
 continuous policy, action retirement or an atomic barrier. The AMD64 timing cause
-is not measured; success under the original budgets still needs a native rerun.
+was not measured at46cf61e. Diagnostic source da935b5 profiles in102 identify
+substantial whole-tool byte allocation/copy cost. Fresh streaming atb60adf6
+retains every hash/check and passes all four basic probes in92-103s under the
+same budgets; profiles/durations in105 are bounded acceptance, not a general
+latency benchmark or a continuous-policy claim.
 
 Separate ownership remains after local eligibility is lost. Review100 reproduced
 a substitution-cleanup defect in the first implementation: the original file
@@ -73,7 +83,7 @@ closed owner fields, and refuses repeated fallback cleanup. Synthetic substituti
 tests are defensive internal ownership controls, not proof against a hostile host
 or arbitrary memory writes. Full session.held behavior is unchanged.
 
-Two new bounded native fixtures await execution: an injected local error after a
+Two bounded native fixtures cover an injected local error after a
 real file sync before exec-create, and an explicit fixture-administrator unpause
 during pause-ACK directory publication. They require no usable result/export or
 further producer IO, exact prefixes and separate administrator teardown using
@@ -89,3 +99,8 @@ The next test-only CPU stack sample uses the same finite context/process limits
 and fixed synthetic test selection. Collection is bounded/no-follow/nonblocking,
 and diagnostic failure cannot suppress pending-profile retention or final reports.
 No profile server, heap sampling or production hook is introduced.
+
+The subsequent b60adf6 run passes both cases on all four native bundles. Actual
+new tool full/profile/stream parity covers all four protected tools, original
+nonexecutable seccomp copy and wrong expected hash refusal. Full fresh hashes
+remain mandatory; the change removes discarded large byte slices, not checks.

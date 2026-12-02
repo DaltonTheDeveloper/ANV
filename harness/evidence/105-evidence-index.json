@@ -1,0 +1,33 @@
+{
+  "classification": "BOUNDED_COMPONENT_NATIVE_AND_ARTIFACT_PROOF",
+  "source_commit": "b60adf64f445e7c31ddbd585bbd05c8467049d8a",
+  "full_product_completion": false,
+  "files": {
+    "harness/evidence/105-backend-amd64-pr-job.log": "1319a37049f9401c23f786c192e6b099c7905adf7b5fb8a23bac0e2bee53f072",
+    "harness/evidence/105-backend-amd64-push-job.log": "a642253661e69bd8f4bb672df97e8368fd5f3b013553161c73959c6f34ca4662",
+    "harness/evidence/105-backend-arm64-pr-job.log": "8ba27c0081e9c9f003be551ba39a45dbb7a42cb17bcdd0f2904c457b0c046b4c",
+    "harness/evidence/105-backend-arm64-push-job.log": "bbe31017a0129282ba10666f0e7d54c0f39582489163d6f4b97d139d3c319ab6",
+    "harness/evidence/105-cpu-amd64-pr-cumulative.txt": "8c9cdb4438f05e00faa6bf75deb44538186812d2b484c6fe52a052975f1f6b3b",
+    "harness/evidence/105-cpu-amd64-pr-flat.txt": "00034780e6df4c8f3136ad7f62e9c639664d19a5957bee69a359610ead711192",
+    "harness/evidence/105-cpu-amd64-push-cumulative.txt": "60b5839c2cbb6b2eb1b6050fa26529645580db6106105b93c3a3f0e7604bb1a0",
+    "harness/evidence/105-cpu-amd64-push-flat.txt": "7ed098948005d533d825a3e53ee8b8bfdb91179cada3c374093e24eaadf677ef",
+    "harness/evidence/105-cpu-arm64-pr-cumulative.txt": "85cb3de64b7576d5c96e40b874451de43a23a7f79776f2fec7ad00bb7533617d",
+    "harness/evidence/105-cpu-arm64-pr-flat.txt": "024f1fd585e24b7e1a15b2f3897641e60edbd78dbc80d23f563200e85fa08390",
+    "harness/evidence/105-cpu-arm64-push-cumulative.txt": "d87e434715b26f5fefb4b4d7c2356fe64c18389714ec3592b043cf92e5d0286c",
+    "harness/evidence/105-cpu-arm64-push-flat.txt": "3f58dfb42430f52b99c9c694a243e511e5236d32a3fcb13d57d03913fd6f06c9",
+    "harness/evidence/105-docker-pr-job.log": "825b18c956795b5aeb41d51be046eda6f9dd39d58a025dc0b71294641139c573",
+    "harness/evidence/105-docker-push-job.log": "13e641e4fb9d6345e881b550eae81ddcacbc7b213bc57eeac544c5836c7f4d54",
+    "harness/evidence/105-full-product-pr-job.log": "6a32632198bd2faeffba2aa219e1deee44ba426f2440074204fd053d9a444750",
+    "harness/evidence/105-full-product-push-job.log": "245e00d08b9359c268c134ddc413d9bbf6af9527e83898ddb3828c5ed1af2936",
+    "harness/evidence/105-native-qualification.md": "e131add9802082184b79164a075ffed0aa93f77128b1529f7bd760584a1b4bbc",
+    "harness/evidence/105-profile-amd64-pr.pprof": "824d302d9a7f7adc3744254e898b8b4863ea7331190f15b8a8190c2140de1b70",
+    "harness/evidence/105-profile-amd64-push.pprof": "94840c6eaefacb8e25bcf8c9e57113b4c112a455544d607cd2e25e0ded783669",
+    "harness/evidence/105-profile-arm64-pr.pprof": "c9b1b645f9b94bdf2ea357496dd62442b3138a6cb4e62c5bf7a55e3688caf30d",
+    "harness/evidence/105-profile-arm64-push.pprof": "3f7bd4f7d61271f516fb9a46854050fe7ba1501b18df0203c0e61dbb16f0b6e8",
+    "harness/evidence/105-tool-stream-hosted.json": "db6ab5381ccbdfce7c0066d724d6cc14ff8fa338aefeebd7bc92a650a4ba10ea",
+    "harness/evidence/105-tool-stream-service-amd64-pr-actual.json": "1a1807585ffd67741e7bdf58fbd2a2a5335af2088ea1b8fa3598847047eac6a7",
+    "harness/evidence/105-tool-stream-service-amd64-push-actual.json": "62f530d2e17dcd431ac60f97ea39c4403752f4fbba50280ef930fb3488e05130",
+    "harness/evidence/105-tool-stream-service-arm64-pr-actual.json": "166828e809ab24f0f6bc4df6c5fdda79e6116861b77ebe673d719c7dd8474eed",
+    "harness/evidence/105-tool-stream-service-arm64-push-actual.json": "a343dce7570f9dffdbe1bfd84a865f936eedc2990d47946d3e4b489dac51ec2e"
+  }
+}

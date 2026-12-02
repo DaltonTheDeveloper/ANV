@@ -1,0 +1,86 @@
+File: podman-profile.test
+Build ID: 79f667ac350987a5e412265b63580002d84fd58c
+Type: cpu
+Time: 2026-12-02 13:16:13 UTC
+Duration: 102.72s, Total samples = 102.17s (99.47%)
+Showing nodes accounting for 99.17s, 97.06% of 102.17s total
+Dropped 571 nodes (cum <= 0.51s)
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%    100.48s 98.35%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).current
+     0.02s  0.02%  0.02%     99.82s 97.70%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanServiceRoot).validate
+         0     0%  0.02%     97.75s 95.67%  github.com/DaltonTheDeveloper/ANV/internal/guard.currentServiceToolFingerprint
+         0     0%  0.02%     97.48s 95.41%  github.com/DaltonTheDeveloper/ANV/internal/guard.streamServiceToolDigest
+         0     0%  0.02%     97.27s 95.20%  io.CopyBuffer
+         0     0%  0.02%     97.27s 95.20%  io.copyBuffer
+         0     0%  0.02%     80.80s 79.08%  crypto/internal/fips140/sha256.(*Digest).Write
+     0.01s 0.0098% 0.029%     80.80s 79.08%  crypto/internal/fips140/sha256.block
+    80.79s 79.07% 79.10%     80.79s 79.07%  crypto/internal/fips140/sha256.blockSHANI
+         0     0% 79.10%     63.75s 62.40%  github.com/DaltonTheDeveloper/ANV/internal/guard.TestPodmanJournaledForward
+         0     0% 79.10%     63.75s 62.40%  testing.tRunner
+         0     0% 79.10%     63.70s 62.35%  github.com/DaltonTheDeveloper/ANV/internal/guard.fixtureJournaledForward
+         0     0% 79.10%     48.24s 47.22%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).current
+         0     0% 79.10%     45.84s 44.87%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).native
+         0     0% 79.10%     42.46s 41.56%  github.com/DaltonTheDeveloper/ANV/internal/guard.podmanObserver.resource
+         0     0% 79.10%     37.28s 36.49%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).dial
+     0.01s 0.0098% 79.11%     37.16s 36.37%  net/http.(*Transport).dialConnFor
+         0     0% 79.11%     37.16s 36.37%  net/http.(*Transport).startDialConnForLocked.func1
+         0     0% 79.11%     37.15s 36.36%  net/http.(*Transport).dialConn
+         0     0% 79.11%     37.13s 36.34%  net/http.(*Transport).dial
+         0     0% 79.11%     35.23s 34.48%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).execFinite
+         0     0% 79.11%     26.51s 25.95%  github.com/DaltonTheDeveloper/ANV/internal/guard.podmanExchange
+         0     0% 79.11%     26.51s 25.95%  github.com/DaltonTheDeveloper/ANV/internal/guard.podmanOperation
+         0     0% 79.11%     25.45s 24.91%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).operation
+         0     0% 79.11%     25.45s 24.91%  github.com/DaltonTheDeveloper/ANV/internal/guard.boundPodmanObserver.func2
+         0     0% 79.11%     25.20s 24.66%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanLifecycle).execFiniteGated
+         0     0% 79.11%     23.34s 22.84%  github.com/DaltonTheDeveloper/ANV/internal/guard.makeV2Binding
+         0     0% 79.11%     21.43s 20.97%  github.com/DaltonTheDeveloper/ANV/internal/guard.observePodmanVolume
+         0     0% 79.11%     21.43s 20.97%  github.com/DaltonTheDeveloper/ANV/internal/guard.podmanObserver.volume
+         0     0% 79.11%     21.03s 20.58%  github.com/DaltonTheDeveloper/ANV/internal/guard.observePodmanContainer
+         0     0% 79.11%     21.03s 20.58%  github.com/DaltonTheDeveloper/ANV/internal/guard.podmanObserver.container
+         0     0% 79.11%     18.34s 17.95%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).transition
+    18.30s 17.91% 97.02%     18.30s 17.91%  internal/runtime/syscall/linux.Syscall6
+         0     0% 97.02%     18.20s 17.81%  syscall.RawSyscall6
+         0     0% 97.02%     17.43s 17.06%  syscall.Syscall
+         0     0% 97.02%     17.01s 16.65%  github.com/DaltonTheDeveloper/ANV/internal/guard.boundPodmanObserver.func1
+         0     0% 97.02%     16.80s 16.44%  internal/poll.ignoringEINTRIO (inline)
+     0.01s 0.0098% 97.03%     16.79s 16.43%  internal/poll.(*FD).Read
+     0.01s 0.0098% 97.04%     16.79s 16.43%  io.(*LimitedReader).Read
+         0     0% 97.04%     16.78s 16.42%  os.(*File).Read
+         0     0% 97.04%     16.78s 16.42%  os.(*File).read (inline)
+         0     0% 97.04%     16.71s 16.36%  syscall.Read (inline)
+         0     0% 97.04%     16.71s 16.36%  syscall.read
+         0     0% 97.04%      9.61s  9.41%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*kernelSession).check
+         0     0% 97.04%      8.82s  8.63%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).execFinite.func3
+         0     0% 97.04%      7.60s  7.44%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).holdKernel
+         0     0% 97.04%      7.43s  7.27%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).kernelCheck
+         0     0% 97.04%      5.87s  5.75%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*kernelSession).held
+         0     0% 97.04%      5.60s  5.48%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).create
+         0     0% 97.04%      5.30s  5.19%  github.com/DaltonTheDeveloper/ANV/internal/guard.podmanGET
+         0     0% 97.04%      4.66s  4.56%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).execFinite.func4
+         0     0% 97.04%      4.63s  4.53%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).execFinite.func2
+         0     0% 97.04%      4.60s  4.50%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).execFinite.func1
+         0     0% 97.04%      3.99s  3.91%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).frozenFile
+         0     0% 97.04%      3.55s  3.47%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).publish
+         0     0% 97.04%      2.73s  2.67%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).apiState
+         0     0% 97.04%      2.65s  2.59%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).readVolume
+         0     0% 97.04%      2.60s  2.54%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).readContainer
+         0     0% 97.04%      2.48s  2.43%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).publishLive
+         0     0% 97.04%      2.44s  2.39%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).liveCurrent
+         0     0% 97.04%      1.56s  1.53%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanServiceRoot).read
+         0     0% 97.04%      1.41s  1.38%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanServiceRoot).current
+         0     0% 97.04%      1.27s  1.24%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanLifecycle).dial
+         0     0% 97.04%      1.11s  1.09%  github.com/DaltonTheDeveloper/ANV/internal/guard.openServiceRoot
+         0     0% 97.04%      1.06s  1.04%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanLifecycle).operation
+         0     0% 97.04%      1.06s  1.04%  github.com/DaltonTheDeveloper/ANV/internal/guard.fixtureJournaledForward.func2
+         0     0% 97.04%      1.03s  1.01%  runtime.systemstack
+         0     0% 97.04%      0.98s  0.96%  syscall.Syscall6
+         0     0% 97.04%      0.84s  0.82%  os.(*Root).OpenFile
+         0     0% 97.04%      0.84s  0.82%  os.rootOpenFileNolog
+         0     0% 97.04%      0.80s  0.78%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanLifecycle).owned
+         0     0% 97.04%      0.76s  0.74%  runtime.gcBgMarkWorker
+         0     0% 97.04%      0.75s  0.73%  os.ignoringEINTR (inline)
+         0     0% 97.04%      0.68s  0.67%  os.(*Root).Open (inline)
+         0     0% 97.04%      0.66s  0.65%  runtime.gcBgMarkWorker.func2
+     0.02s  0.02% 97.06%      0.66s  0.65%  runtime.gcDrain
+         0     0% 97.06%      0.62s  0.61%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanLifecycle).frozenFileHeld
+         0     0% 97.06%      0.62s  0.61%  github.com/DaltonTheDeveloper/ANV/internal/securefs.PrivateRoot
