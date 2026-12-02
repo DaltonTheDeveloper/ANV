@@ -1,5 +1,8 @@
 # Full cross-platform ANV progress
 
+For an independent review of the results, mistakes, unfinished work and ways to
+speed up execution, start with [the progress audit](docs/control/PROGRESS_AUDIT.md).
+
 At verified source `8d9f6d7`, the explicit `work-pty` and signed
 `project-work-pty` Linux Docker workflow passes all eight actual cases on both
 native AMD64 and ARM64. Legacy/signed edit-test-patch, input/resize/interrupt,
