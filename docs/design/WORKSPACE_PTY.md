@@ -53,8 +53,9 @@ Nonblocking/asynchronous terminal OFDs refuse before allocation, so a Docker CLI
 File.Fd call cannot silently clear an owner's nonblocking status.
 Restore failure makes Work fail and suppresses its patch result. No unsupported
 device/host fallback is permitted. Hard killing every supervisor cannot promise
-terminal restoration. Local helper cancellation controls pass; actual Docker PTY
-supervisor cancellation/restoration still requires the acceptance below.
+terminal restoration. Actual Docker PTY supervisor cancellation/restoration now
+passes on both native Linux architectures at `8d9f6d7` (117). Other native/VM/WSL2
+paths remain required and unsupported.
 
 The existing Docker CLI handles PTY allocation, raw input and resize while its
 foreground `exec --interactive --tty` runs. Guest stdout/stderr share the guest
@@ -67,7 +68,7 @@ An owned helper refreshes SIGWINCH to that exact successfully started client at
 no terminal content and signals no raw PID, caller group or guest process. It
 stops and joins after the one Wait and before terminal restoration or export.
 The native delayed-listener test and independent lifecycle review 116 pass;
-actual Docker resize remains a separate required check.
+actual Docker resize now passes on native AMD64 and ARM64 at `8d9f6d7` (117–118).
 
 ## Isolation and output
 
@@ -109,9 +110,18 @@ rootless Docker. Unsupported host/backend paths keep their current refusal.
   and vulnerability checks remain required. Exact source, commands, bytes and
   independent review findings are recorded. Full product gate stays blocked.
 
+Corrected `8d9f6d7` passes all 16 actual PTY cases on native Linux AMD64/ARM64, plus
+full Docker regressions and six-native core/build suites. Read 117–118. Both
+actual detach clients return nonzero/no patch; portable successful detach export
+remains unqualified. Before any future client status 0-detach claim, tighten the harness
+to require exact exec-start before export pause before exact death, since a
+preflight pause is not an export-freeze receipt. Candidate-byte acceptance also
+remains separate from the tested development build recipe.
+
 The first real attempt `368bbc9` is incomplete/unqualified: both architecture suites
 stop at resize, while the separate isolation run completes both edit cases and
 then refuses a nonzero detach client. Evidence 115 preserves failures and unrun
 cases. The fixture now paces resize queries at 250 ms within the unchanged 5 s bound,
 records runtime/source/binary identity and post-reap failure termios, and exercises
-the runtime-state prefix on the signed session. Corrected native acceptance is pending.
+the runtime-state prefix on the signed session. Corrected actual acceptance is
+recorded above; original failures remain unchanged.

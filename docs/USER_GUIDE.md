@@ -121,12 +121,14 @@ online Codex/Claude integration remains unsupported. Container freezing is
 required; unsupported runtimes fail before source intake. Current acceptance
 status/provenance is recorded in RELEASE_GATE.json and docs/control/FINAL_REPORT.md.
 
-## PTY workspace sessions (qualification pending)
+## PTY workspace sessions (Linux Docker)
 
 The new `work-pty` and `project-work-pty` commands provide an explicit disposable
-terminal session. Local terminal tests pass; the first real Docker attempt found
-resize and detach-expectation failures, now preserved in evidence 115. Corrected
-Docker/native acceptance is still pending. Do not infer full product readiness.
+terminal session. At source `8d9f6d7`, all eight actual Docker cases pass on native
+Linux AMD64 and ARM64, including signed projection with runtime state. Evidence
+117–118 records exact source and limitations; original failures remain in 115.
+The full platform/backend/online product and candidate-byte PTY acceptance are
+still pending.
 The command syntax matches the stream versions:
 
 ```sh

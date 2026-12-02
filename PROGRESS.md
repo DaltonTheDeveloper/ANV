@@ -1,23 +1,51 @@
 # Full cross-platform ANV progress
 
-Current usable-workflow increment: explicit Linux Docker PTY commands are pushed
-at `368bbc9`, with portable/core builds passing all six native targets. First actual
-PTY acceptance is incomplete: resize fails in both architecture suites, while
-the separate isolation job passes legacy/signed edit-test-patch then correctly
-refuses a nonzero detach client. Exact failed/unrun evidence 115 is preserved.
-Root implemented bounded owned-client resize refresh plus paced fixture queries;
-local race/vet/build and independent bounded review 116 pass. Fresh native Docker
-acceptance and changed-source artifacts are next. No feature or full-product
-qualification is inferred from partial results.
+At verified source `8d9f6d7`, the explicit `work-pty` and signed
+`project-work-pty` Linux Docker workflow passes all eight actual cases on both
+native AMD64 and ARM64. Legacy/signed edit-test-patch, input/resize/interrupt,
+actual signed runtime-state use, external cancellation, client error, EOF,
+link/oversize refusal, exact termios restoration and exact resource cleanup pass.
+Two live allocation-event controls bracket pipe refusal before allocation.
+Guest exit status stays unverified; the observed detach clients return nonzero
+and correctly withhold patches. Portable successful detach export is unqualified.
+Read evidence 117 and the usage guide before making broader claims.
 
-Implemented foundations include the encrypted owner vault, signed migration and
-selected source projection, bounded offline Docker edit/test/manual-patch loop,
-native core coverage and internal Podman custody/protocol components. Remaining
-work includes full reviewed file changes, explicit dependencies/network/limited
-agents, Podman Work/recovery, native/VM/WSL2 backends, portable trusted injection,
-packages and final attack/release acceptance. All 80 full-product cells remain
-pending, goal ACTIVE, release BLOCKED. The owner deferred runner/account choices.
-Keep this branch and draft PR #2; do not merge or publish.
+Six native core/build suites and assembly, Linux/macOS unit/scan checks, contract,
+full Docker isolation, both normal backend jobs and all four publication shards
+pass at the same source. The current publication run executes 32 scoped cases
+under unchanged bounds; historical eacea81's64-case proof remains distinct.
+Evidence 118 verifies15 ZIP digests, exact Git source archives, six native build
+pairs, assembly/report bytes, complete case data and offline replay. Two local
+empty-cache Linux AMD64 builds match CI. Other targets have native build pairs,
+without a new all-target independent cross-host claim. The 167 operative files
+remain identical to the source. Artifacts are development candidates, never a release.
+
+The PTY fixture used a development build recipe; its recorded binary hashes
+are distinct from packaged candidate hashes. Candidate-byte PTY acceptance remains
+pending. The unexercised client status 0-detach harness condition must require exact
+exec-start before final pause before death, not just any preflight pause. No
+successful detach-export qualification is claimed. Preserve original failed
+attempts115. Bounded product review 113–114/116 and evidence review 117 retain
+exact scope; review findings are not erased by corrected reruns.
+
+Next implement the complete reviewed create/edit/delete workflow described in
+`docs/design/REVIEWED_TEXT_CHANGES.md`, after early review 119. Root implements;
+independent agents review only. Use the native candidate build recipe in its
+real workflow and tighten detach event ordering and export-negative diagnostics.
+The proposed change-plan/export flow is not implemented or admitted yet.
+Early backend review119 finds Docker can silently omit sockets from a valid TAR;
+archive absence cannot prove deletion or candidate type. Require a separately
+reviewed exact-CID read-only path-stat/ancestor/error contract before admission.
+Continue portable plan/patch work while qualifying that prerequisite. Empty files, all-authorized deletion, parent aliases and bounded
+scratch/archive behavior require explicit tests. A normalized 100644 patch header
+is a format convention, not original-mode verification or enforcement.
+
+The goal remains ACTIVE, release BLOCKED and all 80 full-product cells pending.
+Full Podman Work/recovery and barriers, native/VM/WSL2 backends, portable trusted
+injection, dependencies/network/limited real agents, packages and final attack/
+review acceptance remain mandatory. Runner/account choices are deferred until
+needed; continue independent work. Keep this branch and draft PR #2; no merge,
+publication, external post or force push is authorized.
 
 ## Earlier component history
 
@@ -31,13 +59,13 @@ execution and actual new request-order/crash/lost-reply/fault fixtures are pendi
 Review093/094 covers early design and metadata only; wiring review and actual
 qualification remain separate. No public Work, recovery or release gate advances.
 See `docs/design/PODMAN_PROVIDER_PROTOCOL.md`. The latest verified component
-source remains5a7e45e below. Goal ACTIVE; all80 full-product cells remain pending.
+source remains5a7e45e below. Goal ACTIVE; all 80 full-product cells remain pending.
 
 Initial source4b7e983 failed all four combined native forward probes at180s,
 after the prior18-check/14-command lifecycle completed. The generic errors do
 not identify the underlying invariant. Review097 finds shared-budget exhaustion
 strongly consistent with the timings; a separate native rerun is required. The
-corrected harness gives old/new fixtures independent unchanged180s/210s test/process
+corrected harness gives old/new fixtures independent unchanged 180 s/210 s test/process
 bounds, requires both reports, and retains the dedicated profile on forward
 failure. Production checks/deadlines are unchanged. Fixture review096 also closes
 three reproduced trace-validation gaps; all nine portable synthetic controls pass.
@@ -157,7 +185,7 @@ prove process/mount quiescence. Before integration, define a validated durable
 native locator/evidence contract or keep ambiguous outcomes unresolved; never
 send DELETE merely to ensure an already-absent CID is absent. First-custody,
 VM/WSL2/PTY/network/real-agent/full-package and every other mandatory gate remain
-required. Full objective stays ACTIVE; all80 full-product cells remain pending.
+required. Full objective stays ACTIVE; all 80 full-product cells remain pending.
 
 At verified source `221bcde`, retained native custody passes actual controlled
 rootful Linux amd64+arm64 Podman tests twice. Each finite exec/export holds its
@@ -349,7 +377,7 @@ per target match candidate bytes, all six binaries match across independent runs
 and local Linux bytes match CI. Full reports are in native-core-b28f95a/ and
 evidence062. The GitHub connector resolved the prior ZIP redirect blocker.
 These are development candidates; full-product packages and final artifacts
-remain pending. The full completion job is intentionally red with all80 pending.
+remain pending. The full completion job is intentionally red with all 80 pending.
 
 Signed project-stage/project-work excludes known originals/current-key exact
 copies and private-vault overlap without publishing fingerprints or keys.

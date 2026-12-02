@@ -1,0 +1,886 @@
+{
+  "classification": "ACTUAL_LINUX_DOCKER_PTY_SESSION_ONLY",
+  "guest_exit_status_verified": false,
+  "full_product_completion": false,
+  "qualification_pass": true,
+  "source_commit": "8d9f6d731e4240fd1277055c197652a2fa6609b0",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "7.0.0-1020-azure"
+  },
+  "cases": [
+    {
+      "case": "legacy-edit",
+      "projected": false,
+      "action": "edit",
+      "exit_code": 0,
+      "runtime_state_enabled": false,
+      "session_outcome": "snapshot_for_review",
+      "resize_queries": 2,
+      "original_termios_restored": true,
+      "patch_exported": true,
+      "exact_resource_sets_restored": true,
+      "detached_execution_id": null,
+      "detach_events": null,
+      "guest_exit_status_verified": false,
+      "stdout_sha256": "f4880c3fdfcf7b615857cad6f6c40c351226b9291c8bb56c2cf8c52fb371cdca",
+      "terminal_output": "ANV_PTY_READY\r\nANV_PTY_ARCH=amd64\r\nANV_PTY_GUEST_STDERR\r\nsize\r\nANV_PTY_SIZE=24,80\r\nsize\r\nANV_PTY_SIZE=24,80\r\nsize\r\nANV_PTY_SIZE=40,100\r\n^CANV_PTY_GUEST_INTERRUPT\r\nedit\r\nANV_PTY_SUBPROCESS\r\nok  \texample.test/greeting\t0.002s\r\nANV_PTY_EDIT_TEST_DONE\r\nPTY session ended; patch exported for review (guest exit status unverified)\r\n",
+      "diagnostics": ""
+    },
+    {
+      "case": "signed-edit",
+      "projected": true,
+      "action": "edit",
+      "exit_code": 0,
+      "runtime_state_enabled": true,
+      "session_outcome": "snapshot_for_review",
+      "resize_queries": 2,
+      "original_termios_restored": true,
+      "patch_exported": true,
+      "exact_resource_sets_restored": true,
+      "detached_execution_id": null,
+      "detach_events": null,
+      "guest_exit_status_verified": false,
+      "stdout_sha256": "f4880c3fdfcf7b615857cad6f6c40c351226b9291c8bb56c2cf8c52fb371cdca",
+      "terminal_output": "ANV_PTY_READY\r\nANV_PTY_ARCH=amd64\r\nANV_PTY_GUEST_STDERR\r\nsize\r\nANV_PTY_SIZE=24,80\r\nsize\r\nANV_PTY_SIZE=24,80\r\nsize\r\nANV_PTY_SIZE=40,100\r\n^CANV_PTY_GUEST_INTERRUPT\r\nedit\r\nANV_PTY_SUBPROCESS\r\nok  \texample.test/greeting\t0.002s\r\nANV_PTY_EDIT_TEST_DONE\r\nPTY session ended; patch exported for review (guest exit status unverified)\r\n",
+      "diagnostics": "runtime transaction: d4658a1c630d5d4a4be3013d7de64375\n"
+    },
+    {
+      "case": "detach-live",
+      "projected": false,
+      "action": "detach",
+      "exit_code": 0,
+      "runtime_state_enabled": false,
+      "session_outcome": "snapshot_for_review",
+      "resize_queries": 2,
+      "original_termios_restored": true,
+      "patch_exported": true,
+      "exact_resource_sets_restored": true,
+      "detached_execution_id": "2cce1129afcca9715f1bf52690312209eeb144d53d88620eb7c012f84af68446",
+      "detach_events": [
+        {
+          "status": "create",
+          "id": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+          "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+          "Type": "container",
+          "Action": "create",
+          "Actor": {
+            "ID": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+            "Attributes": {
+              "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+              "name": "anv-559bbb9b04f3b7db2face65748242f8c",
+              "org.anv.run": "559bbb9b04f3b7db2face65748242f8c"
+            }
+          },
+          "scope": "local",
+          "time": 1796232540,
+          "timeNano": 1796232540583098952
+        },
+        {
+          "status": "start",
+          "id": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+          "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+          "Type": "container",
+          "Action": "start",
+          "Actor": {
+            "ID": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+            "Attributes": {
+              "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+              "name": "anv-559bbb9b04f3b7db2face65748242f8c",
+              "org.anv.run": "559bbb9b04f3b7db2face65748242f8c"
+            }
+          },
+          "scope": "local",
+          "time": 1796232540,
+          "timeNano": 1796232540666436213
+        },
+        {
+          "status": "pause",
+          "id": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+          "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+          "Type": "container",
+          "Action": "pause",
+          "Actor": {
+            "ID": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+            "Attributes": {
+              "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+              "name": "anv-559bbb9b04f3b7db2face65748242f8c",
+              "org.anv.run": "559bbb9b04f3b7db2face65748242f8c"
+            }
+          },
+          "scope": "local",
+          "time": 1796232540,
+          "timeNano": 1796232540684203854
+        },
+        {
+          "status": "unpause",
+          "id": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+          "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+          "Type": "container",
+          "Action": "unpause",
+          "Actor": {
+            "ID": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+            "Attributes": {
+              "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+              "name": "anv-559bbb9b04f3b7db2face65748242f8c",
+              "org.anv.run": "559bbb9b04f3b7db2face65748242f8c"
+            }
+          },
+          "scope": "local",
+          "time": 1796232540,
+          "timeNano": 1796232540703761941
+        },
+        {
+          "status": "exec_create: /bin/tar -x -f - -C /work",
+          "id": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+          "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+          "Type": "container",
+          "Action": "exec_create: /bin/tar -x -f - -C /work",
+          "Actor": {
+            "ID": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+            "Attributes": {
+              "execID": "34d8e7bb67061909f18e3e6db27c2ea42cda8b59a6d5e88b2b081e5959842026",
+              "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+              "name": "anv-559bbb9b04f3b7db2face65748242f8c",
+              "org.anv.run": "559bbb9b04f3b7db2face65748242f8c"
+            }
+          },
+          "scope": "local",
+          "time": 1796232540,
+          "timeNano": 1796232540718068454
+        },
+        {
+          "status": "exec_start: /bin/tar -x -f - -C /work",
+          "id": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+          "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+          "Type": "container",
+          "Action": "exec_start: /bin/tar -x -f - -C /work",
+          "Actor": {
+            "ID": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+            "Attributes": {
+              "execID": "34d8e7bb67061909f18e3e6db27c2ea42cda8b59a6d5e88b2b081e5959842026",
+              "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+              "name": "anv-559bbb9b04f3b7db2face65748242f8c",
+              "org.anv.run": "559bbb9b04f3b7db2face65748242f8c"
+            }
+          },
+          "scope": "local",
+          "time": 1796232540,
+          "timeNano": 1796232540718434206
+        },
+        {
+          "status": "exec_die",
+          "id": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+          "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+          "Type": "container",
+          "Action": "exec_die",
+          "Actor": {
+            "ID": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+            "Attributes": {
+              "execID": "34d8e7bb67061909f18e3e6db27c2ea42cda8b59a6d5e88b2b081e5959842026",
+              "exitCode": "0",
+              "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+              "name": "anv-559bbb9b04f3b7db2face65748242f8c",
+              "org.anv.run": "559bbb9b04f3b7db2face65748242f8c"
+            }
+          },
+          "scope": "local",
+          "time": 1796232540,
+          "timeNano": 1796232540747113665
+        },
+        {
+          "status": "exec_create: /probe work-pty",
+          "id": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+          "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+          "Type": "container",
+          "Action": "exec_create: /probe work-pty",
+          "Actor": {
+            "ID": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+            "Attributes": {
+              "execID": "2cce1129afcca9715f1bf52690312209eeb144d53d88620eb7c012f84af68446",
+              "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+              "name": "anv-559bbb9b04f3b7db2face65748242f8c",
+              "org.anv.run": "559bbb9b04f3b7db2face65748242f8c"
+            }
+          },
+          "scope": "local",
+          "time": 1796232540,
+          "timeNano": 1796232540760995356
+        },
+        {
+          "status": "exec_start: /probe work-pty",
+          "id": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+          "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+          "Type": "container",
+          "Action": "exec_start: /probe work-pty",
+          "Actor": {
+            "ID": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+            "Attributes": {
+              "execID": "2cce1129afcca9715f1bf52690312209eeb144d53d88620eb7c012f84af68446",
+              "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+              "name": "anv-559bbb9b04f3b7db2face65748242f8c",
+              "org.anv.run": "559bbb9b04f3b7db2face65748242f8c"
+            }
+          },
+          "scope": "local",
+          "time": 1796232540,
+          "timeNano": 1796232540761372841
+        },
+        {
+          "status": "kill",
+          "id": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+          "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+          "Type": "container",
+          "Action": "kill",
+          "Actor": {
+            "ID": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+            "Attributes": {
+              "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+              "name": "anv-559bbb9b04f3b7db2face65748242f8c",
+              "org.anv.run": "559bbb9b04f3b7db2face65748242f8c",
+              "signal": "9"
+            }
+          },
+          "scope": "local",
+          "time": 1796232541,
+          "timeNano": 1796232541120312218
+        },
+        {
+          "status": "exec_die",
+          "id": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+          "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+          "Type": "container",
+          "Action": "exec_die",
+          "Actor": {
+            "ID": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+            "Attributes": {
+              "execID": "2cce1129afcca9715f1bf52690312209eeb144d53d88620eb7c012f84af68446",
+              "exitCode": "137",
+              "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+              "name": "anv-559bbb9b04f3b7db2face65748242f8c",
+              "org.anv.run": "559bbb9b04f3b7db2face65748242f8c"
+            }
+          },
+          "scope": "local",
+          "time": 1796232541,
+          "timeNano": 1796232541120337310
+        },
+        {
+          "status": "die",
+          "id": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+          "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+          "Type": "container",
+          "Action": "die",
+          "Actor": {
+            "ID": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+            "Attributes": {
+              "execDuration": "0",
+              "exitCode": "137",
+              "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+              "name": "anv-559bbb9b04f3b7db2face65748242f8c",
+              "org.anv.run": "559bbb9b04f3b7db2face65748242f8c"
+            }
+          },
+          "scope": "local",
+          "time": 1796232541,
+          "timeNano": 1796232541216626790
+        },
+        {
+          "status": "destroy",
+          "id": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+          "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+          "Type": "container",
+          "Action": "destroy",
+          "Actor": {
+            "ID": "0480a068df9c62bca73c1d1ce18ead91a94c6ca08b564faa90525853d90a7551",
+            "Attributes": {
+              "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+              "name": "anv-559bbb9b04f3b7db2face65748242f8c",
+              "org.anv.run": "559bbb9b04f3b7db2face65748242f8c"
+            }
+          },
+          "scope": "local",
+          "time": 1796232541,
+          "timeNano": 1796232541220832668
+        }
+      ],
+      "guest_exit_status_verified": false,
+      "stdout_sha256": "270d5b57c1d642d7f8c16afb9f9c42161873c6694cd16a3de40ebf5940b5fcf9",
+      "terminal_output": "ANV_PTY_READY\r\nANV_PTY_ARCH=amd64\r\nANV_PTY_GUEST_STDERR\r\nsize\r\nANV_PTY_SIZE=24,80\r\nsize\r\nANV_PTY_SIZE=24,80\r\nsize\r\nANV_PTY_SIZE=40,100\r\nprepare-detach\r\nANV_PTY_LIVE_BEFORE_DETACH\r\nPTY session ended; patch exported for review (guest exit status unverified)\n",
+      "diagnostics": ""
+    },
+    {
+      "case": "external-cancel",
+      "projected": false,
+      "action": "cancel",
+      "exit_code": 1,
+      "runtime_state_enabled": false,
+      "session_outcome": "refused_without_patch",
+      "resize_queries": 2,
+      "original_termios_restored": true,
+      "patch_exported": false,
+      "exact_resource_sets_restored": true,
+      "detached_execution_id": null,
+      "detach_events": null,
+      "guest_exit_status_verified": false,
+      "stdout_sha256": "f4d3ab60fbefb8a85983a209509276ee1b1342fb66788bff259096c740095d9c",
+      "terminal_output": "ANV_PTY_READY\r\nANV_PTY_ARCH=amd64\r\nANV_PTY_GUEST_STDERR\r\nsize\r\nANV_PTY_SIZE=24,80\r\nsize\r\nANV_PTY_SIZE=24,80\r\nsize\r\nANV_PTY_SIZE=40,100\r\n",
+      "diagnostics": "ANV: guard refused\n"
+    },
+    {
+      "case": "client-nonzero",
+      "projected": false,
+      "action": "fail",
+      "exit_code": 1,
+      "runtime_state_enabled": false,
+      "session_outcome": "refused_without_patch",
+      "resize_queries": 2,
+      "original_termios_restored": true,
+      "patch_exported": false,
+      "exact_resource_sets_restored": true,
+      "detached_execution_id": null,
+      "detach_events": null,
+      "guest_exit_status_verified": false,
+      "stdout_sha256": "1f251ba7fe7f953ff85abdc8aaaeecd692d49e4102efbc96c213e36f5b7064ca",
+      "terminal_output": "ANV_PTY_READY\r\nANV_PTY_ARCH=amd64\r\nANV_PTY_GUEST_STDERR\r\nsize\r\nANV_PTY_SIZE=24,80\r\nsize\r\nANV_PTY_SIZE=24,80\r\nsize\r\nANV_PTY_SIZE=40,100\r\nfail\r\n",
+      "diagnostics": "ANV: guard refused: PTY client session failed\n"
+    },
+    {
+      "case": "stdin-eof",
+      "projected": false,
+      "action": "eof",
+      "exit_code": 1,
+      "runtime_state_enabled": false,
+      "session_outcome": "refused_without_patch",
+      "resize_queries": 2,
+      "original_termios_restored": true,
+      "patch_exported": false,
+      "exact_resource_sets_restored": true,
+      "detached_execution_id": null,
+      "detach_events": null,
+      "guest_exit_status_verified": false,
+      "stdout_sha256": "f4d3ab60fbefb8a85983a209509276ee1b1342fb66788bff259096c740095d9c",
+      "terminal_output": "ANV_PTY_READY\r\nANV_PTY_ARCH=amd64\r\nANV_PTY_GUEST_STDERR\r\nsize\r\nANV_PTY_SIZE=24,80\r\nsize\r\nANV_PTY_SIZE=24,80\r\nsize\r\nANV_PTY_SIZE=40,100\r\n",
+      "diagnostics": "ANV: guard refused: PTY client session failed\n"
+    },
+    {
+      "case": "link-refused",
+      "projected": false,
+      "action": "unsafe-export",
+      "exit_code": 1,
+      "runtime_state_enabled": false,
+      "session_outcome": "refused_without_patch",
+      "resize_queries": 0,
+      "original_termios_restored": true,
+      "patch_exported": false,
+      "exact_resource_sets_restored": true,
+      "detached_execution_id": null,
+      "detach_events": null,
+      "guest_exit_status_verified": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "terminal_output": "",
+      "diagnostics": "ANV: guard refused: workspace output validation\n"
+    },
+    {
+      "case": "oversize-refused",
+      "projected": false,
+      "action": "unsafe-export",
+      "exit_code": 1,
+      "runtime_state_enabled": false,
+      "session_outcome": "refused_without_patch",
+      "resize_queries": 0,
+      "original_termios_restored": true,
+      "patch_exported": false,
+      "exact_resource_sets_restored": true,
+      "detached_execution_id": null,
+      "detach_events": null,
+      "guest_exit_status_verified": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "terminal_output": "",
+      "diagnostics": "ANV: guard refused: workspace output copy\n"
+    }
+  ],
+  "runtime": {
+    "image_id": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+    "binary_sha256": "ace73d66b554ea0184f3bf2df2e7fc8538708e52c28e29b236b59d9e36c422ed",
+    "docker_version": {
+      "Client": {
+        "Platform": {
+          "Name": "Docker Engine - Community"
+        },
+        "Version": "28.0.4",
+        "ApiVersion": "1.48",
+        "DefaultAPIVersion": "1.48",
+        "GitCommit": "b8034c0",
+        "GoVersion": "go1.23.7",
+        "Os": "linux",
+        "Arch": "amd64",
+        "BuildTime": "Tue Mar 25 15:07:16 2025",
+        "Context": "default"
+      },
+      "Server": {
+        "Platform": {
+          "Name": "Docker Engine - Community"
+        },
+        "Components": [
+          {
+            "Name": "Engine",
+            "Version": "28.0.4",
+            "Details": {
+              "ApiVersion": "1.48",
+              "Arch": "amd64",
+              "BuildTime": "Tue Mar 25 15:07:16 2025",
+              "Experimental": "false",
+              "GitCommit": "6430e49",
+              "GoVersion": "go1.23.7",
+              "KernelVersion": "7.0.0-1020-azure",
+              "MinAPIVersion": "1.24",
+              "Os": "linux"
+            }
+          },
+          {
+            "Name": "containerd",
+            "Version": "v2.4.2",
+            "Details": {
+              "GitCommit": "b7a25261e029d68978bbf290df0a62fc819b3c51"
+            }
+          },
+          {
+            "Name": "runc",
+            "Version": "1.5.3",
+            "Details": {
+              "GitCommit": "v1.5.3-0-g46365c62"
+            }
+          },
+          {
+            "Name": "docker-init",
+            "Version": "0.19.0",
+            "Details": {
+              "GitCommit": "de40ad0"
+            }
+          }
+        ],
+        "Version": "28.0.4",
+        "ApiVersion": "1.48",
+        "MinAPIVersion": "1.24",
+        "GitCommit": "6430e49",
+        "GoVersion": "go1.23.7",
+        "Os": "linux",
+        "Arch": "amd64",
+        "KernelVersion": "7.0.0-1020-azure",
+        "BuildTime": "2025-03-25T15:07:16.000000000+00:00"
+      }
+    }
+  },
+  "pipe_refusal": {
+    "refused_before_allocation_observation": true,
+    "positive_event_controls": [
+      {
+        "id": "anv-pty-observer-12e5c06577d04580bcf3895a66c8b4ed",
+        "event_index": 20,
+        "event": {
+          "Type": "volume",
+          "Action": "create",
+          "Actor": {
+            "ID": "anv-pty-observer-12e5c06577d04580bcf3895a66c8b4ed",
+            "Attributes": {
+              "driver": "local"
+            }
+          },
+          "scope": "local",
+          "time": 1796232489,
+          "timeNano": 1796232489551180475
+        }
+      },
+      {
+        "id": "anv-pty-observer-df159f49adf14113bdb38be8a5f27ed0",
+        "event_index": 21,
+        "event": {
+          "Type": "volume",
+          "Action": "create",
+          "Actor": {
+            "ID": "anv-pty-observer-df159f49adf14113bdb38be8a5f27ed0",
+            "Attributes": {
+              "driver": "local"
+            }
+          },
+          "scope": "local",
+          "time": 1796232489,
+          "timeNano": 1796232489603261920
+        }
+      }
+    ],
+    "bracket_start": 21,
+    "bracket_end": 22,
+    "events": [
+      {
+        "status": "exec_die",
+        "id": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+        "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+        "Type": "container",
+        "Action": "exec_die",
+        "Actor": {
+          "ID": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+          "Attributes": {
+            "execID": "eef707d33a843b6ccd883fd14917f93da227c95e6e40328c933c6ceea8668b34",
+            "exitCode": "0",
+            "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+            "name": "anv-20ad1426279c38dba7ad842deb79cc70",
+            "org.anv.run": "20ad1426279c38dba7ad842deb79cc70"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489175997206
+      },
+      {
+        "status": "pause",
+        "id": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+        "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+        "Type": "container",
+        "Action": "pause",
+        "Actor": {
+          "ID": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+          "Attributes": {
+            "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+            "name": "anv-20ad1426279c38dba7ad842deb79cc70",
+            "org.anv.run": "20ad1426279c38dba7ad842deb79cc70"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489194866855
+      },
+      {
+        "Type": "volume",
+        "Action": "mount",
+        "Actor": {
+          "ID": "anv-work-20ad1426279c38dba7ad842deb79cc70",
+          "Attributes": {
+            "container": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+            "destination": "/work",
+            "driver": "local",
+            "propagation": "",
+            "read/write": "true"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489220467308
+      },
+      {
+        "status": "archive-path",
+        "id": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+        "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+        "Type": "container",
+        "Action": "archive-path",
+        "Actor": {
+          "ID": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+          "Attributes": {
+            "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+            "name": "anv-20ad1426279c38dba7ad842deb79cc70",
+            "org.anv.run": "20ad1426279c38dba7ad842deb79cc70"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489221042471
+      },
+      {
+        "Type": "volume",
+        "Action": "unmount",
+        "Actor": {
+          "ID": "anv-work-20ad1426279c38dba7ad842deb79cc70",
+          "Attributes": {
+            "container": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+            "driver": "local"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489221343155
+      },
+      {
+        "Type": "volume",
+        "Action": "mount",
+        "Actor": {
+          "ID": "anv-work-20ad1426279c38dba7ad842deb79cc70",
+          "Attributes": {
+            "container": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+            "destination": "/work",
+            "driver": "local",
+            "propagation": "",
+            "read/write": "true"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489232981450
+      },
+      {
+        "status": "archive-path",
+        "id": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+        "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+        "Type": "container",
+        "Action": "archive-path",
+        "Actor": {
+          "ID": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+          "Attributes": {
+            "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+            "name": "anv-20ad1426279c38dba7ad842deb79cc70",
+            "org.anv.run": "20ad1426279c38dba7ad842deb79cc70"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489233451880
+      },
+      {
+        "Type": "volume",
+        "Action": "unmount",
+        "Actor": {
+          "ID": "anv-work-20ad1426279c38dba7ad842deb79cc70",
+          "Attributes": {
+            "container": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+            "driver": "local"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489233742899
+      },
+      {
+        "Type": "volume",
+        "Action": "mount",
+        "Actor": {
+          "ID": "anv-work-20ad1426279c38dba7ad842deb79cc70",
+          "Attributes": {
+            "container": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+            "destination": "/work",
+            "driver": "local",
+            "propagation": "",
+            "read/write": "true"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489245148538
+      },
+      {
+        "status": "archive-path",
+        "id": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+        "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+        "Type": "container",
+        "Action": "archive-path",
+        "Actor": {
+          "ID": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+          "Attributes": {
+            "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+            "name": "anv-20ad1426279c38dba7ad842deb79cc70",
+            "org.anv.run": "20ad1426279c38dba7ad842deb79cc70"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489245621983
+      },
+      {
+        "Type": "volume",
+        "Action": "unmount",
+        "Actor": {
+          "ID": "anv-work-20ad1426279c38dba7ad842deb79cc70",
+          "Attributes": {
+            "container": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+            "driver": "local"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489245907689
+      },
+      {
+        "Type": "volume",
+        "Action": "mount",
+        "Actor": {
+          "ID": "anv-work-20ad1426279c38dba7ad842deb79cc70",
+          "Attributes": {
+            "container": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+            "destination": "/work",
+            "driver": "local",
+            "propagation": "",
+            "read/write": "true"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489257449814
+      },
+      {
+        "status": "archive-path",
+        "id": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+        "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+        "Type": "container",
+        "Action": "archive-path",
+        "Actor": {
+          "ID": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+          "Attributes": {
+            "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+            "name": "anv-20ad1426279c38dba7ad842deb79cc70",
+            "org.anv.run": "20ad1426279c38dba7ad842deb79cc70"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489257925918
+      },
+      {
+        "Type": "volume",
+        "Action": "unmount",
+        "Actor": {
+          "ID": "anv-work-20ad1426279c38dba7ad842deb79cc70",
+          "Attributes": {
+            "container": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+            "driver": "local"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489258240382
+      },
+      {
+        "status": "unpause",
+        "id": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+        "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+        "Type": "container",
+        "Action": "unpause",
+        "Actor": {
+          "ID": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+          "Attributes": {
+            "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+            "name": "anv-20ad1426279c38dba7ad842deb79cc70",
+            "org.anv.run": "20ad1426279c38dba7ad842deb79cc70"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489298599545
+      },
+      {
+        "status": "kill",
+        "id": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+        "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+        "Type": "container",
+        "Action": "kill",
+        "Actor": {
+          "ID": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+          "Attributes": {
+            "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+            "name": "anv-20ad1426279c38dba7ad842deb79cc70",
+            "org.anv.run": "20ad1426279c38dba7ad842deb79cc70",
+            "signal": "9"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489319125534
+      },
+      {
+        "Type": "volume",
+        "Action": "unmount",
+        "Actor": {
+          "ID": "anv-work-20ad1426279c38dba7ad842deb79cc70",
+          "Attributes": {
+            "container": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+            "driver": "local"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489361535942
+      },
+      {
+        "status": "die",
+        "id": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+        "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+        "Type": "container",
+        "Action": "die",
+        "Actor": {
+          "ID": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+          "Attributes": {
+            "execDuration": "24",
+            "exitCode": "137",
+            "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+            "name": "anv-20ad1426279c38dba7ad842deb79cc70",
+            "org.anv.run": "20ad1426279c38dba7ad842deb79cc70"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489362833851
+      },
+      {
+        "status": "destroy",
+        "id": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+        "from": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+        "Type": "container",
+        "Action": "destroy",
+        "Actor": {
+          "ID": "842578173e32cc5e541596da8731c50d040e262816c2413dd956b0ec38347836",
+          "Attributes": {
+            "image": "sha256:bb30b5c0fce7bd9dacea9703fa7d25cafb0432e2f5d513eb6cb8192577de032e",
+            "name": "anv-20ad1426279c38dba7ad842deb79cc70",
+            "org.anv.run": "20ad1426279c38dba7ad842deb79cc70"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489366736962
+      },
+      {
+        "Type": "volume",
+        "Action": "destroy",
+        "Actor": {
+          "ID": "anv-work-20ad1426279c38dba7ad842deb79cc70",
+          "Attributes": {
+            "driver": "local"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489391960651
+      },
+      {
+        "Type": "volume",
+        "Action": "create",
+        "Actor": {
+          "ID": "anv-pty-observer-12e5c06577d04580bcf3895a66c8b4ed",
+          "Attributes": {
+            "driver": "local"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489551180475
+      },
+      {
+        "Type": "volume",
+        "Action": "create",
+        "Actor": {
+          "ID": "anv-pty-observer-df159f49adf14113bdb38be8a5f27ed0",
+          "Attributes": {
+            "driver": "local"
+          }
+        },
+        "scope": "local",
+        "time": 1796232489,
+        "timeNano": 1796232489603261920
+      }
+    ],
+    "observed_workspace_create_events": [],
+    "observer_bytes": 8944,
+    "partial_event_bytes": 0
+  },
+  "original_source_unchanged": true,
+  "signed_original_source_unchanged": true
+}

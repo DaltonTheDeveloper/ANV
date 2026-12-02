@@ -15,6 +15,12 @@ that excludes that original, its known copies and private storage. Originals
 remain untouched on the host; legacy `stage`/`work` retain explicit-selection
 semantics without that migration policy.
 
+For an interactive terminal, use `work-pty` or signed `project-work-pty` on the
+admitted Linux Docker backend. Native AMD64/ARM64 sessions pass input, resize,
+subprocess edit/test/patch and refusal/restoration tests. Exit normally to request
+a patch; tested detach returns an error and withholds it. Read the
+[PTY usage and scope](docs/USER_GUIDE.md#pty-workspace-sessions-linux-docker).
+
 The untrusted agent must stay inside the guard. An agent with unrestricted shell
 access to the owner's host can bypass this boundary. Owners must review the
 entire trusted image and exact plan. No universal protection claim is made.

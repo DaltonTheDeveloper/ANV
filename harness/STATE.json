@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "workspace_pty_resize_fix_reviewed_native_rerun_pending",
+  "status": "linux_docker_pty_component_verified_full_text_early_design_reviewed",
   "completed": [
     "foundation",
     "strict parser",
@@ -61,7 +61,7 @@
     "b60adf6: scoped fresh tool streaming/core metadata and basic forward order pass6native suites twice and actual Linux amd64+arm64 twice/all4tool parity/18checks/17APIphases/14oldcommands/24record11POST3command basic and2scopedfaults. Docker/source/scans/assemblies pass twice;12ZIP/nativebytes/offlineproof105-106. No fullfault/barrier/recovery/public Work or fullproduct admission.",
     "eacea81: 16 scoped local publication cases on actual rootful Linux amd64 and arm64 twice, 64 cases across 8 shards. Original receipts, full finite IO/EOF, wire attempts, original closure, live outer probes and separate known-receipt fixture administration pass. Six native core/build suites and both assemblies pass twice, along with four baseline bundles, Docker, source, contract and scans. Twenty ZIPs, exact Git archives, native build pairs, cross-run bytes and offline proof 111\u2013112 pass. Runtime Go and all six binaries equal b60adf6. Full faults, barriers, recovery, public Work and full-product admission remain unsupported."
   ],
-  "next": "Run corrected actual Linux amd64/arm64 PTY acceptance and regressions, verify changed-source artifacts, then continue usable reviewed text/dependency/network/limited agent workflow and remaining Podman barriers/recovery. Full native/VM/WSL2/online/package contract remains mandatory.",
+  "next": "Implement portable reviewed create/edit/delete plan+patch rules from119 while specifying/reviewing/qualifying independent exact-CID Docker path-stat absence/type observations; do not admit TAR-only absence. Then full frozen export/CLI workflow, candidate recipe and stronger detach/negative controls, actual six-native and Docker acceptance. Continue full mandatory product contract.",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
@@ -70,19 +70,19 @@
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
-  "last_verified_commit": "eacea810daa22279080272da972ed2e8a15bf15e",
+  "last_verified_commit": "8d9f6d731e4240fd1277055c197652a2fa6609b0",
   "review_target_commit": "f4542198e886093b43ce01d9cf1a335d07621648",
   "review_target_application_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
   "handoff_document": "HANDOFF.md",
   "independent_review_complete": true,
   "review_report": "harness/evidence/013-independent-review.md",
-  "artifact_evidence": "harness/evidence/112-publication-artifacts.json",
+  "artifact_evidence": "harness/evidence/118-pty-artifacts.json",
   "local_runtime_limits": [
     "Rootless Docker freezer unavailable: cgroup.freeze missing; no unsafe fallback"
   ],
   "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md",
   "completion_contract": "harness/COMPLETION_CONTRACT.json",
-  "native_core_evidence": "harness/evidence/111-hosted-runs.json",
+  "native_core_evidence": "harness/evidence/117-hosted-runs.json",
   "early_review": "harness/evidence/018-early-cross-platform-review.md",
   "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md",
   "goal_status": "active",
@@ -184,8 +184,8 @@
   "podman_publication_matrix_reason_fix_review": "harness/evidence/110-backend-reason-review.md",
   "podman_publication_matrix_native_evidence": "harness/evidence/111-hosted-runs.json",
   "workspace_pty_implemented": true,
-  "workspace_pty_verified": false,
-  "workspace_pty_scope": "Linux Docker owner-ended PTY implemented. First368bbc9 actual attempt is incomplete: two resize failures and separate nonzero-detach refusal;115 preserves exact failed/unrun evidence. Bounded owned-client resize refresh, paced5s fixture, signed runtime-state and local race/vet/build pass;116 core review finds no confirmed defect. Fresh native Docker/source-matched artifacts pending. Client0 snapshot has unverified guest status; every nonzero aborts/no patch; portable detach export unqualified. Full text/online/auth/network/dependencies/Podman/VM/WSL2/full product unsupported.",
+  "workspace_pty_verified": true,
+  "workspace_pty_scope": "Bounded development-build Linux Docker owner-ended PTY at8d9f6d7:16 actual native AMD64/ARM64 cases and full Docker regressions pass; signed runtime-state, normal edit/test/manual patch, input/resize/interrupt, nonzero-detach/cancel/client/EOF/unsafe-output refusal, pre-repair exact termios and exact cleanup verified117-118. Guest completion remains unverified. Candidate-byte PTY and successful portable detach export unqualified; hypothetical zero-detach harness ordering requires strengthening before a future claim. Full text/online/auth/network/dependency/Podman/nativeVM/WSL2/full product unsupported.",
   "workspace_pty_design": "docs/design/WORKSPACE_PTY.md",
   "workspace_pty_early_reviews": [
     "harness/evidence/113-security-pty-design.md",
@@ -196,5 +196,17 @@
   "workspace_pty_backend_review": "harness/evidence/114-backend-pty-review.md",
   "workspace_pty_initial_native_evidence": "harness/evidence/115-initial-native-results.json",
   "workspace_pty_resize_review": "harness/evidence/116-security-pty-resize-review.md",
-  "workspace_pty_resize_backend_review": "harness/evidence/116-backend-pty-resize-review.md"
+  "workspace_pty_resize_backend_review": "harness/evidence/116-backend-pty-resize-review.md",
+  "workspace_pty_verified_source": "8d9f6d731e4240fd1277055c197652a2fa6609b0",
+  "workspace_pty_candidate_binary_acceptance": false,
+  "workspace_pty_native_evidence": "harness/evidence/117-hosted-runs.json",
+  "workspace_pty_artifact_evidence": "harness/evidence/118-pty-artifacts.json",
+  "reviewed_text_changes_design": "docs/design/REVIEWED_TEXT_CHANGES.md",
+  "reviewed_text_changes_early_review": "harness/evidence/119-security-reviewed-text-design.md",
+  "reviewed_text_changes_implemented": false,
+  "workspace_pty_evidence_review": "harness/evidence/117-backend-evidence-review.md",
+  "workspace_pty_successful_detach_export_verified": false,
+  "reviewed_text_changes_backend_early_review": "harness/evidence/119-backend-reviewed-text-design.md",
+  "reviewed_text_changes_archive_absence_authority": false,
+  "reviewed_text_changes_known_archive_absence_blocker": "PinnedDocker/Moby28 archive producer can omit a socket and complete successfully. No create/delete absence or type admission from TAR alone. Qualify separately reviewed read-only exact-CID path-stat/ancestor/error schemas before enabling new mode; portable plan/patch work can proceed."
 }

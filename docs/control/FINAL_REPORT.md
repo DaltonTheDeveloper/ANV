@@ -9,34 +9,52 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
-The current product increment adds explicit `work-pty` and `project-work-pty`
-terminal sessions on the existing Linux Docker workspace. Source `368bbc9` is pushed.
-All six native core/build jobs and assembly, both unit/scan jobs, contract, two
-normal backends and four publication shards pass by push job status. PTY is still
-unqualified: both architecture suites stop at resize; the separate isolation job
-passes both edit/test/patch cases then refuses a nonzero Docker detach client.
-Evidence 115 preserves exact failed reports/logs, one patch, unrun membership and
-an earlier `6de2114` pre-injection publication-prelude refusal. Never turn those
-partial attempts into successful qualification.
+At verified source `8d9f6d7`, the explicit `work-pty` and signed
+`project-work-pty` Linux Docker workflow passes all eight actual cases on both
+native AMD64 and ARM64. Legacy/signed edit-test-patch, input/resize/interrupt,
+actual signed runtime-state use, external cancellation, client error, EOF,
+link/oversize refusal, exact termios restoration and exact resource cleanup pass.
+Two live allocation-event controls bracket pipe refusal before allocation.
+Guest exit status stays unverified; the observed detach clients return nonzero
+and correctly withhold patches. Portable successful detach export is unqualified.
+Read evidence 117 and the usage guide before making broader claims.
 
-The corrected source adds a 250 ms resize refresh to the exact owned Docker client,
-joined before terminal restore/export. The harness paces size queries at 250 ms
-inside the same 5 s limit, distinguishes client status 0 snapshot from nonzero detach
-abort, records runtime/binary identities and exercises signed PTY with runtime
-state. Local terminal/race/vet/build pass; bounded review 116 has no confirmed core
-defect. Actual corrected Docker acceptance and source-matched artifact verification
-are next. Historical eacea81 artifacts/159-file proof do not qualify changed
-production Work/CLI. No full-product gate advances.
+Six native core/build suites and assembly, Linux/macOS unit/scan checks, contract,
+full Docker isolation, both normal backend jobs and all four publication shards
+pass at the same source. The current publication run executes 32 scoped cases
+under unchanged bounds; historical eacea81's64-case proof remains distinct.
+Evidence 118 verifies15 ZIP digests, exact Git source archives, six native build
+pairs, assembly/report bytes, complete case data and offline replay. Two local
+empty-cache Linux AMD64 builds match CI. Other targets have native build pairs,
+without a new all-target independent cross-host claim. The 167 operative files
+remain identical to the source. Artifacts are development candidates, never a release.
 
-PTY mode is an owner-ended disposable session. Its typed result leaves guest exit
-status unverified; the CLI never reports detached-client return as agent success.
-Only blocking stdin/stdout on the same foreground native terminal are admitted.
-Owned descriptors prevent close/reuse redirection; full termios is restored after
-the Docker client is reaped and before export. Guard/restore/client/cleanup errors
-withhold the patch. Default stream behavior, isolation, projection and resource
-limits remain unchanged. Read docs/design/WORKSPACE_PTY.md and113–114 reviews.
-The next required step is the new native AMD64/ARM64 Docker acceptance workflow
-plus full regressions. Full release and all 80 product gates remain BLOCKED.
+The PTY fixture used a development build recipe; its recorded binary hashes
+are distinct from packaged candidate hashes. Candidate-byte PTY acceptance remains
+pending. The unexercised client status 0-detach harness condition must require exact
+exec-start before final pause before death, not just any preflight pause. No
+successful detach-export qualification is claimed. Preserve original failed
+attempts115. Bounded product review 113–114/116 and evidence review 117 retain
+exact scope; review findings are not erased by corrected reruns.
+
+Next implement the complete reviewed create/edit/delete workflow described in
+`docs/design/REVIEWED_TEXT_CHANGES.md`, after early review 119. Root implements;
+independent agents review only. Use the native candidate build recipe in its
+real workflow and tighten detach event ordering and export-negative diagnostics.
+The proposed change-plan/export flow is not implemented or admitted yet.
+Early backend review119 finds Docker can silently omit sockets from a valid TAR;
+archive absence cannot prove deletion or candidate type. Require a separately
+reviewed exact-CID read-only path-stat/ancestor/error contract before admission.
+Continue portable plan/patch work while qualifying that prerequisite. Empty files, all-authorized deletion, parent aliases and bounded
+scratch/archive behavior require explicit tests. A normalized 100644 patch header
+is a format convention, not original-mode verification or enforcement.
+
+The goal remains ACTIVE, release BLOCKED and all 80 full-product cells pending.
+Full Podman Work/recovery and barriers, native/VM/WSL2 backends, portable trusted
+injection, dependencies/network/limited real agents, packages and final attack/
+review acceptance remain mandatory. Runner/account choices are deferred until
+needed; continue independent work. Keep this branch and draft PR #2; no merge,
+publication, external post or force push is authorized.
 
 At verified component source `eacea81`, the scoped local publication matrix
 passes on actual rootful Linux AMD64 and ARM64 twice. Each architecture executes
