@@ -59,9 +59,19 @@ func servicePath(name string) bool {
 	}
 	return true
 }
+func serviceInputPath(name string) bool {
+	if !servicePath(name) || !serviceProfileNamespace(name) {
+		return false
+	}
+	parent, e := securefs.CanonicalDirectory(filepath.Dir(name))
+	return e == nil && parent == filepath.Dir(name)
+}
 
 func openServiceRoot(name string) (*podmanServiceRoot, error) {
 	if name == "" {
+		return nil, Err
+	}
+	if !serviceInputPath(name) {
 		return nil, Err
 	}
 	a, e := filepath.Abs(name)
@@ -188,7 +198,7 @@ func InitPodmanService(ctx context.Context, name string) error {
 		return workRefused("controlled service requires native rootful Linux operator")
 	}
 	path, e := securefs.NewPath(name)
-	if e != nil || !servicePath(path) || !serviceProfileNamespace(path) {
+	if e != nil || !serviceInputPath(name) || path != name {
 		return workRefused("new short private service path required")
 	}
 	tools := map[string]serviceTool{}
@@ -196,7 +206,7 @@ func InitPodmanService(ctx context.Context, name string) error {
 	for _, item := range []struct{ key, path string }{{"podman", "/usr/bin/podman"}, {"conmon", "/usr/bin/conmon"}, {"seccomp", "/usr/share/containers/seccomp.json"}} {
 		tool, data, e := serviceToolFingerprint(item.path, item.key != "seccomp")
 		if e != nil {
-			return workRefused("trusted service dependency unavailable")
+			return workRefused("trusted service dependency unavailable: " + item.key)
 		}
 		tools[item.key] = tool
 		if item.key == "seccomp" {

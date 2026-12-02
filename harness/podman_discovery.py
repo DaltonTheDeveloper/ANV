@@ -145,6 +145,13 @@ def main():
         server_env = dict(env, XDG_RUNTIME_DIR=str(temporary / 'engine-run'))
         if args.managed_service:
             # Explicit hosted administrator only; product code never sudo.
+            report['managed_dependency_metadata'] = {}
+            for dependency in ['/usr/bin/podman','/usr/bin/conmon','/usr/bin/crun','/usr/bin/runc','/usr/share/containers/seccomp.json']:
+                try:
+                    link = os.lstat(dependency); target = os.stat(dependency)
+                    report['managed_dependency_metadata'][dependency] = {'link_uid':link.st_uid,'link_mode':oct(link.st_mode),'uid':target.st_uid,'mode':oct(target.st_mode),'links':target.st_nlink,'resolved':os.path.realpath(dependency)}
+                except OSError as error:
+                    report['managed_dependency_metadata'][dependency] = {'error_type':type(error).__name__}
             managed_root = pathlib.Path(call(['/usr/bin/sudo', '-n', '/usr/bin/mktemp', '-d', '/tmp/anv-managed.XXXXXXXX']).stdout.decode().strip())
             assert managed_root.parent == pathlib.Path('/tmp') and re.fullmatch(r'anv-managed\.[A-Za-z0-9]+', managed_root.name)
             profile = managed_root / 'profile'
@@ -308,9 +315,13 @@ def main():
             shutil.rmtree(temporary)
         elif service.poll() is not None and cleanup_ok:
             if managed_root:
+                active = call(['/usr/bin/sudo','-n','/usr/bin/test','-e',managed_root/'profile/service.active'],expected=None)
+                if active.returncode == 0:
+                    cleanup_ok = False
+                    report.setdefault('cleanup_errors',[]).append('controlled service attempt unresolved; exact fixture retained')
                 # Product profiles are retained. Fixture administrator removes
                 # only the new synthetic root after exact resource reconciliation.
-                if call(['/usr/bin/sudo', '-n', '/usr/bin/rm', '-rf', '--', managed_root], expected=None).returncode != 0:
+                if cleanup_ok and call(['/usr/bin/sudo', '-n', '/usr/bin/rm', '-rf', '--', managed_root], expected=None).returncode != 0:
                     cleanup_ok = False
             p = call(['/usr/bin/sudo', '-n', '/usr/bin/rm', '-rf', '--', temporary], expected=None)
             cleanup_ok = cleanup_ok and p.returncode == 0
@@ -323,6 +334,8 @@ def main():
     print('ANV_DISCOVERY_JSON='+json.dumps(observed, separators=(',', ':')))
     print('Podman synthetic capability discovery: '+('PASS' if report['qualification_pass'] else 'FAIL')+'; production support and full native/VM/online gates remain incomplete')
     if not report['qualification_pass']:
+        if args.managed_service:
+            print('ANV_SERVICE_DEPENDENCY_METADATA='+json.dumps(report.get('managed_dependency_metadata',{}),separators=(',',':')))
         print(report.get('error', json.dumps(caps)))
         raise SystemExit(1)
 

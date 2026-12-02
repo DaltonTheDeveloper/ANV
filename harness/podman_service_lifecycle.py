@@ -81,7 +81,7 @@ try:
         log=output/(mode+'.log')
         with log.open('wb') as f:
             p=subprocess.Popen(prefix+[str(binary),'podman-service',str(profile)],env={'PATH':PATH,'ANV_SYNTHETIC_LEAK':'synthetic-only'},stdout=f,stderr=subprocess.STDOUT)
-        entry={'p':p,'supervisor':None,'child':None};processes.append(entry)
+        entry={'p':p,'profile':profile,'supervisor':None,'child':None};processes.append(entry)
         deadline=time.monotonic()+35
         match=None
         while p.poll() is None and time.monotonic()<deadline:
@@ -126,6 +126,8 @@ finally:
                 cleanup_ok=False
         if entry['child'] is not None and child_state(entry['child']) not in ['gone','Z']:
             cleanup_ok=False
+        if entry['child'] is None and admin(['/usr/bin/test','-e',entry['profile']/'service.active'],expected=None).returncode==0:
+            cleanup_ok=False  # unknown child/start outcome: retain the exact fixture
     if root is not None and cleanup_ok:
         admin(['/usr/bin/rm','-rf','--',root])
     checks['exact_synthetic_fixture_cleanup']=cleanup_ok

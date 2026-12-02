@@ -195,6 +195,13 @@ func TestPodmanServicePrivateRootWritesAndReplacement(t *testing.T) {
 	}
 	defer os.RemoveAll(dir)
 	path := filepath.Join(dir, "p")
+	alias := filepath.Join(dir, "alias")
+	if os.Symlink(dir, alias) != nil {
+		t.Fatal("synthetic alias")
+	}
+	if serviceInputPath(filepath.Join(alias, "new-profile")) {
+		t.Fatal("init alias accepted although service would refuse it")
+	}
 	if securefs.MkdirPrivate(path) != nil {
 		t.Fatal("private setup")
 	}
