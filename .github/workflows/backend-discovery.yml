@@ -26,9 +26,18 @@ jobs:
           architecture: ${{ matrix.arch }}
       - name: Synthetic actual Podman discovery, not product gate completion
         run: python3 harness/podman_discovery.py '${{ matrix.arch }}' backend-out
+      - name: Actual product-controlled rootful service with synthetic discovery
+        run: python3 harness/podman_discovery.py '${{ matrix.arch }}' backend-managed-out --managed-service
+      - name: Actual controlled-service lifecycle and refusal controls
+        run: |
+          go build -trimpath -o "$RUNNER_TEMP/anv-service-lifecycle" ./cmd/anv
+          python3 harness/podman_service_lifecycle.py "$RUNNER_TEMP/anv-service-lifecycle" service-lifecycle-out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: podman-discovery-${{ matrix.arch }}
-          path: backend-out/
+          path: |
+            backend-out/
+            backend-managed-out/
+            service-lifecycle-out/
           if-no-files-found: error

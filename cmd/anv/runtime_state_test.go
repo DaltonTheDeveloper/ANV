@@ -25,6 +25,8 @@ func TestRuntimeStateCLIInitializationAndScope(t *testing.T) {
 		{"--runtime-state", dir, "guard", "image", "/probe"},
 		{"--key-file", "not-a-key", "backend-recover", dir, "transaction"},
 		{"backend-recover", dir, "../escape"},
+		{"--runtime-state", dir, "podman-service", "not-a-profile"},
+		{"--key-file", "not-a-key", "podman-service-init", "not-a-profile"},
 	} {
 		if run(context.Background(), args, bytes.NewReader(nil), &out) == nil {
 			t.Fatal("invalid state scope accepted:", args[0])

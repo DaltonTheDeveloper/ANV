@@ -3,6 +3,11 @@
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
 incomplete until their complete native/backend/online requirements pass.
 
+New controlled rootful Linux Podman service provisioning is implemented; actual
+hosted readiness/lifecycle/effective-control checks and final implementation review
+are pending. It accepts no project/auth data and does not enable Podman Work.
+See docs/design/PODMAN_SERVICE.md and evidence042–043.
+
 At application source d2938d9, optional private runtime state is usable for Linux
 Docker work/project-work: runtime-init creates a distinct owner-private directory;
 --runtime-state records only fixed engine/image/transaction/native identities;

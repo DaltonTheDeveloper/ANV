@@ -74,6 +74,12 @@ class CompletionIntegrity(unittest.TestCase):
         self.assertIn('Optimized Python cannot qualify workspace recovery', result.stderr)
         self.assertNotIn('not enough values to unpack', result.stderr)
 
+    def test_optimized_service_cannot_skip_lifecycle_controls(self):
+        result = subprocess.run([sys.executable, '-O', str(completion.ROOT / 'harness/podman_service_lifecycle.py')], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('Optimized Python cannot qualify controlled service lifecycle', result.stderr)
+        self.assertNotIn('required', result.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

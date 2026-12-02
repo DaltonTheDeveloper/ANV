@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "docker_journal_native_hosted_verified_podman_controlled_setup_next",
+  "status": "controlled_podman_service_implemented_hosted_review_pending",
   "completed": [
     "foundation",
     "strict parser",
@@ -49,7 +49,7 @@
     "d0a3d97: strict Podman schema and live independent-identity acceptance pass actual Linux amd64+arm64; scoped independent review035 fixes C7/C8 Low; six native core+assembly runs pass twice with matching binary checksums; hosted Docker/source regressions pass, all80 full gates pending",
     "d2938d9: reviewed opt-in private Docker workspace journals and exact recovery; actual active/SIGKILL/paused/idempotent controls and journaled edit/test/patch pass twice; all6uncached native lease/CLI/core jobs + assembly pass twice;8downloaded ZIPs and six cross-host/clean-build binary pairs verified locally; local Linux bytes match"
   ],
-  "next": "Implement controlled production Podman setup/client and service identity with private common recovery; keep Docker V1 trusted scope; then native VM/WSL2 and interactive/online requirements",
+  "next": "Complete controlled Podman service native Linux readiness/lifecycle/effective-control acceptance and independent implementation review; then strict production Podman workspace client/admission and common recovery",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",

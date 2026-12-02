@@ -26,7 +26,7 @@ SOURCE_PATHS = ['cmd', 'internal', 'go.mod', 'go.sum', 'scripts', 'packaging',
                 'harness/workspace_signals.py', 'harness/completion.py',
                 'harness/workspace_recovery.py',
                 'harness/native', 'harness/native_core.py', 'harness/backendprobe',
-                'harness/podman_discovery.py', 'examples/workspace/Dockerfile']
+                'harness/podman_discovery.py', 'harness/podman_service_lifecycle.py', 'examples/workspace/Dockerfile']
 
 
 def source_digest(commit):

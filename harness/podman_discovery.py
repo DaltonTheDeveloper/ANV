@@ -11,6 +11,7 @@ import json
 import os
 import pathlib
 import platform
+import re
 import shutil
 import socket
 import stat
@@ -31,6 +32,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('arch', choices=['amd64', 'arm64'])
     parser.add_argument('output')
+    parser.add_argument('--managed-service', action='store_true')
     args = parser.parse_args()
     output = pathlib.Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -42,6 +44,7 @@ def main():
     caps = report['required_capabilities']
     temporary = pathlib.Path(tempfile.mkdtemp(prefix='anv-podman-discovery-'))
     service, server_socket, server_thread = None, None, None
+    managed_root, managed_pid, managed_binary = None, None, None
     names = []
     volume = None
     token = uuid.uuid4().hex
@@ -118,6 +121,9 @@ def main():
         # must not outlive that deadline while owned resources await cleanup.
         profile_test = temporary / 'podman-profile.test'
         call(['go', 'test', '-c', '-o', profile_test, './internal/guard'], custom_env=build_env)
+        if args.managed_service:
+            managed_binary = temporary / 'anv-service'
+            call(['go', 'build', '-trimpath', '-o', managed_binary, './cmd/anv'], custom_env=build_env)
         runtime = temporary / 'context/runtime'
         for tool in ['/bin/tar', '/bin/sleep', '/bin/sh']:
             dependencies = call(['/usr/bin/ldd', tool]).stdout.decode().split()
@@ -137,13 +143,39 @@ def main():
                        'system', 'service', '--time=15', 'unix://'+str(temporary / 'podman.sock')]
         report['server_argv'] = server_argv
         server_env = dict(env, XDG_RUNTIME_DIR=str(temporary / 'engine-run'))
-        with (output / 'server.log').open('wb') as server_log:
-            service = subprocess.Popen(['/usr/bin/sudo', '-n', '/usr/bin/env', '-i', *(k+'='+v for k, v in server_env.items()), *server_argv], stdout=server_log, stderr=subprocess.STDOUT)
-        deadline = time.monotonic()+10
-        while not (temporary / 'podman.sock').exists() and service.poll() is None and time.monotonic() < deadline:
-            time.sleep(0.05)
-        assert stat.S_ISSOCK((temporary / 'podman.sock').lstat().st_mode)
-        call(['/usr/bin/sudo', '-n', '/usr/bin/chown', str(os.getuid())+':'+str(os.getgid()), temporary / 'podman.sock'])
+        if args.managed_service:
+            # Explicit hosted administrator only; product code never sudo.
+            managed_root = pathlib.Path(call(['/usr/bin/sudo', '-n', '/usr/bin/mktemp', '-d', '/tmp/anv-managed.XXXXXXXX']).stdout.decode().strip())
+            assert managed_root.parent == pathlib.Path('/tmp') and re.fullmatch(r'anv-managed\.[A-Za-z0-9]+', managed_root.name)
+            profile = managed_root / 'profile'
+            call(['/usr/bin/sudo', '-n', '/usr/bin/env', '-i', 'PATH='+PATH, managed_binary, 'podman-service-init', profile])
+            with (output / 'server.log').open('wb') as server_log:
+                service = subprocess.Popen(['/usr/bin/sudo', '-n', '/usr/bin/env', '-i', 'PATH='+PATH, str(managed_binary), 'podman-service', str(profile)], stdout=server_log, stderr=subprocess.STDOUT)
+            deadline = time.monotonic()+35
+            while service.poll() is None and time.monotonic() < deadline:
+                text = (output / 'server.log').read_text(errors='replace')
+                match = re.search(r'controlled rootful Podman service ready; supervisor PID ([0-9]+);', text)
+                if match:
+                    managed_pid = int(match.group(1)); break
+                time.sleep(.05)
+            assert managed_pid is not None, 'product service readiness failed: '+(output / 'server.log').read_text(errors='replace')
+            assert call(['/usr/bin/sudo', '-n', '/usr/bin/readlink', '/proc/'+str(managed_pid)+'/exe']).stdout.decode().strip() == str(managed_binary)
+            client = ['/usr/bin/sudo', '-n', '/usr/bin/env', '-i', *(k+'='+v for k,v in env.items()), '/usr/bin/podman', '--remote', '--url=unix://'+str(profile / 'service.sock')]
+            report['managed_service'] = {'classification': 'PRODUCT_PROVISIONER_ONLY_NOT_WORK_ADMISSION', 'profile': str(profile), 'supervisor_pid': managed_pid}
+            report['server_argv'] = [str(managed_binary), 'podman-service', str(profile)]
+            report['managed_provision'] = json.loads(call(['/usr/bin/sudo', '-n', '/usr/bin/cat', profile / 'profile.json']).stdout)
+            # An already held lease must refuse a second foreground service.
+            p = call(['/usr/bin/sudo', '-n', '/usr/bin/env', '-i', 'PATH='+PATH, managed_binary, 'podman-service', profile], expected=None)
+            assert p.returncode != 0
+            caps['managed_service_single_owner_lease'] = True
+        else:
+            with (output / 'server.log').open('wb') as server_log:
+                service = subprocess.Popen(['/usr/bin/sudo', '-n', '/usr/bin/env', '-i', *(k+'='+v for k, v in server_env.items()), *server_argv], stdout=server_log, stderr=subprocess.STDOUT)
+            deadline = time.monotonic()+10
+            while not (temporary / 'podman.sock').exists() and service.poll() is None and time.monotonic() < deadline:
+                time.sleep(0.05)
+            assert stat.S_ISSOCK((temporary / 'podman.sock').lstat().st_mode)
+            call(['/usr/bin/sudo', '-n', '/usr/bin/chown', str(os.getuid())+':'+str(os.getgid()), temporary / 'podman.sock'])
         report['version'] = json.loads(pod('version', '--format=json').stdout)
         report['info'] = json.loads(pod('info', '--format=json').stdout)
         pod('build', '--pull=never', '--network=none', '--no-cache', '--tag=anv-discovery:'+token, temporary / 'context')
@@ -221,7 +253,7 @@ def main():
         profile_input['profile_expectations'] = {'label': 'org.anv.discovery', 'transaction': token,
                                                 'image': image, 'runtime': runtime_exe,
                                                 'containers': {'guard_inspect': guarded, 'writer_inspect': writer, 'reader_inspect': reader},
-                                                'volume': volume, 'mountpoint': str(temporary / 'graph/volumes' / volume / '_data')}
+                                                'volume': volume, 'mountpoint': str((managed_root / 'profile/graph/volumes' if managed_root else temporary / 'graph/volumes') / volume / '_data')}
         capture.write_text(json.dumps(profile_input))
         call([profile_test, '-test.run=^TestPodmanDiscoveryProfile$', '-test.count=1'],
              custom_env=dict(build_env, ANV_PODMAN_DISCOVERY_CAPTURE=str(capture)))
@@ -258,6 +290,13 @@ def main():
                         assert b'no such volume' in p.stderr.lower(), 'cannot establish volume absence'
                 except Exception as error:
                     report.setdefault('cleanup_errors', []).append(str(error)); cleanup_ok = False
+            if managed_pid is not None:
+                try:
+                    assert call(['/usr/bin/sudo', '-n', '/usr/bin/readlink', '/proc/'+str(managed_pid)+'/exe']).stdout.decode().strip() == str(managed_binary)
+                    call(['/usr/bin/sudo', '-n', '/usr/bin/kill', '-TERM', str(managed_pid)])
+                except Exception as error:
+                    cleanup_ok = False
+                    report.setdefault('cleanup_errors', []).append(str(error))
             try:
                 service.wait(timeout=25)
             except subprocess.TimeoutExpired:
@@ -268,8 +307,13 @@ def main():
         if service is None:
             shutil.rmtree(temporary)
         elif service.poll() is not None and cleanup_ok:
+            if managed_root:
+                # Product profiles are retained. Fixture administrator removes
+                # only the new synthetic root after exact resource reconciliation.
+                if call(['/usr/bin/sudo', '-n', '/usr/bin/rm', '-rf', '--', managed_root], expected=None).returncode != 0:
+                    cleanup_ok = False
             p = call(['/usr/bin/sudo', '-n', '/usr/bin/rm', '-rf', '--', temporary], expected=None)
-            cleanup_ok = p.returncode == 0
+            cleanup_ok = cleanup_ok and p.returncode == 0
         caps['exact_fixture_cleanup'] = cleanup_ok
         report['qualification_pass'] = bool(caps) and all(caps.values()) and 'error' not in report
         (output / 'discovery.json').write_text(json.dumps(report, indent=2)+'\n')

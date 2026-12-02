@@ -5,6 +5,11 @@ on Linux, macOS, Windows and WSL2, on both required architectures. Existing
 production execution remains Linux Docker only. No Podman/VM/online support is
 enabled by a discovery test, and none of the80 gates is waived.
 
+The next service-provisioning increment is implemented in PODMAN_SERVICE.md:
+explicit rootful Linux operator, private pinned configuration/tools/storage,
+foreground lease and durable unresolved-start block. Its actual hosted proof and
+implementation review are pending. It does not enable Podman Work/Trusted.
+
 The first implementation introduces a closed runtimeClient interface with a
 Docker adapter. A transaction retains its selected executable/config/client for
 ordinary operations and background cleanup. Docker parsing explicitly requires

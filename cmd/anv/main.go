@@ -102,6 +102,8 @@ Commands:
   vault-init NEW_PRIVATE_DIRECTORY
   runtime-init NEW_PRIVATE_RUNTIME_STATE
   backend-recover PRIVATE_RUNTIME_STATE TRANSACTION (offline workspace cleanup)
+  podman-service-init NEW_PRIVATE_PROFILE     (explicit rootful Linux operator)
+  podman-service PRIVATE_PROFILE              (foreground controlled service only)
   import INPUT PRIVATE_DIRECTORY PUBLIC_ANV   (32 raw key bytes on stdin)
   migrate SOURCE_ROOT ORIGINAL_RELATIVE NEW_PRIVATE NEW_PUBLIC_ANV (key on stdin)
   project-stage PRIVATE SOURCE_ROOT NEW_SNAPSHOT FILE [FILE...] (key on stdin)
@@ -135,6 +137,16 @@ Use synthetic data until release gates and independent review are satisfied.
 		}
 		_, e := fmt.Fprintln(out, "owner-private runtime state initialized; keep outside agent inputs")
 		return e
+	}
+	if len(args) == 2 && args[0] == "podman-service-init" {
+		if e := guard.InitPodmanService(ctx, args[1]); e != nil {
+			return e
+		}
+		_, e := fmt.Fprintln(out, "private rootful Podman provision created; workspace admission disabled")
+		return e
+	}
+	if len(args) == 2 && args[0] == "podman-service" {
+		return guard.ServePodman(ctx, args[1], out)
 	}
 	if len(args) == 3 && args[0] == "backend-recover" {
 		ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
