@@ -130,5 +130,8 @@
   "podman_v2_metadata_storage_review": "harness/evidence/075-independent-v2-storage-review.md",
   "podman_v2_metadata_storage_evidence": "harness/evidence/078-v2-storage-hosted.json",
   "podman_v2_provider_recovery_early_review": "harness/evidence/080-early-v2-provider-recovery-review.md",
-  "podman_v2_native_quiescence_implemented": false
+  "podman_v2_native_quiescence_implemented": false,
+  "podman_native_retirement_snapshot_implemented": true,
+  "podman_native_retirement_snapshot_verified": false,
+  "podman_native_retirement_snapshot_scope": "Internal read-only original-live-session locator and retirement snapshots under qualification; no durable locator/journal integration, action barrier, provider recovery or Work admission. Native backend and six-platform CI pending; docs/design/NATIVE_RETIREMENT.md."
 }

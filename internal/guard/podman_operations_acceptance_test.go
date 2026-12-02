@@ -43,6 +43,7 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 	observations := []kernelMeasurement{}
 	custodyFacts := map[string]any{}
 	v2Facts := map[string]bool{}
+	retirementFacts := map[string]any{}
 	execObservations := []map[string]any{}
 	defer func() {
 		cleanup, stop := context.WithTimeout(context.Background(), 15*time.Second)
@@ -52,7 +53,7 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 				t.Error("exact lifecycle cleanup unresolved", e)
 			}
 		}
-		b, _ := json.Marshal(map[string]any{"classification": "AUTHENTICATED_SYNTHETIC_V2_INTENT_STORAGE_ONLY", "transaction": transaction, "container": w.cid, "volume": w.volume, "checks": checks, "kernel_measurements": observations, "finite_exec": execObservations, "retained_custody": custodyFacts, "v2_intent_metadata": v2Facts, "exec_unresolved": w.execBlocked, "unknown_create_retained": w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged, "workspace_admission": false})
+		b, _ := json.Marshal(map[string]any{"classification": "AUTHENTICATED_SYNTHETIC_RETIREMENT_SNAPSHOT_ONLY", "transaction": transaction, "container": w.cid, "volume": w.volume, "checks": checks, "kernel_measurements": observations, "finite_exec": execObservations, "retained_custody": custodyFacts, "v2_intent_metadata": v2Facts, "native_retirement": retirementFacts, "exec_unresolved": w.execBlocked, "unknown_create_retained": w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged, "workspace_admission": false})
 		fmt.Println("ANV_PODMAN_OPERATIONS_OBSERVATION=" + string(b))
 	}()
 	v2Facts = proveV2IntentMetadata(t, ctx, a, image, transaction)
@@ -106,6 +107,53 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 		t.Fatal("retained session", e)
 	}
 	defer retained.close()
+	locator, e := w.captureRetirement(ctx, retained, false)
+	if e != nil {
+		t.Fatal("capture actual live retirement locator", e)
+	}
+	rawLocator, _ := json.Marshal(locator)
+	locator, e = parseRetirementLocator(rawLocator)
+	if e != nil {
+		t.Fatal("actual captured locator canonical roundtrip", e)
+	}
+	retirementFacts["locator"] = locator
+	running, e := observeRetirement(ctx, a, locator)
+	if e != nil || running.InitRetired || running.Domain != "populated" || running.RetiredSnapshot {
+		t.Fatal("actual running retirement negative control", running, e)
+	}
+	retirementFacts["running"] = running
+	refusals := map[string]bool{}
+	for _, name := range []string{"boot", "service", "profile", "root", "mount", "ancestor", "leaf"} {
+		var changed retirementLocator
+		json.Unmarshal(rawLocator, &changed)
+		switch name {
+		case "boot":
+			changed.Binding.Boot = strings.Repeat("e", 64)
+		case "service":
+			changed.Binding.Service = strings.Repeat("e", 64)
+		case "profile":
+			changed.Binding.ProfileRoot += "0"
+		case "root":
+			changed.Root.Inode ^= 1 << 62
+		case "mount":
+			changed.MountID++
+		case "ancestor":
+			changed.Nodes[0].Identity.Inode ^= 1 << 62
+		case "leaf":
+			changed.Nodes[len(changed.Nodes)-1].Identity.Inode ^= 1 << 62
+		}
+		if !changed.valid() {
+			t.Fatal("native identity negative control must remain structurally valid", name)
+		}
+		if _, e := observeRetirement(ctx, a, changed); e == nil {
+			t.Fatal("changed actual locator identity accepted", name)
+		}
+		refusals[name] = true
+	}
+	retirementFacts["changed_identity_refusals"] = refusals
+	retirementFacts["action_barrier"] = false
+	retirementFacts["cleanup_authority"] = false
+	checks["actual_captured_locator_running_snapshot_and_identity_refusals"] = true
 	parent, e := captureVolumeParent(a.provision, w.volume)
 	if e != nil {
 		t.Fatal("parent capture", e)
@@ -280,6 +328,16 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 	if e := w.removeContainer(ctx); e != nil {
 		t.Fatal("container-only teardown", e)
 	}
+	// This follows the existing error-free, normally acknowledged teardown,
+	// with controller data handles closed. It does not qualify lost/error DELETE,
+	// late actions, durable locator publication or a recovery action barrier.
+	retired, e := observeRetirement(ctx, a, locator)
+	if e != nil || !retired.InitRetired || !retired.RetiredSnapshot || retired.Domain != "absent" && retired.Domain != "empty" {
+		t.Fatal("actual retirement after normal acknowledged teardown", retired, e)
+	}
+	retirementFacts["after_normal_acknowledged_delete"] = retired
+	retirementFacts["separate_synthetic_kernel_tree_controls"] = proveRetirementTreeControls(t, ctx, a, locator)
+	checks["actual_native_retired_snapshot_after_normal_acknowledged_delete"] = true
 	if parent.current(a.provision, w.volume) != nil {
 		t.Fatal("parent changed across actual unmount")
 	}

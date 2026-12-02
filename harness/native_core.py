@@ -91,6 +91,11 @@ def main():
     if system == 'windows':
         assert '--- PASS: TestV2JournalNativeLockedLeaseMetadata (' in native_tests, 'native Windows locked-lease metadata control did not execute'
     print('Native V2 private metadata controls executed=true; actual provider journaling/recovery is separate')
+    for test in ['TestRetirementCanonicalLocatorAndBounds', 'TestRetirementProcessBirthAndRecursiveEvents', 'TestRetirementProcVisibilityMapping']:
+        assert '--- PASS: '+test+' (' in native_tests, 'native retirement parser control did not execute: '+test
+    if system == 'linux':
+        assert '--- PASS: TestRetirementNativeKnownChildAndNoFollow (' in native_tests, 'native Linux known-child/no-follow control did not execute'
+    print('Native retirement parser controls executed=true; actual cgroup snapshots and action barriers are separate')
     command(['go', 'vet', './...'])
     with tempfile.TemporaryDirectory(prefix='anv-native-clean-builds-') as build_temp:
         for index in ['a', 'b']:

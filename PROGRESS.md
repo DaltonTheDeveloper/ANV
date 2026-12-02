@@ -1,5 +1,13 @@
 # Full cross-platform ANV progress
 
+The internal native retirement locator/snapshot component is under qualification.
+It captures original live PID/birth and cgroup2 root/mount/ancestry/leaf identities,
+then performs bounded read-only retired/empty-or-absent observations on the same
+service/boot/profile binding. Local parser/known-child/no-follow tests pass; actual
+native backend and six-platform qualification are pending. No provider mutation,
+durable locator/start-ACK change, action barrier, recovery or public Work is added.
+See docs/design/NATIVE_RETIREMENT.md. All80 full-product cells remain pending.
+
 Early provider recovery review080 is now recorded with35 exact source hashes.
 Cached4.9.3 code can remove a DB entry despite cleanup errors and uses lazy volume
 unmount; missing-container DELETE can fall back to external storage removal.
