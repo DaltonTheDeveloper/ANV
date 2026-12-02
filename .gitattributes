@@ -17,3 +17,13 @@ harness/evidence/native-core-35e5c90/*.json -text whitespace=cr-at-eol
 harness/evidence/087-native-start-arm64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
 harness/evidence/087-native-start-amd64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
 harness/evidence/087-native-start-docker-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/native-core-5a7e45e/*.json -text whitespace=cr-at-eol
+harness/evidence/091-api-amd64-push-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/091-api-arm64-push-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/091-api-amd64-pr-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/091-api-arm64-pr-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/091-docker-push-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/091-docker-pr-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/091-full-product-push-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/091-full-product-pr-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/092-pr-merge-commit.txt -text

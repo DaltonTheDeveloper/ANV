@@ -1,4 +1,4 @@
-# Exact API observations under qualification
+# Qualified internal API observations
 
 This internal component supplies API-policy snapshots only. It adds no public
 probe, mutation, journal ordering, recovery, Work admission or cleanup authority.
@@ -72,4 +72,11 @@ and actual exited metadata is still required. A distinct wrong-label work-volume
 control tests refusal/no adoption and checked one-time nonforce cleanup. These
 administrator controls are not observer/recovery fallbacks; provider ordering,
 native isolation/late-action qualification and full VM/WSL2/online gates remain
-separate. Current native execution and implementation qualification are pending.
+separate. At5a7e45e, six actual native core suites pass twice and actual rootful Linux
+amd64+arm64 fixtures pass twice, with all18 aggregate checks and17 API phases.
+Exact synthetic inspect bytes, safe error summaries and fixed GET traces verify
+in091/092, along with12 ZIPs and all six native build pairs/cross-run binaries.
+The original created gate matches its pinned predecessor across3355 cases on
+every target. Review090 records the corrected empty-trace evidence gap. These
+results qualify only the internal API snapshot component. Full provider
+ordering/barrier/recovery/Work and all VM/WSL2/online gates remain pending.

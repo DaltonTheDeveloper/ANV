@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "exact_api_observations_under_qualification",
+  "status": "exact_api_observation_component_verified_full_product_incomplete",
   "completed": [
     "foundation",
     "strict parser",
@@ -56,9 +56,10 @@
     "221bcde: bounded reviewed retained native process/live tmpfs/independent parent custody passes actual rootful Linux amd64+arm64 twice,11checks/14commands/whole-loop fixture and actual unmount/permanent-refusal/exact cleanup. Docker/source/six-native core/build regressions pass twice;12ZIP/native clean-build/cross-run/local bytes verified072-073. Internal per-operation only; no public Podman Work/Trusted/recovery, prestart custody or V2journal;all80full cells pending.",
     "d7cf280: bounded reviewed V2 metadata model/private storage passes6native core/lease/fault/custody/capacity suites twice; actual rootful Linux amd64+arm64 distinct service-bound intent-only metadata fixture and prior12checks/14exec/custody/sourcefree lifecycle twice; Docker/source regressions/assembly pass twice;12ZIP/native build pairs/cross-run/local bytes verified078-079. Failed6fa/be Windows attempts retained077. No actual journaledproviderops/quiescence/recovery/Work/source/auth;all80full cells pending.",
     "153258c: reviewed read-only native retirement snapshots qualify actual Linux amd64+arm64 twice; six-native/source/Docker regressions and12ZIP/native byte/offline proof083-084 pass; no barrier/provider recovery/public Work admission",
-    "35e5c90: reviewed native-start locator metadata passes six native suites twice/all8death stages; actual Linux amd64+arm64 original capture storage/reopen twice and prior15checks/14commands; Docker/source/assembly and12ZIP/native byte/offline proof087-088 pass. No provider order/barrier/recovery/Work admission."
+    "35e5c90: reviewed native-start locator metadata passes six native suites twice/all8death stages; actual Linux amd64+arm64 original capture storage/reopen twice and prior15checks/14commands; Docker/source/assembly and12ZIP/native byte/offline proof087-088 pass. No provider order/barrier/recovery/Work admission.",
+    "5a7e45e: reviewed internal exact API observations pass6native suites twice/5groups/3355created paritycases each; actual rootful Linux amd64+arm64 twice/18checks/17APIphases plus prior14commands; Docker/source/assembly and12ZIP/native bytes/offline replay091-092 pass. Empty-trace evidence gap fixed/reproduced090. No provider order/native generation/custody/barrier/recovery/Work;all80full gates pending."
   ],
-  "next": "Qualify exact API observations on actual native services and six native core targets. Then split durable per-mutation gates and qualify no-further-action barriers before provider recovery/common Work. API snapshots add no native custody/generation or cleanup authority. Legacy histories remain ineligible. All VM/WSL2/portable app/PTY/full text/dependencies/network/online/package gates remain mandatory.",
+  "next": "Split durable per-mutation provider gates, then qualify no-further-action/native quiescence/known-resource-only cleanup before recovery/common Work. Typed exact API snapshots and native locator storage exist, but neither settles prior unknown requests or supplies an action barrier. Never DELETE on Absent or retry prior unknown DELETE from Present alone. Legacy histories stay ineligible. All VM/WSL2/portable app/PTY/full text/dependencies/network/online/package gates remain mandatory.",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
@@ -67,19 +68,19 @@
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
-  "last_verified_commit": "35e5c90ac0c47781b63686ce2f0dd91a8147b11a",
+  "last_verified_commit": "5a7e45e346e058dae9cb05c3a270033ffa358941",
   "review_target_commit": "f4542198e886093b43ce01d9cf1a335d07621648",
   "review_target_application_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
   "handoff_document": "HANDOFF.md",
   "independent_review_complete": true,
   "review_report": "harness/evidence/013-independent-review.md",
-  "artifact_evidence": "harness/evidence/088-native-start-artifacts.json",
+  "artifact_evidence": "harness/evidence/092-api-observation-artifacts.json",
   "local_runtime_limits": [
     "Rootless Docker freezer unavailable: cgroup.freeze missing; no unsafe fallback"
   ],
   "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md",
   "completion_contract": "harness/COMPLETION_CONTRACT.json",
-  "native_core_evidence": "harness/evidence/078-v2-storage-hosted.json",
+  "native_core_evidence": "harness/evidence/091-api-observation-hosted.json",
   "early_review": "harness/evidence/018-early-cross-platform-review.md",
   "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md",
   "goal_status": "active",
@@ -87,7 +88,7 @@
   "migration_evidence": "harness/evidence/025-migration-acceptance.md",
   "migration_independent_review_complete": true,
   "migration_independent_review_scope": "Ordinary Linux correctness/data retention and owner key-projection reviews026-027 at recorded hashes; final product/native/VM/online review pending",
-  "resolved_artifact_download": "Connected GitHub+Sediment;12current ZIPs verified088",
+  "resolved_artifact_download": "Connected GitHub+Sediment;12current ZIPs verified092",
   "controlled_service_review": "harness/evidence/044-controlled-service-implementation-review.md",
   "authenticated_api_review": "harness/evidence/049-independent-authenticated-api-review.md",
   "host_kernel_review": "harness/evidence/053-independent-native-kernel-review.md",
@@ -124,5 +125,10 @@
   "podman_native_locator_storage_early_review": "harness/evidence/085-early-native-start-locator-review.md",
   "podman_native_locator_storage_scope": "Distinct bounded canonical native-start locator metadata at35e5c90; six actual native suites twice/all8death stages; original actual Linux amd64+arm64 capture storage/reopen twice. Exact legacy bytes/permanent native-proof exclusion; review086/results087/artifacts088. Explicit retrospective prefix/provider_order_qualified=false. No provider journal integration, action barrier, recovery or Work admission.",
   "podman_native_locator_storage_review": "harness/evidence/086-independent-native-start-review.md",
-  "podman_native_locator_storage_evidence": "harness/evidence/087-native-start-hosted.json"
+  "podman_native_locator_storage_evidence": "harness/evidence/087-native-start-hosted.json",
+  "podman_api_observations_implemented": true,
+  "podman_api_observations_verified": true,
+  "podman_api_observations_review": "harness/evidence/090-independent-api-observation-review.md",
+  "podman_api_observations_evidence": "harness/evidence/091-api-observation-hosted.json",
+  "podman_api_observations_scope": "Internal exact API snapshots at5a7e45e,6native suites twice/3355create differential;4actual rootful Linux bundles/all18checks/17APIphases;12ZIP/native bytes/replay092. No native generation/custody/provider order/barrier/recovery/Work authority."
 }

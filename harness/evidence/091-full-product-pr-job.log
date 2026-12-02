@@ -1,0 +1,223 @@
+﻿2026-12-02T09:43:15.6705191Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {97b7fb02-3179-4277-9375-e31fd7b1328a}
+Region: eastus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261122.9.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Complete job name: full-product-completion
+##[group]Run actions/checkout@v4
+with:
+  repository: DaltonTheDeveloper/ANV
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: DaltonTheDeveloper/ANV
+##[group]Getting Git version info
+Working directory is '/home/runner/work/ANV/ANV'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/275ec634-f8e8-4a55-b314-398cf4e7d576' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ANV/ANV
+Deleting the contents of '/home/runner/work/ANV/ANV'
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/ANV/ANV
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/ANV/ANV/.git/
+[command]/usr/bin/git remote add origin https://github.com/DaltonTheDeveloper/ANV
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8d21a28c0b5bd4fbeb89edc547c2174182efc2d3:refs/remotes/pull/2/merge
+From https://github.com/DaltonTheDeveloper/ANV
+ * [new ref]         8d21a28c0b5bd4fbeb89edc547c2174182efc2d3 -> pull/2/merge
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force refs/remotes/pull/2/merge
+Note: switching to 'refs/remotes/pull/2/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 8d21a28 Merge 5a7e45e346e058dae9cb05c3a270033ffa358941 into 2624b63513e00347b057ca0bc84a436bf18513ea
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+8d21a28c0b5bd4fbeb89edc547c2174182efc2d3
+##[group]Run python3 harness/completion.py --require-complete
+[36;1mpython3 harness/completion.py --require-complete[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+Full product incomplete: 80/80 gates remain
+native:linux/amd64
+isolation:linux/amd64:docker
+agent:linux/amd64:docker:codex
+agent:linux/amd64:docker:claude
+agent:linux/amd64:docker:generic
+isolation:linux/amd64:podman
+agent:linux/amd64:podman:codex
+agent:linux/amd64:podman:claude
+agent:linux/amd64:podman:generic
+native:linux/arm64
+isolation:linux/arm64:docker
+agent:linux/arm64:docker:codex
+agent:linux/arm64:docker:claude
+agent:linux/arm64:docker:generic
+isolation:linux/arm64:podman
+agent:linux/arm64:podman:codex
+agent:linux/arm64:podman:claude
+agent:linux/arm64:podman:generic
+native:darwin/amd64
+isolation:darwin/amd64:docker
+agent:darwin/amd64:docker:codex
+agent:darwin/amd64:docker:claude
+agent:darwin/amd64:docker:generic
+isolation:darwin/amd64:podman
+agent:darwin/amd64:podman:codex
+agent:darwin/amd64:podman:claude
+agent:darwin/amd64:podman:generic
+native:darwin/arm64
+isolation:darwin/arm64:docker
+agent:darwin/arm64:docker:codex
+agent:darwin/arm64:docker:claude
+agent:darwin/arm64:docker:generic
+isolation:darwin/arm64:podman
+agent:darwin/arm64:podman:codex
+agent:darwin/arm64:podman:claude
+agent:darwin/arm64:podman:generic
+native:windows/amd64
+isolation:windows/amd64:docker
+agent:windows/amd64:docker:codex
+agent:windows/amd64:docker:claude
+agent:windows/amd64:docker:generic
+isolation:windows/amd64:podman
+agent:windows/amd64:podman:codex
+agent:windows/amd64:podman:claude
+agent:windows/amd64:podman:generic
+native:windows/arm64
+isolation:windows/arm64:docker
+agent:windows/arm64:docker:codex
+agent:windows/arm64:docker:claude
+agent:windows/arm64:docker:generic
+isolation:windows/arm64:podman
+agent:windows/arm64:podman:codex
+agent:windows/arm64:podman:claude
+agent:windows/arm64:podman:generic
+native:wsl2/amd64
+isolation:wsl2/amd64:docker
+agent:wsl2/amd64:docker:codex
+agent:wsl2/amd64:docker:claude
+agent:wsl2/amd64:docker:generic
+isolation:wsl2/amd64:podman
+agent:wsl2/amd64:podman:codex
+agent:wsl2/amd64:podman:claude
+agent:wsl2/amd64:podman:generic
+native:wsl2/arm64
+isolation:wsl2/arm64:docker
+agent:wsl2/arm64:docker:codex
+agent:wsl2/arm64:docker:claude
+agent:wsl2/arm64:docker:generic
+isolation:wsl2/arm64:podman
+agent:wsl2/arm64:podman:codex
+agent:wsl2/arm64:podman:claude
+agent:wsl2/arm64:podman:generic
+artifact:linux/amd64
+artifact:linux/arm64
+artifact:darwin/amd64
+artifact:darwin/arm64
+artifact:windows/amd64
+artifact:windows/arm64
+review:final
+docs:product
+##[error]Process completed with exit code 1.
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/5f3aba41-fe37-4a92-83da-cd8829b23471' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ANV/ANV
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

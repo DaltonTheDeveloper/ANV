@@ -1,17 +1,21 @@
 # Full cross-platform ANV progress
 
-Exact API Present/Absent/Unknown observations are under qualification. New closed
-GET routes bracket full service/boot/profile binding, require strict native
-response schemas and complete static policy, and retain only a validated inspect
-snapshot. Mixed responses and unsupported layouts remain Unknown. The original
-created gate matches its pinned predecessor across 3355 cases. Local wire/state/
-sequence/cancellation tests pass; actual native state/header/absence and fixture
-cleanup qualification remain pending. No provider order, native-custody/generation
-claim, barrier, recovery, public Work or cleanup authority is added. See
-PODMAN_API_OBSERVATIONS.md, review089 and native stop clarification089. All 80
-full-product cells remain pending; the full objective stays ACTIVE and release BLOCKED.
+At verified source `5a7e45e`, internal exact API Present/Absent/Unknown snapshots
+pass six native core suites twice, including all five new protocol/state groups
+and the pinned3355-case old/new created-admission comparison. Actual rootful Linux
+amd64+arm64 service fixtures pass twice: all18 aggregate checks, all17 API evidence
+phases and prior14 terminal commands. Created/running/paused/exited inspect bytes,
+fixed GET/header/status traces, strict absence and mixed/wrong-label refusals are
+verified. Docker/source regressions, both native assemblies and12 downloaded ZIPs,
+six clean-build/cross-run binary pairs and local Linux bytes pass verification092.
+Review089/090 records the fixed empty-trace evidence gap and exact bounded scope.
+API values remain snapshots: no native generation/custody, provider order, action
+barrier, recovery or public Podman Work/cleanup authority is added. Next implement
+per-mutation durable gates and qualify barriers before common workflow admission.
+All80 full-product cells remain pending; goal ACTIVE, release BLOCKED. See
+`docs/design/PODMAN_API_OBSERVATIONS.md` and `harness/evidence/092-verification.md`.
 
-At verified source `35e5c90`, the distinct native-start locator metadata record
+Earlier at verified source `35e5c90`, the distinct native-start locator metadata record
 passes all six native core suites twice, including all seven new groups and all
 eight own-process death boundaries on each target. The new event binds the original
 locator and Parent to the already acknowledged CID and independent intent. Legacy

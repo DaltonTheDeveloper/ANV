@@ -124,3 +124,49 @@ c7dd5eca9edc5f9c1b32191924c8cd92c89119d12adcd420893762b7f31d564c  /workspace/scr
 ```
 
 Full initial/final follow-up manifest: `/workspace/scratch/anv-observation-fixture-review-manifest.json`. Native actual CI remains required; no provider ordering, barrier, recovery, volume generation, public Work or full-product claim is added.
+
+## Committed documentation/evidence and prepared-proof follow-up
+
+Read source `5a7e45e346e058dae9cb05c3a270033ffa358941`, the new PODMAN_API_OBSERVATIONS design document, leading current-phase HANDOFF/FINAL_REPORT text,090 review/local-verification manifests and results, plus the two prepared scratch artifact-verification scripts. This is a **static follow-up only**: no producer/replay end-to-end run, code tests, provider, native-runtime, credential or network operation was performed. The scripts were reviewed while prepared work awaited complete artifact inputs; no prospective success output was counted as evidence by this static review.
+
+No documentation overclaim or operative source mismatch was found. All11 final source hashes in the fixture review match5a7e45e Git blobs. The090 local-verification148-entry source manifest matched the phase source, and the initial10 preserved independent-review digests matched their files. The earlier core manifest remains its historical snapshot; the later fixture manifest identifies the operative test additions. Current-phase wording explicitly retains under-qualification/pending actual execution, API-only snapshots, unsupported state/generation/custody limits and no mutation ordering, barrier, recovery, cleanup or public Work authority. Earlier35e5c90 native-storage claims stay historical and separate. The full objective/release blockers remain.
+
+Raised and statically reverified the following prepared-proof corrections before execution:
+
+- The producer originally used assertions without an optimized-Python refusal. It now exits on `not __debug__` before reading/writing proof data; replay already guarded this. Assertions cannot silently disappear into a success-producing run under python -O.
+- Backend managed source was originally only recorded, and replay compared it with that derived item field. Both scripts now bind managed/unmanaged reports to explicit expected workflow-run→push/PR commits, require the two candidate source commits to share the exact pushed Git tree, and bind both architectures to each expected backend run. Native reports additionally require exact source, report target and runner system/architecture consistency, native execution and no translation.
+- Counts alone originally permitted duplicated native targets. Both scripts now require12 unique artifact IDs, exact six native targets, the two candidate artifacts and one backend artifact per architecture/run, retaining all required native test/death-boundary/differential evidence. This prevents six copies of a subset from standing in for six platforms.
+- The producer now explicitly requires HEAD to be the tested5a7e45e before its exact-Git archive comparison. Replay uses a private shared local clone pinned to the pushed source for blob comparisons after later documentation commits. Its previous dependence on a possibly missing non-ancestor PR Git object was replaced with preserved raw PR commit bytes: SHA-256, Git commit SHA1 OID and exact first tree header are checked against the actual pushed tree; each candidate archive still undergoes exact blob/mode/marker verification. The eventual raw commit evidence has an explicit `.gitattributes -text` rule so checkout cannot silently change those bytes.
+
+The lifecycle report has **no source_commit field in the pinned schema**. Both scripts require that absence rather than inventing one. Its source attribution is therefore only through the same digest-verified ZIP/artifact ID and explicit expected workflow job/run mapping, paired with managed/unmanaged source checks in that artifact. It is not an independently self-attested lifecycle source field or standalone provenance proof. Trusted connected-download metadata, expected run IDs and exact artifact inputs remain prerequisites.
+
+Both prepared `validate_api` functions were AST-compared against the strengthened API assertion block in committed `harness/podman_discovery.py`: they match exactly. The raw base64/hash/parsed equality, per-phase nonempty exact route/status/success sequence, header/dial checks, mixed-sequence Unknown, explicit two untraced negatives and no-authority facts are retained. Static inspection also preserves ZIP digests/path/duplicate bounds, internal checksums, exact Git source archives, six native build pairs/cross-candidate bytes, required new groups/eight death stages/3355 cases and prior custody/retirement/finite-exec evidence. Python AST parsing passes; this does not establish that complete real artifact inputs satisfy the scripts or that the scripts have run successfully.
+
+Noted an archival gap:090 initially preserved independent control logs/manifests but omitted their two Go control source files. The author has now copied them as `090-independent-observation-controls.go.txt` and `090-independent-recorder-controls.go.txt`; all12 entries in the updated preserved-review index match. These archival/evidence-attribute additions are working-copy follow-up changes, not new product predicates or retroactively part of5a7e45e.
+
+Exact documentation/evidence/attribute hashes observed in this follow-up (SHA-256):
+
+```text
+18bee484b2a8d4345e35dc7b1a18e2947b6204ba959d092af29ccb15682ef5b7  docs/design/PODMAN_API_OBSERVATIONS.md
+2b330db999e27b530073e4f790eeb5ff11d6ffc8b7c9f6b3d0e6435a6cb7d38e  HANDOFF.md
+4c5c1ca4ddf29e70479b21c35c9b276619e81ad5ba06e8425c2042a93c6172ea  docs/control/FINAL_REPORT.md
+e7a6e15c29f68daf2383e647f176cfe7c26d428679f9728e587c639d29df1bf7  harness/evidence/090-verification.md
+b65d56bb599eaf33df04b24f506a4a3384c70c0e36fa03d26fb1b4d05ec44357  harness/evidence/090-local-verification.json
+dad324cd47411bd91317eb36dfa1e5b2f2fd935b483c0b92874f72fcf4600370  harness/evidence/090-local-verify.log
+73f9edee396e1b0d17243288f5226305831f0309f9f60468fd9fe419fb1c69be  harness/evidence/090-api-observation-core-review-manifest.json
+ca46f164cb8917fa880c261434a426a70cd27b09a20a94442279c1296cce586b  harness/evidence/090-api-observation-fixture-review-manifest.json
+9b352c5fbd13c2990dfc0ed741fd595e39711aef6b42491b858e9d57251e3fa5  harness/evidence/090-preserved-review-hashes.json
+20962b1c336aab43987f9b38b556c0ed260f4f612040325c736e0cef85460e64  harness/evidence/090-independent-api-observation-review.md
+4b79d69b92e98b5543db399ceb59b9afc626a70d8e86c17c2ea03bcd9907dcf9  .gitattributes
+```
+
+Prepared script hashes (static review only):
+
+```text
+56066d2d0a189d11e3d72b6e65178e031e44631a4e6af6362dbef4779a4a553a  /workspace/scratch/anv-api-observation-proof.py
+f0db6a6637f5b26a95ba0f84c042723293480fbecf92e71e1eb21218ebe8a9a7  /workspace/scratch/092-verify-artifacts.py
+```
+
+Exact reviewed script copies and scope/hash manifest: `/workspace/scratch/anv-api-observation-doc-proof-review-hashes.json`. All original findings/checkpoints remain above; full12-ZIP proof/replay and actual current native/provider acceptance remain separate pending work, with no new runtime qualification asserted here.
+
+During final reporting the parent reported successful execution of the12-ZIP producer and a standalone replay in progress. Those newly produced outputs were not independently inspected or executed in this static follow-up; their actual-run qualification remains in the separate results/evidence review. This timing update does not replace any earlier pending checkpoint or expand this review scope.
