@@ -31,3 +31,12 @@ The seven completion-integrity tests include a real Git-tree check that changing
 only Podman discovery invalidates old source proof. The freshness list now
 includes backendprobe and podman_discovery.py. No mandatory gate was removed,
 waived or marked pass. Review and live-CI results will be recorded separately.
+
+## Follow-up
+
+Independent review035 verified fixes for C7 Low (cold compilation inside the idle
+service window) and C8 Low (live wrapper allowed historical identity fallback).
+Final-source d0a3d97 actual Podman discovery passes both architectures, including
+metadata parser and cleanup; six native jobs/candidate assembly pass twice, and
+Docker/source/contract regressions pass with expected full-product refusal.
+See evidence036 for pinned runs, log digests and honest remaining scope.

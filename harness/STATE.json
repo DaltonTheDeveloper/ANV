@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "podman_metadata_parser_staged_live_ci_and_review_pending",
+  "status": "podman_metadata_verified_controlled_setup_recovery_next",
   "completed": [
     "foundation",
     "strict parser",
@@ -45,9 +45,10 @@
     "Source packaging normalized directly from committed blobs; real Git fixture/EOL/binary/mode/tamper controls pass; cross-native assembly rerun pending",
     "feabfd6: six actual native corrected/key-hardened candidate jobs and exact-Git canonical source assembly pass twice; Linux cross-filesystem and real Docker regressions pass; all six CI binary checksums match across independent native hosts",
     "Rootful controlled Podman4.9.3 synthetic discovery passes actual Linux amd64+arm64 at40dbb9d; discovery only, no production selector",
-    "ebf3665: bounded independent runtime-client review, actual hosted Docker missing-field/ownership/backend-check/legacy+migrated workspace/signal/expiry acceptance; all six native core jobs/assembly pass twice and six binary checksums match; Podman Linux discovery passes"
+    "ebf3665: bounded independent runtime-client review, actual hosted Docker missing-field/ownership/backend-check/legacy+migrated workspace/signal/expiry acceptance; all six native core jobs/assembly pass twice and six binary checksums match; Podman Linux discovery passes",
+    "d0a3d97: strict Podman schema and live independent-identity acceptance pass actual Linux amd64+arm64; scoped independent review035 fixes C7/C8 Low; six native core+assembly runs pass twice with matching binary checksums; hosted Docker/source regressions pass, all80 full gates pending"
   ],
-  "next": "Strict Podman inspect/volume validation from actual native observations, controlled setup/recovery journal; preserve Docker V1 boundary; then native VM/WSL2 and interactive agent work",
+  "next": "Implement production Podman client with controlled server setup/service identity and private nonsecret transaction recovery; preserve Docker V1-only trusted path; then native VM/WSL2 and interactive/online agent requirements",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
@@ -57,19 +58,19 @@
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
-  "last_verified_commit": "ebf36653de87f470e10092603f6ff8f6607d6584",
+  "last_verified_commit": "d0a3d976afdeea64d4689d7b131c3038ca2a7872",
   "review_target_commit": "f4542198e886093b43ce01d9cf1a335d07621648",
   "review_target_application_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
   "handoff_document": "HANDOFF.md",
   "independent_review_complete": true,
   "review_report": "harness/evidence/013-independent-review.md",
-  "artifact_evidence": "harness/evidence/033-runtime-native-hosted.json",
+  "artifact_evidence": "harness/evidence/036-podman-metadata-hosted.json",
   "local_runtime_limits": [
     "Rootless Docker freezer unavailable: cgroup.freeze missing; no unsafe fallback"
   ],
   "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md",
   "completion_contract": "harness/COMPLETION_CONTRACT.json",
-  "native_core_evidence": "harness/evidence/033-runtime-native-hosted.json",
+  "native_core_evidence": "harness/evidence/036-podman-metadata-hosted.json",
   "early_review": "harness/evidence/018-early-cross-platform-review.md",
   "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md",
   "goal_status": "active",

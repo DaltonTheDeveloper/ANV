@@ -1,27 +1,28 @@
 # Full cross-platform ANV progress
 
-Staged next increment: a separate strict Podman4.9.3 metadata parser and live
-response qualification wiring are implemented; current hosted proof and bounded
-review are pending. Production still selects Linux Docker. See evidence034.
+The strict Podman4.9.3 metadata parser now passes live response qualification on
+both actual Linux architectures. Bounded independent review035 verified both
+harness fixes; current native/Docker/discovery proof is in036. Production still
+selects Linux Docker; controlled Podman setup and recovery remain unfinished.
 
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
 incomplete until their entire native/backend/online requirements pass.
 
-At application source ebf3665, both independent hosted native runs pass all six
+At application source d0a3d97, both independent hosted native runs pass all six
 Windows/macOS/Linux amd64+arm64 core/lifecycle/migration/projection/installer
 jobs and source-matched development-candidate assembly. Each target is built
 twice with clean caches; all six binary SHA256 values match across the two runs.
 Both Linux architectures retain actual different-filesystem and kernel
 write-failure controls. Exact-Git canonical source archives verify across all
-targets. Evidence033 records current runs, artifact metadata and downloaded-log
-digests; evidence029 remains the previous source's historical proof.
+targets. Evidence036 records current runs, artifact metadata and downloaded-log
+digests; evidence029/033 remains historical proof.
 
 The closed runtimeClient retains the pinned Docker client through background
 cleanup, validates exact transaction/known immutable IDs before removal, and
 requires present correctly typed resource and false-valued security fields.
 Actual Docker missing-field/ownership controls, synthetic backend-check, migrated
 and legacy edit/test/patch loops, signals, expiry and cleanup pass in hosted Linux.
-The cold Go sample initially exceeded the existing256MiB limit; lower compiler
+The cold Go sample initially exceeded the existing 256 MiB limit; lower compiler
 GC settings fixed that fixture without changing sandbox limits. Evidence032–033
 records the failure, bounded independent review and actual passing rerun.
 
@@ -33,8 +34,8 @@ This is discovery only: production still selects Linux Docker, with no Podman
 selector, controlled setup/recovery journal or desktop VM support yet. See
 docs/design/BACKENDS.md and evidence030–031. Rootful is not rootless proof.
 
-Scoped migration reviews026–027 and runtime-client review032 are complete within
-their recorded Linux/source scope. Final full-product review remains mandatory.
+Scoped migration reviews026–027, runtime-client review032 and metadata review035
+are complete within their recorded Linux/source scope. Final full-product review remains mandatory.
 The original owner-reported policy notices have no available diagnostic; do not
 invent a cause. Prior access/reviewer blockers are resolved. An initially flagged
 broader automated review was followed by completed ordinary read-only reviews.
@@ -50,7 +51,7 @@ downloaded native inputs, and actual independent CI log checksums match, but loc
 current combined ZIP byte verification is pending. Historical downloaded proof023
 is not current artifact proof.
 
-Next: strict Podman adapter and controlled setup/recovery, then native VM/WSL2
+Next: production Podman client with controlled setup/recovery, then native VM/WSL2
 verification; portable trusted-application injection; PTY/full reviewed text
 changes/dependency installation/explicit network and separately limited real
 Codex/Claude/generic auth. Migration rebind/multiple-original/fault cases,
