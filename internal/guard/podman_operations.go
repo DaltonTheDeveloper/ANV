@@ -35,6 +35,10 @@ const (
 	podmanVolumeRemove
 	podmanExecCreate
 	podmanExecInspect
+	podmanObserveContainerExists
+	podmanObserveContainerInspect
+	podmanObserveVolumeExists
+	podmanObserveVolumeInspect
 )
 
 func podmanEndpoint(op podmanOp, target string) (method, resource string, status int, mutation bool) {
@@ -79,6 +83,21 @@ func podmanEndpoint(op podmanOp, target string) (method, resource string, status
 	case podmanExecInspect:
 		if regexpContainerID(target) {
 			return "GET", "exec/" + target + "/json", 200, false
+		}
+	case podmanObserveContainerExists:
+		if regexpContainerID(target) {
+			return "GET", "containers/" + target + "/exists?external=false", 204, false
+		}
+	case podmanObserveContainerInspect:
+		if regexpContainerID(target) {
+			return "GET", "containers/" + target + "/json", 200, false
+		}
+	case podmanObserveVolumeExists, podmanObserveVolumeInspect:
+		if strings.HasPrefix(target, "anv-work-") && podmanTransaction("org.anv.run", strings.TrimPrefix(target, "anv-work-")) {
+			if op == podmanObserveVolumeExists {
+				return "GET", "volumes/" + target + "/exists", 204, false
+			}
+			return "GET", "volumes/" + target + "/json", 200, false
 		}
 	}
 	return "", "", 0, false
@@ -130,6 +149,17 @@ func podmanExchange(ctx context.Context, op podmanOp, target string, body []byte
 		// A bounded candidate receipt can aid exact reconciliation, but the
 		// error remains mandatory and the bytes grant no execution authority.
 		return response.StatusCode, b, failure
+	}
+	if podmanObservationOperation(op) {
+		if podmanObservationHeaders(response) != nil {
+			return response.StatusCode, nil, Err
+		}
+		if response.StatusCode == 404 && (op == podmanObserveContainerExists || op == podmanObserveVolumeExists) {
+			if qualifiedPodmanAbsence(op, b) != nil {
+				return 0, nil, Err
+			}
+			return 404, b, nil
+		}
 	}
 	if response.StatusCode == 404 && (op == podmanVolumeExists || op == podmanContainerExists) {
 		v, e := podmanJSON(b)

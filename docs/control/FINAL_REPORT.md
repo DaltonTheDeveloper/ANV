@@ -9,6 +9,17 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
+Exact API Present/Absent/Unknown observations are under qualification. New closed
+GET routes bracket full service/boot/profile binding, require strict native
+response schemas and complete static policy, and retain only a validated inspect
+snapshot. Mixed responses and unsupported layouts remain Unknown. The original
+created gate matches its pinned predecessor across 3355 cases. Local wire/state/
+sequence/cancellation tests pass; actual native state/header/absence and fixture
+cleanup qualification remain pending. No provider order, native-custody/generation
+claim, barrier, recovery, public Work or cleanup authority is added. See
+PODMAN_API_OBSERVATIONS.md, review089 and native stop clarification089. All 80
+full-product cells remain pending; the full objective stays ACTIVE and release BLOCKED.
+
 At verified source `35e5c90`, the distinct native-start locator metadata record
 passes all six native core suites twice, including all seven new groups and all
 eight own-process death boundaries on each target. The new event binds the original

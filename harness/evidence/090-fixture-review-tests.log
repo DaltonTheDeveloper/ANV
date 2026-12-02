@@ -1,0 +1,112 @@
+COMMAND ["/workspace/scratch/toolchain/go/bin/go", "test", "-race", "-count=1", "-v", "./internal/guard", "-run", "^Test(PodmanObservation|PodmanOperation|PodmanImageAndWorkspaceProfileVariants|ReviewObservationRecorder)"]
+=== RUN   TestPodmanObservationClosedWireAndErrorSchema
+--- PASS: TestPodmanObservationClosedWireAndErrorSchema (0.04s)
+=== RUN   TestPodmanObservationRequestIdentityAndCancellation
+--- PASS: TestPodmanObservationRequestIdentityAndCancellation (0.13s)
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=false/present
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=false/absent
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=false/inspect404
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=false/inspect-error
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=false/inspect-policy
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=false/final404
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=false/initial-error
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=false/final-error
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=false/binding-pre
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=false/binding-post
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=false/state-or-generation-changed
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=true/present
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=true/absent
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=true/inspect404
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=true/inspect-error
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=true/inspect-policy
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=true/final404
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=true/initial-error
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=true/final-error
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=true/binding-pre
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=true/binding-post
+=== RUN   TestPodmanObservationSequencesAndSnapshotLimits/volume=true/state-or-generation-changed
+--- PASS: TestPodmanObservationSequencesAndSnapshotLimits (0.11s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=false/present (0.03s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=false/absent (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=false/inspect404 (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=false/inspect-error (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=false/inspect-policy (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=false/final404 (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=false/initial-error (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=false/final-error (0.01s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=false/binding-pre (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=false/binding-post (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=false/state-or-generation-changed (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=true/present (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=true/absent (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=true/inspect404 (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=true/inspect-error (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=true/inspect-policy (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=true/final404 (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=true/initial-error (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=true/final-error (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=true/binding-pre (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=true/binding-post (0.00s)
+    --- PASS: TestPodmanObservationSequencesAndSnapshotLimits/volume=true/state-or-generation-changed (0.00s)
+=== RUN   TestPodmanObservationStateAndStaticPolicyRefusals
+--- PASS: TestPodmanObservationStateAndStaticPolicyRefusals (0.76s)
+=== RUN   TestPodmanObservationCreatedGateDifferential
+    podman_observation_test.go:420: differential_created_cases=3355
+--- PASS: TestPodmanObservationCreatedGateDifferential (12.63s)
+=== RUN   TestPodmanOperationRoutesAndWire
+=== RUN   TestPodmanOperationRoutesAndWire/images/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json
+=== RUN   TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists
+=== RUN   TestPodmanOperationRoutesAndWire/containers/anv-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists
+=== RUN   TestPodmanOperationRoutesAndWire/volumes/create
+=== RUN   TestPodmanOperationRoutesAndWire/containers/create
+=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/start
+=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/pause
+=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/unpause
+=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb?depend=false&force=true&ignore=false&timeout=0&volumes=false
+=== RUN   TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa?force=false
+=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/exec
+=== RUN   TestPodmanOperationRoutesAndWire/exec/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json
+--- PASS: TestPodmanOperationRoutesAndWire (0.01s)
+    --- PASS: TestPodmanOperationRoutesAndWire/images/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/anv-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/volumes/create (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/create (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/start (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/pause (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/unpause (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb?depend=false&force=true&ignore=false&timeout=0&volumes=false (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa?force=false (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/exec (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/exec/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json (0.00s)
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/redirect
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/already-running
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/foreign-success
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/server-error
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/duplicate-json
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/trailing-json
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/oversize
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/truncated
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/oversize-header
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/postidentity
+--- PASS: TestPodmanOperationBoundsStatusesAndIdentity (0.01s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/redirect (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/already-running (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/foreign-success (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/server-error (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/duplicate-json (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/trailing-json (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/oversize (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/truncated (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/oversize-header (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/postidentity (0.00s)
+=== RUN   TestPodmanImageAndWorkspaceProfileVariants
+--- PASS: TestPodmanImageAndWorkspaceProfileVariants (0.05s)
+=== RUN   TestReviewObservationRecorderConcurrentForwardingAndBounds
+--- PASS: TestReviewObservationRecorderConcurrentForwardingAndBounds (0.04s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	14.824s
+
+EXIT 0

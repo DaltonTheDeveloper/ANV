@@ -1,0 +1,42 @@
+{
+  "initial_head": "0860ba565629aa7d10f02cfe793b262ca804024c",
+  "snapshot": "/workspace/scratch/anv-observation-fixture-review-pxgtargv",
+  "initial_files": {
+    "internal/guard/podman_observation.go": "43258d5be929df651a399ae1b174acb76820669bbcb12bcd5412d0e302e24e83",
+    "internal/guard/podman_observation_test.go": "ac9fbebc8f3c4d4536497e58e9497ac66d367f1dfac18aa60925c6fdbd606efd",
+    "internal/guard/podman_observation_legacy_test.go": "b04f2d7a55650a45cd8f21e7bd070d810802cb1a99efac05613c3b79070f5d73",
+    "internal/guard/podman_observation_acceptance_test.go": "c745d3b1b7a61eef1243bc5ef6850d12e7089c3b1949ebe763ee725450f21547",
+    "internal/guard/podman_operations.go": "8fcf387a45907f94c31942139050ab2e671233203d90cbeaed461d6c3c5c4d95",
+    "internal/guard/podman_profile.go": "3115870560f7a858d84d143d0a75675ba2fbae90ad20b261c7d641c25529043f",
+    "internal/guard/podman_operations_acceptance_test.go": "53be3dfe2ef7ee57afe306df7c9462b057052d006f28f6788e3077d8b4828651",
+    "harness/native_core.py": "a422e2141d108fc5ff1b444556b580791434882d84c5591a40ff4275eac276f1",
+    "harness/podman_discovery.py": "b139d91ac2e0a5b250da5d7ce5a16b3e1a087f58d7f7c9ffcdcbdbae03446ff0",
+    "harness/evidence/089-created-validator-provenance.json": "6f4ff40f9658ac447224bd4e49d17cca3e614e7fc285b9317bf8361a0a1a8850",
+    "harness/evidence/089-native-stop-fixture-clarification.md": "a1c4778db6388cd137ec7120409c870e81e486ea21e0aa4a0dde44d3b60565bb"
+  },
+  "final_files": {
+    "internal/guard/podman_observation.go": "43258d5be929df651a399ae1b174acb76820669bbcb12bcd5412d0e302e24e83",
+    "internal/guard/podman_observation_test.go": "ac9fbebc8f3c4d4536497e58e9497ac66d367f1dfac18aa60925c6fdbd606efd",
+    "internal/guard/podman_observation_legacy_test.go": "b04f2d7a55650a45cd8f21e7bd070d810802cb1a99efac05613c3b79070f5d73",
+    "internal/guard/podman_observation_acceptance_test.go": "c745d3b1b7a61eef1243bc5ef6850d12e7089c3b1949ebe763ee725450f21547",
+    "internal/guard/podman_operations.go": "8fcf387a45907f94c31942139050ab2e671233203d90cbeaed461d6c3c5c4d95",
+    "internal/guard/podman_profile.go": "3115870560f7a858d84d143d0a75675ba2fbae90ad20b261c7d641c25529043f",
+    "internal/guard/podman_operations_acceptance_test.go": "2bda61a692b3131174364a7b8a9ca70e5c25057669f8bbda61cd95caab9bfa04",
+    "harness/native_core.py": "a422e2141d108fc5ff1b444556b580791434882d84c5591a40ff4275eac276f1",
+    "harness/podman_discovery.py": "3ec8b6178382f4a4e94d8cc07fec287164df6e3ab143785ca57859b37ab77949",
+    "harness/evidence/089-created-validator-provenance.json": "6f4ff40f9658ac447224bd4e49d17cca3e614e7fc285b9317bf8361a0a1a8850",
+    "harness/evidence/089-native-stop-fixture-clarification.md": "a1c4778db6388cd137ec7120409c870e81e486ea21e0aa4a0dde44d3b60565bb"
+  },
+  "final_head": "0860ba565629aa7d10f02cfe793b262ca804024c",
+  "evidence_hashes": {
+    "/workspace/scratch/anv-observation-fixture-review-recorder-tests.log": "a52df48fc063d1d9e7857242e51b7b7255a98be95254965fe736a9eb3da4f3b3",
+    "/workspace/scratch/anv-observation-fixture-review-final-tests.log": "2001c1dff2a0d63aa7ed1d8eaaf031ef3cb7709f7faab45845c4b4808e65eff1",
+    "/workspace/scratch/anv-observation-fixture-review-compile.json": "d43c96cae61d1cccec06a044895f7f3d81560cafd33a1059c3e89da0939ce9aa",
+    "/workspace/scratch/anv-observation-fixture-harness-initial.py.txt": "b139d91ac2e0a5b250da5d7ce5a16b3e1a087f58d7f7c9ffcdcbdbae03446ff0",
+    "/workspace/scratch/anv-observation-fixture-harness-controls.py": "f823b8d3ad1f98f80a1f0395cb0745fdc08641a441f94424e9892ca9aad5a73e",
+    "/workspace/scratch/anv-observation-fixture-harness-controls-initial.log": "c7dd5eca9edc5f9c1b32191924c8cd92c89119d12adcd420893762b7f31d564c",
+    "/workspace/scratch/anv-observation-fixture-harness-final-controls.py": "8dcc1d2e0c5f123a1eea06e9c02ce9f8a2183e04ca3dd2bf5e3095ba19cd1927",
+    "/workspace/scratch/anv-observation-fixture-harness-controls-final.log": "6c84cedbe3bc6b9d0611f57005aa7f8818ff3f15ad55e39d7107f7245366b138",
+    "/workspace/scratch/anv-observation-fixture-review-pxgtargv/internal/guard/reviewer_observation_capture_test.go": "5c13d2467337837c537f82b0a4656e9860b039d7cc0aed3c8f6ae9b369f11e16"
+  }
+}

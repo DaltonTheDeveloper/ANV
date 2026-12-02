@@ -289,11 +289,69 @@ os.close(procfd);os.close(pidfd)
             assert len(observations) == 1
             operation = observations[0]
             assert operation['transaction'] == token and operation['volume'] == lifecycle_volume
-            assert operation['classification'] == 'AUTHENTICATED_SYNTHETIC_DURABLE_LOCATOR_STORAGE_ONLY'
-            assert set(operation['checks']) == {'typed_image_volume_container_create_and_prestart_policy', 'existing_resources_refused_unchanged', 'changed_resource_expectations_refused_without_pause', 'actual_authenticated_transitions_same_native_process', 'exact_container_then_volume_removal_and_absence', 'finite_input_output_environment_and_bound_agent_exits', 'actual_edit_test_before_after_and_subprocess', 'actual_frozen_archive_and_parent_leaf_hardlink_refusals', 'applicable_manual_patch_and_original_snapshot_retention', 'retained_kernel_session_through_exec_and_frozen_export', 'native_parent_custody_survives_unmount_and_refuses_changes', 'actual_service_bound_v2_intent_storage_and_recovered_work_refusal', 'actual_captured_locator_running_snapshot_and_identity_refusals', 'actual_native_retired_snapshot_after_normal_acknowledged_delete', 'actual_captured_locator_private_storage_and_cleanup_only_reopen'} and all(operation['checks'].values())
+            assert operation['classification'] == 'AUTHENTICATED_SYNTHETIC_API_OBSERVATIONS_ONLY'
+            assert set(operation['checks']) == {'typed_image_volume_container_create_and_prestart_policy', 'existing_resources_refused_unchanged', 'changed_resource_expectations_refused_without_pause', 'actual_authenticated_transitions_same_native_process', 'exact_container_then_volume_removal_and_absence', 'finite_input_output_environment_and_bound_agent_exits', 'actual_edit_test_before_after_and_subprocess', 'actual_frozen_archive_and_parent_leaf_hardlink_refusals', 'applicable_manual_patch_and_original_snapshot_retention', 'retained_kernel_session_through_exec_and_frozen_export', 'native_parent_custody_survives_unmount_and_refuses_changes', 'actual_service_bound_v2_intent_storage_and_recovered_work_refusal', 'actual_captured_locator_running_snapshot_and_identity_refusals', 'actual_native_retired_snapshot_after_normal_acknowledged_delete', 'actual_captured_locator_private_storage_and_cleanup_only_reopen', 'actual_api_wrong_label_volume_refused_without_adoption', 'actual_api_mixed_exists_inspect_sequence_remains_unknown', 'actual_api_created_running_paused_exited_and_absence_snapshots'} and all(operation['checks'].values())
             assert set(operation['v2_intent_metadata']) == {'actual_service_and_native_epoch_binding', 'distinct_metadata_transaction', 'active_lease_refused', 'common_v1_reservation_refused', 'changed_epoch_refused', 'v1_authority_refused', 'reopened_intent_cleanup_only', 'no_resource_started_record_published'} and all(operation['v2_intent_metadata'].values())
             assert set(operation['native_locator_metadata']) == {'actual_original_live_capture', 'same_known_cid_parent_and_binding', 'exclusive_private_publication', 'exact_locator_reopened_after_writer_close', 'recovered_work_and_native_ack_refused', 'synthetic_model_prefix_not_provider_order'} and all(operation['native_locator_metadata'].values())
             assert operation['provider_order_qualified'] is False
+            api = operation['api_observations']
+            assert set(api) == {'unallocated_reference_container', 'derived_volume_before_allocation', 'wrong_label_derived_volume', 'created', 'volume_created', 'running', 'wrong_image', 'wrong_transaction', 'changed_binding_refusals_without_resource_request', 'paused', 'administrator_stop', 'exited', 'volume_after_stop', 'removed_between_reads', 'container_removed', 'volume_after_verified_unmount', 'volume_removed'}
+            import base64
+            for phase in ['created', 'running', 'paused', 'exited']:
+                row = api[phase]
+                assert row['presence'] == 'present' and row['state'] == phase
+                raw = base64.b64decode(row['inspect_bytes'], validate=True)
+                assert hashlib.sha256(raw).hexdigest() == row['inspect_sha256'] and json.loads(raw) == row['inspect']
+                assert row['inspect']['Id'] == operation['container'] and row['inspect']['Name'] == 'anv-'+token
+                assert row['inspect']['Image'] == image and row['inspect']['State']['Status'] == phase
+            for phase in ['volume_created', 'volume_after_stop', 'volume_after_verified_unmount']:
+                row = api[phase]
+                assert row['presence'] == 'present' and row['inspect']['Name'] == lifecycle_volume
+                raw = base64.b64decode(row['inspect_bytes'], validate=True)
+                assert hashlib.sha256(raw).hexdigest() == row['inspect_sha256'] and json.loads(raw) == row['inspect']
+            for phase in ['unallocated_reference_container', 'derived_volume_before_allocation', 'container_removed', 'volume_removed']:
+                row = api[phase]
+                assert row['presence'] == 'absent' and row['state'] == ''
+                cause = 'no such container' if phase in ['unallocated_reference_container', 'container_removed'] else 'no such volume'
+                assert row['absence_schema']['cause'] == cause and row['absence_schema']['response'] == 404
+                assert row['absence_schema']['exact_fields'] is True and row['absence_schema']['nonblank_message'] is True
+                assert 0 < row['absence_schema']['message_bytes'] <= 4096
+            for phase in ['wrong_label_derived_volume', 'wrong_image', 'wrong_transaction', 'removed_between_reads']:
+                row = api[phase]
+                assert row['presence'] == 'unknown' and row['state'] == '' and 'inspect' not in row and 'absence_schema' not in row
+            assert api['wrong_label_derived_volume']['distinct_control_transaction'] is True and api['wrong_label_derived_volume']['create_only_collision_refused'] is True and api['wrong_label_derived_volume']['administrator_exact_cleanup'] is True
+            assert api['wrong_label_derived_volume']['observer_submitted_delete'] is False and api['removed_between_reads']['observer_submitted_delete'] is False
+            assert api['removed_between_reads']['administrator_acknowledged_delete_between_reads'] is True
+            assert [x['wire_status'] for x in api['removed_between_reads']['requests']] == [204, 404]
+            assert set(api['changed_binding_refusals_without_resource_request']) == {'service', 'boot', 'root', 'graph'} and all(api['changed_binding_refusals_without_resource_request'].values())
+            assert api['administrator_stop'] == {'scope': 'fixture-only', 'method': 'POST', 'resource': 'containers/'+operation['container']+'/stop?timeout=0', 'acknowledged': True, 'controller_data_handles_closed': True}
+            cid_exists = 'containers/'+operation['container']+'/exists?external=false'
+            cid_inspect = 'containers/'+operation['container']+'/json'
+            vol_exists = 'volumes/'+lifecycle_volume+'/exists'
+            vol_inspect = 'volumes/'+lifecycle_volume+'/json'
+            reference_cid = hashlib.sha256(('ANV-API-UNALLOCATED-REFERENCE-1/'+token).encode()).hexdigest()
+            control_tx = hashlib.sha256(('ANV-OBSERVATION-WRONG-LABEL-1/'+token).encode()).hexdigest()[:32]
+            required_sequences = {phase: ([cid_exists, cid_inspect, cid_exists], [204, 200, 204]) for phase in ['created', 'running', 'paused', 'exited']}
+            required_sequences.update({phase: ([vol_exists, vol_inspect, vol_exists], [204, 200, 204]) for phase in ['volume_created', 'volume_after_stop', 'volume_after_verified_unmount']})
+            required_sequences.update({'unallocated_reference_container': (['containers/'+reference_cid+'/exists?external=false'], [404]), 'derived_volume_before_allocation': ([vol_exists], [404]), 'container_removed': ([cid_exists], [404]), 'volume_removed': ([vol_exists], [404]), 'removed_between_reads': ([cid_exists, cid_inspect], [204, 404]), 'wrong_label_derived_volume': (['volumes/anv-work-'+control_tx+'/exists', 'volumes/anv-work-'+control_tx+'/json'], [204, 200])})
+            for phase, (resources, statuses) in required_sequences.items():
+                requests = api[phase]['requests']
+                assert requests is not None and [x['resource'] for x in requests] == resources
+                assert [x['status'] for x in requests] == statuses and [x['wire_status'] for x in requests] == statuses
+                assert [x['exchange_succeeded'] for x in requests] == ([True, False] if phase == 'removed_between_reads' else [True]*len(requests))
+            for phase, row in api.items():
+                if phase in ['administrator_stop', 'changed_binding_refusals_without_resource_request']:
+                    continue
+                assert row['api_snapshot_only'] is True and row['native_custody_claim'] is False and row['cleanup_authority'] is False
+                if phase in ['wrong_image', 'wrong_transaction']:
+                    assert row['requests'] is None  # Ordinary wrapper negatives, intentionally untraced.
+                else:
+                    assert phase in required_sequences and row['requests']
+                for request in row['requests'] or []:
+                    assert request['method'] == 'GET' and request['authenticated_request_dials'] == 1 and request['serialized_request_verified'] is True
+                    assert request['content_encoding_values'] == 0
+                    if request['wire_status'] in [200, 404]:
+                        assert request['json_content_type'] is True and request['content_type_values'] == 1
             retirement = operation['native_retirement']
             assert retirement['locator']['container_id'] == operation['container']
             assert retirement['locator']['init'] == operation['kernel_measurements'][0]['identity']

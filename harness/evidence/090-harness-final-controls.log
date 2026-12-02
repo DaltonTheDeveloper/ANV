@@ -1,0 +1,29 @@
+PASS positive synthetic API assertion block
+PASS reject empty_present_trace
+PASS reject null_present_trace
+PASS reject empty_absent_trace
+PASS reject wrong_request_route
+PASS reject wrong_request_status
+PASS reject wrong_wire_status
+PASS reject wrong_exchange_success
+PASS reject missing_final_exists
+PASS reject mutating_method
+PASS reject extra_dial
+PASS reject unverified_serialization
+PASS reject encoding_present
+PASS reject nonjson_inspect
+PASS reject ambiguous_content_type
+PASS reject mixed_inspect_marked_success
+PASS reject wrong_control_volume
+PASS reject wrong_reference_cid
+PASS reject missing_exact_cleanup
+PASS reject unknown_leaks_inspect
+PASS reject claimed_custody
+PASS reject claimed_cleanup_authority
+PASS reject corrupt_inspect_base64
+PASS reject wrong_inspect_hash
+PASS reject wrong_parsed_inspect
+PASS reject unexpected_stop_route
+PASS reject stop_before_handles_closed
+PASS reject changed_binding_not_refused
+PASS final API assertion controls; negatives=27

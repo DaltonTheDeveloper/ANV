@@ -1,0 +1,8 @@
+{
+  "source_commit": "0860ba565629aa7d10f02cfe793b262ca804024c",
+  "source_file": "internal/guard/podman_profile.go",
+  "copied_function_sha256": "580b8ed513938c4b767fcba7c0ada2e5aac2d9f2e271e3119ae95cda18e9c8c8",
+  "generated_test_file": "internal/guard/podman_observation_legacy_test.go",
+  "change": "Only function name renamed; fixed imports/header added. Original parsing and mount helpers remain unchanged.",
+  "scope": "Differential create-admission regression; not native runtime qualification."
+}

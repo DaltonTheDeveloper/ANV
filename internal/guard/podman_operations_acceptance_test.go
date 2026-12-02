@@ -45,6 +45,7 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 	v2Facts := map[string]bool{}
 	nativeLocatorFacts := map[string]bool{}
 	retirementFacts := map[string]any{}
+	apiObservations := map[string]any{}
 	execObservations := []map[string]any{}
 	defer func() {
 		cleanup, stop := context.WithTimeout(context.Background(), 15*time.Second)
@@ -54,11 +55,30 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 				t.Error("exact lifecycle cleanup unresolved", e)
 			}
 		}
-		b, _ := json.Marshal(map[string]any{"classification": "AUTHENTICATED_SYNTHETIC_DURABLE_LOCATOR_STORAGE_ONLY", "transaction": transaction, "container": w.cid, "volume": w.volume, "checks": checks, "kernel_measurements": observations, "finite_exec": execObservations, "retained_custody": custodyFacts, "v2_intent_metadata": v2Facts, "native_locator_metadata": nativeLocatorFacts, "provider_order_qualified": false, "native_retirement": retirementFacts, "exec_unresolved": w.execBlocked, "unknown_create_retained": w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged, "workspace_admission": false})
+		b, _ := json.Marshal(map[string]any{"classification": "AUTHENTICATED_SYNTHETIC_API_OBSERVATIONS_ONLY", "transaction": transaction, "container": w.cid, "volume": w.volume, "checks": checks, "kernel_measurements": observations, "finite_exec": execObservations, "retained_custody": custodyFacts, "v2_intent_metadata": v2Facts, "native_locator_metadata": nativeLocatorFacts, "provider_order_qualified": false, "native_retirement": retirementFacts, "api_observations": apiObservations, "exec_unresolved": w.execBlocked, "unknown_create_retained": w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged, "workspace_admission": false})
 		fmt.Println("ANV_PODMAN_OPERATIONS_OBSERVATION=" + string(b))
 	}()
 	v2Facts = proveV2IntentMetadata(t, ctx, a, image, transaction)
 	checks["actual_service_bound_v2_intent_storage_and_recovered_work_refusal"] = true
+	apiBinding, e := makeV2Binding(ctx, a, "sha256:"+w.image, transaction)
+	if e != nil {
+		t.Fatal("API observation independent binding", e)
+	}
+	// This unallocated synthetic reference is a read-only negative control, not
+	// an acknowledged resource or an allocation/cleanup token.
+	negativeCID := serviceDigest([]byte("ANV-API-UNALLOCATED-REFERENCE-1/" + transaction))
+	before, e := observePodmanContainer(ctx, a, apiBinding, negativeCID)
+	if e != nil || before.presence != podmanAbsent {
+		t.Fatal("initial exact API reference absence", e)
+	}
+	apiObservations["unallocated_reference_container"] = fixtureObserveContainer(t, ctx, a, apiBinding, negativeCID, "absent")
+	before, e = observePodmanVolume(ctx, a, apiBinding)
+	if e != nil || before.presence != podmanAbsent {
+		t.Fatal("initial exact derived-volume API absence", e)
+	}
+	apiObservations["derived_volume_before_allocation"] = fixtureObserveVolume(t, ctx, a, apiBinding, podmanAbsent)
+	apiObservations["wrong_label_derived_volume"] = fixtureWrongLabelVolume(t, ctx, a, apiBinding)
+	checks["actual_api_wrong_label_volume_refused_without_adoption"] = true
 	if e := w.create(ctx); e != nil {
 		// This fixture owns only generated public metadata; retain its actual
 		// shape on failure, before exact cleanup, to qualify native differences.
@@ -70,6 +90,8 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 		t.Fatal("actual direct lifecycle create", e)
 	}
 	checks["typed_image_volume_container_create_and_prestart_policy"] = true
+	apiObservations["created"] = fixtureObserveContainer(t, ctx, a, apiBinding, w.cid, "created")
+	apiObservations["volume_created"] = fixtureObserveVolume(t, ctx, a, apiBinding, podmanPresent)
 	if w.create(ctx) == nil {
 		t.Fatal("same create instance retried")
 	}
@@ -157,6 +179,57 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 	retirementFacts["action_barrier"] = false
 	retirementFacts["cleanup_authority"] = false
 	checks["actual_captured_locator_running_snapshot_and_identity_refusals"] = true
+	apiObservations["running"] = fixtureObserveContainer(t, ctx, a, apiBinding, w.cid, "running")
+	wrongImage := apiBinding
+	wrongImage.Image = "sha256:" + strings.Repeat("e", 64)
+	wrong, wrongErr := observePodmanContainer(ctx, a, wrongImage, w.cid)
+	if wrongErr == nil || wrong.presence != podmanUnknown {
+		t.Fatal("wrong independently expected image adopted")
+	}
+	apiObservations["wrong_image"] = fixtureObservationRecord(t, wrong, nil)
+	wrongTX := apiBinding
+	wrongTX.Transaction = strings.Repeat("e", 32)
+	if wrongTX.Transaction == apiBinding.Transaction {
+		wrongTX.Transaction = strings.Repeat("f", 32)
+	}
+	wrong, wrongErr = observePodmanContainer(ctx, a, wrongTX, w.cid)
+	if wrongErr == nil || wrong.presence != podmanUnknown {
+		t.Fatal("wrong expected transaction adopted")
+	}
+	apiObservations["wrong_transaction"] = fixtureObservationRecord(t, wrong, nil)
+	badBindings := map[string]bool{}
+	for _, field := range []string{"service", "boot", "root", "graph"} {
+		changed := apiBinding
+		switch field {
+		case "service":
+			changed.Service = strings.Repeat("e", 64)
+			if changed.Service == apiBinding.Service {
+				changed.Service = strings.Repeat("f", 64)
+			}
+		case "boot":
+			changed.Boot = strings.Repeat("e", 64)
+			if changed.Boot == apiBinding.Boot {
+				changed.Boot = strings.Repeat("f", 64)
+			}
+		case "root":
+			changed.ProfileRoot += "0"
+		case "graph":
+			changed.Graph += "0"
+		}
+		p, e := podmanObservationProfile(a, changed, w.cid)
+		if e != nil {
+			t.Fatal("changed-binding fixture structure", field, e)
+		}
+		trace := []map[string]any{}
+		o := boundPodmanObserver(a, changed)
+		o.read = fixtureObservationReader(t, a, &trace)
+		got, e := o.container(ctx, p)
+		if e == nil || got.presence != podmanUnknown || len(trace) != 0 {
+			t.Fatal("changed actual binding issued a resource request", field)
+		}
+		badBindings[field] = true
+	}
+	apiObservations["changed_binding_refusals_without_resource_request"] = badBindings
 	parent, e := captureVolumeParent(a.provision, w.volume)
 	if e != nil {
 		t.Fatal("parent capture", e)
@@ -249,6 +322,7 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 		t.Fatal("actual direct pause", e)
 	}
 	measure(true)
+	apiObservations["paused"] = fixtureObserveContainer(t, ctx, a, apiBinding, w.cid, "paused")
 	// Only generated fixture metadata is changed. Test a separate session so
 	// permanent refusal cannot be mistaken for restored admission authority.
 	_, fault, e := a.holdKernel(ctx, w.cid, workspace, identity, true)
@@ -328,9 +402,16 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 		t.Fatal("closed session reused")
 	}
 	custodyFacts["closed_session_refused"] = true
+	fixtureStopOwnedContainer(t, ctx, w)
+	apiObservations["administrator_stop"] = map[string]any{"scope": "fixture-only", "method": "POST", "resource": "containers/" + w.cid + "/stop?timeout=0", "acknowledged": true, "controller_data_handles_closed": true}
+	apiObservations["exited"] = fixtureObserveContainer(t, ctx, a, apiBinding, w.cid, "exited")
+	apiObservations["volume_after_stop"] = fixtureObserveVolume(t, ctx, a, apiBinding, podmanPresent)
+	apiObservations["removed_between_reads"] = fixtureDisappearanceBetweenReads(t, ctx, w, apiBinding)
+	checks["actual_api_mixed_exists_inspect_sequence_remains_unknown"] = true
 	if e := w.removeContainer(ctx); e != nil {
 		t.Fatal("container-only teardown", e)
 	}
+	apiObservations["container_removed"] = fixtureObserveContainer(t, ctx, a, apiBinding, w.cid, "absent")
 	// This follows the existing error-free, normally acknowledged teardown,
 	// with controller data handles closed. It does not qualify lost/error DELETE,
 	// late actions, durable locator publication or a recovery action barrier.
@@ -354,9 +435,12 @@ func TestPodmanAuthenticatedLifecycle(t *testing.T) {
 	}
 	custodyFacts["parent_identity_after_unmount"] = parent.identity()
 	custodyFacts["live_data_identity_changed_after_unmount"] = true
+	apiObservations["volume_after_verified_unmount"] = fixtureObserveVolume(t, ctx, a, apiBinding, podmanPresent)
 	if e := w.remove(ctx); e != nil {
 		t.Fatal("actual direct exact removal/absence", e)
 	}
+	apiObservations["volume_removed"] = fixtureObserveVolume(t, ctx, a, apiBinding, podmanAbsent)
+	checks["actual_api_created_running_paused_exited_and_absence_snapshots"] = true
 	if parent.current(a.provision, w.volume) == nil {
 		t.Fatal("removed native parent accepted")
 	}

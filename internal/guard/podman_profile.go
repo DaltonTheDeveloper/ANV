@@ -138,14 +138,20 @@ func podmanTransaction(label, token string) bool {
 }
 
 func validatePodmanInspection(raw []byte, p podmanProfile) error {
+	c := podmanOne(raw)
+	if !podmanFields(podmanObject(c["State"]), map[string]any{"Status": "created", "Running": false, "Paused": false, "Restarting": false, "Pid": json.Number("0")}) {
+		return Err
+	}
+	return validatePodmanObjectPolicy(c, p)
+}
+
+// Common immutable policy only. The original create gate and the separate
+// API-snapshot observer each retain their own explicit state requirements.
+func validatePodmanObjectPolicy(c map[string]any, p podmanProfile) error {
 	if !regexpContainerID(p.container) || !regexpContainerID(p.image) || !podmanTransaction(p.label, p.transaction) || !path.IsAbs(p.ociRuntime) || path.Clean(p.ociRuntime) != p.ociRuntime || strings.ContainsAny(p.ociRuntime, "\x00\r\n") {
 		return Err
 	}
-	c := podmanOne(raw)
 	if !podmanFields(c, map[string]any{"Id": p.container, "Image": p.image, "Pod": "", "IsInfra": false, "IsService": false, "OCIRuntime": p.ociRuntime, "EffectiveCaps": nil, "BoundingCaps": nil, "Dependencies": []any{}}) {
-		return Err
-	}
-	if !podmanFields(podmanObject(c["State"]), map[string]any{"Status": "created", "Running": false, "Paused": false, "Restarting": false, "Pid": json.Number("0")}) {
 		return Err
 	}
 	config := podmanObject(c["Config"])

@@ -102,6 +102,12 @@ def main():
                  'TestV2NativeStartFailedReturnAndRecordIdentity']:
         assert '--- PASS: '+test+' (' in native_tests, 'native locator metadata control did not execute: '+test
     print('Native locator metadata controls executed=true; captured provenance/provider order/barriers are separate')
+    for test in ['TestPodmanObservationClosedWireAndErrorSchema', 'TestPodmanObservationSequencesAndSnapshotLimits',
+                 'TestPodmanObservationStateAndStaticPolicyRefusals', 'TestPodmanObservationCreatedGateDifferential',
+                 'TestPodmanObservationRequestIdentityAndCancellation']:
+        assert '--- PASS: '+test+' (' in native_tests, 'API observation control did not execute: '+test
+    assert 'differential_created_cases=3355' in native_tests, 'pinned old/new create acceptance corpus did not execute'
+    print('Native API observation models executed=true; actual native response schemas/admission remain separate')
     command(['go', 'vet', './...'])
     with tempfile.TemporaryDirectory(prefix='anv-native-clean-builds-') as build_temp:
         for index in ['a', 'b']:

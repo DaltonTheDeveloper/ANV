@@ -1,0 +1,11 @@
+COMMAND ["/workspace/scratch/toolchain/go/bin/go", "test", "-race", "-count=1", "-v", "./internal/guard", "-run", "^TestReviewObservation"]
+=== RUN   TestReviewObservationStrictHeadersAndPostIdentity
+--- PASS: TestReviewObservationStrictHeadersAndPostIdentity (0.00s)
+=== RUN   TestReviewObservationCopiesAndLateCancellation
+--- PASS: TestReviewObservationCopiesAndLateCancellation (0.01s)
+=== RUN   TestReviewObservationContradictoryStateTuples
+--- PASS: TestReviewObservationContradictoryStateTuples (0.08s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.108s
+
+EXIT 0

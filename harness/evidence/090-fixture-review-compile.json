@@ -1,0 +1,83 @@
+{
+  "python_ast": "PASS",
+  "results": [
+    {
+      "target": "linux/amd64",
+      "argv": [
+        "/workspace/scratch/toolchain/go/bin/go",
+        "test",
+        "-c",
+        "-o",
+        "/workspace/scratch/anv-observation-fixture-review-pxgtargv/review-builds/linux-amd64.test",
+        "./internal/guard"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "target": "linux/arm64",
+      "argv": [
+        "/workspace/scratch/toolchain/go/bin/go",
+        "test",
+        "-c",
+        "-o",
+        "/workspace/scratch/anv-observation-fixture-review-pxgtargv/review-builds/linux-arm64.test",
+        "./internal/guard"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "target": "darwin/amd64",
+      "argv": [
+        "/workspace/scratch/toolchain/go/bin/go",
+        "test",
+        "-c",
+        "-o",
+        "/workspace/scratch/anv-observation-fixture-review-pxgtargv/review-builds/darwin-amd64.test",
+        "./internal/guard"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "target": "darwin/arm64",
+      "argv": [
+        "/workspace/scratch/toolchain/go/bin/go",
+        "test",
+        "-c",
+        "-o",
+        "/workspace/scratch/anv-observation-fixture-review-pxgtargv/review-builds/darwin-arm64.test",
+        "./internal/guard"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "target": "windows/amd64",
+      "argv": [
+        "/workspace/scratch/toolchain/go/bin/go",
+        "test",
+        "-c",
+        "-o",
+        "/workspace/scratch/anv-observation-fixture-review-pxgtargv/review-builds/windows-amd64.exe",
+        "./internal/guard"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "target": "windows/arm64",
+      "argv": [
+        "/workspace/scratch/toolchain/go/bin/go",
+        "test",
+        "-c",
+        "-o",
+        "/workspace/scratch/anv-observation-fixture-review-pxgtargv/review-builds/windows-arm64.exe",
+        "./internal/guard"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ]
+}
