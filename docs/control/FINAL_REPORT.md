@@ -9,6 +9,15 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
+Early provider recovery review080 is now recorded with35 exact source hashes.
+Cached4.9.3 code can remove a DB entry despite cleanup errors and uses lazy volume
+unmount; missing-container DELETE can fall back to external storage removal.
+These are next-phase contracts, not runtime findings about implemented recovery:
+never DELETE on Absent, do not retry a prior unknown DELETE from Present alone,
+and require a validated durable native process/cgroup quiescence locator beyond
+parent custody. No provider integration starts before these gates are concrete.
+Read docs/design/PODMAN_V2_PROVIDER_GATES.md and080 before editing that phase.
+
 At verified source `d7cf280`, V2 private metadata storage/model/binding passes
 all six native core suites twice. Canonical self-ID/hash-chain records, common
 V1/V2 reservation, unknown/candidate barriers, cleanup-only reopening, publication
