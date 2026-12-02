@@ -42,3 +42,7 @@ harness/evidence/105-profile-*.pprof -text
 harness/evidence/106-pr-merge-commit.txt -text whitespace=-blank-at-eol
 harness/evidence/109-*-job.log -text whitespace=-blank-at-eol,-blank-at-eof
 harness/evidence/109-initial-*.json.gz -text
+harness/evidence/111-*-actual.json.gz -text
+harness/evidence/112-native-*.json.gz -text
+harness/evidence/112-pr-merge-commit.txt -text whitespace=-blank-at-eol
+harness/evidence/111-*-job.log -text whitespace=-blank-at-eol,-blank-at-eof

@@ -9,92 +9,54 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
-Initial native source `11bbd4b` now has complete run evidence in109. All six
-native core/build targets and both assemblies pass twice; four normal backend
-bundles and Docker/source/contract/scans pass. In the new matrix, all four phase
-shards pass their eight cases. Four exec shards stop after their fourth Go test
-passes because the Python reader required the literal reason phrase
-`Switching Protocols`; actual Libpod returns `HTTP/1.1 101 UPGRADED`. The old
-reader accepted44 of48 executed rows;16 exec cancellation cases remain unrun.
-The failed driver retains its exact profile and leaves the shard unqualified.
-Twenty ZIP digests, six native build-pair binary hashes matching b60adf6, exact
-original reports/checkpoints and failure logs are preserved. Initial proof109
-is a partial attempt and cannot qualify the full matrix.
+At verified component source `eacea81`, the scoped local publication matrix
+passes on actual rootful Linux AMD64 and ARM64 twice. Each architecture executes
+all eight exec/pause/unpause publication events with both a synthetic storage
+error after real directory sync and operation-child cancellation: 16 cases per
+architecture in each CI event, 64 cases across the eight push/PR shards. Cases take 21.19–46.09
+seconds under unchanged 180-second fixture/210-second process limits. The existing
+backend workflow stays at 15 minutes; only the new aggregate matrix has 60 minutes.
 
-The reviewed parser fix accepts a bounded visible reason phrase while retaining
-exact HTTP/1.1 status101, all forbidden/required headers, frame/output/byte/EOF
-checks and all authority limits. Independent review110 replays all48 observed
-rows and68 boundary expectations; all18 local Python groups pass. Its AST is
-unchanged except for that one reason check. No production Go, daemon policy or
-per-case/normal-workflow limit changed. A fresh source-matched full native rerun
-is required, especially the16 previously unrun exec cancellation cases.
+These cases verify permanent failed-producer refusal, original capability
+closure, healthy outer-context probes, withheld result/export, no subsequent
+traced producer IO, original same-connection exec receipts, full nonempty finite
+stdout/stderr with genuine EOF and attempted/returned write accounting. A
+separate fixture administrator tears down only from original known receipts and
+verified never-started/terminal execution. The failed producer's execBlocked
+flag is never cleared. This does not qualify a daemon-action barrier or recovery.
 
-The next test-only phase implements all eight local publication events in both
-storage-error and operation-child cancellation modes: 16 separate fresh native
-fixtures per architecture. It adds original same-connection execution receipts,
-whole finite stdout/stderr with real wire EOF, attempted/returned write counts,
-healthy outer-context refusal probes and separate known-receipt administrator
-teardown. Early reviews107 and bounded Go/backend reviews108 preserve the plan and fixed
-image-command, canonical-record/type and stream-header findings. Portable parser/race/vet/build checks pass. Production Go
-is byte-identical to the component below. The first matrix attempt is partial as described above; full scoped matrix
-qualification requires the corrected rerun.
+All six actual native core/build targets and both assemblies pass twice, including
+the three new portable observer groups. Four normal native backend bundles,
+Docker isolation, source/contract checks and pinned Linux/macOS vulnerability
+checks pass twice. The two full-product checks fail for 80 unfinished requirements.
+Twenty downloaded ZIP digests, internal checksums, exact Git archives, six native
+clean-build pairs and cross-run binary equality verify in 112. All six binaries also
+match the earlier b60adf6 runtime bytes; production Go is unchanged by this phase.
+Artifacts are development candidates pinned to eacea81. This docs/evidence
+checkpoint has a different full archive; 159 selected operative files remain
+identical to the tested source. No official packages or release are published.
 
-The dedicated aggregate workflow has exec/phase shards on Linux AMD64 and ARM64.
-Each case keeps the existing180-second context/210-second process cap; the new
-aggregate job budgets60 minutes. Its checkpoints are always incomplete progress,
-never qualification or cleanup authority. Missing/partial receipts, unrun cases,
-failed validation or checkpoint failure retain the exact dedicated profile.
-The existing backend workflow and its15-minute limit remain unchanged. Read
-`docs/design/PODMAN_PUBLICATION_MATRIX.md` for exact scope and runnable commands.
+Early plan 107 and bounded implementation 108 reviews preserve exact sources and
+fixed command/canonical/type/header findings. Initial 11bbd4b passed all phase
+shards but stopped all exec shards at a cosmetic reason-phrase reader mismatch:
+Libpod emits 101 UPGRADED, while the new reader required Switching Protocols.
+Evidence 109 preserves 48 executed/44 accepted/16 unrun and exact retained-profile
+failure checkpoints, plus runnable offline refusal replay. Review 110 confirms
+the fix changes only that cosmetic check. The corrected native 64-case run is fresh;
+posthoc reading did not substitute for unrun cases. Read 111-hosted-runs.json,
+111-native-publication-summary.md and 112-verification.md.
 
-At verified component source `b60adf6`, fresh tool hashing and the internal basic
-forward protocol pass all six native core/build suites twice. Actual rootful
-Linux AMD64 and ARM64 fixtures also pass twice: four protected tools match the
-original full-byte fingerprints, streamed hashes and native identities; original
-seccomp bytes match their copy; and changed expected hashes refuse. The prior
-18 checks, 17 API phases and 14 commands pass, along with the basic loop's
-24 records, 11 POSTs, three commands and two scoped refusal cases. Basic runs
-take about 103 seconds on AMD64 and 92–94 seconds on ARM64 under the unchanged
-180-second context and 210-second process limits.
-
-Revalidation now uses a fixed 64 KiB buffer instead of retaining whole tool
-binaries. It still freshly hashes every tool at every existing check, with the
-same trusted open, permissions, identity and byte bounds. Provisioning retains
-original bytes. There is no cache or timeout increase. Early review 103 and
-bounded implementation/fixture reviews 104 preserve exact sources, independent
-error/EOF/growth/hash controls and the fixed evidence-schema gap. Earlier
-ownership and Windows test findings/fixes remain in 099–102.
-
-Docker/source/contract and pinned Linux/macOS vulnerability checks pass twice.
-All 12 downloaded ZIP digests, internal checksums, exact Git source archives,
-six native clean-build/cross-run binary pairs and additional local Linux builds
-verify in 106. Standalone offline replay is provided. Artifacts are development
-candidates pinned to `b60adf6`. Historical checkpoint106 preserved the tested
-operative files. The current test/harness/workflow delta changes that source
-set and requires separate native qualification; production Go stays unchanged.
-No official package or release is published. Read105-tool-stream-hosted.json and
-106-verification.md for the historical component proof.
-
-These results qualify basic order and two local faults. Full publication,
-custody, cancellation, crash, lost-reply and late-action coverage remains open.
-Provider cleanup/recovery/completion, public Podman Work, project/auth intake and
-online admission remain disabled. Next finish those actual forward failures and
-native quiescence/action barriers before common Work and exact recovery. Never
-DELETE on API Absent or retry a prior unknown DELETE from Present alone; read
-080 and docs/design/PODMAN_PROVIDER_PROTOCOL.md first.
-
-All 80 full-product cells remain pending; the goal is ACTIVE and release BLOCKED.
+The goal remains ACTIVE and release BLOCKED; all 80 full-product cells stay
+pending. Next qualify remaining actual custody/context/crash/lost-reply/late-action
+failures and native quiescence/action barriers before exact provider cleanup,
+recovery and common Work. Never DELETE on API Absent or retry a prior unknown
+DELETE from Present alone; read 080 and docs/design/PODMAN_PROVIDER_PROTOCOL.md.
+Public Podman Work, project/auth intake and online admission remain disabled.
 Native/VM/WSL2 backends, portable trusted-app injection, PTY/full reviewed text,
-dependencies/network, limited real online agents, packages and final review
-remain mandatory. The owner deferred runner/account decisions until needed;
+dependencies/network, limited real Codex/Claude/generic agents, packages and final
+review remain mandatory. The owner deferred runner/account decisions until needed;
 continue independent work without requesting credentials. Keep this branch and
-draft PR #2. No merge, publication or force push is authorized.
-
-Earlier failed and partial runs remain preserved in 097–102. CPU profiles
-identified whole-file allocation overhead; the stream change retains fresh SHA
-and every validation point. A visible ACK never overrides a failed postcheck or
-deadline. Unknown or unvalidated producers retain their exact profile, block
-further IO/results/export and never adopt resources by name.
+draft PR #2; no merge, publication or force push is authorized.
 
 ## Earlier component checkpoints (historical)
 

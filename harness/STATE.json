@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "publication_matrix_partial_native_reason_fix_awaiting_rerun",
+  "status": "scoped_native_publication_matrix_qualified_full_faults_pending",
   "completed": [
     "foundation",
     "strict parser",
@@ -58,9 +58,10 @@
     "153258c: reviewed read-only native retirement snapshots qualify actual Linux amd64+arm64 twice; six-native/source/Docker regressions and12ZIP/native byte/offline proof083-084 pass; no barrier/provider recovery/public Work admission",
     "35e5c90: reviewed native-start locator metadata passes six native suites twice/all8death stages; actual Linux amd64+arm64 original capture storage/reopen twice and prior15checks/14commands; Docker/source/assembly and12ZIP/native byte/offline proof087-088 pass. No provider order/barrier/recovery/Work admission.",
     "5a7e45e: reviewed internal exact API observations pass6native suites twice/5groups/3355created paritycases each; actual rootful Linux amd64+arm64 twice/18checks/17APIphases plus prior14commands; Docker/source/assembly and12ZIP/native bytes/offline replay091-092 pass. Empty-trace evidence gap fixed/reproduced090. No provider order/native generation/custody/barrier/recovery/Work;all80full gates pending.",
-    "b60adf6: scoped fresh tool streaming/core metadata and basic forward order pass6native suites twice and actual Linux amd64+arm64 twice/all4tool parity/18checks/17APIphases/14oldcommands/24record11POST3command basic and2scopedfaults. Docker/source/scans/assemblies pass twice;12ZIP/nativebytes/offlineproof105-106. No fullfault/barrier/recovery/public Work or fullproduct admission."
+    "b60adf6: scoped fresh tool streaming/core metadata and basic forward order pass6native suites twice and actual Linux amd64+arm64 twice/all4tool parity/18checks/17APIphases/14oldcommands/24record11POST3command basic and2scopedfaults. Docker/source/scans/assemblies pass twice;12ZIP/nativebytes/offlineproof105-106. No fullfault/barrier/recovery/public Work or fullproduct admission.",
+    "eacea81: 16 scoped local publication cases on actual rootful Linux amd64 and arm64 twice, 64 cases across 8 shards. Original receipts, full finite IO/EOF, wire attempts, original closure, live outer probes and separate known-receipt fixture administration pass. Six native core/build suites and both assemblies pass twice, along with four baseline bundles, Docker, source, contract and scans. Twenty ZIPs, exact Git archives, native build pairs, cross-run bytes and offline proof 111\u2013112 pass. Runtime Go and all six binaries equal b60adf6. Full faults, barriers, recovery, public Work and full-product admission remain unsupported."
   ],
-  "next": "Run corrected source-matched full64case publication matrix and unchanged six-native/Docker/source/backend checks; preserve initial11bbd4b partial109. Then remaining custody/context/crash/lostreply/lateexec and no-further-action/native quiescence before exact cleanup/recovery/common Work. All80 full VM/WSL2/PTY/text/network/online/package gates remain mandatory.",
+  "next": "Qualify remaining actual forward custody/context/crash/lostreply/late-action failures and no-further-action/native quiescence before exact cleanup/recovery/common Work. Preserve verified16localpublicationcases and full request/result boundaries. Never DELETE on API Absent or retry priorunknownDELETE from Present. Continue all80 mandatory native/VM/WSL2/trusted-app/PTY/text/dependencies/network/online/packages gates.",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
@@ -69,19 +70,19 @@
   "current_branch": "feat/anv-v0.1-verification",
   "current_pr": 2,
   "baseline_pr_merged": 1,
-  "last_verified_commit": "b60adf64f445e7c31ddbd585bbd05c8467049d8a",
+  "last_verified_commit": "eacea810daa22279080272da972ed2e8a15bf15e",
   "review_target_commit": "f4542198e886093b43ce01d9cf1a335d07621648",
   "review_target_application_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
   "handoff_document": "HANDOFF.md",
   "independent_review_complete": true,
   "review_report": "harness/evidence/013-independent-review.md",
-  "artifact_evidence": "harness/evidence/106-tool-stream-artifacts.json",
+  "artifact_evidence": "harness/evidence/112-publication-artifacts.json",
   "local_runtime_limits": [
     "Rootless Docker freezer unavailable: cgroup.freeze missing; no unsafe fallback"
   ],
   "workspace_acceptance_evidence": "harness/evidence/016-workspace-acceptance.md",
   "completion_contract": "harness/COMPLETION_CONTRACT.json",
-  "native_core_evidence": "harness/evidence/105-tool-stream-hosted.json",
+  "native_core_evidence": "harness/evidence/111-hosted-runs.json",
   "early_review": "harness/evidence/018-early-cross-platform-review.md",
   "early_review_verification": "harness/evidence/018-review-verification-f07c8ba.md",
   "goal_status": "active",
@@ -89,7 +90,7 @@
   "migration_evidence": "harness/evidence/025-migration-acceptance.md",
   "migration_independent_review_complete": true,
   "migration_independent_review_scope": "Ordinary Linux correctness/data retention and owner key-projection reviews026-027 at recorded hashes; final product/native/VM/online review pending",
-  "resolved_artifact_download": "Connected GitHub+Sediment;12b60adf6ZIPs/exact sources/native bytes/replay verified106",
+  "resolved_artifact_download": "Connected GitHub+Sediment;20eacea81 ZIPs/exact Git archives/native build pairs/cross-run bytes and replay112; initial20ZIP partial109 retained",
   "controlled_service_review": "harness/evidence/044-controlled-service-implementation-review.md",
   "authenticated_api_review": "harness/evidence/049-independent-authenticated-api-review.md",
   "host_kernel_review": "harness/evidence/053-independent-native-kernel-review.md",
@@ -170,8 +171,8 @@
   "podman_live_publication_basic_native_scope": "b60adf6 actual native rootful Linux amd64+arm64 twice:24record/11POST/3terminalcommands and2scoped sync/phase refusals under unchanged180/210. Sixnative core/new4publicationgroups twice and12ZIP/nativebytes/replay106. Fullfault/crash/lostreply/lateaction/barrier/recovery/Work pending; broad publication/provider verification stays false.",
   "podman_live_publication_basic_native_evidence": "harness/evidence/105-tool-stream-hosted.json",
   "podman_publication_matrix_implemented": true,
-  "podman_publication_matrix_native_verified": false,
-  "podman_publication_matrix_scope": "Initial11bbd4b native attempt109: four phase shards pass32cases; four exec shards GoPASS16commands but old Python reader refuses4UPGRADED reason phrases, so44accepted/48executed/16unrun. Exact profile retention/no partial qualification. Reviewed cosmetic reason fix110 passes48posthoc rows/68boundaries/18local groups; fresh full source-matched64case rerun pending. Runtime Go unchangedb60adf6. No fullfault/crash/lostreply/barrier/recovery/public Work or fullproduct admission.",
+  "podman_publication_matrix_native_verified": true,
+  "podman_publication_matrix_scope": "eacea81: 16 scoped local publication cases on actual rootful Linux amd64 and arm64 twice, 64 cases across 8 shards. Original receipts, full finite IO/EOF, wire attempts, original closure, live outer probes and separate known-receipt fixture administration pass. Six native core/build suites and both assemblies pass twice, along with four baseline bundles, Docker, source, contract and scans. Twenty ZIPs, exact Git archives, native build pairs, cross-run bytes and offline proof 111\u2013112 pass. Runtime Go and all six binaries equal b60adf6. Full faults, barriers, recovery, public Work and full-product admission remain unsupported.",
   "podman_publication_matrix_design": "docs/design/PODMAN_PUBLICATION_MATRIX.md",
   "podman_publication_matrix_early_reviews": [
     "harness/evidence/107-security-publication-matrix-design.md",
@@ -180,5 +181,6 @@
   "podman_publication_matrix_review": "harness/evidence/108-security-publication-matrix-review.md",
   "podman_publication_matrix_backend_review": "harness/evidence/108-backend-publication-matrix-review.md",
   "podman_publication_matrix_initial_native_evidence": "harness/evidence/109-initial-native-results.json",
-  "podman_publication_matrix_reason_fix_review": "harness/evidence/110-backend-reason-review.md"
+  "podman_publication_matrix_reason_fix_review": "harness/evidence/110-backend-reason-review.md",
+  "podman_publication_matrix_native_evidence": "harness/evidence/111-hosted-runs.json"
 }
