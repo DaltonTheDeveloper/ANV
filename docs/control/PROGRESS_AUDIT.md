@@ -1,10 +1,15 @@
 # Progress and review brief
 
-Updated 2026-12-02, 18:09 UTC. Prepared for an independent ChatGPT/Codex review.
+Updated 2026-12-02, 19:15 UTC. Prepared for an independent ChatGPT/Codex review.
 
 Subsequent implementation update: manual change-plan and separate-copy export
 commands now exist, with local race/Git/native-CLI checks and bounded independent
-review120. Native/current-source Docker qualification is pending. Read the
+review120. Current source `7deb5f0` then failed the new CLI key fixture on all six
+native targets; no candidate assembly was produced. Separate Docker isolation,
+both PTY/backend jobs and all four publication shards passed. Local umask022
+reproduces the fixture failure; the correction uses public `vault-init` and
+passes local race/vet/build. Fresh native qualification remains pending; read
+[the diagnosis, commands and CI links](../../harness/evidence/121-fixture-repair.md), the
 [current handoff](../../HANDOFF.md) and [120 results](../../harness/evidence/120-local-verification.md).
 The timestamped counts/status below describe the earlier checkpoint and are
 preserved as history. Sandbox create/delete is still disabled.
@@ -32,7 +37,7 @@ All 80 full-product cells remain pending because each cell aggregates requiremen
 beyond these component results. This is not a claim that no code works, or that
 the full product is nearly complete.
 
-## Current CI, without inflating the claim
+## Historical CI, without inflating the claim
 
 At `8d9f6d7`, all six native jobs/assembly, both unit/source-scan jobs, full Docker
 isolation, two backend jobs and four publication shards passed. Full-product
@@ -109,9 +114,10 @@ Concrete improvements to apply:
 
 ## Next implementation and review targets
 
-1. Implement portable owner-digest-bound change plans and Git-compatible
-   create/edit/delete patch rules, including empty files and all-authorized
-   deletion. Existing V1/V2 commands keep their current strict behavior.
+1. Finish native qualification of the implemented owner-digest-bound manual
+   change-plan/export workflow, including the hosted fixture correction121.
+   Existing V1/V2 commands keep their current strict behavior. Local-only results
+   do not replace candidate command execution on all six actual native targets.
 2. Specify/review/qualify the bounded read-only Docker path-status adapter, then
    integrate complete frozen export and CLI workflow. No new mode admission until
    candidate/ancestor types and proven absence are independent of TAR omission.

@@ -9,6 +9,14 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
+CI repair checkpoint: `7deb5f0` failed the new CLI unlock-key test fixture on all
+six native targets before candidate builds. Docker isolation, both PTY/backend
+jobs and all four publication shards passed. The fixture now initializes its
+own key directory through public `vault-init`, preserving the key rejection
+control and production privacy policy. Local umask022 reproduction and corrected
+race/vet/build are recorded in [121](harness/evidence/121-fixture-repair.md).
+Fresh six-native acceptance/assembly remains required; do not mark it verified.
+
 The current product increment implements manual reviewed create/edit/delete.
 New `change-plan` / `export-changes` and signed `project-` forms render Git patches
 from a separate quiescent owner copy, including nested/empty files and authorized

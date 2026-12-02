@@ -3,6 +3,13 @@
 For an independent review of the results, mistakes, unfinished work and ways to
 speed up execution, start with [the progress audit](docs/control/PROGRESS_AUDIT.md).
 
+Latest CI correction: `7deb5f0` failed the new CLI key fixture on all six native
+targets, before candidate builds; separate Docker isolation, both PTY/backend
+jobs and all four publication shards passed. The fixture now uses public
+`vault-init` before `keygen`. The failure reproduces locally under umask022;
+the corrected local race/vet/build passes. Fresh native qualification is still
+required. See [121 diagnosis and reproduction](harness/evidence/121-fixture-repair.md).
+
 The current product increment implements manual reviewed create/edit/delete.
 New `change-plan` / `export-changes` and signed `project-` forms render Git patches
 from a separate quiescent owner copy, including nested/empty files and authorized

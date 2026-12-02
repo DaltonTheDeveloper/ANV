@@ -9,6 +9,13 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
+CI repair checkpoint: `7deb5f0` failed the new CLI unlock-key fixture on all six
+native targets before candidate builds. Docker isolation, both PTY/backend jobs
+and four publication shards passed. The fixture now uses public private-directory
+initialization; local umask022 reproduction and corrected race/vet/build are in
+[121](../../harness/evidence/121-fixture-repair.md). Production privacy policy is
+unchanged. Fresh native qualification remains required; the release is BLOCKED.
+
 The current product increment implements manual reviewed create/edit/delete.
 New `change-plan` / `export-changes` and signed `project-` forms render Git patches
 from a separate quiescent owner copy, including nested/empty files and authorized

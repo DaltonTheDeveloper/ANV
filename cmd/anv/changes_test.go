@@ -144,9 +144,16 @@ func TestReviewedChangesCLIManualAndProjection(t *testing.T) {
 			if _, e := os.Stat(badOutput); !os.IsNotExist(e) {
 				t.Fatal("invalid plan produced patch")
 			}
-			key := filepath.Join(base, "unlock.key")
-			if run(context.Background(), []string{"keygen", key}, nil, &bytes.Buffer{}) != nil {
-				t.Fatal("valid native key fixture")
+			// Generic test temp directories have platform/default-umask
+			// permissions, not the owner's private-storage contract. Use the
+			// same native initialization required by the public keygen flow.
+			keyDir := filepath.Join(base, "keys")
+			if e := run(context.Background(), []string{"vault-init", keyDir}, nil, &bytes.Buffer{}); e != nil {
+				t.Fatal("initialize native private key fixture:", e)
+			}
+			key := filepath.Join(keyDir, "unlock.key")
+			if e := run(context.Background(), []string{"keygen", key}, nil, &bytes.Buffer{}); e != nil {
+				t.Fatal("generate native key fixture:", e)
 			}
 			bad = append([]string{}, exportArgs...)
 			bad[len(bad)-1] = badOutput
