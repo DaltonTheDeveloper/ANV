@@ -63,6 +63,10 @@ def main():
                  'TestRuntimeStateCLIInitializationAndScope']:
         assert '--- PASS: '+test+' (' in native_tests, 'native journal control did not execute: '+test
     print('Native private journal and process-death lease controls executed=true')
+    for test in ['TestPodmanOperationRoutesAndWire', 'TestPodmanOperationBoundsStatusesAndIdentity',
+                 'TestPodmanDelayedCreateRemainsUnresolved', 'TestPodmanImageAndWorkspaceProfileVariants']:
+        assert '--- PASS: '+test+' (' in native_tests, 'native operation protocol control did not execute: '+test
+    print('Native resource-operation protocol controls executed=true; actual privileged lifecycle is separate')
     command(['go', 'vet', './...'])
     with tempfile.TemporaryDirectory(prefix='anv-native-clean-builds-') as build_temp:
         for index in ['a', 'b']:

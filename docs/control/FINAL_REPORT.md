@@ -12,6 +12,16 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
 incomplete until their complete native/backend/online requirements pass.
 
+The next internal source-free Libpod lifecycle is implemented with fixed typed
+image/volume/container operations, exact per-request authentication and ownership,
+create-only resources, bounded receipts/statuses and unresolved-create barriers.
+Local protocol/cancellation/image/profile and race/vet/build checks pass. Early
+independent review057 shaped these rules; bounded implementation review059
+verified the narrow deletion-query correction and candidate-without-authority
+contract. Actual native Linux lifecycle controls are pending. No public Podman Work/Trusted/recovery
+selector or project/auth intake is enabled. Current verified proof below remains
+source2d69d6d; this new implementation is not yet native-qualified.
+
 At verified application source `2d69d6d`, internal host-kernel capability measurement
 passes actual rootful Linux amd64+arm64 controls twice. Four running/frozen
 snapshots each pass eight checks while retaining the same PID/birth/cgroup;

@@ -1,0 +1,393 @@
+package guard
+
+// Closed, source-free lifecycle primitives for the controlled native service.
+// These are not a runtimeClient, public endpoint, or workspace admission. An
+// unacknowledged create must remain unresolved; absence cannot settle a request
+// that the server may still commit after the client deadline.
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"io"
+	"net"
+	"net/http"
+	"path"
+	"reflect"
+	"strings"
+	"time"
+)
+
+var errPodmanMutationUnknown = errors.New("guard refused: controlled Podman mutation outcome unresolved")
+
+type podmanOp uint8
+
+const (
+	podmanImageRead podmanOp = iota
+	podmanVolumeExists
+	podmanContainerExists
+	podmanVolumeCreate
+	podmanContainerCreate
+	podmanContainerStart
+	podmanContainerPause
+	podmanContainerUnpause
+	podmanContainerRemove
+	podmanVolumeRemove
+)
+
+func podmanEndpoint(op podmanOp, target string) (method, resource string, status int, mutation bool) {
+	switch op {
+	case podmanImageRead:
+		if regexpContainerID(target) {
+			return "GET", "images/" + target + "/json", 200, false
+		}
+	case podmanVolumeExists:
+		if kernelVolumeName(target) {
+			return "GET", "volumes/" + target + "/exists", 204, false
+		}
+	case podmanContainerExists:
+		if regexpContainerID(target) || strings.HasPrefix(target, "anv-") && podmanTransaction("org.anv.run", strings.TrimPrefix(target, "anv-")) {
+			return "GET", "containers/" + target + "/exists", 204, false
+		}
+	case podmanVolumeCreate:
+		if target == "" {
+			return "POST", "volumes/create", 201, true
+		}
+	case podmanContainerCreate:
+		if target == "" {
+			return "POST", "containers/create", 201, true
+		}
+	case podmanContainerStart, podmanContainerPause, podmanContainerUnpause:
+		if regexpContainerID(target) {
+			action := map[podmanOp]string{podmanContainerStart: "start", podmanContainerPause: "pause", podmanContainerUnpause: "unpause"}[op]
+			return "POST", "containers/" + target + "/" + action, 204, true
+		}
+	case podmanContainerRemove:
+		if regexpContainerID(target) {
+			return "DELETE", "containers/" + target + "?depend=false&force=true&ignore=false&volumes=false", 200, true
+		}
+	case podmanVolumeRemove:
+		if kernelVolumeName(target) {
+			return "DELETE", "volumes/" + target + "?force=false", 204, true
+		}
+	}
+	return "", "", 0, false
+}
+
+// Every operation opens a fresh authenticated actual request connection. There
+// are no redirects, proxy, TCP fallback, automatic operation retries or request
+// idempotency headers. A transport/status/body/postidentity failure after a
+// mutation starts is explicitly ambiguous, never a successful rollback.
+func podmanExchange(ctx context.Context, op podmanOp, target string, body []byte, dial func(context.Context, string, string) (net.Conn, error), current func(context.Context) error) (int, []byte, error) {
+	method, resource, want, mutation := podmanEndpoint(op, target)
+	if method == "" || len(body) > 16384 || current(ctx) != nil || ctx.Err() != nil {
+		return 0, nil, Err
+	}
+	if op == podmanVolumeCreate || op == podmanContainerCreate {
+		v, e := podmanJSON(body)
+		if e != nil || podmanObject(v) == nil {
+			return 0, nil, Err
+		}
+	} else if len(body) != 0 {
+		return 0, nil, Err
+	}
+	child, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+	transport := &http.Transport{DialContext: dial, Proxy: nil, DisableKeepAlives: true, DisableCompression: true, MaxResponseHeaderBytes: 16384, ResponseHeaderTimeout: 3 * time.Second}
+	defer transport.CloseIdleConnections()
+	client := &http.Client{Transport: transport, CheckRedirect: func(*http.Request, []*http.Request) error { return Err }}
+	req, e := http.NewRequestWithContext(child, method, "http://anv.invalid/v4.9.3/libpod/"+resource, bytes.NewReader(body))
+	if e != nil {
+		return 0, nil, Err
+	}
+	if len(body) != 0 {
+		req.Header.Set("Content-Type", "application/json")
+	}
+	failure := Err
+	if mutation {
+		failure = errPodmanMutationUnknown
+	}
+	response, e := client.Do(req)
+	if e != nil {
+		return 0, nil, failure
+	}
+	defer response.Body.Close()
+	b, e := io.ReadAll(io.LimitReader(response.Body, 65537))
+	if len(b) > 65536 {
+		return response.StatusCode, nil, failure
+	}
+	if e != nil || response.Header.Get("Content-Encoding") != "" || current(child) != nil {
+		// A bounded candidate receipt can aid exact reconciliation, but the
+		// error remains mandatory and the bytes grant no execution authority.
+		return response.StatusCode, b, failure
+	}
+	if response.StatusCode == 404 && (op == podmanVolumeExists || op == podmanContainerExists) {
+		v, e := podmanJSON(b)
+		if e != nil || !podmanFields(podmanObject(v), map[string]any{"response": json.Number("404")}) {
+			return 0, nil, Err
+		}
+		return 404, nil, nil
+	}
+	if response.StatusCode != want {
+		return response.StatusCode, b, failure
+	}
+	if want == 204 {
+		if len(b) != 0 {
+			return 0, nil, failure
+		}
+	} else if _, e := podmanJSON(b); e != nil {
+		return response.StatusCode, b, failure
+	}
+	return want, b, nil
+}
+
+func (a *podmanAPI) operation(ctx context.Context, op podmanOp, target string, input any) (int, []byte, error) {
+	var body []byte
+	if input != nil {
+		var e error
+		body, e = json.Marshal(input)
+		if e != nil {
+			return 0, nil, Err
+		}
+	}
+	return podmanExchange(ctx, op, target, body, a.dial, a.current)
+}
+
+func validatePodmanImage(raw []byte, id, arch string) error {
+	v, e := podmanJSON(raw)
+	i := podmanObject(v)
+	if e != nil || !regexpContainerID(id) || (arch != "amd64" && arch != "arm64") || !podmanFields(i, map[string]any{"Id": id, "Os": "linux", "Architecture": arch}) {
+		return Err
+	}
+	c := podmanObject(i["Config"])
+	if !podmanStrings(c["Env"], []string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"}) {
+		return Err
+	}
+	if v, exists := c["Volumes"]; exists && v != nil && !reflect.DeepEqual(v, map[string]any{}) {
+		return Err
+	}
+	if v, exists := c["OnBuild"]; exists && v != nil && !reflect.DeepEqual(v, []any{}) {
+		return Err
+	}
+	if v, exists := c["Healthcheck"]; exists && v != nil {
+		return Err
+	}
+	return nil
+}
+
+type podmanVolumeSpec struct {
+	Name, Driver   string
+	Labels         map[string]string
+	Options        map[string]string
+	IgnoreIfExists bool
+}
+type podmanNamespace struct {
+	Mode  string `json:"nsmode"`
+	Value string `json:"value"`
+}
+type podmanNamedVolume struct {
+	Name, Dest  string
+	Options     []string
+	IsAnonymous bool
+	SubPath     string
+}
+type podmanContainerSpec struct {
+	Name            string              `json:"name"`
+	Image           string              `json:"image"`
+	Entrypoint      []string            `json:"entrypoint"`
+	Command         []string            `json:"command"`
+	EnvHost         bool                `json:"env_host"`
+	HTTPProxy       bool                `json:"httpproxy"`
+	UnsetEnvAll     bool                `json:"unsetenvall"`
+	Env             map[string]string   `json:"env"`
+	Labels          map[string]string   `json:"labels"`
+	User            string              `json:"user"`
+	CapDrop         []string            `json:"cap_drop"`
+	NoNewPrivileges bool                `json:"no_new_privileges"`
+	Privileged      bool                `json:"privileged"`
+	ReadOnly        bool                `json:"read_only_filesystem"`
+	ReadWriteTmpfs  bool                `json:"read_write_tmpfs"`
+	PID             podmanNamespace     `json:"pidns"`
+	UTS             podmanNamespace     `json:"utsns"`
+	IPC             podmanNamespace     `json:"ipcns"`
+	Cgroup          podmanNamespace     `json:"cgroupns"`
+	UserNS          podmanNamespace     `json:"userns"`
+	Network         podmanNamespace     `json:"netns"`
+	Resources       any                 `json:"resource_limits"`
+	WorkDir         string              `json:"work_dir"`
+	Hostname        string              `json:"hostname"`
+	Log             any                 `json:"log_configuration"`
+	Runtime         string              `json:"oci_runtime"`
+	Systemd         string              `json:"systemd"`
+	Notify          string              `json:"sdnotifyMode"`
+	Health          any                 `json:"healthconfig"`
+	Volumes         []podmanNamedVolume `json:"volumes"`
+}
+
+// Only the fixed source-free sleeping workspace is created here. Coding exec,
+// archive streams, private journal and production selectors are still pending.
+type podmanLifecycle struct {
+	api                                               *podmanAPI
+	image, transaction, name, volume, mountpoint, cid string
+	volumeAttempted, containerAttempted               bool
+	volumeAcknowledged, containerAcknowledged         bool
+	candidateCID                                      string // untrusted receipt; never action authority
+}
+
+func podmanCandidateCID(b []byte) string {
+	v, e := podmanJSON(b)
+	id, ok := podmanObject(v)["Id"].(string)
+	if e == nil && ok && regexpContainerID(id) {
+		return id
+	}
+	return ""
+}
+
+func newPodmanLifecycle(a *podmanAPI, id, transaction string) (*podmanLifecycle, error) {
+	if a == nil || a.provision == nil || !imageID.MatchString(id) || !podmanTransaction("org.anv.run", transaction) {
+		return nil, Err
+	}
+	return &podmanLifecycle{api: a, image: strings.TrimPrefix(id, "sha256:"), transaction: transaction, name: "anv-" + transaction, volume: "anv-work-" + transaction, mountpoint: path.Join(a.provision.path, "graph/volumes", "anv-work-"+transaction, "_data")}, nil
+}
+func (w *podmanLifecycle) spec() podmanContainerSpec {
+	private := podmanNamespace{Mode: "private"}
+	return podmanContainerSpec{Name: w.name, Image: w.image, Entrypoint: []string{"/bin/sleep"}, Command: []string{"3600"}, UnsetEnvAll: true,
+		Env: map[string]string{"PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/work/.anv-home", "TMPDIR": "/work/.anv-tmp", "HOSTNAME": "anv"}, Labels: map[string]string{"org.anv.run": w.transaction}, User: "65534:65534", CapDrop: []string{"ALL"}, NoNewPrivileges: true, ReadOnly: true,
+		PID: private, UTS: private, IPC: podmanNamespace{Mode: "none"}, Cgroup: private, UserNS: podmanNamespace{Mode: "host"}, Network: podmanNamespace{Mode: "none"},
+		Resources: map[string]any{"memory": map[string]int64{"limit": 268435456}, "cpu": map[string]uint64{"period": 100000, "quota": 100000}, "pids": map[string]int64{"limit": 64}}, WorkDir: "/work", Hostname: "anv", Log: map[string]string{"driver": "none"}, Runtime: w.api.provision.profile.Tools["runtime"].Path, Systemd: "false", Notify: "ignore", Health: map[string]any{"Test": []string{"NONE"}}, Volumes: []podmanNamedVolume{{Name: w.volume, Dest: "/work", Options: []string{"rw", "nocopy", "rprivate", "nosuid", "nodev"}}}}
+}
+func (w *podmanLifecycle) profile() podmanProfile {
+	return podmanProfile{container: w.cid, image: w.image, transaction: w.transaction, label: "org.anv.run", ociRuntime: w.api.provision.profile.Tools["runtime"].Path, volume: w.volume, mountpoint: w.mountpoint, workspace: true}
+}
+func (w *podmanLifecycle) checkVolume(ctx context.Context) error {
+	b, e := w.api.readVolume(ctx, w.volume)
+	if e != nil || validatePodmanVolume(append(append([]byte{'['}, b...), ']'), w.volume, "org.anv.run", w.transaction, w.mountpoint) != nil {
+		return Err
+	}
+	return nil
+}
+func (w *podmanLifecycle) create(ctx context.Context) error {
+	if w.volumeAttempted || w.containerAttempted {
+		return Err
+	}
+	version, ve := w.api.readService(ctx, "version")
+	info, ie := w.api.readService(ctx, "info")
+	if ve != nil || ie != nil || podmanAPIReadiness(version, info, w.api.provision) != nil {
+		return workRefused("controlled Podman operation readiness")
+	}
+	_, b, e := w.api.operation(ctx, podmanImageRead, w.image, nil)
+	if e != nil || validatePodmanImage(b, w.image, w.api.provision.profile.Arch) != nil {
+		return workRefused("controlled Podman image policy")
+	}
+	for _, p := range []struct {
+		op     podmanOp
+		target string
+	}{{podmanVolumeExists, w.volume}, {podmanContainerExists, w.name}} {
+		status, _, e := w.api.operation(ctx, p.op, p.target, nil)
+		if e != nil || status != 404 {
+			return workRefused("controlled Podman create-only resource")
+		}
+	}
+	w.volumeAttempted = true
+	_, b, e = w.api.operation(ctx, podmanVolumeCreate, "", podmanVolumeSpec{Name: w.volume, Driver: "local", Labels: map[string]string{"org.anv.run": w.transaction}, Options: map[string]string{"type": "tmpfs", "device": "tmpfs", "o": workTmpfs}})
+	if e != nil || validatePodmanVolume(append(append([]byte{'['}, b...), ']'), w.volume, "org.anv.run", w.transaction, w.mountpoint) != nil {
+		return errPodmanMutationUnknown
+	}
+	w.volumeAcknowledged = true
+	if w.checkVolume(ctx) != nil {
+		return Err
+	}
+	w.containerAttempted = true
+	_, b, e = w.api.operation(ctx, podmanContainerCreate, "", w.spec())
+	w.candidateCID = podmanCandidateCID(b)
+	if e != nil {
+		return errPodmanMutationUnknown
+	}
+	v, e := podmanJSON(b)
+	m := podmanObject(v)
+	cid, ok := m["Id"].(string)
+	if e != nil || !ok || !regexpContainerID(cid) {
+		return errPodmanMutationUnknown
+	}
+	// A validated receipt is retained even if policy later refuses, but is never
+	// authority by itself: every subsequent action inspects exact ownership.
+	w.cid = cid
+	w.containerAcknowledged = true
+	if warnings, present := m["Warnings"]; !present || warnings != nil && !reflect.DeepEqual(warnings, []any{}) {
+		return Err
+	}
+	b, e = w.api.readContainer(ctx, w.cid)
+	if e != nil || validatePodmanInspection(append(append([]byte{'['}, b...), ']'), w.profile()) != nil {
+		return workRefused("controlled Podman created policy")
+	}
+	return w.owned(ctx)
+}
+func (w *podmanLifecycle) owned(ctx context.Context) error {
+	if !w.containerAcknowledged || !regexpContainerID(w.cid) || w.checkVolume(ctx) != nil {
+		return Err
+	}
+	b, e := w.api.readContainer(ctx, w.cid)
+	v, pe := podmanJSON(b)
+	c := podmanObject(v)
+	if e != nil || pe != nil || !podmanFields(c, map[string]any{"Id": w.cid, "Image": w.image, "Name": w.name, "Pod": "", "IsInfra": false, "IsService": false, "Dependencies": []any{}}) || !podmanFields(podmanObject(podmanObject(c["Config"])["Labels"]), map[string]any{"org.anv.run": w.transaction}) || validatePodmanMounts(c, podmanObject(c["HostConfig"]), w.profile()) != nil {
+		return Err
+	}
+	return nil
+}
+func (w *podmanLifecycle) transition(ctx context.Context, op podmanOp) error {
+	if op != podmanContainerStart && op != podmanContainerPause && op != podmanContainerUnpause {
+		return Err
+	}
+	if w.owned(ctx) != nil {
+		return Err
+	}
+	if op == podmanContainerStart {
+		b, e := w.api.readContainer(ctx, w.cid)
+		if e != nil || validatePodmanInspection(append(append([]byte{'['}, b...), ']'), w.profile()) != nil {
+			return Err
+		}
+	}
+	_, _, e := w.api.operation(ctx, op, w.cid, nil)
+	return e
+}
+func (w *podmanLifecycle) remove(ctx context.Context) error {
+	// Never infer completion of an unknown create from a possibly premature404.
+	if w.volumeAttempted && !w.volumeAcknowledged || w.containerAttempted && !w.containerAcknowledged {
+		return errPodmanMutationUnknown
+	}
+	if w.containerAcknowledged {
+		if w.owned(ctx) != nil {
+			return Err
+		}
+		_, b, e := w.api.operation(ctx, podmanContainerRemove, w.cid, nil)
+		v, pe := podmanJSON(b)
+		r, ok := v.([]any)
+		if e != nil || pe != nil || !ok || len(r) != 1 || !podmanFields(podmanObject(r[0]), map[string]any{"Id": w.cid}) {
+			return errPodmanMutationUnknown
+		}
+		if problem, present := podmanObject(r[0])["Err"]; present && problem != nil {
+			return errPodmanMutationUnknown
+		}
+		status, _, e := w.api.operation(ctx, podmanContainerExists, w.cid, nil)
+		if e != nil || status != 404 {
+			return Err
+		}
+		w.containerAcknowledged = false
+		w.containerAttempted = false
+	}
+	if w.volumeAcknowledged {
+		if w.checkVolume(ctx) != nil {
+			return Err
+		}
+		if _, _, e := w.api.operation(ctx, podmanVolumeRemove, w.volume, nil); e != nil {
+			return e
+		}
+		status, _, e := w.api.operation(ctx, podmanVolumeExists, w.volume, nil)
+		if e != nil || status != 404 {
+			return Err
+		}
+		w.volumeAcknowledged = false
+		w.volumeAttempted = false
+	}
+	return nil
+}

@@ -4,6 +4,14 @@ Implementation plan at baseline03a92ca. This document does not enable a backend
 or claim acceptance. Docker V1 trusted execution and default Docker work remain
 unchanged. Rootless, desktop VM, WSL2, PTY and online paths remain mandatory work.
 
+The next internal fixed source-free lifecycle is implemented: bounded typed
+Libpod image/volume/container calls use the actual authenticated request
+connection and exact independent ownership. Local tests and bounded implementation
+review059 pass; actual native proof is pending (early review057, local058). An unknown create
+stays unresolved and blocks cleanup completion/retry, including after an early
+absence probe. No project/auth input, public selector or runtimeClient integration
+is enabled by this component. The verified historical kernel scope follows.
+
 The first implementation is the read-only `podman-service-check PRIVATE_PROFILE`
 command. It authenticates the actual Unix HTTP request connection and checks
 bounded service version/info declarations (review049, actual050). At `2d69d6d`,

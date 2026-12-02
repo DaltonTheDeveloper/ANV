@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "host_kernel_measurement_verified_work_admission_next",
+  "status": "source_free_libpod_lifecycle_reviewed_native_pending",
   "completed": [
     "foundation",
     "strict parser",
@@ -52,7 +52,7 @@
     "b3b022a: bounded independently reviewed read-only Podman API authenticates actual request Unix connection; actual rootful Linux amd64+arm64 declaration/changed-expectation checks and managed discovery/lifecycle pass twice; six-native/source/Docker regressions and10ZIP/native clean-build/cross-host bytes verify in049-051. No Podman workspace/kernel/recovery admission.",
     "2d69d6d: independently reviewed internal host-kernel capability measurement passes actual native rootful Linux amd64+arm64 running/frozen and permissive/observer-namespace/volume-mode refusal controls, exact cleanup and service lifecycle twice; Docker/source/six-native core-build regressions pass twice;10ZIP/native bytes verified in055-056. Podman Work/Trusted/recovery remains disabled; all80full cells pending."
   ],
-  "next": "Closed authenticated mutating Libpod operations, common Work admission and separate V2 Podman journal/exact recovery; real edit/test/patch/attack controls before source support; then native VM/WSL2 and remaining full goal",
+  "next": "Actual native amd64/arm64 source-free lifecycle proof; then authenticated exec/archive, common Work admission and V2 Podman journal/exact recovery",
   "blocker_turns": 0,
   "external_blockers": [
     "Owner defers native VM/WSL2 runner and dedicated limited online agent account decisions until needed; independent work continues",
@@ -85,5 +85,6 @@
   "controlled_service_review": "harness/evidence/044-controlled-service-implementation-review.md",
   "authenticated_api_review": "harness/evidence/049-independent-authenticated-api-review.md",
   "host_kernel_review": "harness/evidence/053-independent-native-kernel-review.md",
-  "host_kernel_evidence": "harness/evidence/055-native-kernel-hosted.json"
+  "host_kernel_evidence": "harness/evidence/055-native-kernel-hosted.json",
+  "source_free_lifecycle_review": "harness/evidence/059-independent-podman-operations-review.md"
 }

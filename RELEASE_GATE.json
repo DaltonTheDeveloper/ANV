@@ -101,5 +101,9 @@
   "podman_host_kernel_scope": "Internal known-CID rootful native Linux amd64+arm64 Podman4.9.3 capability measurement:4positive snapshots x8checks and3actual refusal controls, cleanup/lifecycle pass twice at2d69d6d; bounded independent review053/C15-C16 fixes. No public CID probe, Podman Work/Trusted/recovery admission, VM/WSL2 or online proof.",
   "podman_host_kernel_review": "harness/evidence/053-independent-native-kernel-review.md",
   "podman_host_kernel_verified": true,
-  "podman_host_kernel_evidence": "harness/evidence/055-native-kernel-hosted.json"
+  "podman_host_kernel_evidence": "harness/evidence/055-native-kernel-hosted.json",
+  "podman_internal_lifecycle_scope": "Fixed source-free typed Libpod lifecycle; local protocol/race/vet/build and bounded independent review059 pass, actual native controls pending. No Work/Trusted/recovery admission.",
+  "podman_internal_lifecycle_verified": false,
+  "podman_internal_lifecycle_early_review": "harness/evidence/057-early-podman-operations-review.md",
+  "podman_internal_lifecycle_review": "harness/evidence/059-independent-podman-operations-review.md"
 }

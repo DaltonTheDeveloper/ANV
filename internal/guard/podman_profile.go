@@ -17,6 +17,7 @@ type podmanProfile struct {
 	container, image, transaction, label, ociRuntime string
 	volume, mountpoint                               string
 	readOnlyVolume                                   bool
+	workspace                                        bool
 }
 
 // Parsing preserves key spelling, rejects duplicate keys (including escaped
@@ -148,9 +149,21 @@ func validatePodmanInspection(raw []byte, p podmanProfile) error {
 		return Err
 	}
 	config := podmanObject(c["Config"])
-	// Initial discovery deliberately runs the control/probe at /. The future
-	// workspace client must explicitly request and validate /work and its env.
-	if !podmanFields(config, map[string]any{"User": "65534:65534", "WorkingDir": "/", "Hostname": "anv", "Domainname": "", "Tty": false, "Volumes": nil}) || !podmanFields(podmanObject(config["Labels"]), map[string]any{p.label: p.transaction}) || !podmanStrings(config["Env"], []string{"HOME=/", "HOSTNAME=anv", "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"}) {
+	// Preserve the original / discovery profile. The separate fixed sleeping
+	// workspace requires /work and its exact HOME/TMPDIR variant, never either.
+	workdir := "/"
+	env := []string{"HOME=/", "HOSTNAME=anv", "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"}
+	if p.workspace {
+		if p.volume == "" || p.readOnlyVolume || !podmanFields(c, map[string]any{"Path": "/bin/sleep"}) || !podmanStrings(c["Args"], []string{"3600"}) {
+			return Err
+		}
+		workdir = "/work"
+		env = []string{workHome, workTemp, "HOSTNAME=anv", "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"}
+		if h, present := config["Healthcheck"]; present && h != nil && !podmanStrings(podmanObject(h)["Test"], []string{"NONE"}) {
+			return Err
+		}
+	}
+	if !podmanFields(config, map[string]any{"User": "65534:65534", "WorkingDir": workdir, "Hostname": "anv", "Domainname": "", "Tty": false, "Volumes": nil}) || !podmanFields(podmanObject(config["Labels"]), map[string]any{p.label: p.transaction}) || !podmanStrings(config["Env"], env) {
 		return Err
 	}
 	h := podmanObject(c["HostConfig"])

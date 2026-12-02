@@ -48,6 +48,9 @@ def main():
     names = []
     container_names = {}
     volume = None
+    lifecycle_volume = None
+    lifecycle_pending = False
+    additional_ownership = {}
     token = uuid.uuid4().hex
     env = {'PATH': PATH, 'HOME': str(temporary / 'home'), 'CONTAINERS_CONF': str(temporary / 'containers.conf'),
            'CONTAINERS_REGISTRIES_CONF': str(temporary / 'registries.conf'), 'REGISTRY_AUTH_FILE': str(temporary / 'auth.json')}
@@ -268,6 +271,37 @@ os.close(procfd);os.close(pidfd)
         image_info = json.loads(pod('image', 'inspect', 'anv-discovery:'+token).stdout)[0]
         image = image_info['Id']
         report['image'] = image_info
+        if args.managed_service:
+            # Reserve synthetic names before any typed API mutation. On any
+            # failed/ambiguous create the fixture remains failed, even if later
+            # administrator cleanup can remove an exact observed owned object.
+            lifecycle_pending = True
+            lifecycle_name = 'anv-'+token
+            lifecycle_volume = 'anv-work-'+token
+            names.append(lifecycle_name)
+            additional_ownership[lifecycle_name] = ('org.anv.run',token)
+            operation_test = call(['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,
+                                   'ANV_PODMAN_SERVICE_PROFILE='+str(profile),
+                                   'ANV_PODMAN_OPERATIONS_IMAGE=sha256:'+image,
+                                   'ANV_PODMAN_OPERATIONS_TRANSACTION='+token,
+                                   profile_test,'-test.run=^TestPodmanAuthenticatedLifecycle$','-test.count=1','-test.v'])
+            observations = [json.loads(line.split('ANV_PODMAN_OPERATIONS_OBSERVATION=',1)[1]) for line in operation_test.stdout.decode().splitlines() if line.startswith('ANV_PODMAN_OPERATIONS_OBSERVATION=')]
+            assert len(observations) == 1
+            operation = observations[0]
+            assert operation['transaction'] == token and operation['volume'] == lifecycle_volume
+            assert len(operation['checks']) == 5 and all(operation['checks'].values())
+            assert operation['workspace_admission'] is False and operation['unknown_create_retained'] is False
+            assert [x['frozen'] for x in operation['kernel_measurements']] == [False,False,True,False,True]
+            assert all(len(x['checks']) == 8 and all(x['checks'].values()) for x in operation['kernel_measurements'])
+            assert all(x['identity'] == operation['kernel_measurements'][0]['identity'] for x in operation['kernel_measurements'])
+            assert re.fullmatch(r'[0-9a-f]{64}',operation['container'])
+            assert pod('container','exists',operation['container'],expected=None).returncode == 1
+            assert pod('volume','exists',lifecycle_volume,expected=None).returncode == 1
+            names.remove(lifecycle_name)
+            lifecycle_volume = None
+            lifecycle_pending = False
+            report['authenticated_source_free_lifecycle'] = operation
+            caps['managed_authenticated_source_free_lifecycle'] = True
         server_socket = socket.socket()
         server_socket.bind(('127.0.0.1', 0))
         server_socket.listen()
@@ -379,6 +413,12 @@ os.close(procfd);os.close(pidfd)
     except Exception as error:
         report['error'] = str(error)
     finally:
+        if lifecycle_pending:
+            # A timed-out create can commit after an absence probe. Later
+            # best-effort administrator cleanup cannot settle that original
+            # request; preserve the exact private fixture and fail qualification.
+            cleanup_ok = False
+            report.setdefault('cleanup_errors', []).append('source-free lifecycle unresolved or failed; original mutation completion not established, exact fixture retained')
         if args.managed_service and managed_root and 'error' in report:
             # Only metadata/names in this new fixture's generated role dirs;
             # no source, credentials or file contents are collected.
@@ -397,7 +437,8 @@ os.close(procfd);os.close(pidfd)
                         assert b'no such container' in p.stderr.lower() or b'no container with name or id' in p.stderr.lower(), 'cannot establish container absence'
                         continue
                     entry = json.loads(p.stdout)[0]
-                    assert entry['Config']['Labels']['org.anv.discovery'] == token
+                    label, transaction = additional_ownership.get(name, ('org.anv.discovery',token))
+                    assert entry['Config']['Labels'][label] == transaction
                     cid = entry['Id']
                     assert len(cid) == 64 and all(c in '0123456789abcdef' for c in cid)
                     if entry['State']['Paused']:
@@ -405,12 +446,14 @@ os.close(procfd);os.close(pidfd)
                     pod('rm', '--force', cid)
                 except Exception as error:
                     report.setdefault('cleanup_errors', []).append(str(error)); cleanup_ok = False
-            if volume:
+            for tracked_volume, label in [(volume,'org.anv.discovery'),(lifecycle_volume,'org.anv.run')]:
+                if not tracked_volume:
+                    continue
                 try:
-                    p = pod('volume', 'inspect', volume, expected=None)
+                    p = pod('volume', 'inspect', tracked_volume, expected=None)
                     if p.returncode == 0:
-                        assert json.loads(p.stdout)[0]['Labels']['org.anv.discovery'] == token
-                        pod('volume', 'rm', volume)
+                        assert json.loads(p.stdout)[0]['Labels'][label] == token
+                        pod('volume', 'rm', tracked_volume)
                     else:
                         assert b'no such volume' in p.stderr.lower(), 'cannot establish volume absence'
                 except Exception as error:
