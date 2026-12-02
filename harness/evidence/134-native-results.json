@@ -1,0 +1,772 @@
+{
+  "scope": "AMD64 actual21 PASS; ARM64 pretool initialdaemonstate refusal, precise predicate unknown; not twoarchqualification or candidatebyteproof",
+  "rows": [
+    {
+      "arch": "amd64",
+      "id": 15665967812,
+      "run_id": 46994781988,
+      "zip": "134-amd64-complete.zip",
+      "zip_sha256": "3e4f3493c689a15cb9e3ad97ad5e7f6e644bb181399747611034220c8e93de3e",
+      "report": {
+        "classification": "ACTUAL_NATIVE_LINUX_DOCKER_REVIEWED_TEXT_COMPONENT_ONLY",
+        "qualification_pass": true,
+        "full_product_completion": false,
+        "online_agent_qualified": false,
+        "generic_agent_qualified": false,
+        "experimental_native_docker_commands_callable": true,
+        "release_qualified": false,
+        "podman_workflow_admitted": false,
+        "source_commit": "8a345f95f1e2770ec0f41ac97ee4bad6e90953bd",
+        "source_tree": "78198f0c4ec8bbbc950b97b910ca2f984eb6b1a4",
+        "source_checkout_clean": true,
+        "driver_sha256": "2229d383f61423bfb684346dfd7b1f012ae39092725c935db9866ebfd4629f21",
+        "binary_sha256": "ae00261aa65e12f32987a867122d7dbf3724876f8d2765b82d35b27c85bdc6fb",
+        "host": {
+          "system": "Linux",
+          "machine": "x86_64",
+          "kernel": "7.0.0-1020-azure",
+          "uid": 0
+        },
+        "image_id": "sha256:c14e5e8416660080649c7953ddf4d340229fc5cbf83b1fa0c57366a8856dde98",
+        "cases": [
+          {
+            "case": "legacy-full",
+            "mode": "full",
+            "projected": false,
+            "terminal": false,
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "63c1d4ab5b983a4480dc192133b314fa45667fbac4169151f3c722d4f8d7f2d9",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "signed-full",
+            "mode": "full",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "a93195f484b0b66e9bd4e274e89fdd5a",
+            "original_journal_container": "5a8515363f07a7ef98f55e4c04b96033d5b373e59a834d19bc8bbbca266218c1",
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "63c1d4ab5b983a4480dc192133b314fa45667fbac4169151f3c722d4f8d7f2d9",
+            "stderr_sha256": "7c397b87f42f75ba1de715d6a56c83f609a6cf26d1f21d5816d09513619552cc",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "signed-background",
+            "mode": "full-bg",
+            "projected": true,
+            "terminal": false,
+            "writer_freeze_control": {
+              "exact_cid": "6299ddf9aa75d8a188fec855f2ceadc8d705efac760f385670d0e34f647a5baf",
+              "moving_values": [
+                "19",
+                "28"
+              ],
+              "paused_values": [
+                "46",
+                "46",
+                "46"
+              ],
+              "resumed_values": [
+                "49",
+                "58"
+              ],
+              "effective_freeze_events": {
+                "populated": "1",
+                "frozen": "1"
+              },
+              "scope": "separate same-CID live writer mechanism control before tool completion; final collection has its own original native gates"
+            },
+            "runtime_transaction": "56ca86b3aa15eaeee529a0d71befc6b1",
+            "original_journal_container": "6299ddf9aa75d8a188fec855f2ceadc8d705efac760f385670d0e34f647a5baf",
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "48d80d20dfaa03b508d699dc60c54d426cc441cdd835403ea0a5bd7258ee985d",
+            "stderr_sha256": "14ec89cc706d5a36f4a15f4e7802a289e1456b4aff803772a7d2ce986104a130",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "legacy-pty",
+            "mode": "pty-full",
+            "projected": false,
+            "terminal": true,
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "dd6d28429030363ddc34ecc740c7785a6f1c069ecb024109848d4671e3ec8715",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": true
+          },
+          {
+            "case": "signed-pty",
+            "mode": "pty-full",
+            "projected": true,
+            "terminal": true,
+            "runtime_transaction": "66893b8f1f9eb62a7ca3ab1628043c4b",
+            "original_journal_container": "c63b78f510d69da27ae1202405ecc1f3593d1cd01977e505ecfe7fa620f63608",
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "dd6d28429030363ddc34ecc740c7785a6f1c069ecb024109848d4671e3ec8715",
+            "stderr_sha256": "d363242fe28bce79005860d5f1dde6bc330e67d9274b5638cb84bf5ce973e49b",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": true
+          },
+          {
+            "case": "all-deleted",
+            "mode": "all-deleted",
+            "projected": false,
+            "terminal": false,
+            "patch_sha256": "8b3b1ced59c785b51a26a1c090f17dbe2ef0ec981201128abe367398b66bc2f7",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "4510356bab2662881b069173cae4eb93c9c16fda2bb6f5cb6c2f877fac53c9bf",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "noop",
+            "mode": "noop",
+            "projected": false,
+            "terminal": false,
+            "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "18d6398801c004fe8fbf2208eaf3109f31b3578be190ba1c703da8537fa77ff3",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "stream-failure",
+            "mode": "stream-failure",
+            "projected": false,
+            "terminal": false,
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 1,
+            "stdout_sha256": "d15ad5e733cfeadfbc495202ef17197ac9fb38fb6630c6ceed4e2fccac8adb58",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "socket-delete",
+            "mode": "socket-delete",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "7377b32441c77d669135c8870c52fe09",
+            "original_journal_container": "631152970b571c6cef6f794637a732f8d3feec090ca1ab29a073c7bb633d186c",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "42acf6ec166dbf4a28b3e7b5f6907be769f69b1925be71efa4c1900fd8669408",
+            "stderr_sha256": "e0dde9824062f402f487f84a49947c2338c058835c331429cbd1462951883439",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "socket-create",
+            "mode": "socket-create",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "fe6d47a8f643def3cad662191511ba2d",
+            "original_journal_container": "8960dd5b608f8f12fb786a124cf496416fde5ff09356bb0f4c88e1db64cf01a0",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "3a2831e52912f53c544d3746348f68a50e372c98dd65bd23fa02742d87daafd1",
+            "stderr_sha256": "439ec639b77979f1967a22ab0641ce1b86a47a00bfe70fa78337568498f4b00f",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "fifo",
+            "mode": "fifo",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "4bc4ae61f1f869984accff5f8d5f2328",
+            "original_journal_container": "0d4eb33d413d8f8fb5f807325a81c0d9450cab29530795c1a1b9025366e3e480",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "6017fdca6d521edca8f86184ab8c20ce28ef3f5bc21b92a98265dde055543dba",
+            "stderr_sha256": "ff5ad06005bdd42b5c8ea9aa36513f98467bd981e0bac5371de5305521c9ee52",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "symlink",
+            "mode": "symlink",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "18bb35349e9dadb520dddbb84afd039d",
+            "original_journal_container": "ac9d7f5f6ab669febe313002550f7d6d5cca04ae8188b3976b64dbead1e36c05",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "7a95d6b7fa32874660f3395a255042df4f6ae72a6e1aba01f167ae67c1f023be",
+            "stderr_sha256": "1f8604e353f68ebbcfb96325abf1b69cb94eb97045492e0623a2fbc767efc069",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "hardlink",
+            "mode": "hardlink",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "192e1fe623588cccf172fd50eb2ca7eb",
+            "original_journal_container": "5d43dc9f1ed818aa4020a4e9f1325e707f0848c8e789c02b09f0a979afab25da",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "e70c543f3a09a9bf4e63443b787152e99a1520af998f5ba1e8f02bfd6f11272a",
+            "stderr_sha256": "a287e4fecfd28283df36fdddccc0d434ba3850d28b0896b8932f8aba8182cc7a",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "parent-link",
+            "mode": "parent-link",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "deefa45fc962f627ff964fd58873eab1",
+            "original_journal_container": "142cd217ff8d988ee1a6dcc76f39093effe18ead10048181f264aa8d22b675dd",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "69a88640f79cefe94a9615e50d27e1991c939bb6eec2b963392e791b9e40e6f8",
+            "stderr_sha256": "8e2566f271f4bf9c3f516e875a72e7cd28a7369edeaee5e5d3179b8c93d5f3b7",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "oversize",
+            "mode": "oversize",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "c376b3c982a67af70c551e0f5cdd4d99",
+            "original_journal_container": "571d8255d8324b6a8cb8d09051e361a748dc8daa33dbca424d228df6521ac3bc",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "f3184a1f0d18bf542d0a9f1ca81f3f011ab9afb319eb19916098473b0dd56454",
+            "stderr_sha256": "631c1a0d8bc1d7975efc27fa762f79ebcc997c882503d6aeda0130b6a8b9e615",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "binary",
+            "mode": "binary",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "4013405edc8310cf2d1a58ff560c628d",
+            "original_journal_container": "0ec68777c073522bfb79a977dc304b2a629441eb6de71ff68adfb680e7dc6cc3",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "176b3b08d6d62b44a2784895910f90a881b0b75722c378aa552880d3bc604a3d",
+            "stderr_sha256": "7480a708eedf393cebd6a5ac67123002647da60f2cd00b2df1f8c77bf0cccdd4",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "literal-refs",
+            "mode": "literal-refs",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "235f9c2d904ae3b56833f02bd451d4ce",
+            "original_journal_container": "75a58daf6dd3d5059ae4ff5db4b53551fc065ac6a885592fbcc6d48f861c6669",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "d40f2b68525678d641d8a9dd10fe34f26b9760f8f97145e233faebc3e73725b4",
+            "stderr_sha256": "c185a66b61248ecaee6ab518ef850ac6c53da9edde5a70c4771ec01c88d57537",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "unapproved-delete",
+            "mode": "unapproved-delete",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "e24ca0f42529dc84f789b9b1b183ec2f",
+            "original_journal_container": "3082729824e898e66569f36fab60fa10006c740477c93c287d4bc7a9be8e2479",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "40e21e6e9517021e6d2c26eb895ce8e2724d8e2edfd2786f867f89e7cda96e3c",
+            "stderr_sha256": "da991a6f1745a372d5f825508de40a4c39f6b3ce94a2b735f41b571f439f90a0",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "pty-socket",
+            "mode": "pty-socket",
+            "projected": true,
+            "terminal": true,
+            "runtime_transaction": "c1d523c5a1a441f6605fe9c9a91e66cb",
+            "original_journal_container": "65ae748f0d8f96d79e5858fe4b85c260066db01ea4fcfab15d5976bf7d49adf4",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "7857698f487661ad382c0f5baeddcd7684006d4dc622d6b6b19e4dc64bdf9187",
+            "stderr_sha256": "395354d868b9c2330f212ecc5eeb293233a243e1199759e549996510d00edc3e",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": true
+          },
+          {
+            "case": "cancel",
+            "mode": "cancel",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "4c15c07f5a7e721e6c5f4f422fadddee",
+            "original_journal_container": "4f32f702590caba15d73e19a1e20498f6ea861edb604098408f1b85c19d84c85",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "1c55e47e5440e9149cc5528d78a0167a076e5c9728a17c06a11c90409b7ed8ca",
+            "stderr_sha256": "a8bd1f671a3c58b3321081ea02935ce3d3c49a0f10b80a6c34ed76dbe54e7e9c",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "pty-cancel",
+            "mode": "pty-cancel",
+            "projected": true,
+            "terminal": true,
+            "runtime_transaction": "6de4c7a2feaec74bc176b6ecd5708eec",
+            "original_journal_container": "f77d2c5b8db21a657b9e60eba3703d33367e1cad64566d4b1a4a0e9f614f4b01",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "fd9c757992ad057a67fcc4e8e6ea8bdb79c238370e0e84efa7dacce22d054f20",
+            "stderr_sha256": "cbfbebbaddf6e4d85b6afd614bf7b994d9d682c36837263cfbbef841a57a7282",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": true
+          }
+        ],
+        "source_free_mount_observation_verified": true,
+        "source_free_mount_capture_pass": true,
+        "source_free_propagation_mechanism_controls_verified": true,
+        "source_free_mount_observation": {
+          "guest_mount_eperm": true,
+          "guest_mount_id": 423,
+          "guest_root_flags": [
+            "ro,relatime"
+          ],
+          "guest_table_bytes": 3030,
+          "guest_table_sha256": "bc6686969a4e9374a751590a9c7c59a8c65a966e69ce333a840f4b281b9f2c02",
+          "guest_work_rows": [
+            "423 415 0:53 / /work rw,nosuid,nodev,relatime master:333 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+          ],
+          "host_mount_id": 99,
+          "host_work_rows": [
+            "99 28 0:53 / /var/lib/docker/volumes/anv-work-149eddb7cda3637e1687e8cd7da0bcab/_data rw,nosuid,nodev,relatime shared:333 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+          ],
+          "image": "sha256:c14e5e8416660080649c7953ddf4d340229fc5cbf83b1fa0c57366a8856dde98",
+          "native_capture_pass": true,
+          "original_cid": "72dd66588d665ead4f4a3699c303ba5bd27ac37bf9fc82f9f7d81b55cb71e060",
+          "original_frozen_brackets_verified": true,
+          "original_handles_closed": true,
+          "original_tmpfs_device": 53,
+          "original_tmpfs_inode": 1,
+          "propagation_control": {
+            "candidate_crossing_refused": true,
+            "changed_expectation_refused": true,
+            "current_and_collection_refused": true,
+            "guest_child_observed": true,
+            "guest_marker_visible": true,
+            "guest_propagation": "master:333",
+            "host_marker_read_positive": true,
+            "original_state_restored": true
+          },
+          "resources_restored": true,
+          "scope": "source-free metadata observation only",
+          "transaction": "149eddb7cda3637e1687e8cd7da0bcab"
+        },
+        "native_root_primitive_controls_verified": true,
+        "native_primitive_log_sha256": "658a5644f6b8706fda529d2ec7e978850282c71dc63a33944cb157ff01368e77",
+        "docker_version": {
+          "Client": {
+            "Platform": {
+              "Name": "Docker Engine - Community"
+            },
+            "Version": "28.0.4",
+            "ApiVersion": "1.48",
+            "DefaultAPIVersion": "1.48",
+            "GitCommit": "b8034c0",
+            "GoVersion": "go1.23.7",
+            "Os": "linux",
+            "Arch": "amd64",
+            "BuildTime": "Tue Mar 25 15:07:16 2025",
+            "Context": "default"
+          },
+          "Server": {
+            "Platform": {
+              "Name": "Docker Engine - Community"
+            },
+            "Components": [
+              {
+                "Name": "Engine",
+                "Version": "28.0.4",
+                "Details": {
+                  "ApiVersion": "1.48",
+                  "Arch": "amd64",
+                  "BuildTime": "Tue Mar 25 15:07:16 2025",
+                  "Experimental": "false",
+                  "GitCommit": "6430e49",
+                  "GoVersion": "go1.23.7",
+                  "KernelVersion": "7.0.0-1020-azure",
+                  "MinAPIVersion": "1.24",
+                  "Os": "linux"
+                }
+              },
+              {
+                "Name": "containerd",
+                "Version": "v2.4.2",
+                "Details": {
+                  "GitCommit": "b7a25261e029d68978bbf290df0a62fc819b3c51"
+                }
+              },
+              {
+                "Name": "runc",
+                "Version": "1.5.3",
+                "Details": {
+                  "GitCommit": "v1.5.3-0-g46365c62"
+                }
+              },
+              {
+                "Name": "docker-init",
+                "Version": "0.19.0",
+                "Details": {
+                  "GitCommit": "de40ad0"
+                }
+              }
+            ],
+            "Version": "28.0.4",
+            "ApiVersion": "1.48",
+            "MinAPIVersion": "1.24",
+            "GitCommit": "6430e49",
+            "GoVersion": "go1.23.7",
+            "Os": "linux",
+            "Arch": "amd64",
+            "KernelVersion": "7.0.0-1020-azure",
+            "BuildTime": "2025-03-25T15:07:16.000000000+00:00"
+          }
+        },
+        "synthetic_capability_and_cleanup_check_passed": true,
+        "same_probe_host_only_inherited_handle_positive_and_negative": true,
+        "finite_evidence_publication_verified": true
+      }
+    },
+    {
+      "arch": "arm64",
+      "id": 15666967883,
+      "run_id": 46994781988,
+      "zip": "134-arm64-incomplete.zip",
+      "zip_sha256": "e478587d2160771f99ef58272411e055ddc3024176449320138f4af6c4e5cce9",
+      "report": {
+        "classification": "ACTUAL_NATIVE_LINUX_DOCKER_REVIEWED_TEXT_COMPONENT_ONLY",
+        "qualification_pass": false,
+        "full_product_completion": false,
+        "online_agent_qualified": false,
+        "generic_agent_qualified": false,
+        "experimental_native_docker_commands_callable": true,
+        "release_qualified": false,
+        "podman_workflow_admitted": false,
+        "source_commit": "8a345f95f1e2770ec0f41ac97ee4bad6e90953bd",
+        "source_tree": "78198f0c4ec8bbbc950b97b910ca2f984eb6b1a4",
+        "source_checkout_clean": true,
+        "driver_sha256": "2229d383f61423bfb684346dfd7b1f012ae39092725c935db9866ebfd4629f21",
+        "binary_sha256": "d96fa8b011de1307145bbd92e2d327b5fbae0c38c1ecbc50cfb56b6894028b03",
+        "host": {
+          "system": "Linux",
+          "machine": "aarch64",
+          "kernel": "7.0.0-1020-azure",
+          "uid": 0
+        },
+        "image_id": "sha256:20c966e703e38387a8b3577436a4d0b35a2dc8b5cfde33f0738b5fd2735db6a7",
+        "cases": [
+          {
+            "case": "legacy-full",
+            "mode": "full",
+            "projected": false,
+            "terminal": false,
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "3286076598e442867eead283371506e4f321fcd5e535eea968741cf27a5854db",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "signed-full",
+            "mode": "full",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "021bccc1579b3a7cd59cca34f072fb06",
+            "original_journal_container": "43e948453b10300ac07731b921c1e788f8afde8a30972e715a64756300f5c88f",
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "3286076598e442867eead283371506e4f321fcd5e535eea968741cf27a5854db",
+            "stderr_sha256": "78175b23df8cc3e60dbf02c02fef01550e0649c11f9753a6e64a62185f5148cc",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "signed-background",
+            "mode": "full-bg",
+            "projected": true,
+            "terminal": false,
+            "writer_freeze_control": {
+              "exact_cid": "0683b7bed81aa3c7aadf3d0eb029a1beeb72e496b06f78cbfc371ae45f7cd9ab",
+              "moving_values": [
+                "17",
+                "26"
+              ],
+              "paused_values": [
+                "42",
+                "42",
+                "42"
+              ],
+              "resumed_values": [
+                "45",
+                "54"
+              ],
+              "effective_freeze_events": {
+                "populated": "1",
+                "frozen": "1"
+              },
+              "scope": "separate same-CID live writer mechanism control before tool completion; final collection has its own original native gates"
+            },
+            "runtime_transaction": "cc0841210bf8fc4daf5f4693f9225d21",
+            "original_journal_container": "0683b7bed81aa3c7aadf3d0eb029a1beeb72e496b06f78cbfc371ae45f7cd9ab",
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "39500814f24b8921a6b5b411ae64726928137342dff5c0c704b7f030dcd03a05",
+            "stderr_sha256": "9d3e30256be03f1e2c7f608ba9d116d10efb0b616065a5726305ee69ca89e7b6",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "legacy-pty",
+            "mode": "pty-full",
+            "projected": false,
+            "terminal": true,
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "b604dd48e201dc50270de4ab335f7ffbfa74b0325d714afecd9d963bcea05567",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": true
+          },
+          {
+            "case": "signed-pty",
+            "mode": "pty-full",
+            "projected": true,
+            "terminal": true,
+            "failed": true,
+            "error_type": "AssertionError",
+            "error_message": "b'runtime transaction: 6fcea2f6e3a73beaafc6b69fff4f2be3\\nANV: guard refused: reviewed workspace initial daemon state\\n'",
+            "exit_code": 1,
+            "original_termios_restored_before_fixture_cleanup": true
+          }
+        ],
+        "source_free_mount_observation_verified": true,
+        "source_free_mount_capture_pass": true,
+        "source_free_propagation_mechanism_controls_verified": true,
+        "source_free_mount_observation": {
+          "guest_mount_eperm": true,
+          "guest_mount_id": 431,
+          "guest_root_flags": [
+            "ro,relatime"
+          ],
+          "guest_table_bytes": 3030,
+          "guest_table_sha256": "42a3cbff0e001c2e5e0f7f3e0c57ce2dfed09916c65d996a2d987ca323856bd8",
+          "guest_work_rows": [
+            "431 423 0:54 / /work rw,nosuid,nodev,relatime master:323 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+          ],
+          "host_mount_id": 261,
+          "host_work_rows": [
+            "261 30 0:54 / /var/lib/docker/volumes/anv-work-002477fb4c8d0918dc3dc46f1b83e6c5/_data rw,nosuid,nodev,relatime shared:323 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+          ],
+          "image": "sha256:20c966e703e38387a8b3577436a4d0b35a2dc8b5cfde33f0738b5fd2735db6a7",
+          "native_capture_pass": true,
+          "original_cid": "a33fbea709d15bcb1f7d44a4dd2b150ab7dc0c37446299add22739d8734fe887",
+          "original_frozen_brackets_verified": true,
+          "original_handles_closed": true,
+          "original_tmpfs_device": 54,
+          "original_tmpfs_inode": 1,
+          "propagation_control": {
+            "candidate_crossing_refused": true,
+            "changed_expectation_refused": true,
+            "current_and_collection_refused": true,
+            "guest_child_observed": true,
+            "guest_marker_visible": true,
+            "guest_propagation": "master:323",
+            "host_marker_read_positive": true,
+            "original_state_restored": true
+          },
+          "resources_restored": true,
+          "scope": "source-free metadata observation only",
+          "transaction": "002477fb4c8d0918dc3dc46f1b83e6c5"
+        },
+        "native_root_primitive_controls_verified": true,
+        "native_primitive_log_sha256": "3adb1fa738253600c27e80c7aa09b2e09c30e8b8f93e61060a80a5291dc84672",
+        "docker_version": {
+          "Client": {
+            "Platform": {
+              "Name": "Docker Engine - Community"
+            },
+            "Version": "28.0.4",
+            "ApiVersion": "1.48",
+            "DefaultAPIVersion": "1.48",
+            "GitCommit": "b8034c0",
+            "GoVersion": "go1.23.7",
+            "Os": "linux",
+            "Arch": "arm64",
+            "BuildTime": "Tue Mar 25 15:07:55 2025",
+            "Context": "default"
+          },
+          "Server": {
+            "Platform": {
+              "Name": "Docker Engine - Community"
+            },
+            "Components": [
+              {
+                "Name": "Engine",
+                "Version": "28.0.4",
+                "Details": {
+                  "ApiVersion": "1.48",
+                  "Arch": "arm64",
+                  "BuildTime": "Tue Mar 25 15:07:55 2025",
+                  "Experimental": "false",
+                  "GitCommit": "6430e49",
+                  "GoVersion": "go1.23.7",
+                  "KernelVersion": "7.0.0-1020-azure",
+                  "MinAPIVersion": "1.24",
+                  "Os": "linux"
+                }
+              },
+              {
+                "Name": "containerd",
+                "Version": "v2.4.2",
+                "Details": {
+                  "GitCommit": "b7a25261e029d68978bbf290df0a62fc819b3c51"
+                }
+              },
+              {
+                "Name": "runc",
+                "Version": "1.5.3",
+                "Details": {
+                  "GitCommit": "v1.5.3-0-g46365c62"
+                }
+              },
+              {
+                "Name": "docker-init",
+                "Version": "0.19.0",
+                "Details": {
+                  "GitCommit": "de40ad0"
+                }
+              }
+            ],
+            "Version": "28.0.4",
+            "ApiVersion": "1.48",
+            "MinAPIVersion": "1.24",
+            "GitCommit": "6430e49",
+            "GoVersion": "go1.23.7",
+            "Os": "linux",
+            "Arch": "arm64",
+            "KernelVersion": "7.0.0-1020-azure",
+            "BuildTime": "2025-03-25T15:07:55.000000000+00:00"
+          }
+        },
+        "synthetic_capability_and_cleanup_check_passed": true,
+        "same_probe_host_only_inherited_handle_positive_and_negative": true,
+        "failure": {
+          "type": "AssertionError",
+          "message": "b'runtime transaction: 6fcea2f6e3a73beaafc6b69fff4f2be3\\nANV: guard refused: reviewed workspace initial daemon state\\n'",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/ANV/ANV/harness/reviewed_workspace.py\", line 231, in <module>\n    wait_for(lambda:b'ANV_REVIEWED_READY' in buffers['stdout'],40)\n  File \"/home/runner/work/ANV/ANV/harness/reviewed_workspace.py\", line 101, in wait_for\n    if proc.poll() is not None:drain_after_exit();assert predicate(),repr(bytes(buffers['stderr']));break\n                                                         ^^^^^^^^^^^\nAssertionError: b'runtime transaction: 6fcea2f6e3a73beaafc6b69fff4f2be3\\nANV: guard refused: reviewed workspace initial daemon state\\n'\n"
+        },
+        "finite_evidence_publication_verified": true
+      }
+    }
+  ]
+}

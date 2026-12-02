@@ -464,8 +464,11 @@ func prepareNativeChanges(ctx context.Context, client runtimeClient) (_ *nativeC
 }
 
 func (s *nativeChangesSession) capture(ctx context.Context, cid, volume, mountpoint, transaction, image string) error {
-	if s.captured || s.daemonCurrent(ctx) != nil {
+	if s.captured {
 		return workRefused("reviewed workspace initial daemon state")
+	}
+	if e := s.daemonCurrent(ctx); e != nil {
+		return fmt.Errorf("%w: reviewed workspace initial daemon state", e)
 	}
 	raw, e := s.output(ctx, "inspect", cid)
 	pid, pe := dockerChangesPID(raw, cid, transaction, image, volume, mountpoint, true)

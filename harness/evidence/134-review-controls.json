@@ -1,0 +1,128 @@
+{
+  "scope": "original/fixed bounded independent verifier controls and diagnostic source snapshots; artifact ZIPs reused separately; no native execution",
+  "archive": "134-review-controls.tar.gz",
+  "archive_sha256": "8446463fd30382b7d9faf06dd10b1774af82f5f6f2f5f5483868f0325ef18c32",
+  "archive_bytes": 30912,
+  "records": [
+    {
+      "name": "repo/harness/reviewed_candidate.py",
+      "bytes": 11599,
+      "sha256": "0d6c0d17ee3ac035e7426499d53bbf8f06670ed99ee1e354edf2fa0f8498d2ae"
+    },
+    {
+      "name": "repo/harness/verify_workspace_candidate.py",
+      "bytes": 16325,
+      "sha256": "e8d8ad6680c727a53ed26a83adca1ff12e0ef892640086475740265507ee8083"
+    },
+    {
+      "name": "repo/harness/test_reviewed_candidate.py",
+      "bytes": 7090,
+      "sha256": "69a226ee0d7617ebca1ce083abf221f16f7382827181caa37cc31330aafb0bc5"
+    },
+    {
+      "name": "repo/.github/workflows/verify.yml",
+      "bytes": 2171,
+      "sha256": "05837d61624fc747e09a29b07cb336a790522cc5960343659958d3d4cad251e1"
+    },
+    {
+      "name": "fixed-repo/harness/reviewed_candidate.py",
+      "bytes": 13325,
+      "sha256": "28d113b70dde9e2ad0aa56010a1aa4b3125a40942b088fcd33f5ca3763be9d4b"
+    },
+    {
+      "name": "fixed-repo/harness/verify_workspace_candidate.py",
+      "bytes": 16545,
+      "sha256": "e19efaec514f26575100a70535d02d727b1c399d9afc38064a6a8c4590923125"
+    },
+    {
+      "name": "fixed-repo/harness/test_reviewed_candidate.py",
+      "bytes": 8940,
+      "sha256": "d112231335ef0b82979c4430e437afeb148f458ea43af6686e0bd29ec57958be"
+    },
+    {
+      "name": "fixed-repo/.github/workflows/verify.yml",
+      "bytes": 2171,
+      "sha256": "05837d61624fc747e09a29b07cb336a790522cc5960343659958d3d4cad251e1"
+    },
+    {
+      "name": "controls/repo/harness/security_marker_controls.py",
+      "bytes": 2114,
+      "sha256": "9219c79b2661210323697596a91dbe00773323ba383f5410f6d9c8bfbfe86f00"
+    },
+    {
+      "name": "controls/repo/harness/security_replay_controls.py",
+      "bytes": 3091,
+      "sha256": "41af5b7f5cc3b2e9b678d88bf42a36aec20a54bc82118639d097c70e4e894a51"
+    },
+    {
+      "name": "controls/fixed-repo/harness/security_marker_controls.py",
+      "bytes": 2113,
+      "sha256": "132c0bad8bbc1247b1715a1c2ec873787cabc09170b97f8215ff922f290cde64"
+    },
+    {
+      "name": "controls/fixed-repo/harness/security_replay_controls.py",
+      "bytes": 3091,
+      "sha256": "41af5b7f5cc3b2e9b678d88bf42a36aec20a54bc82118639d097c70e4e894a51"
+    },
+    {
+      "name": "controls/supplied-tests.log",
+      "bytes": 996,
+      "sha256": "0505fbfa49fea6bb4792cf53ad8a6e7b119ba6ba340be4804f0ccef43ad33360"
+    },
+    {
+      "name": "controls/supplied-tests-fixed.log",
+      "bytes": 1163,
+      "sha256": "0642b4bf8c637b782e227731189e8252ca79710278a2424561219c071c167ba6"
+    },
+    {
+      "name": "controls/security-marker-before.json",
+      "bytes": 697,
+      "sha256": "59f9fe368ba6e7ef516e4eb0a761760449e6bd69943c04477c31485f44126790"
+    },
+    {
+      "name": "controls/security-marker-before.log",
+      "bytes": 697,
+      "sha256": "59f9fe368ba6e7ef516e4eb0a761760449e6bd69943c04477c31485f44126790"
+    },
+    {
+      "name": "controls/security-marker-fixed.json",
+      "bytes": 708,
+      "sha256": "6debb510bac4d37b20250754c0a633e81a1b644479667adf8367221baf1f9097"
+    },
+    {
+      "name": "controls/security-marker-fixed.log",
+      "bytes": 708,
+      "sha256": "6debb510bac4d37b20250754c0a633e81a1b644479667adf8367221baf1f9097"
+    },
+    {
+      "name": "controls/security-replay.log",
+      "bytes": 353,
+      "sha256": "43c3705dddce3998a3e8fcab74e3931d6e18551bfb48262dc0e7dd0fddacaa35"
+    },
+    {
+      "name": "controls/security-replay-fixed.log",
+      "bytes": 353,
+      "sha256": "43c3705dddce3998a3e8fcab74e3931d6e18551bfb48262dc0e7dd0fddacaa35"
+    },
+    {
+      "name": "controls/optimized-fixed.log",
+      "bytes": 346,
+      "sha256": "5e28cf76dae6acde6dbd4f35bd56a0ea7cce60aaf529432dd366526fab6511f1"
+    },
+    {
+      "name": "backend/after.go.txt",
+      "bytes": 28183,
+      "sha256": "c52b19880696e672abc027375b4a8860754b23c61fdb6064899ba7666b2dd380"
+    },
+    {
+      "name": "backend/before.go.txt",
+      "bytes": 28099,
+      "sha256": "a5670d80048d072eb7d7e656fd75dac77024be992e60ca4887b64163ab449953"
+    },
+    {
+      "name": "backend/proof.json",
+      "bytes": 1122,
+      "sha256": "9149eb3ee5a1f22fe52ec96e38e3a8baf6e5eed12b78659382a63f85e6c8d5c6"
+    }
+  ]
+}

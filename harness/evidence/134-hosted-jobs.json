@@ -1,0 +1,162 @@
+{
+  "source_commit": "8a345f95f1e2770ec0f41ac97ee4bad6e90953bd",
+  "scope": "GitHub push job receipts only; not fresh downloaded complete candidate-byte proof; full-product gate correctly fails",
+  "runs": [
+    {
+      "run_id": 46994781902,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46994781902",
+      "jobs": [
+        {
+          "id": 143871106454,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871106982,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871107006,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871107066,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871107106,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871107235,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143874262568,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 46994781989,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46994781989",
+      "jobs": [
+        {
+          "id": 143871106856,
+          "name": "pty-workspace-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871107394,
+          "name": "pty-workspace-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 46994782012,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46994782012",
+      "jobs": [
+        {
+          "id": 143871107114,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143871107365,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871107381,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871107435,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871107450,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143873649118,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 46994781932,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46994781932",
+      "jobs": [
+        {
+          "id": 143871106845,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871107266,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 46994782133,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46994782133",
+      "jobs": [
+        {
+          "id": 143871107648,
+          "name": "publication-arm64-exec",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871108008,
+          "name": "publication-amd64-phase",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871108083,
+          "name": "publication-arm64-phase",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871108117,
+          "name": "publication-amd64-exec",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

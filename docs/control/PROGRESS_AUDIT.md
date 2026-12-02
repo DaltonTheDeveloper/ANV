@@ -1,27 +1,33 @@
 # Progress and review brief
 
-Updated 2026-12-02, 23:27 UTC. Prepared for independent ChatGPT/Codex review.
+Updated 2026-12-02, 23:38 UTC. Prepared for independent ChatGPT/Codex review.
 
 ## Latest native result and next step
 
-Source `9f8101e` passes all 21 actual native reviewed-workspace cases on Linux
-AMD64: full create/edit/delete/test/manual patch, signed and PTY flows, negative
-outputs and cancellation. ARM64 completes 11 cases then refuses at running custody
-before the symlink probe; stdout is empty and no patch exists. Its precise failed
-predicate is unknown because the wrapper discarded the inner error. Its later
-checks and remaining cases are unqualified. Both architectures pass source-free
-native mechanism and capability controls. Read [phase 133](../../harness/evidence/133-native-progress.md).
-
-The next change preserves detailed custody errors and adds fixed bounded labels;
-all predicates, short-circuit order, deadlines, cleanup and harness assertions
-remain unchanged. Focused race tests pass. Independent bounded diff review is
-recorded alongside the original success/failure ZIPs and source-linked receipts.
-A fresh two-architecture run is required; the failed attempt stays failed.
+AMD64 passes all21 actual reviewed-workspace cases twice (9f8101e and8a345f9).
+At8a345f9 ARM64 completes four cases, then refuses before signed-PTY execution
+with empty stdout/no patch and `initial daemon state`. This wrapper still hid the
+inner daemon error; the next four-line diagnostic delta preserves it without
+changing predicates, call order, deadlines, cleanup or retries. The previous9f
+ARM failure after11cases at running custody also remains failed. The precise
+causes and any relationship between them are unknown; unreached checks are
+unqualified. Both architectures pass source-free mechanism/capability controls.
 
 All six native core/build jobs and assembly, ordinary Docker/PTY/unit/scan/backend
-jobs and four publication shards pass at9f8101e. These are job receipts, not a
-fresh complete downloaded candidate-byte proof. Full product remains BLOCKED:
-all80 full-product cells pending, goal ACTIVE. No merge or publication.
+jobs and four publication shards pass at8a345f9. These are job receipts, not a
+fresh complete downloaded candidate-byte proof. Read [phase134](../../harness/evidence/134-workflow-progress.md).
+
+The reusable artifact checker now optionally requires both native reviewed
+reports linked to the canonical Linux candidate bytes, validates all21 exact
+case/transcript/status facts and safely reapplies all eight positive patches.
+Historical nine-ZIP compatibility and actual AMD64 receipt replay pass; incomplete
+ARM64 and evidence corruptions refuse. Review found substring-marker/footer and
+counter-rewind proof gaps; exact-line/status and monotonic-counter checks fix
+them. A true eleven-artifact/two-architecture proof still requires ARM64 success.
+
+Full product remains BLOCKED/all80 aggregate cells pending; goal ACTIVE. No merge
+or publication. Next checkpoint: expose the exact daemon refusal or complete the
+native cases, then qualify current candidate bytes before broader integration.
 
 ## Historical first hosted result (superseded above)
 
@@ -189,8 +195,8 @@ Concrete improvements to apply:
 
 ## Next implementation and review targets
 
-1. Resolve the exact ARM64 pre-tool custody refusal using the preserved inner
-   error; keep failed run46992573771 unqualified. AMD64 all21 already passes.
+1. Resolve the exact ARM64 pre-tool daemon refusal using the preserved inner
+   error; keep failed runs46992573771/46994781988 unqualified. AMD64 all21 passes twice.
    Do not loosen assertions or retry unknown mutations to obtain green CI.
 2. Qualify actual canonical-candidate stream/PTY create/edit/delete/test/manual
    patch flows on native Linux AMD64+ARM64, with meaningful custody/error/mount/

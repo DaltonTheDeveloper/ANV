@@ -5,6 +5,8 @@ INDEX pins source_commit, native_run, pty_run and nine artifact id/name/run_id/d
 records. ZIP filenames are github-actions-artifact-ID.zip. No executable is run
 or extracted. Historical PTY and exact-source rules are reused from pinned Git
 functions; this checker does not qualify Podman, online agents or full release.
+Optional reviewed_run requires two additional reviewed-workspace artifacts and
+qualifies their 42 actual native Linux cases only when linked to candidate bytes.
 """
 import argparse
 import ast
@@ -19,6 +21,7 @@ import subprocess
 import tarfile
 import tempfile
 import zipfile
+from reviewed_candidate import reviewed_report
 
 ROOT = Path(__file__).resolve().parent.parent
 # Evidence118 was committed after its tested product source8d9f6d7.
@@ -123,16 +126,20 @@ def verify(index, zip_directory):
     expected = {**{'native-core-'+target: index['native_run'] for target in TARGETS},
                 'anv-six-native-development-candidate': index['native_run'],
                 **{'pty-workspace-'+arch: index['pty_run'] for arch in ['amd64', 'arm64']}}
+    if 'reviewed_run' in index:
+        assert type(index['reviewed_run']) is int and index['reviewed_run'] > 0
+        assert index['reviewed_run'] not in [index['native_run'], index['pty_run']]
+        expected.update({'reviewed-workspace-'+arch: index['reviewed_run'] for arch in ['amd64', 'arm64']})
     items = index['artifacts']
-    assert len(items) == 9 and len({item['id'] for item in items}) == 9
-    assert len({item['name'] for item in items}) == 9
+    assert len(items) == len(expected) and len({item['id'] for item in items}) == len(expected)
+    assert len({item['name'] for item in items}) == len(expected)
     assert {item['name']: item['run_id'] for item in items} == expected
     namespace = dict(SOURCE=source, sha=sha, re=re, json=json)
     pty_report = pinned_function(PTY_RULES, 'harness/evidence/118-verify-artifacts.py', 'pty_report', namespace)
     namespace = dict(hashlib=hashlib, gzip=gzip, io=io, pathlib=__import__('pathlib'),
                      subprocess=subprocess, tarfile=tarfile)
     verify_source = pinned_function(source, 'scripts/assemble-candidate.py', 'verify_source', namespace)
-    observed, candidates, native_reports, pty = [], {}, {}, {}
+    observed, candidates, native_reports, pty, reviewed = [], {}, {}, {}, {}
     with tempfile.TemporaryDirectory(prefix='anv-candidate-replay-') as temporary:
         repo = Path(temporary)/'repo'
         subprocess.run(['git', 'clone', '--quiet', '--shared', '--no-checkout', str(ROOT), str(repo)], check=True)
@@ -171,7 +178,13 @@ def verify(index, zip_directory):
         for item in items:
             name = item['name']
             with checked_zip(zip_directory, item) as archive:
-                if name.startswith('pty-workspace-'):
+                if name.startswith('reviewed-workspace-'):
+                    arch = name.removeprefix('reviewed-workspace-')
+                    raw, report = reviewed_report(archive, arch, source, sha(candidates['linux-'+arch]), git_blob)
+                    reviewed[arch] = report
+                    observed.append(dict(name=name, report_sha256=sha(raw), cases=21,
+                                         binary_sha256=report['binary_sha256'], offline_patch_trees_replayed=8))
+                elif name.startswith('pty-workspace-'):
                     arch = name.removeprefix('pty-workspace-')
                     raw, report = pty_report(archive, arch)
                     assert report['runtime']['binary_sha256'] == sha(candidates['linux-'+arch]), 'PTY/candidate bytes differ'
@@ -224,11 +237,15 @@ def verify(index, zip_directory):
                         assert archive.read('build-a/'+member) == archive.read('build-b/'+member)
                     native_reports[target] = report
                     observed.append(dict(name=name, report_sha256=sha(raw), binary_sha256=sha(candidates[target])))
-    assert len(native_reports) == 6 and len(pty) == 2 and len(observed) == 9
-    return dict(classification='SIX_NATIVE_MANUAL_AND_LINUX_DOCKER_PTY_COMPONENT_ONLY',
+    assert len(native_reports) == 6 and len(pty) == 2 and len(observed) == len(expected)
+    assert len(reviewed) == (2 if 'reviewed_run' in index else 0)
+    return dict(classification=('SIX_NATIVE_MANUAL_PTY_AND_REVIEWED_CHANGES_COMPONENT_ONLY' if reviewed else
+                                'SIX_NATIVE_MANUAL_AND_LINUX_DOCKER_PTY_COMPONENT_ONLY'),
                 source_commit=source, full_product_completion=False, publication_authorized=False,
                 manual_native_targets=sorted(native_reports), actual_pty_cases=16,
                 linux_pty_candidate_bytes_identical=True, pty_rules_source=PTY_RULES,
+                actual_reviewed_workspace_cases=42 if reviewed else 0,
+                linux_reviewed_candidate_bytes_identical=bool(reviewed),
                 binary_checksums={target: sha(data) for target, data in sorted(candidates.items())},
                 artifacts=items, observations=observed)
 
@@ -243,9 +260,10 @@ def main():
     args = parser.parse_args()
     result = verify(json.loads(args.index.read_text()), args.zip_directory)
     result['verifier_sha256'] = sha(Path(__file__).read_bytes())
+    result['reviewed_verifier_sha256'] = sha(Path(__file__).with_name('reviewed_candidate.py').read_bytes())
     with args.report.open('x') as output:
         output.write(json.dumps(result, indent=2)+'\n')
-    print('PASS: nine ZIPs; six native manual workflows/build pairs/exact source;16 actual candidate-byte Docker PTY cases; full release BLOCKED')
+    print('PASS: '+str(len(result['artifacts']))+' ZIPs; six native manual workflows/build pairs/exact source;16 actual candidate-byte Docker PTY cases;'+str(result['actual_reviewed_workspace_cases'])+' reviewed native cases; full release BLOCKED')
 
 
 if __name__ == '__main__':
