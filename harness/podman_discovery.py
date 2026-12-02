@@ -104,7 +104,30 @@ def main():
                 'ANV_PODMAN_KERNEL_VOLUME='+volume,'ANV_PODMAN_KERNEL_TRANSACTION='+token]
         if observer_namespace:
             argv += ['/usr/bin/unshare','--mount','--fork','--propagation=private']
-        p = call([*argv,profile_test,'-test.run=^TestPodmanNativeKernelMeasurement$','-test.count=1','-test.v'])
+        p = call([*argv,profile_test,'-test.run=^TestPodmanNativeKernelMeasurement$','-test.count=1','-test.v'],expected=None)
+        if p.returncode:
+            # Metadata only under this exact new synthetic profile. No contents,
+            # target root traversal, process environment or arbitrary host path.
+            code = 'import json,os,pathlib,stat,sys;p=pathlib.Path(sys.argv[1]);v=sys.argv[2];out={}\nfor n in ["graph","graph/volumes","graph/volumes/"+v,"graph/volumes/"+v+"/_data"]:\n q=p/n;s=q.lstat();f=os.statvfs(q);out[n]={"uid":s.st_uid,"gid":s.st_gid,"mode":oct(s.st_mode),"device":s.st_dev,"inode":s.st_ino,"blocks":f.f_blocks,"block_size":f.f_frsize}\nprint(json.dumps(out))'
+            diagnostic = call(['/usr/bin/sudo','-n','/usr/bin/python3','-c',code,profile,volume],expected=None)
+            if diagnostic.returncode == 0:
+                report['kernel_failed_volume_metadata'] = json.loads(diagnostic.stdout)
+            actual = inspect(cid)
+            assert actual['Id'] == cid and isinstance(actual['State']['Pid'],int) and actual['State']['Pid'] > 0
+            code = '''import json,pathlib,sys
+p=pathlib.Path('/proc')/sys.argv[1]
+out=[]
+for line in (p/'mountinfo').read_text().splitlines():
+ left,right=line.split(' - ',1);l=left.split();r=right.split();super_options={}
+ for entry in r[2].split(','):
+  k,_,v=entry.partition('=');super_options[k]=v if k in ['size','mode','uid','gid','ptmxmode'] else '<present>'
+ out.append({'target':l[4],'root':l[3] if l[3] in ['/','/null','/sys','/bus','/fs','/irq','/sysrq-trigger'] else '<subpath>','device':l[2],'filesystem':r[0],'source':r[1] if '/' not in r[1] else '<path>','flags':l[5],'propagation':l[6:],'super_options':super_options})
+print(json.dumps(out))
+'''
+            diagnostic = call(['/usr/bin/sudo','-n','/usr/bin/python3','-c',code,str(actual['State']['Pid'])],expected=None)
+            if diagnostic.returncode == 0:
+                report['kernel_failed_mount_schema'] = json.loads(diagnostic.stdout)
+            raise RuntimeError('Actual host kernel fixture refused: '+p.stdout.decode(errors='replace')[:4000])
         observations = [json.loads(line.split('ANV_KERNEL_OBSERVATION=',1)[1]) for line in p.stdout.decode().splitlines() if line.startswith('ANV_KERNEL_OBSERVATION=')]
         assert len(observations) == 1 and observations[0]['phase'] == phase
         report.setdefault('host_kernel_measurements',[]).append(observations[0])

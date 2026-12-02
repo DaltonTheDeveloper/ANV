@@ -40,3 +40,13 @@ check running/frozen/unfrozen/finalfrozen writer identity, a permissive containe
 an actual separate observer mount namespace and actual tmpfs-root mode fault with
 exact restoration. Those privileged results and bounded implementation review
 are pending. All80 mandatory complete-scope cells remain pending; release BLOCKED.
+
+Remediation checkpoint: bounded review053 verified C15 held process lifetime and
+C16 explicit incidental mount/propagation schema fixes. First463b430 native tests
+failed at volume metadata on both architectures (055-first logs), not a passing
+kernel result. Podman4.9.3 creates its named0700 parent as UID/GID65534; the revised
+check pins that exact native schema behind root-private ancestors and rechecks
+named parent/data correspondence, without repair/chown. Additional cgroup mount
+root/device/membership/domain/freeze checks and honest non-atomic/swap scope are
+recorded. Current full local verify/integrity pass in054-kernel-remediated logs;
+actual remediated native qualification remains pending.

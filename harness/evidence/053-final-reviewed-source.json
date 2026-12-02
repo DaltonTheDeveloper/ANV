@@ -1,0 +1,17 @@
+{
+  "reviewed_working_base": "463b430825fb06eb26f29a2fb68a0c3f7204418a",
+  "files": {
+    "internal/guard/kernel.go": "b880d9d2b228a318fab35c0ba884b401e39d68b44b28255c4b451d2fa4c3d56f",
+    "internal/guard/kernel_linux.go": "7d10f0278448b49ad30a96a2840bfccf6a474c70aeb1c5c350dd865a5018aaa1",
+    "internal/guard/kernel_other.go": "81ebe0ea2160f8b5a5d19245d84002c5979b1746680e0d2a2018e2cf8dbc3542",
+    "internal/guard/kernel_test.go": "7ac9fbc8b9d839f23355a09aa29949ed07b582486de3c214028d6cb8382d8018",
+    "internal/guard/kernel_linux_test.go": "279f6978d5e4f39f63b409c222c6ea45b311863436c380948d8e42626a5325f8",
+    "internal/guard/kernel_acceptance_test.go": "374f383a0c8f03b516940ff6217076f2cde4382a2ed4158688bf1ccf66133771",
+    "internal/guard/podman_api.go": "acf711e379f6f37fb74d381398180a524625cc8f109cebb2ed42a2581eb03e8b",
+    "internal/guard/podman_api_linux.go": "ce351581741a1d8ae434b04f6e2894308240dbb3a371bf2da0c89122d0e24f30",
+    "internal/guard/podman_profile.go": "722834aece365c7d55c1c91b58d5c0224a7ad3a94675ff24cba5983e0f46f690",
+    "harness/podman_discovery.py": "497287f6aaa8e4a212eca64a2dd48e861bcd9390a2d335e58b1a3c9bf197c3e6",
+    "docs/design/PODMAN_WORKSPACE.md": "7b9b8b2fb8657107705bc06a8ecf0b5174f96939e8a740a7c055023c507be8ef"
+  },
+  "scope": "Bounded host kernel component with C15/C16 fixes; actual native runtime qualification remains separate and pending"
+}

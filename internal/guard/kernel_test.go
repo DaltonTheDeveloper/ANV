@@ -46,6 +46,9 @@ func TestKernelMountAndNetworkRefusals(t *testing.T) {
 	if kernelMounts([]byte(kernelTestMounts)) != nil || kernelNetwork([]byte(kernelTestNetwork)) != nil {
 		t.Fatal("mount/network parser positive control")
 	}
+	if kernelMountsBound([]byte(kernelTestMounts), "0:22") != nil || kernelMountsBound([]byte(kernelTestMounts), "0:23") == nil {
+		t.Fatal("exact tmpfs mount device binding")
+	}
 	faults := []string{
 		strings.Replace(kernelTestMounts, "/ / ro,", "/ / rw,", 1),
 		strings.Replace(kernelTestMounts, "/work rw,", "/work ro,", 1),
@@ -60,15 +63,61 @@ func TestKernelMountAndNetworkRefusals(t *testing.T) {
 		strings.Replace(kernelTestMounts, "mode=700", "mode=700,mode=777", 1),
 		kernelTestMounts + strings.Split(kernelTestMounts, "\n")[1] + "\n",
 		strings.Split(kernelTestMounts, "\n")[0] + "\n",
+		kernelTestMounts + "37 36 0:23 / /work/nested rw - tmpfs tmpfs rw\n",
+		kernelTestMounts + "37 24 0:99 / /unexpected rw,nosuid,nodev - tmpfs tmpfs rw,size=1m\n",
+		kernelTestMounts + "37 24 0:21 /generated/hostname /etc/hostname rw - overlay overlay rw\n",
 	}
 	for i, bad := range faults {
 		if kernelMounts([]byte(bad)) == nil {
 			t.Fatal("unsafe mount accepted", i)
 		}
 	}
+	for _, tag := range []string{"shared:10", "master:10", "propagate_from:10", "unbindable", "unknown:10"} {
+		bad := strings.Replace(kernelTestMounts, "relatime - tmpfs", "relatime "+tag+" - tmpfs", 1)
+		if kernelMounts([]byte(bad)) == nil {
+			t.Fatal("nonprivate/unsupported workspace propagation accepted", tag)
+		}
+	}
 	for _, bad := range []string{"", strings.Replace(kernelTestNetwork, "    lo:", "  eth0:", 1), kernelTestNetwork + "  eth0: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n"} {
 		if kernelNetwork([]byte(bad)) == nil {
 			t.Fatal("unexpected network accepted")
+		}
+	}
+}
+func TestKernelExplicitIncidentalMountSchema(t *testing.T) {
+	incidental := "40 24 0:40 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw\n" +
+		"41 40 0:40 /sys /proc/sys ro,nosuid,nodev,noexec,relatime - proc proc rw\n" +
+		"42 24 0:42 / /sys ro,nosuid,nodev,noexec,relatime - sysfs sysfs ro\n" +
+		"43 42 0:43 / /sys/fs/cgroup ro,nosuid,nodev,noexec,relatime - cgroup2 cgroup2 rw\n" +
+		"44 24 0:44 / /dev rw,nosuid - tmpfs tmpfs rw,size=65536k,mode=755\n" +
+		"45 44 0:45 / /dev/pts rw,nosuid,noexec - devpts devpts rw,gid=5,mode=620,ptmxmode=666\n" +
+		"46 44 0:46 / /dev/shm rw,nosuid,nodev,noexec - tmpfs shm rw,size=65536k,mode=1777\n" +
+		"47 24 0:21 /generated/hostname /etc/hostname ro - overlay overlay rw\n"
+	if kernelMountsBound([]byte(kernelTestMounts+incidental), "0:22") != nil {
+		t.Fatal("explicit incidental schema control")
+	}
+	for _, bad := range []string{strings.Replace(incidental, "/sys ro,", "/sys rw,", 1), strings.Replace(incidental, "/etc/hostname ro", "/etc/hostname rw", 1), strings.Replace(incidental, "size=65536k,mode=1777", "size=0,mode=1777", 1), strings.Replace(incidental, "mode=755", "mode=777", 1), strings.Replace(incidental, "/dev/pts rw,nosuid,noexec", "/dev/pts rw,nosuid", 1)} {
+		if kernelMounts([]byte(kernelTestMounts+bad)) == nil {
+			t.Fatal("unsafe incidental mount accepted")
+		}
+	}
+}
+func TestKernelCgroupRootAndMembershipRefusals(t *testing.T) {
+	good := []byte("30 24 0:30 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime - cgroup2 cgroup2 rw\n")
+	if kernelCgroupMount(good, "0:30") != nil {
+		t.Fatal("cgroup root mapping control")
+	}
+	for _, bad := range [][]byte{nil, []byte(strings.Replace(string(good), "0:30", "0:31", 1)), []byte(strings.Replace(string(good), " / /sys/", " /subtree /sys/", 1)), append(append([]byte{}, good...), good...)} {
+		if kernelCgroupMount(bad, "0:30") == nil {
+			t.Fatal("ambiguous cgroup mount root accepted")
+		}
+	}
+	if kernelMembers([]byte("1234\n5678\n"), 1234) != nil {
+		t.Fatal("known process membership control")
+	}
+	for _, bad := range []string{"", "5678\n", "1234\n1234\n", "-1\n1234\n", "1234.0\n", "2147483648\n1234\n"} {
+		if kernelMembers([]byte(bad), 1234) == nil {
+			t.Fatal("ambiguous/foreign membership accepted")
 		}
 	}
 }

@@ -39,7 +39,7 @@ func TestKernelNativeOwnProcessAndFilesystemControls(t *testing.T) {
 	if kernelNamespaceMapping(0) == nil {
 		t.Fatal("invalid peer PID accepted")
 	}
-	if _, e := measureKernel(os.Getpid(), "invalid", nil, nil, false); e == nil {
+	if _, _, e := measureKernel(os.Getpid(), "invalid", nil, nil, false); e == nil {
 		t.Fatal("arbitrary process probe accepted")
 	}
 }

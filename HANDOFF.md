@@ -15,8 +15,8 @@ incomplete until their complete native/backend/online requirements pass.
 New internal host-kernel capability measurement is implemented, with native
 process/namespace mapping, pidfd/birth binding, exact volume/mount correlation,
 current tmpfs inode metadata and host status/resource/freezer checks. Local tests
-pass; actual privileged native Linux controls and bounded implementation review
-are pending. This has no public process-probe command and enables no Podman Work
+pass; actual privileged native Linux controls are pending. Bounded independent
+review053 verifies C15/C16 fixes; early review052 remains separate. This has no public process-probe command and enables no Podman Work
 or recovery. Source intake still requires the future full adapter and journal.
 
 At source b3b022a, read-only podman-service-check passes actual native Linux

@@ -79,12 +79,42 @@ known immutable container ID. Missing fields, replaced PID/birth, unexpected
 kernel layout, mutable mount/namespace/resource state or unsupported kernel APIs
 refuse. A selected image cannot supply these observations.
 
+The cgroup2 mount root must map the full native hierarchy; a bind of a subtree
+refuses. The exact live PID must be listed in that domain cgroup before/after,
+and cgroup.freeze request state must agree with cgroup.events completion and the
+authenticated API state. Resource values describe upper bounds on charged memory,
+CPU bandwidth and PIDs; ancestor constraints may be tighter. memory.max is not a
+combined RAM+swap or secure-erasure claim. Existing network positive/negative and
+exec/subprocess controls remain necessary; only-lo and init status alone do not
+complete their attack assertions. Sequential running reads are preflight snapshots,
+not an atomic/continuous attestation. Future intake/export must include the actual
+frozen-state measurement while retaining the same PID/service/volume identity.
+
 Mountinfo defaults alone do not prove current inode ownership/mode. The check
 also validates the exact independently named/labelled volume and live mount,
-opens only its pinned host tmpfs root FD through administrator-owned parent
-directories, measures current inode metadata and filesystem size/device, and
+opens only its pinned host tmpfs root FD through protected profile/graph ancestors,
+measures current inode metadata and filesystem size/device, and
 correlates /work's mount device/root with that FD. It reads no volume contents.
 The full existing pre-start inspection/no-host-bind policy is still required.
+
+The profile and graph remain root-private, and graph/volumes remains root-owned
+and nonwritable by other users. Podman4.9.3 creates the exact named0700 volume
+parent as configured UID/GID65534; its identity/metadata are checked through a
+pinned directory handle. That host parent is not mounted or passed to an agent;
+the containing root-private ancestors prevent host traversal. Only _data is the
+named tmpfs mount. Measurement never chowns/repairs engine metadata, and rechecks
+the named volume/path/mount binding after the kernel reads.
+
+The complete mount table rejects unknown/duplicate mountpoints and /work
+descendants. Its conservative incidental schema separately permits typed kernel
+proc/sys/cgroup mounts, bounded standard /dev tmpfs/devpts/mqueue/shm, fixed OCI
+masked paths and read-only engine system files on the approved vfs backing
+filesystem. Those incidental kernel mounts have their own write semantics; /work
+is the only writable selected-source mount, not literally the only writable
+kernel mount. Mountinfo does not authenticate a host filename; exact pre-start
+API/no-host-bind and controlled service/runtime policy remain independent.
+Unrecognized native layout refuses until actual observations qualify a reviewed
+schema; it cannot silently broaden this allowlist.
 
 Initially only the synthetic managed-service fixture invokes this internal
 measurement against its exact writer before/after freeze, and against its own

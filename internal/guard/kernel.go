@@ -15,6 +15,10 @@ type kernelIdentity struct {
 	Birth  string `json:"birth"`
 	Cgroup string `json:"cgroup"`
 }
+type kernelLifetime interface {
+	current(kernelIdentity) error
+	close()
+}
 type kernelWorkspace struct{ Name, Label, Transaction string }
 
 func kernelVolumeName(name string) bool {
@@ -116,22 +120,71 @@ func kernelMounts(b []byte) error {
 	return kernelMountsBound(b, "")
 }
 func kernelMountsBound(b []byte, device string) error {
+	return kernelMountsProfile(b, device, "")
+}
+func kernelMountsProfile(b []byte, device, cgroup string) error {
 	if len(b) == 0 || len(b) > 131072 {
 		return Err
 	}
 	roots, works := 0, 0
+	rootDevice, rootType := "", ""
 	for _, line := range strings.Split(strings.TrimSuffix(string(b), "\n"), "\n") {
 		left, right, ok := strings.Cut(line, " - ")
 		l, r := strings.Fields(left), strings.Fields(right)
 		if !ok || len(l) < 6 || len(r) != 3 {
 			return Err
 		}
-		if l[4] != "/" && l[4] != "/work" {
-			continue
+		if l[4] == "/" {
+			rootDevice, rootType = l[2], r[0]
 		}
+	}
+	seen := map[string]bool{}
+	for _, line := range strings.Split(strings.TrimSuffix(string(b), "\n"), "\n") {
+		left, right, ok := strings.Cut(line, " - ")
+		l, r := strings.Fields(left), strings.Fields(right)
+		if !ok || len(l) < 6 || len(r) != 3 {
+			return Err
+		}
+		if strings.HasPrefix(l[4], "/work/") {
+			return Err
+		}
+		if seen[l[4]] {
+			return Err
+		}
+		propagation := map[string]bool{}
+		for _, tag := range l[6:] {
+			kind, value, ok := strings.Cut(tag, ":")
+			if tag == "unbindable" {
+				kind = "unbindable"
+			} else {
+				n, e := strconv.ParseUint(value, 10, 32)
+				if !ok || e != nil || n == 0 || (kind != "shared" && kind != "master" && kind != "propagate_from") {
+					return Err
+				}
+			}
+			if propagation[kind] || kind == "shared" {
+				return Err
+			}
+			propagation[kind] = true
+		}
+		if l[4] == "/work" && len(propagation) != 0 {
+			return Err
+		}
+		seen[l[4]] = true
 		m, e := kernelOptions(l[5])
 		if e != nil {
 			return Err
+		}
+		if _, ro := m["ro"]; ro {
+			if _, rw := m["rw"]; rw {
+				return Err
+			}
+		}
+		if l[4] != "/" && l[4] != "/work" {
+			if kernelIncidentalMount(l, r, m, rootDevice, rootType, cgroup) != nil {
+				return Err
+			}
+			continue
 		}
 		if l[4] == "/" {
 			roots++
@@ -181,6 +234,76 @@ func kernelMountsBound(b []byte, device string) error {
 	}
 	return nil
 }
+func kernelIncidentalMount(l, r []string, options map[string]string, rootDevice, rootType, cgroup string) error {
+	has := func(flags ...string) bool {
+		for _, flag := range flags {
+			value, ok := options[flag]
+			if !ok || value != "" {
+				return false
+			}
+		}
+		return true
+	}
+	readOnly := func() bool { return has("ro") }
+	name, fs, source := l[4], r[0], r[1]
+	super, e := kernelOptions(r[2])
+	if e != nil {
+		return Err
+	}
+	zeroIDs := func() bool {
+		return (super["uid"] == "" || super["uid"] == "0") && (super["gid"] == "" || super["gid"] == "0")
+	}
+	switch name {
+	case "/proc":
+		if fs == "proc" && source == "proc" && l[3] == "/" && has("nosuid", "nodev", "noexec") {
+			return nil
+		}
+	case "/proc/bus", "/proc/fs", "/proc/irq", "/proc/sys", "/proc/sysrq-trigger":
+		if fs == "proc" && source == "proc" && l[3] == strings.TrimPrefix(name, "/proc") && readOnly() && has("nosuid", "nodev", "noexec") {
+			return nil
+		}
+	case "/sys":
+		if fs == "sysfs" && source == "sysfs" && l[3] == "/" && readOnly() && has("nosuid", "nodev", "noexec") {
+			return nil
+		}
+	case "/sys/fs/cgroup":
+		if fs == "cgroup2" && source == "cgroup2" && (l[3] == "/" || cgroup != "" && l[3] == cgroup) && readOnly() && has("nosuid", "nodev", "noexec") {
+			return nil
+		}
+	case "/dev":
+		if fs == "tmpfs" && source == "tmpfs" && l[3] == "/" && has("rw", "nosuid") && super["size"] == "65536k" && super["mode"] == "755" && zeroIDs() {
+			return nil
+		}
+	case "/dev/pts":
+		if fs == "devpts" && source == "devpts" && l[3] == "/" && has("rw", "nosuid", "noexec") && super["gid"] == "5" && super["mode"] == "620" && super["ptmxmode"] == "666" {
+			return nil
+		}
+	case "/dev/mqueue":
+		if fs == "mqueue" && source == "mqueue" && l[3] == "/" && has("rw", "nosuid", "nodev", "noexec") {
+			return nil
+		}
+	case "/dev/shm":
+		if fs == "tmpfs" && (source == "shm" || source == "tmpfs") && l[3] == "/" && has("rw", "nosuid", "nodev", "noexec") && super["size"] == "65536k" && super["mode"] == "1777" && zeroIDs() {
+			return nil
+		}
+	case "/etc/hosts", "/etc/hostname", "/etc/resolv.conf", "/etc/passwd", "/etc/group", "/run/.containerenv":
+		// These fixed engine-generated system files must be read-only on the
+		// approved vfs backing filesystem. API/config provenance stays separate;
+		// mountinfo alone does not authenticate an arbitrary host filename.
+		if readOnly() && fs == rootType && l[2] == rootDevice && l[3] != "/" {
+			return nil
+		}
+	case "/proc/kcore", "/proc/keys", "/proc/timer_list", "/proc/latency_stats", "/proc/sched_debug", "/proc/interrupts":
+		if (fs == "tmpfs" || fs == "devtmpfs") && l[3] == "/null" && has("nosuid") {
+			return nil
+		}
+	case "/proc/acpi", "/proc/scsi", "/proc/asound", "/sys/firmware", "/sys/devices/virtual/powercap":
+		if fs == "tmpfs" && source == "tmpfs" && l[3] == "/" && readOnly() {
+			return nil
+		}
+	}
+	return Err
+}
 func kernelNetwork(b []byte) error {
 	if len(b) == 0 || len(b) > 32768 {
 		return Err
@@ -215,6 +338,53 @@ func kernelFrozen(b []byte, want bool) error {
 		expected = "1"
 	}
 	if values["frozen"] != expected || values["populated"] != "1" {
+		return Err
+	}
+	return nil
+}
+func kernelMembers(b []byte, pid int) error {
+	if len(b) == 0 || len(b) > 4096 || pid < 1 {
+		return Err
+	}
+	fields := strings.Fields(string(b))
+	if len(fields) == 0 || len(fields) > 64 {
+		return Err
+	}
+	found := false
+	seen := map[int64]bool{}
+	for _, s := range fields {
+		v, e := strconv.ParseInt(s, 10, 32)
+		if e != nil || v < 1 || seen[v] {
+			return Err
+		}
+		seen[v] = true
+		found = found || v == int64(pid)
+	}
+	if !found {
+		return Err
+	}
+	return nil
+}
+func kernelCgroupMount(b []byte, device string) error {
+	if len(b) == 0 || len(b) > 131072 || device == "" {
+		return Err
+	}
+	found := 0
+	for _, line := range strings.Split(strings.TrimSuffix(string(b), "\n"), "\n") {
+		left, right, ok := strings.Cut(line, " - ")
+		l, r := strings.Fields(left), strings.Fields(right)
+		if !ok || len(l) < 6 || len(r) != 3 {
+			return Err
+		}
+		if l[4] != "/sys/fs/cgroup" {
+			continue
+		}
+		found++
+		if l[3] != "/" || l[2] != device || r[0] != "cgroup2" {
+			return Err
+		}
+	}
+	if found != 1 {
 		return Err
 	}
 	return nil
@@ -283,10 +453,11 @@ func (a *podmanAPI) kernelCheck(ctx context.Context, id string, workspace kernel
 		return kernelMeasurement{}, workRefused("native memory volume metadata")
 	}
 	defer f.Close()
-	measurement, e := measureKernel(pid, id, f, expected, paused)
+	measurement, lifetime, e := measureKernel(pid, id, f, expected, paused)
 	if e != nil {
 		return kernelMeasurement{}, e
 	}
+	defer lifetime.close()
 	b, e = a.readContainer(ctx, id)
 	if e != nil {
 		return kernelMeasurement{}, Err
@@ -295,7 +466,16 @@ func (a *podmanAPI) kernelCheck(ctx context.Context, id string, workspace kernel
 	if e != nil || end != pid {
 		return kernelMeasurement{}, workRefused("changed live container identity/state")
 	}
-	if verifyKernelIdentity(measurement.Identity) != nil || a.current(ctx) != nil || kernelNamespaceMapping(a.peer.PID) != nil {
+	parsed, _ = podmanJSON(b)
+	c = podmanObject(parsed)
+	if !podmanFields(podmanObject(podmanObject(c["Config"])["Labels"]), map[string]any{workspace.Label: workspace.Transaction}) || validatePodmanMounts(c, podmanObject(c["HostConfig"]), p) != nil {
+		return kernelMeasurement{}, workRefused("changed live memory mount ownership")
+	}
+	volume, e = a.readVolume(ctx, workspace.Name)
+	if e != nil || validatePodmanVolume(append(append([]byte{'['}, volume...), ']'), workspace.Name, workspace.Label, workspace.Transaction, mountpoint) != nil || kernelVolumeCurrent(a.provision, workspace.Name, f) != nil {
+		return kernelMeasurement{}, workRefused("changed live memory volume ownership")
+	}
+	if lifetime.current(measurement.Identity) != nil || a.current(ctx) != nil || kernelNamespaceMapping(a.peer.PID) != nil {
 		return kernelMeasurement{}, workRefused("changed native process/service identity")
 	}
 	return measurement, nil

@@ -123,9 +123,10 @@ func openKernelVolume(p *podmanServiceRoot, name string) (*os.File, error) {
 	if !kernelVolumeName(name) || !p.current() {
 		return nil, Err
 	}
-	// Parent paths stay administrator-owned; only the exact data root may be
-	// owned by the agent UID. Never read contents or traverse container root.
-	for _, rel := range []string{"graph", "graph/volumes", "graph/volumes/" + name} {
+	// Private root-owned profile/graph and root-owned nonwritable volumes
+	// protect host reachability. Podman4.9.3 itself owns its named0700 parent
+	// as configured UID/GID65534; that parent is never mounted into an agent.
+	for _, rel := range []string{"graph", "graph/volumes"} {
 		fi, e := p.root.Lstat(rel)
 		if e != nil || !fi.IsDir() || fi.Mode()&os.ModeSymlink != 0 {
 			return nil, Err
@@ -141,12 +142,32 @@ func openKernelVolume(p *podmanServiceRoot, name string) (*os.File, error) {
 			return nil, Err
 		}
 	}
-	rel := "graph/volumes/" + name + "/_data"
-	fi, e := p.root.Lstat(rel)
+	rel := "graph/volumes/" + name
+	parentInfo, e := p.root.Lstat(rel)
+	if e != nil || !parentInfo.IsDir() || parentInfo.Mode()&os.ModeSymlink != 0 {
+		return nil, Err
+	}
+	parent, e := p.root.OpenRoot(rel)
+	if e != nil {
+		return nil, Err
+	}
+	defer parent.Close()
+	pf, e := parent.Open(".")
+	if e != nil {
+		return nil, Err
+	}
+	actualParent, e := pf.Stat()
+	var ps unix.Stat_t
+	pe := unix.Fstat(int(pf.Fd()), &ps)
+	pf.Close()
+	if e != nil || pe != nil || !os.SameFile(parentInfo, actualParent) || ps.Mode&07777 != 0700 || ps.Uid != 65534 || ps.Gid != 65534 {
+		return nil, Err
+	}
+	fi, e := parent.Lstat("_data")
 	if e != nil || !fi.IsDir() || fi.Mode()&os.ModeSymlink != 0 {
 		return nil, Err
 	}
-	f, e := p.root.Open(rel)
+	f, e := parent.Open("_data")
 	if e != nil {
 		return nil, Err
 	}
@@ -161,6 +182,19 @@ func openKernelVolume(p *podmanServiceRoot, name string) (*os.File, error) {
 	}
 	return f, nil
 }
+func kernelVolumeCurrent(p *podmanServiceRoot, name string, expected *os.File) error {
+	f, e := openKernelVolume(p, name)
+	if e != nil {
+		return Err
+	}
+	defer f.Close()
+	before, e := expected.Stat()
+	after, ae := f.Stat()
+	if e != nil || ae != nil || !os.SameFile(before, after) {
+		return Err
+	}
+	return nil
+}
 func kernelVolumeDevice(f *os.File) (string, error) {
 	if f == nil {
 		return "", Err
@@ -172,9 +206,56 @@ func kernelVolumeDevice(f *os.File) (string, error) {
 	}
 	return fmt.Sprintf("%d:%d", unix.Major(uint64(st.Dev)), unix.Minor(uint64(st.Dev))), nil
 }
-func measureKernel(pid int, id string, volume *os.File, expected *kernelIdentity, paused bool) (kernelMeasurement, error) {
-	refuse := func(phase string) (kernelMeasurement, error) {
-		return kernelMeasurement{}, workRefused("native kernel " + phase)
+
+type linuxKernelLifetime struct {
+	pidfd        int
+	proc, cgroup *os.Root
+}
+
+func (l *linuxKernelLifetime) close() {
+	if l.cgroup != nil {
+		l.cgroup.Close()
+	}
+	if l.proc != nil {
+		l.proc.Close()
+	}
+	unix.Close(l.pidfd)
+}
+func (l *linuxKernelLifetime) current(identity kernelIdentity) error {
+	if !pidfdLive(l.pidfd) || l.proc == nil || l.cgroup == nil {
+		return Err
+	}
+	birth, e := kernelBirth(l.proc, identity.PID)
+	cg, ce := kernelRead(l.proc, "cgroup", 4096)
+	members, me := kernelRead(l.cgroup, "cgroup.procs", 4096)
+	if e != nil || ce != nil || me != nil || birth != identity.Birth || string(bytes.TrimSuffix(cg, []byte("\n"))) != "0::"+identity.Cgroup || kernelMembers(members, identity.PID) != nil {
+		return Err
+	}
+	current, e := kernelRoot("/sys/fs/cgroup"+identity.Cgroup, unix.CGROUP2_SUPER_MAGIC)
+	if e != nil {
+		return Err
+	}
+	defer current.Close()
+	f, e := current.Open(".")
+	if e != nil {
+		return Err
+	}
+	defer f.Close()
+	held, e := l.cgroup.Open(".")
+	if e != nil {
+		return Err
+	}
+	defer held.Close()
+	a, e := f.Stat()
+	b, be := held.Stat()
+	if e != nil || be != nil || !os.SameFile(a, b) {
+		return Err
+	}
+	return nil
+}
+func measureKernel(pid int, id string, volume *os.File, expected *kernelIdentity, paused bool) (kernelMeasurement, kernelLifetime, error) {
+	refuse := func(phase string) (kernelMeasurement, kernelLifetime, error) {
+		return kernelMeasurement{}, nil, workRefused("native kernel " + phase)
 	}
 	if os.Geteuid() != 0 || pid < 1 || !regexpContainerID(id) {
 		return refuse("requires exact rootful process")
@@ -187,7 +268,13 @@ func measureKernel(pid int, id string, volume *os.File, expected *kernelIdentity
 	if e != nil {
 		return refuse("pidfd unavailable")
 	}
-	defer unix.Close(fd)
+	lifetime := &linuxKernelLifetime{pidfd: fd}
+	keep := false
+	defer func() {
+		if !keep {
+			lifetime.close()
+		}
+	}()
 	if !pidfdLive(fd) {
 		return refuse("process exited")
 	}
@@ -195,7 +282,7 @@ func measureKernel(pid int, id string, volume *os.File, expected *kernelIdentity
 	if e != nil {
 		return refuse("proc filesystem")
 	}
-	defer r.Close()
+	lifetime.proc = r
 	birth, e := kernelBirth(r, pid)
 	if e != nil {
 		return refuse("process birth")
@@ -224,7 +311,7 @@ func measureKernel(pid int, id string, volume *os.File, expected *kernelIdentity
 		}
 	}
 	mounts, e := kernelRead(r, "mountinfo", 131072)
-	if e != nil || kernelMountsBound(mounts, device) != nil {
+	if e != nil || kernelMountsProfile(mounts, device, cgroup) != nil {
 		return refuse("read-only root/bounded memory mount")
 	}
 	network, e := kernelRead(r, "net/dev", 32768)
@@ -235,12 +322,48 @@ func measureKernel(pid int, id string, volume *os.File, expected *kernelIdentity
 	if e != nil {
 		return refuse("cgroup-v2 filesystem")
 	}
-	defer cgroupRoot.Close()
+	lifetime.cgroup = cgroupRoot
+	cf, e := cgroupRoot.Open(".")
+	if e != nil {
+		return refuse("cgroup directory")
+	}
+	var cs unix.Stat_t
+	e = unix.Fstat(int(cf.Fd()), &cs)
+	cf.Close()
+	if e != nil {
+		return refuse("cgroup directory identity")
+	}
+	self, e := kernelRoot("/proc/self", unix.PROC_SUPER_MAGIC)
+	if e != nil {
+		return refuse("observer proc root")
+	}
+	selfMounts, e := kernelRead(self, "mountinfo", 131072)
+	self.Close()
+	cgDevice := fmt.Sprintf("%d:%d", unix.Major(uint64(cs.Dev)), unix.Minor(uint64(cs.Dev)))
+	if e != nil || kernelCgroupMount(selfMounts, cgDevice) != nil {
+		return refuse("cgroup mount root mapping")
+	}
+	members, e := kernelRead(cgroupRoot, "cgroup.procs", 4096)
+	if e != nil || kernelMembers(members, pid) != nil {
+		return refuse("known process cgroup membership")
+	}
+	kind, e := kernelRead(cgroupRoot, "cgroup.type", 4096)
+	if e != nil || strings.TrimSpace(string(kind)) != "domain" {
+		return refuse("domain cgroup type")
+	}
 	for name, want := range map[string]string{"memory.max": "268435456", "pids.max": "64", "cpu.max": "100000 100000"} {
 		b, e := kernelRead(cgroupRoot, name, 4096)
 		if e != nil || strings.TrimSpace(string(b)) != want {
 			return refuse("resource " + name)
 		}
+	}
+	freeze, e := kernelRead(cgroupRoot, "cgroup.freeze", 4096)
+	frozenValue := "0"
+	if paused {
+		frozenValue = "1"
+	}
+	if e != nil || strings.TrimSpace(string(freeze)) != frozenValue {
+		return refuse("freezer request state")
 	}
 	events, e := kernelRead(cgroupRoot, "cgroup.events", 4096)
 	if e != nil || kernelFrozen(events, paused) != nil {
@@ -249,8 +372,10 @@ func measureKernel(pid int, id string, volume *os.File, expected *kernelIdentity
 	endBirth, e := kernelBirth(r, pid)
 	endGroup, ge := kernelRead(r, "cgroup", 4096)
 	endDevice, ve := kernelVolumeDevice(volume)
-	if e != nil || ge != nil || ve != nil || endDevice != device || endBirth != birth || !bytes.Equal(endGroup, cg) || !pidfdLive(fd) || verifyKernelIdentity(identity) != nil {
+	endMembers, me := kernelRead(cgroupRoot, "cgroup.procs", 4096)
+	if e != nil || ge != nil || ve != nil || me != nil || kernelMembers(endMembers, pid) != nil || endDevice != device || endBirth != birth || !bytes.Equal(endGroup, cg) || !pidfdLive(fd) || verifyKernelIdentity(identity) != nil {
 		return refuse("changed process identity")
 	}
-	return kernelMeasurement{Identity: identity, Frozen: paused, Checks: map[string]bool{"native_proc_and_cgroup2": true, "pidfd_and_birth_binding": true, "uid_caps_nnp_seccomp": true, "private_namespaces": true, "loopback_only_network": true, "readonly_root_bounded_tmpfs": true, "effective_resources": true, "effective_freezer_state": true}}, nil
+	keep = true
+	return kernelMeasurement{Identity: identity, Frozen: paused, Checks: map[string]bool{"native_proc_and_cgroup2": true, "pidfd_and_birth_binding": true, "uid_caps_nnp_seccomp": true, "private_namespaces": true, "loopback_only_network": true, "readonly_root_bounded_tmpfs": true, "effective_resources": true, "effective_freezer_state": true}}, lifetime, nil
 }

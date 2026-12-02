@@ -97,5 +97,6 @@
   "authenticated_podman_api_verified": true,
   "authenticated_podman_api_evidence": "harness/evidence/050-authenticated-api-hosted.json",
   "authenticated_podman_api_review": "harness/evidence/049-independent-authenticated-api-review.md",
-  "podman_host_kernel_scope": "Internal host measurement implemented; actual privileged native Linux tests and bounded review pending. No Podman Work/recovery or public CID process probe."
+  "podman_host_kernel_scope": "Internal host measurement with bounded review053/C15-C16 fixes and local component tests; actual final native Linux controls pending. No Podman Work/recovery or public CID process probe.",
+  "podman_host_kernel_review": "harness/evidence/053-independent-native-kernel-review.md"
 }
