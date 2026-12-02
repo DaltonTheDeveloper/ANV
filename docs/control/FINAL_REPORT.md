@@ -9,26 +9,26 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Latest native diagnosis
 
-Both source05fe379 native attempts still refuse original guest mountinfo before
-all21 project cases. Exact rejected metadata is not yet observed. All ordinary
-05fe379 native/core/build/assembly, Docker/PTY, unit/scan, backend and publication
-jobs pass; those are job receipts, not a new downloaded candidate-byte proof.
+Actual097d7ca native observations now identify the mismatch: guest /work is a
+sole slave mount (`master:191` AMD64 / `master:323` ARM64), bound to the original
+host's matching shared group. The current parser requires private propagation
+and correctly refuses. Both source-free observer/freeze/cleanup receipts verify;
+both later product capability reports remain false with zero project cases.
+Read [130](../../harness/evidence/130-native-mount-result.md) for exact rows, ZIP digests, raw bytes and limits.
 
-The next diagnostic increment129 now implements fixed mount-predicate reasons
-and a test-only source-free observer using the same workArgs, fresh labelled
-128MiB memory volume and immutable-image sleep. It records the exact bounded
-guest mountinfo, including kernel-visible public-image layer paths, and selected
-host row only. Original identity/namespace/held-tmpfs/effective-freeze brackets,
-close-before-ACK-only cleanup and exact resource restoration are mandatory.
-The rejected capture remains diagnostic metadata; it cannot qualify Work.
+The next implementation has early bounded backend/security review: private guest
+or sole canonical master:N bound to original host shared:N, exact original
+propagation continuity, all existing identity/freeze/no-child/noXDEV/caps gates.
+A slave receives host-originated mounts; final refusal cannot undo prior guest
+access. The trusted host must not introduce sensitive mounts/content while live.
+No private-propagation claim or hostile-host protection is implied. Actual ingress,
+crossing/current refusal and denied guest-mount controls are required before
+qualification. No policy/admission change is implemented by this status commit.
 
-No admission predicate changes. Local race/vet/build and23 Python tests pass;
-independent bounded reviews preserve receipt-shape failures and corrected controls.
-The strengthened prelude binds exact lists/raw bytes/hash/IDs/device/transaction/
-image and requires the fifth executed observation test. Actual root observation
-is still pending. Read [129](../../harness/evidence/129-mount-observer.md); original failed attempts remain128.
-Next use the actual row and fixed predicate to choose a verified correction.
-Release BLOCKED/all80 pending; no merge or publication authorized.
+All six native/build/assembly, legacy Docker/PTY, unit/scan and both backend jobs
+pass at097d7ca; publication shards were still running at the recorded snapshot.
+These are job receipts; no new downloaded candidate-byte proof is assembled.
+Goal ACTIVE; full release BLOCKED/all80 pending. No merge or publication.
 
 ## First hosted result and next diagnostic step
 
