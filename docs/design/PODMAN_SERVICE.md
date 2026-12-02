@@ -46,8 +46,11 @@ Initialization creates a new private profile with a persistent random provision
 generation, native root/lease/role identities and exact config hashes. Storage,
 run root, cwd, HOME, authentication/registries settings, empty hooks/auto-mounts,
 OCI runtime/conmon and a private copy of the pinned seccomp policy are explicit.
-Only the fixed environment is forwarded. Changed tools/configuration, nonempty
-hooks/home, replaced/copied directories or malformed records refuse startup.
+Only the fixed environment and protected /usr/sbin:/usr/bin helper path are
+forwarded. Engine temporary state and the package-query RPM database have private
+roles. HOME contains only its pinned .rpmmacros database-path setting; hooks stay
+empty. Changed tools/configuration, unexpected home/hooks entries,
+replaced/copied directories or malformed records refuse startup.
 Profile files are cleanup/control metadata, never vault keys or approvals.
 
 A nonblocking OS lease excludes a second supervisor. Every preexisting socket,

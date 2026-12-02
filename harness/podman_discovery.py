@@ -276,7 +276,7 @@ def main():
         if args.managed_service and managed_root and 'error' in report:
             # Only metadata/names in this new fixture's generated role dirs;
             # no source, credentials or file contents are collected.
-            code = 'import json,os,pathlib,sys;p=pathlib.Path(sys.argv[1]);out={}\nfor n in ["home","hooks","engine-run","graph","run","libpod-tmp"]:\n try:\n  q=p/n;s=q.lstat();out[n]={"uid":s.st_uid,"mode":oct(s.st_mode),"identity":"unix:%d:%d"%(s.st_dev,s.st_ino),"entries":[x.name for x in list(q.iterdir())[:20]]}\n except OSError as e:out[n]={"error_type":type(e).__name__}\nprint(json.dumps(out))'
+            code = 'import json,os,pathlib,sys;p=pathlib.Path(sys.argv[1]);out={}\nfor n in ["home","hooks","engine-run","graph","run","libpod-tmp","rpmdb"]:\n try:\n  q=p/n;s=q.lstat();out[n]={"uid":s.st_uid,"mode":oct(s.st_mode),"identity":"unix:%d:%d"%(s.st_dev,s.st_ino),"entries":[x.name for x in list(q.iterdir())[:20]]}\n except OSError as e:out[n]={"error_type":type(e).__name__}\nprint(json.dumps(out))'
             diagnostic = call(['/usr/bin/sudo','-n','/usr/bin/python3','-c',code,managed_root/'profile'],expected=None)
             if diagnostic.returncode == 0:
                 report['managed_failed_role_metadata'] = json.loads(diagnostic.stdout)

@@ -24,7 +24,7 @@ import (
 
 const podmanServicePATH = "/usr/sbin:/usr/bin"
 
-var serviceRoles = []string{"home", "hooks", "engine-run", "graph", "run", "libpod-tmp"}
+var serviceRoles = []string{"home", "hooks", "engine-run", "graph", "run", "libpod-tmp", "rpmdb"}
 
 type serviceTool struct {
 	Path, SHA256, Identity string
@@ -177,6 +177,7 @@ func serviceConfig(path string, seccomp []byte) map[string][]byte {
 		"mounts.conf":     {},
 		"auth.json":       []byte("{\"auths\":{}}\n"),
 		"seccomp.json":    seccomp,
+		"home/.rpmmacros": []byte("%_dbpath " + path + "/rpmdb/data\n"),
 	}
 }
 func (p *podmanServiceRoot) environment() []string {
@@ -406,9 +407,13 @@ func (p *podmanServiceRoot) validate() error {
 			if e != nil {
 				return Err
 			}
-			entries, e := f.ReadDir(1)
+			entries, e := f.ReadDir(2)
 			f.Close()
-			if len(entries) != 0 || e != io.EOF {
+			valid := len(entries) == 0
+			if role == "home" {
+				valid = len(entries) == 1 && entries[0].Name() == ".rpmmacros" && entries[0].Type().IsRegular()
+			}
+			if !valid || e != io.EOF {
 				return workRefused("unexpected service configuration in " + role)
 			}
 		}
