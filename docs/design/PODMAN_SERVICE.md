@@ -3,8 +3,10 @@
 This increment provisions an explicit rootful Linux Podman4.9.3 service. It is
 separate from workspace admission: production Work/Trusted still select Docker,
 and full product/backend/VM/online gates remain BLOCKED. Local parser/filesystem
-tests are not daemon or kernel proof. Hosted actual provisioning/lifecycle and
-effective-control discovery plus final implementation review are pending.
+tests are not daemon or kernel proof. At source dfab641, actual provisioning,
+lifecycle and effective-control discovery pass on native Linux amd64 and arm64
+(evidence045); bounded independent implementation review044 is complete.
+Neither completes full-product/native-VM/online acceptance.
 
 The operator runs ANV outside agents as root on a trusted native Linux amd64 or
 arm64 host. Product code never invokes sudo or changes identity. This first
@@ -74,12 +76,36 @@ The hosted synthetic administrator fixture is distinct: it may invoke sudo,
 build a public scratch probe image and delete only its newly allocated temporary
 profiles after exact process/resource checks. It runs both native Linux
 architectures, actual effective isolation and normal/forced-supervisor lifecycle
-controls. Those results and their source hashes will be recorded separately.
+controls. Exact actual observations, failed development runs, log hashes and
+source provenance are in [evidence045](../../harness/evidence/045-controlled-service-hosted.json).
+The actual SIGKILL test observed direct-child termination on this Podman version;
+the retained attempt marker still blocks restart. It proves no general guarantee
+for daemon descendants, containers or interrupted termination. Six-native core
+builds and downloaded development-candidate bytes are separately verified in046.
 
 Both initial hosted runs refused their world-writable installed seccomp JSON.
 The CI-only preparation helper checks that fixed public policy against its
-protected installed-package manifest, then hardens the fixed root-owned package
-directory to0755 and policy to0644 without replacing policy bytes. This is a
+protected installed-package manifest, then removes group/other write permission
+from audited fixed root-owned public ancestors and the package directory, and
+sets the fixed policy to0644 without replacing policy bytes. The observed0777
+directories become0755. This is a
 manifest-consistency check, not a package signature or host
 attestation. Product initialization never changes system dependencies or accepts
 a writable policy. Exact prerequisite metadata is retained in CI logs.
+
+To reproduce the privileged synthetic checks, use a disposable native Ubuntu24.04
+amd64 or arm64 host with Podman4.9.3, crun, cgroup-v2/freezer support, Go1.27.4 on
+PATH, Python3 and passwordless sudo for the test administrator. The output paths
+must be new; use arm64 on an actual ARM64 host. Supply no project/auth data.
+
+```sh
+sudo -n env -i PATH=/usr/sbin:/usr/bin /usr/bin/python3 harness/prepare_podman_ci.py
+python3 harness/podman_discovery.py amd64 /tmp/anv-managed-report --managed-service
+go build -trimpath -o /tmp/anv-service-lifecycle ./cmd/anv
+python3 harness/podman_service_lifecycle.py /tmp/anv-service-lifecycle /tmp/anv-service-lifecycle-report
+```
+
+The preparation helper is for this disposable CI administrator fixture only;
+ordinary product setup must already meet its trusted dependency prerequisites.
+Run the script from the trusted checkout, outside agents. Unknown cleanup retains
+the exact fixture. Never remove a retained marker/socket to retry blindly.

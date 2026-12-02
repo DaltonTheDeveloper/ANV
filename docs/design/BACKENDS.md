@@ -5,10 +5,12 @@ on Linux, macOS, Windows and WSL2, on both required architectures. Existing
 production execution remains Linux Docker only. No Podman/VM/online support is
 enabled by a discovery test, and none of the80 gates is waived.
 
-The next service-provisioning increment is implemented in PODMAN_SERVICE.md:
+The service-provisioning increment is described in PODMAN_SERVICE.md:
 explicit rootful Linux operator, private pinned configuration/tools/storage,
-foreground lease and durable unresolved-start block. Its actual hosted proof and
-implementation review are pending. It does not enable Podman Work/Trusted.
+foreground lease and durable unresolved-start block. At dfab641, actual native
+Linux amd64+arm64 readiness/lifecycle/effective-control tests pass in045 and
+bounded independent implementation review044 is complete. It does not enable
+Podman Work/Trusted; full native/backend/VM/online gates remain incomplete.
 
 The first implementation introduces a closed runtimeClient interface with a
 Docker adapter. A transaction retains its selected executable/config/client for
@@ -31,6 +33,9 @@ This parser does not attest the service configuration or effective kernel state,
 does not accept project inputs and is not a production backend selection.
 Discovery precompiles that acceptance binary before starting its15s-idle service,
 so cold compilation cannot expire the service while its resources await cleanup.
+The optional --managed-service fixture instead starts the actual ANV supervisor
+with its explicit time=0 child service. That report binds the actual private
+containers.conf digest to the provision and records verified direct-child argv.
 
 `anv backend-check IMAGE_SHA256` exercises the current Linux Docker workspace
 with generated public text and fixed sleep/tar operations, validates the result
@@ -102,6 +107,12 @@ exact fixture for administrator inspection; no unrelated prune is permitted.
 Product code never invokes sudo. Rootless and desktop-VM prerequisites will be
 recorded with their implementation and actual native tests; they are unsupported
 until then, and this command cannot complete their release gates.
+
+For actual controlled-product-service discovery and lifecycle instructions, see
+[PODMAN_SERVICE.md](PODMAN_SERVICE.md). Current evidence045 includes both manual
+and product-managed service tests on each Linux architecture;046 separately
+verifies downloaded native artifacts. A ready administrator service is a setup
+primitive, not permission to pass projects/authentication to Podman Work.
 
 The early independent design review is recorded separately in evidence030.
 It is not runtime or final-product certification. Discovery results, production

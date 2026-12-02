@@ -35,6 +35,13 @@ cleans only the identified interrupted workspace and refuses active leases.
 Hosted Docker recovery and six-native state/lease/CLI checks pass (evidence040–041).
 Read the exact scope and unresolved fault windows in [recovery](design/RECOVERY.md) before use.
 
+The separate [controlled Podman service commands](design/PODMAN_SERVICE.md)
+provision a private rootful administrator service on native Linux amd64/arm64.
+Actual setup/lifecycle/effective-control checks pass in045; this does not enable
+Podman `work`, `project-work`, trusted execution or common recovery. Keep its full
+administrator socket outside agents. Rootless, macOS/Windows VM and WSL2 service
+paths remain unfinished.
+
 On supported Linux Docker, `anv backend-check IMAGE_SHA256` checks the reviewed
 image's offline memory-workspace/freeze/copy/cleanup path using generated public
 text before using a project. It requires preinstalled `/bin/sleep` and `/bin/tar`

@@ -1,5 +1,11 @@
 # Controlled rootful Podman service: local checkpoint
 
+Follow-up: source dfab641 now passes actual native Linux amd64+arm64 service
+provisioning, lifecycle and effective-control discovery in evidence045. Bounded
+independent implementation review044 verified C11–C14 fixes;046 verifies ten
+downloaded ZIPs and six-native development artifacts. The original local
+checkpoint below remains historical; Podman Work/Trusted admission stays disabled.
+
 Baseline8966d24. This increment provisions a dedicated Linux Podman4.9.3 service
 only. Production Work/Trusted still select Docker. All80 full-product gates stay
 pending; rootless/native-VM/WSL2/backend-recovery/online admission is unfinished.
