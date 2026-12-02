@@ -1,0 +1,53 @@
+import ast, copy, json, subprocess, sys
+from pathlib import Path
+from types import SimpleNamespace
+sys.path.insert(0,'/workspace/scratch/anv-backend-publication-final2-mwbuxxrb/harness')
+from publication_matrix import case_names, checkpoint, parse_case
+from test_publication_matrix import positive, IMAGE, ORIGINAL, BINDING
+raw=Path('/workspace/scratch/anv-backend-publication-final2-mwbuxxrb/harness/podman_discovery.py').read_text()
+tree=ast.parse(raw)
+branch=next(n for n in ast.walk(tree) if isinstance(n,ast.If) and isinstance(n.test,ast.Attribute) and isinstance(n.test.value,ast.Name) and n.test.value.id=='args' and n.test.attr=='publication_shard')
+main=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='main')
+outer=next(n for n in main.body if isinstance(n,ast.Try) and n.finalbody)
+guard=next(n for n in outer.finalbody if isinstance(n,ast.If) and isinstance(n.test,ast.Name) and n.test.id=='forward_pending')
+code=compile(ast.fix_missing_locations(ast.Module(body=[branch],type_ignores=[])),'extracted-matrix-branch','exec')
+guardcode=compile(ast.fix_missing_locations(ast.Module(body=[guard],type_ignores=[])),'existing-retention-guard','exec')
+results={}
+for mode in ['valid','pre-checkpoint-error','post-checkpoint-error','final-checkpoint-error','nonzero','timeout-second-case','parse-error','skip','duplicate','wrong-case','false-teardown','normal-mode']:
+    calls=[];writes=[];ns={}
+    class Output:
+        def __truediv__(self,name):assert name=='publication-checkpoint.json';return self
+        def write_text(self,text):
+            writes.append(json.loads(text))
+            assert writes[-1]['qualification_pass'] is False and writes[-1]['cleanup_authority'] is False
+            if (mode=='pre-checkpoint-error' and len(writes)==1) or (mode=='post-checkpoint-error' and len(writes)==2) or (mode=='final-checkpoint-error' and len(writes)==16):raise OSError('synthetic checkpoint failure')
+    def call(argv,**kwargs):
+        assert kwargs=={'timeout':210}  # checked call expected=0 default unchanged
+        assert '-test.run=^TestPodmanPublicationMatrix$' in argv and '-test.count=1' in argv
+        case=next(v.split('=',1)[1] for v in argv if v.startswith('ANV_PUBLICATION_MATRIX_CASE='))
+        assert ns['forward_pending'] is True and writes[-1]['pending_case']==case
+        calls.append(case)
+        if mode=='nonzero':raise RuntimeError('synthetic checked nonzero exit')
+        if mode=='timeout-second-case' and len(calls)==2:raise subprocess.TimeoutExpired(argv,210)
+        row=positive(case)
+        if mode=='wrong-case':row=positive(case_names('phase')[0])
+        if mode=='false-teardown':row['administrator_exact_teardown']=False
+        data=('ANV_PUBLICATION_MATRIX_OBSERVATION='+json.dumps(row)+'\n--- PASS: TestPodmanPublicationMatrix (1.00s)\nPASS\n').encode()
+        if mode=='parse-error':data=b'ANV_PUBLICATION_MATRIX_OBSERVATION={invalid}\n'
+        if mode=='skip':data=b'--- SKIP: TestPodmanPublicationMatrix (0.00s)\nPASS\n'
+        if mode=='duplicate':data+=data
+        return SimpleNamespace(stdout=data)
+    report={'source_commit':'a'*40};caps={}
+    ns.update(args=SimpleNamespace(arch='amd64',publication_shard=None if mode=='normal-mode' else 'exec'),publication_cases=case_names,publication_checkpoint=checkpoint,parse_publication_case=parse_case,report=report,caps=caps,output=Output(),call=call,json=json,PATH='/synthetic-path',profile=Path('/synthetic-profile'),profile_test='/synthetic-not-run',image=IMAGE,token=ORIGINAL,operation={'native_retirement':{'locator':{'binding':BINDING}}},forward_pending=False,cleanup_ok=True)
+    error=None
+    try:exec(code,ns)
+    except Exception as e:error=type(e).__name__;report['error']=error
+    exec(guardcode,ns)
+    if mode=='valid':assert error is None and len(calls)==8 and len(writes)==16 and not ns['forward_pending'] and ns['cleanup_ok'] is True and caps['managed_publication_exec_eight_cases_only'] is True
+    elif mode=='normal-mode':assert error is None and not calls and not writes and not caps and ns['cleanup_ok'] is True
+    else:
+        assert error and ns['forward_pending'] is True and ns['cleanup_ok'] is False and not caps
+        expected=0 if mode=='pre-checkpoint-error' else 2 if mode=='timeout-second-case' else 8 if mode=='final-checkpoint-error' else 1
+        assert len(calls)==expected
+    results[mode]={'error_type':error,'invocations':len(calls),'checkpoint_writes':len(writes),'retained':not ns['cleanup_ok'],'matrix_cap':bool(caps)}
+print(json.dumps(results,indent=2))

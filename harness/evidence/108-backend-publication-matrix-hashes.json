@@ -1,0 +1,68 @@
+{
+  "baseline": "543d7dde306bcfec3b0288425e6bd73510908338",
+  "snapshot": "/workspace/scratch/anv-backend-publication-matrix-37f2ejef",
+  "initial_files": {
+    "harness/publication_matrix.py": "9b4b61d8fa152ab1391a00f8b51be4c190b90f04cb53841fc2ba5716911b900b",
+    "harness/test_publication_matrix.py": "7a2825a074cebda27355a130ee0e3ca10a7c78afbe8176c18cc6eb68bac59dff",
+    "harness/podman_discovery.py": "f4a39b23b7f125a57e38507b9c1aec2179acdc4ce168c1e406a593a76ce7f4c2",
+    ".github/workflows/publication-matrix.yml": "81439e14ec23cd3597f2424a49536130752285ed098aea4534c584b6bf91b312",
+    ".github/workflows/verify.yml": "028306bfd301f99fc2396d90e2eb340d20d304ea259b6a017609aa604de20f59",
+    "harness/native_core.py": "030de0597885fe3796cfdb3fd2168df7c17e2cd1f67e53bb3aa5989705a11905",
+    "docs/design/PODMAN_PUBLICATION_MATRIX.md": "735ee75daef80dc94f921de5d82afa894f6b6ee1c0e5dec883540002a5e8fa42",
+    "internal/guard/podman_publication_matrix_acceptance_test.go": "57119618999fd63d0668a2ed26fdc833db5719817cb6202900c1525e089e27fb",
+    "internal/guard/podman_publication_matrix_test.go": "e8a8446c16841365ef7999d1aa67bb0be417cba8fc3f2ecf421bfb0949f905af"
+  },
+  "scope": "Pythonparser/driver/workflow/doc implementation; Go fixture independently reviewed separately.",
+  "first_fixed_snapshot": "/workspace/scratch/anv-backend-publication-final-nqcltli5",
+  "first_fixed_files": {
+    "harness/publication_matrix.py": "4ce3055e10769e08b69b229d977ed1caf646106ac3ea1a3516bc3396a43a161c",
+    "harness/test_publication_matrix.py": "32a30904d5b90ea812ec1bfcbc8c5ac85976b062648e95ab3fa1ec2618256f4e",
+    "harness/podman_discovery.py": "f4a39b23b7f125a57e38507b9c1aec2179acdc4ce168c1e406a593a76ce7f4c2",
+    ".github/workflows/publication-matrix.yml": "81439e14ec23cd3597f2424a49536130752285ed098aea4534c584b6bf91b312",
+    ".github/workflows/verify.yml": "028306bfd301f99fc2396d90e2eb340d20d304ea259b6a017609aa604de20f59",
+    "harness/native_core.py": "030de0597885fe3796cfdb3fd2168df7c17e2cd1f67e53bb3aa5989705a11905",
+    "docs/design/PODMAN_PUBLICATION_MATRIX.md": "1f20b8990c37c8f03ea51d05e79b49e89db2e19e195dd84921630a238544f2eb",
+    "internal/guard/podman_publication_matrix_acceptance_test.go": "57119618999fd63d0668a2ed26fdc833db5719817cb6202900c1525e089e27fb",
+    "internal/guard/podman_publication_matrix_test.go": "e8a8446c16841365ef7999d1aa67bb0be417cba8fc3f2ecf421bfb0949f905af"
+  },
+  "final_snapshot": "/workspace/scratch/anv-backend-publication-final2-mwbuxxrb",
+  "final_files": {
+    "harness/publication_matrix.py": "1294d505c694ed3919426ebda10afb0e2d1537bf72e4775a4b7adf7a35729067",
+    "harness/test_publication_matrix.py": "cf499ee505dcac9d0235affc07f2617adf12f6db63f4e28166afeb3003964509",
+    "harness/podman_discovery.py": "f4a39b23b7f125a57e38507b9c1aec2179acdc4ce168c1e406a593a76ce7f4c2",
+    ".github/workflows/publication-matrix.yml": "81439e14ec23cd3597f2424a49536130752285ed098aea4534c584b6bf91b312",
+    ".github/workflows/verify.yml": "028306bfd301f99fc2396d90e2eb340d20d304ea259b6a017609aa604de20f59",
+    "harness/native_core.py": "030de0597885fe3796cfdb3fd2168df7c17e2cd1f67e53bb3aa5989705a11905",
+    "docs/design/PODMAN_PUBLICATION_MATRIX.md": "1f20b8990c37c8f03ea51d05e79b49e89db2e19e195dd84921630a238544f2eb",
+    "internal/guard/podman_publication_matrix_acceptance_test.go": "57119618999fd63d0668a2ed26fdc833db5719817cb6202900c1525e089e27fb",
+    "internal/guard/podman_publication_matrix_test.go": "e8a8446c16841365ef7999d1aa67bb0be417cba8fc3f2ecf421bfb0949f905af",
+    "harness/evidence/096-synthetic-validator-positive.json": "57b1f1057a80dd69380cdb1edda84fbac3bef21414d5dde75680ee68f2fcc8bc"
+  },
+  "evidence": {
+    "anv-backend-publication-matrix-initial-controls-543d7dd.py": "bcc17b6a44b5d632857c7dd42f2ddf6eff03f1e316d59f31197af1cef4ce4f2c",
+    "anv-backend-publication-matrix-initial-controls-543d7dd.log": "1efc428f21693f70c4f91229fee804383a209b2c89a75c2ea5d9fdd1d2ca2fa4",
+    "anv-backend-publication-original-native-controls-543d7dd.py": "52d7908bc4e3ea9f2bb48f6cac9bf9e37851d13409144612ccdfd2ed3b8af28c",
+    "anv-backend-publication-original-native-controls-543d7dd.log": "69fd64dcae5ecebd4a46e8ded89b1083ad49415383859ced90938924368de73a",
+    "anv-backend-publication-first-fix-controls-543d7dd.py": "136151b23f35506734e278a02e6951ebcb5af9b324fe1f88750788470215e87f",
+    "anv-backend-publication-first-fix-controls-543d7dd.log": "f3c9c66763228516add20cb755d8f0f337083f695d84285d91b851396e75b986",
+    "anv-backend-publication-matrix-initial-unit-543d7dd.log": "701477cd1912378997458f6a4682a5368d11fdf672e1e89ea7bce4fab4aeac3d",
+    "anv-backend-publication-matrix-wiring-controls-543d7dd.py": "acfb56594fd06f388cf9edfb6b7ceb053a8742be5414814f511d9dc90c8225fc",
+    "anv-backend-publication-matrix-wiring-controls-543d7dd.log": "e707a332db0ef86071e0e76b8122579657a79c78cade4036695ca67aca19eb41",
+    "anv-backend-publication-matrix-baseline-preservation-543d7dd.json": "6def976309d9dc3919fbcd946ac655a3061a4052f8b8edf5f5a96f3a48830a9e",
+    "anv-backend-publication-final-controls-543d7dd.py": "18127a9d899ed00a6e32e0c64dbca1b308006a6f53446b5a1e214c2ae44ec575",
+    "anv-backend-publication-final-controls-543d7dd.log": "a6562de442b6b9ddbd8a0d7f7180a1070e9118c581e32e97901c126e1c0faca8",
+    "anv-backend-publication-final-wiring-543d7dd.py": "d2f086572d9c911beb217c0a62f3ca68aef039c0b1b1d01dc06a6baf9dd0757c",
+    "anv-backend-publication-final-wiring-543d7dd.log": "e707a332db0ef86071e0e76b8122579657a79c78cade4036695ca67aca19eb41",
+    "anv-backend-publication-final-unit-543d7dd.log": "08788ee25b1efac32c8560825e9569b778166dbc0644f1785acfbf100cb3f13f",
+    "anv-backend-publication-optimized-control-543d7dd.py": "bdb31040e2bbe3c5cf3406c8eaf3ce8f431acacad23485415a03d89d19969176",
+    "anv-backend-publication-optimized-control-543d7dd.log": "9741291e2a1b3aa5baaa2113a803a2188f45fc50f2c04c165a2f6c50650722bc",
+    "anv-backend-publication-workflow-controls-543d7dd.json": "dac3f8d43e7143c19a888506a8cfdfb4ba2029c25b6884da98353377d0479a3b",
+    "anv-backend-publication-checked-call-cli-controls-543d7dd.json": "4fa783daf8da563640b506e4f15aaacb0418369744b7c1d71c9e4ea6d25fd864"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-backend-publication-matrix-implementation-review-543d7dd.md",
+    "sha256": "82867d7bf6bc7837e7f7737ab388f138e4bb350cf9640e47c5fc91bcbca75f69"
+  },
+  "observed_final_head": "543d7dde306bcfec3b0288425e6bd73510908338",
+  "final_shared_matches": true
+}

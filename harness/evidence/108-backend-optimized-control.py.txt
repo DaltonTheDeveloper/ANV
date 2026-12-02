@@ -1,0 +1,10 @@
+import sys
+sys.path.insert(0,sys.argv[1])
+import publication_matrix as p
+calls=[lambda:p.parse_case(b'', '', '', '', {}),lambda:p.validate_case({}, '', '', '', {}),lambda:p.checkpoint('a'*40,'amd64','exec',[],'directory-error:exec-create-begin')]
+for call in calls:
+ try:call()
+ except RuntimeError as error:
+  assert 'Optimized Python cannot verify' in str(error)
+ else:raise SystemExit('optimized parser unexpectedly accepted')
+print('all3optimized entrypoints refused')

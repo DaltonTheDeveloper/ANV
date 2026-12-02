@@ -1,0 +1,27 @@
+{
+  "cartesian_jobs": [
+    {
+      "arch": "amd64",
+      "shard": "exec",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "amd64",
+      "shard": "phase",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "arm64",
+      "shard": "exec",
+      "runner": "ubuntu-24.04-arm"
+    },
+    {
+      "arch": "arm64",
+      "shard": "phase",
+      "runner": "ubuntu-24.04-arm"
+    }
+  ],
+  "aggregate_minutes": 60,
+  "fail_fast": false,
+  "native_runtime_claim": false
+}

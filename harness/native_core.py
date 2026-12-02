@@ -118,6 +118,9 @@ def main():
                  'TestServiceToolStreamingDigestParity',
                  'TestServiceToolStreamingDigestBoundsAndFaults',
                  'TestServiceToolStreamingFreshSameHandle',
+                 'TestPublicationMatrixClosedPlan',
+                 'TestPublicationMatrixReceiptAndPartialWrite',
+                 'TestPublicationMatrixTerminalReceiptEOFAndBounds',
                  'TestPodmanLivePublicationClosedKindsAndFreshBinding',
                  'TestPodmanLivePublicationFullBoundaryPreservation']:
         assert '--- PASS: '+test+' (' in native_tests, 'API observation control did not execute: '+test

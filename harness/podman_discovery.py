@@ -22,6 +22,7 @@ import tempfile
 import threading
 import time
 import uuid
+from publication_matrix import case_names as publication_cases, checkpoint as publication_checkpoint, parse_case as parse_publication_case
 
 PATH = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
 TMPFS = 'rw,nosuid,nodev,exec,size=134217728,mode=0700,uid=65534,gid=65534'
@@ -254,7 +255,10 @@ def main():
     parser.add_argument('arch', choices=['amd64', 'arm64'])
     parser.add_argument('output')
     parser.add_argument('--managed-service', action='store_true')
+    parser.add_argument('--publication-shard', choices=['exec','phase'])
     args = parser.parse_args()
+    if args.publication_shard and not args.managed_service:
+        parser.error('publication shards require a dedicated managed service')
     output = pathlib.Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     report = {'classification': 'SYNTHETIC_DISCOVERY_ONLY', 'production_backend_enabled': False,
@@ -679,6 +683,33 @@ os.close(procfd);os.close(pidfd)
             report['native_local_publication_faults'] = faults
             report['local_publication_fault_fixture_seconds'] = fault_seconds
             caps['managed_local_publication_two_refusals_only'] = True
+            if args.publication_shard:
+                # Additional tests never replace any existing baseline gate.
+                completed = []
+                expected = publication_cases(args.publication_shard)
+                for case in expected:
+                    forward_pending = True
+                    # A checkpoint write failure must retain the profile too.
+                    state = publication_checkpoint(report['source_commit'],args.arch,args.publication_shard,completed,case)
+                    (output/'publication-checkpoint.json').write_text(json.dumps(state,indent=2)+'\n')
+                    matrix_test = call(['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,
+                                        'ANV_PODMAN_SERVICE_PROFILE='+str(profile),
+                                        'ANV_PODMAN_OPERATIONS_IMAGE=sha256:'+image,
+                                        'ANV_PODMAN_OPERATIONS_TRANSACTION='+token,
+                                        'ANV_PUBLICATION_MATRIX_CASE='+case,
+                                        profile_test,'-test.run=^TestPodmanPublicationMatrix$','-test.count=1','-test.v'],timeout=210)
+                    row, seconds = parse_publication_case(matrix_test.stdout,case,image,token,operation['native_retirement']['locator']['binding'])
+                    completed.append(row)
+                    state = publication_checkpoint(report['source_commit'],args.arch,args.publication_shard,completed,expected[len(completed)] if len(completed)<len(expected) else '')
+                    (output/'publication-checkpoint.json').write_text(json.dumps(state,indent=2)+'\n')
+                    report.setdefault('publication_case_seconds',{})[case] = seconds
+                    forward_pending = False
+                assert [row['case'] for row in completed] == expected and len(completed) == 8
+                report['publication_matrix'] = {'classification':'SCOPED_NATIVE_PUBLICATION_SEAMS_ONLY',
+                                                'shard':args.publication_shard,'expected_cases':expected,
+                                                'cases':completed,'full_fault_matrix_qualified':False,
+                                                'action_barrier':False,'provider_recovery':False,'workspace_admission':False}
+                caps['managed_publication_'+args.publication_shard+'_eight_cases_only'] = True
         server_socket = socket.socket()
         server_socket.bind(('127.0.0.1', 0))
         server_socket.listen()

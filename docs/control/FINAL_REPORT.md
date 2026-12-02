@@ -9,6 +9,24 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
+The next test-only phase implements all eight local publication events in both
+storage-error and operation-child cancellation modes: 16 separate fresh native
+fixtures per architecture. It adds original same-connection execution receipts,
+whole finite stdout/stderr with real wire EOF, attempted/returned write counts,
+healthy outer-context refusal probes and separate known-receipt administrator
+teardown. Early reviews107 and bounded Go/backend reviews108 preserve the plan and fixed
+image-command, canonical-record/type and stream-header findings. Portable parser/race/vet/build checks pass. Production Go
+is byte-identical to the component below. Actual matrix execution is still
+pending; no new native qualification is claimed by these tests.
+
+The dedicated aggregate workflow has exec/phase shards on Linux AMD64 and ARM64.
+Each case keeps the existing180-second context/210-second process cap; the new
+aggregate job budgets60 minutes. Its checkpoints are always incomplete progress,
+never qualification or cleanup authority. Missing/partial receipts, unrun cases,
+failed validation or checkpoint failure retain the exact dedicated profile.
+The existing backend workflow and its15-minute limit remain unchanged. Read
+`docs/design/PODMAN_PUBLICATION_MATRIX.md` for exact scope and runnable commands.
+
 At verified component source `b60adf6`, fresh tool hashing and the internal basic
 forward protocol pass all six native core/build suites twice. Actual rootful
 Linux AMD64 and ARM64 fixtures also pass twice: four protected tools match the
@@ -31,9 +49,11 @@ Docker/source/contract and pinned Linux/macOS vulnerability checks pass twice.
 All 12 downloaded ZIP digests, internal checksums, exact Git source archives,
 six native clean-build/cross-run binary pairs and additional local Linux builds
 verify in 106. Standalone offline replay is provided. Artifacts are development
-candidates pinned to `b60adf6`; this evidence/docs checkpoint has a different
-full archive while preserving the tested operative code. No official package
-or release is published. Read 105-tool-stream-hosted.json and 106-verification.md.
+candidates pinned to `b60adf6`. Historical checkpoint106 preserved the tested
+operative files. The current test/harness/workflow delta changes that source
+set and requires separate native qualification; production Go stays unchanged.
+No official package or release is published. Read105-tool-stream-hosted.json and
+106-verification.md for the historical component proof.
 
 These results qualify basic order and two local faults. Full publication,
 custody, cancellation, crash, lost-reply and late-action coverage remains open.

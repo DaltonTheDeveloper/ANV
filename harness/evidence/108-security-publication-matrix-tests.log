@@ -1,0 +1,70 @@
+=== RUN   TestPublicationMatrixTerminalReceiptEOFAndBounds
+=== RUN   TestPublicationMatrixTerminalReceiptEOFAndBounds/valid
+=== RUN   TestPublicationMatrixTerminalReceiptEOFAndBounds/truncated
+=== RUN   TestPublicationMatrixTerminalReceiptEOFAndBounds/capped-prefix
+--- PASS: TestPublicationMatrixTerminalReceiptEOFAndBounds (0.05s)
+    --- PASS: TestPublicationMatrixTerminalReceiptEOFAndBounds/valid (0.00s)
+    --- PASS: TestPublicationMatrixTerminalReceiptEOFAndBounds/truncated (0.00s)
+    --- PASS: TestPublicationMatrixTerminalReceiptEOFAndBounds/capped-prefix (0.00s)
+=== RUN   TestPublicationMatrixClosedPlan
+--- PASS: TestPublicationMatrixClosedPlan (0.00s)
+=== RUN   TestPublicationMatrixReceiptAndPartialWrite
+=== RUN   TestPublicationMatrixReceiptAndPartialWrite/length
+=== RUN   TestPublicationMatrixReceiptAndPartialWrite/chunked
+=== RUN   TestPublicationMatrixReceiptAndPartialWrite/close
+=== RUN   TestPublicationMatrixReceiptAndPartialWrite/truncated
+=== RUN   TestPublicationMatrixReceiptAndPartialWrite/malformed
+--- PASS: TestPublicationMatrixReceiptAndPartialWrite (0.05s)
+    --- PASS: TestPublicationMatrixReceiptAndPartialWrite/length (0.00s)
+    --- PASS: TestPublicationMatrixReceiptAndPartialWrite/chunked (0.00s)
+    --- PASS: TestPublicationMatrixReceiptAndPartialWrite/close (0.00s)
+    --- PASS: TestPublicationMatrixReceiptAndPartialWrite/truncated (0.00s)
+    --- PASS: TestPublicationMatrixReceiptAndPartialWrite/malformed (0.00s)
+=== RUN   TestSecurityMatrixReceiptBoundsAndAmbiguity
+=== RUN   TestSecurityMatrixReceiptBoundsAndAmbiguity/framed-positive
+=== RUN   TestSecurityMatrixReceiptBoundsAndAmbiguity/body-limit
+=== RUN   TestSecurityMatrixReceiptBoundsAndAmbiguity/duplicate-id
+=== RUN   TestSecurityMatrixReceiptBoundsAndAmbiguity/truncated
+=== RUN   TestSecurityMatrixReceiptBoundsAndAmbiguity/extra-after-body
+=== RUN   TestSecurityMatrixReceiptBoundsAndAmbiguity/encoded
+=== RUN   TestSecurityMatrixReceiptBoundsAndAmbiguity/wrong-method
+=== RUN   TestSecurityMatrixReceiptBoundsAndAmbiguity/count-mismatch
+=== RUN   TestSecurityMatrixReceiptBoundsAndAmbiguity/close-no-wire-eof
+=== RUN   TestSecurityMatrixReceiptBoundsAndAmbiguity/close-wire-eof-positive
+--- PASS: TestSecurityMatrixReceiptBoundsAndAmbiguity (0.00s)
+    --- PASS: TestSecurityMatrixReceiptBoundsAndAmbiguity/framed-positive (0.00s)
+    --- PASS: TestSecurityMatrixReceiptBoundsAndAmbiguity/body-limit (0.00s)
+    --- PASS: TestSecurityMatrixReceiptBoundsAndAmbiguity/duplicate-id (0.00s)
+    --- PASS: TestSecurityMatrixReceiptBoundsAndAmbiguity/truncated (0.00s)
+    --- PASS: TestSecurityMatrixReceiptBoundsAndAmbiguity/extra-after-body (0.00s)
+    --- PASS: TestSecurityMatrixReceiptBoundsAndAmbiguity/encoded (0.00s)
+    --- PASS: TestSecurityMatrixReceiptBoundsAndAmbiguity/wrong-method (0.00s)
+    --- PASS: TestSecurityMatrixReceiptBoundsAndAmbiguity/count-mismatch (0.00s)
+    --- PASS: TestSecurityMatrixReceiptBoundsAndAmbiguity/close-no-wire-eof (0.00s)
+    --- PASS: TestSecurityMatrixReceiptBoundsAndAmbiguity/close-wire-eof-positive (0.00s)
+=== RUN   TestSecurityMatrixFrameReceiptRefusals
+=== RUN   TestSecurityMatrixFrameReceiptRefusals/positive
+=== RUN   TestSecurityMatrixFrameReceiptRefusals/no-real-eof
+=== RUN   TestSecurityMatrixFrameReceiptRefusals/counter-not-full-prefix
+=== RUN   TestSecurityMatrixFrameReceiptRefusals/reserved-frame-bits
+=== RUN   TestSecurityMatrixFrameReceiptRefusals/partial-next-header
+=== RUN   TestSecurityMatrixFrameReceiptRefusals/unexpected-output
+--- PASS: TestSecurityMatrixFrameReceiptRefusals (0.00s)
+    --- PASS: TestSecurityMatrixFrameReceiptRefusals/positive (0.00s)
+    --- PASS: TestSecurityMatrixFrameReceiptRefusals/no-real-eof (0.00s)
+    --- PASS: TestSecurityMatrixFrameReceiptRefusals/counter-not-full-prefix (0.00s)
+    --- PASS: TestSecurityMatrixFrameReceiptRefusals/reserved-frame-bits (0.00s)
+    --- PASS: TestSecurityMatrixFrameReceiptRefusals/partial-next-header (0.00s)
+    --- PASS: TestSecurityMatrixFrameReceiptRefusals/unexpected-output (0.00s)
+=== RUN   TestSecurityMatrixReturnedWriteAccounting
+=== RUN   TestSecurityMatrixReturnedWriteAccounting/zero-without-error
+=== RUN   TestSecurityMatrixReturnedWriteAccounting/short-without-error
+=== RUN   TestSecurityMatrixReturnedWriteAccounting/all-bytes-with-error
+=== RUN   TestSecurityMatrixReturnedWriteAccounting/complete-positive
+--- PASS: TestSecurityMatrixReturnedWriteAccounting (0.05s)
+    --- PASS: TestSecurityMatrixReturnedWriteAccounting/zero-without-error (0.00s)
+    --- PASS: TestSecurityMatrixReturnedWriteAccounting/short-without-error (0.00s)
+    --- PASS: TestSecurityMatrixReturnedWriteAccounting/all-bytes-with-error (0.00s)
+    --- PASS: TestSecurityMatrixReturnedWriteAccounting/complete-positive (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.174s

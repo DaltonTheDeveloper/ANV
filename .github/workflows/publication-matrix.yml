@@ -1,0 +1,40 @@
+name: publication-matrix
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: publication-matrix-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  publication:
+    name: publication-${{ matrix.arch }}-${{ matrix.shard }}
+    # New aggregate suite: baseline plus8 independent finite cases. Every
+    # individual fixture/process remains180/210s; normal backend job stays15min.
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
+        shard: [exec, phase]
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          architecture: ${{ matrix.arch }}
+      - name: Prepare dedicated synthetic native fixture
+        run: sudo -n /usr/bin/env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/python3 harness/prepare_podman_ci.py
+      - name: Existing baseline plus exact publication shard
+        run: python3 harness/podman_discovery.py '${{ matrix.arch }}' publication-out --managed-service --publication-shard '${{ matrix.shard }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publication-${{ matrix.arch }}-${{ matrix.shard }}
+          path: publication-out/
+          if-no-files-found: error

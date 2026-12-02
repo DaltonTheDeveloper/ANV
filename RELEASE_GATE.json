@@ -189,5 +189,15 @@
   "podman_tool_streaming_evidence": "harness/evidence/105-tool-stream-hosted.json",
   "podman_live_publication_basic_native_verified": true,
   "podman_live_publication_basic_native_scope": "b60adf6 actual native rootful Linux amd64+arm64 twice:24record/11POST/3terminalcommands and2scoped sync/phase refusals under unchanged180/210. Sixnative core/new4publicationgroups twice and12ZIP/nativebytes/replay106. Fullfault/crash/lostreply/lateaction/barrier/recovery/Work pending; broad publication/provider verification stays false.",
-  "podman_live_publication_basic_native_evidence": "harness/evidence/105-tool-stream-hosted.json"
+  "podman_live_publication_basic_native_evidence": "harness/evidence/105-tool-stream-hosted.json",
+  "podman_publication_matrix_implemented": true,
+  "podman_publication_matrix_native_verified": false,
+  "podman_publication_matrix_scope": "Test-only16localpublicationcases (8events x directory-error/operation-child cancel) implemented over543d7dd; portable controls pass, actual Linux amd64+arm64 execution pending. Original receipts/full stream EOF/dial-write accounting/live outer context/separate administrator scope; no fullfault/crash/lostreply/actionbarrier/recovery/public Work or platform/online/product admission.",
+  "podman_publication_matrix_design": "docs/design/PODMAN_PUBLICATION_MATRIX.md",
+  "podman_publication_matrix_early_reviews": [
+    "harness/evidence/107-security-publication-matrix-design.md",
+    "harness/evidence/107-backend-publication-matrix-design.md"
+  ],
+  "podman_publication_matrix_review": "harness/evidence/108-security-publication-matrix-review.md",
+  "podman_publication_matrix_backend_review": "harness/evidence/108-backend-publication-matrix-review.md"
 }
