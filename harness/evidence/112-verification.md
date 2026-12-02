@@ -32,6 +32,11 @@ tested tree; it makes no network request. The exact PR commit bytes are preserve
 and their Git OID/tree checked, so the temporary PR merge object is unnecessary.
 Use a repository clone containing eacea81 in its history. Optimized Python refuses.
 
+A fresh single-branch clone at checkpoint
+5d3708d50ef5a99bd1585756c364e0552dfac124 also passes. It had no alternates and no
+temporary PR merge object before replay; 112-fresh-clone-replay.log preserves
+the result. The full checkpoint SHA was checked against the root checkout.
+
 Exact raw reports are stored as gzip with both stored and uncompressed SHA256
 digests. The 159 selected product/test/build/workflow/contract/CI-input files in
 112-operative-source-hashes.json match the tested source, digest
