@@ -33,6 +33,14 @@ for durable unmounted-volume custody. Native VM/WSL2, portable trusted-app
 injection, PTY/full text/dependencies/network/separate limited real agents,
 complete migration faults, packages and final full review remain mandatory.
 
+Early V2/common Work review069 records the next implementation prerequisites:
+a retained closeable process/volume session, native parent custody across mount
+cycles, canonical durable started/candidate/ACK ordering and poison behavior,
+and typed Present/Absent/Unknown recovery. Existing lifecycle remove cannot
+reconcile a committed DELETE with a lost reply; recovery needs its own exact
+known-CID path. These are design requirements, with no V2 implementation or
+runtime admission claim. See docs/design/PODMAN_V2_JOURNAL.md.
+
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
 incomplete until their complete native/backend/online requirements pass.
 
