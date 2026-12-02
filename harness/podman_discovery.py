@@ -114,6 +114,10 @@ def main():
         observed = call(['go', 'env', 'GOHOSTOS', 'GOHOSTARCH'], custom_env=build_env).stdout.decode().split()
         assert observed == ['linux', args.arch]
         call(['go', 'build', '-trimpath', '-o', temporary / 'context/probe', './harness/backendprobe'], custom_env=build_env)
+        # Compile before starting the15s-idle fixture service. A cold compiler
+        # must not outlive that deadline while owned resources await cleanup.
+        profile_test = temporary / 'podman-profile.test'
+        call(['go', 'test', '-c', '-o', profile_test, './internal/guard'], custom_env=build_env)
         runtime = temporary / 'context/runtime'
         for tool in ['/bin/tar', '/bin/sleep', '/bin/sh']:
             dependencies = call(['/usr/bin/ldd', tool]).stdout.decode().split()
@@ -219,7 +223,7 @@ def main():
                                                 'containers': {'guard_inspect': guarded, 'writer_inspect': writer, 'reader_inspect': reader},
                                                 'volume': volume, 'mountpoint': str(temporary / 'graph/volumes' / volume / '_data')}
         capture.write_text(json.dumps(profile_input))
-        call(['go', 'test', './internal/guard', '-run=^TestPodmanDiscoveryProfile$', '-count=1'],
+        call([profile_test, '-test.run=^TestPodmanDiscoveryProfile$', '-test.count=1'],
              custom_env=dict(build_env, ANV_PODMAN_DISCOVERY_CAPTURE=str(capture)))
         caps['actual_podman_metadata_profile'] = True
     except Exception as error:
