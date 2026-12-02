@@ -282,8 +282,10 @@ func workWithOptions(ctx context.Context, stateDir, id string, files map[string]
 	if copyIn.Run() != nil {
 		return result, workRefused("workspace input copy")
 	}
-	if native != nil && native.current(ctx, false) != nil {
-		return WorkResult{}, workRefused("reviewed workspace running custody")
+	if native != nil {
+		if e := native.current(ctx, false); e != nil {
+			return WorkResult{}, fmt.Errorf("%w: reviewed workspace running custody", e)
+		}
 	}
 	execArgs := []string{"exec", "--interactive", "--user=65534:65534", "--workdir=/work"}
 	if pty {

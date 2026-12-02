@@ -7,32 +7,28 @@ Read harness/COMPLETION_CONTRACT.json and docs/COMPLETION.md. Earlier subset
 readiness below is historical; it does not complete or narrow the new goal.
 No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
-## Latest native diagnosis
+## Latest native result and next step
 
-Actual1ed7973 now passes the source-free native propagation/guestEPERM/EXDEV/
-current/nil-map/restoration controls and real capability check on AMD64+ARM64.
-The first15/21 project cases pass on both: real legacy/signed create-edit-delete/
-Go tests/manual Git trees, signed live-writer control, both PTYs, empty/all-delete/
-noop/stream-failure and seven filesystem refusals, with original retention and
-exact resource/terminal checks. Both runs then fail the binary case's diagnostic
-assertion: ANV refuses exit1/no patch, but the fixture expected an internal stage
-message rather than the intentional generic public CLI refusal.
+Source `9f8101e` passes all 21 actual native reviewed-workspace cases on Linux
+AMD64: full create/edit/delete/test/manual patch, signed and PTY flows, negative
+outputs and cancellation. ARM64 completes 11 cases then refuses at running custody
+before the symlink probe; stdout is empty and no patch exists. Its precise failed
+predicate is unknown because the wrapper discarded the inner error. Its later
+checks and remaining cases are unqualified. Both architectures pass source-free
+native mechanism and capability controls. Read [phase 133](harness/evidence/133-native-progress.md).
 
-The132 repair changes only that expected byte literal for three content/plan
-negative modes. Conditions, required nonzero/no-patch/DONE/exact diagnostics and
-all product code remain unchanged. An independent one-line/AST/transcript review
-and actual local compiled-CLI valid export versus binary/no-patch control pass.
-Generic output alone is not unique internal-cause proof; the controlled probe,
-state and original checks retain their separate scope. Read [132](harness/evidence/132-native-progress.md).
+The next change preserves detailed custody errors and adds fixed bounded labels;
+all predicates, short-circuit order, deadlines, cleanup and harness assertions
+remain unchanged. Focused race tests pass. Independent bounded diff review is
+recorded alongside the original success/failure ZIPs and source-linked receipts.
+A fresh two-architecture run is required; the failed attempt stays failed.
 
-Both original runs remain qualification=false; the binary case's later checks
-and remaining five cases are unqualified. Fresh actual native rerun is pending.
-All six native/core/build/assembly and ordinary Docker/PTY/unit/scan/backend
-regressions and all four publication shards pass at1ed7973. No new
-complete downloaded candidate-byte proof is assembled. Full product remains
-BLOCKED/all80 pending; goal ACTIVE. No merge or publication.
+All six native core/build jobs and assembly, ordinary Docker/PTY/unit/scan/backend
+jobs and four publication shards pass at9f8101e. These are job receipts, not a
+fresh complete downloaded candidate-byte proof. Full product remains BLOCKED:
+all80 full-product cells pending, goal ACTIVE. No merge or publication.
 
-## First hosted result and next diagnostic step
+## Historical first hosted result (superseded above)
 
 At `55a24c5`, all six native core/build jobs and assembly, both legacy Linux
 Docker PTY jobs, Docker isolation, Linux/macOS unit/scan, contract and both
@@ -72,8 +68,8 @@ close tests. UID1000 local execution cannot qualify root Docker/UID65534 positiv
 The new two-architecture hosted workflow is runnable, with21 real synthetic cases,
 canonical candidate builds, actual Go create/edit/delete/tests, separate Git apply,
 root primitive controls, paired FD exposure controls, live writer freeze/resume,
-original retention and exact resource/terminal restoration. **Actual new hosted
-results are pending; implemented is not verified.** Read [126](harness/evidence/126-implementation.md).
+original retention and exact resource/terminal restoration. **Latest actual results are summarized above; combined two-architecture
+qualification remains incomplete.** Read [126](harness/evidence/126-implementation.md).
 
 Historical332e401 manual six-native and16 candidate-byte PTY results remain
 [123](harness/evidence/123-native-manual-and-pty.md). Current common Work/CLI/stage changes require fresh six-native,

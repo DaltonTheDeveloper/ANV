@@ -253,7 +253,7 @@
     "harness/evidence/124-native-changes-early-security.md"
   ],
   "reviewed_text_changes_native_verified": false,
-  "reviewed_text_changes_native_scope": "Experimental callable native-root LinuxAMD64/ARM64 four-command whole workflow plus synthetic capability check, reviewed126. Original held tmpfs/direct reads, no agent host mounts/socket/keys. Local unit/refusal/CLI/harness controls pass; actual21case two-architecture workflow and fresh six-native/legacy regression receipts pending. VM/WSL2/rootless/nondefault-root/Podman unsupported; no release/full-product claim.",
+  "reviewed_text_changes_native_scope": "Experimental explicit-root default-rootful native Linux Docker whole workflow.9f8101e AMD64 all21actual cases pass; ARM64 first11 then unknown exact pre-tool custody refusal/no patch, remaining checks unqualified. Bothmechanism/capability pass. Combinedtwoarch false; VM/WSL2/rootless/nondefault-root/Podman unsupported; no fullproduct claim.",
   "reviewed_text_changes_native_reviews": [
     "harness/evidence/125-daemon-identity-review.md",
     "harness/evidence/126-security-initial.md",
@@ -266,14 +266,16 @@
   "reviewed_text_changes_first_native_attempt": "harness/evidence/127-first-reviewed-results.json",
   "reviewed_text_changes_first_native_attempt_status": "Both native architectures at55a24c5 pass actual root primitive prelude but fail synthetic capability with bare guard refusal before all21 project cases. Exact branch unknown; whole-workflow and failure-time cleanup unqualified. Next49constantdiagnosticlabels preserve all conditions/policies.",
   "reviewed_text_changes_diagnostic_review": "harness/evidence/127-diagnostic-review.md",
-  "reviewed_text_changes_latest_native_diagnosis": "harness/evidence/132-initial-native-results.json",
-  "reviewed_text_changes_latest_native_status": "Actual first15/21andmechanism/capability pass bothnativearches at1ed7973; binarycorrectlyrefuses/noPatch butharnessexpected internalstageerror insteadpublicgeneric.132oneexpectedliteralrepair reviewed,product/predicatesunchanged; freshremaining-case/wholeworkflow rerunpending.",
+  "reviewed_text_changes_latest_native_diagnosis": "harness/evidence/133-native-results.json",
+  "reviewed_text_changes_latest_native_status": "Source9f8101e AMD64 complete21 component PASS; ARM64 complete11 then pre-tool running-custody refusal exit1/empty stdout/no patch, exact predicate unknown. Failed-row later checks and remaining cases unqualified.133preserves innererrors/fixedlabels only; samepredicates/order/deadlines/cleanup/harness. Fresh two-architecture qualification required.",
   "reviewed_text_changes_mount_observer_implemented": true,
   "reviewed_text_changes_mount_observer_native_verified": true,
   "reviewed_text_changes_mount_observer_evidence": "harness/evidence/129-mount-observer.md",
-  "reviewed_text_changes_mount_observer_native_scope": "Actual source1ed7973 native LinuxAMD64/ARM64 original bound propagation/guest EPERM/ingress/EXDEV/current/nil-map/owned restore/cleanup observations verified132. Capability andfirst15projectcases pass; complete21-case workflow remains unqualified due public-renderer assertion; fixture-only repair pending rerun.",
+  "reviewed_text_changes_mount_observer_native_scope": "Actual9f8101e source-free strict bound propagation/guest EPERM/valid host-to-guest ingress/kernelEXDEV/current/nil-map/owned restoration controls and capability pass bothnativearches in133. Does not qualify failed ARM project case cleanup.",
   "reviewed_text_changes_bound_propagation_implemented": true,
   "reviewed_text_changes_bound_propagation_verified": true,
   "reviewed_text_changes_bound_propagation_evidence": "harness/evidence/131-bound-propagation.md",
-  "reviewed_text_changes_bound_propagation_scope": "Actual1ed7973 native LinuxAMD64/ARM64 source-free strict peer binding/original freeze/guest mountEPERM/host ingress valid-marker/kernelEXDEV/candidate/current/nil-map/owned restore/cleanup controls and subsequent capability pass132. First15projectcasespass both; binarypublic-diagnostic assertion fails andremaining5unrun. Complete Work/full platform/fullproduct unqualified."
+  "reviewed_text_changes_bound_propagation_scope": "Actual9f8101e source-free strict bound propagation/guest EPERM/valid host-to-guest ingress/kernelEXDEV/current/nil-map/owned restoration controls and capability pass bothnativearches in133. Does not qualify failed ARM project case cleanup.",
+  "reviewed_text_changes_native_progress": "harness/evidence/133-native-progress.md",
+  "reviewed_text_changes_latest_regressions": "harness/evidence/133-hosted-jobs.json"
 }

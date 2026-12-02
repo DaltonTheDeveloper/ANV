@@ -598,7 +598,13 @@ func dockerChangesMountMustRead(root *os.Root, name, destination, device string,
 }
 
 func (s *nativeChangesSession) current(ctx context.Context, paused bool) error {
-	if !s.captured || s.daemonCurrent(ctx) != nil || s.handles.closed || !changesPIDLive(s.initPIDFD) {
+	if !s.captured {
+		return workRefused("reviewed workspace original custody")
+	}
+	if e := s.daemonCurrent(ctx); e != nil {
+		return fmt.Errorf("%w: current daemon custody", e)
+	}
+	if s.handles.closed || !changesPIDLive(s.initPIDFD) {
 		return workRefused("reviewed workspace original custody")
 	}
 	raw, e := s.output(ctx, "inspect", s.cid)
@@ -609,14 +615,14 @@ func (s *nativeChangesSession) current(ctx context.Context, paused bool) error {
 		return workRefused("reviewed workspace original init/cgroup")
 	}
 	if mount, e := s.client.volume(ctx, s.volume, s.transaction); e != nil || mount != s.mountpoint {
-		return Err
+		return workRefused("reviewed workspace current named volume")
 	}
 	for _, ns := range []string{"pid", "mnt", "net", "uts", "ipc", "cgroup", "user"} {
 		own, e := os.Readlink("/proc/self/ns/" + ns)
 		guest, ge := s.init.Readlink("ns/" + ns)
 		private := ns != "user"
 		if e != nil || ge != nil || (guest != own) != private || guest != s.initNamespaces[ns] || !strings.HasPrefix(guest, ns+":[") || !strings.HasSuffix(guest, "]") {
-			return Err
+			return workRefused("reviewed workspace original namespace continuity")
 		}
 	}
 	status, e := kernelRead(s.init, "status", 32768)
@@ -626,7 +632,7 @@ func (s *nativeChangesSession) current(ctx context.Context, paused bool) error {
 	for name, expected := range map[string]string{"memory.max": "268435456", "pids.max": "64", "cpu.max": "100000 100000", "cgroup.type": "domain"} {
 		b, e := kernelRead(s.group, name, 4096)
 		if e != nil || strings.TrimSpace(string(b)) != expected {
-			return Err
+			return workRefused("reviewed workspace effective fixed quota" + " " + name)
 		}
 	}
 	freeze := "0"
@@ -641,26 +647,26 @@ func (s *nativeChangesSession) current(ctx context.Context, paused bool) error {
 	}
 	stamp, e := changesStamp(s.groupFile)
 	if e != nil || stamp != s.groupStamp {
-		return Err
+		return workRefused("reviewed workspace retained cgroup identity")
 	}
 	group, e := kernelRoot("/sys/fs/cgroup"+s.cgroup, unix.CGROUP2_SUPER_MAGIC)
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace original cgroup path")
 	}
 	f, e := group.Open(".")
 	if e != nil {
 		group.Close()
-		return Err
+		return workRefused("reviewed workspace original cgroup descriptor")
 	}
 	currentStamp, e := changesStamp(f)
 	currentGroupMount, mountErr := retirementFSMount(f, unix.CGROUP2_SUPER_MAGIC)
 	fe, ge := f.Close(), group.Close()
 	if e != nil || mountErr != nil || fe != nil || ge != nil || currentStamp != s.groupStamp || currentGroupMount != s.groupMount {
-		return Err
+		return workRefused("reviewed workspace original cgroup mount identity")
 	}
 	fd, e := changeOpen(s.volumeParent, "_data", true, false)
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace workspace root reopen")
 	}
 	f = os.NewFile(uintptr(fd), "anv-current-workspace-root")
 	currentStamp, e = changesStamp(f)
@@ -673,7 +679,7 @@ func (s *nativeChangesSession) current(ctx context.Context, paused bool) error {
 	}
 	guest, e := s.openGuestWork()
 	if e != nil {
-		return Err
+		return workRefused("reviewed workspace original guest root reopen")
 	}
 	guestStamp, e := changesStamp(guest)
 	guestMount, ve := retirementFSMount(guest, unix.TMPFS_MAGIC)
@@ -691,7 +697,7 @@ func (s *nativeChangesSession) current(ctx context.Context, paused bool) error {
 		if self != nil {
 			self.Close()
 		}
-		return Err
+		return workRefused("reviewed workspace observer mountinfo root")
 	}
 	hostMount, e := dockerChangesMountMustRead(self, "mountinfo", s.mountpoint, device, false)
 	selfMounts, me := kernelRead(self, "mountinfo", 1<<20)
@@ -706,15 +712,18 @@ func (s *nativeChangesSession) current(ctx context.Context, paused bool) error {
 		kernelCgroupMount(selfMounts, fmt.Sprintf("%d:%d", unix.Major(s.groupStamp.Device), unix.Minor(s.groupStamp.Device))) != nil {
 		return workRefused("reviewed workspace namespace-local mount identity")
 	}
-	if ctx.Err() != nil || !changesPIDLive(s.initPIDFD) || s.daemonCurrent(ctx) != nil {
-		return Err
+	if ctx.Err() != nil || !changesPIDLive(s.initPIDFD) {
+		return workRefused("reviewed workspace final current context/lifetime")
+	}
+	if e := s.daemonCurrent(ctx); e != nil {
+		return fmt.Errorf("%w: final current daemon custody", e)
 	}
 	return nil
 }
 
 func (s *nativeChangesSession) collect(ctx context.Context, candidates []string) (map[string][]byte, error) {
-	if s.current(ctx, true) != nil {
-		return nil, workRefused("reviewed workspace frozen capture custody")
+	if e := s.current(ctx, true); e != nil {
+		return nil, fmt.Errorf("%w: reviewed workspace frozen capture custody", e)
 	}
 	files := make(map[string][]byte, len(candidates))
 	total := 0
