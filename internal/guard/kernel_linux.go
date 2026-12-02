@@ -1,0 +1,256 @@
+//go:build linux
+
+package guard
+
+import (
+	"bytes"
+	"fmt"
+	"io"
+	"os"
+	"strconv"
+	"strings"
+
+	"golang.org/x/sys/unix"
+)
+
+func kernelRoot(path string, magic int64) (*os.Root, error) {
+	r, e := os.OpenRoot(path)
+	if e != nil {
+		return nil, Err
+	}
+	f, e := r.Open(".")
+	if e != nil {
+		r.Close()
+		return nil, Err
+	}
+	var fs unix.Statfs_t
+	e = unix.Fstatfs(int(f.Fd()), &fs)
+	f.Close()
+	if e != nil || int64(fs.Type) != magic {
+		r.Close()
+		return nil, Err
+	}
+	return r, nil
+}
+func kernelRead(r *os.Root, name string, limit int64) ([]byte, error) {
+	f, e := r.Open(name)
+	if e != nil {
+		return nil, Err
+	}
+	defer f.Close()
+	info, e := f.Stat()
+	if e != nil || !info.Mode().IsRegular() {
+		return nil, Err
+	}
+	b, e := io.ReadAll(io.LimitReader(f, limit+1))
+	if e != nil || int64(len(b)) > limit {
+		return nil, Err
+	}
+	return b, nil
+}
+func kernelBirth(r *os.Root, pid int) (string, error) {
+	b, e := kernelRead(r, "stat", 16384)
+	if e != nil || !bytes.HasPrefix(b, []byte(strconv.Itoa(pid)+" (")) {
+		return "", Err
+	}
+	end := bytes.LastIndexByte(b, ')')
+	if end < 0 {
+		return "", Err
+	}
+	fields := strings.Fields(string(b[end+1:]))
+	if len(fields) < 20 || fields[0] == "Z" || fields[0] == "X" {
+		return "", Err
+	}
+	if _, e := strconv.ParseUint(fields[19], 10, 64); e != nil {
+		return "", Err
+	}
+	return fields[19], nil
+}
+func pidfdLive(fd int) bool {
+	p := []unix.PollFd{{Fd: int32(fd), Events: unix.POLLIN}}
+	n, e := unix.Poll(p, 0)
+	return e == nil && n == 0
+}
+func kernelNamespaceMapping(peerPID int) error {
+	if peerPID < 1 {
+		return Err
+	}
+	self, e := kernelRoot("/proc/self", unix.PROC_SUPER_MAGIC)
+	if e != nil {
+		return Err
+	}
+	defer self.Close()
+	// A proc mount from another PID namespace can interpret numeric PIDs
+	// differently. Its own stat PID must agree with the caller's native PID.
+	if _, e := kernelBirth(self, os.Getpid()); e != nil {
+		return Err
+	}
+	for _, ns := range []string{"pid", "mnt", "user", "cgroup"} {
+		own, e := self.Readlink("ns/" + ns)
+		peer, pe := os.Readlink(fmt.Sprintf("/proc/%d/ns/%s", peerPID, ns))
+		if e != nil || pe != nil || own != peer || own == "" {
+			return Err
+		}
+	}
+	// Same mount namespace alone does not exclude an observer chroot.
+	own, e := os.Stat("/")
+	peer, pe := os.Stat(fmt.Sprintf("/proc/%d/root", peerPID))
+	if e != nil || pe != nil || !own.IsDir() || !peer.IsDir() || !os.SameFile(own, peer) {
+		return Err
+	}
+	return nil
+}
+func verifyKernelIdentity(identity kernelIdentity) error {
+	if identity.PID < 1 || identity.Birth == "" {
+		return Err
+	}
+	r, e := kernelRoot(fmt.Sprintf("/proc/%d", identity.PID), unix.PROC_SUPER_MAGIC)
+	if e != nil {
+		return Err
+	}
+	defer r.Close()
+	birth, e := kernelBirth(r, identity.PID)
+	if e != nil || birth != identity.Birth {
+		return Err
+	}
+	b, e := kernelRead(r, "cgroup", 4096)
+	if e != nil || string(bytes.TrimSuffix(b, []byte("\n"))) != "0::"+identity.Cgroup {
+		return Err
+	}
+	return nil
+}
+func openKernelVolume(p *podmanServiceRoot, name string) (*os.File, error) {
+	if !kernelVolumeName(name) || !p.current() {
+		return nil, Err
+	}
+	// Parent paths stay administrator-owned; only the exact data root may be
+	// owned by the agent UID. Never read contents or traverse container root.
+	for _, rel := range []string{"graph", "graph/volumes", "graph/volumes/" + name} {
+		fi, e := p.root.Lstat(rel)
+		if e != nil || !fi.IsDir() || fi.Mode()&os.ModeSymlink != 0 {
+			return nil, Err
+		}
+		f, e := p.root.Open(rel)
+		if e != nil {
+			return nil, Err
+		}
+		var st unix.Stat_t
+		e = unix.Fstat(int(f.Fd()), &st)
+		f.Close()
+		if e != nil || st.Uid != 0 || st.Mode&0022 != 0 {
+			return nil, Err
+		}
+	}
+	rel := "graph/volumes/" + name + "/_data"
+	fi, e := p.root.Lstat(rel)
+	if e != nil || !fi.IsDir() || fi.Mode()&os.ModeSymlink != 0 {
+		return nil, Err
+	}
+	f, e := p.root.Open(rel)
+	if e != nil {
+		return nil, Err
+	}
+	actual, e := f.Stat()
+	if e != nil || !os.SameFile(fi, actual) {
+		f.Close()
+		return nil, Err
+	}
+	if _, e := kernelVolumeDevice(f); e != nil {
+		f.Close()
+		return nil, Err
+	}
+	return f, nil
+}
+func kernelVolumeDevice(f *os.File) (string, error) {
+	if f == nil {
+		return "", Err
+	}
+	var st unix.Stat_t
+	var fs unix.Statfs_t
+	if unix.Fstat(int(f.Fd()), &st) != nil || unix.Fstatfs(int(f.Fd()), &fs) != nil || st.Mode&unix.S_IFMT != unix.S_IFDIR || st.Mode&07777 != 0700 || st.Uid != 65534 || st.Gid != 65534 || fs.Type != unix.TMPFS_MAGIC || fs.Bsize <= 0 || uint64(fs.Blocks) != 134217728/uint64(fs.Bsize) || 134217728%uint64(fs.Bsize) != 0 {
+		return "", Err
+	}
+	return fmt.Sprintf("%d:%d", unix.Major(uint64(st.Dev)), unix.Minor(uint64(st.Dev))), nil
+}
+func measureKernel(pid int, id string, volume *os.File, expected *kernelIdentity, paused bool) (kernelMeasurement, error) {
+	refuse := func(phase string) (kernelMeasurement, error) {
+		return kernelMeasurement{}, workRefused("native kernel " + phase)
+	}
+	if os.Geteuid() != 0 || pid < 1 || !regexpContainerID(id) {
+		return refuse("requires exact rootful process")
+	}
+	device, e := kernelVolumeDevice(volume)
+	if e != nil {
+		return refuse("memory volume inode/filesystem")
+	}
+	fd, e := unix.PidfdOpen(pid, 0)
+	if e != nil {
+		return refuse("pidfd unavailable")
+	}
+	defer unix.Close(fd)
+	if !pidfdLive(fd) {
+		return refuse("process exited")
+	}
+	r, e := kernelRoot(fmt.Sprintf("/proc/%d", pid), unix.PROC_SUPER_MAGIC)
+	if e != nil {
+		return refuse("proc filesystem")
+	}
+	defer r.Close()
+	birth, e := kernelBirth(r, pid)
+	if e != nil {
+		return refuse("process birth")
+	}
+	cg, e := kernelRead(r, "cgroup", 4096)
+	if e != nil {
+		return refuse("cgroup read")
+	}
+	cgroup, e := kernelCgroup(cg, id)
+	if e != nil {
+		return refuse("cgroup identity")
+	}
+	identity := kernelIdentity{PID: pid, Birth: birth, Cgroup: cgroup}
+	if expected != nil && *expected != identity {
+		return refuse("changed process binding")
+	}
+	status, e := kernelRead(r, "status", 32768)
+	if e != nil || kernelStatus(status) != nil {
+		return refuse("uid/caps/nnp/seccomp")
+	}
+	for _, ns := range []string{"pid", "mnt", "net", "uts", "ipc", "cgroup"} {
+		actual, e := r.Readlink("ns/" + ns)
+		host, he := os.Readlink("/proc/self/ns/" + ns)
+		if e != nil || he != nil || actual == host || !strings.HasPrefix(actual, ns+":[") || !strings.HasSuffix(actual, "]") {
+			return refuse("private namespace " + ns)
+		}
+	}
+	mounts, e := kernelRead(r, "mountinfo", 131072)
+	if e != nil || kernelMountsBound(mounts, device) != nil {
+		return refuse("read-only root/bounded memory mount")
+	}
+	network, e := kernelRead(r, "net/dev", 32768)
+	if e != nil || kernelNetwork(network) != nil {
+		return refuse("loopback-only network")
+	}
+	cgroupRoot, e := kernelRoot("/sys/fs/cgroup"+cgroup, unix.CGROUP2_SUPER_MAGIC)
+	if e != nil {
+		return refuse("cgroup-v2 filesystem")
+	}
+	defer cgroupRoot.Close()
+	for name, want := range map[string]string{"memory.max": "268435456", "pids.max": "64", "cpu.max": "100000 100000"} {
+		b, e := kernelRead(cgroupRoot, name, 4096)
+		if e != nil || strings.TrimSpace(string(b)) != want {
+			return refuse("resource " + name)
+		}
+	}
+	events, e := kernelRead(cgroupRoot, "cgroup.events", 4096)
+	if e != nil || kernelFrozen(events, paused) != nil {
+		return refuse("effective frozen state")
+	}
+	endBirth, e := kernelBirth(r, pid)
+	endGroup, ge := kernelRead(r, "cgroup", 4096)
+	endDevice, ve := kernelVolumeDevice(volume)
+	if e != nil || ge != nil || ve != nil || endDevice != device || endBirth != birth || !bytes.Equal(endGroup, cg) || !pidfdLive(fd) || verifyKernelIdentity(identity) != nil {
+		return refuse("changed process identity")
+	}
+	return kernelMeasurement{Identity: identity, Frozen: paused, Checks: map[string]bool{"native_proc_and_cgroup2": true, "pidfd_and_birth_binding": true, "uid_caps_nnp_seccomp": true, "private_namespaces": true, "loopback_only_network": true, "readonly_root_bounded_tmpfs": true, "effective_resources": true, "effective_freezer_state": true}}, nil
+}

@@ -173,6 +173,12 @@ func validatePodmanInspection(raw []byte, p podmanProfile) error {
 			return Err
 		}
 	}
+	return validatePodmanMounts(c, h, p)
+}
+
+// Live kernel measurement shares only this exact mount schema. The complete
+// pre-start profile remains mandatory before any source intake.
+func validatePodmanMounts(c, h map[string]any, p podmanProfile) error {
 	if p.volume == "" {
 		if p.mountpoint != "" || p.readOnlyVolume || !podmanFields(c, map[string]any{"Mounts": []any{}}) || !podmanFields(h, map[string]any{"Binds": []any{}}) {
 			return Err

@@ -97,6 +97,18 @@ def main():
     def kernel(facts):
         s = facts['status']
         return facts['uid'] == facts['gid'] == 65534 and s['NoNewPrivs'] == '1' and s['Seccomp'] == '2' and all(int(s[k], 16) == 0 for k in ['CapEff', 'CapPrm', 'CapBnd'])
+    def host_kernel(cid, phase, observer_namespace=False):
+        assert args.managed_service and re.fullmatch(r'[0-9a-f]{64}', cid)
+        argv = ['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,'ANV_PODMAN_SERVICE_PROFILE='+str(profile),
+                'ANV_PODMAN_KERNEL_CID='+cid,'ANV_PODMAN_KERNEL_PHASE='+phase,
+                'ANV_PODMAN_KERNEL_VOLUME='+volume,'ANV_PODMAN_KERNEL_TRANSACTION='+token]
+        if observer_namespace:
+            argv += ['/usr/bin/unshare','--mount','--fork','--propagation=private']
+        p = call([*argv,profile_test,'-test.run=^TestPodmanNativeKernelMeasurement$','-test.count=1','-test.v'])
+        observations = [json.loads(line.split('ANV_KERNEL_OBSERVATION=',1)[1]) for line in p.stdout.decode().splitlines() if line.startswith('ANV_KERNEL_OBSERVATION=')]
+        assert len(observations) == 1 and observations[0]['phase'] == phase
+        report.setdefault('host_kernel_measurements',[]).append(observations[0])
+        return observations[0]
     cleanup_ok = True
     try:
         assert platform.system() == 'Linux'
@@ -237,9 +249,33 @@ def main():
         wf = json.loads(pod('exec', '--user=65534:65534', writer, '/probe', 'facts', target).stdout)
         report['workspace_facts'] = wf
         caps['private_bounded_memory_workspace'] = kernel(wf) and wf['work_writable'] and wf['work_fs_type'] == 0x01021994 and wf['work_fs_bytes'] == 134217728
+        if args.managed_service:
+            native_running = host_kernel(writer,'running')
+            # The exact same volume is used only by this tracked public sleep
+            # control, then removed before freezing/exporting the writer.
+            permissive = create(['--network=host','--user=65534:65534','--volume='+volume+':/work:rw,nocopy','--entrypoint=/bin/sleep',image,'3600'])
+            pod('start',permissive)
+            host_kernel(permissive,'permissive')
+            pod('rm','--force',permissive)
+            host_kernel(writer,'observer-namespace',observer_namespace=True)
         pod('pause', writer)
         caps['freezer_preflight'] = inspect(writer)['State']['Paused'] is True
+        if args.managed_service:
+            native_frozen = host_kernel(writer,'frozen')
+            assert native_running['measurement']['identity'] == native_frozen['measurement']['identity']
+            # Mount defaults remain700 while the actual root inode is changed;
+            # the product must reject this metadata fault without reading data.
+            data_root = profile/'graph/volumes'/volume/'_data'
+            call(['/usr/bin/sudo','-n','/usr/bin/chmod','0755',data_root])
+            try:
+                host_kernel(writer,'volume-mode')
+            finally:
+                call(['/usr/bin/sudo','-n','/usr/bin/chmod','0700',data_root])
         pod('unpause', writer)
+        if args.managed_service:
+            native_unfrozen = host_kernel(writer,'running')
+            assert native_unfrozen['measurement']['identity'] == native_running['measurement']['identity']
+            caps['host_trusted_kernel_pid_resource_freezer_binding'] = True
         buf = io.BytesIO()
         with tarfile.open(fileobj=buf, mode='w') as archive:
             data = b'synthetic selected text\n'
@@ -248,6 +284,9 @@ def main():
         pod('exec', '--interactive', '--user=65534:65534', writer, '/bin/tar', '-x', '-f', '-', '-C', '/work', stdin=buf.getvalue())
         pod('exec', '--user=65534:65534', writer, '/probe', 'edit')
         pod('pause', writer)
+        if args.managed_service:
+            final_kernel = host_kernel(writer,'frozen')
+            assert final_kernel['measurement']['identity'] == native_running['measurement']['identity']
         before = frozen_file(writer, 'counter')
         copied = frozen_file(writer, 'picked.txt')
         after = frozen_file(writer, 'counter')

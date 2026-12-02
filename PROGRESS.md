@@ -3,6 +3,13 @@
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
 incomplete until their complete native/backend/online requirements pass.
 
+New internal host-kernel capability measurement is implemented, with native
+process/namespace mapping, pidfd/birth binding, exact volume/mount correlation,
+current tmpfs inode metadata and host status/resource/freezer checks. Local tests
+pass; actual privileged native Linux controls and bounded implementation review
+are pending. This has no public process-probe command and enables no Podman Work
+or recovery. Source intake still requires the future full adapter and journal.
+
 At source b3b022a, read-only podman-service-check passes actual native Linux
 amd64+arm64 request-bound API checks twice. Each request uses the same authenticated
 Unix socket checked with SO_PEERCRED, pinned service executable/argv/PID/birth,

@@ -96,5 +96,6 @@
   "authenticated_podman_api_scope": "Read-only version/info on actual peer-authenticated request connection, native rootful Linux amd64+arm64 Podman4.9.3; no mutating API/project/auth/image/Work/Trusted/recovery admission",
   "authenticated_podman_api_verified": true,
   "authenticated_podman_api_evidence": "harness/evidence/050-authenticated-api-hosted.json",
-  "authenticated_podman_api_review": "harness/evidence/049-independent-authenticated-api-review.md"
+  "authenticated_podman_api_review": "harness/evidence/049-independent-authenticated-api-review.md",
+  "podman_host_kernel_scope": "Internal host measurement implemented; actual privileged native Linux tests and bounded review pending. No Podman Work/recovery or public CID process probe."
 }

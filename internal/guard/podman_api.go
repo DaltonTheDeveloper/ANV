@@ -2,7 +2,7 @@ package guard
 
 // The native Unix API transport authenticates the connection that will carry
 // each request. It is an administrator client, never a proxy or agent endpoint.
-// Only bounded read-only service checks are exposed in this first increment.
+// Only bounded read-only service and internal known-resource checks are exposed.
 import (
 	"bytes"
 	"context"
@@ -103,8 +103,26 @@ func (a *podmanAPI) dial(ctx context.Context, _, _ string) (net.Conn, error) {
 func (a *podmanAPI) readService(ctx context.Context, resource string) ([]byte, error) {
 	return podmanServiceGET(ctx, resource, a.dial, a.current)
 }
+func (a *podmanAPI) readContainer(ctx context.Context, id string) ([]byte, error) {
+	if !regexpContainerID(id) {
+		return nil, Err
+	}
+	return podmanGET(ctx, "containers/"+id+"/json", a.dial, a.current)
+}
+func (a *podmanAPI) readVolume(ctx context.Context, name string) ([]byte, error) {
+	if !kernelVolumeName(name) {
+		return nil, Err
+	}
+	return podmanGET(ctx, "volumes/"+name+"/json", a.dial, a.current)
+}
 func podmanServiceGET(ctx context.Context, resource string, dial func(context.Context, string, string) (net.Conn, error), current func(context.Context) error) ([]byte, error) {
 	if resource != "version" && resource != "info" {
+		return nil, Err
+	}
+	return podmanGET(ctx, resource, dial, current)
+}
+func podmanGET(ctx context.Context, resource string, dial func(context.Context, string, string) (net.Conn, error), current func(context.Context) error) ([]byte, error) {
+	if resource != "version" && resource != "info" && !(strings.HasPrefix(resource, "containers/") && strings.HasSuffix(resource, "/json") && regexpContainerID(strings.TrimSuffix(strings.TrimPrefix(resource, "containers/"), "/json"))) && !(strings.HasPrefix(resource, "volumes/") && strings.HasSuffix(resource, "/json") && kernelVolumeName(strings.TrimSuffix(strings.TrimPrefix(resource, "volumes/"), "/json"))) {
 		return nil, Err
 	}
 	child, cancel := context.WithTimeout(ctx, 10*time.Second)
