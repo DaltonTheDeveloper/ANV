@@ -9,6 +9,9 @@ import subprocess
 import sys
 import time
 
+if not __debug__:
+    raise RuntimeError('Optimized Python cannot qualify workspace recovery')
+
 binary, snapshot, digest, image, patch, config, state = sys.argv[1:]
 state = pathlib.Path(state)
 docker = ['/usr/local/bin/docker' if os.path.exists('/usr/local/bin/docker') else '/usr/bin/docker',

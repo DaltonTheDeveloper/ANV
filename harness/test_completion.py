@@ -66,6 +66,14 @@ class CompletionIntegrity(unittest.TestCase):
         new = completion.source_digest('40dbb9dc079e800565ca53bff38c1e48773798a0')
         self.assertNotEqual(old, new)
 
+    def test_optimized_recovery_cannot_skip_acceptance_controls(self):
+        # No argv or fixture: the guard must fail before reading paths or
+        # creating processes/resources, rather than reaching argument parsing.
+        result = subprocess.run([sys.executable, '-O', str(completion.ROOT / 'harness/workspace_recovery.py')], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('Optimized Python cannot qualify workspace recovery', result.stderr)
+        self.assertNotIn('not enough values to unpack', result.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()
