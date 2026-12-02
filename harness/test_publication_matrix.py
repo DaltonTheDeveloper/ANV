@@ -210,6 +210,19 @@ class PublicationEvidenceTests(unittest.TestCase):
                     rewrite_records(row,change,whitespace=name=='whitespace')
                     self.refused(row)
 
+    def test_native_upgrade_reason_is_not_status_authority(self):
+        for mode in ['directory-error','cancel']:
+            for status in [b'HTTP/1.1 101 UPGRADED',b'HTTP/1.1 101 Switching Protocols',b'HTTP/1.1 101']:
+                row = positive(mode+':exec-terminal-ack');stream = row['wire']['terminal_stream_receipts'][0]
+                data = base64.b64decode(stream['response']);_,rest=data.split(b'\r\n',1)
+                data=status+b'\r\n'+rest;stream.update(response=encoded(data),response_bytes=len(data))
+                self.validate(row)
+            for status in [b'HTTP/1.0 101 UPGRADED',b'HTTP/1.1 200 UPGRADED',b'HTTP/1.1 1010 UPGRADED',b'HTTP/1.1 101\tUPGRADED',b'HTTP/1.1 101 bad\x00text',b'HTTP/1.1 101 '+b'x'*129]:
+                row = positive(mode+':exec-terminal-ack');stream = row['wire']['terminal_stream_receipts'][0]
+                data = base64.b64decode(stream['response']);_,rest=data.split(b'\r\n',1)
+                data=status+b'\r\n'+rest;stream.update(response=encoded(data),response_bytes=len(data))
+                self.refused(row)
+
     def test_process_observation_requires_exact_pass(self):
         row = positive('cancel:exec-terminal-ack')
         output = ('ANV_PUBLICATION_MATRIX_OBSERVATION='+json.dumps(row)+'\n--- PASS: TestPodmanPublicationMatrix (42.00s)\nPASS\n').encode()

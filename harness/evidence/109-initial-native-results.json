@@ -1,0 +1,3146 @@
+{
+  "classification": "INITIAL_PARTIAL_NATIVE_ATTEMPT_NOT_MATRIX_QUALIFICATION",
+  "source_commit": "11bbd4be6877bdd6d072a9ea3286cc14ae332201",
+  "pr_merge_source_commit": "4ec247442ff4a00c2ec3c88354e4a4f3dd4ab534",
+  "full_product_completion": false,
+  "full_matrix_qualified": false,
+  "action_barrier": false,
+  "provider_recovery": false,
+  "public_work_admission": false,
+  "corrected_parser_sha256": "19bc0ac0e5d534ae10f93a885d83b4fdbd8a2197c3307219528ce0ba45466957",
+  "artifacts": [
+    {
+      "id": 15620835909,
+      "name": "native-core-windows-arm64",
+      "digest": "sha256:0d94acb8d84694ce1e5a0a396526bb1af76bb7ec74d2829067919d32807b0284",
+      "run_id": 46909580803,
+      "zip_size_bytes": 22001302
+    },
+    {
+      "id": 15620825048,
+      "name": "native-core-linux-arm64",
+      "digest": "sha256:390aca58b2fc9e6ce9ae76f3b26f0820da809acd8bafd419fbd54d72b62aef47",
+      "run_id": 46909580803,
+      "zip_size_bytes": 22256844
+    },
+    {
+      "id": 15620485229,
+      "name": "native-core-darwin-arm64",
+      "digest": "sha256:15ddb63e7f4aa5303e8e72d3ea420df2e65d580259fd1c26d0349a9d537c273e",
+      "run_id": 46909580803,
+      "zip_size_bytes": 22101361
+    },
+    {
+      "id": 15620330266,
+      "name": "native-core-linux-amd64",
+      "digest": "sha256:1b2ff8c7c28676e583e50195a6b41d53e31c83298707577f5b300827d4e807b8",
+      "run_id": 46909580803,
+      "zip_size_bytes": 23193399
+    },
+    {
+      "id": 15620071730,
+      "name": "native-core-windows-amd64",
+      "digest": "sha256:b8f3182f8defa71b6ce4d055e239a9690a30ce97a9cd41cb7db0c6e394da8904",
+      "run_id": 46909580803,
+      "zip_size_bytes": 23012945
+    },
+    {
+      "id": 15621496578,
+      "name": "native-core-darwin-amd64",
+      "digest": "sha256:f25187c75579466e58f4a8ca77b6fcfaadbc4746e65145748f3d2dcaac1ad848",
+      "run_id": 46909580803,
+      "zip_size_bytes": 22847098
+    },
+    {
+      "id": 15621275785,
+      "name": "anv-six-native-development-candidate",
+      "digest": "sha256:f13045b1efd1d6aaaf83c1749636b71748938ef1b9570db208cd24aa04135d7c",
+      "run_id": 46909580803,
+      "zip_size_bytes": 25087305,
+      "source_commit": "11bbd4be6877bdd6d072a9ea3286cc14ae332201",
+      "six_binaries_equal_b60adf6": true
+    },
+    {
+      "id": 15620491199,
+      "name": "anv-six-native-development-candidate",
+      "digest": "sha256:1d1e33d318ee28b24eac95e9f009c12502739be9bf6f686de3f8254813e02503",
+      "run_id": 46909598976,
+      "zip_size_bytes": 25089278,
+      "source_commit": "4ec247442ff4a00c2ec3c88354e4a4f3dd4ab534",
+      "six_binaries_equal_b60adf6": true
+    },
+    {
+      "id": 15619303347,
+      "name": "podman-discovery-arm64",
+      "digest": "sha256:c3f9ce68cfa14eb49ed8d9579256fae8c019c04f33549bc3807b70b02960b098",
+      "run_id": 46909581010,
+      "zip_size_bytes": 202043,
+      "baseline_qualification_pass": true
+    },
+    {
+      "id": 15619264469,
+      "name": "podman-discovery-amd64",
+      "digest": "sha256:ce2451797d45ddf1df34f87d8a054e62ae9b39642376b5a91a338b6f9093922f",
+      "run_id": 46909581010,
+      "zip_size_bytes": 213960,
+      "baseline_qualification_pass": true
+    },
+    {
+      "id": 15619766354,
+      "name": "podman-discovery-amd64",
+      "digest": "sha256:d7f486e88cafb98cf1a2afb50e1ab9b428d0f8b99b2f3a3b8a86fb0a75b7752a",
+      "run_id": 46909599011,
+      "zip_size_bytes": 198909,
+      "baseline_qualification_pass": true
+    },
+    {
+      "id": 15619667709,
+      "name": "podman-discovery-arm64",
+      "digest": "sha256:a70161b1fdbbfd7cccf08c7599931a7610661c78a44b5eea3068c7fc221ae556",
+      "run_id": 46909599011,
+      "zip_size_bytes": 203028,
+      "baseline_qualification_pass": true
+    },
+    {
+      "id": 15622890010,
+      "name": "publication-arm64-exec",
+      "digest": "sha256:da84a3f86ab7a57dcdcd7a50a5575d677e5bf69fb5868f65076d253d17a9a887",
+      "run_id": 46909580866,
+      "zip_size_bytes": 175515
+    },
+    {
+      "id": 15621045846,
+      "name": "publication-amd64-exec",
+      "digest": "sha256:933c1de6cfecab3d67bfaa8ac122fd84eeb2b58dbfe08eab355e93e16ff005f0",
+      "run_id": 46909580866,
+      "zip_size_bytes": 169112
+    },
+    {
+      "id": 15622305633,
+      "name": "publication-arm64-exec",
+      "digest": "sha256:b38eb5799593a6223f1c052305e9348c32c6024bbe166099c9b11bdce62b1deb",
+      "run_id": 46909598954,
+      "zip_size_bytes": 178296
+    },
+    {
+      "id": 15619866786,
+      "name": "publication-arm64-phase",
+      "digest": "sha256:452d2f64aeaff58d41a8bbe15365aedcb9eeddd2de96d893ab40ef4393d66a3e",
+      "run_id": 46909580866,
+      "zip_size_bytes": 225534
+    },
+    {
+      "id": 15621131125,
+      "name": "publication-arm64-phase",
+      "digest": "sha256:64523eb16f1ad86dde673a52168271076d6d6958d4a8e408fffd288ec3415dd5",
+      "run_id": 46909598954,
+      "zip_size_bytes": 227330
+    },
+    {
+      "id": 15620317901,
+      "name": "publication-amd64-exec",
+      "digest": "sha256:75aad336073926b0731f190c36393ea68fe4be4c02bfe623c758d30a4ce53389",
+      "run_id": 46909598954,
+      "zip_size_bytes": 188208
+    },
+    {
+      "id": 15623055310,
+      "name": "publication-amd64-phase",
+      "digest": "sha256:c267f5611e3645d4f0b65295b8b30908459eabe37136e0c629191daae00f38fd",
+      "run_id": 46909580866,
+      "zip_size_bytes": 225373
+    },
+    {
+      "id": 15619803895,
+      "name": "publication-amd64-phase",
+      "digest": "sha256:08b6826ee9ae017569cb9e51b3022fd63b9e15c4c59940984e36ceff5afb7669",
+      "run_id": 46909598954,
+      "zip_size_bytes": 238456
+    }
+  ],
+  "runs": [
+    {
+      "id": 46909580803,
+      "event": "push",
+      "name": "native-core",
+      "jobs": [
+        {
+          "id": 143561017360,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909580803,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run on native OS and architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual Linux cross-filesystem migration and kernel write failure",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 143561017835,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909580803,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run on native OS and architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual Linux cross-filesystem migration and kernel write failure",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 143561018013,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909580803,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run on native OS and architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual Linux cross-filesystem migration and kernel write failure",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 143561018020,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909580803,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run on native OS and architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual Linux cross-filesystem migration and kernel write failure",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 143561018062,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909580803,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run on native OS and architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual Linux cross-filesystem migration and kernel write failure",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 143561018230,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909580803,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run on native OS and architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual Linux cross-filesystem migration and kernel write failure",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 143564963685,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909580803,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run python3 scripts/assemble-candidate.py native-input native-candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46909598976,
+      "event": "pull_request",
+      "name": "native-core",
+      "jobs": [
+        {
+          "id": 143561081591,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909598976,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run on native OS and architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual Linux cross-filesystem migration and kernel write failure",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 143561081988,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909598976,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run on native OS and architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual Linux cross-filesystem migration and kernel write failure",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 143561082031,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909598976,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run on native OS and architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual Linux cross-filesystem migration and kernel write failure",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 143561082040,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909598976,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run on native OS and architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual Linux cross-filesystem migration and kernel write failure",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 143561082104,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909598976,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run on native OS and architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual Linux cross-filesystem migration and kernel write failure",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 143561082202,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909598976,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run on native OS and architecture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual Linux cross-filesystem migration and kernel write failure",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 143564541822,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909598976,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run python3 scripts/assemble-candidate.py native-input native-candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46909581010,
+      "event": "push",
+      "name": "backend-discovery",
+      "jobs": [
+        {
+          "id": 143561017947,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909581010,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify packaged public policy and harden hosted fixture prerequisite",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Synthetic actual Podman discovery, not product gate completion",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual product-controlled rootful service with synthetic discovery",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Actual controlled-service lifecycle and refusal controls",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            }
+          ]
+        },
+        {
+          "id": 143561018653,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909581010,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify packaged public policy and harden hosted fixture prerequisite",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Synthetic actual Podman discovery, not product gate completion",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual product-controlled rootful service with synthetic discovery",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Actual controlled-service lifecycle and refusal controls",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46909599011,
+      "event": "pull_request",
+      "name": "backend-discovery",
+      "jobs": [
+        {
+          "id": 143561082691,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909599011,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify packaged public policy and harden hosted fixture prerequisite",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Synthetic actual Podman discovery, not product gate completion",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual product-controlled rootful service with synthetic discovery",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Actual controlled-service lifecycle and refusal controls",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            }
+          ]
+        },
+        {
+          "id": 143561083410,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909599011,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify packaged public policy and harden hosted fixture prerequisite",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Synthetic actual Podman discovery, not product gate completion",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Actual product-controlled rootful service with synthetic discovery",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Actual controlled-service lifecycle and refusal controls",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46909580866,
+      "event": "push",
+      "name": "publication-matrix",
+      "jobs": [
+        {
+          "id": 143561019502,
+          "name": "publication-arm64-exec",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 46909580866,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Prepare dedicated synthetic native fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Existing baseline plus exact publication shard",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 143561019533,
+          "name": "publication-arm64-phase",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909580866,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Prepare dedicated synthetic native fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Existing baseline plus exact publication shard",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 143561019630,
+          "name": "publication-amd64-phase",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909580866,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Prepare dedicated synthetic native fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Existing baseline plus exact publication shard",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 143561019770,
+          "name": "publication-amd64-exec",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 46909580866,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Prepare dedicated synthetic native fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Existing baseline plus exact publication shard",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46909598954,
+      "event": "pull_request",
+      "name": "publication-matrix",
+      "jobs": [
+        {
+          "id": 143561081607,
+          "name": "publication-arm64-exec",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 46909598954,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Prepare dedicated synthetic native fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Existing baseline plus exact publication shard",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 143561081905,
+          "name": "publication-arm64-phase",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909598954,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Prepare dedicated synthetic native fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Existing baseline plus exact publication shard",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 143561081995,
+          "name": "publication-amd64-phase",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909598954,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Prepare dedicated synthetic native fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Existing baseline plus exact publication shard",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 143561082077,
+          "name": "publication-amd64-exec",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 46909598954,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Prepare dedicated synthetic native fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Existing baseline plus exact publication shard",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46909581020,
+      "event": "push",
+      "name": "verify",
+      "jobs": [
+        {
+          "id": 143561017501,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909581020,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run python3 harness/completion.py",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run python3 -m unittest discover -s harness -p test_completion.py",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run python3 -m unittest discover -s harness -p test_source_archive.py",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run python3 -m unittest discover -s harness -p test_publication_matrix.py",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run python3 harness/evidence/096-validator-regressions.py",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run python3 harness/evidence/100-publication-validator-regressions.py",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            }
+          ]
+        },
+        {
+          "id": 143561018005,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 46909581020,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run python3 harness/completion.py --require-complete",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 3
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            }
+          ]
+        },
+        {
+          "id": 143561018108,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909581020,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run make verify",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 143561018290,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909581020,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run make verify",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 143561018437,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909581020,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run git fetch --no-tags origin f4542198e886093b43ce01d9cf1a335d07621648",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run make verify-isolation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 143563401890,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909581020,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run bash scripts/build-release.sh",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46909598973,
+      "event": "pull_request",
+      "name": "verify",
+      "jobs": [
+        {
+          "id": 143561086661,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909598973,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run python3 harness/completion.py",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run python3 -m unittest discover -s harness -p test_completion.py",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run python3 -m unittest discover -s harness -p test_source_archive.py",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run python3 -m unittest discover -s harness -p test_publication_matrix.py",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run python3 harness/evidence/096-validator-regressions.py",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run python3 harness/evidence/100-publication-validator-regressions.py",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            }
+          ]
+        },
+        {
+          "id": 143561086995,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909598973,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run git fetch --no-tags origin f4542198e886093b43ce01d9cf1a335d07621648",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run make verify-isolation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 143561087268,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909598973,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run make verify",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 143561087394,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 46909598973,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run python3 harness/completion.py --require-complete",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 3
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            }
+          ]
+        },
+        {
+          "id": 143561087758,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909598973,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run make verify",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 143564381681,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46909598973,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run bash scripts/build-release.sh",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "matrix_shards": [
+    {
+      "artifact_id": 15622890010,
+      "run_id": 46909580866,
+      "architecture": "arm64",
+      "shard": "exec",
+      "event": "push",
+      "source_commit": "11bbd4be6877bdd6d072a9ea3286cc14ae332201",
+      "qualification_pass": false,
+      "executed_cases": [
+        "directory-error:exec-create-begin",
+        "directory-error:exec-create-ack",
+        "directory-error:exec-start-begin",
+        "directory-error:exec-terminal-ack"
+      ],
+      "original_driver_completed_cases": [
+        "directory-error:exec-create-begin",
+        "directory-error:exec-create-ack",
+        "directory-error:exec-start-begin"
+      ],
+      "pending_case": "directory-error:exec-terminal-ack",
+      "unrun_cases": [
+        "cancel:exec-create-begin",
+        "cancel:exec-create-ack",
+        "cancel:exec-start-begin",
+        "cancel:exec-terminal-ack"
+      ],
+      "go_processes_pass": 4,
+      "posthoc_corrected_parser_accepts": 4,
+      "posthoc_is_not_original_qualification": true,
+      "original_validator_rejections": [
+        "directory-error:exec-terminal-ack"
+      ],
+      "actual_status_lines": [
+        "HTTP/1.1 101 UPGRADED"
+      ],
+      "profile_retained": true,
+      "report_path": "harness/evidence/109-initial-arm64-exec-push.json.gz",
+      "report_sha256": "e6d89eab46ca4c6f1a9692aa8266158a968854b9ccbbe0313cfe07dca534aec9",
+      "checkpoint_path": "harness/evidence/109-initial-arm64-exec-push-checkpoint.json.gz",
+      "checkpoint_sha256": "b8b2375d0b939b1bb1db724b718b82af564b988313d7118c92eb2be005008365",
+      "report_stored_sha256": "2804b28da505b0f1f1b47782ec683600cd0dd8053662e1b7a64adba97533c43e",
+      "report_compression": "gzip",
+      "checkpoint_stored_sha256": "616144e5294e3fdd79e6dc9f2f0d74ba89026fdd9fd690f8ac00c4ec823d40e3",
+      "checkpoint_compression": "gzip"
+    },
+    {
+      "artifact_id": 15621045846,
+      "run_id": 46909580866,
+      "architecture": "amd64",
+      "shard": "exec",
+      "event": "push",
+      "source_commit": "11bbd4be6877bdd6d072a9ea3286cc14ae332201",
+      "qualification_pass": false,
+      "executed_cases": [
+        "directory-error:exec-create-begin",
+        "directory-error:exec-create-ack",
+        "directory-error:exec-start-begin",
+        "directory-error:exec-terminal-ack"
+      ],
+      "original_driver_completed_cases": [
+        "directory-error:exec-create-begin",
+        "directory-error:exec-create-ack",
+        "directory-error:exec-start-begin"
+      ],
+      "pending_case": "directory-error:exec-terminal-ack",
+      "unrun_cases": [
+        "cancel:exec-create-begin",
+        "cancel:exec-create-ack",
+        "cancel:exec-start-begin",
+        "cancel:exec-terminal-ack"
+      ],
+      "go_processes_pass": 4,
+      "posthoc_corrected_parser_accepts": 4,
+      "posthoc_is_not_original_qualification": true,
+      "original_validator_rejections": [
+        "directory-error:exec-terminal-ack"
+      ],
+      "actual_status_lines": [
+        "HTTP/1.1 101 UPGRADED"
+      ],
+      "profile_retained": true,
+      "report_path": "harness/evidence/109-initial-amd64-exec-push.json.gz",
+      "report_sha256": "feee0bf47f1b49c5326662800e80ba8c7971817db631ea05c3147d0367d4560b",
+      "checkpoint_path": "harness/evidence/109-initial-amd64-exec-push-checkpoint.json.gz",
+      "checkpoint_sha256": "b5e44f34d6df8c3f15de4bc7efe4176c2e87de8fba334557b95385389dcab776",
+      "report_stored_sha256": "8adcf5123720d67b6f00f559bfbfc22e9aeada00e46d571b168e23ebbd979d5c",
+      "report_compression": "gzip",
+      "checkpoint_stored_sha256": "dfdb9510bf363f3e854f5ef1a60072386800bb782fb758cf82ee116d77437cc5",
+      "checkpoint_compression": "gzip"
+    },
+    {
+      "artifact_id": 15622305633,
+      "run_id": 46909598954,
+      "architecture": "arm64",
+      "shard": "exec",
+      "event": "pr",
+      "source_commit": "4ec247442ff4a00c2ec3c88354e4a4f3dd4ab534",
+      "qualification_pass": false,
+      "executed_cases": [
+        "directory-error:exec-create-begin",
+        "directory-error:exec-create-ack",
+        "directory-error:exec-start-begin",
+        "directory-error:exec-terminal-ack"
+      ],
+      "original_driver_completed_cases": [
+        "directory-error:exec-create-begin",
+        "directory-error:exec-create-ack",
+        "directory-error:exec-start-begin"
+      ],
+      "pending_case": "directory-error:exec-terminal-ack",
+      "unrun_cases": [
+        "cancel:exec-create-begin",
+        "cancel:exec-create-ack",
+        "cancel:exec-start-begin",
+        "cancel:exec-terminal-ack"
+      ],
+      "go_processes_pass": 4,
+      "posthoc_corrected_parser_accepts": 4,
+      "posthoc_is_not_original_qualification": true,
+      "original_validator_rejections": [
+        "directory-error:exec-terminal-ack"
+      ],
+      "actual_status_lines": [
+        "HTTP/1.1 101 UPGRADED"
+      ],
+      "profile_retained": true,
+      "report_path": "harness/evidence/109-initial-arm64-exec-pr.json.gz",
+      "report_sha256": "438e1fe7d8b110331dc0ef3315d4a177b04e15ca6152e4c5c7ac20653ad99291",
+      "checkpoint_path": "harness/evidence/109-initial-arm64-exec-pr-checkpoint.json.gz",
+      "checkpoint_sha256": "0bf0c077cdbb59bd6631266f5e035cdf2c31fe96924478d04b099c5d6081d721",
+      "report_stored_sha256": "65c5bc782d1909da5489a7e1e87aa62b01a990cbe98364e047487299bf1f5716",
+      "report_compression": "gzip",
+      "checkpoint_stored_sha256": "37adf7c1b7356d7cc6fbc19bb729ffa8769dc9af7c599147a279a990da2e2d32",
+      "checkpoint_compression": "gzip"
+    },
+    {
+      "artifact_id": 15619866786,
+      "run_id": 46909580866,
+      "architecture": "arm64",
+      "shard": "phase",
+      "event": "push",
+      "source_commit": "11bbd4be6877bdd6d072a9ea3286cc14ae332201",
+      "qualification_pass": true,
+      "executed_cases": [
+        "directory-error:pause-begin",
+        "directory-error:pause-ack",
+        "directory-error:unpause-begin",
+        "directory-error:unpause-ack",
+        "cancel:pause-begin",
+        "cancel:pause-ack",
+        "cancel:unpause-begin",
+        "cancel:unpause-ack"
+      ],
+      "original_driver_completed_cases": [
+        "directory-error:pause-begin",
+        "directory-error:pause-ack",
+        "directory-error:unpause-begin",
+        "directory-error:unpause-ack",
+        "cancel:pause-begin",
+        "cancel:pause-ack",
+        "cancel:unpause-begin",
+        "cancel:unpause-ack"
+      ],
+      "pending_case": "",
+      "unrun_cases": [],
+      "go_processes_pass": 8,
+      "posthoc_corrected_parser_accepts": 8,
+      "posthoc_is_not_original_qualification": true,
+      "original_validator_rejections": [],
+      "actual_status_lines": [],
+      "profile_retained": false,
+      "report_path": "harness/evidence/109-initial-arm64-phase-push.json.gz",
+      "report_sha256": "207b5e266157cbcced01cd53511dc37da4732915dfa146bf5acf3af207ec5701",
+      "checkpoint_path": "harness/evidence/109-initial-arm64-phase-push-checkpoint.json.gz",
+      "checkpoint_sha256": "33b5bdcc89d9d2897533759c4ad13e4fc61a8f38b2131d8adf1bc4f166e7171e",
+      "report_stored_sha256": "23f5ecc767672d7aef80b60fe7323e4f1839a2efc9035f1a4a830dca1305f536",
+      "report_compression": "gzip",
+      "checkpoint_stored_sha256": "91d941636d983937ce3dd5e4205b826f4ed46376ea1d0e299a3d92d61f189cbb",
+      "checkpoint_compression": "gzip"
+    },
+    {
+      "artifact_id": 15621131125,
+      "run_id": 46909598954,
+      "architecture": "arm64",
+      "shard": "phase",
+      "event": "pr",
+      "source_commit": "4ec247442ff4a00c2ec3c88354e4a4f3dd4ab534",
+      "qualification_pass": true,
+      "executed_cases": [
+        "directory-error:pause-begin",
+        "directory-error:pause-ack",
+        "directory-error:unpause-begin",
+        "directory-error:unpause-ack",
+        "cancel:pause-begin",
+        "cancel:pause-ack",
+        "cancel:unpause-begin",
+        "cancel:unpause-ack"
+      ],
+      "original_driver_completed_cases": [
+        "directory-error:pause-begin",
+        "directory-error:pause-ack",
+        "directory-error:unpause-begin",
+        "directory-error:unpause-ack",
+        "cancel:pause-begin",
+        "cancel:pause-ack",
+        "cancel:unpause-begin",
+        "cancel:unpause-ack"
+      ],
+      "pending_case": "",
+      "unrun_cases": [],
+      "go_processes_pass": 8,
+      "posthoc_corrected_parser_accepts": 8,
+      "posthoc_is_not_original_qualification": true,
+      "original_validator_rejections": [],
+      "actual_status_lines": [],
+      "profile_retained": false,
+      "report_path": "harness/evidence/109-initial-arm64-phase-pr.json.gz",
+      "report_sha256": "018b5e6f84a74019c5fbf73ee07dcd7c32a4b1dc802d79a84ba58dc36e8b6de9",
+      "checkpoint_path": "harness/evidence/109-initial-arm64-phase-pr-checkpoint.json.gz",
+      "checkpoint_sha256": "474bfb9585c55386039fd3dc5271946109072d05ac49a664d38f582a1106c60b",
+      "report_stored_sha256": "38ab3c55fb3faa21bd2a38860e21edfee110d0b1e583680704c8cfe1193ca930",
+      "report_compression": "gzip",
+      "checkpoint_stored_sha256": "c53c757cb61f3500132bb855c770ee35f753ec41ba2c94bbf8fa6ae5c0925c85",
+      "checkpoint_compression": "gzip"
+    },
+    {
+      "artifact_id": 15620317901,
+      "run_id": 46909598954,
+      "architecture": "amd64",
+      "shard": "exec",
+      "event": "pr",
+      "source_commit": "4ec247442ff4a00c2ec3c88354e4a4f3dd4ab534",
+      "qualification_pass": false,
+      "executed_cases": [
+        "directory-error:exec-create-begin",
+        "directory-error:exec-create-ack",
+        "directory-error:exec-start-begin",
+        "directory-error:exec-terminal-ack"
+      ],
+      "original_driver_completed_cases": [
+        "directory-error:exec-create-begin",
+        "directory-error:exec-create-ack",
+        "directory-error:exec-start-begin"
+      ],
+      "pending_case": "directory-error:exec-terminal-ack",
+      "unrun_cases": [
+        "cancel:exec-create-begin",
+        "cancel:exec-create-ack",
+        "cancel:exec-start-begin",
+        "cancel:exec-terminal-ack"
+      ],
+      "go_processes_pass": 4,
+      "posthoc_corrected_parser_accepts": 4,
+      "posthoc_is_not_original_qualification": true,
+      "original_validator_rejections": [
+        "directory-error:exec-terminal-ack"
+      ],
+      "actual_status_lines": [
+        "HTTP/1.1 101 UPGRADED"
+      ],
+      "profile_retained": true,
+      "report_path": "harness/evidence/109-initial-amd64-exec-pr.json.gz",
+      "report_sha256": "01a8f483feffd1644e6c82210ee49292f40face9b8ae8df471c8ea5eb1f0fb13",
+      "checkpoint_path": "harness/evidence/109-initial-amd64-exec-pr-checkpoint.json.gz",
+      "checkpoint_sha256": "cb63baa95f9baddee3b0d7b42d6e68bcac2154de4a9574ad759c2a72aac2de0e",
+      "report_stored_sha256": "6953a11b0aac2fe75e4432b2d81c7fde2d9dc79ec81b4401d516b2d0f62a440c",
+      "report_compression": "gzip",
+      "checkpoint_stored_sha256": "2b4c2aa2726d82c40f8597350576956e963ffd985c63255442e7d122facf7a77",
+      "checkpoint_compression": "gzip"
+    },
+    {
+      "artifact_id": 15623055310,
+      "run_id": 46909580866,
+      "architecture": "amd64",
+      "shard": "phase",
+      "event": "push",
+      "source_commit": "11bbd4be6877bdd6d072a9ea3286cc14ae332201",
+      "qualification_pass": true,
+      "executed_cases": [
+        "directory-error:pause-begin",
+        "directory-error:pause-ack",
+        "directory-error:unpause-begin",
+        "directory-error:unpause-ack",
+        "cancel:pause-begin",
+        "cancel:pause-ack",
+        "cancel:unpause-begin",
+        "cancel:unpause-ack"
+      ],
+      "original_driver_completed_cases": [
+        "directory-error:pause-begin",
+        "directory-error:pause-ack",
+        "directory-error:unpause-begin",
+        "directory-error:unpause-ack",
+        "cancel:pause-begin",
+        "cancel:pause-ack",
+        "cancel:unpause-begin",
+        "cancel:unpause-ack"
+      ],
+      "pending_case": "",
+      "unrun_cases": [],
+      "go_processes_pass": 8,
+      "posthoc_corrected_parser_accepts": 8,
+      "posthoc_is_not_original_qualification": true,
+      "original_validator_rejections": [],
+      "actual_status_lines": [],
+      "profile_retained": false,
+      "report_path": "harness/evidence/109-initial-amd64-phase-push.json.gz",
+      "report_sha256": "369cf09953a9d9795374acd32e7839c721250693caa9549b4ec30458c8006d1b",
+      "checkpoint_path": "harness/evidence/109-initial-amd64-phase-push-checkpoint.json.gz",
+      "checkpoint_sha256": "89789787381c071746d8117881fd923ffdd187fb1fdf63d02906d29a82da5324",
+      "report_stored_sha256": "5d4736707555f11b54bc05b5ab8686096a5498ecdf8e062184c774018ca59a72",
+      "report_compression": "gzip",
+      "checkpoint_stored_sha256": "55aa78074123b80bc8c820d7a0e52bf2d3502a0c9c96e36d8a03fb4d8fdcc11b",
+      "checkpoint_compression": "gzip"
+    },
+    {
+      "artifact_id": 15619803895,
+      "run_id": 46909598954,
+      "architecture": "amd64",
+      "shard": "phase",
+      "event": "pr",
+      "source_commit": "4ec247442ff4a00c2ec3c88354e4a4f3dd4ab534",
+      "qualification_pass": true,
+      "executed_cases": [
+        "directory-error:pause-begin",
+        "directory-error:pause-ack",
+        "directory-error:unpause-begin",
+        "directory-error:unpause-ack",
+        "cancel:pause-begin",
+        "cancel:pause-ack",
+        "cancel:unpause-begin",
+        "cancel:unpause-ack"
+      ],
+      "original_driver_completed_cases": [
+        "directory-error:pause-begin",
+        "directory-error:pause-ack",
+        "directory-error:unpause-begin",
+        "directory-error:unpause-ack",
+        "cancel:pause-begin",
+        "cancel:pause-ack",
+        "cancel:unpause-begin",
+        "cancel:unpause-ack"
+      ],
+      "pending_case": "",
+      "unrun_cases": [],
+      "go_processes_pass": 8,
+      "posthoc_corrected_parser_accepts": 8,
+      "posthoc_is_not_original_qualification": true,
+      "original_validator_rejections": [],
+      "actual_status_lines": [],
+      "profile_retained": false,
+      "report_path": "harness/evidence/109-initial-amd64-phase-pr.json.gz",
+      "report_sha256": "7f548054529625ffa58b968f879eef81a6775373acf158e567d19443e51efaef",
+      "checkpoint_path": "harness/evidence/109-initial-amd64-phase-pr-checkpoint.json.gz",
+      "checkpoint_sha256": "01fa5941b602c68e81fdab30fb0605e9de16f4c6fc30ed5eb7f6ce28abe0bed7",
+      "report_stored_sha256": "3328a5deb7afc3dffb1ba772202b3831a3dbea7e2a342b9adf8bd74f1cfa5625",
+      "report_compression": "gzip",
+      "checkpoint_stored_sha256": "26bd5abc4ec4d35886ad64d9a8e3d1b8e1bfefd1b37aeb894d513ced36e4531e",
+      "checkpoint_compression": "gzip"
+    }
+  ],
+  "native_reports": [
+    {
+      "target": "windows/arm64",
+      "artifact_id": 15620835909,
+      "report_sha256": "55c9ea5c31660da95c4ac308a6e2efb237741b6d0f1d1d9998daa7b3c1c891c9",
+      "new_three_portable_groups_pass": true,
+      "two_build_binaries_equal_b60adf6": true
+    },
+    {
+      "target": "linux/arm64",
+      "artifact_id": 15620825048,
+      "report_sha256": "e158b60f000bc37288f6e59f46f14f8e770e12df7b9280489b12e338ab5c14cc",
+      "new_three_portable_groups_pass": true,
+      "two_build_binaries_equal_b60adf6": true
+    },
+    {
+      "target": "darwin/arm64",
+      "artifact_id": 15620485229,
+      "report_sha256": "594d656771b51c4d7d1315b74ac096bcd41f297a033369ae6bb4628c81b4a9fb",
+      "new_three_portable_groups_pass": true,
+      "two_build_binaries_equal_b60adf6": true
+    },
+    {
+      "target": "linux/amd64",
+      "artifact_id": 15620330266,
+      "report_sha256": "42f84bfe4ad62483a477c23b9ee012348b1c21dac5831dc23ddae5843ea69f31",
+      "new_three_portable_groups_pass": true,
+      "two_build_binaries_equal_b60adf6": true
+    },
+    {
+      "target": "windows/amd64",
+      "artifact_id": 15620071730,
+      "report_sha256": "9f434d73f61b0fb771b5d90e171f0e09b4b205f5ed99e3d9d7df034d581507df",
+      "new_three_portable_groups_pass": true,
+      "two_build_binaries_equal_b60adf6": true
+    },
+    {
+      "target": "darwin/amd64",
+      "artifact_id": 15621496578,
+      "report_sha256": "4bf23dc8268cad5dc5684f67776271b7141c53664542e0508961bddc836a73fe",
+      "new_three_portable_groups_pass": true,
+      "two_build_binaries_equal_b60adf6": true
+    }
+  ],
+  "actual_matrix_commands": 48,
+  "original_driver_accepted_rows": 44,
+  "unrun_exec_cancellation_cases": 16,
+  "failure_cause": "New Python parser required literal Switching Protocols; native Libpod returns HTTP/1.1 101 UPGRADED. Four Go terminal fixtures passed but original shard driver refused. No product fault or full matrix qualification inferred.",
+  "next": "Independent review of cosmetic reason fix, then source-matched full native rerun. Never retrospectively qualify missing cases."
+}

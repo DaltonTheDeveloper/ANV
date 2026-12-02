@@ -48,7 +48,11 @@ case. Checkpoint failure prevents dispatch. Unrun cases/job cancellation cannot
 qualify a shard. Existing forward_pending retention surrounds every new case.
 
 Only all eight validated rows, exact success markers, original baseline checks
-and exact fixture teardown can pass a shard. No matrix fixture has executed yet.
+and exact fixture teardown can pass a shard. Initial11bbd4b passes the four phase
+shards, but all four exec shards stop on a cosmetic101 reason-phrase reader
+mismatch. Evidence109 preserves48executed/44accepted/16unrun. The reviewed fix110
+requires a fresh full source-matched rerun; this partial attempt cannot qualify
+the full scoped matrix.
 Full product/platform/VM/WSL2/online/package gates remain required and BLOCKED.
 
 Portable controls, without a daemon or elevated privileges:

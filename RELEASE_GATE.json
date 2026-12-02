@@ -192,12 +192,14 @@
   "podman_live_publication_basic_native_evidence": "harness/evidence/105-tool-stream-hosted.json",
   "podman_publication_matrix_implemented": true,
   "podman_publication_matrix_native_verified": false,
-  "podman_publication_matrix_scope": "Test-only16localpublicationcases (8events x directory-error/operation-child cancel) implemented over543d7dd; portable controls pass, actual Linux amd64+arm64 execution pending. Original receipts/full stream EOF/dial-write accounting/live outer context/separate administrator scope; no fullfault/crash/lostreply/actionbarrier/recovery/public Work or platform/online/product admission.",
+  "podman_publication_matrix_scope": "Initial11bbd4b native attempt109: four phase shards pass32cases; four exec shards GoPASS16commands but old Python reader refuses4UPGRADED reason phrases, so44accepted/48executed/16unrun. Exact profile retention/no partial qualification. Reviewed cosmetic reason fix110 passes48posthoc rows/68boundaries/18local groups; fresh full source-matched64case rerun pending. Runtime Go unchangedb60adf6. No fullfault/crash/lostreply/barrier/recovery/public Work or fullproduct admission.",
   "podman_publication_matrix_design": "docs/design/PODMAN_PUBLICATION_MATRIX.md",
   "podman_publication_matrix_early_reviews": [
     "harness/evidence/107-security-publication-matrix-design.md",
     "harness/evidence/107-backend-publication-matrix-design.md"
   ],
   "podman_publication_matrix_review": "harness/evidence/108-security-publication-matrix-review.md",
-  "podman_publication_matrix_backend_review": "harness/evidence/108-backend-publication-matrix-review.md"
+  "podman_publication_matrix_backend_review": "harness/evidence/108-backend-publication-matrix-review.md",
+  "podman_publication_matrix_initial_native_evidence": "harness/evidence/109-initial-native-results.json",
+  "podman_publication_matrix_reason_fix_review": "harness/evidence/110-backend-reason-review.md"
 }

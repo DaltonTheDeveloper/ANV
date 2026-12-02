@@ -296,7 +296,10 @@ def validate_case(row, name, image, original_tx, expected_binding):
         data = base64.b64decode(stream['response'],validate=True)
         assert type(stream['response_bytes']) is int and 0 < len(data) == stream['response_bytes'] <= 32768
         header,frames = data.split(b'\r\n\r\n',1);lines = header.split(b'\r\n')
-        assert lines[0] == b'HTTP/1.1 101 Switching Protocols'
+        # Reason phrases carry no upgrade authority. Native Libpod says
+        # "UPGRADED"; the portable stream control says "Switching Protocols".
+        # Keep the protocol/status exact and accept only bounded visible text.
+        assert re.fullmatch(rb'HTTP/1\.1 101(?: [\x20-\x7e]{0,128})?',lines[0])
         fields = {}
         for line in lines[1:]:
             key,value = line.split(b':',1);fields.setdefault(key.lower(),[]).append(value.strip())

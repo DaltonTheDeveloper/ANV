@@ -40,3 +40,5 @@ harness/evidence/native-core-b60adf6/*.json -text whitespace=cr-at-eol
 harness/evidence/105-*-job.log -text whitespace=-blank-at-eol,-blank-at-eof
 harness/evidence/105-profile-*.pprof -text
 harness/evidence/106-pr-merge-commit.txt -text whitespace=-blank-at-eol
+harness/evidence/109-*-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/109-initial-*.json.gz -text

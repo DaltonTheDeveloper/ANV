@@ -9,6 +9,26 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
+Initial native source `11bbd4b` now has complete run evidence in109. All six
+native core/build targets and both assemblies pass twice; four normal backend
+bundles and Docker/source/contract/scans pass. In the new matrix, all four phase
+shards pass their eight cases. Four exec shards stop after their fourth Go test
+passes because the Python reader required the literal reason phrase
+`Switching Protocols`; actual Libpod returns `HTTP/1.1 101 UPGRADED`. The old
+reader accepted44 of48 executed rows;16 exec cancellation cases remain unrun.
+The failed driver retains its exact profile and leaves the shard unqualified.
+Twenty ZIP digests, six native build-pair binary hashes matching b60adf6, exact
+original reports/checkpoints and failure logs are preserved. Initial proof109
+is a partial attempt and cannot qualify the full matrix.
+
+The reviewed parser fix accepts a bounded visible reason phrase while retaining
+exact HTTP/1.1 status101, all forbidden/required headers, frame/output/byte/EOF
+checks and all authority limits. Independent review110 replays all48 observed
+rows and68 boundary expectations; all18 local Python groups pass. Its AST is
+unchanged except for that one reason check. No production Go, daemon policy or
+per-case/normal-workflow limit changed. A fresh source-matched full native rerun
+is required, especially the16 previously unrun exec cancellation cases.
+
 The next test-only phase implements all eight local publication events in both
 storage-error and operation-child cancellation modes: 16 separate fresh native
 fixtures per architecture. It adds original same-connection execution receipts,
@@ -16,8 +36,8 @@ whole finite stdout/stderr with real wire EOF, attempted/returned write counts,
 healthy outer-context refusal probes and separate known-receipt administrator
 teardown. Early reviews107 and bounded Go/backend reviews108 preserve the plan and fixed
 image-command, canonical-record/type and stream-header findings. Portable parser/race/vet/build checks pass. Production Go
-is byte-identical to the component below. Actual matrix execution is still
-pending; no new native qualification is claimed by these tests.
+is byte-identical to the component below. The first matrix attempt is partial as described above; full scoped matrix
+qualification requires the corrected rerun.
 
 The dedicated aggregate workflow has exec/phase shards on Linux AMD64 and ARM64.
 Each case keeps the existing180-second context/210-second process cap; the new
