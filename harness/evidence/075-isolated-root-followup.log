@@ -1,0 +1,14 @@
+=== RUN   TestV2JournalNativeReplacementAndTailLimits
+=== RUN   TestV2JournalNativeReplacementAndTailLimits/root
+=== RUN   TestV2JournalNativeReplacementAndTailLimits/copied-root
+=== RUN   TestV2JournalNativeReplacementAndTailLimits/marker
+=== RUN   TestV2JournalNativeReplacementAndTailLimits/lease
+=== RUN   TestV2JournalNativeReplacementAndTailLimits/tail
+--- PASS: TestV2JournalNativeReplacementAndTailLimits (0.18s)
+    --- PASS: TestV2JournalNativeReplacementAndTailLimits/root (0.03s)
+    --- PASS: TestV2JournalNativeReplacementAndTailLimits/copied-root (0.03s)
+    --- PASS: TestV2JournalNativeReplacementAndTailLimits/marker (0.03s)
+    --- PASS: TestV2JournalNativeReplacementAndTailLimits/lease (0.03s)
+    --- PASS: TestV2JournalNativeReplacementAndTailLimits/tail (0.06s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.195s

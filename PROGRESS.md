@@ -1,33 +1,39 @@
 # Full cross-platform ANV progress
 
-Atbe812b5, both Windows targets now pass the native locked-lease metadata probe
-and V2 construction controls. The probe records ERROR_LOCK_VIOLATION for the old
-competing empty read. One root fixture still failed its combined rename/init
-assertion; those failed attempts remain in077. The new test separately qualifies
-recognized native live-root rename prevention with unchanged custody and a
-successful same-owner quiescent rename, plus actual copied-root ID refusal on
-all targets. Product checks are unchanged; full native retry remains pending.
+At verified source `d7cf280`, V2 private metadata storage/model/binding passes
+all six native core suites twice. Canonical self-ID/hash-chain records, common
+V1/V2 reservation, unknown/candidate barriers, cleanup-only reopening, publication
+faults, process-death leases, native root/marker/lease/record replacement and
+capacity/teardown budgets pass. Actual rootful native Linux amd64+arm64 fixtures
+also pass twice: a distinct metadata transaction creates only an intent, verifies
+live service/boot binding and eight refusal/mode facts, and emits no resource-start
+record or provider request. The existing12 aggregate checks/14command/kernel/
+custody/unmount/source-free cleanup regressions remain separate.
 
-First6fa7850 native Windows amd64+arm64 attempts refused V2 intent creation;
-their failed logs remain failed in077. The empty locked reservation is now
-validated through size/native-identity metadata without a competing content read.
-A Windows-only synthetic probe will record that read's actual behavior separately;
-exact native qualification and independent refresh are pending. No native gate is
-waived or reclassified as a Linux subset.
+Both Docker regressions, Linux/macOS race/vet/build/pinned source scans and native
+assembly pass twice. Evidence078 preserves actual results;079 verifies12ZIP
+digests, internal checksums, exact Git sources, six native build pairs, cross-run
+binaries and additional local Linux clean builds with an offline replay.
+Independent bounded review075 covers exact metadata-source hashes and explicitly
+separates Linux isolated proof from native acceptance. These are development
+candidates, not full-product packages or release completion.
 
-The current increment implements V2 private metadata storage and a fixed
-started/ACK/candidate/cleanup state model. Reopening is mechanically cleanup-only;
-unknown allocation and candidate-only prefixes cannot reach teardown or done.
-V1 and V2 share only the existing exclusive TX.lease reservation token; their
-intents remain distinct. Native root/marker/lease/self-file IDs and canonical
-predecessor hashes bind bounded records; ordinary operation budgets reserve five
-teardown slots. Publication failures poison the original writer, with best-effort
-persistent poison and explicit failed-sync/tail/ID-reuse/capacity limits.
-Local race/vet/build/harness tests and initial independent edge controls pass;
-final bounded review and actual native CI acceptance are pending. This adds no
-journaled provider mutation/recovery or public common Work/source/auth admission.
-Historical221bcde proof does not qualify this changed source. Read
-docs/design/PODMAN_V2_FORMAT.md and early review074 for exact semantics and unsupported windows.
+First6fa7850 Windows intent-constructor failures andbe812b5 root-fixture failures
+remain failed in077. Actual native probes confirm competing empty-lease reads hit
+ERROR_LOCK_VIOLATION; private size/identity metadata validation preserves the lock
+without that read. Windows live-root rename is blocked with unchanged custody,
+then the same owner can rename after handles close; all targets execute genuine
+copied-root ID refusal. Original generic errors retain their diagnostic limits.
+No product predicate or native gate was dropped to obtain passing results.
+
+Storage records remain claims, not provider receipts or deletion authority.
+Journaled mutations, known-CID recovery/quiescence and public common Work/source/
+auth intake are unimplemented. API absence and lazy unmount do not by themselves
+prove process/mount quiescence. Before integration, define a validated durable
+native locator/evidence contract or keep ambiguous outcomes unresolved; never
+send DELETE merely to ensure an already-absent CID is absent. First-custody,
+VM/WSL2/PTY/network/real-agent/full-package and every other mandatory gate remain
+required. Full objective stays ACTIVE; all80 full-product cells remain pending.
 
 At verified source `221bcde`, retained native custody passes actual controlled
 rootful Linux amd64+arm64 Podman tests twice. Each finite exec/export holds its

@@ -1,7 +1,8 @@
 # Proposed Podman V2 recovery and Work admission
 
-V2 metadata storage/model/binding are implemented with review/native acceptance
-pending; provider operation journaling, recovery and common Work are unimplemented.
+V2 metadata storage/model/binding pass bounded review075 and actual six-native/
+Linux service-intent acceptance atd7cf280 (078–079). Provider operation journaling,
+quiescence/recovery and common Work remain unimplemented.
 Early independent design review069 approves no runtime admission. The verified finite exec
 and frozen archive component at ce230b8 remains internal. Public Work/Trusted/
 recovery still select Docker and all80 full-product cells remain pending.
