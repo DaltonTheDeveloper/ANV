@@ -75,6 +75,7 @@ def validate_forward_prototype(report, image, original_tx, expected_binding):
     states += [('running','pause',''),('paused','',''),('paused','unpause',''),('running','','')]
     events = report['trace']
     assert events and len(events) < 4096
+    assert [e['prefix']['record_count'] for e in events] == sorted(e['prefix']['record_count'] for e in events)
     requests, responses, durability = {}, {}, {}
     for index, event in enumerate(events):
         prefix = event['prefix']
@@ -103,6 +104,8 @@ def validate_forward_prototype(report, image, original_tx, expected_binding):
     for count in range(3,25):
         indexes = [durability[count,stage] for stage in ['file-sync','file-close','directory-sync']]
         assert indexes == sorted(indexes)
+        if count < 24:
+            assert durability[count,'directory-sync'] < durability[count+1,'file-sync']
     posts = [(connection,index,event) for connection,(index,event) in requests.items() if event['method'] == 'POST']
     posts.sort(key=lambda x:x[1])
     route = '/v4.9.3/libpod/'
@@ -127,6 +130,17 @@ def validate_forward_prototype(report, image, original_tx, expected_binding):
     initial = [x for x in gets if x[2]['prefix']['record_count'] == 2]
     assert [x[2]['resource'] for x in initial] == [route+'images/'+image+'/json',route+'volumes/'+volume+'/exists',route+'containers/anv-'+tx+'/exists?external=false']
     assert [responses[x[0]][1]['status'] for x in initial] == [200,404,404]
+    assert all(responses[x[0]][0] < durability[3,'file-sync'] for x in initial)
+    for execution,create_count,start_count in zip(exec_ids,[9,13,17],[11,15,19]):
+        created = [x for x in gets if x[2]['resource'] == route+'exec/'+execution+'/json' and x[2]['prefix']['record_count'] == create_count]
+        terminal = [x for x in gets if x[2]['resource'] == route+'exec/'+execution+'/json' and x[2]['prefix']['record_count'] == start_count]
+        assert len(created) == 1 and terminal
+        for reads,count in [(created,create_count),(terminal,start_count)]:
+            connection,_,_ = next(x for x in posts if x[2]['prefix']['record_count'] == count)
+            request_response = responses[connection][0]
+            for read_connection,read_index,_ in reads:
+                response_index,response = responses[read_connection]
+                assert response['status'] == 200 and request_response < read_index < response_index < durability[count+1,'file-sync']
     archives = [x for x in gets if '/archive?' in x[2]['resource']]
     assert len(archives) == 1 and archives[0][2]['prefix']['record_count'] == 22 and responses[archives[0][0]][1]['status'] == 200
 
@@ -155,6 +169,7 @@ def main():
     volume = None
     lifecycle_volume = None
     lifecycle_pending = False
+    forward_pending = False
     additional_ownership = {}
     token = uuid.uuid4().hex
     env = {'PATH': PATH, 'HOME': str(temporary / 'home'), 'CONTAINERS_CONF': str(temporary / 'containers.conf'),
@@ -393,13 +408,15 @@ os.close(procfd);os.close(pidfd)
             observations = [json.loads(line.split('ANV_PODMAN_OPERATIONS_OBSERVATION=',1)[1]) for line in operation_test.stdout.decode().splitlines() if line.startswith('ANV_PODMAN_OPERATIONS_OBSERVATION=')]
             assert len(observations) == 1
             operation = observations[0]
+            durations = re.findall(r'(?m)^--- PASS: TestPodmanAuthenticatedLifecycle \(([0-9.]+)s\)$', operation_test.stdout.decode())
+            assert len(durations) == 1
+            report['source_free_lifecycle_fixture_seconds'] = float(durations[0])
             assert operation['transaction'] == token and operation['volume'] == lifecycle_volume
-            assert operation['classification'] == 'AUTHENTICATED_SYNTHETIC_FORWARD_PROTOTYPE_ONLY'
-            assert set(operation['checks']) == {'typed_image_volume_container_create_and_prestart_policy', 'existing_resources_refused_unchanged', 'changed_resource_expectations_refused_without_pause', 'actual_authenticated_transitions_same_native_process', 'exact_container_then_volume_removal_and_absence', 'finite_input_output_environment_and_bound_agent_exits', 'actual_edit_test_before_after_and_subprocess', 'actual_frozen_archive_and_parent_leaf_hardlink_refusals', 'applicable_manual_patch_and_original_snapshot_retention', 'retained_kernel_session_through_exec_and_frozen_export', 'native_parent_custody_survives_unmount_and_refuses_changes', 'actual_service_bound_v2_intent_storage_and_recovered_work_refusal', 'actual_captured_locator_running_snapshot_and_identity_refusals', 'actual_native_retired_snapshot_after_normal_acknowledged_delete', 'actual_captured_locator_private_storage_and_cleanup_only_reopen', 'actual_api_wrong_label_volume_refused_without_adoption', 'actual_api_mixed_exists_inspect_sequence_remains_unknown', 'actual_api_created_running_paused_exited_and_absence_snapshots', 'actual_forward_prototype_basic_durable_order_only'} and all(operation['checks'].values())
+            assert operation['classification'] == 'AUTHENTICATED_SYNTHETIC_API_OBSERVATIONS_ONLY'
+            assert set(operation['checks']) == {'typed_image_volume_container_create_and_prestart_policy', 'existing_resources_refused_unchanged', 'changed_resource_expectations_refused_without_pause', 'actual_authenticated_transitions_same_native_process', 'exact_container_then_volume_removal_and_absence', 'finite_input_output_environment_and_bound_agent_exits', 'actual_edit_test_before_after_and_subprocess', 'actual_frozen_archive_and_parent_leaf_hardlink_refusals', 'applicable_manual_patch_and_original_snapshot_retention', 'retained_kernel_session_through_exec_and_frozen_export', 'native_parent_custody_survives_unmount_and_refuses_changes', 'actual_service_bound_v2_intent_storage_and_recovered_work_refusal', 'actual_captured_locator_running_snapshot_and_identity_refusals', 'actual_native_retired_snapshot_after_normal_acknowledged_delete', 'actual_captured_locator_private_storage_and_cleanup_only_reopen', 'actual_api_wrong_label_volume_refused_without_adoption', 'actual_api_mixed_exists_inspect_sequence_remains_unknown', 'actual_api_created_running_paused_exited_and_absence_snapshots'} and all(operation['checks'].values())
             assert set(operation['v2_intent_metadata']) == {'actual_service_and_native_epoch_binding', 'distinct_metadata_transaction', 'active_lease_refused', 'common_v1_reservation_refused', 'changed_epoch_refused', 'v1_authority_refused', 'reopened_intent_cleanup_only', 'no_resource_started_record_published'} and all(operation['v2_intent_metadata'].values())
             assert set(operation['native_locator_metadata']) == {'actual_original_live_capture', 'same_known_cid_parent_and_binding', 'exclusive_private_publication', 'exact_locator_reopened_after_writer_close', 'recovered_work_and_native_ack_refused', 'synthetic_model_prefix_not_provider_order'} and all(operation['native_locator_metadata'].values())
             assert operation['provider_order_qualified'] is False
-            validate_forward_prototype(operation['forward_prototype'], image, token, operation['native_retirement']['locator']['binding'])
             api = operation['api_observations']
             assert set(api) == {'unallocated_reference_container', 'derived_volume_before_allocation', 'wrong_label_derived_volume', 'created', 'volume_created', 'running', 'wrong_image', 'wrong_transaction', 'changed_binding_refusals_without_resource_request', 'paused', 'administrator_stop', 'exited', 'volume_after_stop', 'removed_between_reads', 'container_removed', 'volume_after_verified_unmount', 'volume_removed'}
             import base64
@@ -488,6 +505,25 @@ os.close(procfd);os.close(pidfd)
             lifecycle_pending = False
             report['authenticated_source_free_lifecycle'] = operation
             caps['managed_authenticated_source_free_lifecycle'] = True
+            # Independent bounded fixture: do not spend the prior lifecycle's
+            #180-second context on this additional workflow. Product deadlines
+            # and all request/custody/refusal checks stay unchanged.
+            forward_pending = True
+            forward_test = call(['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,
+                                 'ANV_PODMAN_SERVICE_PROFILE='+str(profile),
+                                 'ANV_PODMAN_OPERATIONS_IMAGE=sha256:'+image,
+                                 'ANV_PODMAN_OPERATIONS_TRANSACTION='+token,
+                                 profile_test,'-test.run=^TestPodmanJournaledForward$','-test.count=1','-test.v'], timeout=210)
+            forward_rows = [json.loads(line.split('ANV_PODMAN_FORWARD_PROTOTYPE_OBSERVATION=',1)[1]) for line in forward_test.stdout.decode().splitlines() if line.startswith('ANV_PODMAN_FORWARD_PROTOTYPE_OBSERVATION=')]
+            assert len(forward_rows) == 1
+            forward = forward_rows[0]
+            durations = re.findall(r'(?m)^--- PASS: TestPodmanJournaledForward \(([0-9.]+)s\)$', forward_test.stdout.decode())
+            assert len(durations) == 1
+            report['forward_prototype_fixture_seconds'] = float(durations[0])
+            validate_forward_prototype(forward, image, token, operation['native_retirement']['locator']['binding'])
+            report['authenticated_forward_prototype'] = forward
+            caps['managed_forward_prototype_basic_order_only'] = True
+            forward_pending = False
         server_socket = socket.socket()
         server_socket.bind(('127.0.0.1', 0))
         server_socket.listen()
@@ -599,6 +635,11 @@ os.close(procfd);os.close(pidfd)
     except Exception as error:
         report['error'] = str(error)
     finally:
+        if forward_pending:
+            # Neither a failed producer nor its incomplete trace authorizes
+            # reconciling forward resources by name or deleting their profile.
+            cleanup_ok = False
+            report.setdefault('cleanup_errors', []).append('forward prototype unresolved or failed; exact dedicated profile retained, no forward resource adoption/cleanup')
         if lifecycle_pending:
             # A timed-out create can commit after an absence probe. Later
             # best-effort administrator cleanup cannot settle that original
@@ -663,7 +704,7 @@ os.close(procfd);os.close(pidfd)
                 active = call(['/usr/bin/sudo','-n','/usr/bin/test','-e',managed_root/'profile/service.active'],expected=None)
                 if active.returncode == 0:
                     cleanup_ok = False
-                else:
+                elif cleanup_ok:
                     cleanup_ok = call(['/usr/bin/sudo','-n','/usr/bin/rm','-rf','--',managed_root],expected=None).returncode == 0
             if cleanup_ok:
                 shutil.rmtree(temporary)

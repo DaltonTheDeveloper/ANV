@@ -27,3 +27,7 @@ harness/evidence/091-docker-pr-job.log -text whitespace=-blank-at-eol,-blank-at-
 harness/evidence/091-full-product-push-job.log -text whitespace=-blank-at-eol,-blank-at-eof
 harness/evidence/091-full-product-pr-job.log -text whitespace=-blank-at-eol,-blank-at-eof
 harness/evidence/092-pr-merge-commit.txt -text whitespace=-blank-at-eol
+harness/evidence/097-initial-failed-amd64-push-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/097-initial-failed-amd64-pr-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/097-initial-failed-arm64-push-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/097-initial-failed-arm64-pr-job.log -text whitespace=-blank-at-eol,-blank-at-eof

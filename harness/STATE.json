@@ -1,6 +1,6 @@
 {
   "phase": 12,
-  "status": "provider_protocol_under_implementation",
+  "status": "separate_forward_prototype_native_qualification_pending",
   "completed": [
     "foundation",
     "strict parser",
@@ -139,5 +139,9 @@
   "podman_v2_forward_provider_verified": false,
   "podman_v2_forward_provider_scope": "Internal forward-only controller underqualification: freshprotocol, separatedallocation/execgates, originalretainedsession, immutablemode/nolegacyfallback, noresult/exportafterfailure. Localmodel/guardtests pass; sixnative/currentactualproducer-order/crash/lostreply/faultfixtures pending. No delete/completion/barrier/recovery/publicWork authority.",
   "podman_v2_forward_provider_review": "harness/evidence/095-independent-forward-controller-review.md",
-  "podman_v2_provider_protocol_model_review": "harness/evidence/094-independent-provider-model-review.md"
+  "podman_v2_provider_protocol_model_review": "harness/evidence/094-independent-provider-model-review.md",
+  "podman_v2_forward_fixture_review": "harness/evidence/096-independent-fixture-review.md",
+  "podman_v2_forward_fixture_review_fix": "harness/evidence/096-fixture-F1-verification.md",
+  "podman_v2_forward_initial_failed_evidence": "harness/evidence/097-initial-failed-native.json",
+  "podman_v2_forward_initial_failed_scope": "4b7e983 four actual native combined probes failed at180s; prior18checks/14commands complete, no forwardqualification. Specific invariant unavailable; cumulative shared budget strongly consistent, not diagnosed. Corrected separate bounded probes and monotonic retained-profile failure path require native rerun."
 }

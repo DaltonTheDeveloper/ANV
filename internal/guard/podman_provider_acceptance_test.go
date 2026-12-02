@@ -2,11 +2,12 @@ package guard
 
 // Test-only actual native forward-order probe. Every connection is the same
 // socket authenticated by api.dial; this tee is neither a proxy nor a substitute
-// runtime. Only synthetic fixtures call it. No request body/error text is saved.
+// runtime. Only synthetic fixtures call it. No body/error text is serialized.
 import (
 	"bufio"
 	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net"
@@ -17,6 +18,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 )
 
 type providerPrefix struct {
@@ -262,6 +264,21 @@ func fixtureJournaledForward(t *testing.T, ctx context.Context, a *podmanAPI, im
 	}
 	defer g.close() // local handles only, even on any later fixture failure
 	trace := &providerTrace{root: g.j.base.root, intent: g.j.intent}
+	succeeded := false
+	defer func() {
+		if succeeded {
+			return
+		}
+		// Test temp directories disappear on failure. Preserve only the known
+		// published metadata prefix and safe bounded trace before that happens;
+		// this diagnostic is not an ACK, provider receipt or cleanup authority.
+		var published [][]byte
+		for _, raw := range g.j.records {
+			published = append(published, append([]byte(nil), raw...))
+		}
+		diagnostic, _ := json.Marshal(map[string]any{"classification": "INCOMPLETE_FORWARD_PROTOTYPE_DIAGNOSTIC_ONLY", "transaction": tx, "container": g.w.cid, "binding": g.binding, "published_records": published, "trace": trace.snapshot(), "phase": g.j.state.phase, "pending": g.j.state.pending, "failed": g.failed, "closed": g.closed, "fixture_deadline_exceeded": ctx.Err() == context.DeadlineExceeded, "provider_order_qualified": false, "cleanup_authority": false})
+		fmt.Println("ANV_PODMAN_FORWARD_PROTOTYPE_FAILURE=" + string(diagnostic))
+	}()
 	trace.journal(g.j)
 	g.w.requestDial = func(ctx context.Context, network, address string) (net.Conn, error) {
 		conn, e := a.dial(ctx, network, address)
@@ -345,5 +362,29 @@ func fixtureJournaledForward(t *testing.T, ctx context.Context, a *podmanAPI, im
 		again.close()
 		t.Fatal("actual forward transaction reused")
 	}
+	succeeded = true
 	return map[string]any{"classification": "BASIC_FORWARD_ORDER_PROTOTYPE_ONLY", "transaction": tx, "container": g.w.cid, "volume": g.w.volume, "binding": g.binding, "records": records, "trace": events, "commands": commands, "original_identity": identity, "same_original_session": true, "selected_export_verified": true, "local_handles_closed": true, "legacy_cleanup_refused": true, "reopened_forward_refused": true, "transaction_reuse_refused": true, "administrator_exact_teardown": true, "administrator_scope": "separate-fixture-normal-acknowledged-receipts-only", "producer_cleanup_requests": 0, "provider_order_qualified": false, "full_fault_matrix_qualified": false, "action_barrier": false, "provider_recovery": false, "workspace_admission": false}
+}
+
+func TestPodmanJournaledForward(t *testing.T) {
+	profile, image, transaction := os.Getenv("ANV_PODMAN_SERVICE_PROFILE"), os.Getenv("ANV_PODMAN_OPERATIONS_IMAGE"), os.Getenv("ANV_PODMAN_OPERATIONS_TRANSACTION")
+	if image == "" && transaction == "" {
+		t.Skip("actual controlled forward prototype fixture required")
+	}
+	if profile == "" || !imageID.MatchString(image) || !podmanTransaction("org.anv.run", transaction) {
+		t.Fatal("incomplete actual forward fixture")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 180*time.Second)
+	defer cancel()
+	a, e := newPodmanAPI(ctx, profile)
+	if e != nil {
+		t.Fatal("independent forward selected service", e)
+	}
+	defer a.close()
+	result := fixtureJournaledForward(t, ctx, a, image, transaction)
+	b, e := json.Marshal(result)
+	if e != nil {
+		t.Fatal("forward prototype report", e)
+	}
+	fmt.Println("ANV_PODMAN_FORWARD_PROTOTYPE_OBSERVATION=" + string(b))
 }

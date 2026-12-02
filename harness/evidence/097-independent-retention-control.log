@@ -1,0 +1,4 @@
+PASS retained failed forward profile running calls 0
+PASS retained failed forward profile exited calls 0
+PASS retained failed forward profile none calls 1
+PASS only extracted finalizer executed with memory fakes; no provider/subprocess/filesystem mutations

@@ -1,0 +1,22 @@
+{
+  "base_commit": "4b7e98373ae8a8a01d6747139ef9a60e6526957e",
+  "classification": "TEST_HARNESS_CORRECTION_UNDER_NATIVE_QUALIFICATION",
+  "make_verify_exit_code": 0,
+  "guard_race_seconds": 30.806,
+  "portable_synthetic_validator_controls_pass": 9,
+  "production_go_unchanged": true,
+  "new_native_rerun_complete": false,
+  "full_fault_matrix_qualified": false,
+  "release_classification": "BLOCKED",
+  "goal_status": "active",
+  "mandatory_cells_remaining": 80,
+  "source_hashes": {
+    "harness/podman_discovery.py": "7ec77af74b8d65d8ba66e1320625f64016787f70869b1d78bdb181d58c50d762",
+    "internal/guard/podman_operations_acceptance_test.go": "2bda61a692b3131174364a7b8a9ca70e5c25057669f8bbda61cd95caab9bfa04",
+    "internal/guard/podman_provider_acceptance_test.go": "007d32f4e12b3011464d80c0e258fca3b5e1171621beeff0d6027c9ae532883f"
+  },
+  "logs": {
+    "097-corrected-local-verify.log": "ea1fee1ca216a8bc20263c3859d032df38a0dd548d6dab5cce9c264f93a8683f",
+    "097-corrected-validator-regressions.log": "c8751177dbb2e7779c4f6ca6e93191bbd837f7c4f566eafef2cb4b18fd46cb90"
+  }
+}

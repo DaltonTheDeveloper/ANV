@@ -21,6 +21,16 @@ qualification remain separate. No public Work, recovery or release gate advances
 See `docs/design/PODMAN_PROVIDER_PROTOCOL.md`. The latest verified component
 source remains5a7e45e below. Goal ACTIVE; all80 full-product cells remain pending.
 
+Initial source4b7e983 failed all four combined native forward probes at180s,
+after the prior18-check/14-command lifecycle completed. The generic errors do
+not identify the underlying invariant. Review097 finds shared-budget exhaustion
+strongly consistent with the timings; a separate native rerun is required. The
+corrected harness gives old/new fixtures independent unchanged180s/210s test/process
+bounds, requires both reports, and retains the dedicated profile on forward
+failure. Production checks/deadlines are unchanged. Fixture review096 also closes
+three reproduced trace-validation gaps; all nine portable synthetic controls pass.
+The corrected native workflow remains unqualified. See097-initial-failed-native.json.
+
 At verified source `5a7e45e`, internal exact API Present/Absent/Unknown snapshots
 pass six native core suites twice, including all five new protocol/state groups
 and the pinned3355-case old/new created-admission comparison. Actual rootful Linux
