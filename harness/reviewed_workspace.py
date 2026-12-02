@@ -280,7 +280,7 @@ try:
                     assert code!=0 and not patch.exists(),'refused session produced patch'
                     if mode not in ['cancel','pty-cancel']:
                         assert b'ANV_REVIEWED_DONE' in stdout
-                        phase=b'ANV: staging refused\n' if mode in ['binary','literal-refs','unapproved-delete'] else b'ANV: guard refused: reviewed workspace candidate read\n'
+                        phase=b'ANV: operation refused (invalid input, permissions, or incomplete feature)\n' if mode in ['binary','literal-refs','unapproved-delete'] else b'ANV: guard refused: reviewed workspace candidate read\n'
                         assert diagnostic==phase,stderr
                     row['refused_without_patch']=True
                 assert resources()==before,'exact product resource sets not restored'

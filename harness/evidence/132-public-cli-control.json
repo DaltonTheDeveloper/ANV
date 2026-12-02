@@ -1,0 +1,61 @@
+{
+  "scope": "local compiled CLI public stage-refusal renderer with same-input valid export positive; no Docker/root runtime qualification",
+  "binary_sha256": "4998b65dfe27e80ea81c04e22c297a3496b23b0ea576d817703fba884839f9da",
+  "positive_patch_sha256": "8b53a443eb2e6abc9f912d1021751c2f3ff0244da1d4dc1091e372f3b87bd3a4",
+  "negative_patch_absent": true,
+  "original_retained": true,
+  "records": [
+    {
+      "argv": [
+        "stage",
+        "/tmp/anv-132-public-refusal-p_bpjp7l/source",
+        "/tmp/anv-132-public-refusal-p_bpjp7l/snapshot",
+        "hello.txt"
+      ],
+      "exit_code": 0,
+      "stdout": "850c1aaa5f81554dbdb70e5377b66a918cd50e7192529c1d33ba7cc9fd8a3c55\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "change-plan",
+        "/tmp/anv-132-public-refusal-p_bpjp7l/snapshot",
+        "850c1aaa5f81554dbdb70e5377b66a918cd50e7192529c1d33ba7cc9fd8a3c55",
+        "/tmp/anv-132-public-refusal-p_bpjp7l/plan.json",
+        "-",
+        "-"
+      ],
+      "exit_code": 0,
+      "stdout": "3149475b43a3d35c97a07c469ff323969f20e2fe1e926a1ab25311179fe1c808\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "export-changes",
+        "/tmp/anv-132-public-refusal-p_bpjp7l/snapshot",
+        "/tmp/anv-132-public-refusal-p_bpjp7l/edited",
+        "850c1aaa5f81554dbdb70e5377b66a918cd50e7192529c1d33ba7cc9fd8a3c55",
+        "/tmp/anv-132-public-refusal-p_bpjp7l/plan.json",
+        "3149475b43a3d35c97a07c469ff323969f20e2fe1e926a1ab25311179fe1c808",
+        "/tmp/anv-132-public-refusal-p_bpjp7l/positive.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "manual review patch exported (text-100644 convention; original modes unverified)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "export-changes",
+        "/tmp/anv-132-public-refusal-p_bpjp7l/snapshot",
+        "/tmp/anv-132-public-refusal-p_bpjp7l/edited",
+        "850c1aaa5f81554dbdb70e5377b66a918cd50e7192529c1d33ba7cc9fd8a3c55",
+        "/tmp/anv-132-public-refusal-p_bpjp7l/plan.json",
+        "3149475b43a3d35c97a07c469ff323969f20e2fe1e926a1ab25311179fe1c808",
+        "/tmp/anv-132-public-refusal-p_bpjp7l/negative.patch"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    }
+  ]
+}

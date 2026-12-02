@@ -5,30 +5,28 @@ speed up execution, start with [the progress audit](docs/control/PROGRESS_AUDIT.
 
 ## Latest native diagnosis
 
-The bound one-way Docker correction is implemented locally after early review:
-private guest propagation, or sole canonical guest master:N matching the original
-sole host shared:N, with exact original propagation continuity and all prior
-identity/freeze/no-child/noXDEV/UID/caps/seccomp/authority/cleanup gates. No agent
-privilege, namespace helper, volume option, V1 recovery or Podman change is added.
+Actual1ed7973 now passes the source-free native propagation/guestEPERM/EXDEV/
+current/nil-map/restoration controls and real capability check on AMD64+ARM64.
+The first15/21 project cases pass on both: real legacy/signed create-edit-delete/
+Go tests/manual Git trees, signed live-writer control, both PTYs, empty/all-delete/
+noop/stream-failure and seven filesystem refusals, with original retention and
+exact resource/terminal checks. Both runs then fail the binary case's diagnostic
+assertion: ANV refuses exit1/no patch, but the fixture expected an internal stage
+message rather than the intentional generic public CLI refusal.
 
-New source-free controls require guest mount EPERM with checked cleanup, a valid
-synthetic host child-mount marker visible through the original slave guest view,
-then kernel EXDEV/candidate/current/nil-collection refusals and exact restoration.
-Private guest mode requires no host marker visibility. Native capture/control
-positives are mandatory before the producer can qualify or enter project cases;
-a diagnostic-only false capture cannot count as a passing workflow.
+The132 repair changes only that expected byte literal for three content/plan
+negative modes. Conditions, required nonzero/no-patch/DONE/exact diagnostics and
+all product code remain unchanged. An independent one-line/AST/transcript review
+and actual local compiled-CLI valid export versus binary/no-patch control pass.
+Generic output alone is not unique internal-cause proof; the controlled probe,
+state and original checks retain their separate scope. Read [132](harness/evidence/132-native-progress.md).
 
-Both bounded final reviews are complete; fresh native qualification is pending. Local
-race/vet/build and23 Python tests pass. Actual new root controls and21-case stream/
-PTY workflow are unrun at this checkpoint. Slave ingress is an explicit limit:
-the trusted host must not introduce sensitive mounts/content while live, and
-postchecks cannot undo a prior guest read. Read [131](harness/evidence/131-bound-propagation.md).
-
-Observed130 raw rows/ZIPs remain the actual basis: both previous product captures
-fail while metadata/freeze/observer cleanup receipts verify. All ordinary097d7ca
-native/build/assembly, Docker/PTY, unit/scan, backend and publication jobs pass;
-no new downloaded candidate-byte proof is assembled. Full release stays
-BLOCKED/all80 pending; goal ACTIVE. No merge or publication is authorized.
+Both original runs remain qualification=false; the binary case's later checks
+and remaining five cases are unqualified. Fresh actual native rerun is pending.
+All six native/core/build/assembly and ordinary Docker/PTY/unit/scan/backend
+regressions and all four publication shards pass at1ed7973. No new
+complete downloaded candidate-byte proof is assembled. Full product remains
+BLOCKED/all80 pending; goal ACTIVE. No merge or publication.
 
 ## First hosted result and next diagnostic step
 
