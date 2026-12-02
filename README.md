@@ -21,6 +21,12 @@ subprocess edit/test/patch and refusal/restoration tests. Exit normally to reque
 a patch; tested detach returns an error and withholds it. Read the
 [PTY usage and scope](docs/USER_GUIDE.md#pty-workspace-sessions-linux-docker).
 
+The new manual `change-plan` / `export-changes` commands, and their signed
+`project-` forms, support reviewed create/edit/delete patches from a separate
+owner-controlled copy. A [synthetic demo](examples/changes/README.md) covers
+nested and empty files. Local checks pass; fresh native CI is pending. Sandbox
+create/delete export remains disabled pending independent path-status proof.
+
 The untrusted agent must stay inside the guard. An agent with unrestricted shell
 access to the owner's host can bypass this boundary. Owners must review the
 entire trusted image and exact plan. No universal protection claim is made.

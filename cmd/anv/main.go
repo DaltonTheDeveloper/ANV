@@ -118,6 +118,10 @@ Commands:
   recover BACKUP_DIRECTORY NEW_PRIVATE NEW_PUBLIC_ANV (backup+new keys on stdin)
   stage SOURCE NEW_SNAPSHOT FILE [FILE...]     (legacy explicit selection)
   export SNAPSHOT EDITED EXPECTED_DIGEST NEW_PATCH
+  change-plan SNAPSHOT DIGEST NEW_PLAN CREATE_CSV DELETE_CSV
+  project-change-plan OWNER_PUBLIC SNAPSHOT DIGEST NEW_PLAN CREATE_CSV DELETE_CSV
+  export-changes SNAPSHOT EDITED DIGEST PLAN PLAN_DIGEST NEW_PATCH
+  project-export-changes OWNER_PUBLIC SNAPSHOT EDITED DIGEST PLAN PLAN_DIGEST NEW_PATCH
   guard IMAGE_SHA256 /absolute/program [args...]
   backend-check IMAGE_SHA256                  (synthetic Linux Docker check)
   work SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...] (legacy)
@@ -131,6 +135,8 @@ Owner commands must execute outside the agent. Guarded runtimes currently requir
 Owner input may use --key-file PATH before the command; rotate/recover also require --new-key-file PATH.
 Work commands may use --runtime-state PRIVATE_RUNTIME_STATE before the command for crash records.
 PTY sessions require the foreground Linux Docker terminal on stdin/stdout; guest exit status is unverified.
+Change plans use '-' for empty lists and require review of text-100644 mode conventions.
+Export-changes reads a separate quiescent owner-controlled copy; it does not run an agent or apply patches.
 Use synthetic data until release gates and independent review are satisfied.
 `)
 		return e
@@ -382,6 +388,9 @@ Use synthetic data until release gates and independent review are satisfied.
 		return e
 	}
 
+	if len(args) > 0 && (args[0] == "change-plan" || args[0] == "project-change-plan" || args[0] == "export-changes" || args[0] == "project-export-changes") {
+		return runChanges(ctx, args, out)
+	}
 	if len(args) >= 4 && args[0] == "stage" {
 		digest, e := stage.Create(args[1], args[2], args[3:])
 		if e != nil {

@@ -47,8 +47,8 @@ def main():
     # System32/bash.exe is a WSL launcher, not the native Git Bash build helper.
     build_bash = r'C:\Program Files\Git\bin\bash.exe' if system == 'windows' else '/bin/bash'
     assert pathlib.Path(build_bash).is_file(), 'native build shell prerequisite missing'
-    def command(argv, stdin=None, expected=0):
-        p = subprocess.run(list(map(str, argv)), input=stdin, capture_output=True, env=native_env)
+    def command(argv, stdin=None, expected=0, execution_env=None):
+        p = subprocess.run(list(map(str, argv)), input=stdin, capture_output=True, env=native_env if execution_env is None else execution_env)
         # Key bytes remain only on stdin and are never included in records.
         records.append({'argv': list(map(str, argv)), 'exit_code': p.returncode,
                         'expected_exit_code': expected, 'stdout': p.stdout.decode(errors='replace'),
@@ -63,6 +63,17 @@ def main():
                  'TestRuntimeStateCLIInitializationAndScope']:
         assert '--- PASS: '+test+' (' in native_tests, 'native journal control did not execute: '+test
     print('Native private journal and process-death lease controls executed=true')
+    for test in ['TestReviewedChangePlanAuthorityAndAliases', 'TestReviewedChangesGitRoundTripAndEmptyPresence',
+                 'TestReviewedChangesManualRefusals', 'TestReviewedChangesCLIManualAndProjection']:
+        assert '--- PASS: '+test+' (' in native_tests, 'reviewed manual change control did not execute: '+test
+    if system != 'windows':
+        assert '--- PASS: TestReviewedChangesSocketIsNotAbsence (' in native_tests, 'actual socket/candidate refusal control did not execute'
+    print('Native reviewed manual plan/patch controls executed=true; sandbox create/delete admission remains disabled')
+    for child in ['symlink', 'hardlink', 'parent-link']:
+        assert '--- PASS: TestReviewedChangesManualRefusals/'+child+' (' in native_tests, 'native link refusal was skipped/unrun: '+child
+    if system != 'windows':
+        for child in ['hello.txt', 'added.txt']:
+            assert '--- PASS: TestReviewedChangesSocketIsNotAbsence/'+child+' (' in native_tests, 'actual candidate socket refusal was skipped/unrun: '+child
     for test in ['TestPodmanOperationRoutesAndWire', 'TestPodmanOperationBoundsStatusesAndIdentity',
                  'TestPodmanDelayedCreateRemainsUnresolved', 'TestPodmanImageAndWorkspaceProfileVariants']:
         assert '--- PASS: '+test+' (' in native_tests, 'native operation protocol control did not execute: '+test
@@ -226,6 +237,44 @@ def main():
         snapshot = root / 'projected-snapshot'
         projected_digest = command([binary, '--key-file', file_key, 'project-stage', migrated, project, snapshot, 'main.txt', '.anv']).decode().strip()
         assert len(projected_digest) == 64 and (snapshot / 'ANV-PROJECTION.sig').stat().st_size == 64
+        # Run the public manual-change flow through the actual native candidate,
+        # using the real migrated owner projection, never an agent or host bind.
+        change_plan, review_patch = root / 'changes.json', root / 'review.patch'
+        plan_digest = command([binary, 'project-change-plan', migrated / 'owner.pub', snapshot, projected_digest,
+                               change_plan, 'new.txt,empty.txt', 'main.txt']).decode().strip()
+        plan_raw = change_plan.read_bytes();plan = json.loads(plan_raw)
+        assert hashlib.sha256(plan_raw).hexdigest() == plan_digest
+        assert plan['snapshot'] == projected_digest and plan['mode_convention'] == 'text-100644'
+        edited = root / 'manual-edited';edited.mkdir()
+        references = (snapshot / '.anv').read_bytes()
+        (edited / '.anv').write_bytes(references)
+        (edited / 'new.txt').write_bytes(b'new reviewed source\n')
+        (edited / 'empty.txt').write_bytes(b'')
+        change_args = [binary, 'project-export-changes', migrated / 'owner.pub', snapshot, edited,
+                       projected_digest, change_plan, plan_digest]
+        command(change_args + [review_patch])
+        command(change_args + [review_patch], expected=1)
+        refused_patch = root / 'refused-change.patch'
+        command(change_args[:-1] + ['0'*64, refused_patch], expected=1)
+        command([binary, '--key-file', file_key] + change_args[1:] + [refused_patch], expected=1)
+        assert not refused_patch.exists()
+        # Applying is confined to a separate synthetic copy. Scrub Git ambient
+        # authority so even the test cannot redirect into an inherited Git dir.
+        applied, hooks = root / 'manual-apply', root / 'empty-hooks'
+        applied.mkdir();hooks.mkdir()
+        (applied / '.anv').write_bytes(references)
+        (applied / 'main.txt').write_bytes(b'reviewed source\n')
+        git_env = {k:v for k,v in native_env.items() if not k.upper().startswith('GIT_')}
+        git_env.update(GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull)
+        git_args = ['git', '-c', 'core.hooksPath='+str(hooks), '-C', applied]
+        command(git_args + ['init', '--template=', '-q'], execution_env=git_env)
+        command(git_args + ['apply', '--check', review_patch], execution_env=git_env)
+        command(git_args + ['apply', review_patch], execution_env=git_env)
+        assert set(p.name for p in applied.iterdir()) == {'.git', '.anv', 'new.txt', 'empty.txt'}
+        assert (applied / '.anv').read_bytes() == references and (applied / 'empty.txt').read_bytes() == b''
+        assert (applied / 'new.txt').read_bytes() == b'new reviewed source\n'
+        assert (project / 'main.txt').read_bytes() == b'reviewed source\n' and migration_input.read_bytes() == migration_raw
+        assert not (project / 'new.txt').exists() and not (project / 'empty.txt').exists()
         migrated_backup = root / 'migration-backup'
         command([binary, '--key-file', file_key, 'backup', migrated, migrated_backup])
         assert set(p.name for p in migrated_backup.iterdir()) == {'backup.bin', 'original.bin', 'backup.complete'}
@@ -277,6 +326,7 @@ def main():
               'install_uninstall_and_tamper_refusal_verified': True,
               'migration_archive_lifecycle_and_signed_projection_verified': True,
               'workspace_journal_native_storage_lease_and_cli_verified': True,
+              'manual_reviewed_changes_native_cli_verified': True,
               'commands': records}
     (output / 'native-core.json').write_text(json.dumps(result, indent=2))
     print(f'Native {args.target} CLI/core smoke PASS; full completion gates remain pending')

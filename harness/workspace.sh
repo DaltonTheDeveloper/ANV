@@ -13,9 +13,10 @@ trap cleanup_workspace EXIT
 mkdir -m 700 "$workspace_tmp/config" "$workspace_tmp/context" "$workspace_tmp/source" "$workspace_tmp/owner"
 docker_work() { env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_TLS -u DOCKER_TLS_VERIFY -u DOCKER_CERT_PATH docker --config "$workspace_tmp/config" --host=unix:///var/run/docker.sock "$@"; }
 workspace_volumes_before=$(docker_work volume ls --quiet --filter=label=org.anv.run | sort)
-"$GO" build -trimpath -o "$workspace_tmp/anv" ./cmd/anv
+test "$("$GO" env GOHOSTOS)" = linux
 workspace_arch=$("$GO" env GOHOSTARCH)
 case "$workspace_arch" in amd64|arm64) ;; *) exit 2 ;; esac
+CGO_ENABLED=0 GOOS=linux GOARCH="$workspace_arch" GOFLAGS='' GOENV=off GOWORK=off GOTOOLCHAIN=local "$GO" build -trimpath -buildvcs=false -ldflags='-s -w -buildid=' -o "$workspace_tmp/anv" ./cmd/anv
 CGO_ENABLED=0 GOOS=linux GOARCH="$workspace_arch" "$GO" build -trimpath -o "$workspace_tmp/context/probe" ./harness/probe
 chmod 0755 "$workspace_tmp/context/probe"
 workspace_goroot=$("$GO" env GOROOT)

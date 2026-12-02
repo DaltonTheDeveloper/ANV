@@ -136,6 +136,9 @@ def session(name,program='work-pty',project=False,action='edit'):
             assert (b'"after"' if action=='edit' else b'"detached"') in (applied/'greeting.go').read_bytes()
         else:
             assert process.returncode!=0 and not patch.exists(),'failed PTY session exposed patch'
+            if program in ['work-link','work-oversize']:
+                phase={'work-link':'workspace output validation','work-oversize':'workspace output copy'}[program]
+                assert diagnostics.decode()=='ANV: guard refused: '+phase+'\n','unsafe-output case failed before its export control'
         assert resources()==before_resources,'PTY exact resources remain'
         detach_events=None
         if action=='detach':
@@ -146,7 +149,8 @@ def session(name,program='work-pty',project=False,action='edit'):
             deaths=[e['timeNano'] for e in detach_events if e.get('Action')=='exec_die' and e.get('Actor',{}).get('Attributes',{}).get('execID')==guest_exec]
             assert len(deaths)==1,'detached execution terminal cleanup event missing'
             if expected_success:
-                assert pauses and max(pauses)<deaths[0],'detached guest did not remain live through export freeze'
+                starts=[e['timeNano'] for e in detach_events if e.get('Action')=='exec_start: /probe work-pty' and e.get('Actor',{}).get('Attributes',{}).get('execID')==guest_exec]
+                assert len(starts)==1 and pauses and starts[0]<max(pauses)<deaths[0],'detached guest did not remain live through export freeze'
         report['cases'].append(dict(case=name,projected=project,action=action,exit_code=process.returncode,
             runtime_state_enabled=project,session_outcome='snapshot_for_review' if expected_success else 'refused_without_patch',
             resize_queries=resize_queries,

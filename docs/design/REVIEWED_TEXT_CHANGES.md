@@ -1,11 +1,19 @@
 # Reviewed create, edit and delete operations (proposal)
 
-This is the next product increment after the Linux Docker PTY session. Nothing
-below is admitted yet. The full cross-platform/VM/WSL2/online contract remains
+The portable plan/patch and manual owner-copy commands are implemented locally
+in120; native CI is pending. The sandbox commands and metadata/complete-archive
+admission below remain unimplemented and disabled. The full cross-platform/VM/WSL2/online contract remains
 mandatory. Existing stream/PTY commands, V1 explicit snapshots and signed V2
 projection formats keep their current strict existing-file behavior.
 
 ## Owner review and commands
+
+The separate manual surface is `change-plan` / `project-change-plan` and
+`export-changes` / `project-export-changes`. It uses bounded native directory
+reads over an explicit quiescent owner copy, not an agent or extracted archive.
+Only checked native Lstat absence permits omission; a later secure-read failure
+refuses. This does not implement or qualify container absence. Read the user
+guide and120 reports for exact scope, cancellation and metadata conventions.
 
 Add distinct `work-changes` / `work-changes-pty` and signed
 `project-work-changes` / `project-work-changes-pty` commands. They receive the

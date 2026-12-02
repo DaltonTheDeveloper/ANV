@@ -1,0 +1,19 @@
+{
+  "classification": "BOUNDED_LOCAL_INDEPENDENT_REVIEW_ONLY",
+  "full_product_completion": false,
+  "archive": "harness/evidence/120-review-controls.tar.gz",
+  "stored_sha256": "5524804e28422d0376a9dea678990bc43b50a228da4c241c5decc3933a94d742",
+  "raw_tar_sha256": "3e91f3c693f075d1142501fb6cbfdfe181b788fc55fb7839f850d2d6d52415b6",
+  "original_path_records": 138,
+  "unique_content_blobs": 87,
+  "hash_only_context_count": 4,
+  "reports": {
+    "harness/evidence/120-manual-design.md": "cc9e175990ae205e5204c62d4c309a1304795a9688e0a364138d8040f479e5e9",
+    "harness/evidence/120-security-initial.md": "7b7593550eabb50dea65b7fe3064aec5f4c893f515309f3768ed7e346e846434",
+    "harness/evidence/120-security-final.md": "26c91026f7d1d089eea137da7869f1bdc33fcae4e0b558b782ec4a81c04b1dfb",
+    "harness/evidence/120-backend-review.md": "b01699c93da18e57dbb20d09252213598313861f6c6d6a395d40df7bf6d7cd72",
+    "harness/evidence/120-backend-prefix.md": "60235581068d99511b2a9e8a2ae57afa592e2d953fff78966a241c6667344690",
+    "harness/evidence/120-backend-harness.md": "cce5e5036bb9ecd7d94285331918f75a865b23ab0aeaea4983d65ce9c0a6c8ee"
+  },
+  "usage": "Read MANIFEST.json and its content-addressed blobs with a tar reader; no extraction or executable download required. Captured initial/intermediate/final Go source/control/log bytes are preserved. Uncopied related context is explicitly hash-only in MANIFEST.json."
+}

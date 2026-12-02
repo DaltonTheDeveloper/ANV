@@ -121,6 +121,49 @@ online Codex/Claude integration remains unsupported. Container freezing is
 required; unsupported runtimes fail before source intake. Current acceptance
 status/provenance is recorded in RELEASE_GATE.json and docs/control/FINAL_REPORT.md.
 
+## Reviewed create/edit/delete from an edited copy
+
+The manual change commands operate outside the agent on a separate, quiescent
+owner-controlled copy. They do not run a coding agent or admit sandbox
+create/delete exports. Implementation/local checks are present; fresh native
+qualification is pending. Existing `export` and work commands keep their strict
+existing-file behavior.
+
+For a signed migrated project:
+
+```sh
+anv project-change-plan OWNER_PUBLIC SNAPSHOT SNAPSHOT_DIGEST NEW_PLAN CREATE_CSV DELETE_CSV
+anv project-export-changes OWNER_PUBLIC SNAPSHOT EDITED SNAPSHOT_DIGEST PLAN PLAN_DIGEST NEW_PATCH
+```
+
+Legacy explicit snapshots use `change-plan` and `export-changes` with the same
+arguments except OWNER_PUBLIC. No unlock key or runtime-state prefix is accepted.
+Use `-` for an empty create/delete list; otherwise provide comma-separated exact
+paths. Review the public JSON plan and retain its printed SHA256 separately.
+The plan binds the snapshot and permits optional creation/selected-file deletion.
+Only declared existing/new paths and their parents belong in EDITED; omit the
+snapshot manifest/signature and unrelated files. Keep .anv canonical and present.
+
+Plan bounds:64KiB, at most128 candidate paths,32 components/4096 path bytes,
+portable ASCII names without case/parent aliases or reserved metadata names.
+Text remains UTF8/LF with a final LF when nonempty, at most1MiB per file/16MiB
+total. Empty creates/deletes and an empty result after authorized deletion are
+supported. The copy must be stable during reading: sequential native operations
+are not an atomic live-filesystem snapshot. Cancellation is checked between
+bounded operations and immediately before exclusive output creation; an ongoing
+filesystem operation cannot be atomically cancelled or rolled back.
+
+The plan explicitly uses `text-100644` Git headers. They do not verify or enforce
+the original's executable bits; Git may only warn about a mode mismatch. New
+paths are absent from the snapshot, not necessarily the unselected original tree.
+Review the patch and check/apply it manually to the intended repository revision;
+ANV never applies it. Unsafe types/links, IO/permission errors, undeclared paths,
+unauthorized omission, changed plans/baselines and wrong signed authority refuse.
+Only raw checked Lstat absence can permit omission, never a failed secure read.
+
+Run the [synthetic complete example](../examples/changes/README.md). Docker
+archive omission does not gain absence authority through these manual APIs.
+
 ## PTY workspace sessions (Linux Docker)
 
 The new `work-pty` and `project-work-pty` commands provide an explicit disposable

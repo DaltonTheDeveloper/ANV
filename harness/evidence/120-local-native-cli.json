@@ -1,0 +1,197 @@
+{
+  "classification": "ACTUAL_LOCAL_LINUX_NATIVE_RECIPE_MANUAL_CLI_ONLY",
+  "base_commit": "02c6ca69cf08c45ff34275d41ad89cda2b867940",
+  "checkout_has_uncommitted_implementation": true,
+  "binary_sha256": "9304c67a09078a6d8da92c73d159bfcf0c7b93c962c13d2455f2826796ec3355",
+  "source_files_sha256": {
+    "cmd/anv/main.go": "aff28f602708a466da09e4d7832041ad58e78c6d581adf5c4963b17c61be3f9f",
+    "cmd/anv/changes.go": "c2595fd2ca372416f646312f73d50efbd6fb0003fda409e9f59112ce410c8433",
+    "internal/stage/stage.go": "933f221fed9fc2c7560d946cb7fbdecd40d048f40cd07ec44cfac6124015dbf4",
+    "internal/stage/changes.go": "6b964003d341f123c550890cec44d8c563c95bfedcfbb22f367315aaa176be9e",
+    "harness/native_core.py": "3c5b07aa4664566cf15876fcda0b4532da50975bc9d59ab2a0cd3541b0c28b0f"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/anv-reviewed-changes-local-candidate/anv",
+        "keygen",
+        "/tmp/anv-manual-native-zjlhltk0/keys/vault.key"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "owner-private random key file created; keep it separate from backups\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-reviewed-changes-local-candidate/anv",
+        "--key-file",
+        "/tmp/anv-manual-native-zjlhltk0/keys/vault.key",
+        "migrate",
+        "/tmp/anv-manual-native-zjlhltk0/project",
+        "config.env",
+        "/tmp/anv-manual-native-zjlhltk0/private",
+        "/tmp/anv-manual-native-zjlhltk0/project/.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "migration complete; original unchanged; use project-stage/project-work for isolated agents\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-reviewed-changes-local-candidate/anv",
+        "--key-file",
+        "/tmp/anv-manual-native-zjlhltk0/keys/vault.key",
+        "project-stage",
+        "/tmp/anv-manual-native-zjlhltk0/private",
+        "/tmp/anv-manual-native-zjlhltk0/project",
+        "/tmp/anv-manual-native-zjlhltk0/snapshot",
+        "main.txt",
+        ".anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "95d72c7580c0c53901733ba57ed7d7c87e39cc2104ed8c67d9badad86c8a3b6f\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-reviewed-changes-local-candidate/anv",
+        "project-change-plan",
+        "/tmp/anv-manual-native-zjlhltk0/private/owner.pub",
+        "/tmp/anv-manual-native-zjlhltk0/snapshot",
+        "95d72c7580c0c53901733ba57ed7d7c87e39cc2104ed8c67d9badad86c8a3b6f",
+        "/tmp/anv-manual-native-zjlhltk0/changes.json",
+        "new.txt,empty.txt",
+        "main.txt"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "34e56b67c0a0766d50d37a24f164baafd0116b39b18a411ef14c8b2cc59b32ba\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-reviewed-changes-local-candidate/anv",
+        "project-export-changes",
+        "/tmp/anv-manual-native-zjlhltk0/private/owner.pub",
+        "/tmp/anv-manual-native-zjlhltk0/snapshot",
+        "/tmp/anv-manual-native-zjlhltk0/manual-edited",
+        "95d72c7580c0c53901733ba57ed7d7c87e39cc2104ed8c67d9badad86c8a3b6f",
+        "/tmp/anv-manual-native-zjlhltk0/changes.json",
+        "34e56b67c0a0766d50d37a24f164baafd0116b39b18a411ef14c8b2cc59b32ba",
+        "/tmp/anv-manual-native-zjlhltk0/review.patch"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "manual review patch exported (text-100644 convention; original modes unverified)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-reviewed-changes-local-candidate/anv",
+        "project-export-changes",
+        "/tmp/anv-manual-native-zjlhltk0/private/owner.pub",
+        "/tmp/anv-manual-native-zjlhltk0/snapshot",
+        "/tmp/anv-manual-native-zjlhltk0/manual-edited",
+        "95d72c7580c0c53901733ba57ed7d7c87e39cc2104ed8c67d9badad86c8a3b6f",
+        "/tmp/anv-manual-native-zjlhltk0/changes.json",
+        "34e56b67c0a0766d50d37a24f164baafd0116b39b18a411ef14c8b2cc59b32ba",
+        "/tmp/anv-manual-native-zjlhltk0/review.patch"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-reviewed-changes-local-candidate/anv",
+        "project-export-changes",
+        "/tmp/anv-manual-native-zjlhltk0/private/owner.pub",
+        "/tmp/anv-manual-native-zjlhltk0/snapshot",
+        "/tmp/anv-manual-native-zjlhltk0/manual-edited",
+        "95d72c7580c0c53901733ba57ed7d7c87e39cc2104ed8c67d9badad86c8a3b6f",
+        "/tmp/anv-manual-native-zjlhltk0/changes.json",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "/tmp/anv-manual-native-zjlhltk0/refused-change.patch"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv-reviewed-changes-local-candidate/anv",
+        "--key-file",
+        "/tmp/anv-manual-native-zjlhltk0/keys/vault.key",
+        "project-export-changes",
+        "/tmp/anv-manual-native-zjlhltk0/private/owner.pub",
+        "/tmp/anv-manual-native-zjlhltk0/snapshot",
+        "/tmp/anv-manual-native-zjlhltk0/manual-edited",
+        "95d72c7580c0c53901733ba57ed7d7c87e39cc2104ed8c67d9badad86c8a3b6f",
+        "/tmp/anv-manual-native-zjlhltk0/changes.json",
+        "34e56b67c0a0766d50d37a24f164baafd0116b39b18a411ef14c8b2cc59b32ba",
+        "/tmp/anv-manual-native-zjlhltk0/refused-change.patch"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=/tmp/anv-manual-native-zjlhltk0/empty-hooks",
+        "-C",
+        "/tmp/anv-manual-native-zjlhltk0/manual-apply",
+        "init",
+        "--template=",
+        "-q"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=/tmp/anv-manual-native-zjlhltk0/empty-hooks",
+        "-C",
+        "/tmp/anv-manual-native-zjlhltk0/manual-apply",
+        "apply",
+        "--check",
+        "/tmp/anv-manual-native-zjlhltk0/review.patch"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=/tmp/anv-manual-native-zjlhltk0/empty-hooks",
+        "-C",
+        "/tmp/anv-manual-native-zjlhltk0/manual-apply",
+        "apply",
+        "/tmp/anv-manual-native-zjlhltk0/review.patch"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "signed_migration_projection_and_manual_create_delete_patch": true,
+  "separate_synthetic_git_copy_applied": true,
+  "originals_unchanged": true,
+  "sandbox_create_delete_admitted": false,
+  "full_product_completion": false
+}

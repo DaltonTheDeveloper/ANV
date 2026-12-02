@@ -2,6 +2,13 @@
 
 Updated 2026-12-02, 18:09 UTC. Prepared for an independent ChatGPT/Codex review.
 
+Subsequent implementation update: manual change-plan and separate-copy export
+commands now exist, with local race/Git/native-CLI checks and bounded independent
+review120. Native/current-source Docker qualification is pending. Read the
+[current handoff](../../HANDOFF.md) and [120 results](../../harness/evidence/120-local-verification.md).
+The timestamped counts/status below describe the earlier checkpoint and are
+preserved as history. Sandbox create/delete is still disabled.
+
 Latest product source with downloaded evidence: `8d9f6d7`.
 Latest evidence/handoff checkpoint before this documentation update: `27950d8`.
 Branch: `feat/anv-v0.1-verification`; [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
