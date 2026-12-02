@@ -5,3 +5,4 @@ harness/evidence/055-docker-regression.log -text whitespace=-blank-at-eol,-blank
 harness/evidence/055-kernel-amd64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
 harness/evidence/055-kernel-arm64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
 harness/evidence/native-core-b28f95a/*.json -text whitespace=cr-at-eol
+harness/evidence/native-core-ce230b8/*.json -text whitespace=cr-at-eol

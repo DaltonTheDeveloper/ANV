@@ -9,20 +9,38 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Current product progress
 
-The current increment adds internal finite command input/output and frozen selected-file
-archive transport for the controlled rootful Linux service. It is not exposed by
-Work/Trusted/recovery. Complete physical TAR/PAX framing now precedes normalized
-parsing; bounded independent review064 found three issues, all fixed and reverified.
-The new path uses native O_PATH/openat2 metadata to reject parent/leaf links,
-hardlinks, changed identity and foreign ownership while contents arrive through
-the authenticated daemon. Exec uses a bounded captured stream, explicit detach
-keys, final bound terminal status and unresolved-operation barriers. It borrows
-no input descriptor and admits no project/auth data. Implementation review and
-actual native Linux backend acceptance are pending; historical b28f95a proof does
-not verify these changes or changed Docker archive compatibility. Six-native,
-Docker regression and native Podman jobs must rerun. Full goal remains ACTIVE;
-all80 mandatory cells remain pending. PTY, common Work/V2journal, VM/WSL2,
-network/auth/real agents and full product packaging remain required.
+At verified source `ce230b8`, internal finite command execution and frozen
+selected-file archive transport pass actual controlled rootful Podman4.9.3 tests
+twice on native Linux amd64 and arm64. All14 commands have bound terminal results,
+including empty/text/binary input, environment/cwd checks, exit1/124, refused
+125/126/127 and a missing binary. Real before/after tests, a shell subprocess,
+frozen selected content, parent/leaf-link and hardlink refusals, manual applicable
+patch/original/snapshot retention and exact cleanup pass. Five kernel snapshots
+retain the same PID/birth/cgroup and all eight checks. Evidence067 preserves four
+actual backend bundles and source-pinned hosted results.
+
+Independent physical archive review064 found three issues, all fixed and
+independently reverified. Bounded implementation review065 found no confirmed
+defect at its exact hashes; local race/parser/cancellation/metadata controls are
+separate from actual backend proof. The shared strict TAR/PAX framing also passes
+both real Docker legacy/migrated workspace and V1 trusted/recovery regressions.
+Linux/macOS race/vet/build/pinned source scans and all six uncached native
+core/install/migration/journal/protocol jobs plus assembly pass twice. Twelve
+ZIP digests, internal checksums, exact Git source, six clean native build pairs,
+cross-run binaries and additional local Linux clean builds verify; runnable
+offline replay068 passes. These remain development candidates.
+
+This finite captured non-PTY capability remains internal: no public Podman
+Work/Trusted/recovery selector, project/auth intake, arbitrary borrowed input or
+V2 journal is admitted. Ctrl-P input refuses under the pinned detach protocol;
+unknown outcomes block replacement commands/export. O_PATH metadata binds the
+frozen selected file while content arrives through the authenticated archive.
+Common Work must next retain native process/volume custody through intake/export
+and use a separate durable V2 journal with exact known-CID deletion reconciliation.
+Unknown late creates cannot be settled by404; live tmpfs identity cannot substitute
+for durable unmounted-volume custody. Native VM/WSL2, portable trusted-app
+injection, PTY/full text/dependencies/network/separate limited real agents,
+complete migration faults, packages and final full review remain mandatory.
 
 Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
 incomplete until their complete native/backend/online requirements pass.
@@ -86,7 +104,7 @@ strict pre-start policy, mutating operations and journal integration are still
 required before source intake. The API does not implement the
 runtimeClient; Work, Trusted and recovery still select Docker.
 
-At current verified application source `b28f95a`, controlled rootful Linux Podman4.9.3 service
+At earlier verified application source `b28f95a`, controlled rootful Linux Podman4.9.3 service
 provisioning passes actual amd64 and arm64 readiness, effective isolation and
 lifecycle tests. The two owner commands create and supervise a private pinned
 profile, reject existing endpoints and changed configuration, exclude concurrent
@@ -144,7 +162,7 @@ Linux/macOS race/vet/build/source vulnerability scans and assembly also pass.
 Service parser/CLI/readiness models run natively on all six; actual privileged
 service provisioning and host-kernel measurement are tested only on native Linux.
 
-Ten downloaded ZIP digests match GitHub metadata: six native reports/build pairs,
+At b28f95a, ten downloaded ZIP digests match GitHub metadata: six native reports/build pairs,
 two independently assembled candidates and two backend observation bundles.
 Internal checksums and exact-Git source archives verify; both clean native builds
 per target match candidate bytes, all six binaries match across independent runs,
@@ -168,7 +186,7 @@ streaming support is claimed; the current no-host-mount/no-project-secret bounda
 remains. Review063 also separates existing archive-helper framing limits from
 future requirements, without demonstrating an owner-secret or host escape.
 
-Next: authenticated exec/archive with safe stream cancellation, common Work admission and
+Next: common Work admission with retained process/volume custody and
 a separate V2 Podman journal/exact recovery, with real edit/test/patch and attack
 acceptance, then native VM/WSL2 acceptance; portable trusted-application injection;
 PTY/full reviewed text changes/dependencies/explicit network and separately limited

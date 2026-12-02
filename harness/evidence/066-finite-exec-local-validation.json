@@ -55,5 +55,6 @@
     "Independent implementation review pending; physical-framing review064 is separately complete",
     "Historical b28f95a artifacts do not cover current changed source",
     "All80full product gates remain pending; goal ACTIVE/release BLOCKED"
-  ]
+  ],
+  "follow_up": "Exact same source independently reviewed065 and actual native backend/Docker/six-native regressions pass067;12ZIP/native reproduction verified068. Initial local-only limitations above preserve their original checkpoint scope."
 }

@@ -1,6 +1,7 @@
 # Internal finite exec and frozen archive
 
-This capability is under implementation review and native acceptance. It adds no
+Bounded implementation review065 found no confirmed defect at source ce230b8;
+actual native Linux amd64+arm64 and Docker regressions pass twice in067. It adds no
 public command, Work/Trusted selector, project/auth intake or recovery authority.
 The full cross-platform completion contract remains mandatory. Docker keeps its
 existing runtime client and V1 journal. No project secret, host source/home/vault,
