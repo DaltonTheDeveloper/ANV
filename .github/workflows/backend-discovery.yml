@@ -24,6 +24,8 @@ jobs:
         with:
           go-version: '1.27.4'
           architecture: ${{ matrix.arch }}
+      - name: Verify packaged public policy and harden hosted fixture prerequisite
+        run: sudo -n /usr/bin/python3 harness/prepare_podman_ci.py
       - name: Synthetic actual Podman discovery, not product gate completion
         run: python3 harness/podman_discovery.py '${{ matrix.arch }}' backend-out
       - name: Actual product-controlled rootful service with synthetic discovery
