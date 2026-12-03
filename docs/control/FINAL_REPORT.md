@@ -9,40 +9,26 @@ No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
 ## Latest verified coding workflow milestone
 
-Source94db03a passes all21 actual reviewed-workspace cases on both native Linux
-architectures (42total): full create/edit/delete/test/manual patches, signed and
-PTY flows, subprocess/writer controls, refusals, cancellation and exact
-original/EOF/terminal/resource checks. The complete11-artifact proof passes:
-six native Windows/macOS/Linux core/manual CLI/build pairs and exact source,
-assembly,16 legacy PTY cases and42 reviewed cases linked to canonical Linux
-candidate bytes, with16 safe fixed-tree patch replays. Independent replay
-reproduces the same proof. Read [phase135](../../harness/evidence/135-native-workflow-milestone.md).
+Sourcee04b1c8 passes all22 ordinary CI jobs, including both normal Podman jobs,
+six native core/build jobs and assembly, both42-case reviewed-workspace and
+16-case legacy PTY jobs, ordinary Docker/unit/source checks and four publication
+shards. The refreshed11-artifact proof pins exact source/build pairs/manual CLI
+and canonical Linux workload bytes, with16 safe patch-tree replays. The verifier
+rules are unchanged from independent135 review; this new data replay is by the
+implementation agent, without claiming a fresh independent replay. Read [137](../../harness/evidence/137-current-workflow-and-integration.md).
 
-Overall CI remains red: ordinary Podman AMD64 fails its frozen-alias negative at
-an earlier native process/service identity guard, with unresolved source-free
-cleanup; precise cause is unknown. ARM64 backend and all other ordinary jobs,
-including four publication shards, pass. Full-product completion correctly fails.
-The earlier9f/8a ARM pre-tool failures remain unexplained and preserved; a later
-successful run does not diagnose them or prove long-term reliability.
+The full-product gate still fails all80 pending aggregate requirements. Earlier
+94db Podman and9f/8a ARM pre-tool failures remain unexplained and preserved;
+passing this run is not a causal repair or long-term reliability proof. The closed
+diagnostics stay in place. This is a native Linux Docker component milestone.
 
-This is an explicit-root, protected-default-rootful native Linux Docker component
-milestone. VM/WSL2/rootless/nondefault-root/Podman, portable trusted injection,
-dependency/network policies, real limited online agents, final packages and review
-remain required unfinished scope. All80 aggregate full-product cells remain
-pending; goal ACTIVE. No merge or publication. Next: diagnose the evidenced
-Podman failure and integrate a whole usable Podman coding/recovery workflow.
-
-## Current Podman diagnostic increment
-
-The next operative source136 splits the failed three-way identity guard into
-fixed process-lifetime/service-continuity/namespace diagnostics with identical
-short-circuit order, predicates and cleanup. It also adds the three candidate
-verifier dependencies to mandatory source freshness. Focused race tests and10
-completion tests pass; independent bounded review confirms unchanged behavior
-and actual Git per-dependency omission controls. Fresh affected CI/artifacts
-are required;135 remains historical proof at94db. Read [136](../../harness/evidence/136-podman-diagnostics.md).
-The Podman alias assertion is unchanged; no cause, intended-negative success,
-public Work/recovery admission or new current candidate qualification is inferred.
+Early backend/security reviews now define the integrated Podman Work path:
+reuse owner/Stage/transport/custody; add cancellable stream/PTY and product-owned
+teardown/cleanup-only recovery under a finite joined-action seal. Unknown actions
+stay unresolved/no retry; active cancellation cannot be counted as cleanup until
+qualified. The plan is not implementation or public admission. Podman Work and
+required VM/WSL2/native/online/trusted-injection/package/final-review work remain
+unfinished. Goal ACTIVE/full release BLOCKED. No merge/publication.
 
 ## Historical first hosted result (superseded above)
 

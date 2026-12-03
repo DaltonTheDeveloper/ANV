@@ -1,0 +1,11 @@
+{
+  "zip": "/workspace/attachments/a82d47ec-b1a5-42ec-ab8e-e2be398375ba/anv-135-podman-amd64-incomplete.zip",
+  "zip_sha256": "d620b05d0cbe29d1c11e9f7ed5c812bcc31347517f48a3c5fb015428a8035ab6",
+  "reported_source": "94db03a98f1a2e7ad3f24ce4a39d74ef4136be2f",
+  "managed_qualification_pass": false,
+  "exit_code": 1,
+  "stdout_bytes": 57230,
+  "stdout_sha256": "b1cbc54b8c0f0f30a37336c70a986dc66d54132bbc068627a8ca5b619fc0007a",
+  "failure_line": "    podman_operations_acceptance_test.go:355: actual frozen alias did not reach expected refusal leaf-alias guard refused: changed native process/service identity",
+  "cause": "unknown; final holdKernel compound lifetime.current / a.current / namespace mapping refused before expected leaf-metadata phase"
+}

@@ -1,7 +1,7 @@
 # Complete reviewed sandbox changes: native retained-memory export proposal
 
-Status: experimental implementation; source94db03a passes42actual native Linux
-Docker component cases linked to candidate bytes (evidence135). The full product
+Status: experimental implementation; sourcee04b1c8 passes42actual native Linux
+Docker component cases linked to candidate bytes (evidence137). The full product
 and other required platform/backend paths remain incomplete. Earlier pre-tool
 refusals remain unexplained; a later pass is not a root-cause diagnosis.
 The four distinct commands, native reader, capability check and synthetic

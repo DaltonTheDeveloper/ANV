@@ -1,0 +1,159 @@
+{
+  "classification": "SIX_NATIVE_MANUAL_PTY_AND_REVIEWED_CHANGES_COMPONENT_ONLY",
+  "source_commit": "e04b1c837f7cacc8edaa615bdd4ce9a99fcd70ef",
+  "full_product_completion": false,
+  "publication_authorized": false,
+  "manual_native_targets": [
+    "darwin-amd64",
+    "darwin-arm64",
+    "linux-amd64",
+    "linux-arm64",
+    "windows-amd64",
+    "windows-arm64"
+  ],
+  "actual_pty_cases": 16,
+  "linux_pty_candidate_bytes_identical": true,
+  "pty_rules_source": "27950d8a89e4bd682fc2cdd1e6f476289f4734f1",
+  "actual_reviewed_workspace_cases": 42,
+  "linux_reviewed_candidate_bytes_identical": true,
+  "binary_checksums": {
+    "darwin-amd64": "f27124a9ba947d23f607f55e01b6d63124b1e36dfccf02e2d7f35b663b4efd6c",
+    "darwin-arm64": "8bd56bbe6904556c630b77402e1fdb9838cffa9a9239779ac7c8a44d76ea391c",
+    "linux-amd64": "0831c8aa9f4cc37e64fe3f9921a65f314f2e723fc0ab76d4131c785b303f7277",
+    "linux-arm64": "8a7d4b4014f634236502eac72687a305909cef9eaa151e2bca09df625418a898",
+    "windows-amd64": "e6813018de6e3fb99b015abe1865efb0e797d346cdcec03c174763007e37abbc",
+    "windows-arm64": "a47f711577319f865f2429f8e420391805f618ba805d05f6b65ba643df2b418b"
+  },
+  "artifacts": [
+    {
+      "id": 15670081209,
+      "name": "native-core-windows-amd64",
+      "run_id": 47000118059,
+      "digest": "sha256:1bc0ba7ba818c3ee71b6e9d6728cfa26d4babe80a2a7890cdb2c882517a47b74"
+    },
+    {
+      "id": 15669541795,
+      "name": "anv-six-native-development-candidate",
+      "run_id": 47000118059,
+      "digest": "sha256:6644e5a63d82ca622c172a60b85ed6fd8bac0d10e9d757cf92f720892ba49961"
+    },
+    {
+      "id": 15669306871,
+      "name": "native-core-windows-arm64",
+      "run_id": 47000118059,
+      "digest": "sha256:6c75e292164f5a14c9f2a265924a03862149f3f7ddd9fc05b997f87e7bee228a"
+    },
+    {
+      "id": 15669151860,
+      "name": "native-core-darwin-arm64",
+      "run_id": 47000118059,
+      "digest": "sha256:890049dca685ef2c67c0c9f14343ca00e346d0c63d369622f6137c45e5862feb"
+    },
+    {
+      "id": 15668374345,
+      "name": "native-core-darwin-amd64",
+      "run_id": 47000118059,
+      "digest": "sha256:b15b665b01b6e90ffaf0d19d5adb7c91eb38294cbd44d2844bdae3e28e98c5be"
+    },
+    {
+      "id": 15668144068,
+      "name": "native-core-linux-arm64",
+      "run_id": 47000118059,
+      "digest": "sha256:c141fe36cf0470d1d9895e19e045b2cf0b498dfb06579c01c7289447ecef0667"
+    },
+    {
+      "id": 15667804241,
+      "name": "native-core-linux-amd64",
+      "run_id": 47000118059,
+      "digest": "sha256:cbba3cdad3855a9b1ba7072bb56ca6d2a19e1431404f678db85956310e714352"
+    },
+    {
+      "id": 15670051472,
+      "name": "pty-workspace-arm64",
+      "run_id": 47000118090,
+      "digest": "sha256:1f12619a10c5ddcbcf8660674d4e81a514406002ca85032e61808bb1749df41a"
+    },
+    {
+      "id": 15668982257,
+      "name": "pty-workspace-amd64",
+      "run_id": 47000118090,
+      "digest": "sha256:47f63f777f0346eddd35cc99677d44a082af0810abbba10847e03fc64d67654d"
+    },
+    {
+      "id": 15670530177,
+      "name": "reviewed-workspace-arm64",
+      "run_id": 47000118106,
+      "digest": "sha256:d1b8192a08e3b0ac180a21d715f33b82a205d275b0c1c6c3c47735af0569699b"
+    },
+    {
+      "id": 15669326833,
+      "name": "reviewed-workspace-amd64",
+      "run_id": 47000118106,
+      "digest": "sha256:c7acb2a131696f9708ddf3e680b91a2212e0a7d6e82ff0ce9b8a3d66454f6c9b"
+    }
+  ],
+  "observations": [
+    {
+      "name": "anv-six-native-development-candidate",
+      "provenance_sha256": "0703c3c1856a5c5785a64597c68e120620717be1717e808b7fc0f428f1aa476d"
+    },
+    {
+      "name": "native-core-windows-amd64",
+      "report_sha256": "3e65133157967f84f9d7c59cd5d3ec6e21abf34070fb985b038dd29249f76445",
+      "binary_sha256": "e6813018de6e3fb99b015abe1865efb0e797d346cdcec03c174763007e37abbc"
+    },
+    {
+      "name": "native-core-windows-arm64",
+      "report_sha256": "12e01211adacaabe5ac0ef818d4d82bb2a010bdf8c3003fd43a66876949c4a06",
+      "binary_sha256": "a47f711577319f865f2429f8e420391805f618ba805d05f6b65ba643df2b418b"
+    },
+    {
+      "name": "native-core-darwin-arm64",
+      "report_sha256": "6c20e3469c0cd588b4c4c56dc15ad3832e45d82a913c0fec306d0150e04cf66a",
+      "binary_sha256": "8bd56bbe6904556c630b77402e1fdb9838cffa9a9239779ac7c8a44d76ea391c"
+    },
+    {
+      "name": "native-core-darwin-amd64",
+      "report_sha256": "3858dcaddc074e771895ac29d61384413becabe2639b038b9a12f1d9d6c1d89d",
+      "binary_sha256": "f27124a9ba947d23f607f55e01b6d63124b1e36dfccf02e2d7f35b663b4efd6c"
+    },
+    {
+      "name": "native-core-linux-arm64",
+      "report_sha256": "0736f3a43824cb333b672d63299fc8bcf3b0e9074fa5091b0a0f90d6133fb2b1",
+      "binary_sha256": "8a7d4b4014f634236502eac72687a305909cef9eaa151e2bca09df625418a898"
+    },
+    {
+      "name": "native-core-linux-amd64",
+      "report_sha256": "e686b15f57d4012633e1d21e84dfe134054a3e809658fb1242b3baae1654709e",
+      "binary_sha256": "0831c8aa9f4cc37e64fe3f9921a65f314f2e723fc0ab76d4131c785b303f7277"
+    },
+    {
+      "name": "pty-workspace-arm64",
+      "report_sha256": "ea86dee3866d3dbbe3d08cc4cff29a2fa02d42827a6ed2399511fcde64e88f84",
+      "cases": 8,
+      "binary_sha256": "8a7d4b4014f634236502eac72687a305909cef9eaa151e2bca09df625418a898"
+    },
+    {
+      "name": "pty-workspace-amd64",
+      "report_sha256": "37cf5df5555f58d22c5f854a37920f5aed5caee6dc029f696590a7b982bada17",
+      "cases": 8,
+      "binary_sha256": "0831c8aa9f4cc37e64fe3f9921a65f314f2e723fc0ab76d4131c785b303f7277"
+    },
+    {
+      "name": "reviewed-workspace-arm64",
+      "report_sha256": "8a892732232765c5cabbda43ad54b8264a8d6ef0cb6f4c7e301430656a04d751",
+      "cases": 21,
+      "binary_sha256": "8a7d4b4014f634236502eac72687a305909cef9eaa151e2bca09df625418a898",
+      "offline_patch_trees_replayed": 8
+    },
+    {
+      "name": "reviewed-workspace-amd64",
+      "report_sha256": "b2b6b98444e4531daa7db986a3bc119dc0ded97dd84d0e2239ae09c2e5f1ffc9",
+      "cases": 21,
+      "binary_sha256": "0831c8aa9f4cc37e64fe3f9921a65f314f2e723fc0ab76d4131c785b303f7277",
+      "offline_patch_trees_replayed": 8
+    }
+  ],
+  "verifier_sha256": "e19efaec514f26575100a70535d02d727b1c399d9afc38064a6a8c4590923125",
+  "reviewed_verifier_sha256": "28d113b70dde9e2ad0aa56010a1aa4b3125a40942b088fcd33f5ca3763be9d4b"
+}

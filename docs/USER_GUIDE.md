@@ -166,7 +166,7 @@ archive omission does not gain absence authority through these manual APIs.
 
 ## Experimental sandbox create/edit/delete
 
-Four separate commands implement the reviewed text loop. Source94db03a passes
+Four separate commands implement the reviewed text loop. Sourcee04b1c8 passes
 42actual native Linux AMD64/ARM64 cases with matching packaged candidate bytes;
 this is a bounded component milestone, and prior pre-tool refusals remain
 unexplained. They require
