@@ -1,26 +1,24 @@
 # ANV current status
 
-Updated2026-12-03, phase172.
+Updated2026-12-03, phase173.
 
-## Current 172: identify the Windows bundle refusal without relaxing checks
+## Current 173: guarantee native stream-query buffer alignment
 
-Source65fd6ce native jobs are final: LinuxAMD64/ARM64 and macOSAMD64/ARM64 pass;
-WindowsAMD64/ARM64 fail new Stage positive tests, before packaged CLI controls.
-Assembly is skipped. Original decoded job logs/Go stdout and exact source/tree
-are retained. The failing primitive/cause remains unknown.
+Actualb37 WindowsARM diagnostics identify the refusal at source attributes:
+default-stream query errno998, while private/stat/size/close and all publication
+write/sync/chmod/sync/close calls pass. Original logs and exact source/tree are
+retained. The original buffer address was not captured, so its historical
+misalignment is not claimed proven.
 
-Added closed source/copy/sync/mode/close stage labels, with original predicates,
-operations and close order preserved. New Windows positives separately require
-same-handle default-stream/stat/private facts and both0500/0400 publication/reopen
-checks. Output is fixed facts/booleans/native errno only. Review found and fixed
-an unrequired-fact/raw-error/root-close fixture issue; no unresolved finding.
-Local full race/vet and72 Python tests pass; Windows test cross-compilation is
-not native execution. Fresh actual Windows observations are pending.
-[Evidence](../../harness/evidence/172-windows-bundle-diagnostics.md).
+FILE_STREAM_INFORMATION requires eight-byte alignment. Replaced alignment-one
+byte-array storage with an owned1024-byte uint64 array and bounded aliasing byte
+view. Same handle, query class/size and every strict stream/attribute predicate
+remain. Native controls require aligned source success and compare a deliberate
+offset buffer; type layout/alias checks are mandatory. Review found no additional
+defect; fresh native acceptance remains pending. [Evidence](../../harness/evidence/173-aligned-windows-stream-buffer.md).
 
-Full cross-platform release BLOCKED/all80 pending; goal ACTIVE. Native application
-approval/execution/credentials remain unsupported. Same branch/draft PR #2; no
-merge/publication or runner/account decision. Do not treat passing Linux/macOS
-jobs as completion or speculate that the Windows failure is an owner/policy issue.
+Full product BLOCKED/all80 pending; goal ACTIVE. No native application approval,
+launch or credential delivery is enabled. Same branch/draft PR #2; no merge,
+publication or runner/account decision. No broader platform/VM/online claim.
 
-Read [review priorities](PROGRESS_AUDIT.md), [handoff](../../HANDOFF.md) and [completion contract](../../harness/COMPLETION_CONTRACT.json).
+Read [review brief](PROGRESS_AUDIT.md), [handoff](../../HANDOFF.md), and [completion contract](../../harness/COMPLETION_CONTRACT.json).

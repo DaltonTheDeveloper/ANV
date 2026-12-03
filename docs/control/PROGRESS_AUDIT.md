@@ -1,11 +1,18 @@
 # ANV review brief
 
-Updated 2026-12-03, phase 172. Same `feat/anv-v0.1-verification` and
+Updated 2026-12-03, phase 173. Same `feat/anv-v0.1-verification` and
 [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Full product BLOCKED; goal active; all 80 aggregate completion gates pending.**
 These aggregate gates each require more than the passing component tests.
 
 ## Read this before judging progress
+
+Current173 addresses an identified ABI requirement in the Windows stream query:
+actual ARM diagnostics report errno998 at source attributes, while privacy/stat/
+size and publication calls pass. New aligned storage preserves the1024-byte
+same-handle query and strict stream policy. Fresh native success is pending; the
+old pointer alignment and historical cause were not captured.
+[Original observations, reference and review](../../harness/evidence/173-aligned-windows-stream-buffer.md).
 
 Current172 diagnoses source65fd6ce's actual WindowsAMD64/ARM64 bundle-positive
 refusals. LinuxAMD64/ARM64 and macOSAMD64/ARM64 job statuses pass; assembly is

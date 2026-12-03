@@ -14,17 +14,17 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
 | Release | MIT source, native candidate builds and component evidence | Final six-target packages/installers, reproducibility, attack matrix and final independent review |
 
-Latest increment **172** adds closed diagnostics and mandatory Windows primitive
-positives to identify the new bundle refusal. Source65fd6ce passes four native
-Linux/macOS jobs; both Windows jobs fail Stage positives before packaged CLI
-checks, and assembly is skipped. The cause remains unknown. Original logs and
-source/tree binding are retained; no failed test is waived.
-[Current evidence](harness/evidence/172-windows-bundle-diagnostics.md).
+Latest increment **173** guarantees eight-byte alignment for the Windows native
+stream-query buffer. Actual ARM diagnostics locate the refusal at stream query
+errno998; privacy/stat/size and publication calls pass. Same-handle query and
+strict rejection policy are unchanged. Original address/cause was not captured;
+fresh native aligned positive tests are required. Review finds no additional
+defect. [Evidence](harness/evidence/173-aligned-windows-stream-buffer.md).
 
-The keyless `app-stage` / `app-check` implementation remains experimental;
-Windows acceptance is incomplete. Native application approval, execution and
-credential delivery remain unsupported. Local diagnostic race/vet and72 Python
-checks pass, but actual refreshed native observations are pending.
+The bundle path remains experimental with Windows acceptance incomplete. Native
+application approval/execution/credentials remain unsupported; all80 full-product
+gates stay pending. Source65fd Linux/macOS jobs passed while Windows failed and
+assembly skipped; those observations cannot qualify the new candidate.
 
 Prior product **fd98cc8** finished **70 success / 1 failure across 71 jobs**;
 only the mandatory incomplete-product gate fails. Both original Linux AMD64/ARM64

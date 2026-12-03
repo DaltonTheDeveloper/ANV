@@ -4,7 +4,16 @@ import (
 	"encoding/binary"
 	"golang.org/x/sys/windows"
 	"os"
+	"unsafe"
 )
+
+// FILE_STREAM_INFO contains LARGE_INTEGER fields. Its native query buffer must
+// retain eight-byte alignment; a byte array alone provides alignment one.
+type applicationStreamBuffer [128]uint64
+
+func (b *applicationStreamBuffer) bytes() []byte {
+	return unsafe.Slice((*byte)(unsafe.Pointer(&b[0])), 1024)
+}
 
 func applicationAttributes(f *os.File) error {
 	var info windows.ByHandleFileInformation
@@ -13,7 +22,8 @@ func applicationAttributes(f *os.File) error {
 	}
 	// Additional streams, including Mark-of-the-Web, must not disappear in a
 	// bundle copy. Query the exact opened handle, never a second path lookup.
-	var streams [1024]byte
+	var storage applicationStreamBuffer
+	streams := storage.bytes()
 	if windows.GetFileInformationByHandleEx(windows.Handle(f.Fd()), windows.FileStreamInfo, &streams[0], uint32(len(streams))) != nil {
 		return Err
 	}
