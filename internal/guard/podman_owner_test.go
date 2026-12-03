@@ -19,6 +19,19 @@ func TestPodmanOwnerInvalidInputsHaveNoResultOrInputRead(t *testing.T) {
 		if !errors.Is(e, Err) || !reflect.DeepEqual(r, WorkPTYResult{}) {
 			t.Fatal("invalid owner input produced usable result", r, e)
 		}
+		finite, e := WorkPodmanChangesWithState(context.Background(), tc.profile, tc.state, tc.image, map[string][]byte{"a": {}}, []string{"a"}, []string{"/bin/true"})
+		if !errors.Is(e, Err) || !reflect.DeepEqual(finite, PodmanFiniteWorkResult{}) {
+			t.Fatal("invalid finite owner selection produced usable result", finite, e)
+		}
+	}
+}
+
+func TestPodmanFiniteOwnerPrecancelHasNoResult(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	r, e := WorkPodmanChangesWithState(ctx, "not-opened", "not-opened", "sha256:"+strings.Repeat("a", 64), map[string][]byte{"a": {}}, []string{"a"}, []string{"/bin/true"})
+	if !errors.Is(e, Err) || !reflect.DeepEqual(r, PodmanFiniteWorkResult{}) {
+		t.Fatal("cancelled finite owner returned data", r, e)
 	}
 }
 

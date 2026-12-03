@@ -31,3 +31,17 @@ func workPodmanOwnerPTY(ctx context.Context, profile, state, image string, files
 	}
 	return WorkPTYResult{Files: r.files, GuestExitStatus: &r.code}, nil
 }
+
+func workPodmanOwnerBatch(ctx context.Context, profile, state, image string, files map[string][]byte, candidates, argv []string) (PodmanFiniteWorkResult, error) {
+	r, e := workPodmanBatch(ctx, profile, state, image, files, candidates, argv, nil)
+	if e != nil {
+		if podmanTransaction("org.anv.run", r.transaction) {
+			e = &PodmanWorkRefusal{Transaction: r.transaction, cause: e}
+		}
+		return PodmanFiniteWorkResult{}, e
+	}
+	if ctx.Err() != nil || r.code < 0 || r.code >= 125 || r.files == nil || len(r.out) > execCaptureLimit || len(r.stderr) > execCaptureLimit {
+		return PodmanFiniteWorkResult{}, Err
+	}
+	return PodmanFiniteWorkResult{Files: r.files, Stdout: r.out, Stderr: r.stderr, ExitCode: r.code}, nil
+}

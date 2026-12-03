@@ -1,12 +1,13 @@
 # Integrated Podman coding workflow plan
 
-Status: phase146 implements the callable experimental Podman owner PTY selection
-and verified normal exit-status bridge. All ten private normal finite/PTY/recovery
-shards pass at145; a separate ARM64 baseline still fails. The new actual owner
-CLI has not yet passed native normal/failure qualification. Public admission and
-full active-cancellation cleanup remain unqualified. Cancellation can retain an
-offline guest/public source/resources and withholds the patch. The full80-cell
-native/VM/WSL2/backend/online contract is unchanged. See [146](../../harness/evidence/146-owner-workflow.md).
+Status153: callable experimental Podman owner selection now includes finite
+fixed-empty-input work-changes/project-work-changes; new finite CLI native proof
+is pending. Existing bounded normal PTY, detach/SIGTERM/hangup retained refusals
+have recorded native component passes. Public admission, full cancellation,
+native VM/WSL2 and online gates remain unqualified. Unknown/cancelled work may
+retain offline guests/public source/resources and withholds results. The full
+80-cell contract is unchanged. Read [finite usage](../FINITE_PODMAN_WORKFLOW.md)
+and [current evidence](../../harness/evidence/153-finite-owner-workflow.md).
 
 ## One owner flow
 
@@ -59,8 +60,10 @@ After genuine tool completion, freeze and verify the original session. Read
 only reviewed candidates via readChangeCandidate on retained session.data,
 bracketed by full native/held checks. Raw checked native ENOENT alone authorizes
 absence. Do not infer deletion from TAR omission, API404 or failed secure reads.
-Collect a bounded map; publish nothing until cleanup and the common owner
-snapshot/plan/signer revalidation complete.
+Collect a bounded map; publish no patch until cleanup and the common owner
+snapshot/plan/signer revalidation complete. The finite adapter may publish bounded
+untrusted guest output after cleanup but before final owner-authority revalidation;
+that output is not an owner result/receipt or permission to export a patch.
 
 ## Narrow normal cleanup authority
 

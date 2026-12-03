@@ -1,6 +1,25 @@
 # ANV active handoff
 
-## Current152: hangup cases pass; native test ordering repaired
+## Current153: finite owner edit/test/patch workflow implemented
+
+Explicit profile/private-state work-changes and signed project-work-changes now
+run the finite Podman workflow with empty guest stdin. Verified normal cleanup
+precedes bounded captured output; unchanged owner signer/snapshot/plan checks
+precede patch export. Output is untrusted/non-atomic and may precede a later
+owner-authority refusal. Guest7 saves a valid patch and ANV exits1. No new
+cancel/unknown/recovery authority or Docker fallback; native-root Linux only.
+
+Added16actual canonicalCLI cases alongside all16direct cases and both recoveries,
+with guestEOF/heldownerpipe/raw output/hash/status/independentpatch/nativejournal/
+original/resource checks. Native CLI qualification is pending. Local fullrace/vet/
+32Python and12-file independent reviews pass; receipt-integrity finding fixed.
+Source152all6native/assembly,20PTY,6finite/publication4pass; final49jobs47success/
+2failure includes requiredfullgate and ARMmanaged oldcommand124unknowncreate.
+Read [153 implementation/reviews/reproduction](harness/evidence/153-finite-owner-workflow.md), [finite usage](docs/FINITE_PODMAN_WORKFLOW.md)
+and [current review brief](docs/control/CURRENT_STATUS.md). Goal ACTIVE; release BLOCKED/all80aggregate
+pending. Fullcancel/public/nativeVM/WSL2/online/finalrelease remain required.
+
+## Historical152: hangup cases pass; native test ordering repaired
 
 All4actual151 Podman hangup retained-refusal cases pass on signed/legacy AMD64/
 ARM64. They correctly keep restoration unavailable, terminalEOFfalse, captured
@@ -201,18 +220,19 @@ platform/backend/online gates. Earlier failures remain in their original evidenc
 
 ## Immediate implementation work
 
-1. Obtain revised six-native-core acceptance after152hangup ordering repair;
-   inspect remaining151jobs and retain exact failures. All4actual151hangup
-   retained cases pass; no terminalEOF/restoration/fullcancel claim follows.
-2. Diagnose150AMD64publicationexec actual allocation/original native-start refusal
-   before intended faults. Preserve no-receipt container-start prefix; no mutation
-   retry/admin substitution/unknown-cause inference from unrelated green jobs.
-3. Finish owner unknown/foreground/restoration and qualified full active
-   cancellation/recovery/public Podman workflow, preserving verified boundary.
-4. Complete mandatorynativeVM/WSL2equivalence, portabletrusted injection,
-   dependency/networkpolicies, separatelylimited realagents, sixfinalpackages/
-   reproducibility/docs/finalreview. Runner/accountchoices deferred; all80pending.
-   Use CURRENT_STATUS.md for concise cross-agent review; no defensible fullETA.
+1. Obtain153actual finiteownerCLI results on signed/legacyAMD64/ARM64, preserving
+   all16directcases+2recoveries. Eighttransactions/shard retain900s cap; split
+   explicitshards ifmeasuredtimingdoesnotfit, neverextenddeadlines/dropcases.
+2. Addactual finiteCLI cancel/unknown/postrun-authority refusal coverage. Keep
+   guestoutputdistinctfromownerreceipts; guard failures emitno bufferedoutput,
+   laterauthority/output failures mayleaveguestprefix butwithholdpatch.
+3. Diagnose152ARMmanaged oldforwardcommand124 exec-createbegin/noACK refusal
+   withoutmutationretry/adminsubstitution. Priorfailuresremainexact/unknown.
+4. Finish qualifiedfullcancel/recovery/publicadmission and mandatorynativeVM/
+   WSL2equivalence,portabletrusted injection,deps/networkpolicies,separatelylimited
+   realagents,sixfinalpackages/repro/docs/finalreview. Runners/accountsdeferred;
+   all80aggregatepending, no reliablefullETA. Reusepassedchecksunlessnewchanges/
+   failuresjustifyrepeat; prioritizecompleteusableworkflowsovercomponentmodels.
 
 Read the139 early backend/security reviews before stop/kill/wait or terminal work.
 Stop ACK is not literal daemon-handler join; KILL204/wait200/forced exec removal

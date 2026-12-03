@@ -37,8 +37,15 @@ func invokeChangesWork(ctx context.Context, state, image string, files map[strin
 
 func invokePodmanChangesWork(profile string) changesWorkRunner {
 	return func(ctx context.Context, state, image string, files map[string][]byte, candidates, argv []string, in io.Reader, out io.Writer, pty bool) (map[string][]byte, *int, error) {
-		if !pty || state == "" || profile == "" {
+		if state == "" || profile == "" {
 			return nil, nil, guard.Err
+		}
+		if !pty {
+			result, e := guard.WorkPodmanChangesWithState(ctx, profile, state, image, files, candidates, argv)
+			if e != nil {
+				return nil, nil, e
+			}
+			return publishPodmanFiniteOutput(ctx, out, os.Stderr, result)
 		}
 		result, e := guard.WorkPodmanChangesPTYWithState(ctx, profile, state, image, files, candidates, argv, in, out)
 		if e != nil {
@@ -49,6 +56,34 @@ func invokePodmanChangesWork(profile string) changesWorkRunner {
 		}
 		return result.Files, result.GuestExitStatus, nil
 	}
+}
+
+// This is synchronous owner-side publication after verified normal cleanup.
+// A writer may block or publish a prefix before failing; bytes cannot be rolled
+// back. Any failure withholds the result/patch, never promising atomic output.
+func publishPodmanFiniteOutput(ctx context.Context, out, stderr io.Writer, result guard.PodmanFiniteWorkResult) (map[string][]byte, *int, error) {
+	for _, stream := range []struct {
+		writer io.Writer
+		data   []byte
+	}{{out, result.Stdout}, {stderr, result.Stderr}} {
+		if e := ctx.Err(); e != nil {
+			return nil, nil, e
+		}
+		if len(stream.data) == 0 {
+			continue
+		}
+		n, e := stream.writer.Write(stream.data)
+		if e != nil {
+			return nil, nil, e
+		}
+		if n != len(stream.data) {
+			return nil, nil, io.ErrShortWrite
+		}
+	}
+	if e := ctx.Err(); e != nil {
+		return nil, nil, e
+	}
+	return result.Files, &result.ExitCode, nil
 }
 
 func runWorkChanges(ctx context.Context, args []string, in io.Reader, out io.Writer, state string) error {

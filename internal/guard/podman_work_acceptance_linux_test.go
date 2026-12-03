@@ -130,6 +130,10 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 			observation["owner_cli_used"] = true
 			observation["owner_cli_sha256"] = cliDigest
 		}
+		if !pty {
+			observation["finite_owner_cli_used"] = expectedCases > 0
+			observation["finite_owner_cli_sha256"] = cliDigest
+		}
 		raw, e := json.Marshal(observation)
 		if e != nil || len(raw) > 2<<20 {
 			t.Error("finite synthetic observation bound")
@@ -429,6 +433,14 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 						t.Fatal("actual owner CLI patch differs from the independent intended tree")
 					}
 					patch = cliPatch
+				}
+				if !pty {
+					proof := checkPodmanFiniteOwnerCLI(t, ctx, finiteOwnerCLIControl{cli: cli, profile: profile, image: image, base: base, snapshot: snapshot, digest: digest, owner: owner, source: source, key: key, mode: mode, projected: projected, env: env, plan: rawPlan, patch: patch, originals: originals, originalInfo: originalInfo})
+					if !reflect.DeepEqual(resources(t), before) {
+						t.Fatal("finite CLI did not restore exact resource sets")
+					}
+					proof["exact_resource_sets_restored"] = true
+					row["finite_owner_cli"] = proof
 				}
 				applied, hooks := filepath.Join(base, "applied"), filepath.Join(base, "hooks")
 				if os.Mkdir(applied, 0700) != nil || os.Mkdir(hooks, 0700) != nil {

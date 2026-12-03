@@ -47,7 +47,7 @@ func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error 
 		args = args[2:]
 	}
 	if profile != "" {
-		if state == "" || len(args) == 0 || (args[0] != "work-changes-pty" && args[0] != "project-work-changes-pty") || guard.CheckPodmanOwnerPlatform() != nil {
+		if state == "" || len(args) == 0 || !isWorkChanges(args[0]) || guard.CheckPodmanOwnerPlatform() != nil {
 			return guard.Err
 		}
 		return runWorkChangesUsing(ctx, args, in, out, state, invokePodmanChangesWork(profile))
@@ -154,6 +154,8 @@ Commands:
   project-work-changes-pty OWNER_PUBLIC SNAPSHOT DIGEST IMAGE_SHA256 PLAN PLAN_DIGEST NEW_PATCH /program [args...]
   --runtime-state STATE --podman-profile PROFILE work-changes-pty ...
                                              (experimental native rootful Linux; retained cancellation, no automatic recovery)
+  --runtime-state STATE --podman-profile PROFILE work-changes ...
+                                             (experimental finite owner; empty guest stdin, captured output after cleanup)
   owner-init PRIVATE_DIRECTORY
   plan IMAGE_SHA256 MANIFEST_DIGEST KEY_CSV NEW_PLAN /program [args...]
   approve PRIVATE_DIRECTORY PLAN REVIEW_DIGEST NEW_SIGNATURE
@@ -165,6 +167,8 @@ Owner input may use --key-file PATH before the command; rotate/recover also requ
 Work commands may use --runtime-state PRIVATE_RUNTIME_STATE before the command for crash records.
 Docker PTY requires foreground stdin/stdout and leaves guest status unverified.
 Explicit experimental Podman owner PTY verifies status; Ctrl-P/Ctrl-Q refuses without a patch and may retain resources, as can cancellation; no automatic recovery.
+Explicit Podman finite work-changes/project-work-changes never read owner stdin; use program arguments for the task. Nonzero finite guest status saves a valid review patch and exits ANV with status 1.
+Finite captured guest output is untrusted and may be displayed before final signer/snapshot/plan revalidation. Output failure withholds the patch; already displayed bytes cannot be recalled.
 Change plans use '-' for empty lists and require review of text-100644 mode conventions.
 Export-changes reads a separate quiescent owner-controlled copy; it does not run an agent or apply patches.
 Use synthetic data until release gates and independent review are satisfied.

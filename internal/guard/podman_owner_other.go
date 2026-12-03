@@ -14,3 +14,7 @@ func checkPodmanOwnerPlatform() error {
 func workPodmanOwnerPTY(context.Context, string, string, string, map[string][]byte, []string, []string, io.Reader, io.Writer) (WorkPTYResult, error) {
 	return WorkPTYResult{}, Err
 }
+
+func workPodmanOwnerBatch(context.Context, string, string, string, map[string][]byte, []string, []string) (PodmanFiniteWorkResult, error) {
+	return PodmanFiniteWorkResult{}, Err
+}

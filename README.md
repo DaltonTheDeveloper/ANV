@@ -21,11 +21,17 @@ subprocess edit/test/patch and refusal/restoration tests. Exit normally to reque
 a patch; tested detach returns an error and withholds it. Read the
 [PTY usage and scope](docs/USER_GUIDE.md#pty-workspace-sessions-linux-docker).
 
-The new manual `change-plan` / `export-changes` commands, and their signed
-`project-` forms, support reviewed create/edit/delete patches from a separate
-owner-controlled copy. A [synthetic demo](examples/changes/README.md) covers
-nested and empty files. Local checks pass; fresh native CI is pending. Sandbox
-create/delete export remains disabled pending independent path-status proof.
+The manual `change-plan` / `export-changes` commands, and their signed `project-`
+forms, support reviewed create/edit/delete patches from a separate owner copy.
+Native rootful Linux `work-changes` also runs the coding program in a disposable
+sandbox with the same reviewed candidate plan. A [synthetic demo](examples/changes/README.md)
+covers nested and empty files. Read the [current evidence and remaining gates](docs/control/CURRENT_STATUS.md)
+for each backend's verified scope.
+
+An explicit [experimental finite Podman owner path](docs/FINITE_PODMAN_WORKFLOW.md)
+now connects that edit/test/patch flow to the protected Podman profile. It gives
+the guest empty stdin and returns captured output after normal cleanup. New CLI
+native qualification, full cancellation, VM/WSL2 and online-agent gates remain pending.
 
 The untrusted agent must stay inside the guard. An agent with unrestricted shell
 access to the owner's host can bypass this boundary. Owners must review the

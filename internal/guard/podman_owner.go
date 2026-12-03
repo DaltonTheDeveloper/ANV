@@ -28,6 +28,25 @@ func (e *PodmanWorkRefusal) Unwrap() error { return e.cause }
 // backend, VM, cancellation-cleanup or full-product qualification.
 func CheckPodmanOwnerPlatform() error { return checkPodmanOwnerPlatform() }
 
+// PodmanFiniteWorkResult is returned only after verified finite completion and
+// exact normal cleanup. Captured guest output is bounded; it is not an owner
+// completion message or permission to export a patch without revalidation.
+type PodmanFiniteWorkResult struct {
+	Files          map[string][]byte
+	Stdout, Stderr []byte
+	ExitCode       int
+}
+
+// WorkPodmanChangesWithState gives the guest fixed empty stdin. It never reads
+// the owner's input, vault or unlock key. Unknown/cancelled outcomes return no
+// files, status or captured output and confer no new cleanup/recovery authority.
+func WorkPodmanChangesWithState(ctx context.Context, profile, state, image string, files map[string][]byte, candidates, argv []string) (PodmanFiniteWorkResult, error) {
+	if checkPodmanOwnerPlatform() != nil || ctx.Err() != nil || profile == "" || state == "" || !imageID.MatchString(image) || !validChangeCandidates(files, candidates) {
+		return PodmanFiniteWorkResult{}, workRefused("experimental Podman finite owner requires native rootful Linux, explicit profile/state/image and reviewed candidates")
+	}
+	return workPodmanOwnerBatch(ctx, profile, state, image, files, candidates, argv)
+}
+
 // WorkPodmanChangesPTYWithState is an explicit experimental native owner path.
 // It never reads a vault/unlock key or falls back to another runtime. Cancellation
 // and unknown outcomes retain the profile/state and withhold files and status.

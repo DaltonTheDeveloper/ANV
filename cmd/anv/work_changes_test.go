@@ -196,6 +196,10 @@ func TestReviewedWorkspaceCLIFlowAndRevalidation(t *testing.T) {
 					if !errors.Is(e, guard.ErrAgentExit) {
 						t.Fatal("stream status missing", e)
 					}
+					var terminalStatus *verifiedPTYExit
+					if name == "stream-failure" && errors.As(e, &terminalStatus) {
+						t.Fatal("finite status inherited PTY process-exit mapping")
+					}
 				} else if e != nil {
 					t.Fatal("valid owner review flow", e)
 				}

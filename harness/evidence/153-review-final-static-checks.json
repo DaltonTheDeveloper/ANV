@@ -1,0 +1,8 @@
+{
+  "git_diff_check_exit": 0,
+  "changed_from_copied_snapshot": [
+    "harness/podman_discovery.py"
+  ],
+  "executed_portable_control_files_unchanged": true,
+  "provenance": "The copied initial Go acceptance helper already contains the concurrent raw-capture addition; initial discovery predates its validation fix. No complete pre-addition helper hash is asserted."
+}

@@ -1,0 +1,280 @@
+diff --git a/cmd/anv/main.go b/cmd/anv/main.go
+index c39f1de..ac00832 100644
+--- a/cmd/anv/main.go
++++ b/cmd/anv/main.go
+@@ -47,7 +47,7 @@ func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error
+ 		args = args[2:]
+ 	}
+ 	if profile != "" {
+-		if state == "" || len(args) == 0 || (args[0] != "work-changes-pty" && args[0] != "project-work-changes-pty") || guard.CheckPodmanOwnerPlatform() != nil {
++		if state == "" || len(args) == 0 || !isWorkChanges(args[0]) || guard.CheckPodmanOwnerPlatform() != nil {
+ 			return guard.Err
+ 		}
+ 		return runWorkChangesUsing(ctx, args, in, out, state, invokePodmanChangesWork(profile))
+@@ -154,6 +154,8 @@ Commands:
+   project-work-changes-pty OWNER_PUBLIC SNAPSHOT DIGEST IMAGE_SHA256 PLAN PLAN_DIGEST NEW_PATCH /program [args...]
+   --runtime-state STATE --podman-profile PROFILE work-changes-pty ...
+                                              (experimental native rootful Linux; retained cancellation, no automatic recovery)
++  --runtime-state STATE --podman-profile PROFILE work-changes ...
++                                             (experimental finite owner; empty guest stdin, captured output after cleanup)
+   owner-init PRIVATE_DIRECTORY
+   plan IMAGE_SHA256 MANIFEST_DIGEST KEY_CSV NEW_PLAN /program [args...]
+   approve PRIVATE_DIRECTORY PLAN REVIEW_DIGEST NEW_SIGNATURE
+@@ -165,6 +167,8 @@ Owner input may use --key-file PATH before the command; rotate/recover also requ
+ Work commands may use --runtime-state PRIVATE_RUNTIME_STATE before the command for crash records.
+ Docker PTY requires foreground stdin/stdout and leaves guest status unverified.
+ Explicit experimental Podman owner PTY verifies status; Ctrl-P/Ctrl-Q refuses without a patch and may retain resources, as can cancellation; no automatic recovery.
++Explicit Podman finite work-changes/project-work-changes never read owner stdin; use program arguments for the task. Nonzero finite guest status saves a valid review patch and exits ANV with status 1.
++Finite captured guest output is untrusted and may be displayed before final signer/snapshot/plan revalidation. Output failure withholds the patch; already displayed bytes cannot be recalled.
+ Change plans use '-' for empty lists and require review of text-100644 mode conventions.
+ Export-changes reads a separate quiescent owner-controlled copy; it does not run an agent or apply patches.
+ Use synthetic data until release gates and independent review are satisfied.
+diff --git a/cmd/anv/work_changes.go b/cmd/anv/work_changes.go
+index 3aefd8f..706a154 100644
+--- a/cmd/anv/work_changes.go
++++ b/cmd/anv/work_changes.go
+@@ -37,9 +37,16 @@ func invokeChangesWork(ctx context.Context, state, image string, files map[strin
+ 
+ func invokePodmanChangesWork(profile string) changesWorkRunner {
+ 	return func(ctx context.Context, state, image string, files map[string][]byte, candidates, argv []string, in io.Reader, out io.Writer, pty bool) (map[string][]byte, *int, error) {
+-		if !pty || state == "" || profile == "" {
++		if state == "" || profile == "" {
+ 			return nil, nil, guard.Err
+ 		}
++		if !pty {
++			result, e := guard.WorkPodmanChangesWithState(ctx, profile, state, image, files, candidates, argv)
++			if e != nil {
++				return nil, nil, e
++			}
++			return publishPodmanFiniteOutput(ctx, out, os.Stderr, result)
++		}
+ 		result, e := guard.WorkPodmanChangesPTYWithState(ctx, profile, state, image, files, candidates, argv, in, out)
+ 		if e != nil {
+ 			return nil, nil, e
+@@ -51,6 +58,34 @@ func invokePodmanChangesWork(profile string) changesWorkRunner {
+ 	}
+ }
+ 
++// This is synchronous owner-side publication after verified normal cleanup.
++// A writer may block or publish a prefix before failing; bytes cannot be rolled
++// back. Any failure withholds the result/patch, never promising atomic output.
++func publishPodmanFiniteOutput(ctx context.Context, out, stderr io.Writer, result guard.PodmanFiniteWorkResult) (map[string][]byte, *int, error) {
++	for _, stream := range []struct {
++		writer io.Writer
++		data   []byte
++	}{{out, result.Stdout}, {stderr, result.Stderr}} {
++		if e := ctx.Err(); e != nil {
++			return nil, nil, e
++		}
++		if len(stream.data) == 0 {
++			continue
++		}
++		n, e := stream.writer.Write(stream.data)
++		if e != nil {
++			return nil, nil, e
++		}
++		if n != len(stream.data) {
++			return nil, nil, io.ErrShortWrite
++		}
++	}
++	if e := ctx.Err(); e != nil {
++		return nil, nil, e
++	}
++	return result.Files, &result.ExitCode, nil
++}
++
+ func runWorkChanges(ctx context.Context, args []string, in io.Reader, out io.Writer, state string) error {
+ 	return runWorkChangesUsing(ctx, args, in, out, state, invokeChangesWork)
+ }
+diff --git a/cmd/anv/work_changes_test.go b/cmd/anv/work_changes_test.go
+index fd08fd7..202f86c 100644
+--- a/cmd/anv/work_changes_test.go
++++ b/cmd/anv/work_changes_test.go
+@@ -196,6 +196,10 @@ func TestReviewedWorkspaceCLIFlowAndRevalidation(t *testing.T) {
+ 					if !errors.Is(e, guard.ErrAgentExit) {
+ 						t.Fatal("stream status missing", e)
+ 					}
++					var terminalStatus *verifiedPTYExit
++					if name == "stream-failure" && errors.As(e, &terminalStatus) {
++						t.Fatal("finite status inherited PTY process-exit mapping")
++					}
+ 				} else if e != nil {
+ 					t.Fatal("valid owner review flow", e)
+ 				}
+diff --git a/harness/podman_discovery.py b/harness/podman_discovery.py
+index d5f3cd7..2482b76 100644
+--- a/harness/podman_discovery.py
++++ b/harness/podman_discovery.py
+@@ -878,6 +878,8 @@ os.close(procfd);os.close(pidfd)
+             assert work_test.returncode==0 and work['qualification_pass'] is True and work['unspent_seal_cleanup_only_recovery'] is (args.work_shard=='recovery') and type(work['uid']) is int and work['uid']==0 and work['image']=='sha256:'+work_image
+             assert work['shard']==args.work_shard and type(work['expected_case_count']) is int and work['expected_case_count']==(0 if args.work_shard=='recovery' else pty_count if is_pty else 4)
+             assert work['classification']==(expected_work_classification if is_pty else 'ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY')
++            if not is_pty:
++                assert work['finite_owner_cli_used'] is (args.work_shard!='recovery') and work['finite_owner_cli_sha256']==hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest()
+             if is_pty:
+                 assert work['interactive_normal_only'] is (not is_authority)
+                 assert work['postrun_authority_refusal_only'] is is_authority
+@@ -903,6 +905,17 @@ os.close(procfd);os.close(pidfd)
+                 else:
+                     assert row['manual_patch_tree_verified'] is True
+                 assert row['error'] is False and type(row['exit_code']) is int and row['exit_code']==(1 if is_authority else 7 if row['mode']=='stream-failure' else 0)
++                if not is_pty:
++                    finite=row['finite_owner_cli']
++                    assert type(finite['owner_cli_exit_code']) is int and finite['owner_cli_exit_code']==(1 if row['mode']=='stream-failure' else 0)
++                    assert type(finite['verified_guest_exit_code']) is int and finite['verified_guest_exit_code']==row['exit_code']
++                    assert all(finite[key] is True for key in ['guest_empty_stdin_eof','owner_stdin_writer_held_open','source_retained','complete_done_journal','exact_resource_sets_restored'])
++                    assert finite['patch_sha256']==row['patch_sha256']
++                    assert finite['captured_stderr_sha256']==hashlib.sha256(b'ANV_REVIEWED_FINITE_STDERR\n').hexdigest()
++                    finite_records=[json.loads(base64.b64decode(raw,validate=True)) for raw in finite['records']]
++                    assert [r['sequence'] for r in finite_records]==list(range(len(finite_records))) and finite_records[2]['kind']=='provider-work-begin'
++                    assert not any(r['kind'].startswith('exec-resize-') for r in finite_records)
++                    assert [r['kind'] for r in finite_records[-8:]]==['work-seal','container-remove-begin','container-remove-ack','container-absent','volume-remove-begin','volume-remove-ack','volume-absent','done']
+                 if is_pty:
+                     assert type(row['owner_cli_exit_code']) is int and row['owner_cli_exit_code']==row['exit_code'] and row['owner_cli_stderr_sha256']==hashlib.sha256(b'ANV: operation refused (invalid input, permissions, or incomplete feature)\n' if is_authority else b'').hexdigest()
+                 records = [json.loads(base64.b64decode(raw,validate=True)) for raw in row['records']]
+diff --git a/harness/probe/changes_linux.go b/harness/probe/changes_linux.go
+index dffe6f3..57013fa 100644
+--- a/harness/probe/changes_linux.go
++++ b/harness/probe/changes_linux.go
+@@ -5,6 +5,7 @@ package main
+ import (
+ 	"bufio"
+ 	"fmt"
++	"io"
+ 	"net"
+ 	"os"
+ 	"os/exec"
+@@ -85,6 +86,15 @@ func reviewedChangeProbe(mode string, hostPaths []string) int {
+ 	if os.WriteFile("/outside-work", []byte("synthetic"), 0600) == nil {
+ 		return 44
+ 	}
++	if strings.HasPrefix(mode, "finite-cli-") {
++		mode = strings.TrimPrefix(mode, "finite-cli-")
++		var raw [1]byte
++		if n, e := os.Stdin.Read(raw[:]); n != 0 || e != io.EOF {
++			return 69
++		}
++		fmt.Println("ANV_REVIEWED_FINITE_STDIN_EOF")
++		fmt.Fprintln(os.Stderr, "ANV_REVIEWED_FINITE_STDERR")
++	}
+ 	fmt.Println("ANV_REVIEWED_CONFINEMENT_OK")
+ 	fmt.Println("ANV_REVIEWED_MODE=" + mode)
+ 	fmt.Println("ANV_REVIEWED_ARCH=" + runtime.GOARCH)
+diff --git a/internal/guard/podman_owner.go b/internal/guard/podman_owner.go
+index b40a1e2..0d53be2 100644
+--- a/internal/guard/podman_owner.go
++++ b/internal/guard/podman_owner.go
+@@ -28,6 +28,25 @@ func (e *PodmanWorkRefusal) Unwrap() error { return e.cause }
+ // backend, VM, cancellation-cleanup or full-product qualification.
+ func CheckPodmanOwnerPlatform() error { return checkPodmanOwnerPlatform() }
+ 
++// PodmanFiniteWorkResult is returned only after verified finite completion and
++// exact normal cleanup. Captured guest output is bounded; it is not an owner
++// completion message or permission to export a patch without revalidation.
++type PodmanFiniteWorkResult struct {
++	Files          map[string][]byte
++	Stdout, Stderr []byte
++	ExitCode       int
++}
++
++// WorkPodmanChangesWithState gives the guest fixed empty stdin. It never reads
++// the owner's input, vault or unlock key. Unknown/cancelled outcomes return no
++// files, status or captured output and confer no new cleanup/recovery authority.
++func WorkPodmanChangesWithState(ctx context.Context, profile, state, image string, files map[string][]byte, candidates, argv []string) (PodmanFiniteWorkResult, error) {
++	if checkPodmanOwnerPlatform() != nil || ctx.Err() != nil || profile == "" || state == "" || !imageID.MatchString(image) || !validChangeCandidates(files, candidates) {
++		return PodmanFiniteWorkResult{}, workRefused("experimental Podman finite owner requires native rootful Linux, explicit profile/state/image and reviewed candidates")
++	}
++	return workPodmanOwnerBatch(ctx, profile, state, image, files, candidates, argv)
++}
++
+ // WorkPodmanChangesPTYWithState is an explicit experimental native owner path.
+ // It never reads a vault/unlock key or falls back to another runtime. Cancellation
+ // and unknown outcomes retain the profile/state and withhold files and status.
+diff --git a/internal/guard/podman_owner_linux.go b/internal/guard/podman_owner_linux.go
+index 3b4ecb7..e64785f 100644
+--- a/internal/guard/podman_owner_linux.go
++++ b/internal/guard/podman_owner_linux.go
+@@ -31,3 +31,17 @@ func workPodmanOwnerPTY(ctx context.Context, profile, state, image string, files
+ 	}
+ 	return WorkPTYResult{Files: r.files, GuestExitStatus: &r.code}, nil
+ }
++
++func workPodmanOwnerBatch(ctx context.Context, profile, state, image string, files map[string][]byte, candidates, argv []string) (PodmanFiniteWorkResult, error) {
++	r, e := workPodmanBatch(ctx, profile, state, image, files, candidates, argv, nil)
++	if e != nil {
++		if podmanTransaction("org.anv.run", r.transaction) {
++			e = &PodmanWorkRefusal{Transaction: r.transaction, cause: e}
++		}
++		return PodmanFiniteWorkResult{}, e
++	}
++	if ctx.Err() != nil || r.code < 0 || r.code >= 125 || r.files == nil || len(r.out) > execCaptureLimit || len(r.stderr) > execCaptureLimit {
++		return PodmanFiniteWorkResult{}, Err
++	}
++	return PodmanFiniteWorkResult{Files: r.files, Stdout: r.out, Stderr: r.stderr, ExitCode: r.code}, nil
++}
+diff --git a/internal/guard/podman_owner_other.go b/internal/guard/podman_owner_other.go
+index 2eadf9e..738acd6 100644
+--- a/internal/guard/podman_owner_other.go
++++ b/internal/guard/podman_owner_other.go
+@@ -14,3 +14,7 @@ func checkPodmanOwnerPlatform() error {
+ func workPodmanOwnerPTY(context.Context, string, string, string, map[string][]byte, []string, []string, io.Reader, io.Writer) (WorkPTYResult, error) {
+ 	return WorkPTYResult{}, Err
+ }
++
++func workPodmanOwnerBatch(context.Context, string, string, string, map[string][]byte, []string, []string) (PodmanFiniteWorkResult, error) {
++	return PodmanFiniteWorkResult{}, Err
++}
+diff --git a/internal/guard/podman_owner_test.go b/internal/guard/podman_owner_test.go
+index b3300dd..28ad3ad 100644
+--- a/internal/guard/podman_owner_test.go
++++ b/internal/guard/podman_owner_test.go
+@@ -19,6 +19,19 @@ func TestPodmanOwnerInvalidInputsHaveNoResultOrInputRead(t *testing.T) {
+ 		if !errors.Is(e, Err) || !reflect.DeepEqual(r, WorkPTYResult{}) {
+ 			t.Fatal("invalid owner input produced usable result", r, e)
+ 		}
++		finite, e := WorkPodmanChangesWithState(context.Background(), tc.profile, tc.state, tc.image, map[string][]byte{"a": {}}, []string{"a"}, []string{"/bin/true"})
++		if !errors.Is(e, Err) || !reflect.DeepEqual(finite, PodmanFiniteWorkResult{}) {
++			t.Fatal("invalid finite owner selection produced usable result", finite, e)
++		}
++	}
++}
++
++func TestPodmanFiniteOwnerPrecancelHasNoResult(t *testing.T) {
++	ctx, cancel := context.WithCancel(context.Background())
++	cancel()
++	r, e := WorkPodmanChangesWithState(ctx, "not-opened", "not-opened", "sha256:"+strings.Repeat("a", 64), map[string][]byte{"a": {}}, []string{"a"}, []string{"/bin/true"})
++	if !errors.Is(e, Err) || !reflect.DeepEqual(r, PodmanFiniteWorkResult{}) {
++		t.Fatal("cancelled finite owner returned data", r, e)
+ 	}
+ }
+ 
+diff --git a/internal/guard/podman_work_acceptance_linux_test.go b/internal/guard/podman_work_acceptance_linux_test.go
+index 3b54eb6..fbc8fb0 100644
+--- a/internal/guard/podman_work_acceptance_linux_test.go
++++ b/internal/guard/podman_work_acceptance_linux_test.go
+@@ -130,6 +130,10 @@ func TestPodmanWorkNormalNative(t *testing.T) {
+ 			observation["owner_cli_used"] = true
+ 			observation["owner_cli_sha256"] = cliDigest
+ 		}
++		if !pty {
++			observation["finite_owner_cli_used"] = expectedCases > 0
++			observation["finite_owner_cli_sha256"] = cliDigest
++		}
+ 		raw, e := json.Marshal(observation)
+ 		if e != nil || len(raw) > 2<<20 {
+ 			t.Error("finite synthetic observation bound")
+@@ -430,6 +434,14 @@ func TestPodmanWorkNormalNative(t *testing.T) {
+ 					}
+ 					patch = cliPatch
+ 				}
++				if !pty {
++					proof := checkPodmanFiniteOwnerCLI(t, ctx, finiteOwnerCLIControl{cli: cli, profile: profile, image: image, base: base, snapshot: snapshot, digest: digest, owner: owner, source: source, key: key, mode: mode, projected: projected, env: env, plan: rawPlan, patch: patch, originals: originals, originalInfo: originalInfo})
++					if !reflect.DeepEqual(resources(t), before) {
++						t.Fatal("finite CLI did not restore exact resource sets")
++					}
++					proof["exact_resource_sets_restored"] = true
++					row["finite_owner_cli"] = proof
++				}
+ 				applied, hooks := filepath.Join(base, "applied"), filepath.Join(base, "hooks")
+ 				if os.Mkdir(applied, 0700) != nil || os.Mkdir(hooks, 0700) != nil {
+ 					t.Fatal("separate apply directories")

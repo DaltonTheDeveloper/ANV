@@ -878,6 +878,8 @@ os.close(procfd);os.close(pidfd)
             assert work_test.returncode==0 and work['qualification_pass'] is True and work['unspent_seal_cleanup_only_recovery'] is (args.work_shard=='recovery') and type(work['uid']) is int and work['uid']==0 and work['image']=='sha256:'+work_image
             assert work['shard']==args.work_shard and type(work['expected_case_count']) is int and work['expected_case_count']==(0 if args.work_shard=='recovery' else pty_count if is_pty else 4)
             assert work['classification']==(expected_work_classification if is_pty else 'ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY')
+            if not is_pty:
+                assert work['finite_owner_cli_used'] is (args.work_shard!='recovery') and work['finite_owner_cli_sha256']==hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest()
             if is_pty:
                 assert work['interactive_normal_only'] is (not is_authority)
                 assert work['postrun_authority_refusal_only'] is is_authority
@@ -903,6 +905,31 @@ os.close(procfd);os.close(pidfd)
                 else:
                     assert row['manual_patch_tree_verified'] is True
                 assert row['error'] is False and type(row['exit_code']) is int and row['exit_code']==(1 if is_authority else 7 if row['mode']=='stream-failure' else 0)
+                if not is_pty:
+                    finite=row['finite_owner_cli']
+                    assert type(finite['owner_cli_exit_code']) is int and finite['owner_cli_exit_code']==(1 if row['mode']=='stream-failure' else 0)
+                    assert type(finite['verified_guest_exit_code']) is int and finite['verified_guest_exit_code']==row['exit_code']
+                    assert all(finite[key] is True for key in ['guest_empty_stdin_eof','owner_stdin_writer_held_open','source_retained','complete_done_journal','exact_resource_sets_restored'])
+                    assert finite['patch_sha256']==row['patch_sha256']
+                    assert type(finite['captured_stdout']) is str and type(finite['captured_stderr']) is str and len(finite['captured_stdout'])+len(finite['captured_stderr'])<=(1<<20)*4//3+8
+                    captured_out=base64.b64decode(finite['captured_stdout'],validate=True)
+                    captured_err=base64.b64decode(finite['captured_stderr'],validate=True)
+                    assert len(captured_out)+len(captured_err)<=1<<20
+                    assert hashlib.sha256(captured_out).hexdigest()==finite['captured_stdout_sha256'] and hashlib.sha256(captured_err).hexdigest()==finite['captured_stderr_sha256']
+                    assert captured_err==b'ANV_REVIEWED_FINITE_STDERR\n'
+                    footer=f"reviewed patch exported (agent exit status {finite['verified_guest_exit_code']}; text-100644 convention; original modes unverified)".encode()
+                    assert captured_out.endswith(footer+b'\n') and captured_out.splitlines().count(footer)==1
+                    assert captured_out.splitlines().count(b'ANV_REVIEWED_FINITE_STDIN_EOF')==1 and captured_out.splitlines().count(b'ANV_REVIEWED_DONE')==1
+                    assert all(value not in captured_out+captured_err for value in [b'synthetic-project-value',b'synthetic-host-only'])
+                    finite_records=[json.loads(base64.b64decode(raw,validate=True)) for raw in finite['records']]
+                    assert [r['sequence'] for r in finite_records]==list(range(len(finite_records))) and finite_records[2]['kind']=='provider-work-begin'
+                    finite_binding=finite_records[0]['intent']['binding']
+                    direct_binding=json.loads(base64.b64decode(row['records'][0],validate=True))['intent']['binding']
+                    assert type(finite['transaction']) is str and len(finite['transaction'])==32 and all(c in '0123456789abcdef' for c in finite['transaction']) and finite['transaction']!=row['transaction']
+                    assert finite_binding['transaction']==finite['transaction'] and direct_binding['transaction']==row['transaction']
+                    assert {k:v for k,v in finite_binding.items() if k!='transaction'}=={k:v for k,v in direct_binding.items() if k!='transaction'}
+                    assert not any(r['kind'].startswith('exec-resize-') for r in finite_records)
+                    assert [r['kind'] for r in finite_records[-8:]]==['work-seal','container-remove-begin','container-remove-ack','container-absent','volume-remove-begin','volume-remove-ack','volume-absent','done']
                 if is_pty:
                     assert type(row['owner_cli_exit_code']) is int and row['owner_cli_exit_code']==row['exit_code'] and row['owner_cli_stderr_sha256']==hashlib.sha256(b'ANV: operation refused (invalid input, permissions, or incomplete feature)\n' if is_authority else b'').hexdigest()
                 records = [json.loads(base64.b64decode(raw,validate=True)) for raw in row['records']]

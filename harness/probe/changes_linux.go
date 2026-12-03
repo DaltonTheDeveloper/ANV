@@ -5,6 +5,7 @@ package main
 import (
 	"bufio"
 	"fmt"
+	"io"
 	"net"
 	"os"
 	"os/exec"
@@ -84,6 +85,15 @@ func reviewedChangeProbe(mode string, hostPaths []string) int {
 	}
 	if os.WriteFile("/outside-work", []byte("synthetic"), 0600) == nil {
 		return 44
+	}
+	if strings.HasPrefix(mode, "finite-cli-") {
+		mode = strings.TrimPrefix(mode, "finite-cli-")
+		var raw [1]byte
+		if n, e := os.Stdin.Read(raw[:]); n != 0 || e != io.EOF {
+			return 69
+		}
+		fmt.Println("ANV_REVIEWED_FINITE_STDIN_EOF")
+		fmt.Fprintln(os.Stderr, "ANV_REVIEWED_FINITE_STDERR")
 	}
 	fmt.Println("ANV_REVIEWED_CONFINEMENT_OK")
 	fmt.Println("ANV_REVIEWED_MODE=" + mode)
