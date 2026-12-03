@@ -6,6 +6,11 @@ MIT-licensed, local-first experimental credential isolation for coding agents.
 Current work, tests, failures and review priorities are in
 [CURRENT_STATUS.md](docs/control/CURRENT_STATUS.md) and the existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 
+The keyless [native application bundle commands](docs/NATIVE_APPLICATIONS.md)
+prepare one owner-private binary for review and check its retained digest.
+Native application execution, approval and credential delivery remain unsupported;
+fresh six-native bundle acceptance is pending.
+
 Use the [synthetic backend check](docs/BACKEND_CHECKS.md) to test the selected
 reviewed workspace before supplying project inputs. The experimental Podman
 check requires its explicit protected profile and private runtime state; new

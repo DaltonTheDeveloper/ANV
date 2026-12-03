@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "classification": "TWO_ORIGINAL_NATIVE_PODMAN_CAPABILITY_RECEIPTS_ONLY",
+  "source_commit": "fd98cc89b3af1d0d51a2b7c63a4c505561e30eb0",
+  "actual_checkout": "368d7781b1273de78e47f49812330df2ef7b44cc",
+  "same_full_git_tree": "8ec136298b795c15a7c4717ee706b51dd2b891b9",
+  "artifacts": [
+    {
+      "id": 15771580394,
+      "name": "podman-finite-work-arm64-legacy",
+      "size_in_bytes": 222402,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15771580394",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15771580394/zip",
+      "expired": false,
+      "created_at": "2026-12-03T20:34:09Z",
+      "expires_at": "2027-03-03T20:17:28Z",
+      "updated_at": "2026-12-03T20:34:09Z",
+      "digest": "sha256:638ca73a556d8403d9263f298e9cbcc3ff81e4070868f47db0290ceca56b2dfc",
+      "workflow_run": {
+        "id": 47194344475,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "fd98cc89b3af1d0d51a2b7c63a4c505561e30eb0"
+      },
+      "archive": "harness/evidence/171-170-podman-finite-work-arm64-legacy.zip",
+      "platform": "linux/arm64",
+      "source_free_capability_original_35_record_receipt_verified": true,
+      "capability_cli_sha256_report_only": "5a9375d83a992c81d938e6a9df30bd11e75fa3c1b0c85b9e4f3fcb1c8a28b159",
+      "normal_work_case_count_reported": 4
+    },
+    {
+      "id": 15771256124,
+      "name": "podman-finite-work-amd64-legacy",
+      "size_in_bytes": 223195,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15771256124",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15771256124/zip",
+      "expired": false,
+      "created_at": "2026-12-03T20:40:37Z",
+      "expires_at": "2027-03-03T20:17:28Z",
+      "updated_at": "2026-12-03T20:40:37Z",
+      "digest": "sha256:e068ef2c39db9ce83bca4ee40e853a9bab531018f9a395312734284530049d26",
+      "workflow_run": {
+        "id": 47194344475,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "fd98cc89b3af1d0d51a2b7c63a4c505561e30eb0"
+      },
+      "archive": "harness/evidence/171-170-podman-finite-work-amd64-legacy.zip",
+      "platform": "linux/amd64",
+      "source_free_capability_original_35_record_receipt_verified": true,
+      "capability_cli_sha256_report_only": "7ee60c4508eac62ff8a804990bedd59cd007fb374325a94722dfc28ce0441af0",
+      "normal_work_case_count_reported": 4
+    }
+  ],
+  "reader_unchanged_from_source": true,
+  "independent_native_execution": false,
+  "candidate_or_full_source_or_assembly_archives_reread": false,
+  "causal_repair_proved": false,
+  "current171_native_application_bundle_qualified": false,
+  "full_product_completion": false
+}

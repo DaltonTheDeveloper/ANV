@@ -1,31 +1,38 @@
 # ANV current status
 
-Updated 2026-12-03, phase 170. Goal ACTIVE; full cross-platform release BLOCKED.
-Same `feat/anv-v0.1-verification`, draft [PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
-No merge or publication is authorized.
+Updated 2026-12-03, phase171. Existing `feat/anv-v0.1-verification`, draft PR #2.
 
-Start with the compact [progress page](../../PROGRESS.md) and
-[review brief](PROGRESS_AUDIT.md) for implemented features, known defects, exact
-verification limits, remaining product work and ways to accelerate execution.
-[Historical updates](PROGRESS_AUDIT_HISTORY_168.md) remain available.
+## Current 171: prepare and check an owner-private native binary bundle
 
-Latest product increment: **170, common reviewed Work owner-session budget**.
-The fixed-input Podman capability check now uses the existing thirty-minute
-reviewed Work ceiling, preserving earlier caller deadlines and cancellation.
-Per-operation/cleanup/resource/security and native fixture/job bounds remain.
-The initial source-168 AMD64 positive refused after 120.20 seconds before project
-cases; state was retained. The generic refusal does not prove its failing stage
-or cause. Fresh native acceptance is pending. Local full race/vet and both bounded independent reviews pass. [Evidence](../../harness/evidence/170-capability-session-budget.md).
+Added keyless `app-stage` and `app-check`: one selected private native executable,
+new private read-only copy/manifest, target/dependency checks and retained digest.
+Originals stay unchanged; partial/failed outputs remain for inspection. Neither
+command approves or executes code, reads an unlock key or delivers credentials.
+[Usage](../../docs/NATIVE_APPLICATIONS.md).
 
-At 19:57:56 UTC, source-168 APIs exposed 69 jobs: 3 success, 40 running,
-26 queued. This non-final observation is not a complete cohort or artifact proof;
-older run metadata can lag job metadata. [Snapshot](../../harness/evidence/169-168-ci-observation.json).
-Previous source `49f2953` finished 69 success / 2 failure across 71 jobs:
-ARM publication service-readiness prerequisite of unknown cause and the mandatory
-incomplete-product gate. [Original final snapshot](../../harness/evidence/168-167-final-jobs.json).
+Local full race passes (cmd3.115s, nativeapp4.281s; unchanged guard cached), vet0
+and all72 Python tests pass. Bounded review found and fixed Go's stubbed PE DLL
+listing and unchecked manifest attributes; exact23-source/final-prose hashes,
+original reproductions, fix replays and mutation controls are retained. A reviewed
+Windows fixture/recipe follow-up explicitly sets the copied input owner SID. Six
+native candidate jobs now require actual CLI copy/check, packaged-byte equality,
+tamper/refusal/restored positives and source retention. Fresh acceptance pending.
+[Implementation/evidence](../../harness/evidence/171-keyless-native-bundle.md).
 
-Phase 169 changed documentation only. All 80 aggregate gates remain pending.
-Common Docker/Podman desktop VM/WSL2 execution/recovery, full cancellation,
-online policies/separate limited real agents, portable trusted-app/fault coverage,
-full matrix, final packages/reproducibility and final review remain required.
-Runner/account choices stay deferred. No defensible full-product ETA is available.
+Prior productfd98cc8 CI is FINAL:70success1failure/all71jobs; only mandatory
+incomplete-product gate fails. Two original AMD64/ARM64 legacy Work ZIPs verify
+the new source-free capability's35-record receipts at exact source/full Git tree.
+Other candidate/full-source/assembly archives were not reread. No historical
+causal repair, current171 native qualification or full-backend claim follows.
+[Native capability proof](../../harness/evidence/171-170-capability-results.json).
+
+Goal ACTIVE; full cross-platform release BLOCKED/all80 aggregate gates pending.
+Native application approval/execution/credentials remain unsupported; complete
+code-loading closure and atomic Windows job containment are still prerequisites.
+Common native/desktop VM/WSL2 backend/recovery, full cancellation, explicit online
+policies/limited real agents, faults, final packages/repro and final review remain.
+Runner/account choices deferred. Same branch/draft PR #2; no merge/publication.
+
+For review, read [PROGRESS](../../PROGRESS.md), the compact
+[review brief](PROGRESS_AUDIT.md), [release gate](../../RELEASE_GATE.json) and
+[mandatory contract](../../harness/COMPLETION_CONTRACT.json).

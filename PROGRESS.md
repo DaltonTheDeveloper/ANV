@@ -14,21 +14,21 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
 | Release | MIT source, native candidate builds and component evidence | Final six-target packages/installers, reproducibility, attack matrix and final independent review |
 
-Latest product increment is **phase 170**: the source-free Podman capability
-command now shares the existing reviewed Work owner-session limit, retaining
-earlier cancellation and all operation/security checks. The separate two-minute
-limit was inconsistent with the full pipeline. Its first source-168 AMD64 positive
-refused after a 120.20-second whole test, with state retained and zero project
-cases. The exact failing stage/cause remains unknown; fresh acceptance is pending. Local full race/vet and both bounded independent reviews pass.
-[Change, verification and original failure](harness/evidence/170-capability-session-budget.md).
+Latest product increment: **171, keyless native application bundle preparation**.
+`app-stage` copies a private native executable into a new read-only owner bundle;
+`app-check` checks its retained manifest digest and current objects. Local full
+race/vet and72 Python tests pass. Bounded review found and fixed the PE dependency
+parser and manifest-attribute gaps. Six-native actual CLI acceptance is wired and
+pending. Native approval, execution and credential delivery remain unsupported.
+[Usage](docs/NATIVE_APPLICATIONS.md) · [change/review evidence](harness/evidence/171-keyless-native-bundle.md).
 
-At **19:57:56 UTC**, the source-168 CI job APIs exposed 69 jobs: 3 succeeded,
-40 running and 26 queued. This is a non-final observation, not a full cohort or
-artifact proof. Run metadata was sampled earlier than job metadata and can lag.
-[Original API snapshot](harness/evidence/169-168-ci-observation.json).
-The preceding source `49f2953` finished with 69 success / 2 failure across 71 jobs:
-one ARM publication service-readiness prerequisite of unknown cause, plus the
-mandatory incomplete-product gate. [Final snapshot](harness/evidence/168-167-final-jobs.json).
+Prior product **fd98cc8** finished **70 success / 1 failure across 71 jobs**;
+only the mandatory incomplete-product gate fails. Both original Linux AMD64/ARM64
+capability receipts pass API/ZIP/source/full-tree and strict35-record checks.
+This is original receipt inspection, not independent native execution or a
+full-backend/current171 qualification. No candidate/full-source/assembly payloads
+were reread. [Proof](harness/evidence/171-170-capability-results.json) ·
+[final job statuses](harness/evidence/171-170-jobs.json).
 
 Phase 169 repaired stale progress entry points without changing product code. Older reports are retained in
 [progress history](PROGRESS_HISTORY_168.md) and the

@@ -1,20 +1,18 @@
 # ANV review brief
 
-Updated 2026-12-03, phase 170. Same `feat/anv-v0.1-verification` and
+Updated 2026-12-03, phase 171. Same `feat/anv-v0.1-verification` and
 [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Full product BLOCKED; goal active; all 80 aggregate completion gates pending.**
 These aggregate gates each require more than the passing component tests.
 
 ## Read this before judging progress
 
-The latest product increment (170) shares the existing thirty-minute reviewed
-Work owner-session ceiling with the source-free Podman capability command.
-Earlier cancellation and per-operation/security/native-fixture/job limits remain.
-Its initial source-168 AMD64 positive refused after a 120.20-second whole test,
-with retained state and zero project cases. The separate two-minute CLI ceiling
-was inconsistent with the full Work pipeline, but the generic failure does not
-prove its exact stage/cause. Fresh native acceptance remains pending.
-[Change and original failure](../../harness/evidence/170-capability-session-budget.md).
+The latest product increment (171) adds keyless native application binary bundle
+preparation: `app-stage` / `app-check`, private read-only copies, machine/dependency
+checks, original retention and digest checks. Native application approval,
+execution, process containment and credential delivery remain unsupported.
+The six-native CLI cases are wired and fresh acceptance is pending.
+[Usage](../NATIVE_APPLICATIONS.md) · [implementation/reviews](../../harness/evidence/171-keyless-native-bundle.md).
 
 Phase 169 repaired documentation only. The previous top-level `PROGRESS.md` opened
 with a phase-132 failure, while the newer handoff described phase 168. The old
@@ -37,7 +35,8 @@ product changes. No merge, publishing, external post or force push is authorized
 | Offline reviewed coding loop on native rootful Linux Docker | [User guide](../USER_GUIDE.md), [reviewed workspace](../design/NATIVE_REVIEWED_WORKSPACE.md), `internal/guard/` | No equivalent desktop VM/WSL2 or online-agent qualification |
 | Explicit experimental native rootful Linux Podman finite and terminal workflows | [Finite guide](../FINITE_PODMAN_WORKFLOW.md), [terminal guide](../PODMAN_TERMINAL_WORKFLOW.md), [recovery limits](../PODMAN_RECOVERY.md) | Full active/unknown cancellation/recovery and common native/VM admission unfinished |
 | Offline dependency installation and saved work plans | [Dependency example](../../examples/dependencies/README.md), [work plans](../WORK_PLANS.md) | Offline local package only; no online registry/auth claim |
-| Latest selected-backend capability command | [Usage](../BACKEND_CHECKS.md), [phase-168 evidence](../../harness/evidence/168-source-free-podman-capability.md) | New Podman native acceptance pending; success cannot authorize old transaction recovery or new platforms |
+| Keyless native application bundle preparation | [Usage](../NATIVE_APPLICATIONS.md), `internal/nativeapp/`, source-bound local tests/review | Six-native acceptance pending; no native approval, execution or credentials |
+| Latest selected-backend capability command | [Usage](../BACKEND_CHECKS.md), [phase-168 evidence](../../harness/evidence/168-source-free-podman-capability.md) | Two actual sourcefd98cc8 receipts verified; current171/native/full-backend admission separate; no recovery/new-platform grant |
 
 The agent must never receive project values, original dotenv files, owner stores,
 host source/home/vault/key mounts or engine sockets. Inert refs, encrypted
@@ -47,36 +46,37 @@ must continue to refuse.
 
 ## Tests and failures — keep their scope separate
 
-* Latest local phase-168 full race/vet passes; 72 Python tests pass. Bounded
-  independent backend/security review found no unresolved defect after fixes.
-  See [original reports and controls](../../harness/evidence/168-source-free-podman-capability.md).
-* Source-168 CI job APIs at **19:57:56 UTC** exposed **69 jobs: 3 success,
-  40 running, 26 queued**. This is non-final and includes only visible jobs.
-  Earlier run metadata may lag those job observations. No current native
-  capability or whole-cohort result follows. [Raw snapshot](../../harness/evidence/169-168-ci-observation.json).
-* Previous source `49f2953` finished **69 success / 2 failure across 71 jobs**.
-  Six native/core and assembly, Docker reviewed/PTY and all Podman Work/PTY job
-  statuses pass. Two Linux native receipt/checksum archives were inspected;
-  candidate binaries, full source and assembly archives were not reread.
-* That source's ARM publication-phase job failed service readiness before its
-  intended fault matrix. The cause is unknown; its original failure is retained
-  in [phase 168](../../harness/evidence/168-source-free-podman-capability.md).
-  The other failure is the mandatory incomplete full-product gate. Neither
-  failing job should be waived or attributed to a guessed historical cause.
-
-Review in 168 corrected status-write cancellation, receipt association/type
-holes, source-fingerprint/CI registration omissions and a capture-test oracle.
-Phase 167 corrected reproduced interrupted pidfd polling, with a bounded
-same-owned-fd retry only for EINTR without event data. Its synthetic stress run
-demonstrates a mechanism, not the cause of every prior daemon failure.
+* Phase171 full local race passes: cmd3.115s/nativeapp4.281s, unchanged guard
+  cached. Vet exits0 and72 Python controls pass. Cross-built image parser fixtures
+  are not native Windows/macOS execution.
+* Early bundle review reproduced a real gap: Go1.27.4's PE imported-library
+  function is a stub, so the proposed DLL allowlist was ineffective. Explicit
+  bounded import parsing plus valid allowed/unreviewed DLL controls fixes it.
+  Executable and manifest attribute checks also now both refuse changes.
+* Final23-source bounded implementation review and a separate two-document
+  addendum find no remaining defect. Original acceptance reproductions, corrected
+  refusal replays and two mutations are retained. The early broader native-app
+  design review is not certification of a native secret launcher.
+* Prior sourcefd98cc8 CI is FINAL:70success/1failure across71jobs. All component
+  job statuses pass; only the mandatory incomplete-product gate fails.
+  [Snapshot](../../harness/evidence/171-170-jobs.json).
+* Both original Linux AMD64/ARM64 legacy Work ZIPs pass API digest/size, closed
+  bounded inventory/EOF, exact source/full-tree and35-record capability checks.
+  Four normal project cases per architecture are reported. These are original
+  receipts, not independent native execution. Other candidate/full-source/
+  assembly payloads were not reread. [Proof](../../harness/evidence/171-170-capability-results.json).
+* The earlier source168 AMD64 capability failure remains retained. A separate
+  two-minute ceiling enclosed the full Work pipeline;170 shared the existing
+  thirty-minute Work budget. Passing refreshed receipts do not prove the exact
+  stage/cause of that historical generic refusal.
 
 Earlier owner-reported usage-policy notices have no available diagnostic in the
-recorded evidence. Their cause is unknown. There is no documented policy rejection
-to explain the current CI queue or the remaining product work.
+recorded evidence. Their cause remains unknown. Current release incompleteness
+comes from unfinished product requirements; no policy cause is invented.
 
 ## Remaining work in priority order
 
-1. Inspect fresh phase-170 capability acceptance and other failed prerequisites.
+1. Inspect fresh phase171 six-native bundle acceptance and any failed prerequisites.
    Preserve original source-bound reports; fix demonstrated defects, retain
    unknown outcomes and reproduce the intended positive/negative case.
 2. Deliver a complete common Docker/Podman owner workflow through native and
@@ -87,7 +87,8 @@ to explain the current CI queue or the remaining product work.
    enforcement and separate limited agent authentication; run real Codex,
    Claude and generic agents with synthetic project secrets and positive/negative
    leak controls. A local package install or mock agent cannot satisfy this.
-4. Finish portable trusted-application injection and native migration/filesystem
+4. Complete separate native-app approval/execution with code-loading closure and
+   atomic Windows job containment; finish native migration/filesystem
    faults, full required platform/backend/agent attack matrix, six final native
    binaries/installers/packages, reproducibility and final independent review.
 

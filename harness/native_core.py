@@ -81,6 +81,15 @@ def main():
     for test in ['TestPodmanCapabilityFixedPublicInputsAndResult', 'TestPodmanCapabilityPreflightRejectsBeforeWork',
                  'TestPodmanCapabilityCommandExactDispatchAndOutcome', 'TestPodmanCapabilityClosedOwnerGrammar']:
         assert '--- PASS: '+test+' (' in native_tests, 'source-free capability control did not execute: '+test
+    for test in ['TestNativeApplicationBundleCopiesActualBinaryAndRetainsOriginal',
+                 'TestNativeApplicationBundleRefusesUnsafeObjects',
+                 'TestNativeApplicationBundleRevalidatesOriginalObjects',
+                 'TestNativeApplicationImageMachineAndFormatRefusals',
+                 'TestNativeApplicationPEImportsAreClosedAndBounded',
+                 'TestNativeApplicationMachOSystemCodeClosure',
+                 'TestNativeApplicationAttributeRefusalRetainsSource',
+                 'TestOwnerApplicationBundleCLI', 'TestOwnerApplicationBundleClosedAuthorityAndOutput']:
+        assert '--- PASS: '+test+' (' in native_tests, 'keyless application bundle control did not execute: '+test
     for test in ['TestJournalPrivateCanonicalLifecycle', 'TestJournalRequiresDistinctExplicitInitialization',
                  'TestJournalRefusesCorruptOrNoncanonicalRecords', 'TestJournalNativeProcessDeathReleasesLease',
                  'TestRuntimeStateCLIInitializationAndScope']:
@@ -202,12 +211,59 @@ def main():
         assert int.from_bytes(machine_bytes[4:8], 'little') == {'amd64': 0x01000007, 'arm64': 0x0100000c}[expected_arch]
     with tempfile.TemporaryDirectory(prefix='anv-native-synthetic-') as temporary:
         root = pathlib.Path(temporary)
+        command([binary, 'version'])
+        # Keyless preparation precedes any project vault/key/authority setup.
+        app_inputs = root / 'app-inputs'
+        command([binary, 'vault-init', app_inputs])
+        app_source = app_inputs / ('input' + suffix)
+        app_source.write_bytes(machine_bytes)
+        app_source.chmod(0o700)
+        if system == 'windows':
+            protect = root / 'protect-app-fixture.ps1'
+            protect.write_text('''param([Parameter(Mandatory=$true)][string]$Target)
+$ErrorActionPreference = 'Stop'
+$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+& (Join-Path ([Environment]::SystemDirectory) 'icacls.exe') $Target '/inheritance:r' '/grant:r' "*$($sid):F" '*S-1-5-18:F' '*S-1-5-32-544:F' | Out-Null
+if ($LASTEXITCODE -ne 0) { throw 'Private synthetic application input failed' }
+& (Join-Path ([Environment]::SystemDirectory) 'icacls.exe') $Target '/setowner' "*$sid" | Out-Null
+if ($LASTEXITCODE -ne 0) { throw 'Private synthetic application owner failed' }
+''', encoding='utf-8')
+            command(['powershell.exe', '-NoProfile', '-NonInteractive', '-File', protect, '-Target', app_source])
+        app_bundle = root / 'app-bundle'
+        staged = command([binary, 'app-stage', app_source, app_bundle])
+        manifest_bytes = (app_bundle / 'manifest.json').read_bytes()
+        app_digest = hashlib.sha256(manifest_bytes).hexdigest()
+        assert staged == ('owner-private application bundle staged: sha256='+app_digest+'; execution and credential delivery unsupported\n').encode()
+        manifest = json.loads(manifest_bytes)
+        assert set(manifest) == {'domain','version','os','architecture','profile','entry','size','sha256'}
+        assert manifest == {'domain':'ANV-NATIVE-APPLICATION-BUNDLE-1','version':1,'os':system,
+                            'architecture':expected_arch,'profile':'native-binary-1',
+                            'entry':'application'+suffix,'size':len(machine_bytes),
+                            'sha256':hashlib.sha256(machine_bytes).hexdigest()}
+        app_entry = app_bundle / manifest['entry']
+        assert {p.name for p in app_bundle.iterdir()} == {'manifest.json',manifest['entry']}
+        assert app_entry.read_bytes() == app_source.read_bytes() == machine_bytes
+        check_message = b'owner-private application bundle matches reviewed digest; execution and credential delivery unsupported\n'
+        assert command([binary, 'app-check', app_bundle, app_digest]) == check_message
+        command([binary, 'app-stage', app_source, app_bundle], expected=1)
+        command([binary, 'app-check', app_bundle, '0'*64], expected=1)
+        app_entry.chmod(0o700)
+        changed_image = bytearray(machine_bytes)
+        changed_image[128] ^= 1
+        app_entry.write_bytes(changed_image)
+        app_entry.chmod(0o500)
+        command([binary, 'app-check', app_bundle, app_digest], expected=1)
+        app_entry.chmod(0o700)
+        app_entry.write_bytes(machine_bytes)
+        app_entry.chmod(0o500)
+        assert command([binary, 'app-check', app_bundle, app_digest]) == check_message
+        assert app_source.read_bytes() == machine_bytes
+        print('Native keyless application bundle copy/check/retention/tamper controls executed=true; no execution or credentials')
         owner = root / 'owner'
         source = root / 'input.env'
         original = b'API_KEY=synthetic-native-only\nOTHER=synthetic-other\n'
         source.write_bytes(original)
         key = os.urandom(32)
-        command([binary, 'version'])
         runtime_state = root / 'runtime-state'
         command([binary, 'runtime-init', runtime_state])
         assert (runtime_state / '.anv-runtime-state').read_bytes() == b'ANV-RUNTIME-STATE-1'
@@ -477,6 +533,7 @@ def main():
               'reviewed_workspace_cli_and_metadata_controls_verified': True,
               'owner_work_plan_native_cli_verified': True,
               'owner_work_plan_preflight_native_cli_verified': True,
+              'owner_native_application_bundle_cli_verified': True,
               'commands': records}
     (output / 'native-core.json').write_text(json.dumps(result, indent=2))
     print(f'Native {args.target} CLI/core smoke PASS; full completion gates remain pending')

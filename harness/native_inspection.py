@@ -32,7 +32,8 @@ FLAGS = ['two_clean_native_builds_identical','install_uninstall_and_tamper_refus
          'multi_original_migration_lifecycle_and_union_projection_verified',
          'workspace_journal_native_storage_lease_and_cli_verified',
          'manual_reviewed_changes_native_cli_verified','reviewed_workspace_cli_and_metadata_controls_verified',
-         'owner_work_plan_native_cli_verified', 'owner_work_plan_preflight_native_cli_verified']
+         'owner_work_plan_native_cli_verified', 'owner_work_plan_preflight_native_cli_verified',
+         'owner_native_application_bundle_cli_verified']
 
 
 def require(condition, reason):

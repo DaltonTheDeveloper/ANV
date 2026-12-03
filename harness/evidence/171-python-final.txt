@@ -1,0 +1,12 @@
+.............ANV dependency evidence unpublishable; workflow failed
+ANV dependency evidence unpublishable; workflow failed
+ANV dependency evidence unpublishable; workflow failed
+ANV dependency evidence unpublishable; workflow failed
+.............../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/zipfile/__init__.py:1625: UserWarning: Duplicate name: 'candidate.bin'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+......................................ANV acceptance evidence unpublishable: failure report storage did not complete; workflow failed
+......
+----------------------------------------------------------------------
+Ran 72 tests in 10.476s
+
+OK

@@ -131,6 +131,8 @@ Commands:
   keygen NEW_PRIVATE_KEY_FILE
   vault-init NEW_PRIVATE_DIRECTORY
   runtime-init NEW_PRIVATE_RUNTIME_STATE
+  app-stage PRIVATE_NATIVE_BINARY NEW_PRIVATE_BUNDLE (copy only; no execution or credentials)
+  app-check PRIVATE_BUNDLE EXPECTED_BUNDLE_DIGEST     (check only; no execution or credentials)
   backend-recover PRIVATE_RUNTIME_STATE TRANSACTION (offline workspace cleanup)
   podman-service-init NEW_PRIVATE_PROFILE     (explicit rootful Linux operator)
   podman-service PRIVATE_PROFILE              (foreground controlled service only)
@@ -376,6 +378,9 @@ Use synthetic data until release gates and independent review are satisfied.
 		}
 		_, e = fmt.Fprintln(out, "trusted run completed")
 		return e
+	}
+	if len(args) > 0 && (args[0] == "app-stage" || args[0] == "app-check") {
+		return runNativeApplicationBundle(ctx, args, out)
 	}
 	if len(args) > 0 && isWorkChanges(args[0]) {
 		return runWorkChanges(ctx, args, in, out, state)
