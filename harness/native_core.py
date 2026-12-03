@@ -87,9 +87,12 @@ def main():
                  'TestNativeApplicationImageMachineAndFormatRefusals',
                  'TestNativeApplicationPEImportsAreClosedAndBounded',
                  'TestNativeApplicationMachOSystemCodeClosure',
+                 'TestNativeApplicationStageClosedDiagnostics',
                  'TestNativeApplicationAttributeRefusalRetainsSource',
                  'TestOwnerApplicationBundleCLI', 'TestOwnerApplicationBundleClosedAuthorityAndOutput']:
         assert '--- PASS: '+test+' (' in native_tests, 'keyless application bundle control did not execute: '+test
+    if system == 'windows':
+        assert '--- PASS: TestWindowsNativeApplicationFilePrimitives (' in native_tests, 'actual Windows file primitive control did not execute'
     for test in ['TestJournalPrivateCanonicalLifecycle', 'TestJournalRequiresDistinctExplicitInitialization',
                  'TestJournalRefusesCorruptOrNoncanonicalRecords', 'TestJournalNativeProcessDeathReleasesLease',
                  'TestRuntimeStateCLIInitializationAndScope']:

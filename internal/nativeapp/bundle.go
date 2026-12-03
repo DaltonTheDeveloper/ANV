@@ -8,6 +8,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -63,6 +64,15 @@ func readBinary(f *os.File) ([]byte, error) {
 // already be owner-private. No original is modified or removed on any result.
 // A failed destination is retained for inspection, never recursively deleted.
 func Stage(source, destination string) (result Manifest, err error) {
+	// Closed labels only: never include a path, image bytes, native/provider
+	// error text or a lower error's authority classification in public output.
+	stage := "source admission"
+	defer func() {
+		if err != nil {
+			result = Manifest{}
+			err = fmt.Errorf("%w: %s", Err, stage)
+		}
+	}()
 	var empty Manifest
 	source, e := filepath.Abs(source)
 	if e != nil {
@@ -78,6 +88,7 @@ func Stage(source, destination string) (result Manifest, err error) {
 	}
 	defer func() {
 		if sourceRoot.Close() != nil {
+			stage = "source directory closure"
 			result = Manifest{}
 			err = Err
 		}
@@ -91,14 +102,25 @@ func Stage(source, destination string) (result Manifest, err error) {
 	}
 	defer func() {
 		if f.Close() != nil {
+			stage = "source file closure"
 			result = Manifest{}
 			err = Err
 		}
 	}()
+	stage = "source snapshot"
 	data, e := readBinary(f)
-	if e != nil || binaryTarget(data, runtime.GOOS, runtime.GOARCH) != nil || applicationAttributes(f) != nil {
+	if e != nil {
 		return empty, Err
 	}
+	stage = "source image policy"
+	if binaryTarget(data, runtime.GOOS, runtime.GOARCH) != nil {
+		return empty, Err
+	}
+	stage = "source attributes"
+	if applicationAttributes(f) != nil {
+		return empty, Err
+	}
+	stage = "destination admission"
 	dest, e := securefs.NewPath(destination)
 	if e != nil {
 		return empty, Err
@@ -112,6 +134,7 @@ func Stage(source, destination string) (result Manifest, err error) {
 	}
 	defer func() {
 		if r.Close() != nil {
+			stage = "destination directory closure"
 			result = Manifest{}
 			err = Err
 		}
@@ -129,6 +152,10 @@ func Stage(source, destination string) (result Manifest, err error) {
 		data []byte
 		mode os.FileMode
 	}{{manifest.Entry, data, 0500}, {"manifest.json", encoded, 0400}} {
+		stage = "executable copy/open"
+		if item.name == "manifest.json" {
+			stage = "manifest copy/open"
+		}
 		out, e := securefs.OpenRootFile(r, item.name, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
 		if e != nil {
 			return empty, Err
@@ -142,14 +169,32 @@ func Stage(source, destination string) (result Manifest, err error) {
 		modeSyncErr := out.Sync()
 		closeErr := out.Close()
 		if writeErr != nil || syncErr != nil || modeErr != nil || modeSyncErr != nil || closeErr != nil {
+			suffix := "write"
+			switch {
+			case writeErr != nil:
+			case syncErr != nil:
+				suffix = "data sync"
+			case modeErr != nil:
+				suffix = "read-only mode"
+			case modeSyncErr != nil:
+				suffix = "mode sync"
+			case closeErr != nil:
+				suffix = "close"
+			}
+			stage = "executable copy/" + suffix
+			if item.name == "manifest.json" {
+				stage = "manifest copy/" + suffix
+			}
 			return empty, Err
 		}
 	}
+	stage = "destination directory sync"
 	if securefs.SyncDirectory(r) != nil {
 		return empty, Err
 	}
 	// The source snapshot and both copied objects must still agree before a
 	// complete bundle can be returned to an owner for review.
+	stage = "source revalidation"
 	again, e := readBinary(f)
 	if e != nil || !bytes.Equal(data, again) || applicationAttributes(f) != nil {
 		return empty, Err
@@ -164,6 +209,7 @@ func Stage(source, destination string) (result Manifest, err error) {
 	if e1 != nil || e2 != nil || closed != nil || want != named || !securefs.PrivateRoot(sourceRoot) {
 		return empty, Err
 	}
+	stage = "copied bundle verification"
 	bundle, e := Open(dest)
 	if e != nil {
 		return empty, Err
@@ -173,6 +219,7 @@ func Stage(source, destination string) (result Manifest, err error) {
 		return empty, Err
 	}
 	if bundle.Close() != nil {
+		stage = "copied bundle closure"
 		return empty, Err
 	}
 	return manifest, nil

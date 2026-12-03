@@ -1,0 +1,7 @@
+# Phase172 Windows primitive fixture follow-up
+
+Read-only inspection of the fixture-only delta. The original Low note is closed in this exact snapshot: error reporting uses only closed stage strings, failed/native-errno booleans and uint32 extracted through errors.As(syscall.Errno), never error text or paths. Initial source stat, fixed payload size and private metadata are now mandatory. Publication checks exact write length, root privacy and checked deferred root closure; reopened-file privacy/read-only/attributes/closure are mandatory. Source-default-stream,0500 and0400 remain separate subtests, preserving observations even if one fails.
+
+The other three candidate files are byte-for-byte unchanged. The earlier production diagnostic-only projection and fixed-label/error-class/zero-result conclusions remain applicable. No additional concrete finding was established. All privacy, attribute, read-only, original-retention and native-positive requirements remain; no skip, retry, operation or deadline change was added.
+
+Original review and initial fixture hashes remain preserved; the accompanying refreshed four-source manifest identifies this operative follow-up. No further tests, native/provider calls, artifact/history replay or application execution were performed. Cross-compilation is not native proof; original Windows failures remain failed with unknown cause until actual native primitive observations arrive. This diagnostic checkpoint grants no runtime/credential authority or product qualification.

@@ -14,13 +14,17 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
 | Release | MIT source, native candidate builds and component evidence | Final six-target packages/installers, reproducibility, attack matrix and final independent review |
 
-Latest product increment: **171, keyless native application bundle preparation**.
-`app-stage` copies a private native executable into a new read-only owner bundle;
-`app-check` checks its retained manifest digest and current objects. Local full
-race/vet and72 Python tests pass. Bounded review found and fixed the PE dependency
-parser and manifest-attribute gaps. Six-native actual CLI acceptance is wired and
-pending. Native approval, execution and credential delivery remain unsupported.
-[Usage](docs/NATIVE_APPLICATIONS.md) · [change/review evidence](harness/evidence/171-keyless-native-bundle.md).
+Latest increment **172** adds closed diagnostics and mandatory Windows primitive
+positives to identify the new bundle refusal. Source65fd6ce passes four native
+Linux/macOS jobs; both Windows jobs fail Stage positives before packaged CLI
+checks, and assembly is skipped. The cause remains unknown. Original logs and
+source/tree binding are retained; no failed test is waived.
+[Current evidence](harness/evidence/172-windows-bundle-diagnostics.md).
+
+The keyless `app-stage` / `app-check` implementation remains experimental;
+Windows acceptance is incomplete. Native application approval, execution and
+credential delivery remain unsupported. Local diagnostic race/vet and72 Python
+checks pass, but actual refreshed native observations are pending.
 
 Prior product **fd98cc8** finished **70 success / 1 failure across 71 jobs**;
 only the mandatory incomplete-product gate fails. Both original Linux AMD64/ARM64

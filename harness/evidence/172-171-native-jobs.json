@@ -1,0 +1,49 @@
+{
+  "source_commit": "65fd6ce9f34c7a9fcb88fec07e069ccb6d65c5bf",
+  "observed_at": "2026-12-03 22:17:39 UTC",
+  "scope": "Native workflow job statuses only; payloads not replayed",
+  "jobs": [
+    {
+      "id": 144620215280,
+      "name": "native-linux-amd64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144620215712,
+      "name": "native-darwin-arm64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144620215740,
+      "name": "native-windows-arm64",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144620215787,
+      "name": "native-darwin-amd64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144620215809,
+      "name": "native-windows-amd64",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144620216009,
+      "name": "native-linux-arm64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144623627230,
+      "name": "assemble-native-candidate",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ]
+}

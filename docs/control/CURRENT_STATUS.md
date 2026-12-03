@@ -1,38 +1,26 @@
 # ANV current status
 
-Updated 2026-12-03, phase171. Existing `feat/anv-v0.1-verification`, draft PR #2.
+Updated2026-12-03, phase172.
 
-## Current 171: prepare and check an owner-private native binary bundle
+## Current 172: identify the Windows bundle refusal without relaxing checks
 
-Added keyless `app-stage` and `app-check`: one selected private native executable,
-new private read-only copy/manifest, target/dependency checks and retained digest.
-Originals stay unchanged; partial/failed outputs remain for inspection. Neither
-command approves or executes code, reads an unlock key or delivers credentials.
-[Usage](../../docs/NATIVE_APPLICATIONS.md).
+Source65fd6ce native jobs are final: LinuxAMD64/ARM64 and macOSAMD64/ARM64 pass;
+WindowsAMD64/ARM64 fail new Stage positive tests, before packaged CLI controls.
+Assembly is skipped. Original decoded job logs/Go stdout and exact source/tree
+are retained. The failing primitive/cause remains unknown.
 
-Local full race passes (cmd3.115s, nativeapp4.281s; unchanged guard cached), vet0
-and all72 Python tests pass. Bounded review found and fixed Go's stubbed PE DLL
-listing and unchecked manifest attributes; exact23-source/final-prose hashes,
-original reproductions, fix replays and mutation controls are retained. A reviewed
-Windows fixture/recipe follow-up explicitly sets the copied input owner SID. Six
-native candidate jobs now require actual CLI copy/check, packaged-byte equality,
-tamper/refusal/restored positives and source retention. Fresh acceptance pending.
-[Implementation/evidence](../../harness/evidence/171-keyless-native-bundle.md).
+Added closed source/copy/sync/mode/close stage labels, with original predicates,
+operations and close order preserved. New Windows positives separately require
+same-handle default-stream/stat/private facts and both0500/0400 publication/reopen
+checks. Output is fixed facts/booleans/native errno only. Review found and fixed
+an unrequired-fact/raw-error/root-close fixture issue; no unresolved finding.
+Local full race/vet and72 Python tests pass; Windows test cross-compilation is
+not native execution. Fresh actual Windows observations are pending.
+[Evidence](../../harness/evidence/172-windows-bundle-diagnostics.md).
 
-Prior productfd98cc8 CI is FINAL:70success1failure/all71jobs; only mandatory
-incomplete-product gate fails. Two original AMD64/ARM64 legacy Work ZIPs verify
-the new source-free capability's35-record receipts at exact source/full Git tree.
-Other candidate/full-source/assembly archives were not reread. No historical
-causal repair, current171 native qualification or full-backend claim follows.
-[Native capability proof](../../harness/evidence/171-170-capability-results.json).
+Full cross-platform release BLOCKED/all80 pending; goal ACTIVE. Native application
+approval/execution/credentials remain unsupported. Same branch/draft PR #2; no
+merge/publication or runner/account decision. Do not treat passing Linux/macOS
+jobs as completion or speculate that the Windows failure is an owner/policy issue.
 
-Goal ACTIVE; full cross-platform release BLOCKED/all80 aggregate gates pending.
-Native application approval/execution/credentials remain unsupported; complete
-code-loading closure and atomic Windows job containment are still prerequisites.
-Common native/desktop VM/WSL2 backend/recovery, full cancellation, explicit online
-policies/limited real agents, faults, final packages/repro and final review remain.
-Runner/account choices deferred. Same branch/draft PR #2; no merge/publication.
-
-For review, read [PROGRESS](../../PROGRESS.md), the compact
-[review brief](PROGRESS_AUDIT.md), [release gate](../../RELEASE_GATE.json) and
-[mandatory contract](../../harness/COMPLETION_CONTRACT.json).
+Read [review priorities](PROGRESS_AUDIT.md), [handoff](../../HANDOFF.md) and [completion contract](../../harness/COMPLETION_CONTRACT.json).

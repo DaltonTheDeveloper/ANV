@@ -1,11 +1,18 @@
 # ANV review brief
 
-Updated 2026-12-03, phase 171. Same `feat/anv-v0.1-verification` and
+Updated 2026-12-03, phase 172. Same `feat/anv-v0.1-verification` and
 [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Full product BLOCKED; goal active; all 80 aggregate completion gates pending.**
 These aggregate gates each require more than the passing component tests.
 
 ## Read this before judging progress
+
+Current172 diagnoses source65fd6ce's actual WindowsAMD64/ARM64 bundle-positive
+refusals. LinuxAMD64/ARM64 and macOSAMD64/ARM64 job statuses pass; assembly is
+skipped because Windows fails. The cause is unknown. Original logs/source are
+retained; closed diagnostic labels and mandatory Windows API/publication
+positives are added without changing admission or cleanup. Fresh native output
+is required. [Evidence](../../harness/evidence/172-windows-bundle-diagnostics.md).
 
 The latest product increment (171) adds keyless native application binary bundle
 preparation: `app-stage` / `app-check`, private read-only copies, machine/dependency
