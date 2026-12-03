@@ -1,0 +1,34 @@
+{
+  "baseline": "73e78014bd59d5c1a6040a33c0d2599820a6340a",
+  "before_source_sha256": {
+    "internal/guard/podman_provider.go": "d0066416b6c9ead3d0a1c17134b171f1eeab55c4f154a98fad78b626000171d5",
+    "internal/guard/podman_operations.go": "23d201043064a2389cf4012204196c666f3c476f3cf81f5c8cd98156a19465cd"
+  },
+  "reviewed_source_sha256": {
+    "internal/guard/podman_provider.go": "9fb477c9c3838181e1685324340215597a0410aa4123ef0151218d41f6de66e3",
+    "internal/guard/podman_operations.go": "15c5a73578a81815fb4530d86ef104025f51842ea1a76f0d8071cf27bf74825f"
+  },
+  "unchanged_function_sha256": {
+    "current": "448a40579cfd3c18f629aecf77407a6066797d769e7b6bb7ab9bcb62b98dfd08",
+    "native": "85e95b8b4c7cf7aa6f29c84299355df4b9b4ccc5a64d3d85beb5f263ecd36415",
+    "fail": "f1e6060f36bbffda06ce54753a0c893fc8cff1641a9e3a8eb1de4ca86979e87c"
+  },
+  "transition_selected_calls": [
+    "g.current(",
+    "g.publish(",
+    "g.w.transitionPrepared(",
+    "g.w.api.holdKernel(",
+    "g.w.captureRetirement(",
+    "g.native(",
+    "v2RetirementCopy(",
+    "g.j.appendNativeStart(",
+    "g.native(",
+    "g.native(",
+    "g.native(",
+    "g.w.transitionPrepared(",
+    "g.native(",
+    "g.native("
+  ],
+  "experiments_or_tests_executed": false,
+  "report_sha256": "99744a2425b8d9143be574f534b3fe630658b9bdf6518b0d2796f3f358142457"
+}

@@ -7,7 +7,20 @@ Read harness/COMPLETION_CONTRACT.json and docs/COMPLETION.md. Earlier subset
 readiness below is historical; it does not complete or narrow the new goal.
 No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
-## New Podman acceptance failed; fixture correction pending
+## Latest141 checkpoint
+
+At01a413b all22 ordinary jobs pass; new finite Podman Work has4/6 passing shards,
+11 project positives and2 actual fresh-process recovery positives. AMD64 signed
+failed initial start/custody; ARM64 legacy failed the existing lifecycle prelude.
+Both causes remain unknown, with exact profiles retained. Whole-component and
+public Podman admission remain unqualified. [141 evidence and limits](../../harness/evidence/141-native-results-and-diagnostics.md)
+preserve all six ZIPs, verified digests, case times and independent diagnosis.
+
+The new source adds closed diagnostic labels only; reviewed predicates/order/
+deadlines/cleanup/error classes stay intact. Hosted diagnostic results are pending.
+Full release remains BLOCKED/all80 pending; interactive139 is preserved locally.
+
+## Earlier140 checkpoint (historical)
 
 Both8173621 new Podman jobs hit the shared900s suite context after11 complete
 project cases across the two architectures. Remaining cases and fresh-process

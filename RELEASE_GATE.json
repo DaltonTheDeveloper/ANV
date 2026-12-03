@@ -292,16 +292,16 @@
   "development_candidate_verified_source": "e04b1c837f7cacc8edaa615bdd4ce9a99fcd70ef",
   "development_candidate_artifact_evidence": "harness/evidence/137-artifact-proof.json",
   "current_candidate_refresh_required": true,
-  "current_candidate_pending_reason": "Phase138 changes Podman Work/journal/native closure/acceptance source. e04b/137 remains historical verified evidence; new source requires native builds, applicable backend/workflow regressions and exact artifact proof. Public admission/PTY/active-cancellation/full product remain unfinished.",
-  "current_operative_increment": "harness/evidence/138-implementation.md",
-  "current_operative_increment_review": "harness/evidence/138-security-review.md",
+  "current_candidate_pending_reason": "141 changes closed provider/exchange diagnostics without predicate/deadline/authority relaxation. Source01a all22ordinary jobs pass; finiteWork4/6shards incomplete. Source817 exact11artifactproof138 remains historical; current source needs applicable hosted/artifact refresh. Full product unfinished.",
+  "current_operative_increment": "harness/evidence/141-native-results-and-diagnostics.md",
+  "current_operative_increment_review": "harness/evidence/141-security-review.md",
   "podman_integrated_work_plan": "docs/design/PODMAN_WORK_INTEGRATION.md",
   "podman_integrated_work_backend_review": "harness/evidence/137-backend-integration-review.md",
   "podman_integrated_work_security_review": "harness/evidence/137-security-integration-early.md",
   "podman_integrated_work_implemented": false,
   "podman_finite_normal_work_implemented": true,
   "podman_finite_normal_work_native_acceptance": false,
-  "podman_finite_normal_work_evidence": "harness/evidence/140-native-work-sharding.md",
+  "podman_finite_normal_work_evidence": "harness/evidence/141-native-results-and-diagnostics.md",
   "podman_public_work_admitted": false,
   "podman_finite_work_first_native_failure": "harness/evidence/140-initial-native-failure.json",
   "podman_finite_work_native_shards_required": [
@@ -311,5 +311,6 @@
     "arm64:legacy",
     "arm64:signed",
     "arm64:recovery"
-  ]
+  ],
+  "podman_finite_work_latest_native_results": "harness/evidence/141-native-results.json"
 }

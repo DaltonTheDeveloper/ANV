@@ -1,0 +1,16 @@
+Go1.27.4 full race, all packages:
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	1.384s
+?   	github.com/DaltonTheDeveloper/ANV/harness/backendprobe	[no test files]
+?   	github.com/DaltonTheDeveloper/ANV/harness/probe	[no test files]
+ok  	github.com/DaltonTheDeveloper/ANV/internal/approval	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/dotenv	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	52.704s
+ok  	github.com/DaltonTheDeveloper/ANV/internal/securefs	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/stage	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/vault	(cached)
+
+Focused existing protocol/lifecycle/Work/live-boundary race:
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	7.683s
+
+go vet ./...: exit0 (empty log).
+completion.py: exit0,80pending. Native privileged fixtures skip locally and do not grant hosted qualification.

@@ -1,648 +1,83 @@
-# Cross-platform product continuation
-
-The owner expanded the mandatory goal beyond the completed Linux/offline milestone.
-RELEASE_GATE.json is now BLOCKED for the full Windows/macOS/Linux amd64+arm64 and
-WSL2, Docker/Podman, real online Codex/Claude and generic-agent product contract.
-Read harness/COMPLETION_CONTRACT.json and docs/COMPLETION.md. Earlier subset
-readiness below is historical; it does not complete or narrow the new goal.
-No merge/publication is authorized. Branch and PR #2 remain unchanged.
-
-## New Podman acceptance failed; fixture correction pending
-
-Both8173621 new Podman jobs hit the shared900s suite context after11 complete
-project cases across the two architectures. Remaining cases and fresh-process
-recovery remain unqualified; failed profiles/unknown receipts are retained.
-Original ZIPs, exact times, digest checks and limitations are preserved in
-[140](harness/evidence/140-native-work-sharding.md). The revised fixture uses legacy/signed/recovery shards on each
-architecture with all existing action/process/job limits and product bytes
-unchanged. All six jobs must pass; results are pending. Interactive139 work is
-preserved locally while this failure is resolved. Full release remains BLOCKED.
-
-## Earlier component checkpoint before new Work failure (historical)
-
-At source8173621 all22 ordinary CI jobs pass, including six native core/build
-pairs/assembly, both backend jobs, both existing PTY/reviewed Docker workflows,
-unit/source/Docker checks and four publication shards. The refreshed11-artifact
-proof passes exact source/build relationships,16 legacy PTY cases,42 reviewed
-cases and16 separate patch replays. This is implementation-author replay with
-unchanged independently reviewed verifier rules, not fresh independent replay.
-The two new finite Podman Work jobs are still running; no new Work qualification
-or full-product gate is granted. Private interactive terminal integration is now
-under implementation in the uncommitted tree; it is not part of source8173621.
-
-## Current Podman implementation checkpoint
-
-Phase138 implements a private finite source/edit/test/reviewed-patch collection
-flow with product-owned teardown and unspent-seal cleanup-only recovery. Local
-full race checks pass; review findings on retirement/ancestry revalidation and
-diagnostics are fixed. Actual native AMD64/ARM64 acceptance is pending in the new
-workflow. Read [138 implementation, findings and reproduction](harness/evidence/138-implementation.md).
-
-Public Podman admission, interactive PTY and active-cancellation cleanup remain
-unfinished. All80 aggregate full-product cells remain pending; release BLOCKED,
-goal ACTIVE. New source requires fresh affected native/artifact proof; e04b1c8/137
-below remains historical verified evidence. No reliable full-product ETA exists.
-No merge/publication. Keep this branch and draft PR2.
-
-## Latest verified coding workflow milestone
-
-Sourcee04b1c8 passes all22 ordinary CI jobs, including both normal Podman jobs,
-six native core/build jobs and assembly, both42-case reviewed-workspace and
-16-case legacy PTY jobs, ordinary Docker/unit/source checks and four publication
-shards. The refreshed11-artifact proof pins exact source/build pairs/manual CLI
-and canonical Linux workload bytes, with16 safe patch-tree replays. The verifier
-rules are unchanged from independent135 review; this new data replay is by the
-implementation agent, without claiming a fresh independent replay. Read [137](harness/evidence/137-current-workflow-and-integration.md).
-
-The full-product gate still fails all80 pending aggregate requirements. Earlier
-94db Podman and9f/8a ARM pre-tool failures remain unexplained and preserved;
-passing this run is not a causal repair or long-term reliability proof. The closed
-diagnostics stay in place. This is a native Linux Docker component milestone.
-
-Early backend/security reviews now define the integrated Podman Work path:
-reuse owner/Stage/transport/custody; add cancellable stream/PTY and product-owned
-teardown/cleanup-only recovery under a finite joined-action seal. Unknown actions
-stay unresolved/no retry; active cancellation cannot be counted as cleanup until
-qualified. The plan is not implementation or public admission. Podman Work and
-required VM/WSL2/native/online/trusted-injection/package/final-review work remain
-unfinished. Goal ACTIVE/full release BLOCKED. No merge/publication.
-
-## Historical first hosted result (superseded above)
-
-At `55a24c5`, all six native core/build jobs and assembly, both legacy Linux
-Docker PTY jobs, Docker isolation, Linux/macOS unit/scan, contract and both
-backend jobs pass. These are job receipts; a fresh downloaded candidate-byte
-proof has not been assembled. All four publication shards now also pass; their
-earlier running snapshot is preserved. The full-product gate correctly fails.
-
-Both new native reviewed-workspace jobs pass actual root UID65534 present/empty/
-absence/type and owned-handle/pidfd/closed-stdio primitive groups, then fail the
-synthetic capability check with a generic guard refusal. Both reports are false,
-with zero project cases. Exact refusal branch is still unknown; no whole-workflow
-or failure-time cleanup qualification follows. Original ZIP digests/source and
-prelude links are checked and preserved in [127](harness/evidence/127-first-hosted.md).
-
-The next change adds49 fixed diagnostic labels to formerly bare native errors.
-Independent diff review confirms every condition, command, deadline, policy,
-success path and cleanup operation is unchanged. Focused race tests pass. Fresh
-hosted diagnostic results remain pending; no guard is weakened to make CI pass.
-
-## Phase126 implementation context (historical)
-
-The complete reviewed sandbox text workflow is implemented experimentally:
-`work-changes`, `work-changes-pty` and both signed `project-` forms, plus a
-synthetic `backend-check-changes`. Original supervisor-held tmpfs custody and
-bounded native candidate reads distinguish absence from sockets/IO errors;
-freeze/identity/close/cleanup and owner-plan checks withhold unsafe patches.
-No project key, agent host mount/socket, proxy, online policy or host patch apply
-was added. This first path requires an explicitly root-run native Linux
-AMD64/ARM64 operator and protected default rootful Docker. Other required
-platform/backend paths remain unfinished and refuse.
-
-Local Go1.27.4 race/vet/build passes, including20 closed CLI authority/status
-cases;23 Python proof/archive/contract tests pass. Read-only early and final
-review126 preserves original findings and corrected controls. Five harness groups
-include actual complete pipe/PTY transcripts and failed publication write/sync/
-close tests. UID1000 local execution cannot qualify root Docker/UID65534 positives.
-The new two-architecture hosted workflow is runnable, with21 real synthetic cases,
-canonical candidate builds, actual Go create/edit/delete/tests, separate Git apply,
-root primitive controls, paired FD exposure controls, live writer freeze/resume,
-original retention and exact resource/terminal restoration. **Latest actual results are summarized above; combined two-architecture
-qualification remains incomplete.** Read [126](harness/evidence/126-implementation.md).
-
-Historical332e401 manual six-native and16 candidate-byte PTY results remain
-[123](harness/evidence/123-native-manual-and-pty.md). Current common Work/CLI/stage changes require fresh six-native,
-legacy Docker/PTY and new-root-flow qualification; historical verified flags are
-not carried forward. The three prior Podman attempts remain failed, with exact
-causes unresolved in123. No unknown allocation is retried or adopted.
-
-Goal ACTIVE; full release BLOCKED/all80 mandatory cells pending. Common Podman
-Work/recovery, native/VM/WSL2 equivalence, portable trusted injection, explicit
-dependencies/network, separately limited real Codex/Claude/generic agents,
-packages and final attack/review gates remain required. Runner/account choices
-are deferred until needed. Keep this branch and draft PR #2; no merge, publication,
-external post or force push is authorized. There is no reliable full-product
-completion date yet; the next checkpoint is actual native acceptance.
-
-### Last verified component (historical)
-
-At verified source `8d9f6d7`, the explicit `work-pty` and signed
-`project-work-pty` Linux Docker workflow passes all eight actual cases on both
-native AMD64 and ARM64. Legacy/signed edit-test-patch, input/resize/interrupt,
-actual signed runtime-state use, external cancellation, client error, EOF,
-link/oversize refusal, exact termios restoration and exact resource cleanup pass.
-Two live allocation-event controls bracket pipe refusal before allocation.
-Guest exit status stays unverified; the observed detach clients return nonzero
-and correctly withhold patches. Portable successful detach export is unqualified.
-Read evidence 117 and the usage guide before making broader claims.
-
-Six native core/build suites and assembly, Linux/macOS unit/scan checks, contract,
-full Docker isolation, both normal backend jobs and all four publication shards
-pass at the same source. The current publication run executes 32 scoped cases
-under unchanged bounds; historical eacea81's64-case proof remains distinct.
-Evidence 118 verifies15 ZIP digests, exact Git source archives, six native build
-pairs, assembly/report bytes, complete case data and offline replay. Two local
-empty-cache Linux AMD64 builds match CI. Other targets have native build pairs,
-without a new all-target independent cross-host claim. The 167 operative files
-remain identical to the source. Artifacts are development candidates, never a release.
-
-The PTY fixture used a development build recipe; its recorded binary hashes
-are distinct from packaged candidate hashes. Candidate-byte PTY acceptance remains
-pending. The unexercised client status 0-detach harness condition must require exact
-exec-start before final pause before death, not just any preflight pause. No
-successful detach-export qualification is claimed. Preserve original failed
-attempts115. Bounded product review 113–114/116 and evidence review 117 retain
-exact scope; review findings are not erased by corrected reruns.
-
-Next implement the complete reviewed create/edit/delete workflow described in
-`docs/design/REVIEWED_TEXT_CHANGES.md`, after early review 119. Root implements;
-independent agents review only. Use the native candidate build recipe in its
-real workflow and tighten detach event ordering and export-negative diagnostics.
-The proposed change-plan/export flow is not implemented or admitted yet.
-Early backend review119 finds Docker can silently omit sockets from a valid TAR;
-archive absence cannot prove deletion or candidate type. Require a separately
-reviewed exact-CID read-only path-stat/ancestor/error contract before admission.
-Continue portable plan/patch work while qualifying that prerequisite. Empty files, all-authorized deletion, parent aliases and bounded
-scratch/archive behavior require explicit tests. A normalized 100644 patch header
-is a format convention, not original-mode verification or enforcement.
-
-The goal remains ACTIVE, release BLOCKED and all 80 full-product cells pending.
-Full Podman Work/recovery and barriers, native/VM/WSL2 backends, portable trusted
-injection, dependencies/network/limited real agents, packages and final attack/
-review acceptance remain mandatory. Runner/account choices are deferred until
-needed; continue independent work. Keep this branch and draft PR #2; no merge,
-publication, external post or force push is authorized.
-
-At verified component source `eacea81`, the scoped local publication matrix
-passes on actual rootful Linux AMD64 and ARM64 twice. Each architecture executes
-all eight exec/pause/unpause publication events with both a synthetic storage
-error after real directory sync and operation-child cancellation: 16 cases per
-architecture in each CI event, 64 cases across the eight push/PR shards. Cases take 21.19–46.09
-seconds under unchanged 180-second fixture/210-second process limits. The existing
-backend workflow stays at 15 minutes; only the new aggregate matrix has 60 minutes.
-
-These cases verify permanent failed-producer refusal, original capability
-closure, healthy outer-context probes, withheld result/export, no subsequent
-traced producer IO, original same-connection exec receipts, full nonempty finite
-stdout/stderr with genuine EOF and attempted/returned write accounting. A
-separate fixture administrator tears down only from original known receipts and
-verified never-started/terminal execution. The failed producer's execBlocked
-flag is never cleared. This does not qualify a daemon-action barrier or recovery.
-
-All six actual native core/build targets and both assemblies pass twice, including
-the three new portable observer groups. Four normal native backend bundles,
-Docker isolation, source/contract checks and pinned Linux/macOS vulnerability
-checks pass twice. The two full-product checks fail for 80 unfinished requirements.
-Twenty downloaded ZIP digests, internal checksums, exact Git archives, six native
-clean-build pairs and cross-run binary equality verify in 112. All six binaries also
-match the earlier b60adf6 runtime bytes; production Go is unchanged by this phase.
-Artifacts are historical development candidates pinned to eacea81. Its prior
-checkpoint preserved159 selected operative files. The new PTY increment above
-changes production source and requires fresh native/real-backend qualification. No official packages or release are published.
-
-Early plan 107 and bounded implementation 108 reviews preserve exact sources and
-fixed command/canonical/type/header findings. Initial 11bbd4b passed all phase
-shards but stopped all exec shards at a cosmetic reason-phrase reader mismatch:
-Libpod emits 101 UPGRADED, while the new reader required Switching Protocols.
-Evidence 109 preserves 48 executed/44 accepted/16 unrun and exact retained-profile
-failure checkpoints, plus runnable offline refusal replay. Review 110 confirms
-the fix changes only that cosmetic check. The corrected native 64-case run is fresh;
-posthoc reading did not substitute for unrun cases. Read 111-hosted-runs.json,
-111-native-publication-summary.md and 112-verification.md.
-
-The goal remains ACTIVE and release BLOCKED; all 80 full-product cells stay
-pending. Next qualify remaining actual custody/context/crash/lost-reply/late-action
-failures and native quiescence/action barriers before exact provider cleanup,
-recovery and common Work. Never DELETE on API Absent or retry a prior unknown
-DELETE from Present alone; read 080 and docs/design/PODMAN_PROVIDER_PROTOCOL.md.
-Public Podman Work, project/auth intake and online admission remain disabled.
-Native/VM/WSL2 backends, portable trusted-app injection, PTY/full reviewed text,
-dependencies/network, limited real Codex/Claude/generic agents, packages and final
-review remain mandatory. The owner deferred runner/account decisions until needed;
-continue independent work without requesting credentials. Keep this branch and
-draft PR #2; no merge, publication or force push is authorized.
-
-## Earlier component checkpoints (historical)
-
-At verified source `5a7e45e`, internal exact API Present/Absent/Unknown snapshots
-pass six native core suites twice, including all five new protocol/state groups
-and the pinned3355-case old/new created-admission comparison. Actual rootful Linux
-amd64+arm64 service fixtures pass twice: all18 aggregate checks, all17 API evidence
-phases and prior14 terminal commands. Created/running/paused/exited inspect bytes,
-fixed GET/header/status traces, strict absence and mixed/wrong-label refusals are
-verified. Docker/source regressions, both native assemblies and12 downloaded ZIPs,
-six clean-build/cross-run binary pairs and local Linux bytes pass verification092.
-Review089/090 records the fixed empty-trace evidence gap and exact bounded scope.
-API values remain snapshots: no native generation/custody, provider order, action
-barrier, recovery or public Podman Work/cleanup authority is added. Next implement
-per-mutation durable gates and qualify barriers before common workflow admission.
-All80 full-product cells remain pending; goal ACTIVE, release BLOCKED. See
-`docs/design/PODMAN_API_OBSERVATIONS.md` and `harness/evidence/092-verification.md`.
-
-Earlier at verified source `35e5c90`, the distinct native-start locator metadata record
-passes all six native core suites twice, including all seven new groups and all
-eight own-process death boundaries on each target. The new event binds the original
-locator and Parent to the already acknowledged CID and independent intent. Legacy
-records preserve exact bytes and permanently lack native proof. Golden baseline
-bytes, old-reader rejection, copies, canonical/state/size bounds, publication and
-native identity faults, failed-return/poison limits and reserved teardown pass.
-
-Actual rootful Linux amd64+arm64 fixtures pass twice. They store the unchanged
-original live locator and Parent, close/reopen private storage, refuse recovered
-Work/native ACK, and use the loaded locator for subsequent retirement observations.
-All 15 aggregate checks and 14 terminal commands pass. Their prefix is explicitly
-retrospective/synthetic and provider_order_qualified=false: this is captured-locator
-storage proof, not journaled provider order, a barrier or recovery admission.
-
-Early review085 and bounded implementation review086 preserve exact hashes and
-the corrected getter-poisoning consistency gap. Docker/source regressions and
-six-native assembly pass twice. Results087 preserve four actual backend bundles;
-088 verifies 12 ZIP digests, manifests, exact Git archives, six native build pairs,
-cross-run/local Linux bytes and offline replay. These are development candidates.
-Next: typed exact Present/Absent/Unknown observations, per-mutation durable gates
-and independently qualified action barriers before recovery/common Work. Full
-VM/WSL2/portable trusted-app/PTY/full text/dependencies/network/limited real online
-agents/packages and every other full-product requirement remain mandatory. The
-full objective is ACTIVE, release BLOCKED, and all 80 complete-scope cells pending.
-
-At verified source `153258c`, the internal read-only native retirement component
-passes actual rootful Linux amd64+arm64 fixtures twice. A locator captured from the
-original strict live session binds init PID/birth, full CID, cgroup2 root/mount ID
-and each ancestry/leaf identity to the same service/boot/profile/image/transaction.
-Live populated tasks refuse a retirement claim; 7 structurally valid changed native/
-binding expectations refuse. After existing error-free acknowledged teardown and
-controller data-handle closure, the original init/domain retire. A separately
-labelled synthetic native tree proves direct-empty/descendant-populated refusal,
-whole-domain empty and exact-leaf-absent snapshots, replaced leaf and missing/
-replaced ancestor refusals, and checked exact synthetic-tree cleanup. All 14 aggregate
-checks, 14 terminal commands and prior custody/kernel/source-free cleanup pass.
-
-Bounded static core and isolated test/harness reviews in081 preserve exact hashes,
-the corrected cleanup-reporting gap and image-binding fix. All six native core
-suites/build pairs and both assemblies pass; Linux/macOS race/vet/build/pinned
-source scans and both Docker regressions pass. Evidence083 preserves actual native
-results/job logs;084 verifies12 ZIPs, exact Git archives, six native build pairs,
-cross-run/local Linux bytes and runnable offline replay. These are development
-candidates. The component grants no durable locator/start-ACK publication, action
-barrier, provider recovery or public Podman Work/source/auth admission. Full native
-VM/WSL2/PTY/network/online/packages and all 80 complete-scope gates remain pending;
-the full objective is ACTIVE and release BLOCKED. Read docs/design/NATIVE_RETIREMENT.md and080
-before joining snapshots to any authority-bearing caller.
-
-First native retirement attempt4d22ca9 failed closed on both Linux architectures
-and both push/PR runs before native capture. Lifecycle stores the bare image digest,
-whereas the strict V2 binding requires `sha256:`. The caller now converts that format
-at both brackets; the validator is unchanged and the harness requires actual image
-equality. Evidence082 preserves the4failed ZIP digests/test outputs and the generic
-message's diagnostic limit. Fresh153258c native proof is separate in083; the original4d22ca9 attempts remain failed.
-
-Early provider recovery review080 is now recorded with35 exact source hashes.
-Cached4.9.3 code can remove a DB entry despite cleanup errors and uses lazy volume
-unmount; missing-container DELETE can fall back to external storage removal.
-These are next-phase contracts, not runtime findings about implemented recovery:
-never DELETE on Absent, do not retry a prior unknown DELETE from Present alone,
-and require a validated durable native process/cgroup quiescence locator beyond
-parent custody. No provider integration starts before these gates are concrete.
-Read docs/design/PODMAN_V2_PROVIDER_GATES.md and080 before editing that phase.
-
-At verified source `d7cf280`, V2 private metadata storage/model/binding passes
-all six native core suites twice. Canonical self-ID/hash-chain records, common
-V1/V2 reservation, unknown/candidate barriers, cleanup-only reopening, publication
-faults, process-death leases, native root/marker/lease/record replacement and
-capacity/teardown budgets pass. Actual rootful native Linux amd64+arm64 fixtures
-also pass twice: a distinct metadata transaction creates only an intent, verifies
-live service/boot binding and eight refusal/mode facts, and emits no resource-start
-record or provider request. The existing12 aggregate checks/14command/kernel/
-custody/unmount/source-free cleanup regressions remain separate.
-
-Both Docker regressions, Linux/macOS race/vet/build/pinned source scans and native
-assembly pass twice. Evidence078 preserves actual results;079 verifies12ZIP
-digests, internal checksums, exact Git sources, six native build pairs, cross-run
-binaries and additional local Linux clean builds with an offline replay.
-Independent bounded review075 covers exact metadata-source hashes and explicitly
-separates Linux isolated proof from native acceptance. These are development
-candidates, not full-product packages or release completion.
-
-First6fa7850 Windows intent-constructor failures andbe812b5 root-fixture failures
-remain failed in077. Actual native probes confirm competing empty-lease reads hit
-ERROR_LOCK_VIOLATION; private size/identity metadata validation preserves the lock
-without that read. Windows live-root rename is blocked with unchanged custody,
-then the same owner can rename after handles close; all targets execute genuine
-copied-root ID refusal. Original generic errors retain their diagnostic limits.
-No product predicate or native gate was dropped to obtain passing results.
-
-Storage records remain claims, not provider receipts or deletion authority.
-Journaled mutations, known-CID recovery/quiescence and public common Work/source/
-auth intake are unimplemented. API absence and lazy unmount do not by themselves
-prove process/mount quiescence. Before integration, define a validated durable
-native locator/evidence contract or keep ambiguous outcomes unresolved; never
-send DELETE merely to ensure an already-absent CID is absent. First-custody,
-VM/WSL2/PTY/network/real-agent/full-package and every other mandatory gate remain
-required. Full objective stays ACTIVE; all80 full-product cells remain pending.
-
-At verified source `221bcde`, retained native custody passes actual controlled
-rootful Linux amd64+arm64 Podman tests twice. Each finite exec/export holds its
-original process/live-tmpfs/parent handles through fresh gates; a failed gate
-permanently closes the session. The fixture additionally holds one original
-session across14commands and frozen export. It then releases live handles before
-exact teardown, verifies parent identity survives actual unmount while the live
-tmpfs identity retires, and refuses changed metadata, a restored failed session,
-an unmounted directory as live tmpfs, and the removed parent. All11checks and
-five same-process kernel snapshots pass. Bounded independent review070 found no
-remaining confirmed defect; an observed-descriptor-reuse test was strengthened
-and independently reverified.
-
-Both Docker regressions, all six uncached native core/build/assembly runs and
-Linux/macOS race/vet/build/pinned source scans pass twice. Evidence072 preserves
-actual results;073 verifies12ZIP digests/internal checksums/exact Git source,
-six native build pairs/cross-run binaries and additional local Linux clean builds.
-These are development candidates. Production custody remains per operation;
-common Work must retain one original session across its entire workflow. Parent
-capture before the first strict live proof, persistent V2 records/recovery and
-public Podman project/Work/Trusted/auth intake remain unsupported. Native VM/WSL2
-and every other mandatory full-product gate remain required.
-
-At verified source `ce230b8`, internal finite command execution and frozen
-selected-file archive transport pass actual controlled rootful Podman4.9.3 tests
-twice on native Linux amd64 and arm64. All14 commands have bound terminal results,
-including empty/text/binary input, environment/cwd checks, exit1/124, refused
-125/126/127 and a missing binary. Real before/after tests, a shell subprocess,
-frozen selected content, parent/leaf-link and hardlink refusals, manual applicable
-patch/original/snapshot retention and exact cleanup pass. Five kernel snapshots
-retain the same PID/birth/cgroup and all eight checks. Evidence067 preserves four
-actual backend bundles and source-pinned hosted results.
-
-Independent physical archive review064 found three issues, all fixed and
-independently reverified. Bounded implementation review065 found no confirmed
-defect at its exact hashes; local race/parser/cancellation/metadata controls are
-separate from actual backend proof. The shared strict TAR/PAX framing also passes
-both real Docker legacy/migrated workspace and V1 trusted/recovery regressions.
-Linux/macOS race/vet/build/pinned source scans and all six uncached native
-core/install/migration/journal/protocol jobs plus assembly pass twice. Twelve
-ZIP digests, internal checksums, exact Git source, six clean native build pairs,
-cross-run binaries and additional local Linux clean builds verify; runnable
-offline replay068 passes. These remain development candidates.
-
-This finite captured non-PTY capability remains internal: no public Podman
-Work/Trusted/recovery selector, project/auth intake, arbitrary borrowed input or
-V2 journal is admitted. Ctrl-P input refuses under the pinned detach protocol;
-unknown outcomes block replacement commands/export. O_PATH metadata binds the
-frozen selected file while content arrives through the authenticated archive.
-Common Work must next retain native process/volume custody through intake/export
-and use a separate durable V2 journal with exact known-CID deletion reconciliation.
-Unknown late creates cannot be settled by404; live tmpfs identity cannot substitute
-for durable unmounted-volume custody. Native VM/WSL2, portable trusted-app
-injection, PTY/full text/dependencies/network/separate limited real agents,
-complete migration faults, packages and final full review remain mandatory.
-
-Early V2/common Work review069 records the next implementation prerequisites:
-a retained closeable process/volume session, native parent custody across mount
-cycles, canonical durable started/candidate/ACK ordering and poison behavior,
-and typed Present/Absent/Unknown recovery. Existing lifecycle remove cannot
-reconcile a committed DELETE with a lost reply; recovery needs its own exact
-known-CID path. These are design requirements, with no V2 implementation or
-runtime admission claim. See docs/design/PODMAN_V2_JOURNAL.md.
-
-Full objective ACTIVE and release BLOCKED. All 80 mandatory cells remain
-incomplete until their complete native/backend/online requirements pass.
-
-At verified source `b28f95a`, the internal source-free Libpod lifecycle passes
-actual native rootful Linux amd64+arm64 tests twice. It creates only a fixed
-sleeping container and bounded labelled tmpfs, validates full pre-start policy,
-refuses existing resources/changed ownership expectations, performs authenticated
-start/freeze/unfreeze and removes the exact container then volume with verified
-absence. Five kernel snapshots retain one PID/birth/cgroup and pass all eight
-checks. Both complete managed/unmanaged/service-lifecycle fixtures pass in061.
-
-Bounded independent review057/059 verifies typed routes/statuses/receipts,
-explicit narrow deletion, strict image/profile variants and unresolved-create
-barriers. Candidate receipts grant no action authority. Local wire cancellation
-and an observed delayed-commit control pass. These are source-free primitives;
-there is no public Podman Work/Trusted/recovery selector, project/auth intake,
-exec/archive stream, PTY or persistent V2 journal yet. Docker remains the usable
-offline coding workspace and secret-bearing trusted execution backend.
-
-First626native attempts passed creation/ownership and five kernel snapshots but
-failed removal and retained their fixtures. Actual stopping/StopTimeout10 exposed
-a mismatch with the shorter client header deadline; the precise HTTP error was
-not retained. Reviewed timeout=0 preserves exact-CID force removal with dependent,
-implicit-volume and ignore-missing behavior disabled. New-source runs pass; the
-earlier failed ZIPs/observations remain failed in060.
-
-At verified application source `2d69d6d`, internal host-kernel capability measurement
-passes actual rootful Linux amd64+arm64 controls twice. Four running/frozen
-snapshots each pass eight checks while retaining the same PID/birth/cgroup;
-actual permissive container, changed observer namespace and tmpfs mode0755
-controls refuse. Exact fixture cleanup and service lifecycle pass. Evidence055
-preserves raw observations, failed development attempts and their fixes.
-
-Earlier attempts refused incorrect assumptions about the engine-created volume
-parent and redundant primary group, then exposed fixture cleanup tracking after
-an intentionally removed control. Those attempts remain failed. The current
-strict schema and exact-CID absence check pass; no runtime security bypass was
-added. This known development history does not explain the earlier undiagnosed
-owner-reported policy notices.
-
-The collector binds authenticated API state to native proc/cgroup filesystems,
-pidfd/birth, private namespaces, status/resources/freezer and an exact named
-tmpfs inode/mount. Handles remain live through final API checks. Independent
-review053 verifies C15/C16 lifetime/mount fixes and narrow native-schema/fixture
-corrections; early review052 remains separate. This is an internal capability
-component, with no public process-probe command. Work/Trusted/recovery still
-select Docker; full Podman workspace admission and its journal remain unfinished.
-Running reads are sequential snapshots, not continuous/atomic attestation.
-
-At source b3b022a, read-only podman-service-check passes actual native Linux
-amd64+arm64 request-bound API checks twice. Each request uses the same authenticated
-Unix socket checked with SO_PEERCRED, pinned service executable/argv/PID/birth,
-socket inode, active attempt, lease and exact provision/configuration. Only bounded
-version/info reads are exposed; there is no proxy, TCP, redirect or mutating API.
-It accepts no project/auth/image/key data. Bounded independent review049 found no
-confirmed defect within this scope; early review047 remains separate. Evidence050
-records that earlier source and negative-test limits;055–056 record current
-regressions and artifacts. The internal kernel check now passes its native fixture;
-strict pre-start policy, mutating operations and journal integration are still
-required before source intake. The API does not implement the
-runtimeClient; Work, Trusted and recovery still select Docker.
-
-At earlier verified application source `b28f95a`, controlled rootful Linux Podman4.9.3 service
-provisioning passes actual amd64 and arm64 readiness, effective isolation and
-lifecycle tests. The two owner commands create and supervise a private pinned
-profile, reject existing endpoints and changed configuration, exclude concurrent
-supervisors, and retain a durable restart block after unknown termination.
-They accept no project/auth inputs. The underlying API has full trusted
-administrator authority and must never be exposed to an agent. Production
-Work/Trusted still select Docker; Podman workspace admission is unfinished.
-See docs/design/PODMAN_SERVICE.md and evidence042–056.
-
-Both managed and separate unmanaged synthetic Podman fixtures pass positive
-write/network controls, actual UID/caps/NNP/seccomp/private namespaces, resource
-bounds, bounded named tmpfs, freezer, subprocess and frozen read-only export,
-strict metadata and exact cleanup. Lifecycle tests pass unchanged preexisting
-file/link/dead-socket refusal, tamper/hooks/active-lease refusal, normal child
-reaping and actual supervisor SIGKILL with retained-marker restart refusal.
-Observed cooperative direct-child termination is not a guarantee for all children,
-descendants or failures. Rootless, desktop VMs and WSL2 remain unverified.
-
-The initial hosted service attempts correctly refused a world-writable installed
-public seccomp policy and parent namespaces. The CI-only explicit administrator
-fixture verifies its protected package manifest and hardens only those fixed
-root-owned public prerequisites. Product checks were preserved; product code
-never invokes sudo or repairs dependencies. Readiness also exposed socket defaults
-and package-query HOME writes: fresh private-enclosed sockets now restrict0600,
-engine temporary/RPM state uses distinct private roles, and HOME has one pinned
-macro. Review found and fixed the exact directory-read predicate. Evidence045
-records failed attempts, exact causes and actual passing runs; these are separate
-from earlier undiagnosed owner-reported usage-policy notices.
-
-Bounded independent implementation review044 verified fixes for C11 Medium
-unknown-child restart authority, C12 Low aliased profile input, C13 Low managed
-policy provenance and C14 Medium HOME directory-read semantics. Its isolated
-tests/static review and source manifest are separate from actual privileged CI.
-Final full-product independent/native/backend/online review remains mandatory.
-
-Optional private Docker workspace state/recovery remains usable: runtime-init,
---runtime-state and backend-recover target exact owned transactions, refuse active
-leases/changed identity and retain records. Defaults are nonpersistent; Docker V1
-secret-bearing trusted execution retains its existing protocol. Unknown creates,
-missing volume identity or corrupt state stay unresolved. Paused recovery may
-briefly resume existing isolated processes during removal; it creates no new
-session or patch. Read docs/design/RECOVERY.md.
-
-Both current hosted Docker runs pass original guard/trusted-run, expiry/signals,
-legacy and migrated edit/test/manual-patch/original-retention, active lease,
-actual CLI SIGKILL orphan, paused/idempotent recovery and exact resource cleanup.
-The local rootless Docker freezer is still unavailable; there is no bypass.
-Evidence037/040/045 is historical journal proof;061 records current regressions.
-
-Two independent current native runs pass all six Windows/macOS/Linux amd64+arm64
-core, dotenv/V1–V3, migration/archive lifecycle, signed projection, key defenses,
-installers and journal/lease tests with -count=1 and required executed markers.
-Packaged runtime-init controls and two empty-cache builds per target pass.
-Linux/macOS race/vet/build/source vulnerability scans and assembly also pass.
-Service parser/CLI/readiness models run natively on all six; actual privileged
-service provisioning and host-kernel measurement are tested only on native Linux.
-
-At b28f95a, ten downloaded ZIP digests match GitHub metadata: six native reports/build pairs,
-two independently assembled candidates and two backend observation bundles.
-Internal checksums and exact-Git source archives verify; both clean native builds
-per target match candidate bytes, all six binaries match across independent runs,
-and local Linux bytes match CI. Full reports are in native-core-b28f95a/ and
-evidence062. The GitHub connector resolved the prior ZIP redirect blocker.
-These are development candidates; full-product packages and final artifacts
-remain pending. The full completion job is intentionally red with all80 pending.
-
-Signed project-stage/project-work excludes known originals/current-key exact
-copies and private-vault overlap without publishing fingerprints or keys.
-Legacy explicit selection lacks that migration policy. Owner source review is
-required; encoded/embedded/old/unrelated credentials are not automatically found.
-Earlier owner-reported policy notices have no available diagnostic; do not invent
-a cause. Old access/reviewer blockers are resolved.
-
-Early exec/archive review063 records concrete input/upgrade/exit/archive contracts
-and synthetic probes. Borrowed input must not change descriptor flags or replay
-regular-file prefixes. Actual pinned-service upgrade/detach behavior and complete
-frozen archive framing/parent paths must be verified before integration. No new
-streaming support is claimed; the current no-host-mount/no-project-secret boundary
-remains. Review063 also separates existing archive-helper framing limits from
-future requirements, without demonstrating an owner-secret or host escape.
-
-Next: common Work admission with retained process/volume custody and
-a separate V2 Podman journal/exact recovery, with real edit/test/patch and attack
-acceptance, then native VM/WSL2 acceptance; portable trusted-application injection;
-PTY/full reviewed text changes/dependencies/explicit network and separately limited
-real Codex/Claude/generic auth. Full migration fault/rebind/multiple-original cases,
-Homebrew/WinGet/Linux packages, final artifacts and full independent review remain
-mandatory. Owner defers runner/account choices until needed. Keep branch and PR2;
-no merge, tag, release, external post or publication is authorized.
-
-## Historical milestone report
-
-# ANV continuation handoff
-
-**The offline coding workspace now passes real hosted Linux acceptance.**
-Keep branch `feat/anv-v0.1-verification` and draft
-[PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2). No merge, tag, release,
-package or external announcement is authorized. Main remains the older baseline.
-
-## What changed in this continuation
-
-Pulled the latest branch before editing (`bbc7d06`). Read the completed independent
-review and preserved its signal-cleanup and vault-directory-sync fixes. The old
-reviewer-assignment blocker is cleared; do not recreate it.
-
-`anv work SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...]` now copies
-only reviewed selected files into disposable private memory, streams input/output
-to an offline coding program, and captures validated edits as a manual-review
-patch. The originals and snapshot remain unchanged. An ordinary failing test can
-still save a valid patch; cancellation and unsafe output save none.
-
-The root filesystem stays read-only, UID/GID is 65534, capabilities are dropped,
-network is none, and project environment is not inherited. Only a new random,
-labelled, bounded Docker-managed tmpfs volume is writable. There is no host
-repository/home/.git/secret/socket mount or vault/key input. All processes are
-frozen before export. Secret-bearing trusted execution still accepts no mounts
-and requires a separately reviewed immutable image and exact signed plan.
-
-## Proof and artifacts
-
-- Application/test/artifact source: `44f6f90d4fcf62ec2cc899444c432011e1394550`.
-  Later evidence/documentation commits do not change those sources.
-- [Hosted run 46721407961](https://github.com/DaltonTheDeveloper/ANV/actions/runs/46721407961)
-  passed Linux/macOS race/vet/build/source scans, original real Linux regressions,
-  the new workspace edit/test/patch loop, shell/Go demo and candidate builds.
-- The selected test fails before editing and passes after editing; the exported
-  patch applies with the system patch tool. Symlink/oversize output and actual
-  CLI SIGTERM leave no patch. Container and memory-volume cleanup pass.
-- Two clean local four-target builds match. All four downloaded CI binaries
-  match local binaries; ZIP/service and internal checksums verify. All four
-  binary vulnerability scans and native Linux amd64 candidate core smoke pass.
-- [Workspace acceptance](harness/evidence/016-workspace-acceptance.md),
-  [artifact provenance](harness/evidence/017-workspace-candidate.json),
-  [final report](docs/control/FINAL_REPORT.md), [gate](RELEASE_GATE.json).
-
-The baseline independent automated review remains complete in evidence 013–014.
-It covers its recorded source through `281986e`, not this new workspace code.
-Workspace checks are implementation-author validation, not a new independent
-review or human audit. READY_EXPERIMENTAL means bounded synthetic evaluation,
-not production certification or publication authorization.
-
-## What went wrong, and what resolved it
-
-Earlier history included delayed visible commits, a GitHub push-access failure,
-malformed tool calls and two owner-reported policy notices. The original
-[handoff at f454219](https://github.com/DaltonTheDeveloper/ANV/blob/f4542198e886093b43ce01d9cf1a335d07621648/HANDOFF.md)
-preserves that account. No diagnostic explaining those policy notices is available;
-do not invent a cause. Access and the independent-review blocker were resolved
-before this continuation.
-
-Two concrete workspace problems were diagnosed here:
-
-1. Local rootless Docker lacks cgroup freezing. ANV refuses before source intake.
-   Hosted Linux supplies the supported path; no local freeze bypass was added.
-2. The first hosted workspace run reached real tests but could not export from
-   container-private tmpfs through Docker's archive API. That run failed. A
-   Docker-managed local-driver tmpfs volume permits frozen reads while preserving
-   the read-only root, memory-only scratch and no-host-bind rules. Actual filesystem
-   type/size, metadata, labels and cleanup are checked; the revised run passed.
-
-## Use it and continue
-
-Read [examples/workspace/README.md](examples/workspace/README.md) for the reviewed
-tool-image recipe and `scripts/demo-workspace.sh IMAGE_ID` for the synthetic
-shell/edit/test example. `docs/USER_GUIDE.md` describes selecting files, running a
-tool, reviewing/applying the patch outside the agent, restaging and repeating.
-
-The wider goal remains incomplete. Future product work includes verified named
-agent integrations, an explicitly designed online policy, macOS sandboxing,
-added/deleted/binary file operations, richer terminal interaction and key
-recovery/rotation. None is implemented by this increment. A coding tool and all
-dependencies must already exist in the reviewed image; this demonstration uses
-real shell/Go programs, not a live language model. Fixed budgets may not fit large
-local models. Source selection is owner review, not secret discovery.
-
-Unrestricted host agents can still read retained originals. Owner host, daemon,
-authority and reviewed images remain trusted. Expiry/cleanup require a responsive
-live supervisor and daemon; SIGKILL, crashes, suspension or disconnect can leave
-transaction-labelled containers/volumes behind. Recovery must target the exact
-interrupted transaction; see docs/design/OWNER.md and WORKSPACE.md.
+# ANV active handoff
+
+Branch `feat/anv-v0.1-verification`, draft [PR2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
+Goal ACTIVE; full release BLOCKED, all80 aggregate product gates pending.
+No merge, publication, external posts or force push. Pull before edits.
+Read AGENTS.md, RELEASE_GATE.json and harness/COMPLETION_CONTRACT.json.
+The full Windows/macOS/Linux AMD64+ARM64 and WSL2 contract cannot be narrowed.
+
+## Latest actual results
+
+At01a413b all22 ordinary CI jobs pass. Four of six new Podman finite Work shards
+pass: AMD64 legacy, ARM64 signed and both fresh-process cleanup-only recovery
+controls. AMD64 signed has3/4 project positives; ARM64 legacy fails in the old
+source-free lifecycle prelude before Work. Total11 project positives+2 recovery
+positives is partial acceptance, not the required16 project cases+2 recovery.
+The whole component and public Podman admission remain unqualified.
+
+Read [141 results and precise limits](harness/evidence/141-native-results-and-diagnostics.md),
+[six original ZIPs/digest index](harness/evidence/141-native-results.json),
+[final jobs](harness/evidence/141-final-jobs.json),
+[independent diagnosis](harness/evidence/141-backend-diagnosis.md).
+AMD64 failed initial start/custody15.39s, then the next case passed. ARM64's
+fixture-administrative DELETE reply is unknown; later absence is not its ACK.
+Exact causes remain unknown, profiles retained, no retry/admin substitution.
+The earlier900s aggregate failures and original ZIPs remain in140 separately.
+
+The current change adds only closed diagnostic stages and error propagation.
+Predicates, order, deadlines, request count, cleanup and error classes are
+preserved; [independent review](harness/evidence/141-security-review.md) finds no
+confirmed issue in this bounded diff. New hosted diagnostic results are pending.
+Do not describe this as a repair or infer a cause from a later passing run.
+
+## Verified usable scope
+
+The current usable captured coding flow is explicit-root native Linux AMD64/ARM64
+with protected default rootful Docker. Reviewed text plans support nested/empty
+creates, edits and authorized/all-selected deletion, separate manual Git patch
+application and original retention. Original executable-mode enforcement and
+binary patches are unsupported. Guest status on the earlier Docker detach path
+remains unverified; observed detach errors withhold patches.
+
+At8173621 the11-artifact [component proof](harness/evidence/138-artifact-proof.json)
+verifies six native core/manual CLI/build pairs/exact source,16 legacy Docker PTY
+cases and42 reviewed Docker cases, with16 safe patch-tree replays. It is root-author
+replay using unchanged independently reviewed verifier rules, not a new independent
+replay. Current source changes require affected proof refresh. No downloaded
+executable was run by that verifier. CLI/core positives do not complete full native
+platform/backend/online gates. Earlier failures remain in their original evidence.
+
+## Immediate implementation work
+
+1. Exercise the diagnostic source in native CI; preserve every failed shard and
+   missing positive. Six-shard admission requires every shard, not a union of
+   successes from incompatible/failed runs. No unknown mutation retry.
+2. Resume the whole interactive Podman owner workflow: real Tty raw IO, exact
+   exec/CID terminal proof, bounded journaled resize, joined IO, terminal restore,
+   frozen candidates, normal product teardown and qualified cancellation.
+   The139 prototype is preserved in local stash named `ANV139 integrated TTY actor
+   preserved before141 closed diagnostics`. Check working tree/stashes before
+   applying. Existing local terminal/protocol compilation controls are not native
+   Podman evidence. Root implements; existing agents do read-only independent review.
+3. Finish required native/VM/WSL2 equivalence, portable trusted-app injection,
+   dependencies/network policy, separately limited real agents, packages and full
+   final review. Runner/account choices are deferred until needed; do not reask now.
+
+Read the139 early backend/security reviews before stop/kill/wait or terminal work.
+Stop ACK is not literal daemon-handler join; KILL204/wait200/forced exec removal
+are not standalone cleanup proof. Raw mode follows actual upgrade; new terminal
+OFDs must preserve borrowed flags. Foreground handoff remains unqualified.
+
+No project secrets, key, host source/home/vault/socket mounts, inherited supervisor
+handles, proxy, telemetry/accounts or cloud dependency. Host/daemon/reviewed-image
+trust and documented host-to-guest ingress limits remain explicit.
+
+## Review and speed
+
+Keep GitHub progress current and give chat updates within60s. Build whole usable
+flows; avoid isolated model milestones, duplicated verifiers and uncontrolled CI
+restarts. Preserve required checks and exact failures. Case timing alone is not a
+CPU profile or cause: profile before weakening/caching identity checks. No reliable
+full-product ETA exists. Historical details remain in phase evidence and
+[FINAL_REPORT](docs/control/FINAL_REPORT.md); the previous long handoff is preserved
+in Git history at73e7801.

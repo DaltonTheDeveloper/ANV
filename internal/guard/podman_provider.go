@@ -5,6 +5,7 @@ package guard
 // this controller releases local handles and never submits provider cleanup.
 import (
 	"context"
+	"fmt"
 	"sync"
 )
 
@@ -56,6 +57,14 @@ func (g *journaledPodman) fail() error {
 	}
 	g.closeLocal()
 	return Err
+}
+
+func (g *journaledPodman) failAt(stage string, cause error) error {
+	g.fail()
+	if cause != nil {
+		return fmt.Errorf("%w: %s: %w", Err, stage, cause)
+	}
+	return workRefused(stage)
 }
 
 func (g *journaledPodman) close() {
@@ -197,34 +206,40 @@ func (g *journaledPodman) transition(ctx context.Context, op podmanOp) error {
 	ctx, done := g.context(ctx)
 	defer done()
 	if g.current(ctx) != nil {
-		return g.fail()
+		return g.failAt("provider transition current", nil)
 	}
 	switch op {
 	case podmanContainerStart:
 		if g.session != nil || g.j.state.phase != "container-ack" || g.publish(ctx, "start-begin", "") != nil {
-			return g.fail()
+			return g.failAt("provider start begin", nil)
 		}
-		if g.w.transitionPrepared(ctx, op) != nil {
-			return g.fail()
+		if e := g.w.transitionPrepared(ctx, op); e != nil {
+			return g.failAt("provider start request or postcondition", e)
 		}
 		workspace := kernelWorkspace{Name: g.w.volume, Label: "org.anv.run", Transaction: g.w.transaction}
 		_, session, e := g.w.api.holdKernel(ctx, g.w.cid, workspace, nil, false)
 		if e != nil {
-			return g.fail()
+			return g.failAt("provider start original kernel custody", e)
 		}
 		g.session = session
 		locator, e := g.w.captureRetirement(ctx, session, false)
-		if e != nil || locator.Binding != g.binding || g.native(ctx, false) != nil {
-			return g.fail()
+		if e != nil {
+			return g.failAt("provider start retirement capture", e)
+		}
+		if locator.Binding != g.binding {
+			return g.failAt("provider start retirement binding", nil)
+		}
+		if e := g.native(ctx, false); e != nil {
+			return g.failAt("provider start retirement native gate", e)
 		}
 		parent := session.parent.identity()
 		copy, e := v2RetirementCopy(&locator, g.binding, g.w.cid)
 		if e != nil {
-			return g.fail()
+			return g.failAt("provider start locator metadata copy", e)
 		}
 		live := &podmanLivePublication{journal: g.j, api: g.w.api, session: session, data: session.data, lifetime: session.lifetime, parent: session.parent, identity: parent, locator: *copy}
 		if g.j.appendNativeStart(&parent, &locator) != nil || g.native(ctx, false) != nil {
-			return g.fail()
+			return g.failAt("provider start native publication or postgate", nil)
 		}
 		g.owned, g.live = live, live
 		return nil

@@ -9,6 +9,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"net"
 	"net/http"
@@ -19,6 +20,10 @@ import (
 )
 
 var errPodmanMutationUnknown = errors.New("guard refused: controlled Podman mutation outcome unresolved")
+
+func podmanOperationFailure(base error, stage string) error {
+	return fmt.Errorf("%w: %s", base, stage)
+}
 
 type podmanOp uint8
 
@@ -143,17 +148,27 @@ func podmanExchange(ctx context.Context, op podmanOp, target string, body []byte
 	}
 	response, e := client.Do(req)
 	if e != nil {
-		return 0, nil, failure
+		stage := "HTTP exchange transport"
+		if child.Err() != nil {
+			stage = "HTTP exchange context expired"
+		}
+		return 0, nil, podmanOperationFailure(failure, stage)
 	}
 	defer response.Body.Close()
 	b, e := io.ReadAll(io.LimitReader(response.Body, 65537))
 	if len(b) > 65536 {
-		return response.StatusCode, nil, failure
+		return response.StatusCode, nil, podmanOperationFailure(failure, "HTTP response body bound")
 	}
-	if e != nil || response.Header.Get("Content-Encoding") != "" || current(child) != nil {
+	if e != nil {
 		// A bounded candidate receipt can aid exact reconciliation, but the
 		// error remains mandatory and the bytes grant no execution authority.
-		return response.StatusCode, b, failure
+		return response.StatusCode, b, podmanOperationFailure(failure, "HTTP response body read")
+	}
+	if response.Header.Get("Content-Encoding") != "" {
+		return response.StatusCode, b, podmanOperationFailure(failure, "HTTP response encoding")
+	}
+	if current(child) != nil {
+		return response.StatusCode, b, podmanOperationFailure(failure, "HTTP response postidentity")
 	}
 	if podmanObservationOperation(op) || op == podmanPreallocateContainerAbsent {
 		if podmanObservationHeaders(response) != nil {
@@ -174,14 +189,14 @@ func podmanExchange(ctx context.Context, op podmanOp, target string, body []byte
 		return 404, nil, nil
 	}
 	if response.StatusCode != want {
-		return response.StatusCode, b, failure
+		return response.StatusCode, b, podmanOperationFailure(failure, "HTTP response status")
 	}
 	if want == 204 {
 		if len(b) != 0 {
-			return 0, nil, failure
+			return 0, nil, podmanOperationFailure(failure, "HTTP response expected empty body")
 		}
 	} else if _, e := podmanJSON(b); e != nil {
-		return response.StatusCode, b, failure
+		return response.StatusCode, b, podmanOperationFailure(failure, "HTTP response JSON")
 	}
 	return want, b, nil
 }
@@ -465,12 +480,12 @@ func (w *podmanLifecycle) transitionPrepared(ctx context.Context, op podmanOp) e
 		return Err
 	}
 	if w.owned(ctx) != nil {
-		return Err
+		return workRefused("transition prepared owned resource")
 	}
 	if op == podmanContainerStart {
 		b, e := w.api.readContainer(ctx, w.cid)
 		if e != nil || validatePodmanInspection(append(append([]byte{'['}, b...), ']'), w.profile()) != nil {
-			return Err
+			return workRefused("transition prepared start inspection")
 		}
 	}
 	_, _, e := w.operation(ctx, op, w.cid, nil)
@@ -522,10 +537,13 @@ func (w *podmanLifecycle) removeContainer(ctx context.Context) error {
 		v, pe := podmanJSON(b)
 		r, ok := v.([]any)
 		if e != nil || pe != nil || !ok || len(r) != 1 || !podmanFields(podmanObject(r[0]), map[string]any{"Id": w.cid}) {
-			return errPodmanMutationUnknown
+			if e != nil {
+				return fmt.Errorf("%w: container remove exchange: %w", errPodmanMutationUnknown, e)
+			}
+			return podmanOperationFailure(errPodmanMutationUnknown, "container remove receipt shape or identity")
 		}
 		if problem, present := podmanObject(r[0])["Err"]; present && problem != nil {
-			return errPodmanMutationUnknown
+			return podmanOperationFailure(errPodmanMutationUnknown, "container remove receipt error field")
 		}
 		status, _, e := w.operation(ctx, podmanContainerExists, w.cid, nil)
 		if e != nil || status != 404 {
