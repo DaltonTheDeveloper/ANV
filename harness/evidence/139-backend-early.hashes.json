@@ -1,0 +1,28 @@
+{
+  "upstream": "github.com/containers/podman/v4@v4.9.3",
+  "module_cache": "/home/agent/go/pkg/mod/github.com/containers/podman/v4@v4.9.3",
+  "copied_source": "/workspace/scratch/anv-139-backend-source",
+  "ANV_head_at_review": "05429c6830d220ae60f372777490dac1799c37b6",
+  "files": {
+    "libpod/container.go": "64bd03b8668de35985cbf848c584cce8c10189989c6add78373449edffddeb7b",
+    "libpod/container_api.go": "148ace343f61bad110c24906cb590a0a64888c28856b3005981a68d9e4172a8b",
+    "libpod/container_internal.go": "1cb63a82bc0f6b39a5abf4130656605f9604b95d87b61314370d7f75e7390de0",
+    "libpod/container_exec.go": "8abc266e7978101c97d5042a59598173a44c4ec99e6dc73444f5c75b173d3fe7",
+    "libpod/oci_conmon_common.go": "7f8eb731cda172c57b6ddefbe6e359a8beb26733d0cf61c11278a4147e27b94b",
+    "libpod/oci_conmon_exec_common.go": "c21ee2339bfd5c60f1685995e60ca773c1312b8fcf81710e2ae72e6094508ccd",
+    "libpod/oci_util.go": "3a16126c070ed42ea736e97d57547f308cf831cb8295c98e8b91b3d3094fee58",
+    "libpod/util.go": "08356c9d26ae3efdceaac70286925fd0cef2af7e51ce36650ca7c7fda1e09b69",
+    "pkg/api/handlers/compat/containers_stop.go": "f80b574c2b3a2c20d6c47cb928a3c876a3e7ce16477d74dca63e7b84c918be02",
+    "pkg/api/handlers/compat/containers.go": "0bf33c1bd5cb5cc31f7c1e76bb76e683d9f25c60f470e27a36d536509891997b",
+    "pkg/api/handlers/compat/exec.go": "8df13ca5c9661a891ff564be0474ceecba76116bcbc748b8371aae09e64cb16a",
+    "pkg/api/handlers/compat/resize.go": "719d7e41b1bab23c3fdc71d1add2fa8f7f1c0f384c17455314d3939e08955e63",
+    "pkg/api/handlers/types.go": "c37affc0ad9dbd2eb06a4b02d74dbd500ccefec9f257b0d642b05a3a21dbf152",
+    "pkg/api/handlers/utils/containers.go": "0ed2387b80f850e41b9e266b043605399cfe6ffd27f2551fc4758b9590f84cee",
+    "pkg/api/server/register_exec.go": "63da8452a2e9196bc171b2085e6b71e1458fb89e90610d90543765a8dcebd50d",
+    "pkg/api/server/register_containers.go": "303ee44306a326b46d9af6acf606efc5ed34671b71a38da34ef526ed48e78251",
+    "pkg/domain/infra/abi/containers.go": "2a7dd8790612b79d40e611766ee65998b4cc74d3db2a8ca56666ce9780e45a39",
+    "pkg/parallel/ctr/ctr.go": "83e4e2a3f00b1d509aa594e3159d040c17dc1c88686a679e5dab21dbbb9219f1",
+    "pkg/util/utils.go": "8c3c55e968f0b2d560aaf4b011d16aabe749fa2db394359b2005b69a552ab2c6"
+  },
+  "method": "Static read-only source inspection; no tests, daemon, provider, privilege, runtime experiments or product edits."
+}

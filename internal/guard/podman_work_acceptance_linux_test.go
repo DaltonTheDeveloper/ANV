@@ -34,6 +34,19 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	if !nativeChangesSupported() || profile == "" || !imageID.MatchString(image) || !filepath.IsAbs(cli) {
 		t.Fatal("incomplete actual native Work fixture")
 	}
+	shard := os.Getenv("ANV_PODMAN_WORK_SHARD")
+	projectedCases := []bool{}
+	needRecovery := shard == "recovery"
+	switch shard {
+	case "legacy":
+		projectedCases = []bool{false}
+	case "signed":
+		projectedCases = []bool{true}
+	case "recovery":
+	default:
+		t.Fatal("explicit actual Work acceptance shard required")
+	}
+	expectedCases := len(projectedCases) * 4
 	t.Setenv("API_KEY", "synthetic-host-only")
 	t.Setenv("ANV_SYNTHETIC_LEAK", "synthetic-host-only")
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
@@ -65,7 +78,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	rows := []map[string]any{}
 	recovery := false
 	defer func() {
-		observation := map[string]any{"classification": "ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY", "uid": os.Geteuid(), "image": image, "cases": rows, "unspent_seal_cleanup_only_recovery": recovery, "qualification_pass": !t.Failed() && len(rows) == 8 && recovery, "public_work_admitted": false, "pty_qualified": false, "active_cancellation_cleanup_qualified": false, "full_product_completion": false}
+		observation := map[string]any{"classification": "ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY", "shard": shard, "expected_case_count": expectedCases, "uid": os.Geteuid(), "image": image, "cases": rows, "unspent_seal_cleanup_only_recovery": recovery, "qualification_pass": !t.Failed() && len(rows) == expectedCases && recovery == needRecovery, "public_work_admitted": false, "pty_qualified": false, "active_cancellation_cleanup_qualified": false, "full_product_completion": false}
 		raw, e := json.Marshal(observation)
 		if e != nil || len(raw) > 2<<20 {
 			t.Error("finite synthetic observation bound")
@@ -73,7 +86,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 		}
 		fmt.Println("ANV_PODMAN_WORK_NORMAL_OBSERVATION=" + string(raw))
 	}()
-	for _, projected := range []bool{false, true} {
+	for _, projected := range projectedCases {
 		for _, mode := range []string{"full", "stream-failure", "all-deleted", "noop"} {
 			name := fmt.Sprintf("%t-%s", projected, mode)
 			t.Run(name, func(t *testing.T) {
@@ -260,6 +273,9 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				row["patch_sha256"], row["stdout_sha256"], row["exit_code"] = serviceDigest(patch), serviceDigest(result.out), result.code
 			})
 		}
+	}
+	if !needRecovery {
+		return
 	}
 	t.Run("unspent-seal-source-free-recovery", func(t *testing.T) {
 		before := resources(t)

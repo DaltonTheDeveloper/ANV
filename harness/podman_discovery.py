@@ -256,12 +256,15 @@ def main():
     parser.add_argument('output')
     parser.add_argument('--managed-service', action='store_true')
     parser.add_argument('--work-flow', action='store_true')
+    parser.add_argument('--work-shard', choices=['legacy','signed','recovery'])
     parser.add_argument('--publication-shard', choices=['exec','phase'])
     args = parser.parse_args()
     if args.publication_shard and not args.managed_service:
         parser.error('publication shards require a dedicated managed service')
     if args.work_flow and (not args.managed_service or args.publication_shard):
         parser.error('finite Work acceptance requires its dedicated managed service without a publication shard')
+    if bool(args.work_shard) != args.work_flow:
+        parser.error('finite Work acceptance requires an explicit legacy/signed/recovery shard and --work-flow together')
     if args.work_flow:
         assert not subprocess.check_output(['git', 'status', '--porcelain']), 'actual Work acceptance requires clean pinned source'
     output = pathlib.Path(args.output).resolve()
@@ -731,6 +734,7 @@ os.close(procfd);os.close(pidfd)
                               'ANV_PODMAN_SERVICE_PROFILE='+str(profile),
                               'ANV_PODMAN_WORK_IMAGE=sha256:'+image,
                               'ANV_PODMAN_WORK_CLI='+str(managed_binary),
+                              'ANV_PODMAN_WORK_SHARD='+args.work_shard,
                               profile_test,'-test.run=^TestPodmanWorkNormalNative$','-test.count=1','-test.v'], expected=None, timeout=1000)
             assert 0 < len(work_test.stdout) <= 2<<20, 'finite Work complete output bound'
             with (output/'work-normal.log').open('xb') as complete_log:
@@ -741,12 +745,14 @@ os.close(procfd);os.close(pidfd)
             assert len(rows)==1
             work = rows[0]
             report['integrated_finite_work'] = work
-            assert work_test.returncode==0 and work['qualification_pass'] is True and work['unspent_seal_cleanup_only_recovery'] is True and type(work['uid']) is int and work['uid']==0 and work['image']=='sha256:'+image
+            assert work_test.returncode==0 and work['qualification_pass'] is True and work['unspent_seal_cleanup_only_recovery'] is (args.work_shard=='recovery') and type(work['uid']) is int and work['uid']==0 and work['image']=='sha256:'+image
+            assert work['shard']==args.work_shard and type(work['expected_case_count']) is int and work['expected_case_count']==(0 if args.work_shard=='recovery' else 4)
             assert work['classification']=='ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY'
             assert all(work[key] is False for key in ['public_work_admitted','pty_qualified','active_cancellation_cleanup_qualified','full_product_completion'])
-            expected = [(projected,mode) for projected in [False,True] for mode in ['full','stream-failure','all-deleted','noop']]
+            expected = [(projected,mode) for projected in ([] if args.work_shard=='recovery' else [args.work_shard=='signed']) for mode in ['full','stream-failure','all-deleted','noop']]
             assert [(row['projected'],row['mode']) for row in work['cases']]==expected
             for row in work['cases']:
+                assert type(row['projected']) is bool and row['case']==str(row['projected']).lower()+'-'+row['mode']
                 assert all(row[key] is True for key in ['success','source_retained','exact_resource_sets_restored','manual_patch_tree_verified'])
                 assert row['error'] is False and type(row['exit_code']) is int and row['exit_code']==(7 if row['mode']=='stream-failure' else 0)
                 records = [json.loads(base64.b64decode(raw,validate=True)) for raw in row['records']]
@@ -754,7 +760,7 @@ os.close(procfd);os.close(pidfd)
                 assert records[2]['kind']=='provider-work-begin'
                 assert [r['kind'] for r in records[-8:]]==['work-seal','container-remove-begin','container-remove-ack','container-absent','volume-remove-begin','volume-remove-ack','volume-absent','done']
             assert '--- PASS: TestPodmanWorkNormalNative (' in work_test.stdout.decode() and '--- SKIP:' not in work_test.stdout.decode()
-            caps['integrated_finite_normal_work_eight_cases_only'] = True
+            caps['integrated_finite_normal_work_'+args.work_shard+'_shard_only'] = True
             work_pending = False
         server_socket = socket.socket()
         server_socket.bind(('127.0.0.1', 0))

@@ -301,6 +301,15 @@
   "podman_integrated_work_implemented": false,
   "podman_finite_normal_work_implemented": true,
   "podman_finite_normal_work_native_acceptance": false,
-  "podman_finite_normal_work_evidence": "harness/evidence/138-implementation.md",
-  "podman_public_work_admitted": false
+  "podman_finite_normal_work_evidence": "harness/evidence/140-native-work-sharding.md",
+  "podman_public_work_admitted": false,
+  "podman_finite_work_first_native_failure": "harness/evidence/140-initial-native-failure.json",
+  "podman_finite_work_native_shards_required": [
+    "amd64:legacy",
+    "amd64:signed",
+    "amd64:recovery",
+    "arm64:legacy",
+    "arm64:signed",
+    "arm64:recovery"
+  ]
 }

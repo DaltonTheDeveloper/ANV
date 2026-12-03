@@ -1,0 +1,17 @@
+# 139 private terminal adapter follow-up
+
+Baseline f9d0826e36382aa9553c113e1536571b3f9a55fc; uncommitted podman_terminal_linux.go/test. Read-only source review only: no additional experiment, terminal/daemon/provider access, archive or delegation. Root's local native-terminal race result is separate evidence and was not rerun here.
+
+The separate-OFD approach is appropriate: reopen the exact pinned owned terminal under RawConn.Control; validate char device identity, controlling SID/pgrp, fresh NONBLOCK/CLOEXEC and unchanged borrowed flags; poll25ms/read/write only the fresh OFDs; never call File.Fd. Cancellation remains bounded under the continuous-foreground/no-concurrent-close contract. Integration must join all IO users before finish; these raw-int methods do not independently enforce that precondition.
+
+Source findings and current status:
+
+- F1 Medium, access-capability upgrade: initial negative access-mode tests admitted Linux ioctl-only mode3 and reopened it readable/writable. Current whitelist now permits input only O_RDONLY/O_RDWR and output only O_WRONLY/O_RDWR. Static fix confirmed.
+- F2 Low, pre-raw restoration clobber: initial intake-error defer always restored captured termios, including when it detected a newer owner state before raw was attempted. Current two-phase preparation/enterRaw with restoreNeeded set before TCSETS and close-only pre-raw failure fixes this. It also lets integration validate/reserve the terminal before resources while leaving ISIG enabled through setup. Raw entry must occur only around the actual owned session.
+- F3 Low, standard-FD rebinding: initial unix.Open could allocate fd0/1/2 if a standard slot was closed, unlike the original min3 duplication. For example closed stderr could become the private input OFD. Current code requires all standard descriptors open before intake and also rejects/cleans any fresh open below3. Static fix confirmed; this was an ownership/correctness finding, not a reproduced guest disclosure.
+
+Foreground/job-control limitation: NONBLOCK does not suppress SIGTTIN on background controlling-terminal reads or SIGTTOU on TCSETS/writes with TOSTOP. Current intake/raw-entry/restore checks improve refusal, and detected loss suppresses restored-state success, but checks cannot atomically exclude a foreground handoff between check and syscall. The current read/write loops do not establish a signal-safe handoff protocol. Continuous foreground ownership must remain explicit; no unconditional cancel/restore promise across handoff/SIGSTOP/SIGKILL. Supporting that transition requires deliberate separately reviewed job-control handling. No new signal-policy experiment was requested or performed.
+
+All three findings are statically corrected at the pinned source snapshot; no other confirmed defect was found in this adapter scope. Termios is device-wide, not isolated by a new OFD; the process-local mutex is not a complete host writer barrier. Retain existing trusted-owner-host assumptions. Sticky restoration/close/IO errors must suppress map/patch, and already displayed bytes cannot be recalled. The HTTP Tty owner, genuine terminal receipts, resize actor, cleanup/cancellation and full native integration were not reviewed in this follow-up. No public/PTY/provider qualification follows.
+
+Exact current source hashes are in the adjacent manifest; initial findings refer to the source first read, and no pre-fix full-file digest is invented.

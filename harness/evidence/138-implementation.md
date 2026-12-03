@@ -1,5 +1,8 @@
 # 138 private finite Podman coding workflow and product cleanup
 
+Later result: both new Work jobs failed their aggregate deadline; read [140](140-native-work-sharding.md). Statements below that jobs are running are historical snapshots, not current success.
+
+
 Implemented on the existing branch/PR, after pulling. This is a source-level
 increment whose new two-architecture Podman Work acceptance is still running. All22 ordinary CI jobs now pass; the [refreshed11-artifact component proof](138-artifact-proof.json) passes exact native/source/Docker-workflow relationships, using the unchanged existing verifier. This does not qualify the new private Podman Work path. [In-progress job receipts](138-hosted-in-progress.json) pin source8173621; native LinuxAMD64/ARM64 and macOSARM64, both unit jobs and contract integrity have passed at this capture. The new [Podman acceptance run](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47013684539) is still running; no current artifact proof or Podman result is inferred. It is not public Podman
 CLI admission, PTY, active-cancellation cleanup or full-product completion.

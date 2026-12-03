@@ -7,7 +7,18 @@ Read harness/COMPLETION_CONTRACT.json and docs/COMPLETION.md. Earlier subset
 readiness below is historical; it does not complete or narrow the new goal.
 No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
-## Latest hosted checkpoint
+## New Podman acceptance failed; fixture correction pending
+
+Both8173621 new Podman jobs hit the shared900s suite context after11 complete
+project cases across the two architectures. Remaining cases and fresh-process
+recovery remain unqualified; failed profiles/unknown receipts are retained.
+Original ZIPs, exact times, digest checks and limitations are preserved in
+[140](../../harness/evidence/140-native-work-sharding.md). The revised fixture uses legacy/signed/recovery shards on each
+architecture with all existing action/process/job limits and product bytes
+unchanged. All six jobs must pass; results are pending. Interactive139 work is
+preserved locally while this failure is resolved. Full release remains BLOCKED.
+
+## Earlier component checkpoint before new Work failure (historical)
 
 At source8173621 all22 ordinary CI jobs pass, including six native core/build
 pairs/assembly, both backend jobs, both existing PTY/reviewed Docker workflows,
