@@ -19,6 +19,33 @@ import (
 	"golang.org/x/sys/unix"
 )
 
+// The fixed owner detach sequence is reserved before writing to the daemon.
+// One possible prefix is held across reads; all other normal input is exact.
+// A detach aborts without flushing the current unsent chunk or granting a result.
+type podmanTTYDetachInput struct{ prefix bool }
+
+func (p *podmanTTYDetachInput) feed(raw []byte) ([]byte, bool) {
+	if len(raw) == 0 {
+		return nil, false
+	}
+	out := make([]byte, 0, len(raw)+1)
+	if p.prefix {
+		p.prefix = false
+		if raw[0] == 0x11 {
+			return nil, true
+		}
+		out = append(out, 0x10)
+	}
+	if index := bytes.Index(raw, []byte{0x10, 0x11}); index >= 0 {
+		return append(out, raw[:index]...), true
+	}
+	if raw[len(raw)-1] == 0x10 {
+		p.prefix = true
+		raw = raw[:len(raw)-1]
+	}
+	return append(out, raw...), false
+}
+
 func (t *podmanTerminal) size() (unix.Winsize, error) {
 	if t == nil || t.closed || podmanTerminalForeground(t.input) != nil {
 		return unix.Winsize{}, Err
@@ -32,8 +59,12 @@ func (t *podmanTerminal) size() (unix.Winsize, error) {
 
 func podmanExecTTYAttach(ctx context.Context, id string, terminal *podmanTerminal, dial func(context.Context, string, string) (net.Conn, error), current func(context.Context) error, resize func(context.Context, uint16, uint16) error) (wire podmanExecWire, err error) {
 	stage := "TTY attach admission"
+	var ownerDetachRequested atomic.Bool
 	defer func() {
 		if err != nil {
+			if ownerDetachRequested.Load() {
+				stage = "TTY owner requested detach"
+			}
 			err = podmanStageFailure(err, stage, nil)
 		}
 	}()
@@ -111,6 +142,7 @@ func podmanExecTTYAttach(ctx context.Context, id string, terminal *podmanTermina
 	}
 	go func() {
 		var data [16384]byte
+		var detachInput podmanTTYDetachInput
 		total := 0
 		for {
 			n, e := terminal.read(ioContext, data[:])
@@ -121,7 +153,14 @@ func podmanExecTTYAttach(ctx context.Context, id string, terminal *podmanTermina
 			}
 			total += n
 			if n > 0 {
-				if _, writeErr := io.Copy(conn, bytes.NewReader(data[:n])); writeErr != nil {
+				payload, detached := detachInput.feed(data[:n])
+				if detached {
+					ownerDetachRequested.Store(true)
+					failIO() // stop controls/owned socket now; never flush unsent input
+					inputDone <- inputOutcome{err: errPodmanMutationUnknown}
+					return
+				}
+				if _, writeErr := io.Copy(conn, bytes.NewReader(payload)); writeErr != nil {
 					failIO()
 					inputDone <- inputOutcome{err: writeErr}
 					return

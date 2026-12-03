@@ -5,6 +5,7 @@ package guard
 import (
 	"bytes"
 	"context"
+	"errors"
 	"os"
 	"os/exec"
 	"os/signal"
@@ -41,6 +42,18 @@ func TestPodmanOwnedSignalSyntheticChild(t *testing.T) {
 	if os.WriteFile(filepath.Join(root, "ready"), []byte("ready"), 0600) != nil {
 		t.Fatal("synthetic readiness")
 	}
+	if mode == "detach-action" {
+		for {
+			if _, e := os.Stat(filepath.Join(root, "detach-delivered")); e == nil {
+				os.Exit(1)
+			}
+			select {
+			case <-ctx.Done():
+				os.Exit(42)
+			case <-time.After(5 * time.Millisecond):
+			}
+		}
+	}
 	<-ctx.Done()
 	if mode == "held-stderr" {
 		os.Exit(1)
@@ -52,7 +65,7 @@ func TestPodmanOwnedSignalControl(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	for _, mode := range []string{"valid", "early-exit", "missing-token", "bad-token", "replaced", "prefilled", "hardlink", "symlink", "fifo", "held-stderr"} {
+	for _, mode := range []string{"valid", "early-exit", "missing-token", "bad-token", "replaced", "prefilled", "hardlink", "symlink", "fifo", "held-stderr", "detach-action"} {
 		t.Run(mode, func(t *testing.T) {
 			base := t.TempDir()
 			if os.Chmod(base, 0700) != nil {
@@ -88,7 +101,7 @@ func TestPodmanOwnedSignalControl(t *testing.T) {
 			writerDone := make(chan struct{})
 			go func() {
 				defer close(writerDone)
-				if mode != "valid" && mode != "bad-token" && mode != "replaced" && mode != "missing-token" && mode != "held-stderr" {
+				if mode != "valid" && mode != "bad-token" && mode != "replaced" && mode != "missing-token" && mode != "held-stderr" && mode != "detach-action" {
 					return
 				}
 				for {
@@ -112,17 +125,30 @@ func TestPodmanOwnedSignalControl(t *testing.T) {
 					return
 				}
 				token := "cancel-sigterm\n"
+				if mode == "detach-action" {
+					token = "detach-input\n"
+				}
 				if mode == "bad-token" {
 					token = "kill-other-pid\n"
 				}
 				os.WriteFile(control, []byte(token), 0600)
+				if mode == "detach-action" {
+					time.Sleep(100 * time.Millisecond)
+					os.WriteFile(filepath.Join(base, "detach-delivered"), []byte("input"), 0600)
+				}
 			}()
 			joinBound := 2 * time.Second
 			if mode == "held-stderr" {
 				joinBound = 50 * time.Millisecond
 				child.WaitDelay = 20 * time.Millisecond
 			}
-			receipt, err := signalOwnedPodmanCLI(ctx, child, base, new(bytes.Buffer), joinBound)
+			var receipt map[string]any
+			var err error
+			if mode == "detach-action" {
+				receipt, err = runOwnedPodmanRefusal(ctx, child, base, new(bytes.Buffer), joinBound, "owner-detach")
+			} else {
+				receipt, err = signalOwnedPodmanCLI(ctx, child, base, new(bytes.Buffer), joinBound)
+			}
 			<-writerDone
 			if mode == "held-stderr" {
 				if err == nil || receipt["signal_dispatched"] != true || receipt["joined_without_force"] == true || receipt["owner_stderr_eof"] == true {
@@ -142,6 +168,13 @@ func TestPodmanOwnedSignalControl(t *testing.T) {
 				return
 			}
 			cancel()
+			if mode == "detach-action" {
+				var exit *exec.ExitError
+				if !errors.As(err, &exit) || exit.ExitCode() != 1 || receipt["signal_dispatched"] != false || receipt["child_live_before_signal"] != false || receipt["control_accepted"] != true || receipt["child_live_before_control"] != true || receipt["joined_without_force"] != true || receipt["owner_stderr_eof"] != true {
+					t.Fatal("detach checker signalled child or lost real EOF", receipt, err)
+				}
+				return
+			}
 			if mode == "valid" {
 				if err != nil || receipt["signal_dispatched"] != true || receipt["child_live_before_signal"] != true || receipt["joined_without_force"] != true {
 					t.Fatal("original live owned child did not acknowledge/join SIGTERM", receipt, err)

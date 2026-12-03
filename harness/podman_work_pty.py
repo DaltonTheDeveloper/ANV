@@ -80,6 +80,8 @@ def journal_observation(root):
 
 
 def authority_modes(shard):
+    if shard in ['pty-legacy-detach','pty-signed-detach']:
+        return ['owner-detach']
     if shard in ['pty-legacy-cancel','pty-signed-cancel']:
         return ['owner-sigterm']
     if shard == 'pty-legacy-authority':
@@ -91,7 +93,7 @@ def authority_modes(shard):
 
 
 def work_classification(shard):
-    if shard.endswith('-cancel'):
+    if shard.endswith(('-cancel','-detach')):
         return 'ACTUAL_NATIVE_PODMAN_OWNER_CANCEL_RETAINED_REFUSAL_ONLY'
     return ('ACTUAL_NATIVE_PODMAN_POSTRUN_AUTHORITY_REFUSAL_COMPONENT_ONLY'
             if shard.endswith('-authority') else 'ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY')
@@ -174,7 +176,7 @@ def complete_retained_journal(root, row):
     return observed
 
 
-def request_owned_cancel(runtime_root):
+def request_owned_cancel(runtime_root, mode):
     base = Path(runtime_root).parent
     assert base.name.startswith('anv-native-podman-work-')
     directory = os.open(base, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
@@ -185,7 +187,8 @@ def request_owned_cancel(runtime_root):
         try:
             info = os.fstat(fd)
             assert stat.S_ISREG(info.st_mode) and info.st_uid == 0 and info.st_nlink == 1 and stat.S_IMODE(info.st_mode)==0o600 and info.st_size==0
-            token = b'cancel-sigterm\n'
+            assert mode in ['owner-sigterm','owner-detach']
+            token = b'detach-input\n' if mode=='owner-detach' else b'cancel-sigterm\n'
             assert os.pwrite(fd,token,0)==len(token)
             os.fsync(fd)
             assert os.pread(fd,33,0)==token
@@ -259,6 +262,10 @@ def run_case(binary, shard, mode, deadline):
                 assert current is not None and runtime_root is None
                 runtime_root = line.split('=', 1)[1]
                 assert os.path.isabs(runtime_root) and Path(runtime_root).name == 'state'
+            elif line.startswith('ANV_PODMAN_PTY_CONTROL_ACK='):
+                action=line.split('=',1)[1]
+                assert current is not None and action==mode and mode in ['owner-sigterm','owner-detach'] and 'control_acknowledged' not in current
+                current['control_acknowledged']=action
             elif line.startswith('ANV_PODMAN_PTY_CASE_END='):
                 assert current and line.split('=', 1)[1] == current['case'] and current['stage'] == 'finish'
                 restored = final_restored if slave is None else termios.tcgetattr(slave) == original
@@ -293,12 +300,17 @@ def run_case(binary, shard, mode, deadline):
             elif stage == 'initial-control' and observation['resize_ack_hints'] >= 1:
                 current['stage'], current['stage_deadline'] = 'initial-size', now+10
             elif stage == 'initial-size' and b'ANV_REVIEWED_SIZE=24,80' in observed:
-                if mode=='owner-sigterm':
-                    current['control_identity'] = request_owned_cancel(runtime_root)
-                    current['stage'], current['stage_deadline'] = 'finish', now+90
+                if mode in ['owner-sigterm','owner-detach']:
+                    current['control_identity'] = request_owned_cancel(runtime_root, mode)
+                    current['stage'], current['stage_deadline'] = ('detach-control' if mode=='owner-detach' else 'finish'), now+90
                     continue
                 set_size(40, 100)
                 current['stage'], current['stage_deadline'] = 'changed-control', None
+            elif stage=='detach-control' and current.get('control_acknowledged')=='owner-detach':
+                assert termios.tcgetattr(slave)!=original
+                assert os.write(master,b'\x10\x11')==2
+                current['detach_input_bytes_written']=2
+                current['stage'], current['stage_deadline']='finish',now+90
             elif stage == 'changed-control' and observation['resize_ack_hints'] >= 2:
                 current['stage'], current['stage_deadline'] = 'changed-size', now+10
             elif stage == 'changed-size' and b'ANV_REVIEWED_SIZE=40,100' in observed:
@@ -335,7 +347,7 @@ def run_case(binary, shard, mode, deadline):
         assert report['exit_code'] == 0 and current is None and len(report['interactions']) == 1
         assert report['original_termios_restored_before_fixture_cleanup'] is True
         assert len(rows) == 1 and prefix.encode() not in terminal, 'owner-only report channel'
-        cancel_case = shard.endswith('-cancel')
+        cancel_case = shard.endswith(('-cancel','-detach'))
         assert rows[0]['qualification_pass'] is (not cancel_case) and rows[0]['shard'] == shard
         if cancel_case:
             assert rows[0]['retained_refusal_pass'] is True
@@ -346,6 +358,7 @@ def run_case(binary, shard, mode, deadline):
             assert_no_owner_result(terminal)
             row = rows[0]['cases'][0]
             assert row['signal_receipt']['control_identity']==report['interactions'][0]['control_identity']
+            assert report['interactions'][0]['control_acknowledged']==mode
             retained = complete_retained_journal(runtime_root,row) # AFTER every Go checker defer
             assert retained['poison_present'] is False
             assert [r['raw_base64'] for r in retained['records']]==row['records']
@@ -443,12 +456,12 @@ def main():
     for mode in modes:
         case = run_case(sys.argv[1], shard, mode, deadline)
         cases.append(case)
-        if case.get('retained_refusal_pass' if shard.endswith('-cancel') else 'qualification_pass') is not True:
+        if case.get('retained_refusal_pass' if shard.endswith(('-cancel','-detach')) else 'qualification_pass') is not True:
             break
-    passed = len(cases)==len(modes) and all(c.get('retained_refusal_pass' if shard.endswith('-cancel') else 'qualification_pass') is True for c in cases)
+    passed = len(cases)==len(modes) and all(c.get('retained_refusal_pass' if shard.endswith(('-cancel','-detach')) else 'qualification_pass') is True for c in cases)
     report = {'classification': work_classification(shard),
-              'qualification_pass': passed and not shard.endswith('-cancel'),
-              'retained_refusal_pass': passed and shard.endswith('-cancel'),
+              'qualification_pass': passed and not shard.endswith(('-cancel','-detach')),
+              'retained_refusal_pass': passed and shard.endswith(('-cancel','-detach')),
               'public_work_admitted': False, 'active_cancellation_cleanup_qualified': False,
               'full_product_completion': False, 'shard': shard, 'uid': os.geteuid(),
               'driver_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),

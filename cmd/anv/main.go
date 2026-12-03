@@ -164,7 +164,7 @@ Reviewed sandbox changes require native rootful Linux; Docker uses its protected
 Owner input may use --key-file PATH before the command; rotate/recover also require --new-key-file PATH.
 Work commands may use --runtime-state PRIVATE_RUNTIME_STATE before the command for crash records.
 Docker PTY requires foreground stdin/stdout and leaves guest status unverified.
-Explicit experimental Podman owner PTY verifies status; cancellation may retain resources, without automatic recovery.
+Explicit experimental Podman owner PTY verifies status; Ctrl-P/Ctrl-Q refuses without a patch and may retain resources, as can cancellation; no automatic recovery.
 Change plans use '-' for empty lists and require review of text-100644 mode conventions.
 Export-changes reads a separate quiescent owner-controlled copy; it does not run an agent or apply patches.
 Use synthetic data until release gates and independent review are satisfied.

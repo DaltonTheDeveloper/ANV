@@ -22,10 +22,17 @@ import (
 
 // Test-only closed control. The exact owned child remains unreaped until after
 // SIGTERM; no printed/API PID or process-group signal grants target authority.
-func signalOwnedPodmanCLI(ctx context.Context, child *exec.Cmd, directory string, diagnostics *bytes.Buffer, joinBound time.Duration) (receipt map[string]any, err error) {
-	receipt = map[string]any{"signal_dispatched": false, "child_live_before_signal": false, "joined_without_force": false, "owner_stderr_eof": false}
-	if diagnostics == nil || joinBound <= 0 || joinBound > 10*time.Second {
+func signalOwnedPodmanCLI(ctx context.Context, child *exec.Cmd, directory string, diagnostics *bytes.Buffer, joinBound time.Duration) (map[string]any, error) {
+	return runOwnedPodmanRefusal(ctx, child, directory, diagnostics, joinBound, "owner-sigterm")
+}
+func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory string, diagnostics *bytes.Buffer, joinBound time.Duration, action string) (receipt map[string]any, err error) {
+	receipt = map[string]any{"control_action": action, "control_accepted": false, "child_live_before_control": false, "signal_dispatched": false, "child_live_before_signal": false, "joined_without_force": false, "owner_stderr_eof": false}
+	if (action != "owner-sigterm" && action != "owner-detach") || diagnostics == nil || joinBound <= 0 || joinBound > 10*time.Second {
 		return receipt, Err
+	}
+	token := "cancel-sigterm\n"
+	if action == "owner-detach" {
+		token = "detach-input\n"
 	}
 	for _, input := range []any{child.Stdin, child.Stdout} {
 		if input != nil {
@@ -114,19 +121,23 @@ func signalOwnedPodmanCLI(ctx context.Context, child *exec.Cmd, directory string
 		valid := ie == nil && fe == nil && fi.Mode().Perm() == 0600 && id == identity && securefs.Private(current, false) && securefs.SingleLink(current)
 		raw, re := io.ReadAll(io.LimitReader(current, 33))
 		current.Close()
-		if !valid || re != nil || len(raw) > 32 || len(raw) != 0 && string(raw) != "cancel-sigterm\n" {
+		if !valid || re != nil || len(raw) > 32 || len(raw) != 0 && string(raw) != token {
 			return receipt, Err
 		}
-		if string(raw) == "cancel-sigterm\n" {
+		if string(raw) == token {
 			info = unix.Siginfo{}
 			if ctx.Err() != nil || unix.Waitid(unix.P_PID, child.Process.Pid, &info, unix.WEXITED|unix.WNOHANG|unix.WNOWAIT, nil) != nil || info.Signo != 0 {
 				return receipt, Err
 			}
-			receipt["child_live_before_signal"] = true
-			if child.Process.Signal(unix.SIGTERM) != nil {
-				return receipt, Err
+			receipt["child_live_before_control"], receipt["control_accepted"] = true, true
+			fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CONTROL_ACK="+action)
+			if action == "owner-sigterm" {
+				receipt["child_live_before_signal"] = true
+				if child.Process.Signal(unix.SIGTERM) != nil {
+					return receipt, Err
+				}
+				receipt["signal_dispatched"] = true
 			}
-			receipt["signal_dispatched"] = true
 			joined := make(chan error, 1)
 			go func() { joined <- child.Wait() }()
 			timer := time.NewTimer(joinBound)

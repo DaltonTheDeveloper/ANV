@@ -1,6 +1,22 @@
 # ANV active handoff
 
-## Current149: native Podman workflow passes; SIGTERM tests pending
+## Current150: explicit owner detach; native acceptance pending
+
+Implemented local Ctrl-P/Ctrl-Q abort in the experimental Podman PTY input pump:
+sticky closed refusal, joined IO/restoration, no result/patch and retained state.
+Normal input/byte bounds remain; unsubmitted bytes are discarded on abort and
+keys cannot interrupt an earlier blocked write. Four new actual detach shards
+reuse strict retention proof after a protected live-child ACK; no process signal.
+Local race/vet/32Python and independent review pass; native detach is pending.
+
+At149 all4SIGTERM retained-refusal jobs, all8normal/authorityPTY jobs and all22
+ordinary jobs pass. Finite/recovery5/6: ARM64legacy fails old forward command1
+before Work, after terminal ACK, cause unknown. Original18ZIPs/source/diagnostics
+are retained. Read [150 evidence, reviews and reproduction](harness/evidence/150-owner-detach.md).
+Goal ACTIVE; release BLOCKED/all80aggregate gates pending. Same branch/draft PR2;
+no merge/publication. Full cancel/nativeVM/WSL2/online scope remains unfinished.
+
+## Historical149: native Podman workflow passes; SIGTERM tests pending
 
 At source148 all14native Podman work shards pass:16finite cases,8normal PTY,
 6plan/signer refusals and2cleanup-only recoveries across AMD64/ARM64. A separate
@@ -148,19 +164,18 @@ platform/backend/online gates. Earlier failures remain in their original evidenc
 
 ## Immediate implementation work
 
-1. Run all4new actual owner SIGTERM retained-refusal jobs, all14normal/authority/
-   finite/recovery jobs and ordinary checks. A green retained job is not cleanup:
-   normal qualification/exact fixture cleanup/public/full-cancel remain false.
-2. Diagnose the separate source148 DockerARM reviewed-workspace running-custody
-   refusal before READY; preserve its unknown cause and original artifact.
-   Podman14/14 passes do not erase it or grant whole CI/product readiness.
-3. Finish distinct EOF/detach/unknown/restore/foreground controls and qualified
-   full active-cancellation/public Podman admission. Preserve exact pending
-   resources/private fixtures/service, no patch, no adoption/retry or admin
-   teardown substitution. Never infer a terminal ACK from a later snapshot.
-4. Finish mandatory native/VM/WSL2 equivalence, portable trusted injection,
+1. Run all4new detach jobs and all original normal/authority/SIGTERM/finite/
+   recovery/ordinary jobs. A retained-refusal pass stays distinct from normal
+   qualification/exact cleanup/public/full-cancel; no later snapshot grants ACK.
+2. Diagnose old149 ARM64legacy forward command1 post-terminal-ACK refusal before
+   integrated Work. Preserve unknown cause/profile and original evidence;
+   do not retry mutations, substitute admin cleanup or infer a cause from passes.
+3. Finish owner EOF/unknown/restore/foreground controls and qualified full active
+   cancellation/public admission. Keep native identity, joined owned IO, exact
+   retained namespace and no result/patch where completion is unknown.
+4. Finish full native/VM/WSL2 equivalence, portable trusted injection,
    dependencies/network policies, separately limited real agents, six final
-   packages/repro/docs/final review. Runner/account choices remain deferred;
+   packages/repro/docs/final review. Runner/account choices stay deferred;
    all80aggregate gates remain pending and no full-product ETA is supported.
 
 Read the139 early backend/security reviews before stop/kill/wait or terminal work.

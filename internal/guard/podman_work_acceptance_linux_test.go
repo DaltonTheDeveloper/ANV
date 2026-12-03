@@ -41,19 +41,20 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	needRecovery := shard == "recovery"
 	pty := strings.HasPrefix(shard, "pty-")
 	authorityShard := strings.HasSuffix(shard, "-authority")
-	cancelShard := strings.HasSuffix(shard, "-cancel")
+	detachShard := strings.HasSuffix(shard, "-detach")
+	cancelShard := strings.HasSuffix(shard, "-cancel") || detachShard
 	modes := []string{"full", "stream-failure", "all-deleted", "noop"}
 	if pty {
 		mode := os.Getenv("ANV_PODMAN_WORK_PTY_MODE")
-		if cancelShard && mode != "owner-sigterm" || !cancelShard && ((!authorityShard && mode != "full" && mode != "stream-failure") || (authorityShard && mode != "plan-change" && mode != "signer-change") || mode == "signer-change" && shard != "pty-signed-authority") {
+		if cancelShard && ((!detachShard && mode != "owner-sigterm") || (detachShard && mode != "owner-detach")) || !cancelShard && ((!authorityShard && mode != "full" && mode != "stream-failure") || (authorityShard && mode != "plan-change" && mode != "signer-change") || mode == "signer-change" && shard != "pty-signed-authority") {
 			t.Fatal("explicit independent PTY owner case required")
 		}
 		modes = []string{mode}
 	}
 	switch shard {
-	case "legacy", "pty-legacy", "pty-legacy-authority", "pty-legacy-cancel":
+	case "legacy", "pty-legacy", "pty-legacy-authority", "pty-legacy-cancel", "pty-legacy-detach":
 		projectedCases = []bool{false}
-	case "signed", "pty-signed", "pty-signed-authority", "pty-signed-cancel":
+	case "signed", "pty-signed", "pty-signed-authority", "pty-signed-cancel", "pty-signed-detach":
 		projectedCases = []bool{true}
 	case "recovery":
 	default:
@@ -256,7 +257,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 						if os.WriteFile(filepath.Join(base, "owner-control"), nil, 0600) != nil {
 							t.Fatal("closed owner signal control")
 						}
-						signalReceipt, e = signalOwnedPodmanCLI(ctx, child, base, &ownerDiagnostics, 10*time.Second)
+						signalReceipt, e = runOwnedPodmanRefusal(ctx, child, base, &ownerDiagnostics, 10*time.Second, mode)
 					} else {
 						e = child.Run()
 					}
@@ -266,7 +267,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 							e = nil // verified nonzero guest status is an expected positive
 						}
 					}
-					if cancelShard && ownerExit == 1 && ctx.Err() == nil && signalReceipt["signal_dispatched"] == true && signalReceipt["child_live_before_signal"] == true && signalReceipt["joined_without_force"] == true && strings.Contains(ownerDiagnostics.String(), "returned no result; retain the selected profile/runtime state;") {
+					if cancelShard && ownerExit == 1 && ctx.Err() == nil && signalReceipt["control_action"] == mode && signalReceipt["control_accepted"] == true && signalReceipt["child_live_before_control"] == true && ((!detachShard && signalReceipt["signal_dispatched"] == true && signalReceipt["child_live_before_signal"] == true) || (detachShard && signalReceipt["signal_dispatched"] == false)) && signalReceipt["joined_without_force"] == true && strings.Contains(ownerDiagnostics.String(), "returned no result; retain the selected profile/runtime state;") {
 						e = nil
 					} else if authorityRefusal && ownerExit == 1 && ownerDiagnostics.String() == "ANV: operation refused (invalid input, permissions, or incomplete feature)\n" && ctx.Err() == nil {
 						e = nil // expected owner-authority refusal; never guest status
@@ -289,6 +290,9 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 					if e == nil && cancelShard {
 						diagnostic := ownerDiagnostics.String()
 						suffix := "; Podman transaction " + result.transaction + " returned no result; retain the selected profile/runtime state; guest/resources may remain; automatic Podman recovery unsupported\n"
+						if detachShard && !strings.Contains(diagnostic, "TTY owner requested detach") {
+							t.Fatal("detach did not reach the actual input actor")
+						}
 						if len(diagnostic) > 8192 || strings.Count(diagnostic, "\n") != 1 || !strings.HasPrefix(diagnostic, "ANV: guard refused:") || !strings.HasSuffix(diagnostic, suffix) || signalReceipt["owner_stderr_eof"] != true {
 							t.Fatal("retained diagnostic not bound to exact transaction/EOF")
 						}

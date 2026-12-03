@@ -1,6 +1,22 @@
 # Progress and review brief
 
-## Current149: native Podman workflow passes; SIGTERM tests pending
+## Current150: explicit owner detach; native acceptance pending
+
+Implemented local Ctrl-P/Ctrl-Q abort in the experimental Podman PTY input pump:
+sticky closed refusal, joined IO/restoration, no result/patch and retained state.
+Normal input/byte bounds remain; unsubmitted bytes are discarded on abort and
+keys cannot interrupt an earlier blocked write. Four new actual detach shards
+reuse strict retention proof after a protected live-child ACK; no process signal.
+Local race/vet/32Python and independent review pass; native detach is pending.
+
+At149 all4SIGTERM retained-refusal jobs, all8normal/authorityPTY jobs and all22
+ordinary jobs pass. Finite/recovery5/6: ARM64legacy fails old forward command1
+before Work, after terminal ACK, cause unknown. Original18ZIPs/source/diagnostics
+are retained. Read [150 evidence, reviews and reproduction](../../harness/evidence/150-owner-detach.md).
+Goal ACTIVE; release BLOCKED/all80aggregate gates pending. Same branch/draft PR2;
+no merge/publication. Full cancel/nativeVM/WSL2/online scope remains unfinished.
+
+## Historical149: native Podman workflow passes; SIGTERM tests pending
 
 At source148 all14native Podman work shards pass:16finite cases,8normal PTY,
 6plan/signer refusals and2cleanup-only recoveries across AMD64/ARM64. A separate
@@ -85,7 +101,7 @@ Read [145 evidence, reviews, reproduction and remaining work](../../harness/evid
 Earlier143 PR4/4PTY/8normalcase proof/data review remains historical in144;
 new145 native results are pending. Full goal ACTIVE/releaseBLOCKED/all80pending.
 
-Updated 2026-12-03, 07:00 UTC. Prepared for independent ChatGPT/Codex review.
+Updated 2026-12-03, 07:23 UTC. Prepared for independent ChatGPT/Codex review.
 
 ## Historical142 implementation checkpoint before native results
 

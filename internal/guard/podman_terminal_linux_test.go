@@ -124,7 +124,7 @@ func TestPodmanOwnedTerminalNative(t *testing.T) {
 		fmt.Fprintln(os.Stderr, "ANV_PODMAN_TERMINAL_JOINED_RESTORED")
 		return
 	}
-	for _, mode := range []string{"io", "no-control", "closed-stderr", "changed-before-raw", "wire-owner", "wire-input-error", "wire-control-cancel"} {
+	for _, mode := range []string{"io", "no-control", "closed-stderr", "changed-before-raw", "wire-owner", "wire-input-error", "wire-control-cancel", "wire-detach", "wire-detach-eof", "wire-detach-control"} {
 		t.Run(mode, func(t *testing.T) {
 			master, slave := terminalFixture(t)
 			if terminalControl(slave, func(fd int) error { return unix.IoctlSetWinsize(fd, unix.TIOCSWINSZ, &unix.Winsize{Row: 24, Col: 80}) }) != nil {
@@ -168,11 +168,17 @@ func TestPodmanOwnedTerminalNative(t *testing.T) {
 						}
 						time.Sleep(time.Millisecond)
 					}
-					if terminalControl(master, func(fd int) error { return unix.IoctlSetWinsize(fd, unix.TIOCSWINSZ, &unix.Winsize{Row: 32, Col: 120}) }) != nil {
-						t.Fatal("changed actual owner geometry")
+					if !strings.HasPrefix(mode, "wire-detach") {
+						if terminalControl(master, func(fd int) error { return unix.IoctlSetWinsize(fd, unix.TIOCSWINSZ, &unix.Winsize{Row: 32, Col: 120}) }) != nil {
+							t.Fatal("changed actual owner geometry")
+						}
 					}
 				}
-				if _, e := master.Write([]byte("owner input\n")); e != nil {
+				input := []byte("owner input\n")
+				if strings.HasPrefix(mode, "wire-detach") {
+					input = []byte{0x10, 0x11}
+				}
+				if _, e := master.Write(input); e != nil {
 					t.Fatal("positive native input", e)
 				}
 				line, e = reader.ReadString('\n')

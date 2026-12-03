@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/workspace/scratch/toolchain/go/bin/go",
+    "test",
+    "-race",
+    "-count=1",
+    "-timeout=45s",
+    "-run",
+    "^(TestPodmanDetachInputPartitions|TestPodmanOwnedTerminalNative|TestPodmanOwnedSignalControl)$",
+    "./internal/guard"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 19.267,
+  "environment": "ANV_* removed; Go1.27.4 local; GOPROXY=off/GOSUMDB=off; owned local child/PTY/in-memory HTTP only; no Podman/provider"
+}

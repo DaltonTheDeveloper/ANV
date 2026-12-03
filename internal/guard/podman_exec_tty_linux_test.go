@@ -36,6 +36,20 @@ func (c *failTTYInputConn) Write(p []byte) (int, error) {
 	return c.Conn.Write(p)
 }
 
+type detachEOFConn struct {
+	net.Conn
+	closed atomic.Bool
+}
+
+func (c *detachEOFConn) Close() error { c.closed.Store(true); return c.Conn.Close() }
+func (c *detachEOFConn) Read(p []byte) (int, error) {
+	n, e := c.Conn.Read(p)
+	if e != nil && c.closed.Load() {
+		return n, io.EOF
+	}
+	return n, e
+}
+
 func podmanTTYWireOwnerControl(t *testing.T, terminal *podmanTerminal) {
 	t.Helper()
 	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
@@ -45,7 +59,9 @@ func podmanTTYWireOwnerControl(t *testing.T, terminal *podmanTerminal) {
 	mode := os.Getenv("ANV_SYNTHETIC_PODMAN_TERMINAL")
 	failedInput := make(chan struct{})
 	var upgraded atomic.Bool
-	negative := mode == "wire-input-error" || mode == "wire-control-cancel"
+	oldNegative := mode == "wire-input-error" || mode == "wire-control-cancel"
+	detached := strings.HasPrefix(mode, "wire-detach")
+	negative := oldNegative || detached
 	var dials, resizes atomic.Int32
 	dial := func(context.Context, string, string) (net.Conn, error) {
 		if dials.Add(1) != 1 {
@@ -75,7 +91,16 @@ func podmanTTYWireOwnerControl(t *testing.T, terminal *podmanTerminal) {
 				return
 			}
 			upgraded.Store(true)
-			if negative {
+			if detached {
+				received, e := io.ReadAll(io.LimitReader(reader, 17))
+				if e != nil || len(received) != 0 {
+					fail()
+				} else {
+					serverDone <- nil
+				}
+				return
+			}
+			if oldNegative {
 				select {
 				case <-failedInput:
 					serverDone <- nil
@@ -98,7 +123,10 @@ func podmanTTYWireOwnerControl(t *testing.T, terminal *podmanTerminal) {
 			_, e = io.WriteString(server, "wire input and resize observed\n")
 			serverDone <- e
 		}()
-		if negative {
+		if mode == "wire-detach-eof" {
+			return &detachEOFConn{Conn: client}, nil
+		}
+		if oldNegative {
 			return &failTTYInputConn{Conn: client, upgraded: &upgraded, failed: failedInput}, nil
 		}
 		return client, nil
@@ -108,7 +136,7 @@ func podmanTTYWireOwnerControl(t *testing.T, terminal *podmanTerminal) {
 		count := resizes.Add(1)
 		if count == 1 && rows == 24 && columns == 80 {
 			fmt.Fprintln(os.Stderr, "ANV_PODMAN_TERMINAL_READY")
-			if mode == "wire-control-cancel" {
+			if mode == "wire-control-cancel" || mode == "wire-detach-control" {
 				<-control.Done()
 				return control.Err()
 			}
@@ -121,6 +149,12 @@ func podmanTTYWireOwnerControl(t *testing.T, terminal *podmanTerminal) {
 		return nil
 	})
 	if negative {
+		if detached {
+			var stage *podmanFailureStage
+			if !errors.As(e, &stage) || stage.stage != "TTY owner requested detach" {
+				t.Fatal("recognized detach hidden by EOF/control race", e)
+			}
+		}
 		if !errors.Is(e, errPodmanMutationUnknown) || terminal.finish() != nil || time.Since(started) >= 2*time.Second || resizes.Load() != 1 || dials.Load() != 1 {
 			t.Fatal("fatal input did not stop/control/join without success", e, resizes.Load(), dials.Load())
 		}
