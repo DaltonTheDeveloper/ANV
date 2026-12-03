@@ -21,6 +21,7 @@ PRIMITIVES = (
     'TestReviewedWorkspaceNativePIDAndClose',
     'TestReviewedWorkspaceClosedStandardInput',
     'TestReviewedWorkspaceNativeMountObservation',
+    'TestReviewedWorkspaceNativeDaemonClosedFailures',
 )
 ROOT_MARKER = b'native_UID65534_present_empty_absence_verified=true'
 

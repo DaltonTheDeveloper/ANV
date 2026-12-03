@@ -6,9 +6,9 @@ subprocess uses it, and the scripted task edits, creates and deletes text files.
 ANV exports a patch for separate owner review. Installed packages and caches are
 temporary workspace data; they are not exported or mounted from the host.
 
-The original eight signed/legacy install/cache-miss cases pass on actual native
-AMD64/ARM64 at the [recorded source](../../harness/evidence/164-163-dependency-results.json).
-The new saved-work-plan invocation below still needs fresh native acceptance.
+Eight signed/legacy saved-plan install/cache-miss cases pass on actual native
+AMD64/ARM64 at the [recorded source](../../harness/evidence/165-164-dependency-results.json).
+Current-source freshness and full-product acceptance remain separate.
 The usable runtime scope remains experimental native rootful Linux
 Docker. This does not qualify Podman, desktop VMs, WSL2, online registries or real
 Codex/Claude authentication. Those remain required by the full-product contract.

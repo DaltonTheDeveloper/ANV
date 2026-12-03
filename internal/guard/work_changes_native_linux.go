@@ -212,9 +212,23 @@ func (s *nativeChangesSession) output(ctx context.Context, args ...string) ([]by
 }
 
 func (s *nativeChangesSession) daemonCurrent(ctx context.Context) error {
-	if ctx.Err() != nil || s.prefixes() != nil || s.daemon == nil || !changesPIDLive(s.daemonPIDFD) ||
-		!changesPIDLive(s.socketPIDFD) || kernelNamespaceMapping(s.daemonPID) != nil {
-		return workRefused("reviewed workspace daemon lifetime/mapping")
+	if ctx.Err() != nil {
+		return workRefused("reviewed workspace daemon lifetime/mapping: owner context")
+	}
+	if s.prefixes() != nil {
+		return workRefused("reviewed workspace daemon lifetime/mapping: pinned prefixes")
+	}
+	if s.daemon == nil {
+		return workRefused("reviewed workspace daemon lifetime/mapping: original proc handle")
+	}
+	if !changesPIDLive(s.daemonPIDFD) {
+		return workRefused("reviewed workspace daemon lifetime/mapping: daemon process probe")
+	}
+	if !changesPIDLive(s.socketPIDFD) {
+		return workRefused("reviewed workspace daemon lifetime/mapping: socket peer process probe")
+	}
+	if kernelNamespaceMapping(s.daemonPID) != nil {
+		return workRefused("reviewed workspace daemon lifetime/mapping: observer namespace mapping")
 	}
 	heldSocket, e := changesStamp(s.socket)
 	if e != nil || heldSocket != s.socketStamp {

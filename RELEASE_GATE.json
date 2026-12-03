@@ -9,7 +9,7 @@
   "broader_host_agent_goal_complete": false,
   "blockers": [
     "All 80 full-product gates must pass; core/lifecycle/native candidate proof cannot replace missing scopes",
-    "Full migration fault/rebind/multiple-original coverage and portable trusted-application injection pending; reviewed core migration/projection passes six-native and real Linux Docker tests",
+    "Exhaustive migration/rebind/native filesystem faults and portable trusted-application injection remain pending; core, multiple-original lifecycle and signed projection have separately scoped six-native acceptance",
     "Common Docker/Podman native/VM workspace admission and recovery pending; rootful native Linux service provisioning verified in045, opt-in Docker workspace recovery verified in040/045",
     "Complete cross-platform PTY/full reviewed sandbox changes/dependency/network/real online-agent workflow pending; native-root Linux Docker text42cases and sixnative/manual/legacyPTY candidate-byte proof135verified; other platforms/backends/fullonline scope pending",
     "Actual WSL2 and full native/backend/profile positive-negative attack matrix pending",
@@ -44,7 +44,7 @@
     "Cross-platform reviewed sandbox create/edit/delete text qualification; binary patches remain unsupported",
     "Exhaustive power-loss/daemon-disconnect recovery",
     "Full native trusted-application/backend/online gates including WSL2",
-    "Migration multi-original/rebind and exhaustive native filesystem/fault cases"
+    "Exhaustive migration rebind/native filesystem/fault scenarios"
   ],
   "residual_limits": [
     "Trusted owner host, authority, daemon and reviewed image; unrestricted host agents can read retained originals",
@@ -377,9 +377,9 @@
   "source153_final_jobs": "harness/evidence/154-153-final-jobs.json",
   "source153_failure_evidence": "harness/evidence/154-153-native-results.json",
   "current_ci_required_job_count": 71,
-  "current_progress_checkpoint": "harness/evidence/164-saved-work-plans.md",
-  "current_ci_snapshot": "harness/evidence/164-163-final-jobs.json",
-  "current_ci_snapshot_scope": "Exact49bsource71jobsFINAL64success6failure1skipped. Bothnativedependencyjobs/8casesoriginalZIP/API/source/image/preamble/channels/manualpatchreplayPASS. BothWindowscoreCLI/fulluploadPASS butsupplementchecksumFAIL/assemblySKIPPED. Other3components Dockerdaemoncustodyx2/Podmanfinitepostgateunknown plusfullgate. Noall6/wholecohort/current164/fullproductpass.",
+  "current_progress_checkpoint": "harness/evidence/165-closed-custody-diagnostics.md",
+  "current_ci_snapshot": "harness/evidence/165-164-final-jobs.json",
+  "current_ci_snapshot_scope": "Exact2b3bsource71jobsFINAL67success4failure. All6native/fullassemblystatusPASS;6smallbundles+6originalchecksumreceipts+4completecanonicalsourcechunksAPI/Gitverified;assemblydecodedlog6binary/sourcehash/footerPASS, full72MBZIPunread.8saveddependencyoriginalZIPcasesPASS.3Podmanfailuresunknown+requiredfullgate; nowholecohort/current165/root/fullproductpass.",
   "podman_owner_finite_cli_verified_source": "0ee7357b087b78bb16ab18887b2b929f634368c0",
   "podman_owner_finite_cli_verified_evidence": "harness/evidence/156-154-finite-results.json",
   "podman_owner_finite_cancel_verified_source": "0ee7357b087b78bb16ab18887b2b929f634368c0",
@@ -483,5 +483,21 @@
     "harness/evidence/164-security-review.md"
   ],
   "native_checksum_producer_portability_fix_implemented": true,
-  "native_checksum_producer_portability_native_acceptance": false
+  "native_checksum_producer_portability_native_acceptance": false,
+  "owner_work_plans_verified_source": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8",
+  "owner_work_plans_verified_evidence": "harness/evidence/165-164-dependency-results.json",
+  "owner_work_plans_verified_scope": "All6nativecompiledplanCLIforms/testgroups/APIreportbinarychecks and8actualnativeDockerAMD64ARM64signedlegacycanonicalJSON/digest/work-run/install/cachemiss/preamble/network/channels/patchreplayPASS. Authororiginalarchivechecks, notindependentnative reexecution/absentCLI-A-Bcopyreplay. Current165root/PTY/Podmansavedplan/fullproductrefreshpending.",
+  "native_checksum_producer_portability_verified_source": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8",
+  "native_checksum_producer_portability_verified_evidence": "harness/evidence/165-164-native-results.json",
+  "native_checksum_producer_portability_verified_scope": "All6actualnativeoriginalA/Btablesidentical/ASCII-case-sensitivefilenameorder/UTF8LF, includingbothWindows;6strictbundle/completecanonicalsourceGitchecks andprimaryCIassemblyPASS. Full72MBassemblyarchiveunread, noindependentall6CLI-A-Bcopyorcrosshostreplay/fullproductclaim.",
+  "closed_custody_diagnostics_implemented": true,
+  "closed_custody_diagnostics_native_acceptance": false,
+  "closed_custody_diagnostics_scope": "Fixedfirstfailedlabels only,same27orderedpredicates/closecounts/Errmembership/zeroresults/no retry oradmission. Newrootown-processnegativecontrolsselectedbyexistingnativeprelude, actualsource165root/provideracceptancePENDING; historicalcausesunknown.",
+  "closed_custody_diagnostics_reviews": [
+    "harness/evidence/165-backend-review.md",
+    "harness/evidence/165-security-review.md"
+  ],
+  "multi_original_migration_verified_source": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8",
+  "multi_original_migration_verified_evidence": "harness/evidence/165-164-native-results.json",
+  "multi_original_migration_verified_scope": "SixactualnativeCLI/core reports/flags/uncachedtestandcommandstatuses verified via originalAPI-pinned bundles/sourceGit, with existingmulti-original lifecycle/unionprojection controls. Notexhaustiverebind/fault/trustedapp/backend/fullproduct, current165artifactrefreshpending."
 }

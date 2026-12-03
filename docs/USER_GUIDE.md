@@ -5,8 +5,8 @@ Use synthetic values during development. A runnable
 reviewed text package inside the disposable workspace; the original eight native
 cases pass at their recorded source.
 Saved public [work plans](WORK_PLANS.md) keep reviewed arguments and their digest
-for later invocation; every execution repeats existing checks. New native
-acceptance is pending. The full cross-platform/online product
+for later invocation; every execution repeats existing checks. Native CLI and
+finite acceptance is source-bound; current refresh remains separate. The full cross-platform/online product
 release gate is BLOCKED; a historical Linux subset does not complete it. The
 baseline independent review does not cover new workspace code; real workspace
 acceptance is recorded separately. Go 1.26+ builds

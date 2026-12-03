@@ -224,7 +224,8 @@ func TestPodmanLivePublicationClosedKindsAndFreshBinding(t *testing.T) {
 func TestPodmanLivePublicationFullBoundaryPreservation(t *testing.T) {
 	// Pinned46cf function text and ordered full/native/action calls. Only the
 	// local publication method name and the single additional sealed-state
-	// refusal are normalized. Closed wrappers are checked exactly before
+	// refusal are normalized. Native diagnostics have a separately reviewed
+	// exact body pin with unchanged ordered predicates. Closed wrappers are checked exactly before
 	// following their locked/legacy-false bodies. This is a structural guard,
 	// not a substitute for actual phase/custody/fault and request-order tests.
 	raw, e := os.ReadFile("podman_provider.go")
@@ -238,7 +239,7 @@ func TestPodmanLivePublicationFullBoundaryPreservation(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	expected := map[string]string{"current": "aff0a0fd33996b53935dc98ff5d94a81ae61cd2b7cb46dcfd97dd63e9db28063", "native": "85e95b8b4c7cf7aa6f29c84299355df4b9b4ccc5a64d3d85beb5f263ecd36415"}
+	expected := map[string]string{"current": "aff0a0fd33996b53935dc98ff5d94a81ae61cd2b7cb46dcfd97dd63e9db28063", "native": "22cfc1788c3f8356d37fd87f431c1c40289ab2fefee38f1847b131cebf8cb765"}
 	var calls []string
 	wrappers := map[string]string{
 		"transition": `{

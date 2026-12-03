@@ -4,8 +4,10 @@
 command. `work-run` checks a separately retained SHA256 digest and invokes the
 existing dispatcher with those arguments and the original input/output handles.
 This avoids reconstructing snapshot, image, change-plan and backend settings for
-a later invocation. Native acceptance of the new command is pending; it does
-not admit another backend, platform, network mode or agent.
+a later invocation. Six native CLI forms and eight finite Docker saved-plan
+sessions pass at the [recorded source](../harness/evidence/165-164-native-results.json).
+Current-source refresh and broader PTY/Podman/VM/online qualification remain
+separate; this admits no additional backend, platform, network mode or agent.
 
 Prepare and review the snapshot, immutable image and change plan using the
 [user guide](USER_GUIDE.md). Run owner commands outside any agent:

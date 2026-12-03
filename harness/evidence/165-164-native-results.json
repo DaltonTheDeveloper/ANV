@@ -1,0 +1,1061 @@
+{
+  "source_commit": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8",
+  "actual_checkout": "a1625906210dc1ef3bdda8e92df5da435235f6a9",
+  "same_full_git_tree": "7f97872a30c7b2159e73ed51092e9f4e3e0dd995",
+  "classification": "SIX_NATIVE_CORE_SAVED_WORK_PLAN_AND_CANONICAL_SOURCE_COMPONENT_ONLY",
+  "six_bundles_API_and_payload_verified": true,
+  "all6_native_compiled_saved_plan_forms_verified": true,
+  "all6_original_checksum_receipts_ASCII_order_LF_AB_identity_verified": true,
+  "complete_linux_amd64_source_against_exact_git_verified": true,
+  "six_raw_tar_producer_declarations_agree": true,
+  "primary_assembly_job_status": "success; full72MBassemblyarchiveunread",
+  "independent_native_or_candidate_execution": false,
+  "independent_actual_cli_a_b_reread": false,
+  "full_product_completion": false,
+  "current165_diagnostic_root_acceptance": false,
+  "artifacts": [
+    {
+      "id": 15752015465,
+      "name": "native-inspection-windows-arm64",
+      "size_in_bytes": 2945584,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15752015465",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15752015465/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:54:43Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:54:43Z",
+      "digest": "sha256:1e54615f9a4dee79d4607c0576d55b72792ed0cc98a21c8bd7db2108a39a7146",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    },
+    {
+      "id": 15751726146,
+      "name": "native-inspection-linux-amd64",
+      "size_in_bytes": 3564850,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15751726146",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15751726146/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:50:15Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:50:15Z",
+      "digest": "sha256:bb873d4f0444460cb54e9a1778c91fcd4efe868c23e536639587c0a560cf25be",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    },
+    {
+      "id": 15751491990,
+      "name": "native-inspection-windows-amd64",
+      "size_in_bytes": 3289159,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15751491990",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15751491990/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:54:19Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:54:19Z",
+      "digest": "sha256:4c543494f88d878592241eacc8db2866d3bf56891f80955e1337ce762d0dc6c7",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    },
+    {
+      "id": 15751337644,
+      "name": "native-inspection-darwin-amd64",
+      "size_in_bytes": 3230370,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15751337644",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15751337644/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:54:36Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:54:36Z",
+      "digest": "sha256:86c655b49415a4bcb3fe59523e69abf12a7faf9fdbdee915f260b7543056a71c",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    },
+    {
+      "id": 15751227547,
+      "name": "native-checksums-darwin-amd64",
+      "size_in_bytes": 20130,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15751227547",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15751227547/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:54:32Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:54:32Z",
+      "digest": "sha256:f903fbf5d5b8f54de8151d91cccbecbbd1d17d162a81232553a12fcd3e979ef0",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    },
+    {
+      "id": 15751172700,
+      "name": "native-checksums-windows-amd64",
+      "size_in_bytes": 20981,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15751172700",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15751172700/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:54:16Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:54:16Z",
+      "digest": "sha256:7fe5af4c750258f13acc7f5647820cfd4d551142f6926f31c7037054be505d08",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    },
+    {
+      "id": 15750869511,
+      "name": "native-checksums-darwin-arm64",
+      "size_in_bytes": 20021,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15750869511",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15750869511/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:52:02Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:52:02Z",
+      "digest": "sha256:57b8cb5c18e0f4289db2c00a92ef2006b554d6f2afec61b83979f6a335e53e21",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    },
+    {
+      "id": 15750424411,
+      "name": "native-inspection-linux-arm64",
+      "size_in_bytes": 3224368,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15750424411",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15750424411/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:50:18Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:50:18Z",
+      "digest": "sha256:1f1ecf9bad8e237a78788f58a07435b88585dd51873a4d66dafd89d63944f9b5",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    },
+    {
+      "id": 15749678655,
+      "name": "native-checksums-linux-amd64",
+      "size_in_bytes": 20907,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15749678655",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15749678655/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:50:13Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:50:13Z",
+      "digest": "sha256:6d05eb1fca3cd4615d15255ee4fa8705c8ed70979d3fc0375fc2b7fa6749a3db",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    },
+    {
+      "id": 15749598853,
+      "name": "native-inspection-darwin-arm64",
+      "size_in_bytes": 2978652,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15749598853",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15749598853/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:52:05Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:52:05Z",
+      "digest": "sha256:f70fe5da1491c29ae0d499405b72be8ac7a06c2c3765a873fd59cb226e90af39",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    },
+    {
+      "id": 15749333634,
+      "name": "native-source-002",
+      "size_in_bytes": 16779559,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15749333634",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15749333634/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:50:20Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:50:20Z",
+      "digest": "sha256:13d0873bbe75b87cd10740072f6cdf6b67aa97d067e590cb904431897bd52851",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    },
+    {
+      "id": 15749303625,
+      "name": "native-checksums-linux-arm64",
+      "size_in_bytes": 21028,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15749303625",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15749303625/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:50:16Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:50:16Z",
+      "digest": "sha256:940b14adc7eb0360e8d9a87309aa993002a9a18770df940077e1648184911471",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    },
+    {
+      "id": 15749148694,
+      "name": "native-source-003",
+      "size_in_bytes": 3086404,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15749148694",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15749148694/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:50:21Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:50:21Z",
+      "digest": "sha256:189eb52afc86b8f7a3d8fe475d8c83ba827d04a8ed6f9bba6c752b32f3a5971b",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    },
+    {
+      "id": 15749134294,
+      "name": "native-checksums-windows-arm64",
+      "size_in_bytes": 20998,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15749134294",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15749134294/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:54:39Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:54:39Z",
+      "digest": "sha256:15fe6882b0c17de53cbb64c3c07604c085ae48e50c98283210a6aee29d366925",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    },
+    {
+      "id": 15749038724,
+      "name": "native-source-000",
+      "size_in_bytes": 16746634,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15749038724",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15749038724/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:50:17Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:50:17Z",
+      "digest": "sha256:e73c1ad97b4adaa78ea1a36a4a6f743b2ae8e5df57dc15fb48fc867ee0412d8b",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    },
+    {
+      "id": 15748928876,
+      "name": "native-source-001",
+      "size_in_bytes": 16782434,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15748928876",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15748928876/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:50:19Z",
+      "expires_at": "2027-03-03T16:48:48Z",
+      "updated_at": "2026-12-03T16:50:19Z",
+      "digest": "sha256:8568a2944bdf67712574540468d982d7191f25de8dc9d529a4b157b7842b0de2",
+      "workflow_run": {
+        "id": 47155040066,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+      }
+    }
+  ],
+  "indexes": {
+    "darwin/amd64": {
+      "classification": "DEVELOPMENT_NATIVE_INSPECTION_ONLY",
+      "files": {
+        "BUILD_PROFILE": {
+          "bytes": 34,
+          "sha256": "02d9b21b0bb8173c8fc88fd7b8948770ce4f6d9dd7a219efd61547b2c8e3f268"
+        },
+        "LICENSE": {
+          "bytes": 1073,
+          "sha256": "17e16fb97385b6c3b3ba728e2215d408d85ef4cb947ba4034f7c44e850e96a6b"
+        },
+        "SOURCE_COMMIT": {
+          "bytes": 41,
+          "sha256": "c82a5ed64547900653d27081435aa6b4cad2bb2ec78a38b05f0d9b7fd433b196"
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "bytes": 3249,
+          "sha256": "07a270182ad6182668272b20299465a155315deddd1fed6168c23a44b6d8350d"
+        },
+        "TOOLCHAIN": {
+          "bytes": 33,
+          "sha256": "9a6c2faeea0110239d94d88e21107933137e5df4485397b27c3efd0e3be4a756"
+        },
+        "build-a.SHA256SUMS": {
+          "bytes": 566,
+          "sha256": "095ffcbf831b22dbecbc358524fb8146a1116f085aef1ad78f09f67ca672b376"
+        },
+        "build-b.SHA256SUMS": {
+          "bytes": 566,
+          "sha256": "095ffcbf831b22dbecbc358524fb8146a1116f085aef1ad78f09f67ca672b376"
+        },
+        "candidate.bin": {
+          "bytes": 7502576,
+          "sha256": "7ace8ccdab1b2b5a9b5351fc84b15f7fac7a1ef5d2996a966b5b87ba79060d05"
+        },
+        "native-core.json": {
+          "bytes": 222729,
+          "sha256": "3832a0a0b1ea59cdddf8ec1c8e819cf580ec43d5a4189674165e16cdd7f4a7c7"
+        }
+      },
+      "full_product_completion": false,
+      "publication_authorized": false,
+      "schema_version": 1,
+      "source": {
+        "bytes": 53472343,
+        "parts": [
+          {
+            "bytes": 16777216,
+            "name": "000.bin",
+            "sha256": "c6aded7cf806f8276536ccc1253cde6cfbbe407493915fe42413a169262f67dc"
+          },
+          {
+            "bytes": 16777216,
+            "name": "001.bin",
+            "sha256": "075d04342c84fa5bda469f9907474a82f55d3de60ded54412251c0b5d07199c3"
+          },
+          {
+            "bytes": 16777216,
+            "name": "002.bin",
+            "sha256": "b0ff34cacefda85aee2c146da833cbd001ba6a43dc14a2c23493b6587b176b6e"
+          },
+          {
+            "bytes": 3140695,
+            "name": "003.bin",
+            "sha256": "2a1340c9e878d5bebd55a83e3fe2fb2d761f8859cdc169e26def7ed2454b554d"
+          }
+        ],
+        "sha256": "81c26f85b00d3cd3c12471670c5e8a1092d54aae0887fc30de49cda11bad0a27",
+        "tar_bytes": 101888000,
+        "tar_sha256": "0cc7e8a968231494b9ec2e058b97ab69f78813aed895df5d813933de86772f99"
+      },
+      "source_commit": "a1625906210dc1ef3bdda8e92df5da435235f6a9",
+      "target": "darwin/amd64"
+    },
+    "darwin/arm64": {
+      "classification": "DEVELOPMENT_NATIVE_INSPECTION_ONLY",
+      "files": {
+        "BUILD_PROFILE": {
+          "bytes": 34,
+          "sha256": "1e9b9e15493bb8bd1aa2c75c68e69857b8bdfd463d11a1eaf24750c0193fd837"
+        },
+        "LICENSE": {
+          "bytes": 1073,
+          "sha256": "17e16fb97385b6c3b3ba728e2215d408d85ef4cb947ba4034f7c44e850e96a6b"
+        },
+        "SOURCE_COMMIT": {
+          "bytes": 41,
+          "sha256": "c82a5ed64547900653d27081435aa6b4cad2bb2ec78a38b05f0d9b7fd433b196"
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "bytes": 3249,
+          "sha256": "07a270182ad6182668272b20299465a155315deddd1fed6168c23a44b6d8350d"
+        },
+        "TOOLCHAIN": {
+          "bytes": 33,
+          "sha256": "c6f1c8d54aedc3afa72560d934397ad6c33b28f1b4d3546ec53176439b2397d5"
+        },
+        "build-a.SHA256SUMS": {
+          "bytes": 566,
+          "sha256": "05bd0ec41e0b150051e6964a0d98232601248abdf9f013d6bd8fa28b4df7ef3e"
+        },
+        "build-b.SHA256SUMS": {
+          "bytes": 566,
+          "sha256": "05bd0ec41e0b150051e6964a0d98232601248abdf9f013d6bd8fa28b4df7ef3e"
+        },
+        "candidate.bin": {
+          "bytes": 6924978,
+          "sha256": "771c78b9ee598ddb698eadd6c843eee10a73b2434b63fcb07f5f87b7983cf7bc"
+        },
+        "native-core.json": {
+          "bytes": 222732,
+          "sha256": "fcaa031af067078328d0a562a595e8e5307dde3fc245ee77f910743001bd584c"
+        }
+      },
+      "full_product_completion": false,
+      "publication_authorized": false,
+      "schema_version": 1,
+      "source": {
+        "bytes": 53472343,
+        "parts": [
+          {
+            "bytes": 16777216,
+            "name": "000.bin",
+            "sha256": "c6aded7cf806f8276536ccc1253cde6cfbbe407493915fe42413a169262f67dc"
+          },
+          {
+            "bytes": 16777216,
+            "name": "001.bin",
+            "sha256": "075d04342c84fa5bda469f9907474a82f55d3de60ded54412251c0b5d07199c3"
+          },
+          {
+            "bytes": 16777216,
+            "name": "002.bin",
+            "sha256": "b0ff34cacefda85aee2c146da833cbd001ba6a43dc14a2c23493b6587b176b6e"
+          },
+          {
+            "bytes": 3140695,
+            "name": "003.bin",
+            "sha256": "2a1340c9e878d5bebd55a83e3fe2fb2d761f8859cdc169e26def7ed2454b554d"
+          }
+        ],
+        "sha256": "81c26f85b00d3cd3c12471670c5e8a1092d54aae0887fc30de49cda11bad0a27",
+        "tar_bytes": 101888000,
+        "tar_sha256": "0cc7e8a968231494b9ec2e058b97ab69f78813aed895df5d813933de86772f99"
+      },
+      "source_commit": "a1625906210dc1ef3bdda8e92df5da435235f6a9",
+      "target": "darwin/arm64"
+    },
+    "linux/amd64": {
+      "classification": "DEVELOPMENT_NATIVE_INSPECTION_ONLY",
+      "files": {
+        "BUILD_PROFILE": {
+          "bytes": 33,
+          "sha256": "efc351b7702ee928ee63a775d85d13da2730c2b8b460bd6dd90e0e7477fb0dc2"
+        },
+        "LICENSE": {
+          "bytes": 1073,
+          "sha256": "17e16fb97385b6c3b3ba728e2215d408d85ef4cb947ba4034f7c44e850e96a6b"
+        },
+        "SOURCE_COMMIT": {
+          "bytes": 41,
+          "sha256": "c82a5ed64547900653d27081435aa6b4cad2bb2ec78a38b05f0d9b7fd433b196"
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "bytes": 3249,
+          "sha256": "07a270182ad6182668272b20299465a155315deddd1fed6168c23a44b6d8350d"
+        },
+        "TOOLCHAIN": {
+          "bytes": 32,
+          "sha256": "a29205bd83967c2f70e6768fae009600038d6056499fa289de9d5f9b79beaef4"
+        },
+        "build-a.SHA256SUMS": {
+          "bytes": 565,
+          "sha256": "2d1d5be7c0aab59c1fffd8b12c2a8e385269387ac587ab35f1f5356c2210753f"
+        },
+        "build-b.SHA256SUMS": {
+          "bytes": 565,
+          "sha256": "2d1d5be7c0aab59c1fffd8b12c2a8e385269387ac587ab35f1f5356c2210753f"
+        },
+        "candidate.bin": {
+          "bytes": 8319100,
+          "sha256": "dd9e4c315f4f2898bb23d0504422c4b381b0eaf6108fd226481d40e4839b5347"
+        },
+        "migration-cross-filesystem.json": {
+          "bytes": 2192,
+          "sha256": "8485a88cda47a6cdfb07f0dc30d4e796512e2208bd17955a762ca5bce8e48a2a"
+        },
+        "native-core.json": {
+          "bytes": 222069,
+          "sha256": "95b882682c60c67ed704412222ed3972ac8aac8741748595a95e8d64d19c62de"
+        }
+      },
+      "full_product_completion": false,
+      "publication_authorized": false,
+      "schema_version": 1,
+      "source": {
+        "bytes": 53472343,
+        "parts": [
+          {
+            "bytes": 16777216,
+            "name": "000.bin",
+            "sha256": "c6aded7cf806f8276536ccc1253cde6cfbbe407493915fe42413a169262f67dc"
+          },
+          {
+            "bytes": 16777216,
+            "name": "001.bin",
+            "sha256": "075d04342c84fa5bda469f9907474a82f55d3de60ded54412251c0b5d07199c3"
+          },
+          {
+            "bytes": 16777216,
+            "name": "002.bin",
+            "sha256": "b0ff34cacefda85aee2c146da833cbd001ba6a43dc14a2c23493b6587b176b6e"
+          },
+          {
+            "bytes": 3140695,
+            "name": "003.bin",
+            "sha256": "2a1340c9e878d5bebd55a83e3fe2fb2d761f8859cdc169e26def7ed2454b554d"
+          }
+        ],
+        "sha256": "81c26f85b00d3cd3c12471670c5e8a1092d54aae0887fc30de49cda11bad0a27",
+        "tar_bytes": 101888000,
+        "tar_sha256": "0cc7e8a968231494b9ec2e058b97ab69f78813aed895df5d813933de86772f99"
+      },
+      "source_commit": "a1625906210dc1ef3bdda8e92df5da435235f6a9",
+      "target": "linux/amd64"
+    },
+    "linux/arm64": {
+      "classification": "DEVELOPMENT_NATIVE_INSPECTION_ONLY",
+      "files": {
+        "BUILD_PROFILE": {
+          "bytes": 33,
+          "sha256": "e1ec2d4b20d2f397f34503d7c3221ffa659f3abb67b4b2a9e6a1b8d63b38c408"
+        },
+        "LICENSE": {
+          "bytes": 1073,
+          "sha256": "17e16fb97385b6c3b3ba728e2215d408d85ef4cb947ba4034f7c44e850e96a6b"
+        },
+        "SOURCE_COMMIT": {
+          "bytes": 41,
+          "sha256": "c82a5ed64547900653d27081435aa6b4cad2bb2ec78a38b05f0d9b7fd433b196"
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "bytes": 3249,
+          "sha256": "07a270182ad6182668272b20299465a155315deddd1fed6168c23a44b6d8350d"
+        },
+        "TOOLCHAIN": {
+          "bytes": 32,
+          "sha256": "9da111d509234fc14ad21a2b2e16353665c0614e7d3e8495c01f8cfa3398670e"
+        },
+        "build-a.SHA256SUMS": {
+          "bytes": 565,
+          "sha256": "2c6318c24978da855ca91f566b501452b1db0c00020c0e3c909381c0b6a2c78c"
+        },
+        "build-b.SHA256SUMS": {
+          "bytes": 565,
+          "sha256": "2c6318c24978da855ca91f566b501452b1db0c00020c0e3c909381c0b6a2c78c"
+        },
+        "candidate.bin": {
+          "bytes": 7667836,
+          "sha256": "5f73efe845199b0a82b8425022863f60be8c8c8940df8ed7a3815161c6c27c30"
+        },
+        "migration-cross-filesystem.json": {
+          "bytes": 2194,
+          "sha256": "b6c68addacaf1aef82d05a04f32cf7f7bb26ad1315280e8f53b098b1ce720c5f"
+        },
+        "native-core.json": {
+          "bytes": 222076,
+          "sha256": "dd4b8777262760b47e53240abde18d1641d00e71fc59a6958846d9b750080fa3"
+        }
+      },
+      "full_product_completion": false,
+      "publication_authorized": false,
+      "schema_version": 1,
+      "source": {
+        "bytes": 53472343,
+        "parts": [
+          {
+            "bytes": 16777216,
+            "name": "000.bin",
+            "sha256": "c6aded7cf806f8276536ccc1253cde6cfbbe407493915fe42413a169262f67dc"
+          },
+          {
+            "bytes": 16777216,
+            "name": "001.bin",
+            "sha256": "075d04342c84fa5bda469f9907474a82f55d3de60ded54412251c0b5d07199c3"
+          },
+          {
+            "bytes": 16777216,
+            "name": "002.bin",
+            "sha256": "b0ff34cacefda85aee2c146da833cbd001ba6a43dc14a2c23493b6587b176b6e"
+          },
+          {
+            "bytes": 3140695,
+            "name": "003.bin",
+            "sha256": "2a1340c9e878d5bebd55a83e3fe2fb2d761f8859cdc169e26def7ed2454b554d"
+          }
+        ],
+        "sha256": "81c26f85b00d3cd3c12471670c5e8a1092d54aae0887fc30de49cda11bad0a27",
+        "tar_bytes": 101888000,
+        "tar_sha256": "0cc7e8a968231494b9ec2e058b97ab69f78813aed895df5d813933de86772f99"
+      },
+      "source_commit": "a1625906210dc1ef3bdda8e92df5da435235f6a9",
+      "target": "linux/arm64"
+    },
+    "windows/amd64": {
+      "classification": "DEVELOPMENT_NATIVE_INSPECTION_ONLY",
+      "files": {
+        "BUILD_PROFILE": {
+          "bytes": 35,
+          "sha256": "ac650345e0499e28211dabc9bca9bc101a2dd7f7492a1f4b5115bf240f09b643"
+        },
+        "LICENSE": {
+          "bytes": 1094,
+          "sha256": "f16eee15789be972e0d3166bd9f16cb3b0c8a88b8f6989e6f3e468eca436a17a"
+        },
+        "SOURCE_COMMIT": {
+          "bytes": 41,
+          "sha256": "c82a5ed64547900653d27081435aa6b4cad2bb2ec78a38b05f0d9b7fd433b196"
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "bytes": 3314,
+          "sha256": "af3a872b554975cb336c74f239cf18a46ad1b1c5dd6ecafea7a096f7b8a5f90b"
+        },
+        "TOOLCHAIN": {
+          "bytes": 34,
+          "sha256": "bd74e61f96314b4c2e72e63319395345bc2817752bbdd3fc177a9edb2eb2ba14"
+        },
+        "build-a.SHA256SUMS": {
+          "bytes": 571,
+          "sha256": "499043b0227cddbc144845110ca2dbd986eb81a6820dee2e57d36ca51183eecf"
+        },
+        "build-b.SHA256SUMS": {
+          "bytes": 571,
+          "sha256": "499043b0227cddbc144845110ca2dbd986eb81a6820dee2e57d36ca51183eecf"
+        },
+        "candidate.bin": {
+          "bytes": 7673344,
+          "sha256": "49c2c76860b65d3ba601653c9ca6846b6f5e0a1c19a6abd827c938c2bc22af7c"
+        },
+        "native-core.json": {
+          "bytes": 225981,
+          "sha256": "6b04fdf59e1693e52ee5b6830f61e85f873d88e6f2ba8e88c1e9ad79593bd569"
+        }
+      },
+      "full_product_completion": false,
+      "publication_authorized": false,
+      "schema_version": 1,
+      "source": {
+        "bytes": 53472343,
+        "parts": [
+          {
+            "bytes": 16777216,
+            "name": "000.bin",
+            "sha256": "c6aded7cf806f8276536ccc1253cde6cfbbe407493915fe42413a169262f67dc"
+          },
+          {
+            "bytes": 16777216,
+            "name": "001.bin",
+            "sha256": "075d04342c84fa5bda469f9907474a82f55d3de60ded54412251c0b5d07199c3"
+          },
+          {
+            "bytes": 16777216,
+            "name": "002.bin",
+            "sha256": "b0ff34cacefda85aee2c146da833cbd001ba6a43dc14a2c23493b6587b176b6e"
+          },
+          {
+            "bytes": 3140695,
+            "name": "003.bin",
+            "sha256": "2a1340c9e878d5bebd55a83e3fe2fb2d761f8859cdc169e26def7ed2454b554d"
+          }
+        ],
+        "sha256": "81c26f85b00d3cd3c12471670c5e8a1092d54aae0887fc30de49cda11bad0a27",
+        "tar_bytes": 101888000,
+        "tar_sha256": "0cc7e8a968231494b9ec2e058b97ab69f78813aed895df5d813933de86772f99"
+      },
+      "source_commit": "a1625906210dc1ef3bdda8e92df5da435235f6a9",
+      "target": "windows/amd64"
+    },
+    "windows/arm64": {
+      "classification": "DEVELOPMENT_NATIVE_INSPECTION_ONLY",
+      "files": {
+        "BUILD_PROFILE": {
+          "bytes": 35,
+          "sha256": "e622fe2011c2ac37fcff16b170d01a080e5962ccfe49694df9f83189d60646a9"
+        },
+        "LICENSE": {
+          "bytes": 1094,
+          "sha256": "f16eee15789be972e0d3166bd9f16cb3b0c8a88b8f6989e6f3e468eca436a17a"
+        },
+        "SOURCE_COMMIT": {
+          "bytes": 41,
+          "sha256": "c82a5ed64547900653d27081435aa6b4cad2bb2ec78a38b05f0d9b7fd433b196"
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "bytes": 3314,
+          "sha256": "af3a872b554975cb336c74f239cf18a46ad1b1c5dd6ecafea7a096f7b8a5f90b"
+        },
+        "TOOLCHAIN": {
+          "bytes": 34,
+          "sha256": "866bd83420b020987acd975400c321c8aa1b1d693b082f35a1d1db01b2dba3c2"
+        },
+        "build-a.SHA256SUMS": {
+          "bytes": 571,
+          "sha256": "1d72f043a40e33536c49c9747103ce400e0dad2fc673d90078f30da13c688a02"
+        },
+        "build-b.SHA256SUMS": {
+          "bytes": 571,
+          "sha256": "1d72f043a40e33536c49c9747103ce400e0dad2fc673d90078f30da13c688a02"
+        },
+        "candidate.bin": {
+          "bytes": 6949376,
+          "sha256": "2a2e230fe20f5b4894f0547634a6c97be434cd76722b7e6dfda45fd85c1411f4"
+        },
+        "native-core.json": {
+          "bytes": 225979,
+          "sha256": "78b5f096ed03f71d0bd9a000038c4a3540158d14d627a5ae4bf55384099e32de"
+        }
+      },
+      "full_product_completion": false,
+      "publication_authorized": false,
+      "schema_version": 1,
+      "source": {
+        "bytes": 53472343,
+        "parts": [
+          {
+            "bytes": 16777216,
+            "name": "000.bin",
+            "sha256": "c6aded7cf806f8276536ccc1253cde6cfbbe407493915fe42413a169262f67dc"
+          },
+          {
+            "bytes": 16777216,
+            "name": "001.bin",
+            "sha256": "075d04342c84fa5bda469f9907474a82f55d3de60ded54412251c0b5d07199c3"
+          },
+          {
+            "bytes": 16777216,
+            "name": "002.bin",
+            "sha256": "b0ff34cacefda85aee2c146da833cbd001ba6a43dc14a2c23493b6587b176b6e"
+          },
+          {
+            "bytes": 3140695,
+            "name": "003.bin",
+            "sha256": "2a1340c9e878d5bebd55a83e3fe2fb2d761f8859cdc169e26def7ed2454b554d"
+          }
+        ],
+        "sha256": "81c26f85b00d3cd3c12471670c5e8a1092d54aae0887fc30de49cda11bad0a27",
+        "tar_bytes": 101888000,
+        "tar_sha256": "0cc7e8a968231494b9ec2e058b97ab69f78813aed895df5d813933de86772f99"
+      },
+      "source_commit": "a1625906210dc1ef3bdda8e92df5da435235f6a9",
+      "target": "windows/arm64"
+    }
+  },
+  "derived_report_copy_entries": [
+    {
+      "entry": "darwin/amd64/BUILD_PROFILE",
+      "bytes": 34,
+      "sha256": "02d9b21b0bb8173c8fc88fd7b8948770ce4f6d9dd7a219efd61547b2c8e3f268"
+    },
+    {
+      "entry": "darwin/amd64/LICENSE",
+      "bytes": 1073,
+      "sha256": "17e16fb97385b6c3b3ba728e2215d408d85ef4cb947ba4034f7c44e850e96a6b"
+    },
+    {
+      "entry": "darwin/amd64/SOURCE_COMMIT",
+      "bytes": 41,
+      "sha256": "c82a5ed64547900653d27081435aa6b4cad2bb2ec78a38b05f0d9b7fd433b196"
+    },
+    {
+      "entry": "darwin/amd64/THIRD_PARTY_NOTICES.md",
+      "bytes": 3249,
+      "sha256": "07a270182ad6182668272b20299465a155315deddd1fed6168c23a44b6d8350d"
+    },
+    {
+      "entry": "darwin/amd64/TOOLCHAIN",
+      "bytes": 33,
+      "sha256": "9a6c2faeea0110239d94d88e21107933137e5df4485397b27c3efd0e3be4a756"
+    },
+    {
+      "entry": "darwin/amd64/build-a.SHA256SUMS",
+      "bytes": 566,
+      "sha256": "095ffcbf831b22dbecbc358524fb8146a1116f085aef1ad78f09f67ca672b376"
+    },
+    {
+      "entry": "darwin/amd64/build-b.SHA256SUMS",
+      "bytes": 566,
+      "sha256": "095ffcbf831b22dbecbc358524fb8146a1116f085aef1ad78f09f67ca672b376"
+    },
+    {
+      "entry": "darwin/amd64/inspection.json",
+      "bytes": 1866,
+      "sha256": "a69c1562ed373739e7a4c10ce84c183b4c1431839e9078a73adde1fdcafca3d3"
+    },
+    {
+      "entry": "darwin/amd64/native-core.json",
+      "bytes": 222729,
+      "sha256": "3832a0a0b1ea59cdddf8ec1c8e819cf580ec43d5a4189674165e16cdd7f4a7c7"
+    },
+    {
+      "entry": "darwin/arm64/BUILD_PROFILE",
+      "bytes": 34,
+      "sha256": "1e9b9e15493bb8bd1aa2c75c68e69857b8bdfd463d11a1eaf24750c0193fd837"
+    },
+    {
+      "entry": "darwin/arm64/SOURCE_COMMIT",
+      "bytes": 41,
+      "sha256": "c82a5ed64547900653d27081435aa6b4cad2bb2ec78a38b05f0d9b7fd433b196"
+    },
+    {
+      "entry": "darwin/arm64/LICENSE",
+      "bytes": 1073,
+      "sha256": "17e16fb97385b6c3b3ba728e2215d408d85ef4cb947ba4034f7c44e850e96a6b"
+    },
+    {
+      "entry": "darwin/arm64/THIRD_PARTY_NOTICES.md",
+      "bytes": 3249,
+      "sha256": "07a270182ad6182668272b20299465a155315deddd1fed6168c23a44b6d8350d"
+    },
+    {
+      "entry": "darwin/arm64/TOOLCHAIN",
+      "bytes": 33,
+      "sha256": "c6f1c8d54aedc3afa72560d934397ad6c33b28f1b4d3546ec53176439b2397d5"
+    },
+    {
+      "entry": "darwin/arm64/build-a.SHA256SUMS",
+      "bytes": 566,
+      "sha256": "05bd0ec41e0b150051e6964a0d98232601248abdf9f013d6bd8fa28b4df7ef3e"
+    },
+    {
+      "entry": "darwin/arm64/build-b.SHA256SUMS",
+      "bytes": 566,
+      "sha256": "05bd0ec41e0b150051e6964a0d98232601248abdf9f013d6bd8fa28b4df7ef3e"
+    },
+    {
+      "entry": "darwin/arm64/inspection.json",
+      "bytes": 1866,
+      "sha256": "620b7b7d0cd2091d2b1f0d33b0de21fc9989ba32b9f4c53cb41d87e20a23f49a"
+    },
+    {
+      "entry": "darwin/arm64/native-core.json",
+      "bytes": 222732,
+      "sha256": "fcaa031af067078328d0a562a595e8e5307dde3fc245ee77f910743001bd584c"
+    },
+    {
+      "entry": "linux/amd64/LICENSE",
+      "bytes": 1073,
+      "sha256": "17e16fb97385b6c3b3ba728e2215d408d85ef4cb947ba4034f7c44e850e96a6b"
+    },
+    {
+      "entry": "linux/amd64/SOURCE_COMMIT",
+      "bytes": 41,
+      "sha256": "c82a5ed64547900653d27081435aa6b4cad2bb2ec78a38b05f0d9b7fd433b196"
+    },
+    {
+      "entry": "linux/amd64/BUILD_PROFILE",
+      "bytes": 33,
+      "sha256": "efc351b7702ee928ee63a775d85d13da2730c2b8b460bd6dd90e0e7477fb0dc2"
+    },
+    {
+      "entry": "linux/amd64/THIRD_PARTY_NOTICES.md",
+      "bytes": 3249,
+      "sha256": "07a270182ad6182668272b20299465a155315deddd1fed6168c23a44b6d8350d"
+    },
+    {
+      "entry": "linux/amd64/TOOLCHAIN",
+      "bytes": 32,
+      "sha256": "a29205bd83967c2f70e6768fae009600038d6056499fa289de9d5f9b79beaef4"
+    },
+    {
+      "entry": "linux/amd64/build-a.SHA256SUMS",
+      "bytes": 565,
+      "sha256": "2d1d5be7c0aab59c1fffd8b12c2a8e385269387ac587ab35f1f5356c2210753f"
+    },
+    {
+      "entry": "linux/amd64/build-b.SHA256SUMS",
+      "bytes": 565,
+      "sha256": "2d1d5be7c0aab59c1fffd8b12c2a8e385269387ac587ab35f1f5356c2210753f"
+    },
+    {
+      "entry": "linux/amd64/inspection.json",
+      "bytes": 1990,
+      "sha256": "7b1920660376401ef7e04ae1622ce2389cf963f0507a13d9752b32951ee4291d"
+    },
+    {
+      "entry": "linux/amd64/migration-cross-filesystem.json",
+      "bytes": 2192,
+      "sha256": "8485a88cda47a6cdfb07f0dc30d4e796512e2208bd17955a762ca5bce8e48a2a"
+    },
+    {
+      "entry": "linux/amd64/native-core.json",
+      "bytes": 222069,
+      "sha256": "95b882682c60c67ed704412222ed3972ac8aac8741748595a95e8d64d19c62de"
+    },
+    {
+      "entry": "linux/arm64/BUILD_PROFILE",
+      "bytes": 33,
+      "sha256": "e1ec2d4b20d2f397f34503d7c3221ffa659f3abb67b4b2a9e6a1b8d63b38c408"
+    },
+    {
+      "entry": "linux/arm64/SOURCE_COMMIT",
+      "bytes": 41,
+      "sha256": "c82a5ed64547900653d27081435aa6b4cad2bb2ec78a38b05f0d9b7fd433b196"
+    },
+    {
+      "entry": "linux/arm64/LICENSE",
+      "bytes": 1073,
+      "sha256": "17e16fb97385b6c3b3ba728e2215d408d85ef4cb947ba4034f7c44e850e96a6b"
+    },
+    {
+      "entry": "linux/arm64/THIRD_PARTY_NOTICES.md",
+      "bytes": 3249,
+      "sha256": "07a270182ad6182668272b20299465a155315deddd1fed6168c23a44b6d8350d"
+    },
+    {
+      "entry": "linux/arm64/TOOLCHAIN",
+      "bytes": 32,
+      "sha256": "9da111d509234fc14ad21a2b2e16353665c0614e7d3e8495c01f8cfa3398670e"
+    },
+    {
+      "entry": "linux/arm64/build-a.SHA256SUMS",
+      "bytes": 565,
+      "sha256": "2c6318c24978da855ca91f566b501452b1db0c00020c0e3c909381c0b6a2c78c"
+    },
+    {
+      "entry": "linux/arm64/build-b.SHA256SUMS",
+      "bytes": 565,
+      "sha256": "2c6318c24978da855ca91f566b501452b1db0c00020c0e3c909381c0b6a2c78c"
+    },
+    {
+      "entry": "linux/arm64/inspection.json",
+      "bytes": 1990,
+      "sha256": "917c1f9068d612b4c4bc04c3a784e043b38455b21ab7af8c3518ba593f649239"
+    },
+    {
+      "entry": "linux/arm64/migration-cross-filesystem.json",
+      "bytes": 2194,
+      "sha256": "b6c68addacaf1aef82d05a04f32cf7f7bb26ad1315280e8f53b098b1ce720c5f"
+    },
+    {
+      "entry": "linux/arm64/native-core.json",
+      "bytes": 222076,
+      "sha256": "dd4b8777262760b47e53240abde18d1641d00e71fc59a6958846d9b750080fa3"
+    },
+    {
+      "entry": "windows/amd64/BUILD_PROFILE",
+      "bytes": 35,
+      "sha256": "ac650345e0499e28211dabc9bca9bc101a2dd7f7492a1f4b5115bf240f09b643"
+    },
+    {
+      "entry": "windows/amd64/build-a.SHA256SUMS",
+      "bytes": 571,
+      "sha256": "499043b0227cddbc144845110ca2dbd986eb81a6820dee2e57d36ca51183eecf"
+    },
+    {
+      "entry": "windows/amd64/build-b.SHA256SUMS",
+      "bytes": 571,
+      "sha256": "499043b0227cddbc144845110ca2dbd986eb81a6820dee2e57d36ca51183eecf"
+    },
+    {
+      "entry": "windows/amd64/inspection.json",
+      "bytes": 1867,
+      "sha256": "80f2fa10c955f9067bacc93fea48e4e69f3fdc8aa5238f6fd5fa4be9c7cd38da"
+    },
+    {
+      "entry": "windows/amd64/native-core.json",
+      "bytes": 225981,
+      "sha256": "6b04fdf59e1693e52ee5b6830f61e85f873d88e6f2ba8e88c1e9ad79593bd569"
+    },
+    {
+      "entry": "windows/amd64/SOURCE_COMMIT",
+      "bytes": 41,
+      "sha256": "c82a5ed64547900653d27081435aa6b4cad2bb2ec78a38b05f0d9b7fd433b196"
+    },
+    {
+      "entry": "windows/amd64/LICENSE",
+      "bytes": 1094,
+      "sha256": "f16eee15789be972e0d3166bd9f16cb3b0c8a88b8f6989e6f3e468eca436a17a"
+    },
+    {
+      "entry": "windows/amd64/THIRD_PARTY_NOTICES.md",
+      "bytes": 3314,
+      "sha256": "af3a872b554975cb336c74f239cf18a46ad1b1c5dd6ecafea7a096f7b8a5f90b"
+    },
+    {
+      "entry": "windows/amd64/TOOLCHAIN",
+      "bytes": 34,
+      "sha256": "bd74e61f96314b4c2e72e63319395345bc2817752bbdd3fc177a9edb2eb2ba14"
+    },
+    {
+      "entry": "windows/arm64/build-a.SHA256SUMS",
+      "bytes": 571,
+      "sha256": "1d72f043a40e33536c49c9747103ce400e0dad2fc673d90078f30da13c688a02"
+    },
+    {
+      "entry": "windows/arm64/build-b.SHA256SUMS",
+      "bytes": 571,
+      "sha256": "1d72f043a40e33536c49c9747103ce400e0dad2fc673d90078f30da13c688a02"
+    },
+    {
+      "entry": "windows/arm64/BUILD_PROFILE",
+      "bytes": 35,
+      "sha256": "e622fe2011c2ac37fcff16b170d01a080e5962ccfe49694df9f83189d60646a9"
+    },
+    {
+      "entry": "windows/arm64/inspection.json",
+      "bytes": 1867,
+      "sha256": "f41bbd3b3ddc31c444127c686704442cb28ac016c751e0471995390e7f8fc7be"
+    },
+    {
+      "entry": "windows/arm64/LICENSE",
+      "bytes": 1094,
+      "sha256": "f16eee15789be972e0d3166bd9f16cb3b0c8a88b8f6989e6f3e468eca436a17a"
+    },
+    {
+      "entry": "windows/arm64/native-core.json",
+      "bytes": 225979,
+      "sha256": "78b5f096ed03f71d0bd9a000038c4a3540158d14d627a5ae4bf55384099e32de"
+    },
+    {
+      "entry": "windows/arm64/SOURCE_COMMIT",
+      "bytes": 41,
+      "sha256": "c82a5ed64547900653d27081435aa6b4cad2bb2ec78a38b05f0d9b7fd433b196"
+    },
+    {
+      "entry": "windows/arm64/THIRD_PARTY_NOTICES.md",
+      "bytes": 3314,
+      "sha256": "af3a872b554975cb336c74f239cf18a46ad1b1c5dd6ecafea7a096f7b8a5f90b"
+    },
+    {
+      "entry": "windows/arm64/TOOLCHAIN",
+      "bytes": 34,
+      "sha256": "866bd83420b020987acd975400c321c8aa1b1d693b082f35a1d1db01b2dba3c2"
+    }
+  ],
+  "retention_scope": "16originalZIPsread/APIpinned;6smalloriginalchecksumZIPsandselectedexactreport/indexcopiesretained;originalcore/sourceZIPslocal/APIreferenced,notrecursivelycommittedtoGit",
+  "checker_sha256": "005ee84d0fa82c08b4c86371a424f17e97fa1396f3ffb2d6681765fa072744f2",
+  "source_verifier_sha256": "a90610b124acdd281c20bcf23a72d10e8b9fc873e6b61d04e31b9513dc465337"
+}

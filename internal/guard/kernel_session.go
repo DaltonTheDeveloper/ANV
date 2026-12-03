@@ -68,27 +68,48 @@ func (s *kernelSession) close() {
 
 func (s *kernelSession) held(ctx context.Context) error {
 	if s == nil || s.closed {
-		return Err
+		return podmanStageFailure(Err, "native session absent or closed", nil)
 	}
-	if s.api == nil || s.data == nil || s.lifetime == nil || s.parent == nil || s.api.identity != s.service || s.api.current(ctx) != nil || kernelNamespaceMapping(s.api.peer.PID) != nil {
+	refuse := func(stage string, cause error) error {
 		s.close()
-		return Err
+		return podmanStageFailure(Err, stage, cause)
 	}
-	if s.parent.current(s.api.provision, s.workspace.Name) != nil || kernelVolumeCurrent(s.api.provision, s.workspace.Name, s.data) != nil || s.lifetime.current(s.identity) != nil {
-		s.close()
-		return workRefused("retained native session custody")
+	if s.api == nil || s.data == nil || s.lifetime == nil || s.parent == nil {
+		return refuse("native session original handles", nil)
+	}
+	if s.api.identity != s.service {
+		return refuse("native session service binding", nil)
+	}
+	if e := s.api.current(ctx); e != nil {
+		return refuse("native session service current", e)
+	}
+	if kernelNamespaceMapping(s.api.peer.PID) != nil {
+		return refuse("native session observer namespace mapping", nil)
+	}
+	if e := s.parent.current(s.api.provision, s.workspace.Name); e != nil {
+		return refuse("retained native session parent custody", e)
+	}
+	if kernelVolumeCurrent(s.api.provision, s.workspace.Name, s.data) != nil {
+		return refuse("retained native session volume custody", nil)
+	}
+	if e := s.lifetime.current(s.identity); e != nil {
+		return refuse("retained native session process custody", e)
 	}
 	return nil
 }
 
 func (s *kernelSession) check(ctx context.Context, paused bool) (kernelMeasurement, error) {
-	if s.held(ctx) != nil {
-		return kernelMeasurement{}, Err
+	if e := s.held(ctx); e != nil {
+		return kernelMeasurement{}, podmanStageFailure(Err, "native session initial custody", e)
 	}
 	m, e := s.api.kernelCheck(ctx, s.id, s.workspace, &s.identity, paused)
-	if e != nil || s.held(ctx) != nil {
+	if e != nil {
 		s.close()
-		return kernelMeasurement{}, Err
+		return kernelMeasurement{}, podmanStageFailure(Err, "native session kernel measurement", e)
+	}
+	if e := s.held(ctx); e != nil {
+		s.close()
+		return kernelMeasurement{}, podmanStageFailure(Err, "native session final custody", e)
 	}
 	return m, nil
 }

@@ -194,11 +194,17 @@ func (g *journaledPodman) apiState(ctx context.Context, state string) error {
 }
 
 func (g *journaledPodman) native(ctx context.Context, paused bool) error {
-	if g.session == nil || g.current(ctx) != nil {
-		return Err
+	if g.session == nil {
+		return podmanStageFailure(Err, "provider native session absent", nil)
 	}
-	if _, e := g.session.check(ctx, paused); e != nil || g.current(ctx) != nil {
-		return Err
+	if e := g.current(ctx); e != nil {
+		return podmanStageFailure(Err, "provider native initial current", e)
+	}
+	if _, e := g.session.check(ctx, paused); e != nil {
+		return podmanStageFailure(Err, "provider native session check", e)
+	}
+	if e := g.current(ctx); e != nil {
+		return podmanStageFailure(Err, "provider native final current", e)
 	}
 	return nil
 }
@@ -346,10 +352,13 @@ func (g *journaledPodman) execFiniteMode(ctx context.Context, argv []string, inp
 	if e != nil {
 		return podmanExecResult{}, nil, podmanStageFailure(g.fail(), "provider finite execution", e)
 	}
-	if !result.terminal || g.native(ctx, false) != nil {
+	if !result.terminal {
 		// Even a complete visible ACK after a failed return cannot expose a
 		// successful result. The retained chain never permits recovered resume.
-		return podmanExecResult{}, nil, podmanStageFailure(g.fail(), "provider finite terminal/native postgate", nil)
+		return podmanExecResult{}, nil, podmanStageFailure(g.fail(), "provider finite terminal postgate", nil)
+	}
+	if e := g.native(ctx, false); e != nil {
+		return podmanExecResult{}, nil, podmanStageFailure(g.fail(), "provider finite native postgate", e)
 	}
 	return result, nil, nil
 }
