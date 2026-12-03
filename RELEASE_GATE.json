@@ -377,9 +377,9 @@
   "source153_final_jobs": "harness/evidence/154-153-final-jobs.json",
   "source153_failure_evidence": "harness/evidence/154-153-native-results.json",
   "current_ci_required_job_count": 69,
-  "current_progress_checkpoint": "harness/evidence/161-terminal-rejected-cleanup.md",
-  "current_ci_snapshot": "harness/evidence/161-160-final-jobs.json",
-  "current_ci_snapshot_scope": "Sourceae9f45365jobs60success5failure. Sixnative driver decodedlogs+assemblylog/status PASS withactualcheckout/fulltree; native109..111MB/assembly69MB bundlesnotinspected(32MiB reader). FouroriginalcomponentfailureZIP/APIbytes/SHA/source checked; readiness,finiteauthorityEOF,TTYinitialresize/finishrefusals causesunknown. No wholecohort/candidatebytes/current161/fullproductpass.",
+  "current_progress_checkpoint": "harness/evidence/162-native-artifact-inspection.md",
+  "current_ci_snapshot": "harness/evidence/162-161-final-jobs.json",
+  "current_ci_snapshot_scope": "Exact0100041source69jobs64success5failure. TwelveactualnativeLinuxsignedlegacyAMD64ARM64PTYrejectedcleanuppass;8originalZIP/APIbytes/SHA/source/fulltree/log/protectedstrictreceiptreplay. Sixcore/assemblyjobstatusonly;oversizedbundlesunread. Fourcomponentfailures(readinessx2,sourcefreefinitenative,initialunpause)causesunknown; noabsence/cleanup/wholecohort/current162/fullproductpass.",
   "podman_owner_finite_cli_verified_source": "0ee7357b087b78bb16ab18887b2b929f634368c0",
   "podman_owner_finite_cli_verified_evidence": "harness/evidence/156-154-finite-results.json",
   "podman_owner_finite_cancel_verified_source": "0ee7357b087b78bb16ab18887b2b929f634368c0",
@@ -446,5 +446,17 @@
   "multi_original_migration_job_log_verified_source": "ae9f4538b55e802559a7bc8ecc251cbdf6de5592",
   "multi_original_migration_job_log_scope": "Six source-matched native driver decodedlogs recordrequirednewmarkers andsuccess, assemblylog/statusPASS; no rawreport/archive/binaryinspection or independentnative replay. Allfullgatespending/current161freshnesspending.",
   "source160_final_jobs": "harness/evidence/161-160-final-jobs.json",
-  "source160_native_failures": "harness/evidence/161-160-native-and-failures.json"
+  "source160_native_failures": "harness/evidence/161-160-native-and-failures.json",
+  "source161_final_jobs": "harness/evidence/162-161-final-jobs.json",
+  "source161_native_results": "harness/evidence/162-161-native-results.json",
+  "podman_pty_rejected_cleanup_verified_source": "0100041be5d9eb40dcc8cea5e0330ffba7edcf3c",
+  "podman_pty_rejected_cleanup_verified_evidence": "harness/evidence/162-161-native-results.json",
+  "podman_pty_rejected_cleanup_verified_scope": "12actualsignedlegacyLinuxAMD64ARM64canonicalPTYcases configured125/130/255 realinput/resize/interrupt/subprocess/completion,restore/dualEOF/exactcleanup/noresult/unchangedstrictreceiptpass. Author4positiveZIP/API/source/fulltree/logreplay; numericcodesnotindependentstatusreceipts oractualSIGtermination. Notpackagedbyteproof/independentnativeexecution/current162/fullcancel/VM/online/fullproduct.",
+  "native_supplementary_inspection_implemented": true,
+  "native_supplementary_inspection_hosted_acceptance": false,
+  "native_supplementary_inspection_scope": "Boundedreport/onebinarysupplements andcompleteLinuxAMD64compressedsourcechunks with officialAPIpinning/exactGitverification; sixrawTARproducerdeclarationsagree, onlycanonicalcompressedsourceindependentlyreconstructedhere. Originalfullsixsourceassemblyretained. Actualupload/readabilitypending; nofullproductorreleasegrant.",
+  "native_supplementary_inspection_reviews": [
+    "harness/evidence/162-backend-review.md",
+    "harness/evidence/162-security-review.md"
+  ]
 }

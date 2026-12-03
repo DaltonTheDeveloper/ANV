@@ -1,0 +1,13 @@
+{
+  "baseline_commit": "0100041be5d9eb40dcc8cea5e0330ffba7edcf3c",
+  "scope": "Read-only early design; no implementation/tests/native/provider operations",
+  "sources": {
+    "scripts/assemble-candidate.py": "79c5daf475c5db4f41f634494aac4aa94a6cbb850c768c7f66959c83062a3a35",
+    "scripts/source-archive.py": "e178c2dfda61e7c1df1e34dcf7d463bb9d723a34cc4cfbcb53ac0ae3904f6dff",
+    "scripts/build-release.sh": "140284aa91d8bf4c8975f2e1b8bdfb3d97ed11931792ff1c7c882e7218f9b2c3",
+    "harness/native_core.py": "a8f046b1f7d7f32be5e21f84da8b2e68c1e5e3fdb8e3175b939066c3b24c9bce",
+    "harness/test_source_archive.py": "bd7f3325d874ce7dcfc3f0a8869a5f305ef444eb570eef0f5870a1890a244891",
+    ".github/workflows/native.yml": "972205545084b4f57b6d669cb1d7dd280c0c87bc020cb2b2a8b4c598f5939b5d"
+  },
+  "report_sha256": "e7bcae1d301411bd6a3c6dd5da58741bc0d1a71fbfafb960737e4a8983701269"
+}

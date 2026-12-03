@@ -1,0 +1,24 @@
+from pathlib import Path
+import sys,zipfile,json
+s=Path(__file__).parent;sys.path.insert(0,str(s/'harness'))
+from test_native_inspection import NativeInspectionTests
+import native_inspection as n
+case=NativeInspectionTests('test_descriptor_bounds_and_optimized_mode_refusal');case.setUp()
+try:
+ _,_,index,_,_,partdir=case.package(parts=True);part=next(partdir.iterdir());paths=[]
+ for label,comment in [('official',b''),('changed-wrapper',b'not the original API ZIP')]:
+  path=case.root/(label+'.zip')
+  with zipfile.ZipFile(path,'x') as z:z.writestr(part.name,part.read_bytes());z.comment=comment
+  paths.append(path)
+ official=n.digest(paths[0].read_bytes());changed=n.digest(paths[1].read_bytes());assert official!=changed
+ good=[{'zip':str(paths[0]),'api_sha256':official}]
+ result=n.verify_source_parts(good,index['source'],case.commit,case.repo)
+ refused=0
+ for parts in [[{'zip':str(paths[1]),'api_sha256':official}], [{'zip':str(paths[0]),'api_sha256':None}], [{'zip':str(paths[0]),'api_sha256':''}], [{'zip':str(paths[0]),'api_sha256':'e'*64}], [{'zip':str(paths[0])}], [{'zip':str(paths[0]),'api_sha256':official,'extra':True}]]:
+  try:n.verify_source_parts(parts,index['source'],case.commit,case.repo)
+  except ValueError:refused+=1
+  else:raise RuntimeError('part API descriptor accepted')
+ assert refused==6 and result==index['source']['tar_sha256']
+ print(json.dumps({'official_api_descriptor_positive':True,'wrapper_changed_under_original_api_sha_refused':True,'missing_empty_wrong_or_extra_descriptor_refused':refused,'native_execution':False}))
+
+finally:case.doCleanups()

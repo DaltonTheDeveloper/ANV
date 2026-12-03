@@ -1,0 +1,94 @@
+{
+  "baseline": "0100041be5d9eb40dcc8cea5e0330ffba7edcf3c",
+  "scope": "8-file supplementary native artifact/ZIP/source parser/evidence wiring review; actual uploads unqualified",
+  "source_sha256": {
+    ".gitignore": "53b5d5de56432a8919c4b19100205743544a4dfac0f63008f97c7ef15a648b66",
+    ".github/workflows/native.yml": "cbf717d8f46cf34d9fdf8d89dd15c60fa1611f8c0ffa0f1ea354e2203e646353",
+    ".github/workflows/verify.yml": "4b0a8b5c8505f5a5a638f212d196e80f35dce020177fc82a43c0c08ad63734a1",
+    "harness/completion.py": "b63c2248385dfe6a8e3df442f22267f98eaacc0171babf91b410bfb3f4b74023",
+    "harness/native_inspection.py": "b5df7ff44b75c86a6bd6463d88af43523ceb2d2b0e6649653c822b93cce73886",
+    "harness/test_native_inspection.py": "1886afcfdfc374dfb84e6b844c04f178d1092001a63a96eb1124095d7aad72a4",
+    "harness/test_source_archive.py": "afe92adbc851fddaa223e336be36b3f9ea7669863bc559963b2f071828169b16",
+    "scripts/assemble-candidate.py": "f40a115121dbaa9e3b1de9e582137b1d4b06e28019dbe27637a803fd62da0aaf"
+  },
+  "report_sha256": "1058c15204e565b7bde3918366f75da8cf1706c1b795616ba179fefe1352d664",
+  "artifacts_sha256": {
+    "/workspace/scratch/anv-162-security-parser-controls.py": "1d1a01b81813cdcbe6c05ee7aebae85d12501d6bb09bcab4be9472c469df7bd2",
+    "/workspace/scratch/anv-162-security-parser-controls.json": "4f25d312c0f316a9ff02ee55111a4f090a8254156a28972efd82792ed3cd36cb",
+    "/workspace/scratch/anv-162-security-source-controls.py": "e85ebe346ad4fa1788e2ba8fa09b32dfe8b3d42e2535631b236758dbd57f3489",
+    "/workspace/scratch/anv-162-security-source-controls-before.json": "3379ad5efd927479d60f61bf3733d4fef1f9d2dd3f00771e8047d9f21f93f6c3",
+    "/workspace/scratch/anv-162-security-source-controls-after.json": "79b924f21cf26391dd5329d4e42fb9981212ebeb9f1a9cf21d067d97e6d31541",
+    "/workspace/scratch/anv-162-security-offline-tests.log": "ccce3af964367a8c50dbc93ad50a4a270ea89983ade2a54a9672512b5f1a16a7",
+    "/workspace/scratch/anv-162-security-early.md": "9160d374d3c50a4bfd655fc49027fd9fce792b97fa87376f9d1002f2825c9e15",
+    "/workspace/scratch/anv-162-security-early.hashes.json": "427eab2398aadc21a6346016955ab3bca8a4c72d9c48a7af1bf77963264a6402"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "Medium",
+      "title": "unbounded ZIP decompressor read budget",
+      "status": "fixed"
+    },
+    {
+      "id": "F2",
+      "severity": "Low",
+      "title": "directory PAX check skipped",
+      "status": "fixed"
+    },
+    {
+      "id": "F3",
+      "severity": "Low",
+      "title": "part ZIP external digest provenance",
+      "status": "fixed; backend finding attributed"
+    },
+    {
+      "id": "F4",
+      "severity": "Low",
+      "title": "source archive test freshness omission",
+      "status": "fixed"
+    }
+  ],
+  "controls": {
+    "offline_unittest_methods": 11,
+    "unittest_seconds": 3.917,
+    "regression_variants": "explicit scratch mutations; not historical full snapshots",
+    "parser_results": {
+      "scope": "small offline parser controls; regression variants are explicit scratch mutations, not preserved historical full-file snapshots",
+      "regressed_unbounded_read": {
+        "oversized_decompress_request": true,
+        "requested_lengths": [
+          1073741824
+        ]
+      },
+      "current_bounded_read": {
+        "oversized_decompress_request": false,
+        "requested_lengths": [
+          4096
+        ]
+      },
+      "directory_PAX": {
+        "regressed_accepted": true,
+        "current_refused": true,
+        "ordinary_source_passed": true
+      },
+      "source_sha256": {
+        "/workspace/ANV/harness/native_inspection.py": "b5df7ff44b75c86a6bd6463d88af43523ceb2d2b0e6649653c822b93cce73886",
+        "/workspace/ANV/scripts/assemble-candidate.py": "f40a115121dbaa9e3b1de9e582137b1d4b06e28019dbe27637a803fd62da0aaf"
+      }
+    },
+    "freshness_results": {
+      "scope": "static preservation and isolated Git-tree freshness only",
+      "native_workflow_only_adds_18_post_primary_steps": true,
+      "primary_upload_before_supplement_and_old_glob_retained": true,
+      "assembler_outside_verify_source_unchanged": true,
+      "native_core_and_source_producer_unchanged": true,
+      "source_archive_test_in_current_SOURCE_PATHS": true,
+      "real_git_omission_digest_stays_equal": true,
+      "real_git_inclusion_changes_digest": true,
+      "completion_source_sha256": "b63c2248385dfe6a8e3df442f22267f98eaacc0171babf91b410bfb3f4b74023"
+    }
+  },
+  "git_diff_check_passed": true,
+  "reviewer_go_runtime_provider_network_privileged_ci_or_binary_execution": false,
+  "remaining_confirmed_findings": []
+}

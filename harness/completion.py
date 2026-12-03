@@ -20,7 +20,7 @@ ATTACKS = {'positive-secret-readable-in-control', 'direct-read-denied',
            'offline-network-denied', 'online-policy-escape-denied',
            'project-secret-network-leak-denied', 'cli-signals-cleanup',
            'signed-expiry-cleanup', 'transaction-recovery'}
-SOURCE_PATHS = ['cmd', 'internal', 'go.mod', 'go.sum', 'scripts', 'packaging',
+SOURCE_PATHS = ['.gitignore', 'cmd', 'internal', 'go.mod', 'go.sum', 'scripts', 'packaging',
                 'Makefile', '.github', 'harness/probe', 'harness/isolation.sh',
                 'harness/workspace.sh', 'harness/cli_signals.py',
                 'harness/workspace_signals.py', 'harness/completion.py',
@@ -29,7 +29,7 @@ SOURCE_PATHS = ['cmd', 'internal', 'go.mod', 'go.sum', 'scripts', 'packaging',
                 'harness/reviewed_controls.py', 'harness/test_reviewed_controls.py',
                 'harness/verify_workspace_candidate.py', 'harness/reviewed_candidate.py',
                 'harness/test_reviewed_candidate.py',
-                'harness/native', 'harness/native_core.py', 'harness/backendprobe',
+                'harness/native', 'harness/native_core.py', 'harness/native_inspection.py', 'harness/test_native_inspection.py', 'harness/test_source_archive.py', 'harness/backendprobe',
                 'harness/podman_pty_rejected_receipt.py', 'harness/test_podman_pty_rejected_receipt.py', 'harness/podman_rejected_receipt.py', 'harness/test_podman_rejected_receipt.py', 'harness/podman_cleanup_receipt.py', 'harness/test_podman_cleanup_receipt.py', 'harness/finite_authority.py', 'harness/test_finite_authority.py', 'harness/podman_discovery.py', 'harness/podman_work_pty.py', 'harness/podman_work_finite_cancel.py', 'harness/test_podman_work_finite_cancel.py', 'harness/podman_service_lifecycle.py',
                 'harness/prepare_podman_ci.py', 'examples/workspace/Dockerfile']
 

@@ -1,0 +1,11 @@
+{
+  "scope": "static preservation and isolated Git-tree freshness only",
+  "native_workflow_only_adds_18_post_primary_steps": true,
+  "primary_upload_before_supplement_and_old_glob_retained": true,
+  "assembler_outside_verify_source_unchanged": true,
+  "native_core_and_source_producer_unchanged": true,
+  "source_archive_test_in_current_SOURCE_PATHS": true,
+  "real_git_omission_digest_stays_equal": true,
+  "real_git_inclusion_changes_digest": true,
+  "completion_source_sha256": "b63c2248385dfe6a8e3df442f22267f98eaacc0171babf91b410bfb3f4b74023"
+}

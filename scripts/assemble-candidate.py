@@ -15,15 +15,20 @@ import tarfile
 
 
 def verify_source(path, commit, repo=None):
+    import re
+    assert re.fullmatch('[0-9a-f]{40}', commit), 'canonical commit required'
+    assert subprocess.check_output(['git', 'cat-file', '-t', commit], cwd=repo).strip() == b'commit', 'commit object required'
     expected = {'anv-source/ANV-SOURCE-COMMIT': (0o644, None)}
-    for row in filter(None, subprocess.check_output(['git', 'ls-tree', '-rz', '--full-tree', 'HEAD'], cwd=repo).split(b'\0')):
+    for row in filter(None, subprocess.check_output(['git', 'ls-tree', '-rz', '--full-tree', commit], cwd=repo).split(b'\0')):
         metadata, name = row.split(b'\t', 1)
         mode, kind, oid = metadata.split()
         assert kind == b'blob' and mode in (b'100644', b'100755')
         name = 'anv-source/'+name.decode('utf-8')
         assert name not in expected
         expected[name] = (int(mode, 8) & 0o777, oid)
-    data = gzip.decompress(path.read_bytes())
+    assert path.stat().st_size <= 256 << 20, 'compressed source bound'
+    with gzip.open(path, 'rb') as compressed:
+        data = compressed.read((256 << 20)+1)
     assert len(data) <= 256 << 20
     directories = {'anv-source'}
     for name in expected:
@@ -37,18 +42,25 @@ def verify_source(path, commit, repo=None):
             assert entry.name not in seen
             seen.add(entry.name)
             assert entry.uid == entry.gid == entry.mtime == 0 and entry.uname == entry.gname == ''
+            assert set(entry.pax_headers) <= {'path'}, 'unsupported source extension'
+            assert entry.sparse is None, 'regular source entry required'
             if entry.isdir():
-                assert entry.name in directories and entry.mode == 0o755
+                assert entry.name in directories and entry.mode == 0o755 and entry.size == 0
                 continue
-            assert entry.isfile() and entry.name in expected
+            assert entry.type in (tarfile.REGTYPE, tarfile.AREGTYPE) and entry.sparse is None and entry.name in expected, 'regular source entry required'
+            assert 0 <= entry.size <= 64 << 20, 'source entry bound'
             mode, oid = expected[entry.name]
             assert entry.mode == mode
-            contents = archive.extractfile(entry).read()
+            contents = archive.extractfile(entry).read((64 << 20)+1)
+            assert len(contents) == entry.size
             if oid is None:
                 assert contents == (commit+'\n').encode('ascii')
             else:
                 actual = subprocess.check_output(['git', 'hash-object', '--stdin'], input=contents, cwd=repo).strip()
                 assert actual == oid, 'source archive differs from exact committed Git blob: '+entry.name
+        remaining = data[archive.offset:]
+        assert len(data) % tarfile.RECORDSIZE == 0 and 2*tarfile.BLOCKSIZE <= len(remaining) < tarfile.RECORDSIZE+2*tarfile.BLOCKSIZE, 'source TAR end framing'
+        assert not any(remaining), 'nonzero trailing source TAR content'
     assert seen == set(expected) | directories, 'source archive omitted or added entries'
     return hashlib.sha256(data).hexdigest()
 

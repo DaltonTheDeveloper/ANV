@@ -1,0 +1,45 @@
+{
+  "baseline_commit": "0100041be5d9eb40dcc8cea5e0330ffba7edcf3c",
+  "snapshot": "/workspace/scratch/anv-162-backend-final-_7s0vcjg",
+  "scope": "Eight-source bounded read-only final; no native/provider execution or CI/artifact replay",
+  "sources": {
+    ".gitignore": "53b5d5de56432a8919c4b19100205743544a4dfac0f63008f97c7ef15a648b66",
+    ".github/workflows/native.yml": "cbf717d8f46cf34d9fdf8d89dd15c60fa1611f8c0ffa0f1ea354e2203e646353",
+    ".github/workflows/verify.yml": "4b0a8b5c8505f5a5a638f212d196e80f35dce020177fc82a43c0c08ad63734a1",
+    "harness/completion.py": "b63c2248385dfe6a8e3df442f22267f98eaacc0171babf91b410bfb3f4b74023",
+    "harness/native_inspection.py": "b5df7ff44b75c86a6bd6463d88af43523ceb2d2b0e6649653c822b93cce73886",
+    "harness/test_native_inspection.py": "1886afcfdfc374dfb84e6b844c04f178d1092001a63a96eb1124095d7aad72a4",
+    "harness/test_source_archive.py": "afe92adbc851fddaa223e336be36b3f9ea7669863bc559963b2f071828169b16",
+    "scripts/assemble-candidate.py": "f40a115121dbaa9e3b1de9e582137b1d4b06e28019dbe27637a803fd62da0aaf"
+  },
+  "initial_sources": {
+    ".gitignore": "53b5d5de56432a8919c4b19100205743544a4dfac0f63008f97c7ef15a648b66",
+    ".github/workflows/native.yml": "cbf717d8f46cf34d9fdf8d89dd15c60fa1611f8c0ffa0f1ea354e2203e646353",
+    ".github/workflows/verify.yml": "4b0a8b5c8505f5a5a638f212d196e80f35dce020177fc82a43c0c08ad63734a1",
+    "harness/completion.py": "bfe30b8e60f9b54aff069a251aacb13dc97ebdf2b0187194c010ad624f3961c8",
+    "harness/native_inspection.py": "f223f37f92c7a16d8f49817d8b3d6de293f89c9c08b30ea3b8a31716169d0afa",
+    "harness/test_native_inspection.py": "824de49919459cf048ca9fd3d1e477974e0c98900e8155e279093d07a5e3b76c",
+    "harness/test_source_archive.py": "398485ee28e82b55a2b93d6172fb903fce088f1e57a2087d8524d005ac29397e",
+    "scripts/assemble-candidate.py": "1eefe4d58ea61ce6e3d75782b8b52d0a7dba8d6a0934246f21f336f1430ebf54"
+  },
+  "evidence": {
+    "162-source-part-api-control.py.log": "96a6b368c36e3800c41d8b7973f3444dc6bc7b4550a220b753682b871b4b2ffc",
+    "162-workflow-control.py": "6474ff34a9560587c939f058f61756f1234f57f26596b1533627d323594be57e",
+    "162-initial-source-part-api-control.py.txt": "36ebcb34ac94c8a98a1301076723f52d0b3a411677382bc79438f5167232d813",
+    "162-initial-directory-pax-control.log": "c56dd7d6ac9e4ebb708128177d50d0764d6c9a008cdfefeacbe427d8674f4fcf",
+    "scope.json": "e6988ee9f888b943302f3d24128321f95f81cc66f9c02a6cf72b4f3b24ea1b33",
+    "162-product-inspection-tests.log": "668989acce0bcf2875d224e21698436aba5dc9baeb1724b4ab2b2cab593d7119",
+    "162-directory-pax-control.py.log": "12e1d817de2015b6cc5baaaab05b15d643d07ed6eccfd6048a6b34d4f586558f",
+    "162-product-source-tests.log": "31a7b74bf9576cd86633e3e848b194ee4c31cea59a6649813e848151f3a5a67a",
+    "162-workflow-control.log": "003f76fc2f2871a01c5afa655d36da61d5d19b3569f7dd9fd5e0e78531520132",
+    "162-directory-pax-control.py": "4f82d849de829222a3bb3b22ff588d214aff9568edf5ae065d9b6507a2cc8f3d",
+    "162-initial-source-part-api-control.log": "7d7c6365e01a0171fe51d9d92ae51652e7a6cf2dd3a17fc8bc41fd5bba00f1fd",
+    "162-source-part-api-control.py": "61b6470ad556bf86aa8b4a08618b1217c78089a4463a5d630b33f3951d45a822",
+    "162-completion-before-freshness-addendum.py.txt": "bfe30b8e60f9b54aff069a251aacb13dc97ebdf2b0187194c010ad624f3961c8"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-162-backend-final.md",
+    "sha256": "2474d6596794aa847e0f10571797ed761e4e35e0eccb12c81773eb6d02e59256"
+  },
+  "report_before_freshness_addendum_sha256": "d7234b662cc583abad98c7f0ffa81b7f42b3325fe9b3a1740c56148fe43e531a"
+}

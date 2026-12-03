@@ -1,41 +1,39 @@
 # ANV current progress for review
 
 Updated2026-12-03. Same `feat/anv-v0.1-verification` branch and draft PR #2.
-Goal ACTIVE; full cross-platform release BLOCKED. No merge/publication authorized.
 
-Current161 implements exact cleanup after a genuinely terminal rejected PTY
-result125–255. All original joins, terminal restoration, terminal ACK/post-native,
-mutex, context, pause/seal/capsule and checked closure proofs remain required.
-Files/status/patch stay refused. Live terminal bytes already shown cannot be
-recalled. Active/unknown/detach/hangup outcomes retain their existing limits.
-Finite/default Docker behavior is preserved. [Terminal usage](../PODMAN_TERMINAL_WORKFLOW.md).
+## Current162: inspectable native artifacts; source161 PTY cases pass
 
-Local full race/vet and48 Python tests pass. Both final16-source reviews find no
-confirmed unresolved finding. Four new native signed/legacy AMD64/ARM64 shards
-add12 configured cases, preserving all65 old jobs (69 total) and existing time
-bounds. Fresh native acceptance remains pending; configured125/130/255 inputs do
-not independently attest each numeric guest status or real signal termination.
+Added bounded supplementary native report/binary bundles and complete indexed
+source chunks so32MiB-limited readers can inspect evidence. Original full uploads,
+all six native/assembly checks,69 CI jobs and time bounds remain. No Go/runtime
+or sandbox boundary change. New transport's actual hosted acceptance is pending.
 
-Previousae9f453 CI finishes60success/5failure. Six source-matched native driver
-logs record the multi-original migration controls and success; assembly log/status
-also passes. The109–111MB native and69MB assembly bundles exceed the32MiB file
-reader limit and were not inspected; no new report/archive/binary proof is claimed.
-Four original failure ZIPs/source/full-tree/API hashes are retained. Failures:
-service readiness, finite authority EOF fixture, PTY initial resize and PTY finish
-refusal. Causes remain unknown. The fifth is the required full-product gate.
-No whole-cohort pass or causal repair is claimed.
+Local58 Python tests pass; final literal fingerprint change also passes11
+completion tests. Both eight-source bounded reviews record fixes for source-part
+API pinning, directory PAX, bounded ZIP reads and source-test freshness. Original
+controls/hashes are retained. Read [162 evidence](../../harness/evidence/162-native-artifact-inspection.md) and [inspection instructions](../NATIVE_ARTIFACT_INSPECTION.md).
 
-For another ChatGPT/Codex: start with [161 implementation/review/checks](../../harness/evidence/161-terminal-rejected-cleanup.md),
-[source160 logs/failures](../../harness/evidence/161-160-native-and-failures.json),
-[handoff](../../HANDOFF.md) and [release gate](../../RELEASE_GATE.json).
-To speed review, add small receipt-artifact uploads alongside full native bundles
-in a future source increment; preserve full packages, source checks and all gates.
-Avoid duplicate CI or repeated old proof replay that cannot unblock product work.
+Source0100041 finishes64success/5failure. All12 new signed/legacy LinuxAMD64/ARM64
+PTY rejected-result cleanup cases pass; eight original positive/failure ZIPs,
+API hashes, source/tree and unchanged protected-receipt replay are retained.
+Configured125/130/255 inputs are not independent numeric guest-status receipts.
+Six native core/assembly statuses pass, but their oversized bundles remain unread.
+Four failures: ARM publication and ARM PTY cancellation service readiness,
+AMD PTY source-free finite native-session refusal, AMD finite initial unpause.
+Causes unknown; no absence/cleanup, causal repair or whole-cohort pass. Fifth
+failure is the mandatory full-product gate. [Source161 results](../../harness/evidence/162-161-native-results.json).
 
-Remaining: full cancellation/unknown recovery, common public Docker/Podman and
-desktop VM/WSL2 paths, migration rebind/exhaustive faults, portable trusted app
-injection, dependency installs/network policies, limited real Codex/Claude/generic
-auth, complete native attack matrix, final six-platform packages/reproduction
-and final independent review. All80 required gates remain mandatory; a Linux
-component cannot complete the goal. Runner/account choices stay deferred.
-No defensible full-product completion date is supported yet.
+Next: inspect new native evidence, diagnose these prerequisites, continue usable
+coding workflows: common Docker/Podman desktopVM/WSL2, full cancellation/recovery,
+dependency/network policy and separately limited real agents, portable trusted
+application/migration faults, complete native attack matrix and six final packages.
+Avoid duplicate CI/repeated unchanged proof; prioritize product implementation.
+Goal ACTIVE; full cross-platform release BLOCKED/all80 aggregate gates pending.
+Same branch/draft PR #2; no merge/publication authorized. Runner/accounts deferred.
+No defensible full-product ETA yet.
+
+For another ChatGPT/Codex: start here, then read the linked evidence,
+[handoff](../../HANDOFF.md), [release gate](../../RELEASE_GATE.json) and
+[mandatory contract](../../harness/COMPLETION_CONTRACT.json). Separate implemented
+features, exact-source component acceptance and missing full-product gates.

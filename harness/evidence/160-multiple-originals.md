@@ -130,7 +130,7 @@ python3 harness/completion.py --require-complete
 The last command must fail while required product evidence is missing. On a
 clean committed native checkout, run `python3 harness/native_core.py OS/ARCH OUT`
 with native Go1.27.4, Python3, Git and the platform shell/install prerequisites
-from `.github/workflows/native-core.yml`. It builds candidates only from a clean
+from `.github/workflows/native.yml`. It builds candidates only from a clean
 checkout. WSL2 and desktop VM/backend/limited-account acceptance still need their
 separate actual environments; no cross-build or mock substitutes for them.
 

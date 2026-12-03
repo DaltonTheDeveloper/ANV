@@ -1,0 +1,59 @@
+"""Offline small Git/ZIP controls. No binary execution or large inflation."""
+import copy,gzip,hashlib,importlib.util,io,json,pathlib,subprocess,sys,tarfile,tempfile,zipfile
+from unittest import mock
+ROOT=pathlib.Path('/workspace/ANV');SCRATCH=pathlib.Path('/workspace/scratch')
+def load(path,name,source=None):
+ ns={'__file__':str(path),'__name__':name};exec(compile(path.read_text() if source is None else source,str(path),'exec'),ns);return ns
+inspection_path=ROOT/'harness/native_inspection.py';assemble_path=ROOT/'scripts/assemble-candidate.py'
+current=load(inspection_path,'inspection_current')
+new='''        files={}
+        for p in entries:
+            with archive.open(p,'r') as stream:
+                data=stream.read(p.file_size+1)
+                require(len(data)==p.file_size and stream.read(1)==b'', 'ZIP member length/EOF')
+            files[p.filename]=data
+        return files'''
+source=inspection_path.read_text();assert source.count(new)==1
+regressed=load(inspection_path,'inspection_regressed_read',source.replace(new,'        return {p.filename:archive.read(p) for p in entries}',1))
+results={'scope':'small offline parser controls; regression variants are explicit scratch mutations, not preserved historical full-file snapshots'}
+with tempfile.TemporaryDirectory(prefix='anv-security162-') as td:
+ root=pathlib.Path(td);zpath=root/'part.zip'
+ with zipfile.ZipFile(zpath,'x',zipfile.ZIP_DEFLATED) as z:z.writestr('000.bin',b'x')
+ expected=hashlib.sha256(zpath.read_bytes()).hexdigest();factory=zipfile._get_decompressor
+ class BudgetError(Exception):pass
+ def inspect(module):
+  budgets=[]
+  class Proxy:
+   def __init__(self,inner):self.inner=inner
+   def __getattr__(self,name):return getattr(self.inner,name)
+   def decompress(self,data,max_length=0):
+    budgets.append(max_length)
+    if max_length==0 or max_length>module['PART']+1:raise BudgetError('decompress request exceeds member cap+one')
+    return self.inner.decompress(data,max_length)
+  def wrapped(kind):return Proxy(factory(kind))
+  try:
+   with mock.patch.object(zipfile,'_get_decompressor',side_effect=wrapped):payload=module['zip_contents'](zpath,module['PART'],expected)
+  except BudgetError:return {'oversized_decompress_request':True,'requested_lengths':budgets}
+  assert payload=={'000.bin':b'x'};return {'oversized_decompress_request':False,'requested_lengths':budgets}
+ results['regressed_unbounded_read']=inspect(regressed);results['current_bounded_read']=inspect(current)
+ assert results['regressed_unbounded_read']['oversized_decompress_request'] and not results['current_bounded_read']['oversized_decompress_request']
+ repo=root/'repo';repo.mkdir()
+ def git(*args):return subprocess.check_output(['git','-c','core.hooksPath='+str(root/'no-hooks'),'-c','commit.gpgsign=false',*args],cwd=repo,stderr=subprocess.PIPE)
+ git('init','-q');(repo/'file.txt').write_bytes(b'exact synthetic public source\n');git('add','.')
+ git('-c','user.name=ANV synthetic fixture','-c','user.email=synthetic@invalid','commit','-qm','synthetic')
+ commit=git('rev-parse','HEAD').decode().strip();archive=root/'source.tar.gz'
+ subprocess.run([sys.executable,str(ROOT/'scripts/source-archive.py'),str(archive)],cwd=repo,check=True,capture_output=True)
+ assembly=load(assemble_path,'assembly_current');assembly['verify_source'](archive,commit,repo)
+ with tarfile.open(archive,'r:gz') as t:members=[(copy.deepcopy(i),t.extractfile(i).read() if i.isfile() else None) for i in t]
+ members[0][0].pax_headers={'comment':'unexpected directory metadata'}
+ forged=root/'directory-pax.tar.gz'
+ with forged.open('xb') as out,gzip.GzipFile(filename='',mode='wb',fileobj=out,mtime=0) as compressed,tarfile.open(fileobj=compressed,mode='w',format=tarfile.PAX_FORMAT) as t:
+  for info,data in members:t.addfile(info,io.BytesIO(data) if data is not None else None)
+ a_source=assemble_path.read_text();line="            assert set(entry.pax_headers) <= {'path'}, 'unsupported source extension'\n";assert a_source.count(line)==1
+ regress_source=a_source.replace(line,'',1).replace("            assert entry.type in (tarfile.REGTYPE, tarfile.AREGTYPE)",line+"            assert entry.type in (tarfile.REGTYPE, tarfile.AREGTYPE)",1)
+ before=load(assemble_path,'assembly_regressed_directory_pax',regress_source);before['verify_source'](forged,commit,repo)
+ try:assembly['verify_source'](forged,commit,repo)
+ except AssertionError as e:assert str(e)=='unsupported source extension';results['directory_PAX']={'regressed_accepted':True,'current_refused':True,'ordinary_source_passed':True}
+ else:raise AssertionError('directory PAX still accepted')
+results['source_sha256']={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [inspection_path,assemble_path]}
+print(json.dumps(results,indent=2))
