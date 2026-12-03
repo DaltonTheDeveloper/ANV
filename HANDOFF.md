@@ -1,6 +1,18 @@
 # ANV active handoff
 
-## Current 168: check the selected Podman workspace before project intake
+## Current 169: concise GitHub progress and review handoff
+
+Documentation-only update: [PROGRESS](PROGRESS.md) and the
+[review brief](docs/control/PROGRESS_AUDIT.md) now separate implemented workflows, exact-source
+results, unknown failures, remaining integration and review priorities. Old
+progress/audit text is retained. Latest product source remains `093deeed` (168);
+new native capability acceptance is pending. Source-168 job APIs at 19:57:56 UTC
+show 69 visible jobs: 3 success, 40 running, 26 queued, a non-final snapshot.
+Full product BLOCKED/all80 pending; goal ACTIVE. Runner/account choices deferred.
+No code/guard/verification or gate requirements change; no merge/publication.
+[Update evidence](harness/evidence/169-progress-for-review.md).
+
+## Historical 168: check the selected Podman workspace before project intake
 
 Added the experimental Podman route for `backend-check-changes IMAGE`: explicit
 protected profile plus initialized private runtime state, with the existing
