@@ -1,0 +1,537 @@
+{
+  "classification": "LOCAL_COMPILED_PUBLIC_PREFLIGHT_SMOKE_ONLY",
+  "base_commit": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d",
+  "uncommitted_sources": true,
+  "application_sha256": {
+    "cmd/anv/main.go": "bc1d0a0b7b9add76b0407c7851bc0a7dd1ea4ec376a586327deb780e4d912090",
+    "cmd/anv/work_plan.go": "f465de516b9e89a6de3101d9135f14497ec2de3e2f9b07be4d562ecf054354ed",
+    "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f"
+  },
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "binary_sha256": "82c6f3caa2bffecf3337850c29997dc8fdcf2fe8a076aa93b1bac508db2a89e3",
+  "legacy_finite_and_pty_three_selector_cases": 6,
+  "commands": [
+    {
+      "argv": [
+        "stage",
+        "/tmp/anv166-public-preflight-7qef4z6c/source",
+        "/tmp/anv166-public-preflight-7qef4z6c/snapshot",
+        "main.txt",
+        ".anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "f0de2a78ded621145347cf32695e698ea5edc59b1790aea06d6a18cc301602e1",
+      "stdout_bytes": 65,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "change-plan",
+        "/tmp/anv166-public-preflight-7qef4z6c/snapshot",
+        "de234e8e4a525c4b7562c33dc2f863b419bf7815242193b7f4d713b7c7ee67de",
+        "/tmp/anv166-public-preflight-7qef4z6c/changes.json",
+        "new.txt,empty.txt",
+        "main.txt"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "edd8b984249327239ba0503281f240c48aa6f1da21c420f1848c41deefc7a4b1",
+      "stdout_bytes": 65,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-docker.json",
+        "work-changes",
+        "/tmp/anv166-public-preflight-7qef4z6c/snapshot",
+        "de234e8e4a525c4b7562c33dc2f863b419bf7815242193b7f4d713b7c7ee67de",
+        "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "/tmp/anv166-public-preflight-7qef4z6c/changes.json",
+        "53109c8f61aa8cb6f66b4ece658e0b4d11ef5f5ca9566da222a42a3495ef44c3",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-docker.patch",
+        "/not-executed"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "73e3e07313829a7878dbbf25637857cbe65872ffd245c4317e534d353104b345",
+      "stdout_bytes": 65,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-docker.json",
+        "4c502fd09cf6a0f6af8d670ce506cfdadcfed60748ab3e9e4e11c22c1c381bdb"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "0bacc6619bde998ee0a96735cadbfc4fa6acefdf5bfb69621c6a411361a039ed",
+      "stdout_bytes": 149,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-docker.json",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-docker.json",
+        "4c502fd09cf6a0f6af8d670ce506cfdadcfed60748ab3e9e4e11c22c1c381bdb"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-docker.json",
+        "4c502fd09cf6a0f6af8d670ce506cfdadcfed60748ab3e9e4e11c22c1c381bdb"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-docker.json",
+        "4c502fd09cf6a0f6af8d670ce506cfdadcfed60748ab3e9e4e11c22c1c381bdb"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "0bacc6619bde998ee0a96735cadbfc4fa6acefdf5bfb69621c6a411361a039ed",
+      "stdout_bytes": 149,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-docker-state.json",
+        "--runtime-state",
+        "/tmp/anv166-public-preflight-7qef4z6c/unopened-state",
+        "work-changes",
+        "/tmp/anv166-public-preflight-7qef4z6c/snapshot",
+        "de234e8e4a525c4b7562c33dc2f863b419bf7815242193b7f4d713b7c7ee67de",
+        "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "/tmp/anv166-public-preflight-7qef4z6c/changes.json",
+        "53109c8f61aa8cb6f66b4ece658e0b4d11ef5f5ca9566da222a42a3495ef44c3",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-docker-state.patch",
+        "/not-executed"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "07b7eb267a13b722ce4ffdd616269afb59d4119ed48f0aa411155c661a63d488",
+      "stdout_bytes": 65,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-docker-state.json",
+        "dd419fdf87c80a76e15da74f49b088e62dc5a8a53b464756ddbba1b8922028ef"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "0bacc6619bde998ee0a96735cadbfc4fa6acefdf5bfb69621c6a411361a039ed",
+      "stdout_bytes": 149,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-docker-state.json",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-docker-state.json",
+        "dd419fdf87c80a76e15da74f49b088e62dc5a8a53b464756ddbba1b8922028ef"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-docker-state.json",
+        "dd419fdf87c80a76e15da74f49b088e62dc5a8a53b464756ddbba1b8922028ef"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-docker-state.json",
+        "dd419fdf87c80a76e15da74f49b088e62dc5a8a53b464756ddbba1b8922028ef"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "0bacc6619bde998ee0a96735cadbfc4fa6acefdf5bfb69621c6a411361a039ed",
+      "stdout_bytes": 149,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-podman.json",
+        "--podman-profile",
+        "/tmp/anv166-public-preflight-7qef4z6c/unopened-profile",
+        "--runtime-state",
+        "/tmp/anv166-public-preflight-7qef4z6c/unopened-state",
+        "work-changes",
+        "/tmp/anv166-public-preflight-7qef4z6c/snapshot",
+        "de234e8e4a525c4b7562c33dc2f863b419bf7815242193b7f4d713b7c7ee67de",
+        "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "/tmp/anv166-public-preflight-7qef4z6c/changes.json",
+        "53109c8f61aa8cb6f66b4ece658e0b4d11ef5f5ca9566da222a42a3495ef44c3",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-podman.patch",
+        "/not-executed"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "4f3cf60298ffd2f96268083874bec60bfff1af319fe511c5fe098ee2a9afd43f",
+      "stdout_bytes": 65,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-podman.json",
+        "ad969bb66ca1b752de525753fe17e81f1ad313c40c00263b9b9b9e1bccd3c4a1"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "0bacc6619bde998ee0a96735cadbfc4fa6acefdf5bfb69621c6a411361a039ed",
+      "stdout_bytes": 149,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-podman.json",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-podman.json",
+        "ad969bb66ca1b752de525753fe17e81f1ad313c40c00263b9b9b9e1bccd3c4a1"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-podman.json",
+        "ad969bb66ca1b752de525753fe17e81f1ad313c40c00263b9b9b9e1bccd3c4a1"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-podman.json",
+        "ad969bb66ca1b752de525753fe17e81f1ad313c40c00263b9b9b9e1bccd3c4a1"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "0bacc6619bde998ee0a96735cadbfc4fa6acefdf5bfb69621c6a411361a039ed",
+      "stdout_bytes": 149,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-docker.json",
+        "work-changes-pty",
+        "/tmp/anv166-public-preflight-7qef4z6c/snapshot",
+        "de234e8e4a525c4b7562c33dc2f863b419bf7815242193b7f4d713b7c7ee67de",
+        "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "/tmp/anv166-public-preflight-7qef4z6c/changes.json",
+        "53109c8f61aa8cb6f66b4ece658e0b4d11ef5f5ca9566da222a42a3495ef44c3",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-docker.patch",
+        "/not-executed"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "5ef1c9034f38d7fef526a071df563f190558c6c1638a02ad0f98c39cf81d6f22",
+      "stdout_bytes": 65,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-docker.json",
+        "9e1f0633ae450b685fa4cd59a465ca1e61a5358ae8ab3ac1dae72a88023888bd"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "0bacc6619bde998ee0a96735cadbfc4fa6acefdf5bfb69621c6a411361a039ed",
+      "stdout_bytes": 149,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-docker.json",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-docker.json",
+        "9e1f0633ae450b685fa4cd59a465ca1e61a5358ae8ab3ac1dae72a88023888bd"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-docker.json",
+        "9e1f0633ae450b685fa4cd59a465ca1e61a5358ae8ab3ac1dae72a88023888bd"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-docker.json",
+        "9e1f0633ae450b685fa4cd59a465ca1e61a5358ae8ab3ac1dae72a88023888bd"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "0bacc6619bde998ee0a96735cadbfc4fa6acefdf5bfb69621c6a411361a039ed",
+      "stdout_bytes": 149,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-docker-state.json",
+        "--runtime-state",
+        "/tmp/anv166-public-preflight-7qef4z6c/unopened-state",
+        "work-changes-pty",
+        "/tmp/anv166-public-preflight-7qef4z6c/snapshot",
+        "de234e8e4a525c4b7562c33dc2f863b419bf7815242193b7f4d713b7c7ee67de",
+        "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "/tmp/anv166-public-preflight-7qef4z6c/changes.json",
+        "53109c8f61aa8cb6f66b4ece658e0b4d11ef5f5ca9566da222a42a3495ef44c3",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-docker-state.patch",
+        "/not-executed"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "e6ca80739ed6ad69b722e1b021c5b112a238d8a5e5d128bf8ab0cab033f8083e",
+      "stdout_bytes": 65,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-docker-state.json",
+        "886f88cad342156d653bb4ed7feea7ebe18ae35161323232e6f406ee3f264d50"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "0bacc6619bde998ee0a96735cadbfc4fa6acefdf5bfb69621c6a411361a039ed",
+      "stdout_bytes": 149,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-docker-state.json",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-docker-state.json",
+        "886f88cad342156d653bb4ed7feea7ebe18ae35161323232e6f406ee3f264d50"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-docker-state.json",
+        "886f88cad342156d653bb4ed7feea7ebe18ae35161323232e6f406ee3f264d50"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-docker-state.json",
+        "886f88cad342156d653bb4ed7feea7ebe18ae35161323232e6f406ee3f264d50"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "0bacc6619bde998ee0a96735cadbfc4fa6acefdf5bfb69621c6a411361a039ed",
+      "stdout_bytes": 149,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-podman.json",
+        "--podman-profile",
+        "/tmp/anv166-public-preflight-7qef4z6c/unopened-profile",
+        "--runtime-state",
+        "/tmp/anv166-public-preflight-7qef4z6c/unopened-state",
+        "work-changes-pty",
+        "/tmp/anv166-public-preflight-7qef4z6c/snapshot",
+        "de234e8e4a525c4b7562c33dc2f863b419bf7815242193b7f4d713b7c7ee67de",
+        "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "/tmp/anv166-public-preflight-7qef4z6c/changes.json",
+        "53109c8f61aa8cb6f66b4ece658e0b4d11ef5f5ca9566da222a42a3495ef44c3",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-podman.patch",
+        "/not-executed"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "e7373e9ae5873498280abe63a42edf1a027649b8a48f38b1dcddf3ee8a36449c",
+      "stdout_bytes": 65,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-podman.json",
+        "454653fec96ea69a3a81d02f6069bc47d630e39e25a1e04e228092cbb5bd6533"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "0bacc6619bde998ee0a96735cadbfc4fa6acefdf5bfb69621c6a411361a039ed",
+      "stdout_bytes": 149,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-podman.json",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-podman.json",
+        "454653fec96ea69a3a81d02f6069bc47d630e39e25a1e04e228092cbb5bd6533"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-podman.json",
+        "454653fec96ea69a3a81d02f6069bc47d630e39e25a1e04e228092cbb5bd6533"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    },
+    {
+      "argv": [
+        "work-plan-check",
+        "/tmp/anv166-public-preflight-7qef4z6c/work-changes-pty-podman.json",
+        "454653fec96ea69a3a81d02f6069bc47d630e39e25a1e04e228092cbb5bd6533"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "0bacc6619bde998ee0a96735cadbfc4fa6acefdf5bfb69621c6a411361a039ed",
+      "stdout_bytes": 149,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "runtime_invoked": false,
+  "signed_forms": false,
+  "six_platform_qualification": false,
+  "full_product_completion": false
+}

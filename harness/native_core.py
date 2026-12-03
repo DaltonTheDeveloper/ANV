@@ -72,7 +72,10 @@ def main():
     for test in ['TestOwnerWorkPlanStaticSaveExactDispatch', 'TestOwnerWorkPlanClosedGrammarAndBounds',
                  'TestOwnerWorkPlanCanonicalDigestAndReadRefusals',
                  'TestOwnerWorkPlanRevalidatesCurrentChangeAuthority',
-                 'TestOwnerWorkPlanNoOuterKeyOrRuntimeOverrides']:
+                 'TestOwnerWorkPlanNoOuterKeyOrRuntimeOverrides',
+                 'TestOwnerWorkPlanCurrentInputPreflight',
+                 'TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache',
+                 'TestOwnerWorkPlanPreflightClosedCommandAndOutput']:
         assert '--- PASS: '+test+' (' in native_tests, 'owner work-plan control did not execute: '+test
     print('Native public owner work-plan canonical/dispatch/current-authority controls executed=true')
     for test in ['TestJournalPrivateCanonicalLifecycle', 'TestJournalRequiresDistinctExplicitInitialization',
@@ -299,6 +302,17 @@ def main():
                                     'args':list(map(str,saved_args))}
             command([binary, 'work-plan', saved_work, *saved_args], expected=1)
             assert saved_work.read_bytes() == saved_raw
+            checked = command([binary, 'work-plan-check', saved_work, work_digest])
+            assert checked == b'initial public work inputs verified; runtime, image, platform capabilities and terminal not checked; no paths reserved; execution repeats all checks\n'
+            command([binary, 'work-plan-check', saved_work, '0'*64], expected=1)
+            current_changes = work_changes.read_bytes()
+            try:
+                work_changes.write_bytes(current_changes+b'\n')
+                command([binary, 'work-plan-check', saved_work, work_digest], expected=1)
+            finally:
+                work_changes.write_bytes(current_changes)
+            assert command([binary, 'work-plan-check', saved_work, work_digest]) == checked
+            assert saved_work.read_bytes() == saved_raw and not saved_patch.exists()
             command([binary, 'work-run', saved_work, '0'*64], expected=1)
             command([binary, 'work-run', saved_work, work_digest, '--runtime-state', root/'override'], expected=1)
             assert not saved_patch.exists()
@@ -457,6 +471,7 @@ def main():
               'manual_reviewed_changes_native_cli_verified': True,
               'reviewed_workspace_cli_and_metadata_controls_verified': True,
               'owner_work_plan_native_cli_verified': True,
+              'owner_work_plan_preflight_native_cli_verified': True,
               'commands': records}
     (output / 'native-core.json').write_text(json.dumps(result, indent=2))
     print(f'Native {args.target} CLI/core smoke PASS; full completion gates remain pending')

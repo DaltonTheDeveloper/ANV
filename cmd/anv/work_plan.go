@@ -6,6 +6,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -184,7 +185,7 @@ func runOwnerWorkPlanUsing(ctx context.Context, args []string, in io.Reader, out
 		_, e = fmt.Fprintln(out, hex.EncodeToString(hash[:]))
 		return e
 	}
-	if args[0] != "work-run" || len(args) != 3 || execute == nil {
+	if (args[0] != "work-run" && args[0] != "work-plan-check") || len(args) != 3 || execute == nil {
 		return stage.Err
 	}
 	raw, e := readOwnerWorkPlan(args[1])
@@ -195,5 +196,42 @@ func runOwnerWorkPlanUsing(ctx context.Context, args []string, in io.Reader, out
 	if e != nil || ctx.Err() != nil {
 		return stage.Err
 	}
+	if args[0] == "work-plan-check" {
+		return checkOwnerWorkPlan(ctx, plan, out)
+	}
 	return execute(ctx, plan.Args, in, out)
+}
+
+const ownerWorkPlanCheckMessage = "initial public work inputs verified; runtime, image, platform capabilities and terminal not checked; no paths reserved; execution repeats all checks\n"
+
+// Reuse the execution path's current public-input preflight, stopping at its
+// closed adapter boundary. This callback cannot submit source to a provider,
+// return a workspace result or reach patch publication. Success is not cached
+// authority and does not certify a backend or the saved runtime/profile paths.
+func checkOwnerWorkPlan(ctx context.Context, plan ownerWorkPlan, out io.Writer) error {
+	args := plan.Args
+	for len(args) > 0 && (args[0] == "--runtime-state" || args[0] == "--podman-profile") {
+		args = args[2:] // decodeOwnerWorkPlan has validated exact selector grammar
+	}
+	checked := errors.New("owner work public preflight boundary")
+	e := runWorkChangesUsing(ctx, args, nil, io.Discard, "", func(preflight context.Context, _ string, _ string, _ map[string][]byte, _ []string, _ []string, _ io.Reader, _ io.Writer, _ bool) (map[string][]byte, *int, error) {
+		if e := preflight.Err(); e != nil {
+			return nil, nil, e
+		}
+		return nil, nil, checked
+	})
+	if e != checked {
+		if e == nil {
+			return stage.Err
+		}
+		return e
+	}
+	if e := ctx.Err(); e != nil {
+		return e
+	}
+	n, e := io.WriteString(out, ownerWorkPlanCheckMessage)
+	if e == nil && n != len(ownerWorkPlanCheckMessage) {
+		return io.ErrShortWrite
+	}
+	return e
 }

@@ -1,0 +1,72 @@
+{
+  "source_commit": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d",
+  "actual_checkout": "6c0fc0e41203d2252efcfdce0eb38aa3b0eee3dd",
+  "same_full_git_tree": "1f2e806f29964fac7f5129cb1a1c49529504ddd8",
+  "scope": "8 actual signed/legacy nativeLinuxAMD64ARM64 offline dependency component cases; author bounded originalZIP/API/source/immutableimage/tool/strictsourcefreeprelude/channel/patch replay",
+  "artifacts": [
+    {
+      "id": 15755179623,
+      "name": "dependency-workspace-amd64",
+      "size_in_bytes": 12526,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15755179623",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15755179623/zip",
+      "expired": false,
+      "created_at": "2026-12-03T17:44:56Z",
+      "expires_at": "2027-03-03T17:44:04Z",
+      "updated_at": "2026-12-03T17:44:56Z",
+      "digest": "sha256:ffac962bb529073cb629119cf0f9ac6448503417ac3a258c35a850c3c71c8555",
+      "workflow_run": {
+        "id": 47165760450,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d"
+      },
+      "archive": "harness/evidence/166-165-dependency-workspace-amd64.zip",
+      "cases": 4,
+      "node": "v22.23.5",
+      "npm": "10.9.9",
+      "image": "sha256:c46f2c727ec8a2fd6e11f5ae1e3a88b566f561baf7106a66f8db5d5076c18019",
+      "candidate_sha256": "4434725b620e54b7728764cac7e265c9506e934406c1650cdbe49256d952c6e4",
+      "exact_manual_patch_replay": true,
+      "strict_source165_six_marker_prelude_replayed": true,
+      "saved_work_plan_native_cases_verified": true,
+      "independent_native_execution": false
+    },
+    {
+      "id": 15755099647,
+      "name": "dependency-workspace-arm64",
+      "size_in_bytes": 12521,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15755099647",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15755099647/zip",
+      "expired": false,
+      "created_at": "2026-12-03T17:44:56Z",
+      "expires_at": "2027-03-03T17:44:04Z",
+      "updated_at": "2026-12-03T17:44:56Z",
+      "digest": "sha256:cbb26919854e1355db556c278b38ce358f58761e85c42a78c50bf78f33e2cc54",
+      "workflow_run": {
+        "id": 47165760450,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d"
+      },
+      "archive": "harness/evidence/166-165-dependency-workspace-arm64.zip",
+      "cases": 4,
+      "node": "v22.23.5",
+      "npm": "10.9.9",
+      "image": "sha256:253b0aec8393d1f35a860a1268efa6fe3a216a4db8170ac50bbacd6167091ec2",
+      "candidate_sha256": "2791d6fac65ccb9c43f78da71f5c83715971536c308875c16b666b83b2d7d5f2",
+      "exact_manual_patch_replay": true,
+      "strict_source165_six_marker_prelude_replayed": true,
+      "saved_work_plan_native_cases_verified": true,
+      "independent_native_execution": false
+    }
+  ],
+  "source165_saved_work_plan_component_verified": true,
+  "source165_source_free_diagnostic_root_controls_verified": true,
+  "current166_preflight_native_acceptance": false,
+  "full_product_completion": false,
+  "no_online_or_podman_vm_wsl2_qualification": true,
+  "native_original_resource_retention_scope": "source-bound trusted fixture observations; author did not re-execute original native checks"
+}

@@ -1,10 +1,12 @@
-# Save and run a reviewed coding-work command
+# Save, check and run a reviewed coding-work command
 
 `work-plan` saves the exact public arguments for an existing reviewed-change
 command. `work-run` checks a separately retained SHA256 digest and invokes the
 existing dispatcher with those arguments and the original input/output handles.
+`work-plan-check` samples the same initial public-input checks before execution,
+so changed or missing inputs can be corrected without starting a sandbox.
 This avoids reconstructing snapshot, image, change-plan and backend settings for
-a later invocation. Six native CLI forms and eight finite Docker saved-plan
+a later invocation. Six native CLI targets and eight finite Docker saved-plan
 sessions pass at the [recorded source](../harness/evidence/165-164-native-results.json).
 Current-source refresh and broader PTY/Podman/VM/online qualification remain
 separate; this admits no additional backend, platform, network mode or agent.
@@ -20,6 +22,7 @@ WORK_DIGEST=$(anv work-plan /owner/new-work.json \
   /absolute/program --task 'edit selected public files and run their tests')
 
 # Review the saved public JSON; keep its printed digest separately.
+anv work-plan-check /owner/new-work.json "$WORK_DIGEST"
 anv work-run /owner/new-work.json "$WORK_DIGEST"
 ```
 
@@ -30,6 +33,23 @@ including when a plan is prepared on Windows. Saving checks bounded syntax only;
 it does not open the stored snapshot, signer, profile, runtime or image, initialize
 resources, consume terminal input, or certify that those inputs exist or qualify.
 The plan file itself uses the existing owner-controlled filesystem access rules.
+
+The check command verifies the saved canonical bytes against the retained digest,
+then runs the execution path's initial signer, snapshot, change-plan and unused
+patch-path checks. It prints one fixed status line and no stored paths, arguments,
+file contents or values. It neither invokes a guest program nor consumes owner
+stdin. The saved runtime/profile selectors remain opaque: the check does not open
+them, initialize runtime state, contact an engine or load a vault/unlock key.
+Other owner input paths are still read in their selected role; this is not a
+promise that arbitrary aliased paths cannot name another owner file.
+
+This is a sample of initial public inputs, not an atomic reservation or backend
+acceptance. The image, native platform capabilities, service/profile, runtime
+state and terminal remain unchecked. Missing saved runtime/profile paths can
+therefore pass this command. It stops before execution and the post-execution
+authority reloads; every actual run repeats both initial and final checks. A
+successful check writes no patch or saved approval, and a later change can refuse
+the run. The new command's six-native compiled CLI acceptance is pending.
 
 The four allowed commands are `work-changes`, `work-changes-pty`,
 `project-work-changes`, and `project-work-changes-pty`. Signed forms retain the

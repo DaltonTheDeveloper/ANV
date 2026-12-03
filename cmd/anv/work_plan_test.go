@@ -92,6 +92,7 @@ func TestOwnerWorkPlanClosedGrammarAndBounds(t *testing.T) {
 	variants := map[string][]string{
 		"nested-save":  append([]string{"work-plan", filepath.Join(t.TempDir(), "nested")}, valid...),
 		"nested-run":   {"work-run", filepath.Join(t.TempDir(), "nested"), strings.Repeat("a", 64)},
+		"nested-check": {"work-plan-check", filepath.Join(t.TempDir(), "nested"), strings.Repeat("a", 64)},
 		"recovery":     {"work-recover", "sha256:" + strings.Repeat("a", 64), strings.Repeat("b", 32)},
 		"owner-key":    append([]string{"--key-file", filepath.Join(t.TempDir(), "never.key")}, valid...),
 		"network":      append([]string{"--network", "bridge"}, valid...),

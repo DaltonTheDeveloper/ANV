@@ -51,6 +51,7 @@ WORK_DIGEST=$("$ANV" work-plan "$DEMO_ROOT/work.json" \
   "$DEMO_ROOT/snapshot" "$SNAPSHOT_DIGEST" "$IMAGE_ID" \
   "$DEMO_ROOT/plan.json" "$PLAN_DIGEST" "$DEMO_ROOT/review.patch" \
   /usr/local/bin/node /work/task.cjs install)
+"$ANV" work-plan-check "$DEMO_ROOT/work.json" "$WORK_DIGEST"
 "$ANV" work-run "$DEMO_ROOT/work.json" "$WORK_DIGEST"
 ```
 

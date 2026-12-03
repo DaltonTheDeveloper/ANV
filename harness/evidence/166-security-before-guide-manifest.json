@@ -1,0 +1,41 @@
+{
+  "review": "phase166 final bounded independent security review",
+  "baseline": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d",
+  "files": {
+    "cmd/anv/main.go": "bc1d0a0b7b9add76b0407c7851bc0a7dd1ea4ec376a586327deb780e4d912090",
+    "cmd/anv/work_plan.go": "f465de516b9e89a6de3101d9135f14497ec2de3e2f9b07be4d562ecf054354ed",
+    "cmd/anv/work_plan_test.go": "b362a9b2dc186e40fb45fcfbb46c700f06c1e0b33f65bef0cb41eb451041f36a",
+    "cmd/anv/work_plan_check_test.go": "d3791e3f42875005a5f8f1d4bd64060f3dd23e85b725cfc7e6bbc74c58e1caa6",
+    "harness/native_core.py": "d708f6b839cd913ab6f63f140b75dbdd16a465f0f08188e6cc3d889374402f17",
+    "harness/native_inspection.py": "e70152e9a03baa00e4d0aeeea3e8f2543ec86581ec7518a262ded3f1ffa19078",
+    "harness/test_native_inspection.py": "7d19269da3b50721e164403671b8359ee5e9c051100115ed3286ad6e67030c16",
+    "scripts/assemble-candidate.py": "83e97d8983be4c96b075456ebec91785f7c8657dcf9c489af8aa563748849463"
+  },
+  "scoped_guides": {
+    "docs/WORK_PLANS.md": "7f91fc07374a8477204e3c9c9f318b6e366df1a9c4be5998ab52b2f5399635e7",
+    "examples/dependencies/README.md": "7ded2952039b3bbee388da5c2823329753b02b54379bb9538e713742765f7d19"
+  },
+  "context_contract_sha256": "25175d9eded950458562b1f489122617451f97a4f2435304a4c292439ca6e98b",
+  "artifacts": {
+    "/workspace/scratch/anv-166-security-controls/snapshot.hashes.json": "fec8bf2edfea926e6865057c33e2f7016b0da8bcafaf34d701b5b09232ca8765",
+    "/workspace/scratch/anv-166-security-controls/source/cmd/anv/security166_linux_test.go": "7c8f5c4bb8ef552fd9174d8a049a5f93b4d8ab01dea1f8d696aba25ab68fb6f4",
+    "/workspace/scratch/anv-166-security-controls/go-controls.log": "609158d54443ac6e2085bf3fdd67067c60873c8c04805e938f2023c5fbe494da",
+    "/workspace/scratch/anv-166-security-controls/offline_controls.py": "b8d10f2589b0a150ee7633e74b974daaa65a274be5feb8c9b5a359cc093acf2e",
+    "/workspace/scratch/anv-166-security-controls/offline-controls.json": "3d658a9007d5de177ca81a2cd9d07e29b470b56b88153b05c5b06e79e3dad78c",
+    "/workspace/scratch/anv-166-security-controls/fresh-sentinel-negative.log": "10d81c3ad01a7e5056a8092523712e5c11eb6b45044ea0e24cec591d2b2604ce",
+    "/workspace/scratch/anv-166-security-controls/nil_sentinel_control.py": "69e8d6c2450732e08fbacdba0a0712ee9ff41e18eff9745ad7a6934867155c2f",
+    "/workspace/scratch/anv-166-security-controls/nil-sentinel-publication-negative.log": "9f068ae3840140626e8597d87ba75c870027091923a7cd208b69986cd03da91d",
+    "/workspace/scratch/anv-166-security-controls/primary-flag.log": "c8d153f71c6d225513714139bdf872241584484ae09ce41cd1afdf02fa370536",
+    "/workspace/scratch/anv-166-security-controls/reviewer-fixture-before.go.txt": "08c395aa8dd8b3f895b28005af3a78ee6fb14c0a581b15bb84ab22e3c7b54ffc",
+    "/workspace/scratch/anv-166-security-controls/reviewer-fixture-before.log": "f37562a378267d49149fa5b99697ab23cf9927733451ed5f6bb1b1ed0bb8016d"
+  },
+  "early_report": {
+    "path": "/workspace/scratch/anv-166-security-early.md",
+    "sha256": "955978ebf294fc7f721e08b08273d130bfdf9fc68d116d8c8aa18fd928da6068"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-166-security-final.md",
+    "sha256": "2e8a16949fbdd410e07c45961d4400780e5cf6fb5460435416375e085e6b7d0a"
+  },
+  "scope": "offline/synthetic public preflight; no provider/native qualification"
+}

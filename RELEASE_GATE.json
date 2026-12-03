@@ -377,9 +377,9 @@
   "source153_final_jobs": "harness/evidence/154-153-final-jobs.json",
   "source153_failure_evidence": "harness/evidence/154-153-native-results.json",
   "current_ci_required_job_count": 71,
-  "current_progress_checkpoint": "harness/evidence/165-closed-custody-diagnostics.md",
-  "current_ci_snapshot": "harness/evidence/165-164-final-jobs.json",
-  "current_ci_snapshot_scope": "Exact2b3bsource71jobsFINAL67success4failure. All6native/fullassemblystatusPASS;6smallbundles+6originalchecksumreceipts+4completecanonicalsourcechunksAPI/Gitverified;assemblydecodedlog6binary/sourcehash/footerPASS, full72MBZIPunread.8saveddependencyoriginalZIPcasesPASS.3Podmanfailuresunknown+requiredfullgate; nowholecohort/current165/root/fullproductpass.",
+  "current_progress_checkpoint": "harness/evidence/166-work-plan-preflight.md",
+  "current_ci_snapshot": "harness/evidence/166-165-jobs.json",
+  "current_ci_snapshot_scope": "Final source1da1ec1 at18:19:28UTC:71 original jobs,66success/5failure. Four original Podman component failures unknown+mandatory full-product gate. Sixnative/assembly and Docker reviewed/PTY/publication/backend/dependency statusesPASS; twoLinuxsupplements+eightdependencyoriginalAPI/archive/source/six-markerpreamble/channel/patchreplay verified. Other4native/fullsource/fullassemblynotreread. New166preflightnativeacceptancepending; no wholecohort/fullproduct qualification.",
   "podman_owner_finite_cli_verified_source": "0ee7357b087b78bb16ab18887b2b929f634368c0",
   "podman_owner_finite_cli_verified_evidence": "harness/evidence/156-154-finite-results.json",
   "podman_owner_finite_cancel_verified_source": "0ee7357b087b78bb16ab18887b2b929f634368c0",
@@ -484,20 +484,29 @@
   ],
   "native_checksum_producer_portability_fix_implemented": true,
   "native_checksum_producer_portability_native_acceptance": false,
-  "owner_work_plans_verified_source": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8",
-  "owner_work_plans_verified_evidence": "harness/evidence/165-164-dependency-results.json",
-  "owner_work_plans_verified_scope": "All6nativecompiledplanCLIforms/testgroups/APIreportbinarychecks and8actualnativeDockerAMD64ARM64signedlegacycanonicalJSON/digest/work-run/install/cachemiss/preamble/network/channels/patchreplayPASS. Authororiginalarchivechecks, notindependentnative reexecution/absentCLI-A-Bcopyreplay. Current165root/PTY/Podmansavedplan/fullproductrefreshpending.",
+  "owner_work_plans_verified_source": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d",
+  "owner_work_plans_verified_evidence": "harness/evidence/166-165-dependency-results.json",
+  "owner_work_plans_verified_scope": "Source165 original two Linux native supplemental candidate/report payloads and both eight-case dependency ZIPs API/source/preamble/channel/canonical plan and patch replay verified. Six native/core and assembly CI statuses pass, other four bundles/full source/assembly not reread here. New166 preflight native refresh/full-product remain pending.",
   "native_checksum_producer_portability_verified_source": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8",
   "native_checksum_producer_portability_verified_evidence": "harness/evidence/165-164-native-results.json",
   "native_checksum_producer_portability_verified_scope": "All6actualnativeoriginalA/Btablesidentical/ASCII-case-sensitivefilenameorder/UTF8LF, includingbothWindows;6strictbundle/completecanonicalsourceGitchecks andprimaryCIassemblyPASS. Full72MBassemblyarchiveunread, noindependentall6CLI-A-Bcopyorcrosshostreplay/fullproductclaim.",
   "closed_custody_diagnostics_implemented": true,
   "closed_custody_diagnostics_native_acceptance": false,
-  "closed_custody_diagnostics_scope": "Fixedfirstfailedlabels only,same27orderedpredicates/closecounts/Errmembership/zeroresults/no retry oradmission. Newrootown-processnegativecontrolsselectedbyexistingnativeprelude, actualsource165root/provideracceptancePENDING; historicalcausesunknown.",
+  "closed_custody_diagnostics_scope": "Fixed first-failed labels only; same 27 ordered predicates/close/error classes/results/budgets. Source165 actual AMD64/ARM64 dependency prelude executes new source-free six-category control; author original archive replay passes. No historical causal diagnosis, full provider/VM/WSL2/online or current166 native qualification.",
   "closed_custody_diagnostics_reviews": [
     "harness/evidence/165-backend-review.md",
     "harness/evidence/165-security-review.md"
   ],
   "multi_original_migration_verified_source": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8",
   "multi_original_migration_verified_evidence": "harness/evidence/165-164-native-results.json",
-  "multi_original_migration_verified_scope": "SixactualnativeCLI/core reports/flags/uncachedtestandcommandstatuses verified via originalAPI-pinned bundles/sourceGit, with existingmulti-original lifecycle/unionprojection controls. Notexhaustiverebind/fault/trustedapp/backend/fullproduct, current165artifactrefreshpending."
+  "multi_original_migration_verified_scope": "SixactualnativeCLI/core reports/flags/uncachedtestandcommandstatuses verified via originalAPI-pinned bundles/sourceGit, with existingmulti-original lifecycle/unionprojection controls. Notexhaustiverebind/fault/trustedapp/backend/fullproduct, current165artifactrefreshpending.",
+  "owner_work_plan_preflight_implemented": true,
+  "owner_work_plan_preflight_native_acceptance": false,
+  "owner_work_plan_preflight_scope": "Canonical public intent/digest plus existing sampled initial signer/snapshot/change-plan/unused-patch preflight; fresh exact sentinel stops before runtime adapter. Fixed bounded output, derived/original cancellation and short-write refusal. No reservation/atomic currentness/final authority/cache/runtime/profile/image/platform/terminal/backend grant; actual execution repeats all checks. Six-native compiled refresh pending.",
+  "owner_work_plan_preflight_reviews": [
+    "harness/evidence/166-backend-review.md",
+    "harness/evidence/166-security-review.md"
+  ],
+  "closed_custody_diagnostics_verified_source": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d",
+  "closed_custody_diagnostics_verified_evidence": "harness/evidence/166-165-dependency-results.json"
 }

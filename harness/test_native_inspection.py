@@ -166,20 +166,22 @@ class NativeInspectionTests(unittest.TestCase):
             original.rename(inputs/('native-core-'+target.replace('/','-')))
         report=inputs/'native-core-windows-arm64/native-core.json'
         original_raw=report.read_bytes();original=json.loads(original_raw)
-        for name,value in [('missing',None),('false',False),('integer',1)]:
-            with self.subTest(name=name):
-                changed=dict(original)
-                if value is None:del changed['owner_work_plan_native_cli_verified']
-                else:changed['owner_work_plan_native_cli_verified']=value
-                report.write_bytes(json.dumps(changed).encode());output=self.root/('assembly-refused-'+name)
-                result=subprocess.run([sys.executable,str(ROOT/'scripts/assemble-candidate.py'),str(inputs),str(output)],cwd=self.repo,capture_output=True,timeout=20)
-                self.assertNotEqual(result.returncode,0);self.assertFalse(output.exists())
+        for flag in ['owner_work_plan_native_cli_verified', 'owner_work_plan_preflight_native_cli_verified']:
+            for name,value in [('missing',None),('false',False),('integer',1)]:
+                with self.subTest(flag=flag,name=name):
+                    changed=dict(original)
+                    if value is None:del changed[flag]
+                    else:changed[flag]=value
+                    report.write_bytes(json.dumps(changed).encode());output=self.root/('assembly-refused-'+flag+'-'+name)
+                    result=subprocess.run([sys.executable,str(ROOT/'scripts/assemble-candidate.py'),str(inputs),str(output)],cwd=self.repo,capture_output=True,timeout=20)
+                    self.assertNotEqual(result.returncode,0);self.assertFalse(output.exists())
         report.write_bytes(original_raw);output=self.root/'assembly-positive'
         result=subprocess.run([sys.executable,str(ROOT/'scripts/assemble-candidate.py'),str(inputs),str(output)],cwd=self.repo,capture_output=True,timeout=20)
         self.assertEqual(result.returncode,0,result.stderr)
         manifest=json.loads((output/'NATIVE_PROVENANCE.json').read_bytes())
         self.assertEqual(len(manifest['targets']),6)
         self.assertTrue(all(row['owner_work_plan_native_cli_verified'] is True for row in manifest['targets']))
+        self.assertTrue(all(row['owner_work_plan_preflight_native_cli_verified'] is True for row in manifest['targets']))
         self.assertFalse(manifest['full_product_completion']);self.assertFalse(manifest['publication_authorized'])
 
     def test_actual_checksum_producer_has_platform_independent_order_and_lf(self):

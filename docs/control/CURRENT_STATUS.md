@@ -1,44 +1,50 @@
 # ANV current progress for review
 
-Updated2026-12-03. Same `feat/anv-v0.1-verification`, draft PR #2.
+Updated 2026-12-03. Existing `feat/anv-v0.1-verification`, draft PR #2.
 
-## Current165: closed custody diagnostics; six-native work plans verified
+## Current 166: check a saved coding-work plan before execution
 
-Added fixed first-failed custody labels while preserving every predicate, short
-circuit, close point, original refusal class, zero error result and existing
-budget. Docker now identifies which of6 daemon lifetime/mapping checks refused;
-Podman retains closed session/native stages. No retry, cleanup or admission grant.
-Independent7-source reviews validate27 ordered predicates/actions and reject
-mutations. Local full race/vet/67Python pass. New source-free root controls and
-required prelude marker are implemented; actual new root acceptance is pending.
-[Implementation/reviews/limits](../../harness/evidence/165-closed-custody-diagnostics.md).
+Added `work-plan-check OWNER_PLAN EXPECTED_DIGEST`. It checks the saved canonical
+intent and samples the existing initial signer/snapshot/change-plan/unused-patch
+preflight, then stops before the runtime adapter. It consumes no stdin and prints
+one fixed status line. No runtime/profile setup, image/platform/terminal check,
+path reservation, patch, cached authority or backend grant follows. Every actual
+run repeats all initial and final checks. Guard and execution preflight sources
+are unchanged. [Usage](../../docs/WORK_PLANS.md).
 
-At source2b3b698 all six native jobs including Windows AMD64/ARM64 and primary
-assembly PASS. Six original report/binary bundles, six original checksum receipts
-and4 complete canonical source chunks pass API hashes, strict payload and exact
-Git checks. All6 tables are rawA/B identical, filename-sorted UTF8/LF: native proof
-for the producer format repair. Work-plan Go groups and4 compiled CLI forms pass
-per target. One-copy supplements do not independently replay absentCLI/A/B copies;
-full72MB assembly ZIP remains unread, but decodedlog6binary/sourcehash/footer
-checks pass. [Native/API index](../../harness/evidence/165-164-native-results.json).
+Local full race passes (cmd 1.830s; unchanged packages cached), vet exits 0 and all
+67 Python tests pass (12.096s). Three new test groups cover four command forms,
+opaque Docker/Podman selectors, changed authority after a successful check,
+existing/missing output paths, digest/cancellation and output failures. Native
+six-target drivers require those groups and compiled check/refusal/restored-input
+cases; primary and supplementary readers require the new exact-true evidence
+flag. Fresh compiled native acceptance remains pending. Both final independent reviews find no unresolved defect. The
+reviews and [phase evidence](../../harness/evidence/166-work-plan-preflight.md) record limits.
 
-Both original dependency ZIPs verify all8 signed/legacy AMD64/ARM64 saved-plan
-install/cache-miss cases, with canonical intent/digest/work-run, actualCLIbyte
-binding, predecessor native prelude/network/channels and exact patch replay.
-This is author archive inspection, not independent native execution or new165
-root/provider qualification. [Original ZIP/results](../../harness/evidence/165-164-dependency-results.json).
+Source `1da1ec1` has passing statuses for six native CLI/core jobs and assembly,
+Docker reviewed workspaces and PTY, publication, backend discovery and dependency
+jobs. Two original native Linux supplements and both dependency ZIPs pass API
+hash, bounded payload and exact-source checks. All eight saved-plan dependency
+cases replay, including the new six-marker source-free root prelude. This is
+component archive inspection, not independent native execution. The other four
+native payloads, full source chunks and full assembly ZIP were not reread here.
+[Dependency proof](../../harness/evidence/166-165-dependency-results.json).
 
-Final source164 CI:67success/4failure. Three original Podman failureZIPs retained:
-ARMdetach source-free finite native refusal; AMDsigned/legacy authority EOF
-fixture failures with owner/runtime retained. Causes unknown; no cleanup/absence,
-causal repair or whole-cohort pass. Fourth failure is required full-product gate.
-[Final snapshot](../../harness/evidence/165-164-final-jobs.json). Earlier failures remain historical even when a job passes.
+Podman results remain separate: preserved original failures include two ARM
+service-readiness refusals, an ARM source-free forward exec publication gate and
+an ARM local-publication fault fixture's allocation/native-start prerequisite.
+Their causes remain unknown and intended work is unqualified. Exact fixture
+cleanup observations do not grant product cleanup authority. Original reports and
+limits are in the [failure index](../../harness/evidence/166-165-failure-results.json).
+Final source165 CI at 18:19:28 UTC: 66 success / 5 failure across all 71 jobs.
+Four Podman failures and the mandatory full-product gate remain failed. See the
+current CI snapshot linked from RELEASE_GATE.json.
 
-Goal ACTIVE; full cross-platform release BLOCKED/all80 aggregate gates pending.
-Next: actual new root/owner observations, common Docker/Podman/VM/WSL2 and recovery,
-full active/unknown cancellation, online network policies and separately limited
-real agents, portable trusted-app/migration faults, full native attack matrix,
-six final packages/reproduction/review. Runner/account choices stay deferred.
-Same branch/draft PR #2; no merge/publication authorized. No defensible full ETA.
+Goal ACTIVE; full cross-platform release BLOCKED, all 80 aggregate gates pending.
+Next: source-backed Podman diagnosis and common native/VM/WSL2 admission/recovery;
+full cancellation; explicit online policies and separately limited real
+Codex/Claude/generic agents; portable trusted-app/migration faults; full native
+attack matrix; six final packages/reproduction and final review. Runner/account
+choices remain deferred. Same branch and draft PR #2; no merge/publication.
 
-For another ChatGPT/Codex: read linked evidence, [handoff](../../HANDOFF.md), [release gate](../../RELEASE_GATE.json) and [mandatory contract](../../harness/COMPLETION_CONTRACT.json). Keep implementation, exact-source component acceptance and unfinished full-product scope separate.
+For another ChatGPT/Codex: read the linked evidence, [handoff](../../HANDOFF.md), [release gate](../../RELEASE_GATE.json) and [mandatory contract](../../harness/COMPLETION_CONTRACT.json). Keep implementation, exact-source component acceptance and full-product scope distinct.

@@ -14,7 +14,7 @@ patch. A Linux Docker guard runs immutable images without host source mounts or
 project env. Owner-signed plans authorize a separate secret-bearing trusted run.
 Copy-only [migration](docs/design/MIGRATION.md) preserves encrypted byte-exact
 originals. Explicit `migrate-many` combines2–16 inputs with duplicate names refused;
-fresh six-platform acceptance of that command is pending. `project-stage`/
+scoped six-native lifecycle/projection acceptance is recorded; exhaustive fault and current-source acceptance remain separate. `project-stage`/
 `project-work` enforce a signed source projection that excludes every migrated
 original, its known copies and private storage. Originals
 remain untouched on the host; legacy `stage`/`work` retain explicit-selection
@@ -52,7 +52,9 @@ subprocess and exports an edit/create/delete patch. Eight original native cases
 pass at the recorded source. New [saved work plans](docs/WORK_PLANS.md) retain
 reviewed public arguments behind a separate digest and re-enter existing checks.
 Six native CLI and eight finite saved-plan cases pass at the recorded source;
-current-source refresh remains separate. Online registry access and
+`work-plan-check` now samples current public inputs before execution without
+starting a sandbox or caching authority; its native refresh remains pending.
+Online registry access and
 separate agent authentication remain unfinished.
 
 The untrusted agent must stay inside the guard. An agent with unrestricted shell
