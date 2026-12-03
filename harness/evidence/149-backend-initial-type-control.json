@@ -1,0 +1,35 @@
+{
+  "source_sha256": "0a5cbdaf4b431e9d4e760156966104222f468a3970f2626d2d0743c6d9f44476",
+  "results": [
+    {
+      "control": "exit code",
+      "type": "int",
+      "accepted": true
+    },
+    {
+      "control": "exit code",
+      "type": "bool",
+      "accepted": true
+    },
+    {
+      "control": "exit code",
+      "type": "float",
+      "accepted": true
+    },
+    {
+      "control": "snapshot bool",
+      "type": "bool",
+      "accepted": true
+    },
+    {
+      "control": "snapshot bool",
+      "type": "int",
+      "accepted": true
+    },
+    {
+      "control": "snapshot bool",
+      "type": "float",
+      "accepted": true
+    }
+  ]
+}

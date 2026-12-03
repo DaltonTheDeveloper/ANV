@@ -257,7 +257,7 @@ def main():
     parser.add_argument('output')
     parser.add_argument('--managed-service', action='store_true')
     parser.add_argument('--work-flow', action='store_true')
-    parser.add_argument('--work-shard', choices=['legacy','signed','recovery','pty-legacy','pty-signed','pty-legacy-authority','pty-signed-authority'])
+    parser.add_argument('--work-shard', choices=['legacy','signed','recovery','pty-legacy','pty-signed','pty-legacy-authority','pty-signed-authority','pty-legacy-cancel','pty-signed-cancel'])
     parser.add_argument('--publication-shard', choices=['exec','phase'])
     args = parser.parse_args()
     if args.publication_shard and not args.managed_service:
@@ -275,6 +275,7 @@ def main():
               'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
               'host': {'system': platform.system(), 'machine': platform.machine(), 'kernel': platform.release()},
               'commands': [], 'required_capabilities': {}}
+    retain_cancel_fixture = bool(args.work_shard and args.work_shard.endswith('-cancel'))
     caps = report['required_capabilities']
     temporary = pathlib.Path(tempfile.mkdtemp(prefix='anv-podman-discovery-'))
     service, server_socket, server_thread = None, None, None
@@ -764,6 +765,66 @@ os.close(procfd);os.close(pidfd)
                 complete_log.write(work_test.stdout)
             report['work_normal_log'] = {'path':'work-normal.log','size_bytes':len(work_test.stdout),
                                          'sha256':hashlib.sha256(work_test.stdout).hexdigest()}
+
+            if retain_cancel_fixture:
+                terminal = json.loads(work_test.stdout)
+                report['retained_work_refusal'] = terminal
+                assert work_test.returncode==0 and terminal['retained_refusal_pass'] is True and terminal['qualification_pass'] is False
+                assert terminal['classification']=='ACTUAL_NATIVE_PODMAN_OWNER_CANCEL_RETAINED_REFUSAL_ONLY' and terminal['shard']==args.work_shard and type(terminal['uid']) is int and terminal['uid']==0
+                assert all(terminal[k] is False for k in ['public_work_admitted','active_cancellation_cleanup_qualified','full_product_completion'])
+                assert terminal['driver_sha256']==hashlib.sha256(pathlib.Path('harness/podman_work_pty.py').read_bytes()).hexdigest()
+                assert len(terminal['case_reports'])==len(terminal['interactions'])==1
+                case=terminal['case_reports'][0]
+                assert case['retained_refusal_pass'] is True and case['qualification_pass'] is False and case['terminal_eof'] is True and case['owner_stderr_eof'] is True and case['owner_result_text_withheld'] is True
+                assert case['original_termios_restored_before_fixture_cleanup'] is True and terminal['original_termios_restored_before_fixture_cleanup'] is True and not case.get('fixture_forced_kill',False)
+                data=base64.b64decode(case['terminal_base64'],validate=True)
+                owner=base64.b64decode(case['owner_stderr_base64'],validate=True)
+                assert len(data)+len(owner)<=1<<20 and hashlib.sha256(data).hexdigest()==case['terminal_sha256'] and hashlib.sha256(owner).hexdigest()==case['owner_stderr_sha256']
+                assert terminal['terminal_base64']==case['terminal_base64'] and terminal['owner_stderr_base64']==case['owner_stderr_base64']
+                assert ('ANV_REVIEWED_ARCH='+args.arch).encode() in terminal_complete_lines(data)
+                assert b'ANV_REVIEWED_READY' in terminal_complete_lines(data) and b'ANV_REVIEWED_SIZE=24,80' in terminal_complete_lines(data)
+                assert b'ANV_REVIEWED_DONE' not in terminal_complete_lines(data) and b'ANV_REVIEWED_TTY_SUBPROCESS' not in terminal_complete_lines(data)
+                for marker in [b'PTY session completed;',b'PTY session ended;',b'reviewed patch exported',b'agent exit status']:
+                    assert marker not in data
+                assert b'synthetic-project-value' not in data
+                prefix=b'ANV_PODMAN_WORK_NORMAL_OBSERVATION='
+                protected=[json.loads(line[len(prefix):]) for line in owner.splitlines() if line.startswith(prefix)]
+                assert len(protected)==1 and protected[0]==terminal['work_observation'] and prefix not in data
+                work=protected[0]
+                assert work['retained_refusal_pass'] is True and work['qualification_pass'] is False and work['classification']==terminal['classification'] and work['shard']==args.work_shard and work['image']=='sha256:'+work_image
+                assert work['owner_cli_used'] is True and work['owner_cli_sha256']==hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest()
+                assert type(work['expected_case_count']) is int and work['expected_case_count']==1 and len(work['cases'])==1 and type(work['uid']) is int and work['uid']==0
+                assert all(work[k] is False for k in ['public_work_admitted','pty_qualified','active_cancellation_cleanup_qualified','full_product_completion'])
+                row=work['cases'][0]
+                assert type(row['projected']) is bool and row['projected'] is args.work_shard.startswith('pty-signed')
+                assert row['case']==str(row['projected']).lower()+'-owner-sigterm' and row['mode']=='owner-sigterm' and row['error'] is False
+                assert type(row['owner_cli_exit_code']) is int and type(row['exit_code']) is int and row['owner_cli_exit_code']==row['exit_code']==1 and row['exit_code_role']=='owner-refusal-not-guest-status'
+                assert all(row[k] is True for k in ['success','source_retained','owner_refusal','patch_withheld','native_original_identity_snapshot','exact_resource_sets_retained','cleanup_only_recovery_ineligible','journal_identity_and_bytes_unchanged']) and row['cleanup_completed'] is False
+                assert 'manual_patch_tree_verified' not in row and 'patch_sha256' not in row
+                signal=row['signal_receipt']
+                assert all(signal[k] is True for k in ['signal_dispatched','child_live_before_signal','joined_without_force','owner_stderr_eof'])
+                assert signal['control_identity']==terminal['interactions'][0]['control_identity']
+                diagnostic=base64.b64decode(row['owner_cli_stderr'],validate=True)
+                assert hashlib.sha256(diagnostic).hexdigest()==row['owner_cli_stderr_sha256'] and len(diagnostic)<=8192 and diagnostic.count(b'\n')==1
+                assert diagnostic.startswith(b'ANV: guard refused:') and diagnostic.endswith(('; Podman transaction '+row['transaction']+' returned no result; retain the selected profile/runtime state; guest/resources may remain; automatic Podman recovery unsupported\n').encode())
+                assert row['guest_exec_running_snapshot'] is (not row['guest_exec_terminal_snapshot']) and type(row['guest_exec_running_snapshot']) is bool and type(row['guest_exec_terminal_snapshot']) is bool
+                retained=case['retained_prefix_after_checker_exit']
+                assert retained['complete_exact_namespace_after_checker_exit'] is True and retained['poison_present'] is False and [r['raw_base64'] for r in retained['records']]==row['records']
+                assert retained['observed_record_names']==[row['transaction']+'.podman-v2.'+f'{i:03d}.json' for i in range(len(row['records']))]
+                records=[json.loads(base64.b64decode(raw,validate=True)) for raw in row['records']]
+                assert [r['sequence'] for r in records]==list(range(len(records))) and records[2]['kind']=='provider-work-begin'
+                assert not any(r['kind'] in ['work-seal','container-remove-begin','container-remove-ack','done'] for r in records)
+                agent=next(r for r in reversed(records) if r['kind']=='exec-create-ack')
+                assert agent['execution_id']==row['agent_exec_id'] and not any(r['kind']=='exec-terminal-ack' for r in records[agent['sequence']+1:])
+                assert records[0]['intent']==row['intent'] and row['intent']['binding']==row['binding'] and row['binding']['transaction']==row['transaction']
+                assert row['volume']=='anv-work-'+row['transaction'] and row['recovery_refusal']=='guard refused: Podman recovery requires an unspent complete cleanup seal'
+                assert service is not None and service.poll() is None and managed_root is not None
+                call(['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,managed_binary,'podman-service-check',profile])
+                report['retained_refusal_pass']=True
+                report['retained_profile']=str(profile)
+                report['retained_runtime_state']=row['runtime_state']
+                report['retention_scope']='One actual owner SIGTERM refusal; private fixture/profile/service/resources deliberately retained, not completed cleanup or public/full-cancel qualification'
+                return # finally writes the separate result without later allocations or teardown
             if is_pty:
                 terminal = json.loads(work_test.stdout)
                 report['interactive_work_terminal'] = terminal
@@ -1018,7 +1079,7 @@ os.close(procfd);os.close(pidfd)
         if service is not None and service.poll() is not None and (names or volume):
             cleanup_ok = False
             report.setdefault('cleanup_errors', []).append('service exited before tracked resources could be reconciled; fixture retained')
-        if service is not None and service.poll() is None:
+        if not retain_cancel_fixture and service is not None and service.poll() is None:
             for name in reversed(names):
                 try:
                     p = pod('inspect', name, expected=None)
@@ -1061,7 +1122,7 @@ os.close(procfd);os.close(pidfd)
                 report.setdefault('cleanup_errors', []).append('dedicated service did not exit on its configured idle deadline; fixture retained')
         if server_socket:
             server_socket.close()
-        if service is None:
+        if not retain_cancel_fixture and service is None:
             if managed_root:
                 active = call(['/usr/bin/sudo','-n','/usr/bin/test','-e',managed_root/'profile/service.active'],expected=None)
                 if active.returncode == 0:
@@ -1070,7 +1131,7 @@ os.close(procfd);os.close(pidfd)
                     cleanup_ok = call(['/usr/bin/sudo','-n','/usr/bin/rm','-rf','--',managed_root],expected=None).returncode == 0
             if cleanup_ok:
                 shutil.rmtree(temporary)
-        elif service.poll() is not None and cleanup_ok:
+        elif not retain_cancel_fixture and service.poll() is not None and cleanup_ok:
             if managed_root:
                 active = call(['/usr/bin/sudo','-n','/usr/bin/test','-e',managed_root/'profile/service.active'],expected=None)
                 if active.returncode == 0:
@@ -1083,9 +1144,18 @@ os.close(procfd);os.close(pidfd)
             if cleanup_ok:
                 p = call(['/usr/bin/sudo', '-n', '/usr/bin/rm', '-rf', '--', temporary], expected=None)
                 cleanup_ok = p.returncode == 0
+        if retain_cancel_fixture:
+            cleanup_ok=False
+            report['fixture_and_service_teardown_skipped']=True
+            if report.get('retained_refusal_pass') is True:
+                if not (service is not None and service.poll() is None and managed_root is not None and report.get('error') is None and lifecycle_pending is False and forward_pending is False):
+                    report['retained_refusal_pass']=False
+                    report['error']='retained service/prerequisite disappeared before final receipt'
         caps['exact_fixture_cleanup'] = cleanup_ok
         report['qualification_pass'] = bool(caps) and all(caps.values()) and 'error' not in report
         (output / 'discovery.json').write_text(json.dumps(report, indent=2)+'\n')
+        if retain_cancel_fixture and report.get('retained_refusal_pass') is False:
+            raise RuntimeError('retained refusal final receipt failed; exact fixture kept')
     # Only this generated fixture's synthetic observations. Never print host
     # credentials, owner project input, arbitrary files or inherited host env.
     observed = {k: report[k] for k in ['version', 'guard_inspect', 'guard_facts', 'workspace_facts', 'writer_inspect', 'volume_inspect', 'reader_inspect', 'reader_facts', 'direct_frozen_copy_verified', 'required_capabilities'] if k in report}

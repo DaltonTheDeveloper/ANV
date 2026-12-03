@@ -1,0 +1,41 @@
+{
+  "baseline": "b113b0d4322fd23a0f594703e2b00cdfbe5151a0",
+  "scope": "six-file retained SIGTERM fixture static review and pure-data strict-prefix controls",
+  "source_sha256": {
+    "internal/guard/podman_cancel_acceptance_linux_test.go": "b9447e333da0221da811143a38473b42ca10f7d9551559810da626bd4846f114",
+    "internal/guard/podman_cancel_control_linux_test.go": "1f7580c928bd7823a7f1d64a8741efc82be9326c21de87134369942875bf09b6",
+    "internal/guard/podman_work_acceptance_linux_test.go": "bd2bdec2392015dc8894d9c5c9426122a4a95db057b1c0c7c2b75cf44b7dc7a1",
+    "harness/podman_work_pty.py": "68e406bf9f4f48ce1b2fa1cb1037aa293a5e26300a1b7a5d392815c7c3f64f5a",
+    "harness/podman_discovery.py": "e53ee7184faa3f1ed439c3784193db91a437be6b1c1ec0b8ecd8ef20879f3071",
+    ".github/workflows/podman-pty.yml": "b7c87969d4e2b428c914aa58595edcdafa1642cf70c0d5d75fa370807354d20f"
+  },
+  "initial_source_sha256": {
+    "internal/guard/podman_cancel_acceptance_linux_test.go": "b9447e333da0221da811143a38473b42ca10f7d9551559810da626bd4846f114",
+    "internal/guard/podman_cancel_control_linux_test.go": "ec6906f6875e6c94e331c17ed1715f602d66c412bf759fec1e04fbd0e5984cf0",
+    "internal/guard/podman_work_acceptance_linux_test.go": "bd2bdec2392015dc8894d9c5c9426122a4a95db057b1c0c7c2b75cf44b7dc7a1",
+    "harness/podman_work_pty.py": "dd14554b568f7c18d927414c5b39e04a53d60e6cee851c8471ee940344aabde9",
+    "harness/podman_discovery.py": "b7f558c33128fe04e1fcfacf6ed19dd4580164bd2ca2853ad904a6570f10a2fd",
+    ".github/workflows/podman-pty.yml": "b7c87969d4e2b428c914aa58595edcdafa1642cf70c0d5d75fa370807354d20f"
+  },
+  "initial_hash_manifest": "/workspace/scratch/anv-149-security-initial-hashes.json",
+  "initial_hash_manifest_sha256": "e85e901767f6ba3bef110cb904e91ecf24a04dce34f7df3ad714f44fac8dceb4",
+  "finding_f1_status": "corrected; partial-decoder omission preserved in report and initial hashes",
+  "backend_stderr_eof_fix": "source-inspected; independent backend execution not attributed to this reviewer",
+  "workflow_other_bytes_equal_baseline": true,
+  "runtime_go_source_diff_absent": true,
+  "git_diff_check_passed": true,
+  "native_provider_network_privileged_or_owned_child_operations": false,
+  "controls": {
+    "source": "/workspace/scratch/anv-149-security-controls.py",
+    "source_sha256": "64a931a648e02a2cff4b86986448c51e051940175ae7cf85b21758f720ab0d29",
+    "log": "/workspace/scratch/anv-149-security-controls.log",
+    "log_sha256": "a11a3e079ab16dea47a3ce422b8a38ac742df355c7ccf82c75fe4d46e7025e32",
+    "count": 17,
+    "positives": 2,
+    "negatives": 15,
+    "scope": "actual strict helper AST with pure-prefix data and explicitly synthetic owner namespace/UID/mode/native-ID metadata; no native attestation"
+  },
+  "report_sha256": "7d1437a9835d4035582a3cf26bba8daa8e06af1cb43745c5047d93bac62a7a55",
+  "prior_report_sha256": "b65bd00d7afb143053da8fb42eb85892c21144283f22d527675e64035b0165d8",
+  "prior_manifest_sha256": "b9ba62db37f616066694db93097ec8224e228f74a2b33d4ed8f0fe85b7618428"
+}

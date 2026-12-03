@@ -1,6 +1,23 @@
 # Full product completion is BLOCKED
 
-## Current148: bounded DELETE response wait; native repair pending
+## Current149: native Podman workflow passes; SIGTERM tests pending
+
+At source148 all14native Podman work shards pass:16finite cases,8normal PTY,
+6plan/signer refusals and2cleanup-only recoveries across AMD64/ARM64. A separate
+ARM64 Docker reviewed-workspace test refuses running custody before READY;
+its exact cause is unknown. Original ZIPs/source/diagnostics are retained.
+
+Added four actual SIGTERM retained-refusal shards with an owned unreaped child,
+real bounded stderr EOF, exact diagnostic TX, strict retained namespace/native
+identity proof and no administrative teardown. A passing negative preserves the
+private fixture and keeps normal qualification/exact cleanup/public/full-cancel
+false. Runtime bytes are unchanged. Local full race/vet/32Python and ten process
+controls pass; two independent reviews' findings are fixed. Native SIGTERM
+acceptance is pending. Read [149 evidence/reviews/reproduction](../../harness/evidence/149-owner-cancel-retention.md).
+Goal ACTIVE; release BLOCKED/all80aggregate gates pending. Same branch/draft PR2;
+no merge/publication. Full cancellation/nativeVM/WSL2/online scope remains pending.
+
+## Historical148: bounded DELETE response wait; native repair pending
 
 Container removal now uses its existing10second request context instead of a
 separate3second response-header cutoff. Other operations keep3seconds; request

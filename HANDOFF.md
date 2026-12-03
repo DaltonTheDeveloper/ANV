@@ -1,6 +1,23 @@
 # ANV active handoff
 
-## Current148: bounded DELETE response wait; native repair pending
+## Current149: native Podman workflow passes; SIGTERM tests pending
+
+At source148 all14native Podman work shards pass:16finite cases,8normal PTY,
+6plan/signer refusals and2cleanup-only recoveries across AMD64/ARM64. A separate
+ARM64 Docker reviewed-workspace test refuses running custody before READY;
+its exact cause is unknown. Original ZIPs/source/diagnostics are retained.
+
+Added four actual SIGTERM retained-refusal shards with an owned unreaped child,
+real bounded stderr EOF, exact diagnostic TX, strict retained namespace/native
+identity proof and no administrative teardown. A passing negative preserves the
+private fixture and keeps normal qualification/exact cleanup/public/full-cancel
+false. Runtime bytes are unchanged. Local full race/vet/32Python and ten process
+controls pass; two independent reviews' findings are fixed. Native SIGTERM
+acceptance is pending. Read [149 evidence/reviews/reproduction](harness/evidence/149-owner-cancel-retention.md).
+Goal ACTIVE; release BLOCKED/all80aggregate gates pending. Same branch/draft PR2;
+no merge/publication. Full cancellation/nativeVM/WSL2/online scope remains pending.
+
+## Historical148: bounded DELETE response wait; native repair pending
 
 Container removal now uses its existing10second request context instead of a
 separate3second response-header cutoff. Other operations keep3seconds; request
@@ -131,20 +148,20 @@ platform/backend/online gates. Earlier failures remain in their original evidenc
 
 ## Immediate implementation work
 
-1. Run revised148 source through all normal/authorityPTY, finite/recovery and
-   ordinary native jobs, preserving exact source/candidate bytes and failures.
-   Prior147 authority6case success is bounded evidence at its original source.
-2. Verify the DELETE-only header exception with actual native receipts; do not
-   infer why daemon work took longer, retry older unknown DELETE or erase any
-   retained failure. AMD64signedPTY pre-READY refusal remains a separate unknown.
-3. Implement the distinct retained-unresolved cancel/EOF/detach/unknown/restore/
-   foreground controls on both architectures: exact owned process handle,
-   independent checker/terminal, exact retained journal/resources and no patch.
-   Audit supervisor/profile retention; pending resources are not done/cleanup.
-4. Finish qualified full cancellation/public Podman and mandatory native/VM/WSL2
-   equivalence, portable trusted injection, dependencies/network policies,
-   separately limited real agents, six final packages/repro/docs/final review.
-   Runner/account choices remain deferred; all80aggregate gates stay pending.
+1. Run all4new actual owner SIGTERM retained-refusal jobs, all14normal/authority/
+   finite/recovery jobs and ordinary checks. A green retained job is not cleanup:
+   normal qualification/exact fixture cleanup/public/full-cancel remain false.
+2. Diagnose the separate source148 DockerARM reviewed-workspace running-custody
+   refusal before READY; preserve its unknown cause and original artifact.
+   Podman14/14 passes do not erase it or grant whole CI/product readiness.
+3. Finish distinct EOF/detach/unknown/restore/foreground controls and qualified
+   full active-cancellation/public Podman admission. Preserve exact pending
+   resources/private fixtures/service, no patch, no adoption/retry or admin
+   teardown substitution. Never infer a terminal ACK from a later snapshot.
+4. Finish mandatory native/VM/WSL2 equivalence, portable trusted injection,
+   dependencies/network policies, separately limited real agents, six final
+   packages/repro/docs/final review. Runner/account choices remain deferred;
+   all80aggregate gates remain pending and no full-product ETA is supported.
 
 Read the139 early backend/security reviews before stop/kill/wait or terminal work.
 Stop ACK is not literal daemon-handler join; KILL204/wait200/forced exec removal

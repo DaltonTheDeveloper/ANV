@@ -45,6 +45,7 @@ def journal_observation(root):
         assert len(names) <= 132, 'single private fixture transaction bound'
         records = sorted(name for name in names if re.fullmatch(r'[0-9a-f]{32}\.podman-v2\.[0-9]{3}\.json', name))
         assert len(records) <= 128
+        result['observed_record_names'] = records
         previous_file, previous_sha, prefix = '', '', None
         for index, name in enumerate(records):
             if prefix is None:
@@ -79,6 +80,8 @@ def journal_observation(root):
 
 
 def authority_modes(shard):
+    if shard in ['pty-legacy-cancel','pty-signed-cancel']:
+        return ['owner-sigterm']
     if shard == 'pty-legacy-authority':
         return ['plan-change']
     if shard == 'pty-signed-authority':
@@ -88,6 +91,8 @@ def authority_modes(shard):
 
 
 def work_classification(shard):
+    if shard.endswith('-cancel'):
+        return 'ACTUAL_NATIVE_PODMAN_OWNER_CANCEL_RETAINED_REFUSAL_ONLY'
     return ('ACTUAL_NATIVE_PODMAN_POSTRUN_AUTHORITY_REFUSAL_COMPONENT_ONLY'
             if shard.endswith('-authority') else 'ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY')
 
@@ -135,6 +140,59 @@ def change_synthetic_authority(runtime_root, mode):
     finally:
         if parent != directory:
             os.close(parent)
+        os.close(directory)
+
+
+def complete_retained_journal(root, row):
+    """Post-exit exact namespace/identities, unlike partial live pacing hints."""
+    tx = row['transaction']
+    assert re.fullmatch(r'[0-9a-f]{32}',tx)
+    expected = [tx+'.podman-v2.'+f'{i:03d}.json' for i in range(len(row['records']))]
+    assert 0<len(expected)<=128
+    observed = journal_observation(root)
+    assert observed['observed_record_names']==expected and len(observed['records'])==len(expected)
+    assert observed['poison_present'] is False and [r['raw_base64'] for r in observed['records']]==row['records']
+    directory=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
+    try:
+        info=os.fstat(directory)
+        assert info.st_uid==0 and stat.S_IMODE(info.st_mode)==0o700
+        assert f'unix:{info.st_dev}:{info.st_ino}'==row['intent']['runtime_root_identity']
+        assert sorted(os.listdir(directory))==sorted(expected+['.anv-runtime-state',tx+'.lease'])
+        for name,key in [('.anv-runtime-state','runtime_marker_identity'),(tx+'.lease','lease_identity')]:
+            fd=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC,dir_fd=directory)
+            try:
+                item=os.fstat(fd)
+                assert stat.S_ISREG(item.st_mode) and item.st_uid==0 and item.st_nlink==1 and stat.S_IMODE(item.st_mode)==0o600
+                assert f'unix:{item.st_dev}:{item.st_ino}'==row['intent'][key]
+            finally:
+                os.close(fd)
+        current=os.stat(root,follow_symlinks=False)
+        assert stat.S_ISDIR(current.st_mode) and (current.st_dev,current.st_ino,current.st_uid,stat.S_IMODE(current.st_mode))==(info.st_dev,info.st_ino,0,0o700)
+    finally:
+        os.close(directory)
+    observed['complete_exact_namespace_after_checker_exit']=True
+    return observed
+
+
+def request_owned_cancel(runtime_root):
+    base = Path(runtime_root).parent
+    assert base.name.startswith('anv-native-podman-work-')
+    directory = os.open(base, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        info = os.fstat(directory)
+        assert info.st_uid == 0 and stat.S_IMODE(info.st_mode) == 0o700
+        fd = os.open('owner-control', os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC, dir_fd=directory)
+        try:
+            info = os.fstat(fd)
+            assert stat.S_ISREG(info.st_mode) and info.st_uid == 0 and info.st_nlink == 1 and stat.S_IMODE(info.st_mode)==0o600 and info.st_size==0
+            token = b'cancel-sigterm\n'
+            assert os.pwrite(fd,token,0)==len(token)
+            os.fsync(fd)
+            assert os.pread(fd,33,0)==token
+            return f'unix:{info.st_dev}:{info.st_ino}'
+        finally:
+            os.close(fd)
+    finally:
         os.close(directory)
 
 
@@ -235,6 +293,10 @@ def run_case(binary, shard, mode, deadline):
             elif stage == 'initial-control' and observation['resize_ack_hints'] >= 1:
                 current['stage'], current['stage_deadline'] = 'initial-size', now+10
             elif stage == 'initial-size' and b'ANV_REVIEWED_SIZE=24,80' in observed:
+                if mode=='owner-sigterm':
+                    current['control_identity'] = request_owned_cancel(runtime_root)
+                    current['stage'], current['stage_deadline'] = 'finish', now+90
+                    continue
                 set_size(40, 100)
                 current['stage'], current['stage_deadline'] = 'changed-control', None
             elif stage == 'changed-control' and observation['resize_ack_hints'] >= 2:
@@ -273,11 +335,23 @@ def run_case(binary, shard, mode, deadline):
         assert report['exit_code'] == 0 and current is None and len(report['interactions']) == 1
         assert report['original_termios_restored_before_fixture_cleanup'] is True
         assert len(rows) == 1 and prefix.encode() not in terminal, 'owner-only report channel'
-        assert rows[0]['qualification_pass'] is True and rows[0]['shard'] == shard
+        cancel_case = shard.endswith('-cancel')
+        assert rows[0]['qualification_pass'] is (not cancel_case) and rows[0]['shard'] == shard
+        if cancel_case:
+            assert rows[0]['retained_refusal_pass'] is True
         assert rows[0]['expected_case_count'] == 1 and len(rows[0]['cases']) == 1
         assert rows[0]['cases'][0]['case'] == expected_names[0]
         report['work_observation'] = rows[0]
-        if shard.endswith('-authority'):
+        if cancel_case:
+            assert_no_owner_result(terminal)
+            row = rows[0]['cases'][0]
+            assert row['signal_receipt']['control_identity']==report['interactions'][0]['control_identity']
+            retained = complete_retained_journal(runtime_root,row) # AFTER every Go checker defer
+            assert retained['poison_present'] is False
+            assert [r['raw_base64'] for r in retained['records']]==row['records']
+            report['retained_prefix_after_checker_exit'] = retained
+            report['owner_result_text_withheld'] = True
+        elif shard.endswith('-authority'):
             assert_no_owner_result(terminal)
             assert report['interactions'][0]['authority_mutation']['synced'] is True
             report['owner_result_text_withheld'] = True
@@ -287,14 +361,18 @@ def run_case(binary, shard, mode, deadline):
             assert complete_lines(terminal).count(footer)==1, 'one exact actual CLI verified-status footer'
             report['owner_verified_status_footer_observed'] = True
         lines = complete_lines(terminal)
-        for marker in [b'ANV_REVIEWED_TTY_SUBPROCESS', b'ANV_REVIEWED_DONE']:
+        for marker in ([] if cancel_case else [b'ANV_REVIEWED_TTY_SUBPROCESS', b'ANV_REVIEWED_DONE']):
             assert marker in lines, 'actual guest subprocess/edit/test completion'
-        assert any(re.fullmatch(rb'[ \t]+created_test\.go:[1-9][0-9]*: ANV_REVIEWED_CREATED_TEST', line) for line in lines)
+        if not cancel_case:
+            assert any(re.fullmatch(rb'[ \t]+created_test\.go:[1-9][0-9]*: ANV_REVIEWED_CREATED_TEST', line) for line in lines)
+        else:
+            assert b'ANV_REVIEWED_DONE' not in lines and b'ANV_REVIEWED_TTY_SUBPROCESS' not in lines
         report['interactions'][0]['end_offset'] = len(terminal)
         report['interactions'][0]['terminal_sha256'] = hashlib.sha256(terminal).hexdigest()
         report['terminal_eof'] = report['owner_stderr_eof'] = True
         assert b'synthetic-project-value' not in terminal, 'project secret absent from actual transcript'
-        report['qualification_pass'] = True
+        report['qualification_pass'] = not cancel_case
+        report['retained_refusal_pass'] = cancel_case
     except Exception as error:
         report['error_type'] = type(error).__name__
         report['error_stage'] = current['stage'] if current else 'owner/report'
@@ -365,10 +443,12 @@ def main():
     for mode in modes:
         case = run_case(sys.argv[1], shard, mode, deadline)
         cases.append(case)
-        if case['qualification_pass'] is not True:
+        if case.get('retained_refusal_pass' if shard.endswith('-cancel') else 'qualification_pass') is not True:
             break
+    passed = len(cases)==len(modes) and all(c.get('retained_refusal_pass' if shard.endswith('-cancel') else 'qualification_pass') is True for c in cases)
     report = {'classification': work_classification(shard),
-              'qualification_pass': len(cases)==len(modes) and all(c['qualification_pass'] is True for c in cases),
+              'qualification_pass': passed and not shard.endswith('-cancel'),
+              'retained_refusal_pass': passed and shard.endswith('-cancel'),
               'public_work_admitted': False, 'active_cancellation_cleanup_qualified': False,
               'full_product_completion': False, 'shard': shard, 'uid': os.geteuid(),
               'driver_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -388,13 +468,13 @@ def main():
     for label, content in [('terminal', terminal), ('owner_stderr', owner)]:
         report[label+'_sha256'] = hashlib.sha256(content).hexdigest()
         report[label+'_base64'] = base64.b64encode(content).decode()
-    if report['qualification_pass']:
+    if passed:
         work = dict(cases[0]['work_observation'])
         work['cases'] = [row for case in cases for row in case['work_observation']['cases']]
         work['expected_case_count'] = len(modes)
         report['work_observation'] = work
     print(json.dumps(report, separators=(',', ':')))
-    return 0 if report['qualification_pass'] else 1
+    return 0 if passed else 1
 
 
 if __name__ == '__main__':

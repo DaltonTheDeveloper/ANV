@@ -41,18 +41,19 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	needRecovery := shard == "recovery"
 	pty := strings.HasPrefix(shard, "pty-")
 	authorityShard := strings.HasSuffix(shard, "-authority")
+	cancelShard := strings.HasSuffix(shard, "-cancel")
 	modes := []string{"full", "stream-failure", "all-deleted", "noop"}
 	if pty {
 		mode := os.Getenv("ANV_PODMAN_WORK_PTY_MODE")
-		if (!authorityShard && mode != "full" && mode != "stream-failure") || (authorityShard && mode != "plan-change" && mode != "signer-change") || mode == "signer-change" && shard != "pty-signed-authority" {
+		if cancelShard && mode != "owner-sigterm" || !cancelShard && ((!authorityShard && mode != "full" && mode != "stream-failure") || (authorityShard && mode != "plan-change" && mode != "signer-change") || mode == "signer-change" && shard != "pty-signed-authority") {
 			t.Fatal("explicit independent PTY owner case required")
 		}
 		modes = []string{mode}
 	}
 	switch shard {
-	case "legacy", "pty-legacy", "pty-legacy-authority":
+	case "legacy", "pty-legacy", "pty-legacy-authority", "pty-legacy-cancel":
 		projectedCases = []bool{false}
-	case "signed", "pty-signed", "pty-signed-authority":
+	case "signed", "pty-signed", "pty-signed-authority", "pty-signed-cancel":
 		projectedCases = []bool{true}
 	case "recovery":
 	default:
@@ -101,10 +102,14 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	rows := []map[string]any{}
 	recovery := false
 	defer func() {
-		observation := map[string]any{"classification": "ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY", "shard": shard, "expected_case_count": expectedCases, "uid": os.Geteuid(), "image": image, "cases": rows, "unspent_seal_cleanup_only_recovery": recovery, "qualification_pass": !t.Failed() && len(rows) == expectedCases && recovery == needRecovery, "public_work_admitted": false, "pty_qualified": false, "active_cancellation_cleanup_qualified": false, "full_product_completion": false}
+		observation := map[string]any{"classification": "ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY", "shard": shard, "expected_case_count": expectedCases, "uid": os.Geteuid(), "image": image, "cases": rows, "unspent_seal_cleanup_only_recovery": recovery, "qualification_pass": !cancelShard && !t.Failed() && len(rows) == expectedCases && recovery == needRecovery, "public_work_admitted": false, "pty_qualified": false, "active_cancellation_cleanup_qualified": false, "full_product_completion": false}
 		if pty {
 			observation["classification"] = "ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY"
-			observation["interactive_normal_only"] = !authorityShard
+			observation["interactive_normal_only"] = !authorityShard && !cancelShard
+			observation["retained_refusal_pass"] = cancelShard && !t.Failed() && len(rows) == expectedCases
+			if cancelShard {
+				observation["classification"] = "ACTUAL_NATIVE_PODMAN_OWNER_CANCEL_RETAINED_REFUSAL_ONLY"
+			}
 			observation["postrun_authority_refusal_only"] = authorityShard
 			if authorityShard {
 				observation["classification"] = "ACTUAL_NATIVE_PODMAN_POSTRUN_AUTHORITY_REFUSAL_COMPONENT_ONLY"
@@ -133,8 +138,8 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 					t.Fatal(e)
 				}
 				defer func() {
-					if t.Failed() {
-						t.Log("failed synthetic owner/runtime directory retained:", base)
+					if t.Failed() || cancelShard {
+						t.Log("synthetic owner/runtime directory retained:", base)
 					} else if e := os.RemoveAll(base); e != nil {
 						t.Error("successful synthetic fixture directory cleanup", e)
 					}
@@ -215,10 +220,12 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				ownerExit := 0
 				var ownerDiagnostics bytes.Buffer
 				var authorityBefore, authorityAfter string
+				var signalReceipt map[string]any
+				var guestArgs []string
 				probeMode := mode
 				if pty {
 					probeMode = "pty-" + mode
-					if authorityRefusal {
+					if authorityRefusal || cancelShard {
 						probeMode = "pty-full" // genuine successful guest completion before owner refusal
 					}
 					fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CASE_BEGIN="+name)
@@ -233,7 +240,9 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 					} else {
 						ownerArgs = append(ownerArgs, "work-changes-pty")
 					}
-					ownerArgs = append(ownerArgs, snapshot, digest, image, planPath, serviceDigest(rawPlan), patchPath, "/work-probe", "reviewed-change", probeMode, filepath.Join(source, "config.env"), filepath.Join(owner, "vault.bin"), key)
+					guestArgs = []string{"/work-probe", "reviewed-change", probeMode, filepath.Join(source, "config.env"), filepath.Join(owner, "vault.bin"), key}
+					ownerArgs = append(ownerArgs, snapshot, digest, image, planPath, serviceDigest(rawPlan), patchPath)
+					ownerArgs = append(ownerArgs, guestArgs...)
 					child := exec.CommandContext(ctx, cli, ownerArgs...)
 					child.Env, child.Stdin, child.Stdout, child.Stderr = env, os.Stdin, os.Stdout, &ownerDiagnostics
 					child.Cancel = func() error {
@@ -243,14 +252,23 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 						return child.Process.Signal(syscall.SIGTERM)
 					}
 					child.WaitDelay = 10 * time.Second
-					e = child.Run()
+					if cancelShard {
+						if os.WriteFile(filepath.Join(base, "owner-control"), nil, 0600) != nil {
+							t.Fatal("closed owner signal control")
+						}
+						signalReceipt, e = signalOwnedPodmanCLI(ctx, child, base, &ownerDiagnostics, 10*time.Second)
+					} else {
+						e = child.Run()
+					}
 					if status, ok := e.(*exec.ExitError); ok {
 						ownerExit = status.ExitCode()
 						if mode == "stream-failure" && ownerExit == 7 {
 							e = nil // verified nonzero guest status is an expected positive
 						}
 					}
-					if authorityRefusal && ownerExit == 1 && ownerDiagnostics.String() == "ANV: operation refused (invalid input, permissions, or incomplete feature)\n" && ctx.Err() == nil {
+					if cancelShard && ownerExit == 1 && ctx.Err() == nil && signalReceipt["signal_dispatched"] == true && signalReceipt["child_live_before_signal"] == true && signalReceipt["joined_without_force"] == true && strings.Contains(ownerDiagnostics.String(), "returned no result; retain the selected profile/runtime state;") {
+						e = nil
+					} else if authorityRefusal && ownerExit == 1 && ownerDiagnostics.String() == "ANV: operation refused (invalid input, permissions, or incomplete feature)\n" && ctx.Err() == nil {
 						e = nil // expected owner-authority refusal; never guest status
 					} else if ownerDiagnostics.Len() != 0 {
 						fmt.Fprint(os.Stderr, ownerDiagnostics.String()) // owner-only channel
@@ -268,20 +286,29 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 							result.transaction = name // identity only; full loader checks below
 						}
 					}
-					if e == nil && authorityRefusal {
+					if e == nil && cancelShard {
+						diagnostic := ownerDiagnostics.String()
+						suffix := "; Podman transaction " + result.transaction + " returned no result; retain the selected profile/runtime state; guest/resources may remain; automatic Podman recovery unsupported\n"
+						if len(diagnostic) > 8192 || strings.Count(diagnostic, "\n") != 1 || !strings.HasPrefix(diagnostic, "ANV: guard refused:") || !strings.HasSuffix(diagnostic, suffix) || signalReceipt["owner_stderr_eof"] != true {
+							t.Fatal("retained diagnostic not bound to exact transaction/EOF")
+						}
+					}
+					if e == nil && (authorityRefusal || cancelShard) {
 						if _, se := os.Lstat(patchPath); !os.IsNotExist(se) {
 							t.Fatal("owner authority refusal published a patch")
 						}
-						changedPath, beforeBytes := planPath, rawPlan
-						if mode == "signer-change" {
-							changedPath = filepath.Join(owner, "owner.pub")
-							beforeBytes = originalPublic
+						if !cancelShard {
+							changedPath, beforeBytes := planPath, rawPlan
+							if mode == "signer-change" {
+								changedPath = filepath.Join(owner, "owner.pub")
+								beforeBytes = originalPublic
+							}
+							changedBytes, se := os.ReadFile(changedPath)
+							if se != nil || bytes.Equal(changedBytes, beforeBytes) {
+								t.Fatal("authority mutation nonvacuity")
+							}
+							authorityBefore, authorityAfter = serviceDigest(beforeBytes), serviceDigest(changedBytes)
 						}
-						changedBytes, se := os.ReadFile(changedPath)
-						if se != nil || bytes.Equal(changedBytes, beforeBytes) {
-							t.Fatal("authority mutation nonvacuity")
-						}
-						authorityBefore, authorityAfter = serviceDigest(beforeBytes), serviceDigest(changedBytes)
 					} else if e == nil {
 						cliPatch, e = os.ReadFile(patchPath)
 					}
@@ -307,7 +334,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				want := 0
 				if mode == "stream-failure" {
 					want = 7
-				} else if authorityRefusal {
+				} else if authorityRefusal || cancelShard {
 					want = 1
 				}
 				if result.code != want || len(result.stderr) != 0 || !pty && !bytes.Contains(result.out, []byte("ANV_REVIEWED_DONE\n")) || bytes.Contains(result.out, []byte("synthetic-project-value")) {
@@ -320,6 +347,18 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 					if e != nil || se != nil || !bytes.Equal(current, data) || !os.SameFile(before, info) || before.Mode() != info.Mode() || !before.ModTime().Equal(info.ModTime()) {
 						t.Fatal("host original changed")
 					}
+				}
+				if cancelShard {
+					proof := checkPodmanCancelRetention(t, ctx, profile, state, image, result.transaction, guestArgs, before, resources)
+					for k, v := range proof {
+						row[k] = v
+					}
+					row["signal_receipt"] = signalReceipt
+					row["owner_cli_stderr"] = append([]byte(nil), ownerDiagnostics.Bytes()...)
+					row["success"], row["source_retained"], row["owner_refusal"] = true, true, true
+					row["exit_code"], row["exit_code_role"] = ownerExit, "owner-refusal-not-guest-status"
+					fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CASE_END="+name)
+					return
 				}
 				if !reflect.DeepEqual(resources(t), before) {
 					t.Fatal("product cleanup did not restore exact resource sets")
