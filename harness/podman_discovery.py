@@ -23,6 +23,7 @@ import threading
 import time
 import uuid
 from publication_matrix import case_names as publication_cases, checkpoint as publication_checkpoint, parse_case as parse_publication_case
+from podman_work_pty import complete_lines as terminal_complete_lines
 
 PATH = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
 TMPFS = 'rw,nosuid,nodev,exec,size=134217728,mode=0700,uid=65534,gid=65534'
@@ -256,7 +257,7 @@ def main():
     parser.add_argument('output')
     parser.add_argument('--managed-service', action='store_true')
     parser.add_argument('--work-flow', action='store_true')
-    parser.add_argument('--work-shard', choices=['legacy','signed','recovery'])
+    parser.add_argument('--work-shard', choices=['legacy','signed','recovery','pty-legacy','pty-signed'])
     parser.add_argument('--publication-shard', choices=['exec','phase'])
     args = parser.parse_args()
     if args.publication_shard and not args.managed_service:
@@ -730,27 +731,72 @@ os.close(procfd);os.close(pidfd)
             # This invokes the integrated product normal path and its teardown,
             # not fixture administrator deletion or a new public backend gate.
             work_pending = True
-            work_test = call(['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,
+            work_argv = ['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,
                               'ANV_PODMAN_SERVICE_PROFILE='+str(profile),
                               'ANV_PODMAN_WORK_IMAGE=sha256:'+image,
                               'ANV_PODMAN_WORK_CLI='+str(managed_binary),
-                              'ANV_PODMAN_WORK_SHARD='+args.work_shard,
-                              profile_test,'-test.run=^TestPodmanWorkNormalNative$','-test.count=1','-test.v'], expected=None, timeout=1000)
+                              'ANV_PODMAN_WORK_SHARD='+args.work_shard]
+            is_pty = args.work_shard.startswith('pty-')
+            if is_pty:
+                work_argv += ['/usr/bin/python3',pathlib.Path('harness/podman_work_pty.py').resolve(),profile_test]
+            else:
+                work_argv += [profile_test,'-test.run=^TestPodmanWorkNormalNative$','-test.count=1','-test.v']
+            work_test = call(work_argv, expected=None, timeout=1000)
             assert 0 < len(work_test.stdout) <= 2<<20, 'finite Work complete output bound'
             with (output/'work-normal.log').open('xb') as complete_log:
                 complete_log.write(work_test.stdout)
             report['work_normal_log'] = {'path':'work-normal.log','size_bytes':len(work_test.stdout),
                                          'sha256':hashlib.sha256(work_test.stdout).hexdigest()}
-            rows = [json.loads(line.split('ANV_PODMAN_WORK_NORMAL_OBSERVATION=',1)[1]) for line in work_test.stdout.decode().splitlines() if line.startswith('ANV_PODMAN_WORK_NORMAL_OBSERVATION=')]
+            if is_pty:
+                terminal = json.loads(work_test.stdout)
+                report['interactive_work_terminal'] = terminal
+                assert terminal['classification']=='ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY'
+                assert terminal['qualification_pass'] is True and terminal['shard']==args.work_shard and type(terminal['uid']) is int and terminal['uid']==0
+                assert all(terminal[key] is False for key in ['public_work_admitted','active_cancellation_cleanup_qualified','full_product_completion'])
+                assert terminal['original_termios_restored_before_fixture_cleanup'] is True
+                assert terminal['driver_sha256']==hashlib.sha256(pathlib.Path('harness/podman_work_pty.py').read_bytes()).hexdigest()
+                terminal_data = base64.b64decode(terminal['terminal_base64'],validate=True)
+                owner_data = base64.b64decode(terminal['owner_stderr_base64'],validate=True)
+                assert len(terminal_data)+len(owner_data)<=1<<20
+                assert hashlib.sha256(terminal_data).hexdigest()==terminal['terminal_sha256'] and hashlib.sha256(owner_data).hexdigest()==terminal['owner_stderr_sha256']
+                assert ('ANV_REVIEWED_ARCH='+args.arch).encode() in terminal_complete_lines(terminal_data)
+                assert b'ANV_REVIEWED_TTY_STDERR' in terminal_complete_lines(terminal_data) and b'ANV_REVIEWED_TTY_STDERR' not in owner_data
+                prefix = b'ANV_PODMAN_WORK_NORMAL_OBSERVATION='
+                protected = [json.loads(line[len(prefix):]) for line in owner_data.splitlines() if line.startswith(prefix)]
+                assert terminal['independent_owner_cases'] is True and len(protected)==2 and prefix not in terminal_data
+                assert len(terminal['case_reports'])==2 and all(c['qualification_pass'] is True and c['terminal_eof'] is True and c['owner_stderr_eof'] is True for c in terminal['case_reports'])
+                assert b''.join(base64.b64decode(c['owner_stderr_base64'],validate=True) for c in terminal['case_reports'])==owner_data
+                rows = [terminal['work_observation']]
+                combined = dict(protected[0])
+                combined['cases'] = [r for observation in protected for r in observation['cases']]
+                combined['expected_case_count'] = 2
+                assert combined==rows[0]
+                for observation in protected:
+                    assert observation['qualification_pass'] is True and observation['expected_case_count']==1 and len(observation['cases'])==1
+                    assert all(observation[k]==rows[0][k] for k in observation if k not in ['cases','expected_case_count'])
+                assert '--- PASS: TestPodmanWorkNormalNative (' in terminal_data.decode() and '--- SKIP:' not in terminal_data.decode()
+            else:
+                rows = [json.loads(line.split('ANV_PODMAN_WORK_NORMAL_OBSERVATION=',1)[1]) for line in work_test.stdout.decode().splitlines() if line.startswith('ANV_PODMAN_WORK_NORMAL_OBSERVATION=')]
             assert len(rows)==1
             work = rows[0]
             report['integrated_finite_work'] = work
             assert work_test.returncode==0 and work['qualification_pass'] is True and work['unspent_seal_cleanup_only_recovery'] is (args.work_shard=='recovery') and type(work['uid']) is int and work['uid']==0 and work['image']=='sha256:'+image
-            assert work['shard']==args.work_shard and type(work['expected_case_count']) is int and work['expected_case_count']==(0 if args.work_shard=='recovery' else 4)
-            assert work['classification']=='ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY'
+            assert work['shard']==args.work_shard and type(work['expected_case_count']) is int and work['expected_case_count']==(0 if args.work_shard=='recovery' else 2 if is_pty else 4)
+            assert work['classification']==('ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY' if is_pty else 'ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY')
+            if is_pty:
+                assert work['interactive_normal_only'] is True
             assert all(work[key] is False for key in ['public_work_admitted','pty_qualified','active_cancellation_cleanup_qualified','full_product_completion'])
-            expected = [(projected,mode) for projected in ([] if args.work_shard=='recovery' else [args.work_shard=='signed']) for mode in ['full','stream-failure','all-deleted','noop']]
+            expected = [(projected,mode) for projected in ([] if args.work_shard=='recovery' else [args.work_shard.endswith('signed')]) for mode in (['full','stream-failure'] if is_pty else ['full','stream-failure','all-deleted','noop'])]
             assert [(row['projected'],row['mode']) for row in work['cases']]==expected
+            if is_pty:
+                assert [row['case'] for row in terminal['interactions']]==[str(projected).lower()+'-'+mode for projected,mode in expected]
+                assert all(row['restored_before_fixture_cleanup'] is True and row['stage']=='finish' and type(row['queries']) is int and 1<=row['queries']<=82 for row in terminal['interactions'])
+                end = 0
+                for interaction in terminal['interactions']:
+                    assert type(interaction['offset']) is int and type(interaction['end_offset']) is int and interaction['offset']==end and end<interaction['end_offset']<=len(terminal_data)
+                    assert hashlib.sha256(terminal_data[end:interaction['end_offset']]).hexdigest()==interaction['terminal_sha256']
+                    end = interaction['end_offset']
+                assert end==len(terminal_data)
             for row in work['cases']:
                 assert type(row['projected']) is bool and row['case']==str(row['projected']).lower()+'-'+row['mode']
                 assert all(row[key] is True for key in ['success','source_retained','exact_resource_sets_restored','manual_patch_tree_verified'])
@@ -758,8 +804,18 @@ os.close(procfd);os.close(pidfd)
                 records = [json.loads(base64.b64decode(raw,validate=True)) for raw in row['records']]
                 assert [r['sequence'] for r in records]==list(range(len(records)))
                 assert records[2]['kind']=='provider-work-begin'
+                if is_pty:
+                    controls = [r for r in records if r['kind'].startswith('exec-resize-')]
+                    assert 4<=len(controls)<=32 and len(controls)%2==0
+                    agent = [r for r in records if r['kind']=='exec-create-ack'][-1]
+                    start = next(r['sequence'] for r in records if r['kind']=='exec-start-begin' and r['sequence']>agent['sequence'])
+                    stopped = next(r['sequence'] for r in records if r['kind']=='exec-terminal-ack' and r['sequence']>start)
+                    for before,after in zip(controls[::2],controls[1::2]):
+                        assert before['kind']=='exec-resize-begin' and after['kind']=='exec-resize-ack' and before['execution_id']==after['execution_id']==agent['execution_id'] and after['sequence']==before['sequence']+1
+                        assert start<before['sequence']<after['sequence']<stopped
                 assert [r['kind'] for r in records[-8:]]==['work-seal','container-remove-begin','container-remove-ack','container-absent','volume-remove-begin','volume-remove-ack','volume-absent','done']
-            assert '--- PASS: TestPodmanWorkNormalNative (' in work_test.stdout.decode() and '--- SKIP:' not in work_test.stdout.decode()
+            if not is_pty:
+                assert '--- PASS: TestPodmanWorkNormalNative (' in work_test.stdout.decode() and '--- SKIP:' not in work_test.stdout.decode()
             caps['integrated_finite_normal_work_'+args.work_shard+'_shard_only'] = True
             work_pending = False
         server_socket = socket.socket()

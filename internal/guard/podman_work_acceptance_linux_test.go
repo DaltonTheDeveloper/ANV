@@ -37,16 +37,25 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	shard := os.Getenv("ANV_PODMAN_WORK_SHARD")
 	projectedCases := []bool{}
 	needRecovery := shard == "recovery"
+	pty := shard == "pty-legacy" || shard == "pty-signed"
+	modes := []string{"full", "stream-failure", "all-deleted", "noop"}
+	if pty {
+		mode := os.Getenv("ANV_PODMAN_WORK_PTY_MODE")
+		if mode != "full" && mode != "stream-failure" {
+			t.Fatal("explicit independent PTY owner case required")
+		}
+		modes = []string{mode}
+	}
 	switch shard {
-	case "legacy":
+	case "legacy", "pty-legacy":
 		projectedCases = []bool{false}
-	case "signed":
+	case "signed", "pty-signed":
 		projectedCases = []bool{true}
 	case "recovery":
 	default:
 		t.Fatal("explicit actual Work acceptance shard required")
 	}
-	expectedCases := len(projectedCases) * 4
+	expectedCases := len(projectedCases) * len(modes)
 	t.Setenv("API_KEY", "synthetic-host-only")
 	t.Setenv("ANV_SYNTHETIC_LEAK", "synthetic-host-only")
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
@@ -79,15 +88,23 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	recovery := false
 	defer func() {
 		observation := map[string]any{"classification": "ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY", "shard": shard, "expected_case_count": expectedCases, "uid": os.Geteuid(), "image": image, "cases": rows, "unspent_seal_cleanup_only_recovery": recovery, "qualification_pass": !t.Failed() && len(rows) == expectedCases && recovery == needRecovery, "public_work_admitted": false, "pty_qualified": false, "active_cancellation_cleanup_qualified": false, "full_product_completion": false}
+		if pty {
+			observation["classification"] = "ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY"
+			observation["interactive_normal_only"] = true
+		}
 		raw, e := json.Marshal(observation)
 		if e != nil || len(raw) > 2<<20 {
 			t.Error("finite synthetic observation bound")
 			return
 		}
-		fmt.Println("ANV_PODMAN_WORK_NORMAL_OBSERVATION=" + string(raw))
+		if pty {
+			fmt.Fprintln(os.Stderr, "ANV_PODMAN_WORK_NORMAL_OBSERVATION="+string(raw))
+		} else {
+			fmt.Println("ANV_PODMAN_WORK_NORMAL_OBSERVATION=" + string(raw))
+		}
 	}()
 	for _, projected := range projectedCases {
-		for _, mode := range []string{"full", "stream-failure", "all-deleted", "noop"} {
+		for _, mode := range modes {
 			name := fmt.Sprintf("%t-%s", projected, mode)
 			t.Run(name, func(t *testing.T) {
 				base, e := os.MkdirTemp("", "anv-native-podman-work-")
@@ -170,7 +187,15 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 					t.Fatal("plan/runtime state", e)
 				}
 				before := resources(t)
-				result, e := workPodmanBatch(ctx, profile, state, image, baseline.Files(), candidates, []string{"/work-probe", "reviewed-change", mode, filepath.Join(source, "config.env"), filepath.Join(owner, "vault.bin"), key}, nil)
+				var result podmanBatchWorkResult
+				probeMode := mode
+				if pty {
+					probeMode = "pty-" + mode
+					fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CASE_BEGIN="+name)
+					result, e = workPodmanTTY(ctx, profile, state, image, baseline.Files(), candidates, []string{"/work-probe", "reviewed-change", probeMode, filepath.Join(source, "config.env"), filepath.Join(owner, "vault.bin"), key}, os.Stdin, os.Stdout)
+				} else {
+					result, e = workPodmanBatch(ctx, profile, state, image, baseline.Files(), candidates, []string{"/work-probe", "reviewed-change", probeMode, filepath.Join(source, "config.env"), filepath.Join(owner, "vault.bin"), key}, nil)
+				}
 				row := map[string]any{"case": name, "projected": projected, "mode": mode, "transaction": result.transaction, "success": false}
 				defer func() {
 					for k, value := range map[string]any{"error": e != nil, "source_retained": false} {
@@ -187,7 +212,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				if mode == "stream-failure" {
 					want = 7
 				}
-				if result.code != want || len(result.stderr) != 0 || !bytes.Contains(result.out, []byte("ANV_REVIEWED_DONE\n")) || bytes.Contains(result.out, []byte("synthetic-project-value")) {
+				if result.code != want || len(result.stderr) != 0 || !pty && !bytes.Contains(result.out, []byte("ANV_REVIEWED_DONE\n")) || bytes.Contains(result.out, []byte("synthetic-project-value")) {
 					t.Fatal("real agent/test result")
 				}
 				expected := baseline.Files()
@@ -271,6 +296,12 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				journal.close()
 				row["success"], row["source_retained"], row["exact_resource_sets_restored"], row["manual_patch_tree_verified"] = true, true, true, true
 				row["patch_sha256"], row["stdout_sha256"], row["exit_code"] = serviceDigest(patch), serviceDigest(result.out), result.code
+				if pty {
+					delete(row, "stdout_sha256")
+					row["returned_stdout_sha256"] = serviceDigest(result.out)
+					row["stdout_capture"] = "external-owned-terminal-transcript"
+					fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CASE_END="+name)
+				}
 			})
 		}
 	}

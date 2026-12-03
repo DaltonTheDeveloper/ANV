@@ -6,7 +6,21 @@ No merge, publication, external posts or force push. Pull before edits.
 Read AGENTS.md, RELEASE_GATE.json and harness/COMPLETION_CONTRACT.json.
 The full Windows/macOS/Linux AMD64+ARM64 and WSL2 contract cannot be narrowed.
 
-## Latest actual results
+## Private interactive implementation142: native results pending
+
+The normal Tty source/edit/test/reviewed-patch/teardown path is integrated privately.
+Owned nonblocking IO, initial+bounded resize, joined cancellation, terminal proof
+and restore connect to the existing owner workflow. Public/full-cancel cleanup
+remain unfinished. Four new actual native PTY jobs are runnable; no native result
+is claimed yet. Read [142](harness/evidence/142-interactive-podman-implementation.md)
+for findings/fixes, local checks and exact scope. The prototype is now in this
+increment, not something to reapply from an old stash.
+
+Atcf327a5 all16 finite project cases and AMD64 recovery pass (5/6shards). ARM64
+recovery failed in the existing prelude with unknown DELETE transport result;
+whole component stays unqualified. [Exact results](harness/evidence/142-finite-results.json).
+
+## Earlier141 checkpoint (historical)
 
 At01a413b all22 ordinary CI jobs pass. Four of six new Podman finite Work shards
 pass: AMD64 legacy, ARM64 signed and both fresh-process cleanup-only recovery
@@ -55,9 +69,7 @@ platform/backend/online gates. Earlier failures remain in their original evidenc
 2. Resume the whole interactive Podman owner workflow: real Tty raw IO, exact
    exec/CID terminal proof, bounded journaled resize, joined IO, terminal restore,
    frozen candidates, normal product teardown and qualified cancellation.
-   The139 prototype is preserved in local stash named `ANV139 integrated TTY actor
-   preserved before141 closed diagnostics`. Check working tree/stashes before
-   applying. Existing local terminal/protocol compilation controls are not native
+   The integrated142 source supersedes the old139 stashes; do not reapply them. Existing local terminal/protocol compilation controls are not native
    Podman evidence. Root implements; existing agents do read-only independent review.
 3. Finish required native/VM/WSL2 equivalence, portable trusted-app injection,
    dependencies/network policy, separately limited real agents, packages and full

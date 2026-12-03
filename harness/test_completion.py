@@ -70,7 +70,7 @@ class CompletionIntegrity(unittest.TestCase):
         # Real isolated Git trees differ only in one verifier dependency each;
         # an unchanged application cannot hide changed acceptance authority.
         import os
-        names = ['verify_workspace_candidate.py', 'reviewed_candidate.py', 'test_reviewed_candidate.py']
+        names = ['verify_workspace_candidate.py', 'reviewed_candidate.py', 'test_reviewed_candidate.py', 'podman_work_pty.py']
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)
             environment = {'PATH': os.defpath, 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': os.devnull}
@@ -99,7 +99,8 @@ class CompletionIntegrity(unittest.TestCase):
 
     def test_optimized_service_cannot_skip_lifecycle_controls(self):
         for file, message in [('podman_service_lifecycle.py', 'Optimized Python cannot qualify controlled service lifecycle'),
-                              ('prepare_podman_ci.py', 'Optimized Python cannot prepare the controlled service fixture')]:
+                              ('prepare_podman_ci.py', 'Optimized Python cannot prepare the controlled service fixture'),
+                              ('podman_work_pty.py', 'Optimized Python cannot qualify Podman terminal work')]:
             result = subprocess.run([sys.executable, '-O', str(completion.ROOT / 'harness' / file)], capture_output=True, text=True)
             self.assertEqual(result.returncode, 1)
             self.assertIn(message, result.stderr)

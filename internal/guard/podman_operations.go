@@ -15,6 +15,7 @@ import (
 	"net/http"
 	"path"
 	"reflect"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -45,6 +46,7 @@ const (
 	podmanObserveVolumeExists
 	podmanObserveVolumeInspect
 	podmanPreallocateContainerAbsent
+	podmanExecResize
 )
 
 func podmanEndpoint(op podmanOp, target string) (method, resource string, status int, mutation bool) {
@@ -90,6 +92,10 @@ func podmanEndpoint(op podmanOp, target string) (method, resource string, status
 		if regexpContainerID(target) {
 			return "GET", "exec/" + target + "/json", 200, false
 		}
+	case podmanExecResize:
+		if regexpContainerID(target) {
+			return "POST", "exec/" + target + "/resize", 201, true
+		}
 	case podmanObserveContainerExists:
 		if regexpContainerID(target) {
 			return "GET", "containers/" + target + "/exists?external=false", 204, false
@@ -122,7 +128,27 @@ func podmanExchange(ctx context.Context, op podmanOp, target string, body []byte
 	if method == "" || len(body) > 16384 || current(ctx) != nil || ctx.Err() != nil {
 		return 0, nil, Err
 	}
-	if op == podmanVolumeCreate || op == podmanContainerCreate || op == podmanExecCreate {
+	if op == podmanExecResize {
+		value, e := podmanJSON(body)
+		object := podmanObject(value)
+		if e != nil || len(object) != 2 {
+			return 0, nil, Err
+		}
+		var sizes [2]int
+		for index, key := range []string{"h", "w"} {
+			number, ok := object[key].(json.Number)
+			if !ok {
+				return 0, nil, Err
+			}
+			parsed, e := number.Int64()
+			if e != nil || parsed < 1 || parsed > 65535 || strconv.FormatInt(parsed, 10) != string(number) {
+				return 0, nil, Err
+			}
+			sizes[index] = int(parsed)
+		}
+		resource += "?h=" + strconv.Itoa(sizes[0]) + "&w=" + strconv.Itoa(sizes[1])
+		body = nil // resize has a fixed query and an empty wire body
+	} else if op == podmanVolumeCreate || op == podmanContainerCreate || op == podmanExecCreate {
 		v, e := podmanJSON(body)
 		if e != nil || podmanObject(v) == nil {
 			return 0, nil, Err
@@ -191,7 +217,7 @@ func podmanExchange(ctx context.Context, op podmanOp, target string, body []byte
 	if response.StatusCode != want {
 		return response.StatusCode, b, podmanOperationFailure(failure, "HTTP response status")
 	}
-	if want == 204 {
+	if want == 204 || op == podmanExecResize {
 		if len(b) != 0 {
 			return 0, nil, podmanOperationFailure(failure, "HTTP response expected empty body")
 		}

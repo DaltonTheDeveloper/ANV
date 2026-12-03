@@ -1,0 +1,23 @@
+{
+  "head": "cf327a5fca9d8aa375893aab29c4e69887be1ec7",
+  "snapshot": "/workspace/scratch/anv-142-backend-pty-fixture-final-source",
+  "files": {
+    "harness/podman_work_pty.py": "152b5f383e252c0aeb8bb78ccaafcf1f6ce1680590a35d570686764bec1ee807",
+    "harness/podman_discovery.py": "61e7daa1bb0a009af058b6484989c2b1e3f3fd8d1810cd53cf67e96e2f12f0f5",
+    ".github/workflows/podman-pty.yml": "1823bc43d41cad8dfdbfdacfec4e270940a73f7e1124544c218bb9237fbe02fd",
+    ".github/workflows/podman-work.yml": "cacd0e28daf585cad3f4b59b7195cc5c01a8ac7f77359a5e4e053aed35af1455",
+    "internal/guard/podman_work_acceptance_linux_test.go": "1c4aa78928b578ffcce072422833139b1b259f9bf336fc35eea0e62d4f53ff91",
+    "harness/probe/changes_linux.go": "97ba60717c3b735fb6949325a2ad6372b3ceb04eecf7f38395a6fdee95a78c77",
+    "harness/completion.py": "4a90383793838f30e014d0f0902cbbf15942ee8197a7de9239b579781b22ad56",
+    "harness/test_completion.py": "ff6d8402781fdcd89ea85ce35a5426d3a16a06e9491e1cf7333f103be1030eda",
+    "internal/guard/podman_exec_tty_linux.go": "636000ab69ad82b1099a8660c21acc8b8b7565354c185ef507294c5aec23c48b",
+    "internal/guard/podman_work_linux.go": "a263878f8a3bce812409d3801f859f60f07321cb5f2fb7cc4208e111f69bcd05"
+  },
+  "previous_report": "/workspace/scratch/anv-139-backend-native-fixture-review-cf327a5.pre-final-addendum.md",
+  "previous_report_sha256": "d0f02a6d3e87fc1e8f40f09734c27408e483e54903fadefcbd351dda31b68d65",
+  "updated_report": "/workspace/scratch/anv-139-backend-native-fixture-review-cf327a5.md",
+  "updated_report_sha256": "d6b80b80064b19cd1d683e7dd735d6764e8478900a8dfa3f29863a983224afd2",
+  "addendum": "/workspace/scratch/anv-142-backend-pty-fixture-final-addendum.md",
+  "addendum_sha256": "04858e285c4518284bfa092d765616b81a023dc79b5fe8e3f95dc0df309d0523",
+  "method": "Narrow final static verification only; no tests/experiments/runtime actions."
+}

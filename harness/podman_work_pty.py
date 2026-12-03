@@ -1,0 +1,222 @@
+"""Root fixture for real native Podman Tty Work, never public admission.
+
+Owns one controlling PTY; only the Go owner's stderr carries its report.
+All provider/source/patch/cleanup work is in the existing Go acceptance path.
+"""
+import base64
+import errno
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import selectors
+import struct
+import subprocess
+import sys
+import termios
+import time
+
+if not __debug__:
+    raise RuntimeError('Optimized Python cannot qualify Podman terminal work')
+
+
+def complete_lines(content):
+    return bytes(content).replace(b'\r\n', b'\n').split(b'\n')[:-1]
+
+
+def run_case(binary, shard, mode, deadline):
+    environment = {'PATH': '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'}
+    for name in ['ANV_PODMAN_SERVICE_PROFILE', 'ANV_PODMAN_WORK_IMAGE', 'ANV_PODMAN_WORK_CLI', 'ANV_PODMAN_WORK_SHARD']:
+        assert os.environ.get(name)
+        environment[name] = os.environ[name]
+    environment['ANV_PODMAN_WORK_PTY_MODE'] = mode
+    master, slave = os.openpty()
+    original = termios.tcgetattr(slave)
+    set_size = lambda rows, cols: fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack('HHHH', rows, cols, 0, 0))
+    set_size(24, 80)
+    os.set_blocking(master, False) # test-owned master OFD; never borrowed owner IO
+    terminal, diagnostics = bytearray(), bytearray()
+    report = {'classification': 'ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY',
+              'qualification_pass': False, 'public_work_admitted': False,
+              'active_cancellation_cleanup_qualified': False, 'full_product_completion': False,
+              'shard': shard, 'uid': os.geteuid(), 'interactions': [],
+              'driver_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              'original_termios_restored_before_fixture_cleanup': False}
+    process = None
+    selector = selectors.DefaultSelector()
+    current = None
+    diagnostic_offset = 0
+    final_restored = None
+    expected_names = [('true' if shard == 'pty-signed' else 'false')+'-'+mode]
+
+    def setup():
+        os.setsid()
+        fcntl.ioctl(0, termios.TIOCSCTTY, 0)
+
+    def pump(timeout):
+        nonlocal current, diagnostic_offset
+        events = selector.select(timeout)
+        for key, _ in events:
+            try:
+                chunk = os.read(key.fd, 65536)
+            except OSError as error:
+                if error.errno == errno.EAGAIN:
+                    continue
+                if error.errno != errno.EIO or key.data != 'terminal':
+                    raise
+                chunk = b''
+            if not chunk:
+                selector.unregister(key.fd)
+                continue
+            (terminal if key.data == 'terminal' else diagnostics).extend(chunk)
+            assert len(terminal)+len(diagnostics) <= 1 << 20, 'complete synthetic transcript bound'
+        while b'\n' in diagnostics[diagnostic_offset:]:
+            end = diagnostics.index(b'\n', diagnostic_offset)
+            line = bytes(diagnostics[diagnostic_offset:end]).decode()
+            diagnostic_offset = end+1
+            if line.startswith('ANV_PODMAN_PTY_CASE_BEGIN='):
+                name = line.split('=', 1)[1]
+                assert current is None and name == expected_names[len(report['interactions'])]
+                current = {'case': name, 'offset': 0, 'stage': 'ready', 'queries': 0,
+                           'next_query': 0.0, 'stage_deadline': None, 'restored_before_fixture_cleanup': False}
+            elif line.startswith('ANV_PODMAN_PTY_CASE_END='):
+                assert current and line.split('=', 1)[1] == current['case'] and current['stage'] == 'finish'
+                restored = final_restored if slave is None else termios.tcgetattr(slave) == original
+                assert restored is True, 'exact termios after each owner result'
+                current['restored_before_fixture_cleanup'] = True
+                report['interactions'].append(current)
+                current = None
+        return bool(events)
+
+    try:
+        process = subprocess.Popen([binary, '-test.run=^TestPodmanWorkNormalNative$', '-test.count=1', '-test.v'],
+                                   stdin=slave, stdout=slave, stderr=subprocess.PIPE, preexec_fn=setup, env=environment)
+        selector.register(master, selectors.EVENT_READ, 'terminal')
+        selector.register(process.stderr, selectors.EVENT_READ, 'owner')
+        while process.poll() is None:
+            assert time.monotonic() < deadline, 'whole terminal fixture process bound'
+            pump(.05)
+            if current is None:
+                continue
+            observed = complete_lines(terminal)
+            now = time.monotonic()
+            stage = current['stage']
+            if stage == 'ready' and b'ANV_REVIEWED_READY' in observed:
+                assert termios.tcgetattr(slave) != original, 'real raw owner terminal positive'
+                assert b'ANV_REVIEWED_TTY_STDERR' in observed and b'ANV_REVIEWED_TTY_STDERR' not in diagnostics
+                current['stage'], current['stage_deadline'] = 'initial-size', now+10
+            elif stage == 'initial-size' and b'ANV_REVIEWED_SIZE=24,80' in observed:
+                set_size(40, 100)
+                current['stage'], current['stage_deadline'] = 'changed-size', now+10
+            elif stage == 'changed-size' and b'ANV_REVIEWED_SIZE=40,100' in observed:
+                os.write(master, b'\x03')
+                current['stage'], current['stage_deadline'] = 'interrupt', now+10
+            elif stage == 'interrupt' and b'ANV_REVIEWED_GUEST_INTERRUPT' in observed:
+                os.write(master, b'finish\n')
+                current['stage'], current['stage_deadline'] = 'finish', None
+            if current['stage'] in ['initial-size', 'changed-size'] and now >= current['next_query']:
+                current['queries'] += 1
+                assert current['queries'] <= 82, 'bounded paced geometry queries'
+                os.write(master, b'size\n')
+                current['next_query'] = now+.25
+            if current['stage_deadline'] is not None:
+                assert now < current['stage_deadline'], 'guest control observation deadline'
+        # Measure before closing the parent slave. Then require actual PTY
+        # EIO/EOF and owner-stderr EOF before hashing the complete transcript.
+        final_restored = termios.tcgetattr(slave) == original
+        os.close(slave)
+        slave = None
+        drain_deadline = min(deadline, time.monotonic()+10)
+        while selector.get_map():
+            assert time.monotonic() < drain_deadline, 'complete terminal/owner EOF bound'
+            pump(.05)
+        report['exit_code'] = process.wait()
+        report['original_termios_restored_before_fixture_cleanup'] = final_restored
+        prefix = 'ANV_PODMAN_WORK_NORMAL_OBSERVATION='
+        rows = [json.loads(line[len(prefix):]) for line in diagnostics.decode().splitlines() if line.startswith(prefix)]
+        assert report['exit_code'] == 0 and current is None and len(report['interactions']) == 1
+        assert report['original_termios_restored_before_fixture_cleanup'] is True
+        assert len(rows) == 1 and prefix.encode() not in terminal, 'owner-only report channel'
+        assert rows[0]['qualification_pass'] is True and rows[0]['shard'] == shard
+        assert rows[0]['expected_case_count'] == 1 and len(rows[0]['cases']) == 1
+        assert rows[0]['cases'][0]['case'] == expected_names[0]
+        report['work_observation'] = rows[0]
+        lines = complete_lines(terminal)
+        for marker in [b'ANV_REVIEWED_TTY_SUBPROCESS', b'ANV_REVIEWED_DONE']:
+            assert marker in lines, 'actual guest subprocess/edit/test completion'
+        assert any(re.fullmatch(rb'[ \t]+created_test\.go:[1-9][0-9]*: ANV_REVIEWED_CREATED_TEST', line) for line in lines)
+        report['interactions'][0]['end_offset'] = len(terminal)
+        report['interactions'][0]['terminal_sha256'] = hashlib.sha256(terminal).hexdigest()
+        report['terminal_eof'] = report['owner_stderr_eof'] = True
+        assert b'synthetic-project-value' not in terminal, 'project secret absent from actual transcript'
+        report['qualification_pass'] = True
+    except Exception as error:
+        report['error_type'] = type(error).__name__
+        report['error_stage'] = current['stage'] if current else 'owner/report'
+        report['original_termios_restored_before_fixture_cleanup'] = final_restored if slave is None else termios.tcgetattr(slave) == original
+    finally:
+        if process is not None and process.poll() is None:
+            process.kill() # fixture process only; never provider/admin cleanup
+            process.wait()
+        if process is not None and process.stderr is not None:
+            process.stderr.close()
+        # Record restoration BEFORE this fixture-only repair. No failed owner
+        # can acquire successful restoration/cleanup from this finally block.
+        if slave is not None:
+            termios.tcsetattr(slave, termios.TCSANOW, original)
+        selector.close()
+        os.close(master)
+        if slave is not None:
+            os.close(slave)
+    for label, content in [('terminal', terminal), ('owner_stderr', diagnostics)]:
+        report[label+'_sha256'] = hashlib.sha256(content).hexdigest()
+        report[label+'_base64'] = base64.b64encode(content).decode()
+    return report
+
+
+def main():
+    assert os.geteuid() == 0, 'dedicated native root fixture required'
+    assert len(sys.argv) == 2 and os.path.isabs(sys.argv[1])
+    shard = os.environ.get('ANV_PODMAN_WORK_SHARD')
+    assert shard in ['pty-legacy', 'pty-signed']
+    deadline = time.monotonic()+900 # aggregate Go fixture budget is preserved
+    cases = []
+    for mode in ['full', 'stream-failure']:
+        case = run_case(sys.argv[1], shard, mode, deadline)
+        cases.append(case)
+        if case['qualification_pass'] is not True:
+            break
+    report = {'classification': 'ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY',
+              'qualification_pass': len(cases)==2 and all(c['qualification_pass'] is True for c in cases),
+              'public_work_admitted': False, 'active_cancellation_cleanup_qualified': False,
+              'full_product_completion': False, 'shard': shard, 'uid': os.geteuid(),
+              'driver_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              'independent_owner_cases': True, 'case_reports': cases, 'interactions': [],
+              'original_termios_restored_before_fixture_cleanup': all(c['original_termios_restored_before_fixture_cleanup'] is True for c in cases)}
+    terminal, owner = bytearray(), bytearray()
+    for case in cases:
+        data = base64.b64decode(case['terminal_base64'], validate=True)
+        for interaction in case['interactions']:
+            copied = dict(interaction)
+            copied['offset'] += len(terminal)
+            if 'end_offset' in copied:
+                copied['end_offset'] += len(terminal)
+            report['interactions'].append(copied)
+        terminal.extend(data)
+        owner.extend(base64.b64decode(case['owner_stderr_base64'], validate=True))
+    for label, content in [('terminal', terminal), ('owner_stderr', owner)]:
+        report[label+'_sha256'] = hashlib.sha256(content).hexdigest()
+        report[label+'_base64'] = base64.b64encode(content).decode()
+    if report['qualification_pass']:
+        work = dict(cases[0]['work_observation'])
+        work['cases'] = [row for case in cases for row in case['work_observation']['cases']]
+        work['expected_case_count'] = 2
+        report['work_observation'] = work
+    print(json.dumps(report, separators=(',', ':')))
+    return 0 if report['qualification_pass'] else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

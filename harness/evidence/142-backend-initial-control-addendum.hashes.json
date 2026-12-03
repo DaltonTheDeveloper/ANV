@@ -1,0 +1,19 @@
+{
+  "head": "cf327a5fca9d8aa375893aab29c4e69887be1ec7",
+  "final_snapshot": "/workspace/scratch/anv-139-backend-tty-f2-final-source-cf327a5",
+  "source_sha256": {
+    "internal/guard/podman_exec_tty_linux.go": "636000ab69ad82b1099a8660c21acc8b8b7565354c185ef507294c5aec23c48b",
+    "internal/guard/podman_terminal_linux.go": "5e829db0487f3d614d61124b66a7e244101c8cd881b281e3beddc261488a0a4b",
+    "internal/guard/podman_exec_tty_linux_test.go": "97a1cf3886bd3b4b0208cd2c38ae29cc6fccb67a5359d3b64c574ccb1d7fc051",
+    "internal/guard/podman_terminal_linux_test.go": "02a3951df1f0a087b676ab11525c680592bc6e738742eda09c43a14c63c18f08",
+    "internal/guard/podman_work_linux.go": "a263878f8a3bce812409d3801f859f60f07321cb5f2fb7cc4208e111f69bcd05",
+    "internal/guard/podman_exec.go": "cbffa1b6efcf263fd4ec1e89c85217dbbbb7a1d3e4cd15930acabd3afbc1cd63",
+    "internal/guard/podman_operations.go": "f9585179c18cc181ce7b7d20f27cb383375b971a8c32b3e0b17d75b5fc73652f",
+    "internal/guard/podman_resize_test.go": "2eb989390ad85de0a5ca7c77ae924b0a19b8665ffbd38dd63d8ca0f474d4de7f"
+  },
+  "prior_report": "/workspace/scratch/anv-139-backend-tty-implementation-review-cf327a5.pre-f2-addendum.md",
+  "prior_report_sha256": "ac6c6144cd224f26757539807cc3a490070b2b7ffbaf9e19b5aeb9eb5817fc01",
+  "updated_report_sha256": "2160e71bac1d03bc8a207efa2952fa959b30d2ba46a149a5516790188456fac5",
+  "addendum_sha256": "c5923531551db3edb219b1afe1237f312c6c829a85db595e1caf5a4da77cd775",
+  "method": "Narrow static source inspection only; no tests/experiments/provider calls or shared edits."
+}

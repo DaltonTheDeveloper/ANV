@@ -11,6 +11,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"fmt"
+	"io"
 	"time"
 )
 
@@ -66,10 +67,34 @@ func (g *journaledPodman) collectWorkCandidates(ctx context.Context, candidates 
 }
 
 func workPodmanBatch(ctx context.Context, profile, state, image string, files map[string][]byte, candidates, argv []string, input []byte) (result podmanBatchWorkResult, err error) {
+	return workPodmanSession(ctx, profile, state, image, files, candidates, argv, input, nil)
+}
+
+func workPodmanTTY(ctx context.Context, profile, state, image string, files map[string][]byte, candidates, argv []string, in io.Reader, out io.Writer) (result podmanBatchWorkResult, err error) {
+	if !nativeChangesSupported() || ctx.Err() != nil {
+		return result, Err
+	}
+	terminal, e := preparePodmanTerminal(in, out)
+	if e != nil {
+		return result, e
+	}
+	defer func() {
+		if terminal.finish() != nil {
+			result = podmanBatchWorkResult{transaction: result.transaction}
+			err = workRefused("Podman owner terminal restoration/closure")
+		}
+	}()
+	if _, e := terminal.size(); e != nil {
+		return result, e
+	}
+	return workPodmanSession(ctx, profile, state, image, files, candidates, argv, nil, terminal)
+}
+
+func workPodmanSession(ctx context.Context, profile, state, image string, files map[string][]byte, candidates, argv []string, input []byte, terminal *podmanTerminal) (result podmanBatchWorkResult, err error) {
 	if !nativeChangesSupported() || profile == "" || state == "" || !imageID.MatchString(image) || ctx.Err() != nil || !validExecInput(argv, input) {
 		return result, Err
 	}
-	plan, e := planPodmanWork(files, candidates, argv, false)
+	plan, e := planPodmanWork(files, candidates, argv, terminal != nil)
 	if e != nil {
 		return result, e
 	}
@@ -130,7 +155,12 @@ func workPodmanBatch(ctx context.Context, profile, state, image string, files ma
 	if g.transition(ctx, podmanContainerUnpause) != nil {
 		return result, workRefused("Podman Work seeded unpause")
 	}
-	agent, e := g.execFinite(ctx, plan.argv, input)
+	var agent podmanExecResult
+	if terminal == nil {
+		agent, e = g.execFinite(ctx, plan.argv, input)
+	} else {
+		agent, e = g.execTTY(ctx, plan.argv, terminal)
+	}
 	if e != nil || !agent.terminal || agent.code < 0 || agent.code >= 125 {
 		return result, workRefused("Podman Work agent outcome unresolved")
 	}

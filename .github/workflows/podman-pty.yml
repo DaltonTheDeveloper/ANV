@@ -1,0 +1,38 @@
+name: podman-pty
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: podman-pty-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  terminal:
+    name: podman-pty-${{ matrix.arch }}-${{ matrix.shard }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
+        shard: [pty-legacy, pty-signed]
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          architecture: ${{ matrix.arch }}
+      - name: Prepare dedicated synthetic rootful prerequisite
+        run: sudo -n /usr/bin/env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/python3 harness/prepare_podman_ci.py
+      - name: Actual interactive normal Work, reviewed changes and teardown
+        run: python3 harness/podman_discovery.py '${{ matrix.arch }}' podman-pty-out --managed-service --work-flow --work-shard '${{ matrix.shard }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: podman-pty-${{ matrix.arch }}-${{ matrix.shard }}
+          path: podman-pty-out/
+          if-no-files-found: error

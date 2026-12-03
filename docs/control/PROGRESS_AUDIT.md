@@ -1,8 +1,17 @@
 # Progress and review brief
 
-Updated 2026-12-03, 02:35 UTC. Prepared for independent ChatGPT/Codex review.
+Updated 2026-12-03, 03:17 UTC. Prepared for independent ChatGPT/Codex review.
 
-## Latest141 checkpoint
+## Latest142 private interactive checkpoint
+
+Private Tty IO/resize/terminal/normal teardown is now integrated; actual four-job
+native acceptance is pending. Static actor/fixture findings are fixed, full local
+race/vet/Python controls pass, and all unsupported/public/full-cancel scope remains
+explicit. Read [142 implementation and limits](../../harness/evidence/142-interactive-podman-implementation.md). Atcf327a5 finite Work has
+16project positives+AMD64 recovery (5/6shards); ARM64 recovery prelude DELETE
+transport remains unknown. Whole component/full release stay unqualified.
+
+## Earlier141 checkpoint (historical)
 
 At01a413b all22 ordinary jobs pass; new finite Podman Work has4/6 passing shards,
 11 project positives and2 actual fresh-process recovery positives. AMD64 signed

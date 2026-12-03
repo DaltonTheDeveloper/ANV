@@ -1,0 +1,497 @@
+{
+  "source_commit": "cf327a5fca9d8aa375893aab29c4e69887be1ec7",
+  "run_id": 47021066705,
+  "whole_component_qualified": false,
+  "passed_shards": 5,
+  "required_shards": 6,
+  "completed_project_cases": 16,
+  "recovery_positive_arches": [
+    "amd64"
+  ],
+  "full_product_completion": false,
+  "artifacts": [
+    {
+      "id": 15680720423,
+      "name": "podman-finite-work-amd64-legacy",
+      "size": 214188,
+      "digest": "sha256:5238c00fb43b6c0bc91e4d259f06df27407b9d40d58180e59c9bb4f4668dd6d0",
+      "discovery_pass": true,
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1018-aws"
+      },
+      "version": {
+        "Client": {
+          "APIVersion": "4.9.3",
+          "Version": "4.9.3",
+          "GoVersion": "go1.22.2",
+          "GitCommit": "",
+          "BuiltTime": "Thu Jan  1 00:00:00 1970",
+          "Built": 0,
+          "OsArch": "linux/amd64",
+          "Os": "linux"
+        },
+        "Server": {
+          "APIVersion": "4.9.3",
+          "Version": "4.9.3",
+          "GoVersion": "go1.22.2",
+          "GitCommit": "",
+          "BuiltTime": "Thu Jan  1 00:00:00 1970",
+          "Built": 0,
+          "OsArch": "linux/amd64",
+          "Os": "linux"
+        }
+      },
+      "work_reached": true,
+      "work_log": "harness/evidence/142-podman-finite-work-amd64-legacy-work.log.gz",
+      "work_log_sha256": "90b19c924b0555f1764522a7d053140bdb7ae665b0d0b512a4d02f1b4be1fd69",
+      "work_log_bytes": 71611,
+      "shard": "legacy",
+      "work_pass": true,
+      "recovery": false,
+      "cases": [
+        {
+          "case": "false-full",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "full",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "fd0533ce180426c9c7de2c18d49e7fed06c23897eb20a6365164389d83b3cdaf",
+          "success": true,
+          "transaction": "2b0de263186bb78e6288e858af62239c"
+        },
+        {
+          "case": "false-stream-failure",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 7,
+          "manual_patch_tree_verified": true,
+          "mode": "stream-failure",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "a144711da977836e1247be6ac2ace24c29174b1132e14d4ce0f02b52155c599c",
+          "success": true,
+          "transaction": "6297405fd3d9012e94372ddc900f2fca"
+        },
+        {
+          "case": "false-all-deleted",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "all-deleted",
+          "patch_sha256": "8b3b1ced59c785b51a26a1c090f17dbe2ef0ec981201128abe367398b66bc2f7",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "c518f5cebfe7304bd8952df7877cfb42caaccb1623a8d4601c2a63f2a4005b8d",
+          "success": true,
+          "transaction": "6ebece8f1941aed4b6398d17784af1b8"
+        },
+        {
+          "case": "false-noop",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "noop",
+          "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "72339d356bc0c85d338ff17523988e51938cfe9e66f353153847e3fbf74f80c0",
+          "success": true,
+          "transaction": "5282da9d7eb35f72b85ff7930569ec11"
+        }
+      ]
+    },
+    {
+      "id": 15680188213,
+      "name": "podman-finite-work-amd64-signed",
+      "size": 210170,
+      "digest": "sha256:690f354df20c3081c7b16c56091c5992ea639829c5b7ad723b68c05ab864451c",
+      "discovery_pass": true,
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1018-aws"
+      },
+      "version": {
+        "Client": {
+          "APIVersion": "4.9.3",
+          "Version": "4.9.3",
+          "GoVersion": "go1.22.2",
+          "GitCommit": "",
+          "BuiltTime": "Thu Jan  1 00:00:00 1970",
+          "Built": 0,
+          "OsArch": "linux/amd64",
+          "Os": "linux"
+        },
+        "Server": {
+          "APIVersion": "4.9.3",
+          "Version": "4.9.3",
+          "GoVersion": "go1.22.2",
+          "GitCommit": "",
+          "BuiltTime": "Thu Jan  1 00:00:00 1970",
+          "Built": 0,
+          "OsArch": "linux/amd64",
+          "Os": "linux"
+        }
+      },
+      "work_reached": true,
+      "work_log": "harness/evidence/142-podman-finite-work-amd64-signed-work.log.gz",
+      "work_log_sha256": "e2c4730f8cf026e58cdc632c827df53f20a0a9775579f03239126683774b1525",
+      "work_log_bytes": 71595,
+      "shard": "signed",
+      "work_pass": true,
+      "recovery": false,
+      "cases": [
+        {
+          "case": "true-full",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "full",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": true,
+          "source_retained": true,
+          "stdout_sha256": "6ecb8641e23d50f7932bf4115cfdc0469bde849688431bd9289ea9566479cf94",
+          "success": true,
+          "transaction": "dd8364c86ca61e929161b3ce991e43ae"
+        },
+        {
+          "case": "true-stream-failure",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 7,
+          "manual_patch_tree_verified": true,
+          "mode": "stream-failure",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": true,
+          "source_retained": true,
+          "stdout_sha256": "6b955e5b3e5361fb6768ad2f96bf5202cb8e2387df31f19353ed61c968812a79",
+          "success": true,
+          "transaction": "bfd1496f27d3a08765b2c8b21ac94a50"
+        },
+        {
+          "case": "true-all-deleted",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "all-deleted",
+          "patch_sha256": "8b3b1ced59c785b51a26a1c090f17dbe2ef0ec981201128abe367398b66bc2f7",
+          "projected": true,
+          "source_retained": true,
+          "stdout_sha256": "c518f5cebfe7304bd8952df7877cfb42caaccb1623a8d4601c2a63f2a4005b8d",
+          "success": true,
+          "transaction": "d26d5c71e8838530091267dd138bff99"
+        },
+        {
+          "case": "true-noop",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "noop",
+          "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected": true,
+          "source_retained": true,
+          "stdout_sha256": "72339d356bc0c85d338ff17523988e51938cfe9e66f353153847e3fbf74f80c0",
+          "success": true,
+          "transaction": "b695e4a85f329e203ca308632915c846"
+        }
+      ]
+    },
+    {
+      "id": 15679777132,
+      "name": "podman-finite-work-arm64-legacy",
+      "size": 215844,
+      "digest": "sha256:622aea1194f2d208454a10fe4f00b07579efc77314773dfbc74c409bdf2cc949",
+      "discovery_pass": true,
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "version": {
+        "Client": {
+          "APIVersion": "4.9.3",
+          "Version": "4.9.3",
+          "GoVersion": "go1.22.2",
+          "GitCommit": "",
+          "BuiltTime": "Thu Jan  1 00:00:00 1970",
+          "Built": 0,
+          "OsArch": "linux/arm64",
+          "Os": "linux"
+        },
+        "Server": {
+          "APIVersion": "4.9.3",
+          "Version": "4.9.3",
+          "GoVersion": "go1.22.2",
+          "GitCommit": "",
+          "BuiltTime": "Thu Jan  1 00:00:00 1970",
+          "Built": 0,
+          "OsArch": "linux/arm64",
+          "Os": "linux"
+        }
+      },
+      "work_reached": true,
+      "work_log": "harness/evidence/142-podman-finite-work-arm64-legacy-work.log.gz",
+      "work_log_sha256": "d7c3dfb69b41e4b53429902d0c1e289028ee0f77df58be8a67cb8951bf6ec89e",
+      "work_log_bytes": 71211,
+      "shard": "legacy",
+      "work_pass": true,
+      "recovery": false,
+      "cases": [
+        {
+          "case": "false-full",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "full",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "2fe046f188a286888ca34d208cac8e36015882b8ad6cd91dcddd285f3c5763ae",
+          "success": true,
+          "transaction": "b3eba0c67b52a1223a6a362958afa442"
+        },
+        {
+          "case": "false-stream-failure",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 7,
+          "manual_patch_tree_verified": true,
+          "mode": "stream-failure",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "3a5ba5d3c25ca52d9bcdcb834b8d4f43bf67ce99862dfab55a905b83d7d1f5eb",
+          "success": true,
+          "transaction": "5a3f898e16a459bfe96d0bd486fe91e4"
+        },
+        {
+          "case": "false-all-deleted",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "all-deleted",
+          "patch_sha256": "8b3b1ced59c785b51a26a1c090f17dbe2ef0ec981201128abe367398b66bc2f7",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "894a7dc98e9eb2e9a6d62ff342fa558292b2e637c4de974e82d005bbc45a7f3c",
+          "success": true,
+          "transaction": "fe7129d00da2681b9e5843f5441c9408"
+        },
+        {
+          "case": "false-noop",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "noop",
+          "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "026c20050e9c6ad8b30d09e15e5e2df8b0b825b31791f8b182f7a81e1f56577c",
+          "success": true,
+          "transaction": "b58422f6e6dfdba88950df7589a10f83"
+        }
+      ]
+    },
+    {
+      "id": 15679702238,
+      "name": "podman-finite-work-arm64-signed",
+      "size": 213329,
+      "digest": "sha256:2265fc9f86b9ca9805419040f4a2013e791aa61c0bd80448210cb2c7218b1d61",
+      "discovery_pass": true,
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "version": {
+        "Client": {
+          "APIVersion": "4.9.3",
+          "Version": "4.9.3",
+          "GoVersion": "go1.22.2",
+          "GitCommit": "",
+          "BuiltTime": "Thu Jan  1 00:00:00 1970",
+          "Built": 0,
+          "OsArch": "linux/arm64",
+          "Os": "linux"
+        },
+        "Server": {
+          "APIVersion": "4.9.3",
+          "Version": "4.9.3",
+          "GoVersion": "go1.22.2",
+          "GitCommit": "",
+          "BuiltTime": "Thu Jan  1 00:00:00 1970",
+          "Built": 0,
+          "OsArch": "linux/arm64",
+          "Os": "linux"
+        }
+      },
+      "work_reached": true,
+      "work_log": "harness/evidence/142-podman-finite-work-arm64-signed-work.log.gz",
+      "work_log_sha256": "270ebe95d80d0da750902295344943da85cb7cdebbc4e0208eb2121f414e5137",
+      "work_log_bytes": 71195,
+      "shard": "signed",
+      "work_pass": true,
+      "recovery": false,
+      "cases": [
+        {
+          "case": "true-full",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "full",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": true,
+          "source_retained": true,
+          "stdout_sha256": "2fe046f188a286888ca34d208cac8e36015882b8ad6cd91dcddd285f3c5763ae",
+          "success": true,
+          "transaction": "03b8271740db6a4461e30a9d142b276e"
+        },
+        {
+          "case": "true-stream-failure",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 7,
+          "manual_patch_tree_verified": true,
+          "mode": "stream-failure",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": true,
+          "source_retained": true,
+          "stdout_sha256": "3a5ba5d3c25ca52d9bcdcb834b8d4f43bf67ce99862dfab55a905b83d7d1f5eb",
+          "success": true,
+          "transaction": "56fc03b99629dc6f274aff4573837ecd"
+        },
+        {
+          "case": "true-all-deleted",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "all-deleted",
+          "patch_sha256": "8b3b1ced59c785b51a26a1c090f17dbe2ef0ec981201128abe367398b66bc2f7",
+          "projected": true,
+          "source_retained": true,
+          "stdout_sha256": "894a7dc98e9eb2e9a6d62ff342fa558292b2e637c4de974e82d005bbc45a7f3c",
+          "success": true,
+          "transaction": "38a6d557441b2b31e92a2cd9f5a45645"
+        },
+        {
+          "case": "true-noop",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "noop",
+          "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected": true,
+          "source_retained": true,
+          "stdout_sha256": "026c20050e9c6ad8b30d09e15e5e2df8b0b825b31791f8b182f7a81e1f56577c",
+          "success": true,
+          "transaction": "e5ebda52f70eb3648989b84177db5d3c"
+        }
+      ]
+    },
+    {
+      "id": 15679667750,
+      "name": "podman-finite-work-amd64-recovery",
+      "size": 170791,
+      "digest": "sha256:7be09ffb4171c24ee6142008a33f0c66e316db88615abafa11857893bab53861",
+      "discovery_pass": true,
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1018-aws"
+      },
+      "version": {
+        "Client": {
+          "APIVersion": "4.9.3",
+          "Version": "4.9.3",
+          "GoVersion": "go1.22.2",
+          "GitCommit": "",
+          "BuiltTime": "Thu Jan  1 00:00:00 1970",
+          "Built": 0,
+          "OsArch": "linux/amd64",
+          "Os": "linux"
+        },
+        "Server": {
+          "APIVersion": "4.9.3",
+          "Version": "4.9.3",
+          "GoVersion": "go1.22.2",
+          "GitCommit": "",
+          "BuiltTime": "Thu Jan  1 00:00:00 1970",
+          "Built": 0,
+          "OsArch": "linux/amd64",
+          "Os": "linux"
+        }
+      },
+      "work_reached": true,
+      "work_log": "harness/evidence/142-podman-finite-work-amd64-recovery-work.log.gz",
+      "work_log_sha256": "f57ca64be0eaad934180c8033ca1f6de52e1461a5ee08cd3b18c5fcf0439346c",
+      "work_log_bytes": 695,
+      "shard": "recovery",
+      "work_pass": true,
+      "recovery": true,
+      "cases": []
+    },
+    {
+      "id": 15679327492,
+      "name": "podman-finite-work-arm64-recovery",
+      "size": 46545,
+      "digest": "sha256:50e5e2afbf7d94948889101f372c10c65b50a3e65c7a7ad6c0ee8d115f04e86c",
+      "discovery_pass": false,
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "version": {
+        "Client": {
+          "APIVersion": "4.9.3",
+          "Version": "4.9.3",
+          "GoVersion": "go1.22.2",
+          "GitCommit": "",
+          "BuiltTime": "Thu Jan  1 00:00:00 1970",
+          "Built": 0,
+          "OsArch": "linux/arm64",
+          "Os": "linux"
+        },
+        "Server": {
+          "APIVersion": "4.9.3",
+          "Version": "4.9.3",
+          "GoVersion": "go1.22.2",
+          "GitCommit": "",
+          "BuiltTime": "Thu Jan  1 00:00:00 1970",
+          "Built": 0,
+          "OsArch": "linux/arm64",
+          "Os": "linux"
+        }
+      },
+      "work_reached": false,
+      "retained_original_zip": "harness/evidence/142-cf-arm64-recovery-prelude-failed.zip",
+      "cleanup_errors": [
+        "source-free lifecycle unresolved or failed; original mutation completion not established, exact fixture retained",
+        "cannot establish container absence"
+      ],
+      "failure_lines": [
+        "    podman_observation_acceptance_test.go:215: fixture administrative exact delete unresolved guard refused: controlled Podman mutation outcome unresolved: container remove exchange: guard refused: controlled Podman mutation outcome unresolved: HTTP exchange transport",
+        "    podman_operations_acceptance_test.go:55: exact lifecycle cleanup unresolved guard refused",
+        "--- FAIL: TestPodmanAuthenticatedLifecycle (45.44s)"
+      ]
+    }
+  ]
+}

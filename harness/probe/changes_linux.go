@@ -8,6 +8,7 @@ import (
 	"net"
 	"os"
 	"os/exec"
+	"os/signal"
 	"runtime"
 	"strings"
 	"syscall"
@@ -103,10 +104,43 @@ func reviewedChangeProbe(mode string, hostPaths []string) int {
 		}
 	}
 	if pty || mode == "full-bg" || mode == "cancel" {
+		if pty {
+			fmt.Fprintln(os.Stderr, "ANV_REVIEWED_TTY_STDERR")
+			interrupts := make(chan os.Signal, 1)
+			signal.Notify(interrupts, syscall.SIGINT)
+			stop, joined := make(chan struct{}), make(chan struct{})
+			go func() {
+				defer close(joined)
+				for {
+					select {
+					case <-interrupts:
+						fmt.Print("\nANV_REVIEWED_GUEST_INTERRUPT\n")
+					case <-stop:
+						return
+					}
+				}
+			}()
+			defer func() { signal.Stop(interrupts); close(stop); <-joined }()
+		}
 		fmt.Println("ANV_REVIEWED_READY")
-		line, e := bufio.NewReaderSize(os.Stdin, 128).ReadString('\n')
-		if e != nil || line != "finish\n" {
-			return 47
+		input := bufio.NewReaderSize(os.Stdin, 128)
+		for {
+			line, e := input.ReadString('\n')
+			if e != nil || len(line) > 64 {
+				return 47
+			}
+			if line == "finish\n" {
+				break
+			}
+			if pty && line == "size\n" {
+				size, e := unix.IoctlGetWinsize(0, unix.TIOCGWINSZ)
+				if e != nil {
+					return 47
+				}
+				fmt.Printf("ANV_REVIEWED_SIZE=%d,%d\n", size.Row, size.Col)
+			} else {
+				return 47
+			}
 		}
 	}
 	if pty {
@@ -177,7 +211,7 @@ func reviewedChangeProbe(mode string, hostPaths []string) int {
 		if os.WriteFile("obsolete.txt", []byte("old\n"), 0600) != nil || os.WriteFile("empty-old.txt", nil, 0600) != nil {
 			return 61
 		}
-	case "full", "full-bg", "pty-full", "stream-failure":
+	case "full", "full-bg", "pty-full", "stream-failure", "pty-stream-failure":
 		before, e := os.ReadFile("greeting.go")
 		if e != nil || !strings.Contains(string(before), `"before"`) {
 			return 62
@@ -205,7 +239,7 @@ t.Log("ANV_REVIEWED_CREATED_TEST")
 		return 66
 	}
 	fmt.Println("ANV_REVIEWED_DONE")
-	if mode == "stream-failure" {
+	if mode == "stream-failure" || mode == "pty-stream-failure" {
 		return 7
 	}
 	return 0

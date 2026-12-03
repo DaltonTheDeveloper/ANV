@@ -77,6 +77,10 @@ func orderedExecArgs(raw any, want []string) bool {
 // stopped is false before acknowledged start, true only after a valid stream.
 // CanRemove comes from ExecStateStopped, not the stale struct field comment.
 func podmanExecState(raw []byte, id, cid string, argv []string, stdin, stopped bool) (int, bool, error) {
+	return podmanExecStateMode(raw, id, cid, argv, stdin, stopped, false)
+}
+
+func podmanExecStateMode(raw []byte, id, cid string, argv []string, stdin, stopped, tty bool) (int, bool, error) {
 	v, e := podmanJSON(raw)
 	m := podmanObject(v)
 	if e != nil || !regexpContainerID(id) || !regexpContainerID(cid) || len(argv) == 0 || !podmanFields(m, map[string]any{"ID": id, "ContainerID": cid, "DetachKeys": execDetachKeys, "OpenStdin": stdin, "OpenStdout": true, "OpenStderr": true}) {
@@ -84,7 +88,7 @@ func podmanExecState(raw []byte, id, cid string, argv []string, stdin, stopped b
 	}
 	p := podmanObject(m["ProcessConfig"])
 	arguments, present := p["arguments"]
-	if !present || !podmanFields(p, map[string]any{"entrypoint": argv[0], "privileged": false, "tty": false, "user": "65534:65534"}) || !orderedExecArgs(arguments, argv[1:]) {
+	if !present || !podmanFields(p, map[string]any{"entrypoint": argv[0], "privileged": false, "tty": tty, "user": "65534:65534"}) || !orderedExecArgs(arguments, argv[1:]) {
 		return 0, false, Err
 	}
 	code, ok := m["ExitCode"].(json.Number)
@@ -145,6 +149,10 @@ func (r *execHeaderReader) Read(p []byte) (int, error) {
 	return n, e
 }
 func execWireHeader(response *http.Response) (podmanExecWire, error) {
+	return execWireHeaderMode(response, false)
+}
+
+func execWireHeaderMode(response *http.Response, tty bool) (podmanExecWire, error) {
 	w := podmanExecWire{Status: response.StatusCode, ContentType: response.Header.Get("Content-Type"), Upgrade: response.Header.Get("Upgrade"), Connection: response.Header.Get("Connection")}
 	if response.StatusCode != 101 || response.ProtoMajor != 1 || response.ProtoMinor != 1 || len(response.TransferEncoding) != 0 {
 		return w, Err
@@ -161,7 +169,11 @@ func execWireHeader(response *http.Response) (podmanExecWire, error) {
 	}
 	// Pinned v4.9.3 source swaps these two header values. Actual native
 	// acceptance must qualify this exact schema; no generic upgrade fallback.
-	if w.ContentType != "tcp" || w.Upgrade != "application/vnd.docker.multiplexed-stream" || !strings.EqualFold(w.Connection, "Upgrade") {
+	expected := "application/vnd.docker.multiplexed-stream"
+	if tty {
+		expected = "application/vnd.docker.raw-stream"
+	}
+	if w.ContentType != "tcp" || w.Upgrade != expected || !strings.EqualFold(w.Connection, "Upgrade") {
 		return w, Err
 	}
 	return w, nil

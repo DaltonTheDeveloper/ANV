@@ -1,0 +1,43 @@
+package guard
+
+// In-memory wire controls only; no installed provider or guest resize claim.
+import (
+	"context"
+	"errors"
+	"io"
+	"net/http"
+	"strings"
+	"testing"
+)
+
+func TestPodmanResizeClosedWireAndRefusals(t *testing.T) {
+	id := strings.Repeat("c", 64)
+	dial, count := operationWire(t, operationResponse(201, ""), func(r *http.Request) {
+		body, e := io.ReadAll(r.Body)
+		if e != nil || len(body) != 0 || r.Method != "POST" || r.URL.RequestURI() != "/v4.9.3/libpod/exec/"+id+"/resize?h=24&w=80" || r.Header.Get("Content-Type") != "" {
+			t.Error("resize escaped exact query/empty body")
+		}
+	})
+	status, body, e := podmanOperation(context.Background(), podmanExecResize, id, map[string]uint16{"h": 24, "w": 80}, dial, func(context.Context) error { return nil })
+	if e != nil || status != 201 || len(body) != 0 || count.Load() != 1 {
+		t.Fatal("fixed201 empty resize receipt", status, e, count.Load())
+	}
+	for _, input := range []string{``, `{}`, `{"h":24}`, `{"h":24,"w":80,"extra":1}`, `{"h":24,"w":80,"h":25}`, `{"h":0,"w":80}`, `{"h":24,"w":65536}`, `{"h":-1,"w":80}`, `{"h":24.0,"w":80}`, `{"h":"24","w":80}`, `{"h":2.4e1,"w":80}`} {
+		dial, count := operationWire(t, operationResponse(201, ""), nil)
+		if _, _, e := podmanExchange(context.Background(), podmanExecResize, id, []byte(input), dial, func(context.Context) error { return nil }); e == nil || count.Load() != 0 {
+			t.Fatal("invalid control opened a request", input, e, count.Load())
+		}
+	}
+	for _, response := range []string{operationResponse(201, `{}`), operationResponse(204, ""), operationResponse(307, ""), operationResponse(500, `{}`)} {
+		dial, count := operationWire(t, response, nil)
+		if _, _, e := podmanExchange(context.Background(), podmanExecResize, id, []byte(`{"h":24,"w":80}`), dial, func(context.Context) error { return nil }); !errors.Is(e, errPodmanMutationUnknown) || count.Load() != 1 {
+			t.Fatal("bad resize receipt retried or settled", e, count.Load())
+		}
+	}
+	for _, target := range []string{"", id[:12], id + "?running=true", "../foreign"} {
+		dial, count := operationWire(t, operationResponse(201, ""), nil)
+		if _, _, e := podmanExchange(context.Background(), podmanExecResize, target, []byte(`{"h":24,"w":80}`), dial, func(context.Context) error { return nil }); e == nil || count.Load() != 0 {
+			t.Fatal("invalid resize target dialed", target, e)
+		}
+	}
+}
