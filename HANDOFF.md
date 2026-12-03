@@ -1,6 +1,24 @@
 # ANV active handoff
 
-## Current153: finite owner edit/test/patch workflow implemented
+## Current154: bounded normal shards and finite cancellation checks
+
+All16direct/16CLI/2recovery cases are preserved in separate900s normal contexts;
+source153's paired8transaction jobs hit that cap after10completed pairs. Four
+new actual finite SIGTERM shards require a live exact guest, post-write marker,
+closed observer handles, original owned CLI signal, real empty stdout+stderr EOF,
+canonical refusal/no patch and strict post-checker native pending retention.
+Production runtime unchanged. Native split/cancel acceptance is pending.
+
+Local race/vet/37Python and12-file independent reviews pass; CLI journal-path
+finding fixed. The explicit optimized guard adds independent hardening; the old
+transitive guard already rejected fresh-O. Final153CI49jobs43success6failure:
+all22ordinary pass,PTY19/20 with unknown ARMsigned-authoritypreREADY refusal,
+4finite900s failures and mandatoryfullgate. Original5ZIPs are retained.
+Read [154 evidence/reviews/reproduction](harness/evidence/154-finite-owner-cancellation.md) and [current review brief](docs/control/CURRENT_STATUS.md).
+Goal ACTIVE; release BLOCKED/all80aggregate pending. Fullcancel/public/nativeVM/
+WSL2/online/finalrelease remain required. Same branch/draftPR2; no publication.
+
+## Historical153: finite owner edit/test/patch workflow implemented
 
 Explicit profile/private-state work-changes and signed project-work-changes now
 run the finite Podman workflow with empty guest stdin. Verified normal cleanup
@@ -220,19 +238,17 @@ platform/backend/online gates. Earlier failures remain in their original evidenc
 
 ## Immediate implementation work
 
-1. Obtain153actual finiteownerCLI results on signed/legacyAMD64/ARM64, preserving
-   all16directcases+2recoveries. Eighttransactions/shard retain900s cap; split
-   explicitshards ifmeasuredtimingdoesnotfit, neverextenddeadlines/dropcases.
-2. Addactual finiteCLI cancel/unknown/postrun-authority refusal coverage. Keep
-   guestoutputdistinctfromownerreceipts; guard failures emitno bufferedoutput,
-   laterauthority/output failures mayleaveguestprefix butwithholdpatch.
-3. Diagnose152ARMmanaged oldforwardcommand124 exec-createbegin/noACK refusal
-   withoutmutationretry/adminsubstitution. Priorfailuresremainexact/unknown.
-4. Finish qualifiedfullcancel/recovery/publicadmission and mandatorynativeVM/
-   WSL2equivalence,portabletrusted injection,deps/networkpolicies,separatelylimited
-   realagents,sixfinalpackages/repro/docs/finalreview. Runners/accountsdeferred;
-   all80aggregatepending, no reliablefullETA. Reusepassedchecksunlessnewchanges/
-   failuresjustifyrepeat; prioritizecompleteusableworkflowsovercomponentmodels.
+1. Verify154splitnormal direct/CLI shards (all16+16+2recovery) and4finitecancel
+   cases onbotharches. Preserve900s limits/allcases and exact original evidence.
+2. Addfiniteunknown/postrun-authority coverage and fullqualifiedcancellation/
+   recovery/publicadmission. Markeronlyprovesguestwriteorder, notdecodedcapture;
+   stdout/stderr/processjoin and strictpendingnativeproof remainmandatory.
+3. Keep153ARMsigner-case preREADYrefusal causeunknown; budgetrepairdoesnot
+   diagnoseit. No mutationretry/adminsubstitution/crossrunreceiptunion.
+4. Finish mandatorynativeVM/WSL2equivalence,portabletrusted injection,deps/
+   networkpolicies,separatelylimitedrealagents,sixfinalpackages/repro/docs/final
+   review. Runners/accountsdeferred; all80pending/no reliablefullETA. Reusepassed
+   checks unlesschanges/failuresjustifyrepeat; continueusableworkflow work.
 
 Read the139 early backend/security reviews before stop/kill/wait or terminal work.
 Stop ACK is not literal daemon-handler join; KILL204/wait200/forced exec removal

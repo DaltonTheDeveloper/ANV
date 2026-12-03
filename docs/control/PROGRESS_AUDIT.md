@@ -1,6 +1,24 @@
 # Progress and review brief
 
-## Current153: finite owner edit/test/patch workflow implemented
+## Current154: bounded normal shards and finite cancellation checks
+
+All16direct/16CLI/2recovery cases are preserved in separate900s normal contexts;
+source153's paired8transaction jobs hit that cap after10completed pairs. Four
+new actual finite SIGTERM shards require a live exact guest, post-write marker,
+closed observer handles, original owned CLI signal, real empty stdout+stderr EOF,
+canonical refusal/no patch and strict post-checker native pending retention.
+Production runtime unchanged. Native split/cancel acceptance is pending.
+
+Local race/vet/37Python and12-file independent reviews pass; CLI journal-path
+finding fixed. The explicit optimized guard adds independent hardening; the old
+transitive guard already rejected fresh-O. Final153CI49jobs43success6failure:
+all22ordinary pass,PTY19/20 with unknown ARMsigned-authoritypreREADY refusal,
+4finite900s failures and mandatoryfullgate. Original5ZIPs are retained.
+Read [154 evidence/reviews/reproduction](../../harness/evidence/154-finite-owner-cancellation.md) and [current review brief](CURRENT_STATUS.md).
+Goal ACTIVE; release BLOCKED/all80aggregate pending. Fullcancel/public/nativeVM/
+WSL2/online/finalrelease remain required. Same branch/draftPR2; no publication.
+
+## Historical153: finite owner edit/test/patch workflow implemented
 
 Explicit profile/private-state work-changes and signed project-work-changes now
 run the finite Podman workflow with empty guest stdin. Verified normal cleanup

@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         arch: [amd64, arm64]
-        shard: [legacy, signed, recovery]
+        shard: [legacy, signed, recovery, cli-legacy, cli-signed, finite-legacy-cancel, finite-signed-cancel]
         include:
           - runner: ubuntu-24.04
             arch: amd64

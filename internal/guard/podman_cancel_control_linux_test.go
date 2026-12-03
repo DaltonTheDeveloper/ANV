@@ -39,6 +39,15 @@ func TestPodmanOwnedSignalSyntheticChild(t *testing.T) {
 			t.Fatal("owned self-expiring stderr holder")
 		}
 	}
+	if mode == "finite-held-stdout" {
+		binary, _ := os.Executable()
+		holder := exec.Command(binary, "-test.run=^TestPodmanOwnedSignalSyntheticChild$", "-test.count=1")
+		holder.Env = []string{"ANV_UNIT_SIGNAL_CHILD=stderr-holder", "ANV_UNIT_SIGNAL_ROOT=" + root, "GORACE=atexit_sleep_ms=0"}
+		holder.Stdout = os.Stdout
+		if holder.Start() != nil || holder.Process.Release() != nil {
+			t.Fatal("owned self-expiring stdout holder")
+		}
+	}
 	if os.WriteFile(filepath.Join(root, "ready"), []byte("ready"), 0600) != nil {
 		t.Fatal("synthetic readiness")
 	}
@@ -54,9 +63,73 @@ func TestPodmanOwnedSignalSyntheticChild(t *testing.T) {
 			}
 		}
 	}
+	if mode == "finite-stdout-leak" {
+		os.Stdout.WriteString("synthetic forbidden output\n")
+	}
 	<-ctx.Done()
-	if mode == "held-stderr" {
+	if mode == "held-stderr" || mode == "finite-empty" || mode == "finite-stdout-leak" || mode == "finite-held-stdout" {
 		os.Exit(1)
+	}
+}
+
+func TestPodmanFiniteOwnedSignalOutputControl(t *testing.T) {
+	binary, e := os.Executable()
+	if e != nil {
+		t.Fatal(e)
+	}
+	for _, mode := range []string{"finite-empty", "finite-stdout-leak", "finite-held-stdout"} {
+		t.Run(mode, func(t *testing.T) {
+			base := t.TempDir()
+			control := filepath.Join(base, "owner-control")
+			if os.Chmod(base, 0700) != nil || os.WriteFile(control, nil, 0600) != nil {
+				t.Fatal("private finite control")
+			}
+			ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+			defer cancel()
+			child := exec.CommandContext(ctx, binary, "-test.run=^TestPodmanOwnedSignalSyntheticChild$", "-test.count=1")
+			child.Env = []string{"ANV_UNIT_SIGNAL_CHILD=" + mode, "ANV_UNIT_SIGNAL_ROOT=" + base, "GORACE=atexit_sleep_ms=0"}
+			writerDone := make(chan struct{})
+			go func() {
+				defer close(writerDone)
+				for ctx.Err() == nil {
+					if _, e := os.Stat(filepath.Join(base, "ready")); e == nil {
+						os.WriteFile(control, []byte("cancel-sigterm\n"), 0600)
+						return
+					}
+					time.Sleep(10 * time.Millisecond)
+				}
+			}()
+			joinBound := 2 * time.Second
+			if mode == "finite-held-stdout" {
+				joinBound = 50 * time.Millisecond
+				child.WaitDelay = time.Millisecond // collector must disable this
+			}
+			var stderr, stdout bytes.Buffer
+			receipt, e := runOwnedPodmanFiniteRefusal(ctx, child, base, &stderr, &stdout, joinBound)
+			<-writerDone
+			if mode == "finite-empty" {
+				var status *exec.ExitError
+				if !errors.As(e, &status) || status.ExitCode() != 1 || stdout.Len() != 0 || stderr.Len() != 0 || receipt["owner_stdout_eof"] != true || receipt["owner_stderr_eof"] != true || receipt["joined_without_force"] != true || receipt["signal_dispatched"] != true {
+					t.Fatal("finite genuine empty EOF/join lost", receipt, e)
+				}
+			} else if e == nil || receipt["owner_stdout_eof"] == true || receipt["joined_without_force"] == true {
+				t.Fatal("stdout leak/held writer acquired successful receipt", receipt, e)
+			}
+			if mode == "finite-stdout-leak" && stdout.Len() == 0 {
+				t.Fatal("leak refusal was vacuous")
+			}
+			if mode == "finite-held-stdout" {
+				for {
+					if _, e := os.Stat(filepath.Join(base, "holder-done")); e == nil {
+						break
+					}
+					if ctx.Err() != nil {
+						t.Fatal("self-expiring stdout holder did not finish")
+					}
+					time.Sleep(10 * time.Millisecond)
+				}
+			}
+		})
 	}
 }
 

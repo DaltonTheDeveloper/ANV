@@ -1,0 +1,46 @@
+{
+  "baseline": "1ccec0b4e84265d3d18fb89578d277eaee7bd6bd",
+  "scope": "twelve-file finite SIGTERM retained-refusal fixture/pacing/normal-shard split review",
+  "source_sha256": {
+    ".github/workflows/podman-work.yml": "1f7583d39b9b859b661d4ec65f6a91775bbb236d612acae3d33deb2ca660b8c0",
+    "harness/completion.py": "b0810662f548807a8c4cd75ee80fb8013a92b7d0662853efd8de65f9a7edf7ef",
+    "harness/podman_discovery.py": "c33a131c708b09d83fd450188133dc25c68d69e1a63b1dea296f64e456dd0c67",
+    "harness/probe/changes_linux.go": "fb3243828ad3e759062bf2851e687077eea08e7ee4962b1e046fccf20ed7ab59",
+    "harness/podman_work_finite_cancel.py": "b8db30af7a78e085f16aef2af2f504820147d5b01ae1425d832c5a3f97b96b90",
+    "harness/test_podman_work_finite_cancel.py": "2319d7a93737de61a3decb3b1a308f3dd4d19955ea348a00c87f280a877cdc5f",
+    "internal/guard/podman_cancel_acceptance_linux_test.go": "bf302bd41795e9b42939404be99361ccb8f15adb47e2fc07bfcf05405c5c9346",
+    "internal/guard/podman_cancel_control_linux_test.go": "5934ae9d9257b94ed1e0db615c04b3c0e3a61af3743a2c5d85cd7b75cec54fd7",
+    "internal/guard/podman_work_acceptance_linux_test.go": "de118c2f201318b9082aaa41d6963312c572cd811fa9443de41cb5276034e35d",
+    "internal/guard/podman_finite_owner_acceptance_linux_test.go": "7e17c2ecf8d655bf802e4c816bd57ba9ec2067df25b21b06fee5804b5f27dd0e",
+    "internal/guard/podman_finite_cancel_acceptance_linux_test.go": "441d2ed2ff93cb181289312d74806892cd25134fa8c5e023b39ed4ef92def53b",
+    "internal/guard/podman_finite_cancel_control_linux_test.go": "b31514235e698ec4730c610fe4ee9d6028b2481d35773cf200fb1691ee0ad567"
+  },
+  "unchanged_production_source_sha256": {
+    "cmd/anv/main.go": "f13a1ea0cc851a12bba79f1da8b7b01a297f7cced3fa429f0d4c48f0b692c156",
+    "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f",
+    "internal/guard/podman_owner.go": "a1f19b6f0f4992671e67add9ca4e603a4ad250995f636dd268f055b10a369de1",
+    "internal/guard/podman_owner_linux.go": "d52a5e02476444da4b5afb19266ae337f0885ed2bd9a564d97ff3de840405271",
+    "internal/guard/podman_owner_other.go": "1f59e34a2285a5cded86ea8ee592138ebebcab1a5f92d8a5274944ec0d540f20",
+    "internal/guard/podman_work_linux.go": "fc21e2c7e181320dc72aa94ab2652359496d2f58569a8e7a52aeb41ec2f156fc",
+    "internal/guard/podman_exec.go": "cbffa1b6efcf263fd4ec1e89c85217dbbbb7a1d3e4cd15930acabd3afbc1cd63",
+    "internal/guard/podman_operations.go": "de4dd7e8647a77f85a146bb33a12c21d485ef4dbc62a62aea4fdc96fa09faefe",
+    "internal/guard/podman_work_cleanup_linux.go": "048d02e4072c96452b0ad173912051476e860b256e29590339b64be7b622324f",
+    "internal/guard/podman_work_recovery_linux.go": "8b404a35ca92bde695f61f55c9cf62e81d5a21e87e31667e11814d3bce3f0960",
+    "internal/guard/podman_exec_tty_linux.go": "f1f163702eaeb2fd92719eea98ac2420308579aa7613315976c728a02c4715e3"
+  },
+  "workflow_shard_extension_only": true,
+  "completion_source_paths_only": true,
+  "git_diff_check_passed": true,
+  "offline_tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest test_podman_work_finite_cancel -v",
+    "cwd": "/workspace/ANV/harness",
+    "groups_passed": 5,
+    "format_mutation_subcases": 14,
+    "elapsed_seconds": 0.04,
+    "scope": "synthetic report format and explicit optimized import only"
+  },
+  "optimized_guard_assessment": "Initial driver was transitively guarded by imported PTY module; no demonstrated bypass. Final explicit pre-import guard verified by offline test.",
+  "backend_runtime_state_fix": "source-inspected actual CLI-state binding; no new native execution by reviewer",
+  "reviewer_native_provider_network_privileged_terminal_or_signal_tests": false,
+  "report_sha256": "e92d0283716af59d0ca91a19b1d785c7bef9c78c5a8f1fcf7bd24a6bd4fdc5c3"
+}

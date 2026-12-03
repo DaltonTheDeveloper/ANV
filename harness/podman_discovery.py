@@ -23,6 +23,7 @@ import threading
 import time
 import uuid
 from publication_matrix import case_names as publication_cases, checkpoint as publication_checkpoint, parse_case as parse_publication_case
+from podman_work_finite_cancel import validate_report as validate_finite_cancel_report
 from podman_work_pty import complete_lines as terminal_complete_lines
 
 PATH = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
@@ -257,7 +258,7 @@ def main():
     parser.add_argument('output')
     parser.add_argument('--managed-service', action='store_true')
     parser.add_argument('--work-flow', action='store_true')
-    parser.add_argument('--work-shard', choices=['legacy','signed','recovery','pty-legacy','pty-signed','pty-legacy-authority','pty-signed-authority','pty-legacy-cancel','pty-signed-cancel','pty-legacy-detach','pty-signed-detach','pty-legacy-hangup','pty-signed-hangup'])
+    parser.add_argument('--work-shard', choices=['legacy','signed','recovery','cli-legacy','cli-signed','finite-legacy-cancel','finite-signed-cancel','pty-legacy','pty-signed','pty-legacy-authority','pty-signed-authority','pty-legacy-cancel','pty-signed-cancel','pty-legacy-detach','pty-signed-detach','pty-legacy-hangup','pty-signed-hangup'])
     parser.add_argument('--publication-shard', choices=['exec','phase'])
     args = parser.parse_args()
     if args.publication_shard and not args.managed_service:
@@ -752,11 +753,15 @@ os.close(procfd);os.close(pidfd)
                               'ANV_PODMAN_WORK_CLI='+str(managed_binary),
                               'ANV_PODMAN_WORK_SHARD='+args.work_shard]
             is_pty = args.work_shard.startswith('pty-')
+            is_finite_cancel = args.work_shard in ['finite-legacy-cancel','finite-signed-cancel']
+            is_finite_owner = args.work_shard in ['cli-legacy','cli-signed']
             is_authority = args.work_shard.endswith('-authority')
             pty_modes = (['plan-change', 'signer-change'] if args.work_shard=='pty-signed-authority' else ['plan-change']) if is_authority else ['full','stream-failure']
             pty_count = len(pty_modes)
             if is_pty:
                 work_argv += ['/usr/bin/python3',pathlib.Path('harness/podman_work_pty.py').resolve(),profile_test]
+            elif is_finite_cancel:
+                work_argv += ['/usr/bin/python3',pathlib.Path('harness/podman_work_finite_cancel.py').resolve(),profile_test]
             else:
                 work_argv += [profile_test,'-test.run=^TestPodmanWorkNormalNative$','-test.count=1','-test.v']
             work_test = call(work_argv, expected=None, timeout=1000)
@@ -766,6 +771,20 @@ os.close(procfd);os.close(pidfd)
             report['work_normal_log'] = {'path':'work-normal.log','size_bytes':len(work_test.stdout),
                                          'sha256':hashlib.sha256(work_test.stdout).hexdigest()}
 
+            if is_finite_cancel:
+                finite=json.loads(work_test.stdout)
+                report['retained_finite_work_refusal']=finite
+                assert work_test.returncode==0
+                row=validate_finite_cancel_report(finite,args.work_shard,hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest())
+                assert finite['work_observation']['image']=='sha256:'+work_image
+                assert service is not None and service.poll() is None and managed_root is not None
+                call(['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,managed_binary,'podman-service-check',profile])
+                caps['managed_finite_owner_sigterm_retention_only']=True
+                report['retained_refusal_pass']=True
+                report['retained_profile']=str(profile)
+                report['retained_runtime_state']=row['runtime_state']
+                report['retention_scope']='One actual finite owner SIGTERM refusal; private profile/service/state/resources retained, no result/patch/cleanup or public/full-cancel qualification'
+                return
             if retain_cancel_fixture:
                 terminal = json.loads(work_test.stdout)
                 is_hangup=args.work_shard.endswith('-hangup')
@@ -877,15 +896,15 @@ os.close(procfd);os.close(pidfd)
             report['integrated_finite_work'] = work
             assert work_test.returncode==0 and work['qualification_pass'] is True and work['unspent_seal_cleanup_only_recovery'] is (args.work_shard=='recovery') and type(work['uid']) is int and work['uid']==0 and work['image']=='sha256:'+work_image
             assert work['shard']==args.work_shard and type(work['expected_case_count']) is int and work['expected_case_count']==(0 if args.work_shard=='recovery' else pty_count if is_pty else 4)
-            assert work['classification']==(expected_work_classification if is_pty else 'ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY')
+            assert work['classification']==(expected_work_classification if is_pty else 'ACTUAL_NATIVE_PODMAN_FINITE_OWNER_NORMAL_COMPONENT_ONLY' if is_finite_owner else 'ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY')
             if not is_pty:
-                assert work['finite_owner_cli_used'] is (args.work_shard!='recovery') and work['finite_owner_cli_sha256']==hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest()
+                assert work['finite_owner_cli_used'] is is_finite_owner and work['finite_owner_cli_sha256']==hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest()
             if is_pty:
                 assert work['interactive_normal_only'] is (not is_authority)
                 assert work['postrun_authority_refusal_only'] is is_authority
                 assert work['owner_cli_used'] is True and work['owner_cli_sha256']==hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest()
             assert all(work[key] is False for key in ['public_work_admitted','pty_qualified','active_cancellation_cleanup_qualified','full_product_completion'])
-            expected = [(projected,mode) for projected in ([] if args.work_shard=='recovery' else [args.work_shard in ['signed','pty-signed','pty-signed-authority']]) for mode in (pty_modes if is_pty else ['full','stream-failure','all-deleted','noop'])]
+            expected = [(projected,mode) for projected in ([] if args.work_shard=='recovery' else [args.work_shard in ['signed','cli-signed','pty-signed','pty-signed-authority']]) for mode in (pty_modes if is_pty else ['full','stream-failure','all-deleted','noop'])]
             assert [(row['projected'],row['mode']) for row in work['cases']]==expected
             if is_pty:
                 assert [row['case'] for row in terminal['interactions']]==[str(projected).lower()+'-'+mode for projected,mode in expected]
@@ -905,8 +924,9 @@ os.close(procfd);os.close(pidfd)
                 else:
                     assert row['manual_patch_tree_verified'] is True
                 assert row['error'] is False and type(row['exit_code']) is int and row['exit_code']==(1 if is_authority else 7 if row['mode']=='stream-failure' else 0)
-                if not is_pty:
+                if is_finite_owner:
                     finite=row['finite_owner_cli']
+                    assert finite['runtime_state']==row['runtime_state']
                     assert type(finite['owner_cli_exit_code']) is int and finite['owner_cli_exit_code']==(1 if row['mode']=='stream-failure' else 0)
                     assert type(finite['verified_guest_exit_code']) is int and finite['verified_guest_exit_code']==row['exit_code']
                     assert all(finite[key] is True for key in ['guest_empty_stdin_eof','owner_stdin_writer_held_open','source_retained','complete_done_journal','exact_resource_sets_restored'])
@@ -924,10 +944,8 @@ os.close(procfd);os.close(pidfd)
                     finite_records=[json.loads(base64.b64decode(raw,validate=True)) for raw in finite['records']]
                     assert [r['sequence'] for r in finite_records]==list(range(len(finite_records))) and finite_records[2]['kind']=='provider-work-begin'
                     finite_binding=finite_records[0]['intent']['binding']
-                    direct_binding=json.loads(base64.b64decode(row['records'][0],validate=True))['intent']['binding']
-                    assert type(finite['transaction']) is str and len(finite['transaction'])==32 and all(c in '0123456789abcdef' for c in finite['transaction']) and finite['transaction']!=row['transaction']
-                    assert finite_binding['transaction']==finite['transaction'] and direct_binding['transaction']==row['transaction']
-                    assert {k:v for k,v in finite_binding.items() if k!='transaction'}=={k:v for k,v in direct_binding.items() if k!='transaction'}
+                    assert type(finite['transaction']) is str and len(finite['transaction'])==32 and all(c in '0123456789abcdef' for c in finite['transaction']) and finite['transaction']==row['transaction']
+                    assert finite_binding['transaction']==finite['transaction'] and finite_binding['image']==work['image'] and finite['records']==row['records']
                     assert not any(r['kind'].startswith('exec-resize-') for r in finite_records)
                     assert [r['kind'] for r in finite_records[-8:]]==['work-seal','container-remove-begin','container-remove-ack','container-absent','volume-remove-begin','volume-remove-ack','volume-absent','done']
                 if is_pty:

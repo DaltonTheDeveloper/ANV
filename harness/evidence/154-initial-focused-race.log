@@ -1,0 +1,12 @@
+ANV_PODMAN_PTY_CONTROL_ACK=owner-sigterm
+ANV_PODMAN_PTY_CONTROL_ACK=owner-sigterm
+ANV_PODMAN_PTY_CONTROL_ACK=owner-sigterm
+ANV_PODMAN_PTY_CONTROL_ACK=owner-sigterm
+ANV_PODMAN_PTY_CONTROL_ACK=owner-sigterm
+ANV_PODMAN_PTY_CONTROL_ACK=owner-detach
+--- FAIL: TestPodmanFiniteCancelPacingMalformedState (0.04s)
+    --- FAIL: TestPodmanFiniteCancelPacingMalformedState/symlink (0.01s)
+        podman_finite_cancel_control_linux_test.go:60: malformed live state became a readiness prefix false <nil>
+FAIL
+FAIL	github.com/DaltonTheDeveloper/ANV/internal/guard	1.993s
+FAIL

@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -21,6 +22,27 @@ type finiteOwnerCLIControl struct {
 	plan, patch                                 []byte
 	originals                                   map[string][]byte
 	originalInfo                                map[string]os.FileInfo
+}
+
+func podmanNormalExpectedTree(t *testing.T, files map[string][]byte, mode string) map[string][]byte {
+	t.Helper()
+	if mode == "all-deleted" {
+		return map[string][]byte{}
+	}
+	if mode == "noop" {
+		return files
+	}
+	delete(files, "obsolete.txt")
+	delete(files, "empty-old.txt")
+	files["greeting.go"] = bytes.ReplaceAll(files["greeting.go"], []byte(`"before"`), []byte(`"after"`))
+	files["nested/note.txt"], files["new-empty.txt"] = []byte("nested\n"), []byte{}
+	probe, e := os.ReadFile("harness/probe/changes_linux.go")
+	created := regexp.MustCompile("(?s)created := `([^`]+)`").FindAllSubmatch(probe, -1)
+	if e != nil || len(created) != 1 {
+		t.Fatal("pinned synthetic created Go source")
+	}
+	files["created_test.go"] = created[0][1]
+	return files
 }
 
 // A second, independent normal transaction preserves the existing internal
@@ -113,5 +135,5 @@ func checkPodmanFiniteOwnerCLI(t *testing.T, ctx context.Context, c finiteOwnerC
 	if !j.state.work || !j.state.sealed || !j.state.done {
 		t.Fatal("finite CLI did not complete original normal cleanup")
 	}
-	return map[string]any{"transaction": tx, "owner_cli_exit_code": ownerCode, "verified_guest_exit_code": guestCode, "guest_empty_stdin_eof": true, "owner_stdin_writer_held_open": true, "captured_stdout_sha256": serviceDigest(stdout.Bytes()), "captured_stderr_sha256": serviceDigest(stderr.Bytes()), "captured_stdout": append([]byte(nil), stdout.Bytes()...), "captured_stderr": append([]byte(nil), stderr.Bytes()...), "patch_sha256": serviceDigest(patch), "records": append([][]byte(nil), j.records...), "source_retained": true, "complete_done_journal": true}
+	return map[string]any{"transaction": tx, "runtime_state": state, "owner_cli_exit_code": ownerCode, "verified_guest_exit_code": guestCode, "guest_empty_stdin_eof": true, "owner_stdin_writer_held_open": true, "captured_stdout_sha256": serviceDigest(stdout.Bytes()), "captured_stderr_sha256": serviceDigest(stderr.Bytes()), "captured_stdout": append([]byte(nil), stdout.Bytes()...), "captured_stderr": append([]byte(nil), stderr.Bytes()...), "patch_sha256": serviceDigest(patch), "records": append([][]byte(nil), j.records...), "source_retained": true, "complete_done_journal": true}
 }

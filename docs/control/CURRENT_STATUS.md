@@ -1,33 +1,34 @@
 # ANV current progress for review
 
-Updated 2026-12-03 08:41 UTC. Branch `feat/anv-v0.1-verification`, draft PR #2.
+Updated 2026-12-03 10:04 UTC. Branch `feat/anv-v0.1-verification`, draft PR #2.
 Goal active. Full v0.1 release blocked; no merge or publication authorized.
 
-The latest product change is a finite Podman owner edit/test/patch entry point:
-explicit profile/private-state work-changes and signed project-work-changes now
-reuse the verified normal finite lifecycle. Guest stdin is empty; owner stdin is
-not consumed. Captured output is returned after normal cleanup, then unchanged
-owner checks gate the review patch. Output is untrusted and may precede a later
-plan/signer refusal. Verified guest7 retains a valid patch while ANV exits1.
+The finite Podman owner edit/test/patch entry point is implemented. Its first
+actual run completed ten paired direct/CLI cases, but all four combined shards
+hit the existing900second aggregate limit. Full normal qualification remains
+pending. Phase154 separates direct and CLI qualification, keeping all16+16 cases,
+both recoveries and the same deadline; no checks or cases are waived.
 
-The feature is implemented and locally tested/reviewed; new actual CLI acceptance
-is pending. Sixteen canonical-CLI normal cases were added alongside the original
-sixteen direct finite cases and two recovery cases, checking guest EOF while an
-unused owner pipe stays open, captured bytes, exact patch/native journal/originals
-and resources. Native finite cancellation/unknown/authority coverage remains
-unqualified. [Usage and limits](../FINITE_PODMAN_WORKFLOW.md).
+Four actual finite SIGTERM cases are now implemented for both architectures and
+signing modes. They require an exact live guest and a post-write marker, close
+observer handles before signalling the original CLI, then require real empty
+stdout EOF, stderr EOF, no patch/result and strict original native pending-state
+retention. Production runtime is unchanged. This does not implement full active
+cancellation cleanup. New native normal/cancellation results are pending.
 
-The prior source152 CI finishes47/49 jobs passing: all six native CLI/core targets
-and assembly,20PodmanPTY jobs,6finite/recovery jobs and4publication jobs pass.
-Failures are the required full-product gate and an ARM64 managed baseline's old
-forward command124 at exec-create-begin with no ACK; exact cause is unknown. Its
-paired unmanaged PASS and managed FAIL are both retained. Earlier failures stay
-separately recorded; later passes do not explain them. The local hangup ordering
-repair now passes hosted native core. This does not qualify the new153 CLI path.
+Local race/vet/37Python and both bounded independent reviews pass. A confirmed
+CLI-test journal-path issue is fixed. The new optimized-entry guard is additional
+hardening; the old transitive guard already rejected fresh optimized imports.
 
-Full-product CI remains red while required gates are missing. There is no recorded
-evidence here that explains prior UI usage-policy messages, so those messages
-are not attributed to a specific cause.
+Previous153CI finishes43/49 jobs passing: all six native CLI/core targets and
+assembly, both Docker workflows/baselines/publication jobs pass;19/20PTY passes.
+Failures are the required full-product gate, four finite aggregate deadlines,
+and an ARM64 signer-case refusal before READY with unknown cause. Original failed
+archives and partial results are retained. Earlier unknown failures stay separate.
+[Finite usage](../FINITE_PODMAN_WORKFLOW.md) explains the implemented path and limits.
+
+Full-product CI stays red while required gates are missing. There is no recorded
+evidence here that explains prior UI usage-policy messages; no cause is invented.
 
 The main schedule risk is the amount of required workflow still unfinished.
 Repeated component verification does not substitute for shipping these paths:
@@ -45,7 +46,7 @@ keep progress reporting concise and focus implementation on a complete usable
 workflow. Runner/account selection remains deferred by the owner. No defensible
 full-product completion date is available yet.
 
-Evidence/reproduction: [153 report](../../harness/evidence/153-finite-owner-workflow.md),
+Evidence/reproduction: [154 report](../../harness/evidence/154-finite-owner-cancellation.md),
 [handoff](../../HANDOFF.md), [completion contract](../../harness/COMPLETION_CONTRACT.json),
 [release gate](../../RELEASE_GATE.json). All80 full-product aggregate gates remain
 pending; their contract has not been narrowed to Linux.

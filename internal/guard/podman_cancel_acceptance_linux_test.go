@@ -26,6 +26,17 @@ func signalOwnedPodmanCLI(ctx context.Context, child *exec.Cmd, directory string
 	return runOwnedPodmanRefusal(ctx, child, directory, diagnostics, joinBound, "owner-sigterm")
 }
 func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory string, diagnostics *bytes.Buffer, joinBound time.Duration, action string) (receipt map[string]any, err error) {
+	return runOwnedPodmanRefusalStreams(ctx, child, directory, diagnostics, nil, joinBound, action)
+}
+
+func runOwnedPodmanFiniteRefusal(ctx context.Context, child *exec.Cmd, directory string, diagnostics, stdout *bytes.Buffer, joinBound time.Duration) (map[string]any, error) {
+	if stdout == nil {
+		return nil, Err
+	}
+	return runOwnedPodmanRefusalStreams(ctx, child, directory, diagnostics, stdout, joinBound, "owner-sigterm")
+}
+
+func runOwnedPodmanRefusalStreams(ctx context.Context, child *exec.Cmd, directory string, diagnostics, stdout *bytes.Buffer, joinBound time.Duration, action string) (receipt map[string]any, err error) {
 	receipt = map[string]any{"control_action": action, "control_accepted": false, "child_live_before_control": false, "signal_dispatched": false, "child_live_before_signal": false, "joined_without_force": false, "owner_stderr_eof": false}
 	if (action != "owner-sigterm" && action != "owner-detach" && action != "owner-hangup") || diagnostics == nil || joinBound <= 0 || joinBound > 10*time.Second {
 		return receipt, Err
@@ -69,6 +80,17 @@ func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory strin
 	}
 	defer readEnd.Close()
 	defer writeEnd.Close()
+	var stdoutRead, stdoutWrite *os.File
+	if stdout != nil {
+		stdoutRead, stdoutWrite, e = os.Pipe()
+		if e != nil {
+			return receipt, e
+		}
+		defer stdoutRead.Close()
+		defer stdoutWrite.Close()
+		child.Stdout = stdoutWrite
+		receipt["owner_stdout_eof"] = false
+	}
 	// Own stderr directly. Cmd.WaitDelay can hide forced copier closure behind
 	// ExitError(1), so it is not an EOF oracle and is disabled for this child.
 	child.Stderr, child.WaitDelay = writeEnd, 0
@@ -76,6 +98,9 @@ func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory strin
 		return receipt, e
 	}
 	writeEnd.Close() // only the child's original stderr writer remains
+	if stdoutWrite != nil {
+		stdoutWrite.Close()
+	}
 	type captured struct {
 		raw []byte
 		err error
@@ -88,7 +113,24 @@ func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory strin
 		}
 		stderrDone <- captured{raw, e}
 	}()
+	var stdoutDone chan captured
+	if stdout != nil {
+		stdoutDone = make(chan captured, 1)
+		go func() {
+			raw, e := io.ReadAll(io.LimitReader(stdoutRead, 2))
+			if len(raw) != 0 {
+				e = Err // any byte fails; limit exhaustion never proves empty EOF
+			}
+			stdoutDone <- captured{raw, e}
+		}()
+	}
 	waited, readJoined := false, false
+	stdoutJoined := stdout == nil
+	consumeStdout := func(r captured) {
+		stdoutJoined = true
+		stdout.Write(r.raw)
+		receipt["owner_stdout_eof"] = r.err == nil && len(r.raw) == 0
+	}
 	consume := func(r captured) {
 		readJoined = true
 		diagnostics.Write(r.raw)
@@ -102,6 +144,10 @@ func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory strin
 		if !readJoined {
 			readEnd.Close()
 			consume(<-stderrDone)
+		}
+		if !stdoutJoined {
+			stdoutRead.Close()
+			consumeStdout(<-stdoutDone)
 		}
 	}()
 	ticker := time.NewTicker(20 * time.Millisecond)
@@ -143,6 +189,7 @@ func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory strin
 			}
 			joined := make(chan error, 1)
 			go func() { joined <- child.Wait() }()
+			joinDeadline := time.Now().Add(joinBound)
 			timer := time.NewTimer(joinBound)
 			defer timer.Stop()
 			select {
@@ -163,6 +210,20 @@ func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory strin
 			if receipt["owner_stderr_eof"] != true {
 				return receipt, Err
 			}
+			if stdout != nil {
+				select {
+				case result := <-stdoutDone:
+					consumeStdout(result)
+				case <-timer.C:
+					return receipt, Err
+				}
+				if receipt["owner_stdout_eof"] != true {
+					return receipt, Err
+				}
+			}
+			if ctx.Err() != nil || !time.Now().Before(joinDeadline) {
+				return receipt, Err
+			}
 			receipt["joined_without_force"] = true
 			return receipt, e
 		}
@@ -176,6 +237,11 @@ func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory strin
 
 // Snapshot proof only: no Work authority, synthesized seal, retry or deletion.
 func checkPodmanCancelRetention(t *testing.T, ctx context.Context, profile, state, image, tx string, argv []string, before map[string][]string, resources func(*testing.T) map[string][]string) map[string]any {
+	return checkPodmanCancelRetentionMode(t, ctx, profile, state, image, tx, argv, before, resources, true)
+}
+
+// Closed test modes: PTY has stdin/tty=true; fixed-empty finite has both false.
+func checkPodmanCancelRetentionMode(t *testing.T, ctx context.Context, profile, state, image, tx string, argv []string, before map[string][]string, resources func(*testing.T) map[string][]string, tty bool) map[string]any {
 	t.Helper()
 	api, e := newPodmanAPI(ctx, profile)
 	if e != nil {
@@ -229,7 +295,7 @@ func checkPodmanCancelRetention(t *testing.T, ctx context.Context, profile, stat
 		t.Fatal("retained native parent/locator changed")
 	}
 	_, rawExec, e := api.operation(ctx, podmanExecInspect, s.execution, nil)
-	_, terminalSnapshot, se := podmanExecStateMode(rawExec, s.execution, s.cid, argv, true, true, true)
+	_, terminalSnapshot, se := podmanExecStateMode(rawExec, s.execution, s.cid, argv, tty, true, tty)
 	value, je := podmanJSON(rawExec)
 	running, typed := podmanObject(value)["Running"].(bool)
 	if e != nil || se != nil || je != nil || !typed || running == terminalSnapshot {

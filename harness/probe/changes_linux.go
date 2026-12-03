@@ -13,6 +13,7 @@ import (
 	"runtime"
 	"strings"
 	"syscall"
+	"time"
 
 	"golang.org/x/sys/unix"
 )
@@ -98,6 +99,30 @@ func reviewedChangeProbe(mode string, hostPaths []string) int {
 	fmt.Println("ANV_REVIEWED_CONFINEMENT_OK")
 	fmt.Println("ANV_REVIEWED_MODE=" + mode)
 	fmt.Println("ANV_REVIEWED_ARCH=" + runtime.GOARCH)
+	if mode == "owner-cancel" {
+		for _, stream := range []struct {
+			file *os.File
+			data string
+		}{{os.Stdout, "ANV_FINITE_CANCEL_GUEST_STDOUT\n"}, {os.Stderr, "ANV_FINITE_CANCEL_GUEST_STDERR\n"}} {
+			if n, e := stream.file.WriteString(stream.data); e != nil || n != len(stream.data) {
+				return 70
+			}
+		}
+		const pending, ready = "anv-finite-ready-pending", "anv-finite-ready"
+		const payload = "ANV finite guest writes completed\n"
+		f, e := os.OpenFile(pending, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+		if e != nil {
+			return 71
+		}
+		n, writeError := f.WriteString(payload)
+		syncError, closeError := f.Sync(), f.Close()
+		if writeError != nil || n != len(payload) || syncError != nil || closeError != nil || unix.Renameat2(unix.AT_FDCWD, pending, unix.AT_FDCWD, ready, unix.RENAME_NOREPLACE) != nil {
+			return 72
+		}
+		for {
+			time.Sleep(time.Hour) // actual cancellation fixture: no normal completion
+		}
+	}
 	pty := strings.HasPrefix(mode, "pty-")
 	if pty {
 		for _, fd := range []int{0, 1, 2} {

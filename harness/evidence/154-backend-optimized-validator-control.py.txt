@@ -1,0 +1,19 @@
+import copy, pathlib, sys
+root=pathlib.Path(__file__).parent
+sys.path.insert(0,str(root/'harness'))
+from test_podman_work_finite_cancel import report_fixture, repack
+import podman_work_finite_cancel as ordinary
+source=(root/'harness/podman_work_finite_cancel.py').read_text()
+ns={'__name__':'reviewer_isolated_validator','__file__':str(root/'harness/podman_work_finite_cancel.py')}
+exec(compile(source,ns['__file__'],'exec',optimize=2),ns)
+value,shard,digest=report_fixture(),'finite-signed-cancel','d'*64
+value['work_observation']['cases'][0]['signal_receipt']['owner_stdout_eof']=False
+value=repack(value)
+try:
+ ordinary.validate_report(copy.deepcopy(value),shard,digest)
+except AssertionError:
+ print('ordinary rejects false stdout EOF')
+else:
+ raise RuntimeError('ordinary unexpectedly accepted')
+ns['validate_report'](copy.deepcopy(value),shard,digest)
+print('initial optimized validator accepts false stdout EOF; assert __debug__ is also stripped')
