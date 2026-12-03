@@ -1,6 +1,25 @@
 # ANV active handoff
 
-## Current146: experimental Podman owner CLI; native CLI checks pending
+## Current147: plan/signer refusal checks; latest native failures retained
+
+Added actual CLI post-run plan/signer-change refusal cases on both Linux
+architectures. They require genuine guest completion and exact product cleanup,
+then owner exit1 with no patch or success/status text. Original normal shards
+remain required. Runtime/CLI/transport/cleanup bytes are unchanged. Local full
+race/vet/32 Python controls and58 independent extracted controls pass; new native
+authority acceptance is pending.
+
+The146 cohort finishes26/33 jobs successfully:20/22 ordinary,4/6finite/recovery,
+2/4 actual owner-CLI PTY. Three new signed Work cases refuse container DELETE
+transport timeout with outer cleanup context active; cause remains unresolved.
+Other failures are an old lifecycle prelude, old publication forward command124,
+and Go setup before product tests. Original ZIPs and exact source are retained.
+Read [147 evidence/reviews/reproduction and next work](harness/evidence/147-owner-refusals.md).
+Goal ACTIVE; full release BLOCKED/all80 aggregate gates pending. Public Podman
+admission, full cancellation, native/VM/WSL2 and online scope remain unqualified.
+Same branch/draft PR2; no merge or publication, no reliable full-product ETA.
+
+## Historical146: experimental Podman owner CLI; native CLI checks pending
 
 Implemented explicit `--podman-profile` plus mandatory `--runtime-state` for the
 two reviewed-change PTY commands, using the existing terminal actor and owner
@@ -95,21 +114,21 @@ platform/backend/online gates. Earlier failures remain in their original evidenc
 
 ## Immediate implementation work
 
-1. Run all four actual owner-CLI PTY normal shards (signed/legacy on AMD64/ARM64)
-   and retain exact statuses, patches, terminal restoration, journal closure,
-   source/build hashes and failures. The prior ten passing private shards do not
-   qualify the newly callable CLI. Never reapply obsolete 139 stashes.
-2. Add actual owner cancel/EOF/detach/unknown/restore/foreground and signer/plan
-   refusal controls on both architectures. Require withheld patch and joined IO;
-   retained unresolved resources are not cancellation cleanup or recovery proof.
-3. Diagnose the separate145 ARM64 baseline command124 post-terminal-ACK refusal
-   from retained closed-stage evidence. Do not infer causality from passing work
-   shards, retry an unknown mutation, substitute administrative cleanup, or cache
-   away fresh identity checks. The measured hashing hotspot is not causality.
-4. Finish qualified cancellation/public Podman admission and mandatory native/VM/
-   WSL2 equivalence, portable trusted injection, dependencies/network policies,
+1. Retain all four normal actual owner-CLI PTY outcomes and all four new authority
+   shard outcomes. No cross-run union grants whole normal/public qualification.
+2. Diagnose actual signed Work container DELETE exchange timeouts from retained
+   stages; outer cleanup context is active, precise timeout/root cause unknown.
+   Inspect existing header/operation/whole-cleanup bounds and negative controls.
+   Do not retry unknown mutations, substitute administrative cleanup or cache
+   away identity checks. Also retain old lifecycle/forward refusals separately.
+3. Add the distinct retained-unresolved owner cancel/EOF/detach/unknown/restore/
+   foreground controls on both architectures. Pin the owned child process for
+   signals, keep checker/terminal alive and audit supervisor/profile retention.
+   No patch; pending retained resources are not done or cancellation cleanup.
+4. Finish qualified cancellation/public Podman and full native/VM/WSL2 backend
+   equivalence, portable trusted injection, dependencies/network policies,
    separately limited real agents, six packages/repro/docs and final review.
-   Runner/account choices remain deferred. All80 aggregate gates remain pending.
+   Runner/account choices remain deferred; all80aggregate gates remain pending.
 
 Read the139 early backend/security reviews before stop/kill/wait or terminal work.
 Stop ACK is not literal daemon-handler join; KILL204/wait200/forced exec removal

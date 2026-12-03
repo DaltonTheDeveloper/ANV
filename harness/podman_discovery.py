@@ -257,7 +257,7 @@ def main():
     parser.add_argument('output')
     parser.add_argument('--managed-service', action='store_true')
     parser.add_argument('--work-flow', action='store_true')
-    parser.add_argument('--work-shard', choices=['legacy','signed','recovery','pty-legacy','pty-signed'])
+    parser.add_argument('--work-shard', choices=['legacy','signed','recovery','pty-legacy','pty-signed','pty-legacy-authority','pty-signed-authority'])
     parser.add_argument('--publication-shard', choices=['exec','phase'])
     args = parser.parse_args()
     if args.publication_shard and not args.managed_service:
@@ -751,6 +751,9 @@ os.close(procfd);os.close(pidfd)
                               'ANV_PODMAN_WORK_CLI='+str(managed_binary),
                               'ANV_PODMAN_WORK_SHARD='+args.work_shard]
             is_pty = args.work_shard.startswith('pty-')
+            is_authority = args.work_shard.endswith('-authority')
+            pty_modes = (['plan-change', 'signer-change'] if args.work_shard=='pty-signed-authority' else ['plan-change']) if is_authority else ['full','stream-failure']
+            pty_count = len(pty_modes)
             if is_pty:
                 work_argv += ['/usr/bin/python3',pathlib.Path('harness/podman_work_pty.py').resolve(),profile_test]
             else:
@@ -764,7 +767,8 @@ os.close(procfd);os.close(pidfd)
             if is_pty:
                 terminal = json.loads(work_test.stdout)
                 report['interactive_work_terminal'] = terminal
-                assert terminal['classification']=='ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY'
+                expected_work_classification = 'ACTUAL_NATIVE_PODMAN_POSTRUN_AUTHORITY_REFUSAL_COMPONENT_ONLY' if is_authority else 'ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY'
+                assert terminal['classification']==expected_work_classification
                 assert terminal['qualification_pass'] is True and terminal['shard']==args.work_shard and type(terminal['uid']) is int and terminal['uid']==0
                 assert all(terminal[key] is False for key in ['public_work_admitted','active_cancellation_cleanup_qualified','full_product_completion'])
                 assert terminal['original_termios_restored_before_fixture_cleanup'] is True
@@ -777,13 +781,13 @@ os.close(procfd);os.close(pidfd)
                 assert b'ANV_REVIEWED_TTY_STDERR' in terminal_complete_lines(terminal_data) and b'ANV_REVIEWED_TTY_STDERR' not in owner_data
                 prefix = b'ANV_PODMAN_WORK_NORMAL_OBSERVATION='
                 protected = [json.loads(line[len(prefix):]) for line in owner_data.splitlines() if line.startswith(prefix)]
-                assert terminal['independent_owner_cases'] is True and len(protected)==2 and prefix not in terminal_data
-                assert len(terminal['case_reports'])==2 and all(c['qualification_pass'] is True and c['terminal_eof'] is True and c['owner_stderr_eof'] is True for c in terminal['case_reports'])
+                assert terminal['independent_owner_cases'] is True and len(protected)==pty_count and prefix not in terminal_data
+                assert len(terminal['case_reports'])==pty_count and all(c['qualification_pass'] is True and c['terminal_eof'] is True and c['owner_stderr_eof'] is True for c in terminal['case_reports'])
                 assert b''.join(base64.b64decode(c['owner_stderr_base64'],validate=True) for c in terminal['case_reports'])==owner_data
                 rows = [terminal['work_observation']]
                 combined = dict(protected[0])
                 combined['cases'] = [r for observation in protected for r in observation['cases']]
-                combined['expected_case_count'] = 2
+                combined['expected_case_count'] = pty_count
                 assert combined==rows[0]
                 for observation in protected:
                     assert observation['qualification_pass'] is True and observation['expected_case_count']==1 and len(observation['cases'])==1
@@ -795,13 +799,14 @@ os.close(procfd);os.close(pidfd)
             work = rows[0]
             report['integrated_finite_work'] = work
             assert work_test.returncode==0 and work['qualification_pass'] is True and work['unspent_seal_cleanup_only_recovery'] is (args.work_shard=='recovery') and type(work['uid']) is int and work['uid']==0 and work['image']=='sha256:'+work_image
-            assert work['shard']==args.work_shard and type(work['expected_case_count']) is int and work['expected_case_count']==(0 if args.work_shard=='recovery' else 2 if is_pty else 4)
-            assert work['classification']==('ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY' if is_pty else 'ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY')
+            assert work['shard']==args.work_shard and type(work['expected_case_count']) is int and work['expected_case_count']==(0 if args.work_shard=='recovery' else pty_count if is_pty else 4)
+            assert work['classification']==(expected_work_classification if is_pty else 'ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY')
             if is_pty:
-                assert work['interactive_normal_only'] is True
+                assert work['interactive_normal_only'] is (not is_authority)
+                assert work['postrun_authority_refusal_only'] is is_authority
                 assert work['owner_cli_used'] is True and work['owner_cli_sha256']==hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest()
             assert all(work[key] is False for key in ['public_work_admitted','pty_qualified','active_cancellation_cleanup_qualified','full_product_completion'])
-            expected = [(projected,mode) for projected in ([] if args.work_shard=='recovery' else [args.work_shard.endswith('signed')]) for mode in (['full','stream-failure'] if is_pty else ['full','stream-failure','all-deleted','noop'])]
+            expected = [(projected,mode) for projected in ([] if args.work_shard=='recovery' else [args.work_shard in ['signed','pty-signed','pty-signed-authority']]) for mode in (pty_modes if is_pty else ['full','stream-failure','all-deleted','noop'])]
             assert [(row['projected'],row['mode']) for row in work['cases']]==expected
             if is_pty:
                 assert [row['case'] for row in terminal['interactions']]==[str(projected).lower()+'-'+mode for projected,mode in expected]
@@ -814,10 +819,15 @@ os.close(procfd);os.close(pidfd)
                 assert end==len(terminal_data)
             for row in work['cases']:
                 assert type(row['projected']) is bool and row['case']==str(row['projected']).lower()+'-'+row['mode']
-                assert all(row[key] is True for key in ['success','source_retained','exact_resource_sets_restored','manual_patch_tree_verified'])
-                assert row['error'] is False and type(row['exit_code']) is int and row['exit_code']==(7 if row['mode']=='stream-failure' else 0)
+                assert all(row[key] is True for key in ['success','source_retained','exact_resource_sets_restored'])
+                if is_authority:
+                    assert row['owner_authority_refused'] is True and row['patch_withheld'] is True
+                    assert row['exit_code_role']=='owner-refusal-not-guest-status' and 'manual_patch_tree_verified' not in row and 'patch_sha256' not in row
+                else:
+                    assert row['manual_patch_tree_verified'] is True
+                assert row['error'] is False and type(row['exit_code']) is int and row['exit_code']==(1 if is_authority else 7 if row['mode']=='stream-failure' else 0)
                 if is_pty:
-                    assert type(row['owner_cli_exit_code']) is int and row['owner_cli_exit_code']==row['exit_code'] and row['owner_cli_stderr_sha256']==hashlib.sha256(b'').hexdigest()
+                    assert type(row['owner_cli_exit_code']) is int and row['owner_cli_exit_code']==row['exit_code'] and row['owner_cli_stderr_sha256']==hashlib.sha256(b'ANV: operation refused (invalid input, permissions, or incomplete feature)\n' if is_authority else b'').hexdigest()
                 records = [json.loads(base64.b64decode(raw,validate=True)) for raw in row['records']]
                 assert [r['sequence'] for r in records]==list(range(len(records)))
                 assert records[2]['kind']=='provider-work-begin'
@@ -833,7 +843,25 @@ os.close(procfd);os.close(pidfd)
                 assert [r['kind'] for r in records[-8:]]==['work-seal','container-remove-begin','container-remove-ack','container-absent','volume-remove-begin','volume-remove-ack','volume-absent','done']
             if not is_pty:
                 assert '--- PASS: TestPodmanWorkNormalNative (' in work_test.stdout.decode() and '--- SKIP:' not in work_test.stdout.decode()
-            caps['integrated_finite_normal_work_'+args.work_shard+'_shard_only'] = True
+            if is_pty and not is_authority:
+                for case, mode in zip(terminal['case_reports'], pty_modes):
+                    assert case['owner_verified_status_footer_observed'] is True
+                    code = 7 if mode=='stream-failure' else 0
+                    footer = f'PTY session completed; reviewed patch exported (verified agent exit status {code}; text-100644 convention; original modes unverified)'.encode()
+                    case_terminal = base64.b64decode(case['terminal_base64'],validate=True)
+                    assert terminal_complete_lines(case_terminal).count(footer)==1
+            if is_authority:
+                for case in terminal['case_reports']:
+                    assert case['owner_result_text_withheld'] is True
+                for marker in [b'PTY session completed;', b'PTY session ended;', b'reviewed patch exported', b'verified agent exit status', b'agent exit status']:
+                    assert marker not in terminal_data
+                for interaction, mode, row in zip(terminal['interactions'], pty_modes, work['cases']):
+                    mutation = interaction['authority_mutation']
+                    assert mutation['mode']==mode and mutation['synced'] is True
+                    assert re.fullmatch(r'unix:[0-9]+:[0-9]+',mutation['identity'])
+                    assert all(re.fullmatch(r'[0-9a-f]{64}',mutation[k]) for k in ['before_sha256','after_sha256']) and mutation['before_sha256']!=mutation['after_sha256']
+                    assert row['authority_before_sha256']==mutation['before_sha256'] and row['authority_after_sha256']==mutation['after_sha256']
+            caps[('integrated_postrun_authority_refusal_' if is_authority else 'integrated_finite_normal_work_')+args.work_shard+'_shard_only'] = True
             work_pending = False
         server_socket = socket.socket()
         server_socket.bind(('127.0.0.1', 0))

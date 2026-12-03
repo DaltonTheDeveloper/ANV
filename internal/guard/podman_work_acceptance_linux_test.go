@@ -39,19 +39,20 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	shard := os.Getenv("ANV_PODMAN_WORK_SHARD")
 	projectedCases := []bool{}
 	needRecovery := shard == "recovery"
-	pty := shard == "pty-legacy" || shard == "pty-signed"
+	pty := strings.HasPrefix(shard, "pty-")
+	authorityShard := strings.HasSuffix(shard, "-authority")
 	modes := []string{"full", "stream-failure", "all-deleted", "noop"}
 	if pty {
 		mode := os.Getenv("ANV_PODMAN_WORK_PTY_MODE")
-		if mode != "full" && mode != "stream-failure" {
+		if (!authorityShard && mode != "full" && mode != "stream-failure") || (authorityShard && mode != "plan-change" && mode != "signer-change") || mode == "signer-change" && shard != "pty-signed-authority" {
 			t.Fatal("explicit independent PTY owner case required")
 		}
 		modes = []string{mode}
 	}
 	switch shard {
-	case "legacy", "pty-legacy":
+	case "legacy", "pty-legacy", "pty-legacy-authority":
 		projectedCases = []bool{false}
-	case "signed", "pty-signed":
+	case "signed", "pty-signed", "pty-signed-authority":
 		projectedCases = []bool{true}
 	case "recovery":
 	default:
@@ -103,7 +104,11 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 		observation := map[string]any{"classification": "ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY", "shard": shard, "expected_case_count": expectedCases, "uid": os.Geteuid(), "image": image, "cases": rows, "unspent_seal_cleanup_only_recovery": recovery, "qualification_pass": !t.Failed() && len(rows) == expectedCases && recovery == needRecovery, "public_work_admitted": false, "pty_qualified": false, "active_cancellation_cleanup_qualified": false, "full_product_completion": false}
 		if pty {
 			observation["classification"] = "ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY"
-			observation["interactive_normal_only"] = true
+			observation["interactive_normal_only"] = !authorityShard
+			observation["postrun_authority_refusal_only"] = authorityShard
+			if authorityShard {
+				observation["classification"] = "ACTUAL_NATIVE_PODMAN_POSTRUN_AUTHORITY_REFUSAL_COMPONENT_ONLY"
+			}
 			observation["owner_cli_used"] = true
 			observation["owner_cli_sha256"] = cliDigest
 		}
@@ -120,6 +125,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	}()
 	for _, projected := range projectedCases {
 		for _, mode := range modes {
+			authorityRefusal := mode == "plan-change" || mode == "signer-change"
 			name := fmt.Sprintf("%t-%s", projected, mode)
 			if !t.Run(name, func(t *testing.T) {
 				base, e := os.MkdirTemp("", "anv-native-podman-work-")
@@ -175,9 +181,11 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				}
 				digest := strings.TrimSpace(string(command(t, append(args, selected...), nil)))
 				var baseline *stage.Snapshot
+				var originalPublic []byte
 				e = nil
 				if projected {
 					public, _ := os.ReadFile(filepath.Join(owner, "owner.pub"))
+					originalPublic = append([]byte(nil), public...)
 					baseline, e = stage.LoadProjected(snapshot, digest, ed25519.PublicKey(public))
 				} else {
 					baseline, e = stage.Load(snapshot, digest)
@@ -206,9 +214,13 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				var cliPatch []byte
 				ownerExit := 0
 				var ownerDiagnostics bytes.Buffer
+				var authorityBefore, authorityAfter string
 				probeMode := mode
 				if pty {
 					probeMode = "pty-" + mode
+					if authorityRefusal {
+						probeMode = "pty-full" // genuine successful guest completion before owner refusal
+					}
 					fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CASE_BEGIN="+name)
 					fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_RUNTIME="+state)
 					planPath, patchPath := filepath.Join(base, "owner-plan.json"), filepath.Join(base, "owner-review.patch")
@@ -238,7 +250,9 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 							e = nil // verified nonzero guest status is an expected positive
 						}
 					}
-					if ownerDiagnostics.Len() != 0 {
+					if authorityRefusal && ownerExit == 1 && ownerDiagnostics.String() == "ANV: operation refused (invalid input, permissions, or incomplete feature)\n" && ctx.Err() == nil {
+						e = nil // expected owner-authority refusal; never guest status
+					} else if ownerDiagnostics.Len() != 0 {
 						fmt.Fprint(os.Stderr, ownerDiagnostics.String()) // owner-only channel
 						e = Err
 					}
@@ -254,7 +268,21 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 							result.transaction = name // identity only; full loader checks below
 						}
 					}
-					if e == nil {
+					if e == nil && authorityRefusal {
+						if _, se := os.Lstat(patchPath); !os.IsNotExist(se) {
+							t.Fatal("owner authority refusal published a patch")
+						}
+						changedPath, beforeBytes := planPath, rawPlan
+						if mode == "signer-change" {
+							changedPath = filepath.Join(owner, "owner.pub")
+							beforeBytes = originalPublic
+						}
+						changedBytes, se := os.ReadFile(changedPath)
+						if se != nil || bytes.Equal(changedBytes, beforeBytes) {
+							t.Fatal("authority mutation nonvacuity")
+						}
+						authorityBefore, authorityAfter = serviceDigest(beforeBytes), serviceDigest(changedBytes)
+					} else if e == nil {
 						cliPatch, e = os.ReadFile(patchPath)
 					}
 					result.code = ownerExit
@@ -279,9 +307,45 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				want := 0
 				if mode == "stream-failure" {
 					want = 7
+				} else if authorityRefusal {
+					want = 1
 				}
 				if result.code != want || len(result.stderr) != 0 || !pty && !bytes.Contains(result.out, []byte("ANV_REVIEWED_DONE\n")) || bytes.Contains(result.out, []byte("synthetic-project-value")) {
 					t.Fatal("real agent/test result")
+				}
+				for filename, data := range originals {
+					current, e := os.ReadFile(filepath.Join(source, filename))
+					info, se := os.Lstat(filepath.Join(source, filename))
+					before := originalInfo[filename]
+					if e != nil || se != nil || !bytes.Equal(current, data) || !os.SameFile(before, info) || before.Mode() != info.Mode() || !before.ModTime().Equal(info.ModTime()) {
+						t.Fatal("host original changed")
+					}
+				}
+				if !reflect.DeepEqual(resources(t), before) {
+					t.Fatal("product cleanup did not restore exact resource sets")
+				}
+				api, e := newPodmanAPI(ctx, profile)
+				if e != nil {
+					t.Fatal(e)
+				}
+				binding, e := makeV2Binding(ctx, api, image, result.transaction)
+				api.close()
+				if e != nil {
+					t.Fatal(e)
+				}
+				journal, e := loadV2Journal(state, binding)
+				if e != nil || !journal.state.work || !journal.state.sealed || !journal.state.done {
+					t.Fatal("actual complete private journal", e)
+				}
+				row["records"] = append([][]byte(nil), journal.records...)
+				journal.close()
+				if authorityRefusal {
+					row["success"], row["source_retained"], row["exact_resource_sets_restored"] = true, true, true
+					row["owner_authority_refused"], row["patch_withheld"] = true, true
+					row["authority_before_sha256"], row["authority_after_sha256"] = authorityBefore, authorityAfter
+					row["exit_code"], row["exit_code_role"] = ownerExit, "owner-refusal-not-guest-status"
+					fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CASE_END="+name)
+					return
 				}
 				expected := baseline.Files()
 				if mode == "all-deleted" {
@@ -342,32 +406,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				}) != nil || !reflect.DeepEqual(actual, expected) {
 					t.Fatal("exact separate Git tree")
 				}
-				for filename, data := range originals {
-					current, e := os.ReadFile(filepath.Join(source, filename))
-					info, se := os.Lstat(filepath.Join(source, filename))
-					before := originalInfo[filename]
-					if e != nil || se != nil || !bytes.Equal(current, data) || !os.SameFile(before, info) || before.Mode() != info.Mode() || !before.ModTime().Equal(info.ModTime()) {
-						t.Fatal("host original changed")
-					}
-				}
-				if !reflect.DeepEqual(resources(t), before) {
-					t.Fatal("product cleanup did not restore exact resource sets")
-				}
-				api, e := newPodmanAPI(ctx, profile)
-				if e != nil {
-					t.Fatal(e)
-				}
-				binding, e := makeV2Binding(ctx, api, image, result.transaction)
-				api.close()
-				if e != nil {
-					t.Fatal(e)
-				}
-				journal, e := loadV2Journal(state, binding)
-				if e != nil || !journal.state.work || !journal.state.sealed || !journal.state.done {
-					t.Fatal("actual complete private journal", e)
-				}
-				row["records"] = append([][]byte(nil), journal.records...)
-				journal.close()
+
 				row["success"], row["source_retained"], row["exact_resource_sets_restored"], row["manual_patch_tree_verified"] = true, true, true, true
 				row["patch_sha256"], row["stdout_sha256"], row["exit_code"] = serviceDigest(patch), serviceDigest(result.out), result.code
 				if pty {

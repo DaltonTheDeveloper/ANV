@@ -1,6 +1,25 @@
 # Progress and review brief
 
-## Current146: experimental Podman owner CLI; native CLI checks pending
+## Current147: plan/signer refusal checks; latest native failures retained
+
+Added actual CLI post-run plan/signer-change refusal cases on both Linux
+architectures. They require genuine guest completion and exact product cleanup,
+then owner exit1 with no patch or success/status text. Original normal shards
+remain required. Runtime/CLI/transport/cleanup bytes are unchanged. Local full
+race/vet/32 Python controls and58 independent extracted controls pass; new native
+authority acceptance is pending.
+
+The146 cohort finishes26/33 jobs successfully:20/22 ordinary,4/6finite/recovery,
+2/4 actual owner-CLI PTY. Three new signed Work cases refuse container DELETE
+transport timeout with outer cleanup context active; cause remains unresolved.
+Other failures are an old lifecycle prelude, old publication forward command124,
+and Go setup before product tests. Original ZIPs and exact source are retained.
+Read [147 evidence/reviews/reproduction and next work](../../harness/evidence/147-owner-refusals.md).
+Goal ACTIVE; full release BLOCKED/all80 aggregate gates pending. Public Podman
+admission, full cancellation, native/VM/WSL2 and online scope remain unqualified.
+Same branch/draft PR2; no merge or publication, no reliable full-product ETA.
+
+## Historical146: experimental Podman owner CLI; native CLI checks pending
 
 Implemented explicit `--podman-profile` plus mandatory `--runtime-state` for the
 two reviewed-change PTY commands, using the existing terminal actor and owner
@@ -32,7 +51,7 @@ Read [145 evidence, reviews, reproduction and remaining work](../../harness/evid
 Earlier143 PR4/4PTY/8normalcase proof/data review remains historical in144;
 new145 native results are pending. Full goal ACTIVE/releaseBLOCKED/all80pending.
 
-Updated 2026-12-03, 05:43 UTC. Prepared for independent ChatGPT/Codex review.
+Updated 2026-12-03, 06:07 UTC. Prepared for independent ChatGPT/Codex review.
 
 ## Historical142 implementation checkpoint before native results
 

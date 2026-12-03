@@ -292,9 +292,9 @@
   "development_candidate_verified_source": "e04b1c837f7cacc8edaa615bdd4ce9a99fcd70ef",
   "development_candidate_artifact_evidence": "harness/evidence/137-artifact-proof.json",
   "current_candidate_refresh_required": true,
-  "current_candidate_pending_reason": "146 callable experimental Podman owner CLI implemented and locally checked/reviewed; actual CLI normal/failure native qualification pending. Prior145 all10private normalshards pass; separate ARM baseline forward124post-terminalACK refusal unresolved. Fullcancel/nativeVM/WSL2/online/fullproduct unqualified; all80aggregate gates pending.",
-  "current_operative_increment": "harness/evidence/146-owner-workflow.md",
-  "current_operative_increment_review": "harness/evidence/146-security-review.md",
+  "current_candidate_pending_reason": "147 post-run plan/signer refusal acceptance implemented/reviewed locally, native execution pending.146final20/22ordinary,4/6finite,2/4actualownerPTY; three signed Work DELETE transport timeouts unresolved, old lifecycle/forward and setup failures separate. Fullcancel/public/VM/WSL2/online/fullproduct unqualified/all80pending.",
+  "current_operative_increment": "harness/evidence/147-owner-refusals.md",
+  "current_operative_increment_review": "harness/evidence/147-security-review.md",
   "podman_integrated_work_plan": "docs/design/PODMAN_WORK_INTEGRATION.md",
   "podman_integrated_work_backend_review": "harness/evidence/137-backend-integration-review.md",
   "podman_integrated_work_security_review": "harness/evidence/137-security-integration-early.md",
@@ -312,24 +312,27 @@
     "arm64:signed",
     "arm64:recovery"
   ],
-  "podman_finite_work_latest_native_results": "harness/evidence/146-145-normal-native-results.json",
+  "podman_finite_work_latest_native_results": "harness/evidence/147-146-native-results.json",
   "podman_interactive_normal_implemented": true,
-  "podman_interactive_normal_native_acceptance": true,
+  "podman_interactive_normal_native_acceptance": false,
   "podman_interactive_normal_evidence": "harness/evidence/146-145-normal-native-results.json",
   "podman_interactive_native_failures": "harness/evidence/143-native-pty-failures.json",
   "current_operative_scheduling_review": "harness/evidence/144-security-scheduling-addendum.md",
-  "podman_interactive_normal_native_observations": "harness/evidence/146-145-normal-native-results.json",
+  "podman_interactive_normal_native_observations": "harness/evidence/147-146-native-results.json",
   "podman_interactive_normal_data_review": "harness/evidence/144-native-data-review.md",
-  "podman_interactive_latest_failure": "harness/evidence/144-layered-pty-failure.json",
+  "podman_interactive_latest_failure": "harness/evidence/147-146-native-results.json",
   "podman_experimental_owner_cli_implemented": true,
   "podman_owner_cli_native_normal_acceptance": false,
   "podman_owner_cli_native_failure_acceptance": false,
   "podman_active_cancellation_cleanup_qualified": false,
   "podman_owner_cli_scope": "Explicit profile+runtime-state for two reviewed-change PTY commands on native-root Linux AMD64/ARM64. Callable experimental, not qualified admission; cancel/unknown may retain running offline guest/public source/resources, no patch or automatic recovery. Docker defaults unchanged; VM/WSL2/other OS unsupported.",
-  "podman_interactive_normal_native_acceptance_scope": "Private API normal flow only at e2ba7d4 identical PR tree4546103, all4shards/8cases. Does not qualify new146ownerCLI, fullcancel/publicadmission or fullproduct.",
+  "podman_interactive_normal_native_acceptance_scope": "Latest146actualCLI2/4shards: AMD64signed/ARM64legacy normal0/7 cases; ARM64signedcleanuptransporttimeout, AMD64legacyprelude. WholeactualCLI normal qualification pending; historical145private normal all4 pass in146evidence, no crossrununion.",
   "podman_latest_separate_baseline_failure": "harness/evidence/146-145-arm-baseline-failure.json",
   "podman_owner_cli_reviews": [
-    "harness/evidence/146-backend-review.md",
-    "harness/evidence/146-security-review.md"
-  ]
+    "harness/evidence/147-backend-review.md",
+    "harness/evidence/147-security-review.md"
+  ],
+  "podman_owner_cli_postrun_authority_refusal_tests_implemented": true,
+  "podman_owner_cli_postrun_authority_refusal_native_acceptance": false,
+  "podman_owner_cli_latest_native_results": "harness/evidence/147-146-native-results.json"
 }

@@ -1,0 +1,34 @@
+{
+  "baseline": "21a53bb36e92f3af8ee7012d86ec4aad9c3ea664",
+  "scope": "Four-source authority-only native acceptance fixture/harness/workflow; runtime unchanged; static and extracted Python controls only",
+  "reviewed_source_sha256": {
+    "internal/guard/podman_work_acceptance_linux_test.go": "4f81393263496194e18b5ece1f7063b6dd3539314452f4bb067796b531b49d68",
+    "harness/podman_work_pty.py": "01843876362fd282c38af5f780d574594e1f56d15e2a8cb822d970ceb7a65d66",
+    "harness/podman_discovery.py": "cf8abb2b09df7fbf4c23895de22d74143e651741cd27d0d6a609009a899f1ea5",
+    ".github/workflows/podman-pty.yml": "7f9695ac4ac7043b278c7a478871ebdcb26cbceda277516d3e0dcbbb603c76b3"
+  },
+  "snapshot": "/workspace/scratch/anv-147-backend-t6hieoqv",
+  "initial_source_sha256": {
+    "internal/guard/podman_work_acceptance_linux_test.go": "4f81393263496194e18b5ece1f7063b6dd3539314452f4bb067796b531b49d68",
+    "harness/podman_work_pty.py": "c3259d60376013385afeffb37fee01ba79673589af57be9e413aace42bcf80d9",
+    "harness/podman_discovery.py": "0881fecb01b8bc308ab4bfc739911fa95428c5abe8cc5bc3b45ec9d75ed34e25",
+    ".github/workflows/podman-pty.yml": "7f9695ac4ac7043b278c7a478871ebdcb26cbceda277516d3e0dcbbb603c76b3"
+  },
+  "control_sha256": {
+    "initial-manifest.json": "fe83558605f9f6d0478c3b742b9bf7b4b6cf50e9227f752cfa9d11a8e8601c34",
+    "initial-terminal-fragment.py": "6b55de68a92d9764be83c06e81ad2ce5657d3d3a31de8dda5f951f4ace967d53",
+    "initial-terminal-control.json": "ef4883b0917a2c913b67bec38494b119b4ea17b5def1831ea0b2d81bd6f2e1d5",
+    "final-terminal-fragment.py": "98ec9271414353b4c29d894ee1b2a443b0faffd246bc13238c331e954ec073a6",
+    "final-terminal-control.json": "058c5e649cb0f81a073d6c7489dd749ab1e81b32d07cd18a3982cc0d59d914b9",
+    "static-checks.json": "1b34d3f7c7896aefa2af1f84b1b9e9ce161f8b384f7accdfbd4c0cc4ba865fd3"
+  },
+  "validation": {
+    "extracted_positive": 7,
+    "extracted_negative": 31,
+    "all_pass": true,
+    "git_diff_check_exit": 0,
+    "product_runtime_changed": false,
+    "Go_native_provider_tests_run": false
+  },
+  "report_sha256": "8c04443e8803d3b4a78ff979028dee8b4b17fea606ef6264362c43bdcca80e5d"
+}

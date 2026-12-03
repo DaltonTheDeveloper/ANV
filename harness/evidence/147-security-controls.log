@@ -1,0 +1,91 @@
+{
+  "scope": "source-extracted offline marker/count controls only; no terminal/provider/native operation",
+  "source_sha256": {
+    "harness/podman_work_pty.py": "01843876362fd282c38af5f780d574594e1f56d15e2a8cb822d970ceb7a65d66",
+    "harness/podman_discovery.py": "cf8abb2b09df7fbf4c23895de22d74143e651741cd27d0d6a609009a899f1ea5"
+  },
+  "controls": [
+    {
+      "control": "authority launcher genuine guest only",
+      "result": "accepted"
+    },
+    {
+      "control": "authority discovery genuine guest only",
+      "result": "accepted"
+    },
+    {
+      "control": "authority launcher success impostor 0",
+      "result": "refused"
+    },
+    {
+      "control": "authority discovery success impostor 0",
+      "result": "refused"
+    },
+    {
+      "control": "authority launcher success impostor 1",
+      "result": "refused"
+    },
+    {
+      "control": "authority discovery success impostor 1",
+      "result": "refused"
+    },
+    {
+      "control": "authority launcher success impostor 2",
+      "result": "refused"
+    },
+    {
+      "control": "authority discovery success impostor 2",
+      "result": "refused"
+    },
+    {
+      "control": "authority launcher success impostor 3",
+      "result": "refused"
+    },
+    {
+      "control": "authority discovery success impostor 3",
+      "result": "refused"
+    },
+    {
+      "control": "authority launcher success impostor 4",
+      "result": "refused"
+    },
+    {
+      "control": "authority discovery success impostor 4",
+      "result": "refused"
+    },
+    {
+      "control": "full exact normal footer",
+      "result": "accepted"
+    },
+    {
+      "control": "full normal missing",
+      "result": "refused"
+    },
+    {
+      "control": "full normal duplicate",
+      "result": "refused"
+    },
+    {
+      "control": "full normal suffix",
+      "result": "refused"
+    },
+    {
+      "control": "stream-failure exact normal footer",
+      "result": "accepted"
+    },
+    {
+      "control": "stream-failure normal missing",
+      "result": "refused"
+    },
+    {
+      "control": "stream-failure normal duplicate",
+      "result": "refused"
+    },
+    {
+      "control": "stream-failure normal suffix",
+      "result": "refused"
+    }
+  ],
+  "count": 20,
+  "passed": true
+}

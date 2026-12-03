@@ -78,6 +78,66 @@ def journal_observation(root):
     return result
 
 
+def authority_modes(shard):
+    if shard == 'pty-legacy-authority':
+        return ['plan-change']
+    if shard == 'pty-signed-authority':
+        return ['plan-change', 'signer-change']
+    assert shard in ['pty-legacy', 'pty-signed']
+    return ['full', 'stream-failure']
+
+
+def work_classification(shard):
+    return ('ACTUAL_NATIVE_PODMAN_POSTRUN_AUTHORITY_REFUSAL_COMPONENT_ONLY'
+            if shard.endswith('-authority') else 'ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY')
+
+
+def assert_no_owner_result(terminal):
+    for marker in [b'PTY session completed;', b'PTY session ended;', b'reviewed patch exported',
+                   b'verified agent exit status', b'agent exit status']:
+        assert marker not in terminal, 'owner authority refusal exposed success/export/status text'
+
+
+def change_synthetic_authority(runtime_root, mode):
+    """Only a fixed public review file in this newly generated root fixture."""
+    assert mode in ['plan-change', 'signer-change']
+    base = Path(runtime_root).parent
+    assert base.name.startswith('anv-native-podman-work-')
+    directory = os.open(base, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    parent = directory
+    target = 'owner-plan.json'
+    try:
+        info = os.fstat(directory)
+        assert info.st_uid == 0 and stat.S_IMODE(info.st_mode) == 0o700
+        if mode == 'signer-change':
+            parent = os.open('owner', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory)
+            info = os.fstat(parent)
+            assert info.st_uid == 0 and stat.S_IMODE(info.st_mode) == 0o700
+            target = 'owner.pub'
+        fd = os.open(target, os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC, dir_fd=parent)
+        try:
+            before = os.fstat(fd)
+            assert stat.S_ISREG(before.st_mode) and before.st_uid == 0 and before.st_nlink == 1 and stat.S_IMODE(before.st_mode) == 0o600
+            assert 0 < before.st_size <= 65536 and (mode != 'signer-change' or before.st_size == 32)
+            original = os.read(fd, 65537)
+            assert len(original) == before.st_size
+            changed = bytes([original[0] ^ 1])+original[1:]
+            assert os.pwrite(fd, changed, 0) == len(changed)
+            os.fsync(fd)
+            after = os.fstat(fd)
+            assert (before.st_dev, before.st_ino, before.st_uid, before.st_nlink, before.st_mode, before.st_size) == (after.st_dev, after.st_ino, after.st_uid, after.st_nlink, after.st_mode, after.st_size)
+            assert os.pread(fd, 65537, 0) == changed and changed != original
+            return {'mode': mode, 'identity': f'unix:{before.st_dev}:{before.st_ino}',
+                    'before_sha256': hashlib.sha256(original).hexdigest(),
+                    'after_sha256': hashlib.sha256(changed).hexdigest(), 'synced': True}
+        finally:
+            os.close(fd)
+    finally:
+        if parent != directory:
+            os.close(parent)
+        os.close(directory)
+
+
 def run_case(binary, shard, mode, deadline):
     environment = {'PATH': '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'}
     for name in ['ANV_PODMAN_SERVICE_PROFILE', 'ANV_PODMAN_WORK_IMAGE', 'ANV_PODMAN_WORK_CLI', 'ANV_PODMAN_WORK_SHARD']:
@@ -90,7 +150,7 @@ def run_case(binary, shard, mode, deadline):
     set_size(24, 80)
     os.set_blocking(master, False) # test-owned master OFD; never borrowed owner IO
     terminal, diagnostics = bytearray(), bytearray()
-    report = {'classification': 'ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY',
+    report = {'classification': work_classification(shard),
               'qualification_pass': False, 'public_work_admitted': False,
               'active_cancellation_cleanup_qualified': False, 'full_product_completion': False,
               'shard': shard, 'uid': os.geteuid(), 'interactions': [],
@@ -105,7 +165,7 @@ def run_case(binary, shard, mode, deadline):
     started = time.monotonic()
     next_journal = 0.0
     observation = journal_observation(None)
-    expected_names = [('true' if shard == 'pty-signed' else 'false')+'-'+mode]
+    expected_names = [('true' if shard.startswith('pty-signed') else 'false')+'-'+mode]
 
     def setup():
         os.setsid()
@@ -183,6 +243,9 @@ def run_case(binary, shard, mode, deadline):
                 os.write(master, b'\x03')
                 current['stage'], current['stage_deadline'] = 'interrupt', now+10
             elif stage == 'interrupt' and b'ANV_REVIEWED_GUEST_INTERRUPT' in observed:
+                if mode in ['plan-change', 'signer-change']:
+                    assert runtime_root is not None
+                    current['authority_mutation'] = change_synthetic_authority(runtime_root, mode)
                 os.write(master, b'finish\n')
                 current['stage'], current['stage_deadline'] = 'finish', None
             if stage != current['stage']:
@@ -214,6 +277,15 @@ def run_case(binary, shard, mode, deadline):
         assert rows[0]['expected_case_count'] == 1 and len(rows[0]['cases']) == 1
         assert rows[0]['cases'][0]['case'] == expected_names[0]
         report['work_observation'] = rows[0]
+        if shard.endswith('-authority'):
+            assert_no_owner_result(terminal)
+            assert report['interactions'][0]['authority_mutation']['synced'] is True
+            report['owner_result_text_withheld'] = True
+        else:
+            code = 7 if mode == 'stream-failure' else 0
+            footer = f'PTY session completed; reviewed patch exported (verified agent exit status {code}; text-100644 convention; original modes unverified)'.encode()
+            assert complete_lines(terminal).count(footer)==1, 'one exact actual CLI verified-status footer'
+            report['owner_verified_status_footer_observed'] = True
         lines = complete_lines(terminal)
         for marker in [b'ANV_REVIEWED_TTY_SUBPROCESS', b'ANV_REVIEWED_DONE']:
             assert marker in lines, 'actual guest subprocess/edit/test completion'
@@ -287,16 +359,16 @@ def main():
     assert os.geteuid() == 0, 'dedicated native root fixture required'
     assert len(sys.argv) == 2 and os.path.isabs(sys.argv[1])
     shard = os.environ.get('ANV_PODMAN_WORK_SHARD')
-    assert shard in ['pty-legacy', 'pty-signed']
+    modes = authority_modes(shard)
     deadline = time.monotonic()+900 # aggregate Go fixture budget is preserved
     cases = []
-    for mode in ['full', 'stream-failure']:
+    for mode in modes:
         case = run_case(sys.argv[1], shard, mode, deadline)
         cases.append(case)
         if case['qualification_pass'] is not True:
             break
-    report = {'classification': 'ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY',
-              'qualification_pass': len(cases)==2 and all(c['qualification_pass'] is True for c in cases),
+    report = {'classification': work_classification(shard),
+              'qualification_pass': len(cases)==len(modes) and all(c['qualification_pass'] is True for c in cases),
               'public_work_admitted': False, 'active_cancellation_cleanup_qualified': False,
               'full_product_completion': False, 'shard': shard, 'uid': os.geteuid(),
               'driver_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -319,7 +391,7 @@ def main():
     if report['qualification_pass']:
         work = dict(cases[0]['work_observation'])
         work['cases'] = [row for case in cases for row in case['work_observation']['cases']]
-        work['expected_case_count'] = 2
+        work['expected_case_count'] = len(modes)
         report['work_observation'] = work
     print(json.dumps(report, separators=(',', ':')))
     return 0 if report['qualification_pass'] else 1
