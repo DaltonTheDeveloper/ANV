@@ -1,12 +1,25 @@
 # ANV active handoff
 
+## Current143: actual PTY failures; fixture correction
+
+All four142 native PTY jobs failed: three reached a guest TTY/24×80 then timed
+out awaiting40×100; ARM64 signed failed the old prelude with unknown DELETE
+transport result. Cause is not established. Original failed ZIPs/digests are
+preserved. The correction synchronizes guest-size timing to diagnostic journal
+hints and preserves failure prefixes/owner cancellation, with all provider and
+whole-test bounds unchanged. No qualification or gate promotion.
+At2c633c0 all six finite/recovery shards pass (16project positives+both recovery),
+while AMD64 publication exec failed the old forward prelude; cause unknown.
+Read [143 findings, correction, reproduction and remaining work](harness/evidence/143-native-pty-failure-and-fixture.md).
+
+
 Branch `feat/anv-v0.1-verification`, draft [PR2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 Goal ACTIVE; full release BLOCKED, all80 aggregate product gates pending.
 No merge, publication, external posts or force push. Pull before edits.
 Read AGENTS.md, RELEASE_GATE.json and harness/COMPLETION_CONTRACT.json.
 The full Windows/macOS/Linux AMD64+ARM64 and WSL2 contract cannot be narrowed.
 
-## Private interactive implementation142: native results pending
+## Historical142 implementation checkpoint before native results
 
 The normal Tty source/edit/test/reviewed-patch/teardown path is integrated privately.
 Owned nonblocking IO, initial+bounded resize, joined cancellation, terminal proof
@@ -63,17 +76,23 @@ platform/backend/online gates. Earlier failures remain in their original evidenc
 
 ## Immediate implementation work
 
-1. Exercise the diagnostic source in native CI; preserve every failed shard and
-   missing positive. Six-shard admission requires every shard, not a union of
-   successes from incompatible/failed runs. No unknown mutation retry.
-2. Resume the whole interactive Podman owner workflow: real Tty raw IO, exact
-   exec/CID terminal proof, bounded journaled resize, joined IO, terminal restore,
-   frozen candidates, normal product teardown and qualified cancellation.
-   The integrated142 source supersedes the old139 stashes; do not reapply them. Existing local terminal/protocol compilation controls are not native
-   Podman evidence. Root implements; existing agents do read-only independent review.
-3. Finish required native/VM/WSL2 equivalence, portable trusted-app injection,
-   dependencies/network policy, separately limited real agents, packages and full
-   final review. Runner/account choices are deferred until needed; do not reask now.
+1. Run the143 correction through all four actual native PTY shards, two cases
+   per shard, and retain exact failures/stage times/diagnostic prefixes. An ACK
+   hint only starts observation; actual guest size, terminal/patch/cleanup proof
+   remain mandatory. All six finite/recovery shards passed at2c633c0; new source
+   still requires affected checks and final source-matched artifact refresh.
+2. Resolve the separate publication AMD64 forward-prelude refusal and any
+   repeated unknown DELETE without retry, admin substitution or raised bounds.
+   The actual retained publication CPU profile shows95.83% inclusive tool
+   fingerprint validation /81.75% flat SHA256; see143profiletop. This is a measured
+   optimization target, not failure causality or permission to cache/weaken checks.
+3. Finish qualified active-cancellation handling and public Podman owner dispatch
+   after real normal PTY acceptance/review. Integrated142 actor is already in
+   source; do not reapply139 stashes. Root implements; existing backend/security
+   agents perform read-only independent review.
+4. Finish mandatory native/VM/WSL2 equivalence, portable trusted-app injection,
+   dependencies/network policies, separately limited real agents, packages,
+   reproducibility and final review. Runner/account choices remain deferred.
 
 Read the139 early backend/security reviews before stop/kill/wait or terminal work.
 Stop ACK is not literal daemon-handler join; KILL204/wait200/forced exec removal

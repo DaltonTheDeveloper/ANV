@@ -1,0 +1,101 @@
+{
+  "source_commit": "2c633c06752fd3d1ce045cde98321c38273c6a39",
+  "run": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/47026793066",
+  "qualification_pass": false,
+  "all_four_jobs_failed": true,
+  "cause_not_established": true,
+  "artifacts": [
+    {
+      "id": 15682480359,
+      "name": "podman-pty-arm64-pty-signed",
+      "digest": "sha256:56bb600b10a358331dc483d790d40ee353d28e900c7269197c5211dadf30de7f",
+      "size": 46255,
+      "archive": "harness/evidence/143-failed-podman-pty-arm64-pty-signed.zip",
+      "members": [
+        {
+          "name": "discovery.json",
+          "size": 226472
+        },
+        {
+          "name": "server.log",
+          "size": 136
+        }
+      ]
+    },
+    {
+      "id": 15682341024,
+      "name": "podman-pty-amd64-pty-legacy",
+      "digest": "sha256:fa4b818a5dfc300117101853d20cdd5f691c06c2589dbb87fb0ec84fb5f11e96",
+      "size": 164471,
+      "archive": "harness/evidence/143-failed-podman-pty-amd64-pty-legacy.zip",
+      "members": [
+        {
+          "name": "discovery.json",
+          "size": 467847
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "size": 87660
+        },
+        {
+          "name": "server.log",
+          "size": 136
+        },
+        {
+          "name": "work-normal.log",
+          "size": 5325
+        }
+      ]
+    },
+    {
+      "id": 15681418215,
+      "name": "podman-pty-arm64-pty-legacy",
+      "digest": "sha256:80a830a4e5842360c8cec64f49223f292e6ca376387433ada48ec45d4d55b626",
+      "size": 160598,
+      "archive": "harness/evidence/143-failed-podman-pty-arm64-pty-legacy.zip",
+      "members": [
+        {
+          "name": "discovery.json",
+          "size": 467508
+        },
+        {
+          "name": "server.log",
+          "size": 136
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "size": 82163
+        },
+        {
+          "name": "work-normal.log",
+          "size": 5325
+        }
+      ]
+    },
+    {
+      "id": 15681298444,
+      "name": "podman-pty-amd64-pty-signed",
+      "digest": "sha256:1ddcbbd8753b696726d4f236a3c2f08ae3515cc45a6d0326163d97c6ec8704ef",
+      "size": 164436,
+      "archive": "harness/evidence/143-failed-podman-pty-amd64-pty-signed.zip",
+      "members": [
+        {
+          "name": "discovery.json",
+          "size": 467837
+        },
+        {
+          "name": "server.log",
+          "size": 136
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "size": 87700
+        },
+        {
+          "name": "work-normal.log",
+          "size": 5317
+        }
+      ]
+    }
+  ]
+}

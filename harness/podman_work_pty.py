@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import re
 import selectors
+import stat
 import struct
 import subprocess
 import sys
@@ -24,6 +25,57 @@ if not __debug__:
 
 def complete_lines(content):
     return bytes(content).replace(b'\r\n', b'\n').split(b'\n')[:-1]
+
+
+def journal_observation(root):
+    """Read-only pacing/diagnostics, NOT journal admission, ACK or resume proof.
+
+    A complete-looking file can precede its writer's successful sync/return.
+    Final acceptance still requires the Go owner's full original receipt proof.
+    Never acquire its lease or read source, keys, vault or container paths.
+    """
+    result = {'diagnostic_only_never_cleanup_or_resume': True, 'records': [], 'resize_ack_hints': 0}
+    if root is None:
+        return result
+    directory = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        info = os.fstat(directory)
+        assert info.st_uid == 0 and stat.S_IMODE(info.st_mode) == 0o700
+        names = os.listdir(directory)
+        assert len(names) <= 132, 'single private fixture transaction bound'
+        records = sorted(name for name in names if re.fullmatch(r'[0-9a-f]{32}\.podman-v2\.[0-9]{3}\.json', name))
+        assert len(records) <= 128
+        previous_file, previous_sha, prefix = '', '', None
+        for index, name in enumerate(records):
+            if prefix is None:
+                prefix = name[:43] # transaction + .podman-v2.
+            assert name == prefix+f'{index:03d}.json', 'single contiguous diagnostic prefix'
+            handle = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK, dir_fd=directory)
+            try:
+                before = os.fstat(handle)
+                assert stat.S_ISREG(before.st_mode) and before.st_uid == 0 and stat.S_IMODE(before.st_mode) == 0o600 and before.st_nlink == 1
+                assert before.st_size <= 20480
+                raw = os.read(handle, 20481)
+                after = os.fstat(handle)
+                if (before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (after.st_size, after.st_mtime_ns, after.st_ctime_ns):
+                    break # in-progress publication is not yet a pacing hint
+            finally:
+                os.close(handle)
+            try:
+                row = json.loads(raw)
+            except (ValueError, UnicodeError):
+                break
+            identity = f'unix:{before.st_dev}:{before.st_ino}'
+            if row.get('domain') != 'ANV-PODMAN-WORKSPACE-JOURNAL-2' or row.get('sequence') != index or row.get('file_identity') != identity or row.get('previous_file_identity') != previous_file or row.get('previous_sha256') != previous_sha:
+                break
+            digest = hashlib.sha256(raw).hexdigest()
+            result['records'].append({'name': name, 'sha256': digest, 'raw_base64': base64.b64encode(raw).decode(), 'kind': row.get('kind')})
+            result['resize_ack_hints'] += row.get('kind') == 'exec-resize-ack'
+            previous_file, previous_sha = identity, digest
+        result['poison_present'] = any(name.endswith('.podman-v2.poison') for name in names)
+    finally:
+        os.close(directory)
+    return result
 
 
 def run_case(binary, shard, mode, deadline):
@@ -49,6 +101,10 @@ def run_case(binary, shard, mode, deadline):
     current = None
     diagnostic_offset = 0
     final_restored = None
+    runtime_root = None
+    started = time.monotonic()
+    next_journal = 0.0
+    observation = journal_observation(None)
     expected_names = [('true' if shard == 'pty-signed' else 'false')+'-'+mode]
 
     def setup():
@@ -56,7 +112,7 @@ def run_case(binary, shard, mode, deadline):
         fcntl.ioctl(0, termios.TIOCSCTTY, 0)
 
     def pump(timeout):
-        nonlocal current, diagnostic_offset
+        nonlocal current, diagnostic_offset, runtime_root
         events = selector.select(timeout)
         for key, _ in events:
             try:
@@ -80,7 +136,11 @@ def run_case(binary, shard, mode, deadline):
                 name = line.split('=', 1)[1]
                 assert current is None and name == expected_names[len(report['interactions'])]
                 current = {'case': name, 'offset': 0, 'stage': 'ready', 'queries': 0,
-                           'next_query': 0.0, 'stage_deadline': None, 'restored_before_fixture_cleanup': False}
+                           'next_query': 0.0, 'stage_deadline': None, 'stage_times_seconds': {}, 'restored_before_fixture_cleanup': False}
+            elif line.startswith('ANV_PODMAN_PTY_RUNTIME='):
+                assert current is not None and runtime_root is None
+                runtime_root = line.split('=', 1)[1]
+                assert os.path.isabs(runtime_root) and Path(runtime_root).name == 'state'
             elif line.startswith('ANV_PODMAN_PTY_CASE_END='):
                 assert current and line.split('=', 1)[1] == current['case'] and current['stage'] == 'finish'
                 restored = final_restored if slave is None else termios.tcgetattr(slave) == original
@@ -102,13 +162,22 @@ def run_case(binary, shard, mode, deadline):
                 continue
             observed = complete_lines(terminal)
             now = time.monotonic()
+            # The successful Go fixture removes its state after CASE_END.
+            # Never let a late diagnostic open race normal owner completion.
+            if current['stage'] in ['initial-control', 'changed-control'] and now >= next_journal and runtime_root is not None:
+                observation = journal_observation(runtime_root)
+                next_journal = now+.25
             stage = current['stage']
             if stage == 'ready' and b'ANV_REVIEWED_READY' in observed:
                 assert termios.tcgetattr(slave) != original, 'real raw owner terminal positive'
                 assert b'ANV_REVIEWED_TTY_STDERR' in observed and b'ANV_REVIEWED_TTY_STDERR' not in diagnostics
+                current['stage'] = 'initial-control'
+            elif stage == 'initial-control' and observation['resize_ack_hints'] >= 1:
                 current['stage'], current['stage_deadline'] = 'initial-size', now+10
             elif stage == 'initial-size' and b'ANV_REVIEWED_SIZE=24,80' in observed:
                 set_size(40, 100)
+                current['stage'], current['stage_deadline'] = 'changed-control', None
+            elif stage == 'changed-control' and observation['resize_ack_hints'] >= 2:
                 current['stage'], current['stage_deadline'] = 'changed-size', now+10
             elif stage == 'changed-size' and b'ANV_REVIEWED_SIZE=40,100' in observed:
                 os.write(master, b'\x03')
@@ -116,6 +185,8 @@ def run_case(binary, shard, mode, deadline):
             elif stage == 'interrupt' and b'ANV_REVIEWED_GUEST_INTERRUPT' in observed:
                 os.write(master, b'finish\n')
                 current['stage'], current['stage_deadline'] = 'finish', None
+            if stage != current['stage']:
+                current['stage_times_seconds'][current['stage']] = round(now-started, 3)
             if current['stage'] in ['initial-size', 'changed-size'] and now >= current['next_query']:
                 current['queries'] += 1
                 assert current['queries'] <= 82, 'bounded paced geometry queries'
@@ -155,11 +226,47 @@ def run_case(binary, shard, mode, deadline):
     except Exception as error:
         report['error_type'] = type(error).__name__
         report['error_stage'] = current['stage'] if current else 'owner/report'
-        report['original_termios_restored_before_fixture_cleanup'] = final_restored if slave is None else termios.tcgetattr(slave) == original
+        if current is not None:
+            report['failed_interaction'] = dict(current)
+        report['elapsed_seconds_before_cancel'] = round(time.monotonic()-started, 3)
+        try:
+            report['failure_journal_before_cancel'] = journal_observation(runtime_root)
+        except Exception as snapshot_error:
+            report['failure_journal_error_type'] = type(snapshot_error).__name__
+        if process is not None and process.poll() is None:
+            process.terminate() # fixture SIGTERM -> Go context; never provider/admin cleanup
+            cancel_deadline = time.monotonic()+10
+            while process.poll() is None and time.monotonic() < cancel_deadline:
+                try:
+                    pump(.05)
+                except Exception:
+                    break
+            report['owner_joined_after_fixture_cancel'] = process.poll() is not None
+        report['termios_restored_after_cancel_wait_before_forced_kill'] = final_restored if slave is None else termios.tcgetattr(slave) == original
     finally:
         if process is not None and process.poll() is None:
+            report['fixture_forced_kill'] = True
             process.kill() # fixture process only; never provider/admin cleanup
             process.wait()
+        if 'error_type' in report:
+            try:
+                report['failure_journal_after_owner_exit'] = journal_observation(runtime_root)
+            except Exception as snapshot_error:
+                report['failure_journal_after_error_type'] = type(snapshot_error).__name__
+        # Even a failed test retains its protected owner diagnostic output.
+        if process is not None and process.stderr is not None and slave is not None:
+            # Sample after owner exit/forced kill; never infer successful restore
+            # from a pre-exit sample or from this fixture's following repair.
+            report['original_termios_restored_before_fixture_cleanup'] = termios.tcgetattr(slave) == original
+            termios.tcsetattr(slave, termios.TCSANOW, original)
+            os.close(slave)
+            slave = None
+            drain_deadline = time.monotonic()+2
+            try:
+                while selector.get_map() and time.monotonic() < drain_deadline:
+                    pump(.05)
+            except Exception as drain_error:
+                report['failure_drain_error_type'] = type(drain_error).__name__
         if process is not None and process.stderr is not None:
             process.stderr.close()
         # Record restoration BEFORE this fixture-only repair. No failed owner

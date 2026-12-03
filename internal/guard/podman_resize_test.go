@@ -5,10 +5,46 @@ import (
 	"context"
 	"errors"
 	"io"
+	"net"
 	"net/http"
+	"net/url"
 	"strings"
 	"testing"
 )
+
+func TestPodmanHTTPTransportClosedDiagnostics(t *testing.T) {
+	for _, tc := range []struct {
+		err  error
+		want string
+	}{
+		{context.DeadlineExceeded, "timeout"},
+		{io.EOF, "EOF"},
+		{io.ErrUnexpectedEOF, "unexpected EOF"},
+		{Err, "guard refusal"},
+		{&net.OpError{Op: "dial", Err: errors.New("private provider text")}, "dial"},
+		{&net.OpError{Op: "read", Err: errors.New("private provider text")}, "read"},
+		{&net.OpError{Op: "write", Err: errors.New("private provider text")}, "write"},
+		{&net.OpError{Op: "private provider text", Err: errors.New("private provider text")}, ""},
+		{errors.New("private provider text"), ""},
+	} {
+		err := &url.Error{Op: "Post", URL: "http://private.invalid", Err: tc.err}
+		want := strings.TrimSpace("HTTP exchange transport " + tc.want)
+		if got := podmanHTTPTransportStage(context.Background(), err); got != want {
+			t.Fatalf("closed diagnostic: got %q want %q", got, want)
+		}
+		ctx, cancel := context.WithCancel(context.Background())
+		cancel()
+		if podmanHTTPTransportStage(ctx, err) != "HTTP exchange context expired" {
+			t.Fatal("context cancellation diagnostic lost precedence")
+		}
+		for _, base := range []error{Err, errPodmanMutationUnknown} {
+			failure := podmanOperationFailure(base, podmanHTTPTransportStage(context.Background(), err))
+			if !errors.Is(failure, base) || strings.Contains(failure.Error(), "private") {
+				t.Fatal("diagnostic changed refusal class or exposed provider text")
+			}
+		}
+	}
+}
 
 func TestPodmanResizeClosedWireAndRefusals(t *testing.T) {
 	id := strings.Repeat("c", 64)

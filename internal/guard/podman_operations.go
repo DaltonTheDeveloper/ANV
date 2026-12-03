@@ -26,6 +26,35 @@ func podmanOperationFailure(base error, stage string) error {
 	return fmt.Errorf("%w: %s", base, stage)
 }
 
+// Closed labels only: no endpoint, provider text, response or wrapped raw error.
+// Classification never settles an unknown mutation or permits a retry.
+func podmanHTTPTransportStage(ctx context.Context, err error) string {
+	if ctx.Err() != nil {
+		return "HTTP exchange context expired"
+	}
+	var network net.Error
+	if errors.As(err, &network) && network.Timeout() {
+		return "HTTP exchange transport timeout"
+	}
+	if errors.Is(err, io.ErrUnexpectedEOF) {
+		return "HTTP exchange transport unexpected EOF"
+	}
+	if errors.Is(err, io.EOF) {
+		return "HTTP exchange transport EOF"
+	}
+	if errors.Is(err, Err) {
+		return "HTTP exchange transport guard refusal"
+	}
+	var operation *net.OpError
+	if errors.As(err, &operation) {
+		switch operation.Op {
+		case "dial", "read", "write":
+			return "HTTP exchange transport " + operation.Op
+		}
+	}
+	return "HTTP exchange transport"
+}
+
 type podmanOp uint8
 
 const (
@@ -174,11 +203,7 @@ func podmanExchange(ctx context.Context, op podmanOp, target string, body []byte
 	}
 	response, e := client.Do(req)
 	if e != nil {
-		stage := "HTTP exchange transport"
-		if child.Err() != nil {
-			stage = "HTTP exchange context expired"
-		}
-		return 0, nil, podmanOperationFailure(failure, stage)
+		return 0, nil, podmanOperationFailure(failure, podmanHTTPTransportStage(child, e))
 	}
 	defer response.Body.Close()
 	b, e := io.ReadAll(io.LimitReader(response.Body, 65537))

@@ -1,5 +1,18 @@
 # Full product completion is BLOCKED
 
+## Current143: actual PTY failures; fixture correction
+
+All four142 native PTY jobs failed: three reached a guest TTY/24×80 then timed
+out awaiting40×100; ARM64 signed failed the old prelude with unknown DELETE
+transport result. Cause is not established. Original failed ZIPs/digests are
+preserved. The correction synchronizes guest-size timing to diagnostic journal
+hints and preserves failure prefixes/owner cancellation, with all provider and
+whole-test bounds unchanged. No qualification or gate promotion.
+At2c633c0 all six finite/recovery shards pass (16project positives+both recovery),
+while AMD64 publication exec failed the old forward prelude; cause unknown.
+Read [143 findings, correction, reproduction and remaining work](../../harness/evidence/143-native-pty-failure-and-fixture.md).
+
+
 The owner expanded the mandatory goal beyond the completed Linux/offline milestone.
 RELEASE_GATE.json is now BLOCKED for the full Windows/macOS/Linux amd64+arm64 and
 WSL2, Docker/Podman, real online Codex/Claude and generic-agent product contract.
@@ -7,7 +20,7 @@ Read harness/COMPLETION_CONTRACT.json and docs/COMPLETION.md. Earlier subset
 readiness below is historical; it does not complete or narrow the new goal.
 No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
-## Latest142 private interactive checkpoint
+## Historical142 implementation checkpoint before native results
 
 Private Tty IO/resize/terminal/normal teardown is now integrated; actual four-job
 native acceptance is pending. Static actor/fixture findings are fixed, full local

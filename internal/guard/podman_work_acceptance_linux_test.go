@@ -13,11 +13,13 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"os/signal"
 	"path/filepath"
 	"reflect"
 	"regexp"
 	"sort"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 
@@ -58,7 +60,13 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	expectedCases := len(projectedCases) * len(modes)
 	t.Setenv("API_KEY", "synthetic-host-only")
 	t.Setenv("ANV_SYNTHETIC_LEAK", "synthetic-host-only")
-	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	parent := context.Background()
+	if pty {
+		var stop context.CancelFunc
+		parent, stop = signal.NotifyContext(parent, os.Interrupt, syscall.SIGTERM)
+		defer stop() // fixture failure requests joined cancellation, never cleanup proof
+	}
+	ctx, cancel := context.WithTimeout(parent, 15*time.Minute)
 	defer cancel()
 	env := []string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_GLOBAL=/dev/null", "API_KEY=synthetic-host-only", "ANV_SYNTHETIC_LEAK=synthetic-host-only"}
 	command := func(t *testing.T, argv []string, input []byte) []byte {
@@ -192,6 +200,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				if pty {
 					probeMode = "pty-" + mode
 					fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CASE_BEGIN="+name)
+					fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_RUNTIME="+state)
 					result, e = workPodmanTTY(ctx, profile, state, image, baseline.Files(), candidates, []string{"/work-probe", "reviewed-change", probeMode, filepath.Join(source, "config.env"), filepath.Join(owner, "vault.bin"), key}, os.Stdin, os.Stdout)
 				} else {
 					result, e = workPodmanBatch(ctx, profile, state, image, baseline.Files(), candidates, []string{"/work-probe", "reviewed-change", probeMode, filepath.Join(source, "config.env"), filepath.Join(owner, "vault.bin"), key}, nil)

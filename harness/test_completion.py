@@ -105,6 +105,48 @@ class CompletionIntegrity(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertIn(message, result.stderr)
 
+    def test_pty_journal_hints_cannot_admit_incomplete_or_foreign_files(self):
+        # Synthetic read-only pacing controls, never a native root/provider proof.
+        import hashlib
+        import os
+        from types import SimpleNamespace
+        import podman_work_pty as driver
+        real_stat = os.fstat
+        def synthetic_root_owner(fd):
+            info = real_stat(fd)
+            values = {key: getattr(info, key) for key in ['st_mode', 'st_nlink', 'st_size', 'st_mtime_ns', 'st_ctime_ns', 'st_dev', 'st_ino']}
+            return SimpleNamespace(**values, st_uid=0)
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            prefix = 'a'*32+'.podman-v2.'
+            previous_file = previous_sha = ''
+            for number, kind in enumerate(['intent', 'exec-resize-ack']):
+                path = root / (prefix+f'{number:03d}.json')
+                path.touch(mode=0o600)
+                info = path.stat()
+                identity = f'unix:{info.st_dev}:{info.st_ino}'
+                raw = json.dumps(dict(domain='ANV-PODMAN-WORKSPACE-JOURNAL-2', sequence=number,
+                                      file_identity=identity, previous_file_identity=previous_file,
+                                      previous_sha256=previous_sha, kind=kind)).encode()
+                path.write_bytes(raw)
+                previous_file, previous_sha = identity, hashlib.sha256(raw).hexdigest()
+            with patch.object(driver.os, 'fstat', side_effect=synthetic_root_owner):
+                observed = driver.journal_observation(str(root))
+                self.assertTrue(observed['diagnostic_only_never_cleanup_or_resume'])
+                self.assertEqual(observed['resize_ack_hints'], 1)
+                self.assertNotIn('qualification_pass', observed)
+                second = root / (prefix+'001.json')
+                second.write_bytes(b'{')
+                self.assertEqual(driver.journal_observation(str(root))['resize_ack_hints'], 0)
+                second.unlink()
+                second.symlink_to(root / (prefix+'000.json'))
+                with self.assertRaises(OSError):
+                    driver.journal_observation(str(root))
+                second.unlink()
+                root.chmod(0o750)
+                with self.assertRaises(AssertionError):
+                    driver.journal_observation(str(root))
+
 
 if __name__ == '__main__':
     unittest.main()

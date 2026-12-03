@@ -1,0 +1,42 @@
+Full Go1.27.4 race
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	(cached)
+?   	github.com/DaltonTheDeveloper/ANV/harness/backendprobe	[no test files]
+?   	github.com/DaltonTheDeveloper/ANV/harness/probe	[no test files]
+ok  	github.com/DaltonTheDeveloper/ANV/internal/approval	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/dotenv	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	57.314s
+ok  	github.com/DaltonTheDeveloper/ANV/internal/securefs	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/stage	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/vault	(cached)
+
+
+Go vet exit0
+
+
+All Python controls
+.............................ANV acceptance evidence unpublishable: failure report storage did not complete; workflow failed
+...
+----------------------------------------------------------------------
+Ran 32 tests in 4.093s
+
+OK
+
+
+Final targeted controls after fixture review fixes
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 1.030s
+
+OK
+
+Privileged Podman/native fixture skipped locally: no root provider prerequisite. These are not installed-provider acceptance.
+
+Post-review all Python controls (final source)
+.............................ANV acceptance evidence unpublishable: failure report storage did not complete; workflow failed
+...
+----------------------------------------------------------------------
+Ran 32 tests in 3.919s
+
+OK
+
+Full required completion remains refused (80/80 pending), as required; no gate promoted.
