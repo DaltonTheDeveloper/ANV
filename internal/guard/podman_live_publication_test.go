@@ -153,6 +153,7 @@ func TestPodmanLivePublicationOriginalAssociation(t *testing.T) {
 		"recovered":                func(g *journaledPodman) { g.j.recovered = true },
 		"poisoned":                 func(g *journaledPodman) { g.j.poisoned = true },
 		"blocked":                  func(g *journaledPodman) { g.j.blocked = true },
+		"work-sealed":              func(g *journaledPodman) { g.j.state.sealed = true },
 		"closed-writer":            func(g *journaledPodman) { g.j.close() },
 		"wrong-binding":            func(g *journaledPodman) { g.binding.Boot = strings.Repeat("f", 64) },
 		"wrong-transaction":        func(g *journaledPodman) { g.w.transaction = strings.Repeat("f", 32) },
@@ -222,7 +223,8 @@ func TestPodmanLivePublicationClosedKindsAndFreshBinding(t *testing.T) {
 
 func TestPodmanLivePublicationFullBoundaryPreservation(t *testing.T) {
 	// Pinned46cf function text and ordered full/native/action calls. Only the
-	// local publication method name is normalized. This is a structural guard,
+	// local publication method name and the new single additional sealed-state
+	// refusal are normalized. This is a structural guard,
 	// not a substitute for actual phase/custody/fault and request-order tests.
 	raw, e := os.ReadFile("podman_provider.go")
 	if e != nil {
@@ -245,6 +247,13 @@ func TestPodmanLivePublicationFullBoundaryPreservation(t *testing.T) {
 		}
 		if digest, ok := expected[fn.Name.Name]; ok {
 			body := raw[fs.Position(fn.Pos()).Offset:fs.Position(fn.End()).Offset]
+			if fn.Name.Name == "current" {
+				additionalRefusal := []byte(" || g.j.state.sealed")
+				if bytes.Count(body, additionalRefusal) != 1 {
+					t.Fatal("exact added sealed-state refusal missing or duplicated")
+				}
+				body = bytes.Replace(body, additionalRefusal, nil, 1)
+			}
 			if fmt.Sprintf("%x", sha256.Sum256(body)) != digest {
 				t.Fatal("full validation body changed", fn.Name.Name)
 			}

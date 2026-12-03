@@ -144,6 +144,10 @@ type v2JournalState struct {
 	retirement                                   *retirementLocator
 	closing, containerAbsent, volumeAbsent, done bool
 	provider                                     bool
+	// Work extensions have a distinct early purpose marker. Historical forward
+	// provider prefixes cannot acquire cleanup or interactive control authority.
+	work, sealed, resizePending bool
+	resizes                     int
 }
 
 // The model records ordering, not actual daemon facts. Only a future reviewed
@@ -164,13 +168,19 @@ func applyV2Record(s v2JournalState, r v2Record, b v2Binding) (v2JournalState, e
 	if r.Kind != "start-ack-native" && r.Retirement != nil {
 		return s, Err
 	}
-	if r.Kind != "exec-create-ack" && r.Execution != "" {
+	if r.Kind != "exec-create-ack" && r.Kind != "exec-resize-begin" && r.Kind != "exec-resize-ack" && r.Execution != "" {
 		return s, Err
 	}
 	// Provider protocol metadata is not an action barrier. No deletion or
 	// completion event in this protocol is admitted before separate native
 	// late-action/quiescence qualification. Historical metadata stays unchanged.
-	if s.provider && v2RecoveryEvent(r.Kind) {
+	if s.provider && v2RecoveryEvent(r.Kind) && (!s.work || !s.sealed) {
+		return s, Err
+	}
+	if s.sealed && !v2RecoveryEvent(r.Kind) {
+		return s, Err
+	}
+	if s.work && !s.sealed && !v2WorkBudgetAllows(r.Sequence, r.Kind) {
 		return s, Err
 	}
 	switch r.Kind {
@@ -184,6 +194,11 @@ func applyV2Record(s v2JournalState, r v2Record, b v2Binding) (v2JournalState, e
 			return s, Err
 		}
 		s.provider = true
+	case "provider-work-begin":
+		if !s.provider || s.work || s.phase != "intent" || r.Sequence != 2 {
+			return s, Err
+		}
+		s.work = true
 	case "volume-start":
 		if s.phase != "intent" {
 			return s, Err
@@ -270,11 +285,22 @@ func applyV2Record(s v2JournalState, r v2Record, b v2Binding) (v2JournalState, e
 		}
 		s.pending = "exec-start"
 	case "exec-terminal-ack":
-		if !s.provider || s.phase != "running" || s.pending != "exec-start" || !regexpContainerID(s.execution) {
+		if !s.provider || s.phase != "running" || s.pending != "exec-start" || !regexpContainerID(s.execution) || s.resizePending {
 			return s, Err
 		}
 		s.pending = ""
 		s.execution = ""
+	case "exec-resize-begin":
+		if !s.work || !s.provider || s.phase != "running" || s.pending != "exec-start" || s.execution != r.Execution || !regexpContainerID(r.Execution) || s.resizePending || s.resizes >= podmanWorkResizeLimit {
+			return s, Err
+		}
+		s.resizePending = true
+		s.resizes++
+	case "exec-resize-ack":
+		if !s.work || !s.resizePending || s.phase != "running" || s.pending != "exec-start" || s.execution != r.Execution || !regexpContainerID(r.Execution) {
+			return s, Err
+		}
+		s.resizePending = false
 	case "pause-ack":
 		if s.phase != "running" || s.pending != "pause" {
 			return s, Err
@@ -292,15 +318,32 @@ func applyV2Record(s v2JournalState, r v2Record, b v2Binding) (v2JournalState, e
 		}
 		s.phase = "running"
 		s.pending = ""
+	case "work-seal":
+		// This is metadata for pre-write facts established by a healthy original
+		// owner. Only the integrated handover may publish it; replay alone never
+		// proves those live facts or restores Work descriptors.
+		if !s.work || !s.provider || s.phase != "paused" || s.pending != "" || s.execution != "" || s.resizePending || s.parent == nil || s.retirement == nil || s.closing {
+			return s, Err
+		}
+		s.sealed = true
 	case "container-remove-begin":
-		if s.closing || s.parent == nil || !regexpContainerID(s.cid) || (s.phase != "running" && s.phase != "paused") {
+		if s.closing || s.parent == nil || !regexpContainerID(s.cid) || (s.phase != "running" && s.phase != "paused") || s.work && (!s.sealed || s.pending != "" || s.execution != "" || s.resizePending) {
 			return s, Err
 		}
 		s.closing = true
 		s.phase = "closing"
 		s.pending = "container-remove"
+	case "container-remove-ack":
+		if !s.work || !s.sealed || !s.closing || s.pending != "container-remove" {
+			return s, Err
+		}
+		s.pending = "container-remove-acked"
 	case "container-absent":
-		if !s.closing || s.pending != "container-remove" {
+		want := "container-remove"
+		if s.work {
+			want = "container-remove-acked"
+		}
+		if !s.closing || s.pending != want {
 			return s, Err
 		}
 		s.containerAbsent = true
@@ -310,8 +353,17 @@ func applyV2Record(s v2JournalState, r v2Record, b v2Binding) (v2JournalState, e
 			return s, Err
 		}
 		s.pending = "volume-remove"
+	case "volume-remove-ack":
+		if !s.work || !s.sealed || !s.containerAbsent || s.pending != "volume-remove" {
+			return s, Err
+		}
+		s.pending = "volume-remove-acked"
 	case "volume-absent":
-		if !s.containerAbsent || s.pending != "volume-remove" {
+		want := "volume-remove"
+		if s.work {
+			want = "volume-remove-acked"
+		}
+		if !s.containerAbsent || s.pending != want {
 			return s, Err
 		}
 		s.volumeAbsent = true
@@ -350,5 +402,35 @@ func v2RetirementCopy(l *retirementLocator, binding v2Binding, cid string) (*ret
 }
 
 func v2RecoveryEvent(kind string) bool {
-	return kind == "container-remove-begin" || kind == "container-absent" || kind == "volume-remove-begin" || kind == "volume-absent" || kind == "done"
+	return kind == "container-remove-begin" || kind == "container-remove-ack" || kind == "container-absent" || kind == "volume-remove-begin" || kind == "volume-remove-ack" || kind == "volume-absent" || kind == "done"
+}
+
+// Additional closing authority must never consume the reserve of an active
+// Work transaction. This narrows only the explicit new purpose, not old bytes.
+func v2WorkBudgetAllows(sequence int, kind string) bool {
+	if sequence < 0 || sequence >= v2RecordCount {
+		return false
+	}
+	if kind == "work-seal" {
+		return sequence+podmanWorkCleanupRecords <= v2RecordCount
+	}
+	cost := 1
+	if strings.HasSuffix(kind, "-begin") {
+		cost = 2
+	}
+	if kind == "exec-create-begin" {
+		cost = 4
+	}
+	if kind == "exec-create-ack" {
+		cost = 3
+	}
+	if kind == "exec-resize-begin" {
+		cost = 3 // resize begin/ACK plus the still-pending exec terminal ACK
+	}
+	// Reserve a final pause pair until that pair itself is being written.
+	pause := 2
+	if kind == "pause-begin" || kind == "pause-ack" {
+		pause = 0
+	}
+	return sequence+cost+pause+podmanWorkCleanupRecords <= v2RecordCount
 }

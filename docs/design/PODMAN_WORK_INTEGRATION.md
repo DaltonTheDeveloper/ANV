@@ -1,8 +1,10 @@
 # Integrated Podman coding workflow plan
 
-Status: implementation plan after early integration review136; not implemented
-or public admission. No earlier component or passing diagnostic run completes
-this workflow. Full80-cell native/VM/WSL2/backend/online contract is unchanged.
+Status: phase138 implements the private finite normal flow and cleanup-only
+recovery; actual native acceptance is pending. Public admission, interactive
+IO/PTY and active-cancellation cleanup remain unfinished. The broader plan below
+remains mandatory. See [138](../../harness/evidence/138-implementation.md).
+The full80-cell native/VM/WSL2/backend/online contract is unchanged.
 
 ## One owner flow
 
@@ -102,6 +104,18 @@ Reopened locators remain identity claims that need fresh native validation and
 narrow cleanup authority, never restored live custody. Changed/unknown bindings
 refuse. Lost deletion/volume outcomes stay retained unless an independently
 reviewed completion witness can establish safe progress without mutation retry.
+
+All semantic seal facts must complete before its first byte is written. A valid
+surviving complete seal cannot prove the original append returned success:
+write/sync/close can report failure after leaving complete bytes. Another local
+commit file does not eliminate that ambiguity. On any publication error the
+original writer permanently stops provider actions/result publication and finishes
+poison attempts under its lease. Visible poison, malformed/partial/gapped tails,
+known pending operations and any prior DELETE-begin remain ineligible.
+A complete unmarked seal may only support fresh narrowly checked first-delete
+cleanup semantics whose facts preceded its bytes, never restore Work or attest
+the earlier return/ACK. Preserve the existing no-rollback durability assumption;
+a valid prefix cannot establish that later records were never rolled back.
 
 Cancellation during active or unknown exec cannot claim this terminal-only
 barrier. Before public qualification, choose and verify either a supported

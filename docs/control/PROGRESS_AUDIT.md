@@ -1,20 +1,20 @@
 # Progress and review brief
 
-Updated 2026-12-03, 01:31 UTC. Prepared for independent ChatGPT/Codex review.
+Updated 2026-12-03, 01:39 UTC. Prepared for independent ChatGPT/Codex review.
 
-## Current implementation checkpoint
+## Current Podman implementation checkpoint
 
-Private finite Podman source/edit/test/reviewed-patch collection, product teardown
-and unspent-seal cleanup-only recovery are now implemented in the working tree.
-They are uncommitted, under independent implementation review and not yet run
-on the actual native fixture. Local focused race/compile checks pass; privileged
-acceptance skips locally and is not backend proof. Public admission, interactive
-PTY and active-cancellation cleanup remain unfinished. Read [138 WIP](../../harness/evidence/138-work-in-progress.md).
+Phase138 implements a private finite source/edit/test/reviewed-patch collection
+flow with product-owned teardown and unspent-seal cleanup-only recovery. Local
+full race checks pass; review findings on retirement/ancestry revalidation and
+diagnostics are fixed. Actual native AMD64/ARM64 acceptance is pending in the new
+workflow. Read [138 implementation, findings and reproduction](../../harness/evidence/138-implementation.md).
 
-Next: fix review findings, push the integrated increment to the existing branch
-and run AMD64/ARM64 native acceptance. All80 full-product gates remain pending.
-Latest verified source and historical evidence below remain e04b1c8/137. No
-reliable full-product ETA is available; the remaining work is substantial.
+Public Podman admission, interactive PTY and active-cancellation cleanup remain
+unfinished. All80 aggregate full-product cells remain pending; release BLOCKED,
+goal ACTIVE. New source requires fresh affected native/artifact proof; e04b1c8/137
+below remains historical verified evidence. No reliable full-product ETA exists.
+No merge/publication. Keep this branch and draft PR2.
 
 ## Latest verified coding workflow milestone
 

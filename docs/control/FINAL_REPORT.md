@@ -7,13 +7,19 @@ Read harness/COMPLETION_CONTRACT.json and docs/COMPLETION.md. Earlier subset
 readiness below is historical; it does not complete or narrow the new goal.
 No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
-## Current work in progress
+## Current Podman implementation checkpoint
 
-Finite private Podman Work, product teardown and unspent-seal cleanup-only recovery
-are implemented in the uncommitted working tree. Local focused checks pass;
-independent implementation review and actual native CI remain pending. Public
-admission/PTY/active-cancellation cleanup are unfinished. Read [138 WIP](../../harness/evidence/138-work-in-progress.md).
-Full release stays BLOCKED/all80 pending. Last verified source stays e04b1c8.
+Phase138 implements a private finite source/edit/test/reviewed-patch collection
+flow with product-owned teardown and unspent-seal cleanup-only recovery. Local
+full race checks pass; review findings on retirement/ancestry revalidation and
+diagnostics are fixed. Actual native AMD64/ARM64 acceptance is pending in the new
+workflow. Read [138 implementation, findings and reproduction](../../harness/evidence/138-implementation.md).
+
+Public Podman admission, interactive PTY and active-cancellation cleanup remain
+unfinished. All80 aggregate full-product cells remain pending; release BLOCKED,
+goal ACTIVE. New source requires fresh affected native/artifact proof; e04b1c8/137
+below remains historical verified evidence. No reliable full-product ETA exists.
+No merge/publication. Keep this branch and draft PR2.
 
 ## Latest verified coding workflow milestone
 

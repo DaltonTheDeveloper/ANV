@@ -4,6 +4,7 @@ package guard
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -211,20 +212,29 @@ type linuxKernelLifetime struct {
 	pidfd        int
 	proc, cgroup *os.Root
 	closed       bool
+	closeError   error
 }
 
 func (l *linuxKernelLifetime) close() {
+	_ = l.closeChecked()
+}
+
+func (l *linuxKernelLifetime) closeChecked() error {
 	if l == nil || l.closed {
-		return
+		if l != nil {
+			return l.closeError
+		}
+		return nil
 	}
 	l.closed = true
 	if l.cgroup != nil {
-		l.cgroup.Close()
+		l.closeError = errors.Join(l.closeError, l.cgroup.Close())
 	}
 	if l.proc != nil {
-		l.proc.Close()
+		l.closeError = errors.Join(l.closeError, l.proc.Close())
 	}
-	unix.Close(l.pidfd)
+	l.closeError = errors.Join(l.closeError, unix.Close(l.pidfd))
+	return l.closeError
 }
 func (l *linuxKernelLifetime) current(identity kernelIdentity) error {
 	if l == nil || l.closed || !pidfdLive(l.pidfd) || l.proc == nil || l.cgroup == nil {

@@ -1,0 +1,346 @@
+//go:build linux
+
+package guard
+
+import (
+	"bytes"
+	"context"
+	"crypto/ed25519"
+	"crypto/rand"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"reflect"
+	"regexp"
+	"sort"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/DaltonTheDeveloper/ANV/internal/stage"
+)
+
+// Actual integrated finite normal-flow acceptance, never public admission,
+// interactive/PTY proof, a live model or complete cancellation qualification.
+func TestPodmanWorkNormalNative(t *testing.T) {
+	profile, image, cli := os.Getenv("ANV_PODMAN_SERVICE_PROFILE"), os.Getenv("ANV_PODMAN_WORK_IMAGE"), os.Getenv("ANV_PODMAN_WORK_CLI")
+	if image == "" {
+		t.Skip("dedicated actual controlled native Podman Work fixture required")
+	}
+	if !nativeChangesSupported() || profile == "" || !imageID.MatchString(image) || !filepath.IsAbs(cli) {
+		t.Fatal("incomplete actual native Work fixture")
+	}
+	t.Setenv("API_KEY", "synthetic-host-only")
+	t.Setenv("ANV_SYNTHETIC_LEAK", "synthetic-host-only")
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	env := []string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_GLOBAL=/dev/null", "API_KEY=synthetic-host-only", "ANV_SYNTHETIC_LEAK=synthetic-host-only"}
+	command := func(t *testing.T, argv []string, input []byte) []byte {
+		t.Helper()
+		c := exec.CommandContext(ctx, argv[0], argv[1:]...)
+		c.Env, c.Stdin = env, bytes.NewReader(input)
+		out, e := c.Output()
+		if e != nil || len(out) > 1<<20 {
+			t.Fatalf("synthetic owner command failed: %s (%T)", argv[0], e)
+		}
+		return out
+	}
+	resources := func(t *testing.T) map[string][]string {
+		t.Helper()
+		result := map[string][]string{}
+		for kind, args := range map[string][]string{
+			"containers": {"ps", "-aq", "--no-trunc", "--filter=label=org.anv.run"},
+			"volumes":    {"volume", "ls", "-q", "--filter=label=org.anv.run"},
+		} {
+			argv := append([]string{"/usr/bin/podman", "--remote", "--url=unix://" + filepath.Join(profile, "service.sock")}, args...)
+			result[kind] = strings.Fields(string(command(t, argv, nil)))
+			sort.Strings(result[kind])
+		}
+		return result
+	}
+	rows := []map[string]any{}
+	recovery := false
+	defer func() {
+		observation := map[string]any{"classification": "ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY", "uid": os.Geteuid(), "image": image, "cases": rows, "unspent_seal_cleanup_only_recovery": recovery, "qualification_pass": !t.Failed() && len(rows) == 8 && recovery, "public_work_admitted": false, "pty_qualified": false, "active_cancellation_cleanup_qualified": false, "full_product_completion": false}
+		raw, e := json.Marshal(observation)
+		if e != nil || len(raw) > 2<<20 {
+			t.Error("finite synthetic observation bound")
+			return
+		}
+		fmt.Println("ANV_PODMAN_WORK_NORMAL_OBSERVATION=" + string(raw))
+	}()
+	for _, projected := range []bool{false, true} {
+		for _, mode := range []string{"full", "stream-failure", "all-deleted", "noop"} {
+			name := fmt.Sprintf("%t-%s", projected, mode)
+			t.Run(name, func(t *testing.T) {
+				base, e := os.MkdirTemp("", "anv-native-podman-work-")
+				if e != nil {
+					t.Fatal(e)
+				}
+				defer func() {
+					if t.Failed() {
+						t.Log("failed synthetic owner/runtime directory retained:", base)
+					} else if e := os.RemoveAll(base); e != nil {
+						t.Error("successful synthetic fixture directory cleanup", e)
+					}
+				}()
+				source, keys, owner, snapshot, state := filepath.Join(base, "source"), filepath.Join(base, "keys"), filepath.Join(base, "owner"), filepath.Join(base, "snapshot"), filepath.Join(base, "state")
+				if os.Mkdir(source, 0700) != nil {
+					t.Fatal("synthetic source")
+				}
+				originals := map[string][]byte{
+					"go.mod":           []byte("module greeting\n\ngo 1.26\n"),
+					"greeting.go":      []byte("package greeting\n\nfunc Greeting() string { return \"before\" }\n"),
+					"greeting_test.go": []byte("package greeting\nimport \"testing\"\nfunc TestGreeting(t *testing.T){if Greeting()!=\"after\"{t.Fatal(\"needs edit\")}}\n"),
+					"obsolete.txt":     []byte("old\n"), "empty-old.txt": {},
+					"config.env": []byte("API_KEY=synthetic-project-value\n"),
+				}
+				for filename, data := range originals {
+					if os.WriteFile(filepath.Join(source, filename), data, 0600) != nil {
+						t.Fatal("source setup")
+					}
+				}
+				key := filepath.Join(keys, "unlock.key")
+				command(t, []string{cli, "vault-init", keys}, nil)
+				command(t, []string{cli, "keygen", key}, nil)
+				command(t, []string{cli, "--key-file", key, "migrate", source, "config.env", owner, filepath.Join(source, ".anv")}, nil)
+				originals[".anv"], _ = os.ReadFile(filepath.Join(source, ".anv"))
+				if len(originals[".anv"]) == 0 || !bytes.Contains(originals["config.env"], []byte("synthetic-project-value")) {
+					t.Fatal("retained secret positive/inert reference fixture")
+				}
+				originalInfo := map[string]os.FileInfo{}
+				for filename := range originals {
+					info, e := os.Lstat(filepath.Join(source, filename))
+					if e != nil || !info.Mode().IsRegular() {
+						t.Fatal("host original metadata")
+					}
+					originalInfo[filename] = info
+				}
+				selected := []string{"go.mod", "greeting.go", "greeting_test.go", "obsolete.txt", "empty-old.txt"}
+				if mode != "all-deleted" {
+					selected = append(selected, ".anv")
+				}
+				args := []string{cli, "stage", source, snapshot}
+				if projected {
+					args = []string{cli, "--key-file", key, "project-stage", owner, source, snapshot}
+				}
+				digest := strings.TrimSpace(string(command(t, append(args, selected...), nil)))
+				var baseline *stage.Snapshot
+				e = nil
+				if projected {
+					public, _ := os.ReadFile(filepath.Join(owner, "owner.pub"))
+					baseline, e = stage.LoadProjected(snapshot, digest, ed25519.PublicKey(public))
+				} else {
+					baseline, e = stage.Load(snapshot, digest)
+				}
+				if e != nil {
+					t.Fatal("actual owner snapshot", e)
+				}
+				create, remove := []string{"created_test.go", "nested/note.txt", "new-empty.txt"}, []string{"obsolete.txt", "empty-old.txt"}
+				if mode == "all-deleted" {
+					create, remove = []string{}, selected
+				}
+				rawPlan, e := baseline.NewChangePlan(create, remove)
+				if e != nil {
+					t.Fatal(e)
+				}
+				plan, e := baseline.LoadChangePlan(rawPlan, serviceDigest(rawPlan))
+				if e != nil {
+					t.Fatal(e)
+				}
+				candidates, e := baseline.ChangePaths(plan)
+				if e != nil || InitRuntimeState(state) != nil {
+					t.Fatal("plan/runtime state", e)
+				}
+				before := resources(t)
+				result, e := workPodmanBatch(ctx, profile, state, image, baseline.Files(), candidates, []string{"/work-probe", "reviewed-change", mode, filepath.Join(source, "config.env"), filepath.Join(owner, "vault.bin"), key}, nil)
+				row := map[string]any{"case": name, "projected": projected, "mode": mode, "transaction": result.transaction, "success": false}
+				defer func() {
+					for k, value := range map[string]any{"error": e != nil, "source_retained": false} {
+						if _, exists := row[k]; !exists {
+							row[k] = value
+						}
+					}
+					rows = append(rows, row)
+				}()
+				if e != nil {
+					t.Fatal("integrated finite Work", result.transaction, e)
+				}
+				want := 0
+				if mode == "stream-failure" {
+					want = 7
+				}
+				if result.code != want || len(result.stderr) != 0 || !bytes.Contains(result.out, []byte("ANV_REVIEWED_DONE\n")) || bytes.Contains(result.out, []byte("synthetic-project-value")) {
+					t.Fatal("real agent/test result")
+				}
+				expected := baseline.Files()
+				if mode == "all-deleted" {
+					expected = map[string][]byte{}
+				} else if mode != "noop" {
+					delete(expected, "obsolete.txt")
+					delete(expected, "empty-old.txt")
+					expected["greeting.go"] = bytes.ReplaceAll(expected["greeting.go"], []byte(`"before"`), []byte(`"after"`))
+					expected["nested/note.txt"], expected["new-empty.txt"] = []byte("nested\n"), []byte{}
+					probe, e := os.ReadFile("harness/probe/changes_linux.go")
+					created := regexp.MustCompile("(?s)created := `([^`]+)`").FindAllSubmatch(probe, -1)
+					if e != nil || len(created) != 1 {
+						t.Fatal("pinned synthetic created Go source")
+					}
+					expected["created_test.go"] = created[0][1]
+				}
+				if !reflect.DeepEqual(expected, result.files) || mode == "noop" && len(result.files) != len(selected) {
+					t.Fatal("exact intended create/edit/delete tree")
+				}
+				patch, e := baseline.PatchChanges(plan, result.files)
+				if e != nil {
+					t.Fatal("owner patch validation", e)
+				}
+				applied, hooks := filepath.Join(base, "applied"), filepath.Join(base, "hooks")
+				if os.Mkdir(applied, 0700) != nil || os.Mkdir(hooks, 0700) != nil {
+					t.Fatal("separate apply directories")
+				}
+				for filename, data := range baseline.Files() {
+					if os.WriteFile(filepath.Join(applied, filename), data, 0600) != nil {
+						t.Fatal("separate original copy")
+					}
+				}
+				git := []string{"git", "-c", "core.hooksPath=" + hooks, "-C", applied}
+				command(t, append(append([]string{}, git...), "init", "--template=", "-q"), nil)
+				if len(patch) != 0 {
+					command(t, append(append([]string{}, git...), "apply", "--check", "-"), patch)
+					command(t, append(append([]string{}, git...), "apply", "-"), patch)
+				}
+				actual := map[string][]byte{}
+				if filepath.WalkDir(applied, func(path string, entry os.DirEntry, e error) error {
+					if e != nil {
+						return e
+					}
+					if path == filepath.Join(applied, ".git") {
+						return filepath.SkipDir
+					}
+					if !entry.IsDir() {
+						relative, _ := filepath.Rel(applied, path)
+						actual[filepath.ToSlash(relative)], e = os.ReadFile(path)
+					}
+					return e
+				}) != nil || !reflect.DeepEqual(actual, result.files) {
+					t.Fatal("exact separate Git tree")
+				}
+				for filename, data := range originals {
+					current, e := os.ReadFile(filepath.Join(source, filename))
+					info, se := os.Lstat(filepath.Join(source, filename))
+					before := originalInfo[filename]
+					if e != nil || se != nil || !bytes.Equal(current, data) || !os.SameFile(before, info) || before.Mode() != info.Mode() || !before.ModTime().Equal(info.ModTime()) {
+						t.Fatal("host original changed")
+					}
+				}
+				if !reflect.DeepEqual(resources(t), before) {
+					t.Fatal("product cleanup did not restore exact resource sets")
+				}
+				api, e := newPodmanAPI(ctx, profile)
+				if e != nil {
+					t.Fatal(e)
+				}
+				binding, e := makeV2Binding(ctx, api, image, result.transaction)
+				api.close()
+				if e != nil {
+					t.Fatal(e)
+				}
+				journal, e := loadV2Journal(state, binding)
+				if e != nil || !journal.state.work || !journal.state.sealed || !journal.state.done {
+					t.Fatal("actual complete private journal", e)
+				}
+				row["records"] = append([][]byte(nil), journal.records...)
+				journal.close()
+				row["success"], row["source_retained"], row["exact_resource_sets_restored"], row["manual_patch_tree_verified"] = true, true, true, true
+				row["patch_sha256"], row["stdout_sha256"], row["exit_code"] = serviceDigest(patch), serviceDigest(result.out), result.code
+			})
+		}
+	}
+	t.Run("unspent-seal-source-free-recovery", func(t *testing.T) {
+		before := resources(t)
+		base, e := os.MkdirTemp("", "anv-native-podman-recovery-")
+		if e != nil {
+			t.Fatal(e)
+		}
+		defer func() {
+			if t.Failed() {
+				t.Log("failed source-free recovery directory retained:", base)
+			} else if e := os.RemoveAll(base); e != nil {
+				t.Error("successful recovery fixture directory cleanup", e)
+			}
+		}()
+		state := filepath.Join(base, "state")
+		if InitRuntimeState(state) != nil {
+			t.Fatal("source-free recovery state")
+		}
+		api, e := newPodmanAPI(ctx, profile)
+		if e != nil {
+			t.Fatal(e)
+		}
+		defer api.close()
+		token := make([]byte, 16)
+		if _, e := rand.Read(token); e != nil {
+			t.Fatal(e)
+		}
+		tx := hex.EncodeToString(token)
+		g, e := newWorkPodman(ctx, api, image, tx, state)
+		if e != nil {
+			t.Fatal(e)
+		}
+		defer g.close()
+		if g.create(ctx) != nil || g.transition(ctx, podmanContainerStart) != nil || g.transition(ctx, podmanContainerPause) != nil {
+			t.Fatal("actual source-free known normal prefix")
+		}
+		originalData := g.owned.data
+		if info, e := originalData.Stat(); e != nil || !info.IsDir() {
+			t.Fatal("original live data-handle positive control", e)
+		}
+		capsule, e := g.sealWorkCleanup(ctx)
+		if e != nil {
+			t.Fatal("original joined owner seal", e)
+		}
+		var probe [1]byte
+		if _, e := originalData.Read(probe[:]); !errors.Is(e, os.ErrClosed) {
+			t.Fatal("original data capability survived cleanup handover", e)
+		}
+		if _, e := g.execFinite(ctx, []string{"/bin/sleep", "0"}, nil); e == nil {
+			t.Fatal("sealed original owner resumed Work")
+		}
+		if e := capsule.close(); e != nil {
+			t.Fatal("original joined owner seal and handle closure", e)
+		}
+		// A new process has no original Work data/pidfd/parent handles. Only
+		// the explicit unspent cleanup grant and fresh native checks are used.
+		executable, e := os.Executable()
+		if e != nil {
+			t.Fatal(e)
+		}
+		child := exec.CommandContext(ctx, executable, "-test.run=^TestPodmanWorkRecoverChildNative$", "-test.count=1", "-test.v")
+		child.Env = []string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "ANV_PODMAN_SERVICE_PROFILE=" + profile, "ANV_PODMAN_WORK_IMAGE=" + image, "ANV_PODMAN_WORK_RECOVER_STATE=" + state, "ANV_PODMAN_WORK_RECOVER_TX=" + tx}
+		output, e := child.CombinedOutput()
+		if e != nil || !bytes.Contains(output, []byte("--- PASS: TestPodmanWorkRecoverChildNative (")) || bytes.Contains(output, []byte("--- SKIP:")) {
+			t.Fatalf("fresh process cleanup-only recovery: %v %s", e, output)
+		}
+		if recoverPodmanWorkCleanup(ctx, profile, state, image, tx) == nil || !reflect.DeepEqual(resources(t), before) {
+			t.Fatal("done prefix was replayed as mutation authority or resource sets changed")
+		}
+		recovery = true
+	})
+}
+
+func TestPodmanWorkRecoverChildNative(t *testing.T) {
+	tx := os.Getenv("ANV_PODMAN_WORK_RECOVER_TX")
+	if tx == "" {
+		t.Skip("separate source-free cleanup-only process fixture")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
+	defer cancel()
+	if e := recoverPodmanWorkCleanup(ctx, os.Getenv("ANV_PODMAN_SERVICE_PROFILE"), os.Getenv("ANV_PODMAN_WORK_RECOVER_STATE"), os.Getenv("ANV_PODMAN_WORK_IMAGE"), tx); e != nil {
+		t.Fatal("fresh exact unspent cleanup grant refused", e)
+	}
+}

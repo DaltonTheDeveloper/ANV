@@ -1,0 +1,41 @@
+INITIAL FULL RACE FAILURE (preserved)
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	1.430s
+?   	github.com/DaltonTheDeveloper/ANV/harness/backendprobe	[no test files]
+?   	github.com/DaltonTheDeveloper/ANV/harness/probe	[no test files]
+ok  	github.com/DaltonTheDeveloper/ANV/internal/approval	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/dotenv	(cached)
+--- FAIL: TestPodmanLivePublicationFullBoundaryPreservation (0.00s)
+    podman_live_publication_test.go:249: full validation body changed current
+FAIL
+FAIL	github.com/DaltonTheDeveloper/ANV/internal/guard	51.674s
+ok  	github.com/DaltonTheDeveloper/ANV/internal/securefs	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/stage	1.723s
+ok  	github.com/DaltonTheDeveloper/ANV/internal/vault	(cached)
+FAIL
+
+
+CORRECTED FULL RACE
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	1.386s
+?   	github.com/DaltonTheDeveloper/ANV/harness/backendprobe	[no test files]
+?   	github.com/DaltonTheDeveloper/ANV/harness/probe	[no test files]
+ok  	github.com/DaltonTheDeveloper/ANV/internal/approval	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/dotenv	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	53.762s
+ok  	github.com/DaltonTheDeveloper/ANV/internal/securefs	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/stage	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/vault	(cached)
+
+
+POST-REVIEW FOCUSED RACE
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	7.035s
+
+
+PYTHON31
+............................ANV acceptance evidence unpublishable: failure report storage did not complete; workflow failed
+...
+----------------------------------------------------------------------
+Ran 31 tests in 4.200s
+
+OK
+
+Other checked commands: go vet ./... exit0; go build -trimpath ./cmd/anv exit0; Python syntax and completion integrity exit0. Actual privileged native tests skip locally; full-product require-complete intentionally exits1.

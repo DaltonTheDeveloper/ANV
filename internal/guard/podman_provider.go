@@ -87,7 +87,7 @@ func (g *journaledPodman) context(ctx context.Context) (context.Context, func())
 }
 
 func (g *journaledPodman) current(ctx context.Context) error {
-	if g == nil || g.closed || g.failed || ctx.Err() != nil || g.lifetime == nil || g.lifetime.Err() != nil || g.w == nil || g.j == nil || g.j.closed || g.j.poisoned || g.j.recovered || g.j.intent.Binding != g.binding {
+	if g == nil || g.closed || g.failed || ctx.Err() != nil || g.lifetime == nil || g.lifetime.Err() != nil || g.w == nil || g.j == nil || g.j.closed || g.j.poisoned || g.j.recovered || g.j.state.sealed || g.j.intent.Binding != g.binding {
 		return Err
 	}
 	if !g.j.current() {

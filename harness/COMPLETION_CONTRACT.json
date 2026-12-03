@@ -159,7 +159,11 @@
         "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
       "evidence": null,
-      "backend": "podman"
+      "backend": "podman",
+      "partial_progress": {
+        "coverage": "Phase138 private finite Work/edit/test/frozen candidate collection, product exact teardown and unspent-seal cleanup-only recovery implemented; actual native acceptance pending. Public Work, PTY, active-cancellation cleanup and full platform/backend gate unfinished. No pending gate promoted.",
+        "evidence": "harness/evidence/138-implementation.md"
+      }
     },
     {
       "id": "agent:linux/amd64:podman:codex",
@@ -329,7 +333,11 @@
         "Native runner; podman Linux containers; effective freezer/seccomp/private namespaces; no paid Docker Desktop requirement"
       ],
       "evidence": null,
-      "backend": "podman"
+      "backend": "podman",
+      "partial_progress": {
+        "coverage": "Phase138 private finite Work/edit/test/frozen candidate collection, product exact teardown and unspent-seal cleanup-only recovery implemented; actual native acceptance pending. Public Work, PTY, active-cancellation cleanup and full platform/backend gate unfinished. No pending gate promoted.",
+        "evidence": "harness/evidence/138-implementation.md"
+      }
     },
     {
       "id": "agent:linux/arm64:podman:codex",

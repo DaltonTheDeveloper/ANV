@@ -291,12 +291,16 @@
   "development_candidate_verified": true,
   "development_candidate_verified_source": "e04b1c837f7cacc8edaa615bdd4ce9a99fcd70ef",
   "development_candidate_artifact_evidence": "harness/evidence/137-artifact-proof.json",
-  "current_candidate_refresh_required": false,
-  "current_candidate_pending_reason": "Nooperativechanges in137; e04b full11artifactcomponentproof and22ordinaryjobs pass. Finalrelease/all80fullproduct gates remainincomplete; planisnotimplemented.",
-  "current_operative_increment": "harness/evidence/136-podman-diagnostics.md",
-  "current_operative_increment_review": "harness/evidence/136-security-review.md",
+  "current_candidate_refresh_required": true,
+  "current_candidate_pending_reason": "Phase138 changes Podman Work/journal/native closure/acceptance source. e04b/137 remains historical verified evidence; new source requires native builds, applicable backend/workflow regressions and exact artifact proof. Public admission/PTY/active-cancellation/full product remain unfinished.",
+  "current_operative_increment": "harness/evidence/138-implementation.md",
+  "current_operative_increment_review": "harness/evidence/138-security-review.md",
   "podman_integrated_work_plan": "docs/design/PODMAN_WORK_INTEGRATION.md",
   "podman_integrated_work_backend_review": "harness/evidence/137-backend-integration-review.md",
   "podman_integrated_work_security_review": "harness/evidence/137-security-integration-early.md",
-  "podman_integrated_work_implemented": false
+  "podman_integrated_work_implemented": false,
+  "podman_finite_normal_work_implemented": true,
+  "podman_finite_normal_work_native_acceptance": false,
+  "podman_finite_normal_work_evidence": "harness/evidence/138-implementation.md",
+  "podman_public_work_admitted": false
 }

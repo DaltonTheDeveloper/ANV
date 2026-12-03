@@ -3,16 +3,18 @@
 package guard
 
 import (
+	"errors"
 	"os"
 
 	"golang.org/x/sys/unix"
 )
 
 type linuxVolumeParent struct {
-	files  [4]*os.File
-	stamp  volumeParentIdentity
-	name   string
-	closed bool
+	files      [4]*os.File
+	stamp      volumeParentIdentity
+	name       string
+	closed     bool
+	closeError error
 }
 
 func dirIdentity(f *os.File, sandbox bool) (nativeDirIdentity, error) {
@@ -85,15 +87,89 @@ func captureVolumeParent(p *podmanServiceRoot, name string) (volumeParentCustody
 
 func (c *linuxVolumeParent) identity() volumeParentIdentity { return c.stamp }
 func (c *linuxVolumeParent) close() {
+	_ = c.closeChecked()
+}
+
+func (c *linuxVolumeParent) closeChecked() error {
 	if c == nil || c.closed {
-		return
+		if c != nil {
+			return c.closeError
+		}
+		return nil
 	}
 	c.closed = true
 	for _, f := range c.files {
 		if f != nil {
-			f.Close()
+			c.closeError = errors.Join(c.closeError, f.Close())
 		}
 	}
+	return c.closeError
+}
+
+// Cleanup-only absence: the original parent inode must have been unlinked and
+// the exact final name must be ENOENT below unchanged, still-present ancestry.
+// No _data or workspace content handle is opened by this observation.
+func (c *linuxVolumeParent) cleanupAncestryCurrent(p *podmanServiceRoot) (err error) {
+	if c == nil || c.closed || p == nil || !p.current() {
+		return Err
+	}
+	expected := []nativeDirIdentity{c.stamp.Root, c.stamp.Graph, c.stamp.Volumes}
+	root, e := p.root.Open(".")
+	if e != nil {
+		return Err
+	}
+	defer func() {
+		if root.Close() != nil {
+			err = Err
+		}
+	}()
+	var failure error
+	for i, relative := range []string{".", "graph", "graph/volumes"} {
+		held, e := dirIdentity(c.files[i], false)
+		if e != nil || held != expected[i] {
+			failure = Err
+			break
+		}
+		current := root
+		if i > 0 {
+			current, e = custodyDirectory(root, relative)
+		}
+		if e != nil {
+			failure = Err
+			break
+		}
+		stamp, se := dirIdentity(current, false)
+		if i > 0 && current.Close() != nil {
+			failure = Err
+		}
+		if se != nil || stamp != expected[i] {
+			failure = Err
+		}
+	}
+	if failure != nil || !p.current() {
+		return Err
+	}
+	return nil
+}
+
+func (c *linuxVolumeParent) absent(p *podmanServiceRoot, name string) error {
+	if c == nil || c.closed || name != c.name || !kernelVolumeName(name) || c.cleanupAncestryCurrent(p) != nil {
+		return Err
+	}
+	stamp, e := dirIdentity(c.files[3], true)
+	var st unix.Stat_t
+	if e != nil || stamp != c.stamp.Parent || unix.Fstat(int(c.files[3].Fd()), &st) != nil || st.Nlink != 0 {
+		return Err
+	}
+	fd, e := unix.Openat2(int(c.files[2].Fd()), name, &unix.OpenHow{Flags: unix.O_PATH | unix.O_DIRECTORY | unix.O_CLOEXEC | unix.O_NOFOLLOW, Resolve: unix.RESOLVE_BENEATH | unix.RESOLVE_NO_SYMLINKS | unix.RESOLVE_NO_MAGICLINKS | unix.RESOLVE_NO_XDEV})
+	if e == nil {
+		unix.Close(fd)
+		return Err
+	}
+	if e != unix.ENOENT || c.cleanupAncestryCurrent(p) != nil {
+		return Err
+	}
+	return nil
 }
 func (c *linuxVolumeParent) current(p *podmanServiceRoot, name string) error {
 	if c == nil || c.closed || name != c.name {

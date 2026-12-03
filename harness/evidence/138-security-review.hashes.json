@@ -1,0 +1,52 @@
+{
+  "baseline": "746ec7014588aa4266c6b29f40116a6cb82e37db",
+  "snapshot": "/workspace/scratch/anv-security-138-6v7lsunz",
+  "initial_source_sha256": {
+    "internal/guard/podman_work_cleanup_linux.go": "f5a17fae0815eeb9eb6c3310edea87c8f7e918f64de214b4f90253fcfcd6d6a8",
+    "internal/guard/podman_work_recovery_linux.go": "8b404a35ca92bde695f61f55c9cf62e81d5a21e87e31667e11814d3bce3f0960",
+    "internal/guard/podman_work_linux.go": "5d71238f1f888b36964416de10023d7de67ad2726b6dffd24ff19e6016568115",
+    "internal/guard/podman_work.go": "a6c73f6e57c1b220d24af1ebcb7084c49ced5fca31a23575740e429d88c2e15c",
+    "internal/guard/podman_journal_model.go": "173e86291ad5eb400ce5b0722adb96f03a63c479128c3ca42fe4bb4e87f6d5fb",
+    "internal/guard/podman_journal_store.go": "7283643565d2df99946708b32f9c681bacedb5a611355ce60ff002676d661d64",
+    "internal/guard/podman_live_publication.go": "fec1106a2f51c43e25a5fcc7e1ba24a9aaf33e075403237554e98af4558466a6",
+    "internal/guard/podman_provider.go": "d0066416b6c9ead3d0a1c17134b171f1eeab55c4f154a98fad78b626000171d5",
+    "internal/guard/kernel_linux.go": "9ca9db023568605c361191c6db27570922e43a9989a18f6bb410d525c5351999",
+    "internal/guard/kernel_session.go": "72f20efc3620cce80530d7f8ce4304c2e747c90489e580dfaa0f7018a40cf0a5",
+    "internal/guard/volume_parent_linux.go": "eec01a0e3fe09bb226d92d4d2df98719de6eca85649eca905b3642bc1133dead",
+    "internal/guard/podman_work_test.go": "99d0e735a546a25f5d0ce3401156ef18a3f5eb36ff3eea0aafc3f7c8ac4a0d82",
+    "internal/guard/podman_live_publication_test.go": "cedbbcb70e60ea685ec2cb95a6614a6cbd0a16972b1ace0633fc55e8191a609b",
+    "internal/guard/podman_work_acceptance_linux_test.go": "c0296ccf6907617a66afa086046d1a5e61285c02d7829ecaa20d15d9d538e740"
+  },
+  "final_source_sha256": {
+    "internal/guard/podman_work_cleanup_linux.go": "f5a17fae0815eeb9eb6c3310edea87c8f7e918f64de214b4f90253fcfcd6d6a8",
+    "internal/guard/podman_work_recovery_linux.go": "8b404a35ca92bde695f61f55c9cf62e81d5a21e87e31667e11814d3bce3f0960",
+    "internal/guard/podman_work_linux.go": "5d71238f1f888b36964416de10023d7de67ad2726b6dffd24ff19e6016568115",
+    "internal/guard/podman_work.go": "a6c73f6e57c1b220d24af1ebcb7084c49ced5fca31a23575740e429d88c2e15c",
+    "internal/guard/podman_journal_model.go": "173e86291ad5eb400ce5b0722adb96f03a63c479128c3ca42fe4bb4e87f6d5fb",
+    "internal/guard/podman_journal_store.go": "7283643565d2df99946708b32f9c681bacedb5a611355ce60ff002676d661d64",
+    "internal/guard/podman_live_publication.go": "fec1106a2f51c43e25a5fcc7e1ba24a9aaf33e075403237554e98af4558466a6",
+    "internal/guard/podman_provider.go": "d0066416b6c9ead3d0a1c17134b171f1eeab55c4f154a98fad78b626000171d5",
+    "internal/guard/kernel_linux.go": "9ca9db023568605c361191c6db27570922e43a9989a18f6bb410d525c5351999",
+    "internal/guard/kernel_session.go": "72f20efc3620cce80530d7f8ce4304c2e747c90489e580dfaa0f7018a40cf0a5",
+    "internal/guard/volume_parent_linux.go": "2f85988380918264bf24e7995fe220191bef29d9c92fb3ba86385d58af3a92f0",
+    "internal/guard/podman_work_test.go": "99d0e735a546a25f5d0ce3401156ef18a3f5eb36ff3eea0aafc3f7c8ac4a0d82",
+    "internal/guard/podman_live_publication_test.go": "cedbbcb70e60ea685ec2cb95a6614a6cbd0a16972b1ace0633fc55e8191a609b",
+    "internal/guard/podman_work_acceptance_linux_test.go": "97261e4cc3a4d5189a350a2048147fd55fab69dc3288e979f8b25144c0415f8a",
+    "harness/COMPLETION_CONTRACT.json": "7a6ae449ba46c843bafdded8e02d83cb01296731d4ba92cb2a6470815f3923de",
+    "RELEASE_GATE.json": "67fb5a0a8ee0445adc2bb769437a28e90201a02501de02d126f0ac18ce821b6f"
+  },
+  "file_sha256": {
+    "focused-offline.log": "e9d9c30c94e64cba2e720c68d7f123a0c92e0beddc65607f2d00fcdaa1ed28f9",
+    "final-focused-offline.log": "b13506287b2115f72e638d485855f156f10b9ec07cdff4ae97b12513bf77be02",
+    "source-manifest.json": "fc4504f27431a3cad07cdbc76dda0c1e118cf7cf9abda828ef26a2ffc122ae2c",
+    "final-source-manifest.json": "783ba9a791c714e56c42609ebe6f868af7b4cae992089bbeaaa8e399b7270d0b"
+  },
+  "results": {
+    "initial_focused_race": "PASS6.731s",
+    "final_focused_race": "PASS1.248s",
+    "native_or_provider_executed": false,
+    "passed_full_product_gates": 0,
+    "pending_full_product_gates": 80
+  },
+  "report_sha256": "2508dcadbbd38a7a90402194c3ee76ebae00451d315c76285125609d79993345"
+}

@@ -61,7 +61,7 @@ func (g *journaledPodman) liveMatches() bool {
 	if p.journal != j || p.api != w.api || p.session != s || s.api != w.api || s.service != g.binding.Service || w.api.identity != g.binding.Service || s.closed || s.data == nil || p.data != s.data || !sameLiveHandle(p.lifetime, s.lifetime) || !sameLiveHandle(p.parent, s.parent) {
 		return false
 	}
-	if j.closed || j.poisoned || j.recovered || j.blocked || j.intent.Binding != g.binding || !j.state.provider || j.state.candidate != "" || j.state.closing || j.state.done || j.state.containerAbsent || j.state.volumeAbsent || j.state.parent == nil || j.state.retirement == nil {
+	if j.closed || j.poisoned || j.recovered || j.blocked || j.intent.Binding != g.binding || !j.state.provider || j.state.sealed || j.state.candidate != "" || j.state.closing || j.state.done || j.state.containerAbsent || j.state.volumeAbsent || j.state.parent == nil || j.state.retirement == nil {
 		return false
 	}
 	if w.transaction != g.binding.Transaction || "sha256:"+w.image != g.binding.Image || w.name != "anv-"+w.transaction || w.volume != "anv-work-"+w.transaction || w.mountpoint != path.Join(w.api.provision.path, "graph/volumes", w.volume, "_data") || !w.containerAcknowledged || !w.volumeAcknowledged {

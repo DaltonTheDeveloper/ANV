@@ -255,10 +255,15 @@ def main():
     parser.add_argument('arch', choices=['amd64', 'arm64'])
     parser.add_argument('output')
     parser.add_argument('--managed-service', action='store_true')
+    parser.add_argument('--work-flow', action='store_true')
     parser.add_argument('--publication-shard', choices=['exec','phase'])
     args = parser.parse_args()
     if args.publication_shard and not args.managed_service:
         parser.error('publication shards require a dedicated managed service')
+    if args.work_flow and (not args.managed_service or args.publication_shard):
+        parser.error('finite Work acceptance requires its dedicated managed service without a publication shard')
+    if args.work_flow:
+        assert not subprocess.check_output(['git', 'status', '--porcelain']), 'actual Work acceptance requires clean pinned source'
     output = pathlib.Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     report = {'classification': 'SYNTHETIC_DISCOVERY_ONLY', 'production_backend_enabled': False,
@@ -276,6 +281,7 @@ def main():
     lifecycle_volume = None
     lifecycle_pending = False
     forward_pending = False
+    work_pending = False
     additional_ownership = {}
     token = uuid.uuid4().hex
     env = {'PATH': PATH, 'HOME': str(temporary / 'home'), 'CONTAINERS_CONF': str(temporary / 'containers.conf'),
@@ -411,6 +417,10 @@ os.close(procfd);os.close(pidfd)
         observed = call(['go', 'env', 'GOHOSTOS', 'GOHOSTARCH'], custom_env=build_env).stdout.decode().split()
         assert observed == ['linux', args.arch]
         call(['go', 'build', '-trimpath', '-o', temporary / 'context/probe', './harness/backendprobe'], custom_env=build_env)
+        if args.work_flow:
+            call(['go', 'build', '-trimpath', '-o', temporary / 'context/work-probe', './harness/probe'], custom_env=build_env)
+            goroot = call(['go', 'env', 'GOROOT'], custom_env=build_env).stdout.decode().strip()
+            shutil.copytree(goroot, temporary / 'context/go')
         # Compile before starting the15s-idle fixture service. A cold compiler
         # must not outlive that deadline while owned resources await cleanup.
         profile_test = temporary / 'podman-profile.test'
@@ -419,7 +429,7 @@ os.close(procfd);os.close(pidfd)
             managed_binary = temporary / 'anv-service'
             call(['go', 'build', '-trimpath', '-o', managed_binary, './cmd/anv'], custom_env=build_env)
         runtime = temporary / 'context/runtime'
-        for tool in ['/bin/tar', '/bin/sleep', '/bin/sh']:
+        for tool in ['/bin/tar', '/bin/sleep', '/bin/sh'] + (['/usr/bin/base64'] if args.work_flow else []):
             dependencies = call(['/usr/bin/ldd', tool]).stdout.decode().split()
             for path in {tool, *(x for x in dependencies if x.startswith('/') and pathlib.Path(x).is_file())}:
                 dest = runtime / path.lstrip('/')
@@ -430,6 +440,9 @@ os.close(procfd);os.close(pidfd)
         (temporary / 'context/control').mkdir()
         (temporary / 'context/control/marker').write_text('synthetic writable control\n')
         (temporary / 'context/Dockerfile').write_text('FROM scratch\nENV PATH='+PATH+'\nCOPY --chmod=0755 probe /probe\nCOPY --chmod=0755 runtime /\nCOPY --chown=65534:65534 --chmod=0700 control /control\n')
+        if args.work_flow:
+            with (temporary / 'context/Dockerfile').open('a') as dockerfile:
+                dockerfile.write('COPY --chmod=0755 work-probe /work-probe\nCOPY --chmod=0755 go /opt/go\n')
         runtime_exe = next(p for p in ['/usr/bin/crun', '/usr/bin/runc'] if pathlib.Path(p).is_file())
         server_argv = ['/usr/bin/podman', '--root='+str(temporary / 'graph'), '--runroot='+str(temporary / 'run'),
                        '--storage-driver=vfs', '--cgroup-manager=cgroupfs', '--events-backend=file', '--runtime='+runtime_exe,
@@ -710,6 +723,39 @@ os.close(procfd);os.close(pidfd)
                                                 'cases':completed,'full_fault_matrix_qualified':False,
                                                 'action_barrier':False,'provider_recovery':False,'workspace_admission':False}
                 caps['managed_publication_'+args.publication_shard+'_eight_cases_only'] = True
+        if args.work_flow:
+            # This invokes the integrated product normal path and its teardown,
+            # not fixture administrator deletion or a new public backend gate.
+            work_pending = True
+            work_test = call(['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,
+                              'ANV_PODMAN_SERVICE_PROFILE='+str(profile),
+                              'ANV_PODMAN_WORK_IMAGE=sha256:'+image,
+                              'ANV_PODMAN_WORK_CLI='+str(managed_binary),
+                              profile_test,'-test.run=^TestPodmanWorkNormalNative$','-test.count=1','-test.v'], expected=None, timeout=1000)
+            assert 0 < len(work_test.stdout) <= 2<<20, 'finite Work complete output bound'
+            with (output/'work-normal.log').open('xb') as complete_log:
+                complete_log.write(work_test.stdout)
+            report['work_normal_log'] = {'path':'work-normal.log','size_bytes':len(work_test.stdout),
+                                         'sha256':hashlib.sha256(work_test.stdout).hexdigest()}
+            rows = [json.loads(line.split('ANV_PODMAN_WORK_NORMAL_OBSERVATION=',1)[1]) for line in work_test.stdout.decode().splitlines() if line.startswith('ANV_PODMAN_WORK_NORMAL_OBSERVATION=')]
+            assert len(rows)==1
+            work = rows[0]
+            report['integrated_finite_work'] = work
+            assert work_test.returncode==0 and work['qualification_pass'] is True and work['unspent_seal_cleanup_only_recovery'] is True and type(work['uid']) is int and work['uid']==0 and work['image']=='sha256:'+image
+            assert work['classification']=='ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY'
+            assert all(work[key] is False for key in ['public_work_admitted','pty_qualified','active_cancellation_cleanup_qualified','full_product_completion'])
+            expected = [(projected,mode) for projected in [False,True] for mode in ['full','stream-failure','all-deleted','noop']]
+            assert [(row['projected'],row['mode']) for row in work['cases']]==expected
+            for row in work['cases']:
+                assert all(row[key] is True for key in ['success','source_retained','exact_resource_sets_restored','manual_patch_tree_verified'])
+                assert row['error'] is False and type(row['exit_code']) is int and row['exit_code']==(7 if row['mode']=='stream-failure' else 0)
+                records = [json.loads(base64.b64decode(raw,validate=True)) for raw in row['records']]
+                assert [r['sequence'] for r in records]==list(range(len(records)))
+                assert records[2]['kind']=='provider-work-begin'
+                assert [r['kind'] for r in records[-8:]]==['work-seal','container-remove-begin','container-remove-ack','container-absent','volume-remove-begin','volume-remove-ack','volume-absent','done']
+            assert '--- PASS: TestPodmanWorkNormalNative (' in work_test.stdout.decode() and '--- SKIP:' not in work_test.stdout.decode()
+            caps['integrated_finite_normal_work_eight_cases_only'] = True
+            work_pending = False
         server_socket = socket.socket()
         server_socket.bind(('127.0.0.1', 0))
         server_socket.listen()
@@ -841,6 +887,9 @@ os.close(procfd);os.close(pidfd)
                 # Optional diagnostics must never prevent pending retention,
                 # existing teardown or publication of the actual failed report.
                 report['forward_cpu_profile']['diagnostic_error_type'] = type(profile_error).__name__
+        if work_pending:
+            cleanup_ok = False
+            report.setdefault('cleanup_errors', []).append('integrated finite Work failed or unresolved; exact dedicated profile retained, no work transaction adoption or fixture teardown substitution')
         if forward_pending:
             # Neither a failed producer nor its incomplete trace authorizes
             # reconciling forward resources by name or deleting their profile.

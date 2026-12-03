@@ -1,0 +1,42 @@
+{
+  "head": "746ec7014588aa4266c6b29f40116a6cb82e37db",
+  "initial_snapshot": "/workspace/scratch/anv-138-backend-review-dhdpbsx7/repo",
+  "initial_manifest": "/workspace/scratch/anv-138-backend-review-dhdpbsx7/manifest.json",
+  "final_reviewed_source": "/workspace/scratch/anv-138-backend-review-dhdpbsx7/final-reviewed-source",
+  "final_files": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e",
+    "docs/design/PODMAN_WORK_INTEGRATION.md": "1502a7de8695d9213a4fd85ed04514c6e0580f501c2d310bb97dd6cde18239fc",
+    "harness/podman_discovery.py": "9a990dac75d9de8db30201b21c925837caa656f9df28670ab4b54a150b796e12",
+    ".github/workflows/podman-work.yml": "bec70c11041c4c7c6937d0242b5cae50dc6f8aec1f899a60f3b8df137ec454bb",
+    "internal/guard/kernel_linux.go": "9ca9db023568605c361191c6db27570922e43a9989a18f6bb410d525c5351999",
+    "internal/guard/podman_journal_model.go": "173e86291ad5eb400ce5b0722adb96f03a63c479128c3ca42fe4bb4e87f6d5fb",
+    "internal/guard/podman_live_publication.go": "fec1106a2f51c43e25a5fcc7e1ba24a9aaf33e075403237554e98af4558466a6",
+    "internal/guard/podman_provider.go": "d0066416b6c9ead3d0a1c17134b171f1eeab55c4f154a98fad78b626000171d5",
+    "internal/guard/volume_parent_linux.go": "eec01a0e3fe09bb226d92d4d2df98719de6eca85649eca905b3642bc1133dead",
+    "internal/guard/podman_work_cleanup_linux.go": "f5a17fae0815eeb9eb6c3310edea87c8f7e918f64de214b4f90253fcfcd6d6a8",
+    "internal/guard/podman_work_test.go": "99d0e735a546a25f5d0ce3401156ef18a3f5eb36ff3eea0aafc3f7c8ac4a0d82",
+    "internal/guard/podman_work_recovery_linux.go": "8b404a35ca92bde695f61f55c9cf62e81d5a21e87e31667e11814d3bce3f0960",
+    "internal/guard/podman_work_linux.go": "5d71238f1f888b36964416de10023d7de67ad2726b6dffd24ff19e6016568115",
+    "internal/guard/podman_work_acceptance_linux_test.go": "c0296ccf6907617a66afa086046d1a5e61285c02d7829ecaa20d15d9d538e740",
+    "internal/guard/podman_work.go": "a6c73f6e57c1b220d24af1ebcb7084c49ced5fca31a23575740e429d88c2e15c"
+  },
+  "changed_since_initial": [
+    "internal/guard/podman_work_cleanup_linux.go",
+    "internal/guard/podman_work_linux.go",
+    "internal/guard/podman_work_acceptance_linux_test.go",
+    "internal/guard/podman_work.go"
+  ],
+  "pinned_upstream": {
+    "/home/agent/go/pkg/mod/github.com/containers/podman/v4@v4.9.3/pkg/api/handlers/compat/containers.go": "0bf33c1bd5cb5cc31f7c1e76bb76e683d9f25c60f470e27a36d536509891997b",
+    "/home/agent/go/pkg/mod/github.com/containers/podman/v4@v4.9.3/pkg/api/handlers/libpod/volumes.go": "a662a6ed6609803105bc1958f329cccc8c9d51af1b29994472bed9b627d41709",
+    "/home/agent/go/pkg/mod/github.com/containers/podman/v4@v4.9.3/libpod/runtime_volume_common.go": "9f6ff51fd2a4b249681037bb579c7626496300533f5f9ae8d0e4d6c5528e3a90"
+  },
+  "controls": {
+    "/workspace/scratch/anv-138-backend-review-dhdpbsx7/focused-tests.log": "55ba712f7575e3e5986af014242bcd8ce4622e1bcba487c2bf877434522cce9b",
+    "/workspace/scratch/anv-138-backend-review-dhdpbsx7/windows-amd64-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/workspace/scratch/anv-138-backend-review-dhdpbsx7/darwin-arm64-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/workspace/scratch/anv-138-backend-review-dhdpbsx7/reviewer-receipt-tests.log": "8acfb96f1fb3b7c0361147cd16c9fe8f7707da809f4450a88e108ad7b904c6b9",
+    "/workspace/scratch/anv-138-backend-review-dhdpbsx7/repo/internal/guard/reviewer_138_receipt_linux_test.go": "ba3921234d4d8bfad6a8284c4d409dae6198101afa1680d26bdf6fc243f8d7ac"
+  }
+}
