@@ -12,6 +12,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"os/signal"
 	"reflect"
 	"strings"
 	"syscall"
@@ -63,6 +64,25 @@ func TestPodmanOwnedTerminalNative(t *testing.T) {
 		}
 		if strings.HasPrefix(mode, "wire-") {
 			podmanTTYWireOwnerControl(t, terminal)
+			return
+		}
+		if mode == "hangup" {
+			signal.Ignore(syscall.SIGHUP)
+			defer signal.Reset(syscall.SIGHUP)
+			if terminal.enterRaw() != nil {
+				t.Fatal("hangup raw positive")
+			}
+			fmt.Fprintln(os.Stderr, "ANV_PODMAN_TERMINAL_READY")
+			ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+			defer cancel()
+			var raw [1]byte
+			if _, e := terminal.read(ctx, raw[:]); e == nil {
+				t.Fatal("hung-up terminal supplied successful input")
+			}
+			if terminal.finish() == nil || !terminal.closed {
+				t.Fatal("terminal disappearance claimed restored success")
+			}
+			fmt.Fprintln(os.Stderr, "ANV_PODMAN_TERMINAL_JOINED_UNAVAILABLE")
 			return
 		}
 		if mode == "changed-before-raw" {
@@ -124,7 +144,7 @@ func TestPodmanOwnedTerminalNative(t *testing.T) {
 		fmt.Fprintln(os.Stderr, "ANV_PODMAN_TERMINAL_JOINED_RESTORED")
 		return
 	}
-	for _, mode := range []string{"io", "no-control", "closed-stderr", "changed-before-raw", "wire-owner", "wire-input-error", "wire-control-cancel", "wire-detach", "wire-detach-eof", "wire-detach-control"} {
+	for _, mode := range []string{"io", "no-control", "closed-stderr", "changed-before-raw", "wire-owner", "wire-input-error", "wire-control-cancel", "wire-detach", "wire-detach-eof", "wire-detach-control", "hangup"} {
 		t.Run(mode, func(t *testing.T) {
 			master, slave := terminalFixture(t)
 			if terminalControl(slave, func(fd int) error { return unix.IoctlSetWinsize(fd, unix.TIOCSWINSZ, &unix.Winsize{Row: 24, Col: 80}) }) != nil {
@@ -148,10 +168,39 @@ func TestPodmanOwnedTerminalNative(t *testing.T) {
 			stopDrain := func() {}
 			var captured bytes.Buffer
 			var drainError error
-			if mode == "io" || strings.HasPrefix(mode, "wire-") {
+			if mode == "io" || mode == "hangup" || strings.HasPrefix(mode, "wire-") {
 				line, e := reader.ReadString('\n')
 				if e != nil || line != "ANV_PODMAN_TERMINAL_READY\n" {
 					t.Fatal("native child intake", line, e)
+				}
+				if mode == "hangup" {
+					var rawState *unix.Termios
+					if terminalControl(slave, func(fd int) error { var e error; rawState, e = unix.IoctlGetTermios(fd, unix.TCGETS); return e }) != nil || rawState.Lflag&unix.ICANON != 0 {
+						t.Fatal("actual raw terminal before hangup")
+					}
+					if master.Close() != nil {
+						t.Fatal("owned master close")
+					}
+					line, e = reader.ReadString('\n')
+					if e != nil || line != "ANV_PODMAN_TERMINAL_JOINED_UNAVAILABLE\n" {
+						t.Fatal("joined hangup unavailable control", line, e)
+					}
+					if _, e = io.Copy(io.Discard, reader); e != nil {
+						t.Fatal("complete protected stderr EOF", e)
+					}
+					if e = child.Wait(); e != nil {
+						t.Fatal("hangup checker failed", e)
+					}
+					if terminalControl(slave, func(fd int) error {
+						_, e := unix.IoctlGetTermios(fd, unix.TCGETS)
+						if e != unix.EIO {
+							return Err
+						}
+						return nil
+					}) != nil {
+						t.Fatal("terminal loss was not observed as native EIO")
+					}
+					return // no repair or successful-restoration claim
 				}
 				if strings.HasPrefix(mode, "wire-") {
 					deadline := time.Now().Add(2 * time.Second)

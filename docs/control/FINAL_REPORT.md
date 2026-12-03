@@ -1,6 +1,25 @@
 # Full product completion is BLOCKED
 
-## Current150: explicit owner detach; native acceptance pending
+## Current151: native detach passes; terminal-hangup checks added
+
+Source150 all16PodmanPTY jobs pass, including4new detach and4SIGTERM retained
+negatives;6native CLI/core targets/assembly and both Docker workflows pass.
+PublicationAMD64exec fails before its intended fault cases at container-start;
+cause unknown. All6finite/recovery jobs pass. Original23ZIPs/source/diagnostics
+and45-job final snapshot are retained; no green
+cohort/full-product claim. Earlier failures retain their separate unknown causes.
+
+Added4actual owned-terminal hangup negatives. Missing terminal requires original
+slaveEIO/restoration unavailable/terminalEOFfalse/incomplete captured prefix,
+protected joined refusal/no patch and strict pending native retention. Runtime
+bytes unchanged. Local race/vet/32Python and final focused controls pass. Review
+caught/fixed an impossible printed diagnostic expectation. New native hangup
+acceptance is pending. Read [151 evidence/reviews/reproduction](../../harness/evidence/151-terminal-hangup.md) and
+[concise current review brief](CURRENT_STATUS.md). Goal ACTIVE; release BLOCKED/all80aggregate
+gates pending. Fullcancel/public/nativeVM/WSL2/online remains unfinished. Same
+branch/draftPR2; no merge/publication or reliable full-product ETA.
+
+## Historical150: explicit owner detach; native acceptance pending
 
 Implemented local Ctrl-P/Ctrl-Q abort in the experimental Podman PTY input pump:
 sticky closed refusal, joined IO/restoration, no result/patch and retained state.

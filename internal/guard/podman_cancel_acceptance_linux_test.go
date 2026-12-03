@@ -27,12 +27,15 @@ func signalOwnedPodmanCLI(ctx context.Context, child *exec.Cmd, directory string
 }
 func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory string, diagnostics *bytes.Buffer, joinBound time.Duration, action string) (receipt map[string]any, err error) {
 	receipt = map[string]any{"control_action": action, "control_accepted": false, "child_live_before_control": false, "signal_dispatched": false, "child_live_before_signal": false, "joined_without_force": false, "owner_stderr_eof": false}
-	if (action != "owner-sigterm" && action != "owner-detach") || diagnostics == nil || joinBound <= 0 || joinBound > 10*time.Second {
+	if (action != "owner-sigterm" && action != "owner-detach" && action != "owner-hangup") || diagnostics == nil || joinBound <= 0 || joinBound > 10*time.Second {
 		return receipt, Err
 	}
 	token := "cancel-sigterm\n"
 	if action == "owner-detach" {
 		token = "detach-input\n"
+	}
+	if action == "owner-hangup" {
+		token = "terminal-hangup\n"
 	}
 	for _, input := range []any{child.Stdin, child.Stdout} {
 		if input != nil {

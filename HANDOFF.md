@@ -1,6 +1,25 @@
 # ANV active handoff
 
-## Current150: explicit owner detach; native acceptance pending
+## Current151: native detach passes; terminal-hangup checks added
+
+Source150 all16PodmanPTY jobs pass, including4new detach and4SIGTERM retained
+negatives;6native CLI/core targets/assembly and both Docker workflows pass.
+PublicationAMD64exec fails before its intended fault cases at container-start;
+cause unknown. All6finite/recovery jobs pass. Original23ZIPs/source/diagnostics
+and45-job final snapshot are retained; no green
+cohort/full-product claim. Earlier failures retain their separate unknown causes.
+
+Added4actual owned-terminal hangup negatives. Missing terminal requires original
+slaveEIO/restoration unavailable/terminalEOFfalse/incomplete captured prefix,
+protected joined refusal/no patch and strict pending native retention. Runtime
+bytes unchanged. Local race/vet/32Python and final focused controls pass. Review
+caught/fixed an impossible printed diagnostic expectation. New native hangup
+acceptance is pending. Read [151 evidence/reviews/reproduction](harness/evidence/151-terminal-hangup.md) and
+[concise current review brief](docs/control/CURRENT_STATUS.md). Goal ACTIVE; release BLOCKED/all80aggregate
+gates pending. Fullcancel/public/nativeVM/WSL2/online remains unfinished. Same
+branch/draftPR2; no merge/publication or reliable full-product ETA.
+
+## Historical150: explicit owner detach; native acceptance pending
 
 Implemented local Ctrl-P/Ctrl-Q abort in the experimental Podman PTY input pump:
 sticky closed refusal, joined IO/restoration, no result/patch and retained state.
@@ -164,19 +183,18 @@ platform/backend/online gates. Earlier failures remain in their original evidenc
 
 ## Immediate implementation work
 
-1. Run all4new detach jobs and all original normal/authority/SIGTERM/finite/
-   recovery/ordinary jobs. A retained-refusal pass stays distinct from normal
-   qualification/exact cleanup/public/full-cancel; no later snapshot grants ACK.
-2. Diagnose old149 ARM64legacy forward command1 post-terminal-ACK refusal before
-   integrated Work. Preserve unknown cause/profile and original evidence;
-   do not retry mutations, substitute admin cleanup or infer a cause from passes.
-3. Finish owner EOF/unknown/restore/foreground controls and qualified full active
-   cancellation/public admission. Keep native identity, joined owned IO, exact
-   retained namespace and no result/patch where completion is unknown.
-4. Finish full native/VM/WSL2 equivalence, portable trusted injection,
-   dependencies/network policies, separately limited real agents, six final
-   packages/repro/docs/final review. Runner/account choices stay deferred;
-   all80aggregate gates remain pending and no full-product ETA is supported.
+1. Inspect4new hangup jobs; retain
+   exact native evidence. Hangup never claims restored termios/terminalEOF or
+   full captured transcript. All retained negatives keep public/fullcancel false.
+2. Diagnose150AMD64publicationexec actual allocation/original native-start refusal
+   before intended faults. Preserve no-receipt container-start prefix; no mutation
+   retry/admin substitution/unknown-cause inference from unrelated green jobs.
+3. Finish owner unknown/foreground/restoration and qualified full active
+   cancellation/recovery/public Podman workflow, preserving verified boundary.
+4. Complete mandatorynativeVM/WSL2equivalence, portabletrusted injection,
+   dependency/networkpolicies, separatelylimited realagents, sixfinalpackages/
+   reproducibility/docs/finalreview. Runner/accountchoices deferred; all80pending.
+   Use CURRENT_STATUS.md for concise cross-agent review; no defensible fullETA.
 
 Read the139 early backend/security reviews before stop/kill/wait or terminal work.
 Stop ACK is not literal daemon-handler join; KILL204/wait200/forced exec removal

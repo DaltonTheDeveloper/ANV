@@ -257,7 +257,7 @@ def main():
     parser.add_argument('output')
     parser.add_argument('--managed-service', action='store_true')
     parser.add_argument('--work-flow', action='store_true')
-    parser.add_argument('--work-shard', choices=['legacy','signed','recovery','pty-legacy','pty-signed','pty-legacy-authority','pty-signed-authority','pty-legacy-cancel','pty-signed-cancel','pty-legacy-detach','pty-signed-detach'])
+    parser.add_argument('--work-shard', choices=['legacy','signed','recovery','pty-legacy','pty-signed','pty-legacy-authority','pty-signed-authority','pty-legacy-cancel','pty-signed-cancel','pty-legacy-detach','pty-signed-detach','pty-legacy-hangup','pty-signed-hangup'])
     parser.add_argument('--publication-shard', choices=['exec','phase'])
     args = parser.parse_args()
     if args.publication_shard and not args.managed_service:
@@ -275,7 +275,7 @@ def main():
               'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
               'host': {'system': platform.system(), 'machine': platform.machine(), 'kernel': platform.release()},
               'commands': [], 'required_capabilities': {}}
-    retain_cancel_fixture = bool(args.work_shard and args.work_shard.endswith(('-cancel','-detach')))
+    retain_cancel_fixture = bool(args.work_shard and args.work_shard.endswith(('-cancel','-detach','-hangup')))
     caps = report['required_capabilities']
     temporary = pathlib.Path(tempfile.mkdtemp(prefix='anv-podman-discovery-'))
     service, server_socket, server_thread = None, None, None
@@ -768,6 +768,8 @@ os.close(procfd);os.close(pidfd)
 
             if retain_cancel_fixture:
                 terminal = json.loads(work_test.stdout)
+                is_hangup=args.work_shard.endswith('-hangup')
+                expected_action='owner-hangup' if is_hangup else 'owner-detach' if args.work_shard.endswith('-detach') else 'owner-sigterm'
                 report['retained_work_refusal'] = terminal
                 assert work_test.returncode==0 and terminal['retained_refusal_pass'] is True and terminal['qualification_pass'] is False
                 assert terminal['classification']=='ACTUAL_NATIVE_PODMAN_OWNER_CANCEL_RETAINED_REFUSAL_ONLY' and terminal['shard']==args.work_shard and type(terminal['uid']) is int and terminal['uid']==0
@@ -775,8 +777,13 @@ os.close(procfd);os.close(pidfd)
                 assert terminal['driver_sha256']==hashlib.sha256(pathlib.Path('harness/podman_work_pty.py').read_bytes()).hexdigest()
                 assert len(terminal['case_reports'])==len(terminal['interactions'])==1
                 case=terminal['case_reports'][0]
-                assert case['retained_refusal_pass'] is True and case['qualification_pass'] is False and case['terminal_eof'] is True and case['owner_stderr_eof'] is True and case['owner_result_text_withheld'] is True
-                assert case['original_termios_restored_before_fixture_cleanup'] is True and terminal['original_termios_restored_before_fixture_cleanup'] is True and not case.get('fixture_forced_kill',False)
+                assert case['retained_refusal_pass'] is True and case['qualification_pass'] is False and case['terminal_eof'] is (not is_hangup) and case['owner_stderr_eof'] is True
+                assert case['original_termios_restored_before_fixture_cleanup'] is (not is_hangup) and terminal['original_termios_restored_before_fixture_cleanup'] is (not is_hangup) and not case.get('fixture_forced_kill',False)
+                if is_hangup:
+                    assert case['terminal_closed_by_owner_action'] is True and case['terminal_capture_complete'] is False and case['terminal_restoration_observation']=='unavailable-after-actual-hangup' and case['captured_prefix_has_no_owner_result_text'] is True
+                    assert 'owner_result_text_withheld' not in case and terminal['interactions'][0]['terminal_master_closed_after_ack'] is True and terminal['interactions'][0]['terminal_unavailable_after_hangup'] is True
+                else:
+                    assert case['owner_result_text_withheld'] is True
                 data=base64.b64decode(case['terminal_base64'],validate=True)
                 owner=base64.b64decode(case['owner_stderr_base64'],validate=True)
                 assert len(data)+len(owner)<=1<<20 and hashlib.sha256(data).hexdigest()==case['terminal_sha256'] and hashlib.sha256(owner).hexdigest()==case['owner_stderr_sha256']
@@ -797,13 +804,15 @@ os.close(procfd);os.close(pidfd)
                 assert all(work[k] is False for k in ['public_work_admitted','pty_qualified','active_cancellation_cleanup_qualified','full_product_completion'])
                 row=work['cases'][0]
                 assert type(row['projected']) is bool and row['projected'] is args.work_shard.startswith('pty-signed')
-                assert row['case']==str(row['projected']).lower()+'-'+('owner-detach' if args.work_shard.endswith('-detach') else 'owner-sigterm') and row['mode']==('owner-detach' if args.work_shard.endswith('-detach') else 'owner-sigterm') and row['error'] is False
+                assert row['case']==str(row['projected']).lower()+'-'+expected_action and row['mode']==expected_action and row['error'] is False
                 assert type(row['owner_cli_exit_code']) is int and type(row['exit_code']) is int and row['owner_cli_exit_code']==row['exit_code']==1 and row['exit_code_role']=='owner-refusal-not-guest-status'
                 assert all(row[k] is True for k in ['success','source_retained','owner_refusal','patch_withheld','native_original_identity_snapshot','exact_resource_sets_retained','cleanup_only_recovery_ineligible','journal_identity_and_bytes_unchanged']) and row['cleanup_completed'] is False
                 assert 'manual_patch_tree_verified' not in row and 'patch_sha256' not in row
                 signal=row['signal_receipt']
                 assert all(signal[k] is True for k in ['control_accepted','child_live_before_control','joined_without_force','owner_stderr_eof']) and signal['control_action']==row['mode']
-                if row['mode']=='owner-detach':
+                if row['mode']=='owner-hangup':
+                    assert signal['signal_dispatched'] is False and signal['child_live_before_signal'] is False
+                elif row['mode']=='owner-detach':
                     assert signal['signal_dispatched'] is False and signal['child_live_before_signal'] is False and type(terminal['interactions'][0]['detach_input_bytes_written']) is int and terminal['interactions'][0]['detach_input_bytes_written']==2
                 else:
                     assert signal['signal_dispatched'] is True and signal['child_live_before_signal'] is True

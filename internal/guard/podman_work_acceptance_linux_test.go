@@ -42,19 +42,27 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	pty := strings.HasPrefix(shard, "pty-")
 	authorityShard := strings.HasSuffix(shard, "-authority")
 	detachShard := strings.HasSuffix(shard, "-detach")
-	cancelShard := strings.HasSuffix(shard, "-cancel") || detachShard
+	hangupShard := strings.HasSuffix(shard, "-hangup")
+	retainedMode := "owner-sigterm"
+	if detachShard {
+		retainedMode = "owner-detach"
+	}
+	if hangupShard {
+		retainedMode = "owner-hangup"
+	}
+	cancelShard := strings.HasSuffix(shard, "-cancel") || detachShard || hangupShard
 	modes := []string{"full", "stream-failure", "all-deleted", "noop"}
 	if pty {
 		mode := os.Getenv("ANV_PODMAN_WORK_PTY_MODE")
-		if cancelShard && ((!detachShard && mode != "owner-sigterm") || (detachShard && mode != "owner-detach")) || !cancelShard && ((!authorityShard && mode != "full" && mode != "stream-failure") || (authorityShard && mode != "plan-change" && mode != "signer-change") || mode == "signer-change" && shard != "pty-signed-authority") {
+		if cancelShard && mode != retainedMode || !cancelShard && ((!authorityShard && mode != "full" && mode != "stream-failure") || (authorityShard && mode != "plan-change" && mode != "signer-change") || mode == "signer-change" && shard != "pty-signed-authority") {
 			t.Fatal("explicit independent PTY owner case required")
 		}
 		modes = []string{mode}
 	}
 	switch shard {
-	case "legacy", "pty-legacy", "pty-legacy-authority", "pty-legacy-cancel", "pty-legacy-detach":
+	case "legacy", "pty-legacy", "pty-legacy-authority", "pty-legacy-cancel", "pty-legacy-detach", "pty-legacy-hangup":
 		projectedCases = []bool{false}
-	case "signed", "pty-signed", "pty-signed-authority", "pty-signed-cancel", "pty-signed-detach":
+	case "signed", "pty-signed", "pty-signed-authority", "pty-signed-cancel", "pty-signed-detach", "pty-signed-hangup":
 		projectedCases = []bool{true}
 	case "recovery":
 	default:
@@ -73,6 +81,10 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 		var stop context.CancelFunc
 		parent, stop = signal.NotifyContext(parent, os.Interrupt, syscall.SIGTERM)
 		defer stop() // fixture failure requests joined cancellation, never cleanup proof
+		if hangupShard {
+			signal.Ignore(syscall.SIGHUP)
+			defer signal.Reset(syscall.SIGHUP)
+		}
 	}
 	ctx, cancel := context.WithTimeout(parent, 15*time.Minute)
 	defer cancel()
@@ -267,7 +279,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 							e = nil // verified nonzero guest status is an expected positive
 						}
 					}
-					if cancelShard && ownerExit == 1 && ctx.Err() == nil && signalReceipt["control_action"] == mode && signalReceipt["control_accepted"] == true && signalReceipt["child_live_before_control"] == true && ((!detachShard && signalReceipt["signal_dispatched"] == true && signalReceipt["child_live_before_signal"] == true) || (detachShard && signalReceipt["signal_dispatched"] == false)) && signalReceipt["joined_without_force"] == true && strings.Contains(ownerDiagnostics.String(), "returned no result; retain the selected profile/runtime state;") {
+					if cancelShard && ownerExit == 1 && ctx.Err() == nil && signalReceipt["control_action"] == mode && signalReceipt["control_accepted"] == true && signalReceipt["child_live_before_control"] == true && ((!detachShard && !hangupShard && signalReceipt["signal_dispatched"] == true && signalReceipt["child_live_before_signal"] == true) || ((detachShard || hangupShard) && signalReceipt["signal_dispatched"] == false)) && signalReceipt["joined_without_force"] == true && strings.Contains(ownerDiagnostics.String(), "returned no result; retain the selected profile/runtime state;") {
 						e = nil
 					} else if authorityRefusal && ownerExit == 1 && ownerDiagnostics.String() == "ANV: operation refused (invalid input, permissions, or incomplete feature)\n" && ctx.Err() == nil {
 						e = nil // expected owner-authority refusal; never guest status

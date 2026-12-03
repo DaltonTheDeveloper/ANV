@@ -80,6 +80,8 @@ def journal_observation(root):
 
 
 def authority_modes(shard):
+    if shard in ['pty-legacy-hangup','pty-signed-hangup']:
+        return ['owner-hangup']
     if shard in ['pty-legacy-detach','pty-signed-detach']:
         return ['owner-detach']
     if shard in ['pty-legacy-cancel','pty-signed-cancel']:
@@ -93,7 +95,7 @@ def authority_modes(shard):
 
 
 def work_classification(shard):
-    if shard.endswith(('-cancel','-detach')):
+    if shard.endswith(('-cancel','-detach','-hangup')):
         return 'ACTUAL_NATIVE_PODMAN_OWNER_CANCEL_RETAINED_REFUSAL_ONLY'
     return ('ACTUAL_NATIVE_PODMAN_POSTRUN_AUTHORITY_REFUSAL_COMPONENT_ONLY'
             if shard.endswith('-authority') else 'ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY')
@@ -187,8 +189,8 @@ def request_owned_cancel(runtime_root, mode):
         try:
             info = os.fstat(fd)
             assert stat.S_ISREG(info.st_mode) and info.st_uid == 0 and info.st_nlink == 1 and stat.S_IMODE(info.st_mode)==0o600 and info.st_size==0
-            assert mode in ['owner-sigterm','owner-detach']
-            token = b'detach-input\n' if mode=='owner-detach' else b'cancel-sigterm\n'
+            assert mode in ['owner-sigterm','owner-detach','owner-hangup']
+            token = b'terminal-hangup\n' if mode=='owner-hangup' else b'detach-input\n' if mode=='owner-detach' else b'cancel-sigterm\n'
             assert os.pwrite(fd,token,0)==len(token)
             os.fsync(fd)
             assert os.pread(fd,33,0)==token
@@ -199,13 +201,28 @@ def request_owned_cancel(runtime_root, mode):
         os.close(directory)
 
 
+def terminal_unavailable_after_hangup(slave, original_identity):
+    info = os.fstat(slave)
+    assert stat.S_ISCHR(info.st_mode) and (info.st_dev,info.st_ino,info.st_rdev)==original_identity, 'original open terminal descriptor required'
+    try:
+        termios.tcgetattr(slave)
+    except termios.error as error:
+        assert error.args[0]==errno.EIO, 'terminal disappearance must be actual native EIO, not a lost descriptor'
+        return True
+    return False
+
+
 def run_case(binary, shard, mode, deadline):
+    hangup_case = mode=='owner-hangup'
+    terminal_lost = False
     environment = {'PATH': '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'}
     for name in ['ANV_PODMAN_SERVICE_PROFILE', 'ANV_PODMAN_WORK_IMAGE', 'ANV_PODMAN_WORK_CLI', 'ANV_PODMAN_WORK_SHARD']:
         assert os.environ.get(name)
         environment[name] = os.environ[name]
     environment['ANV_PODMAN_WORK_PTY_MODE'] = mode
     master, slave = os.openpty()
+    slave_info = os.fstat(slave)
+    original_identity = (slave_info.st_dev,slave_info.st_ino,slave_info.st_rdev)
     original = termios.tcgetattr(slave)
     set_size = lambda rows, cols: fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack('HHHH', rows, cols, 0, 0))
     set_size(24, 80)
@@ -228,6 +245,12 @@ def run_case(binary, shard, mode, deadline):
     observation = journal_observation(None)
     expected_names = [('true' if shard.startswith('pty-signed') else 'false')+'-'+mode]
 
+    def restored_observation():
+        if terminal_lost:
+            assert terminal_unavailable_after_hangup(slave, original_identity)
+            return False
+        return termios.tcgetattr(slave)==original
+
     def setup():
         os.setsid()
         fcntl.ioctl(0, termios.TIOCSCTTY, 0)
@@ -248,7 +271,7 @@ def run_case(binary, shard, mode, deadline):
                 selector.unregister(key.fd)
                 continue
             (terminal if key.data == 'terminal' else diagnostics).extend(chunk)
-            assert len(terminal)+len(diagnostics) <= 1 << 20, 'complete synthetic transcript bound'
+            assert len(terminal)+len(diagnostics) <= 1 << 20, 'captured synthetic output bound'
         while b'\n' in diagnostics[diagnostic_offset:]:
             end = diagnostics.index(b'\n', diagnostic_offset)
             line = bytes(diagnostics[diagnostic_offset:end]).decode()
@@ -264,13 +287,16 @@ def run_case(binary, shard, mode, deadline):
                 assert os.path.isabs(runtime_root) and Path(runtime_root).name == 'state'
             elif line.startswith('ANV_PODMAN_PTY_CONTROL_ACK='):
                 action=line.split('=',1)[1]
-                assert current is not None and action==mode and mode in ['owner-sigterm','owner-detach'] and 'control_acknowledged' not in current
+                assert current is not None and action==mode and mode in ['owner-sigterm','owner-detach','owner-hangup'] and 'control_acknowledged' not in current
                 current['control_acknowledged']=action
             elif line.startswith('ANV_PODMAN_PTY_CASE_END='):
                 assert current and line.split('=', 1)[1] == current['case'] and current['stage'] == 'finish'
-                restored = final_restored if slave is None else termios.tcgetattr(slave) == original
-                assert restored is True, 'exact termios after each owner result'
-                current['restored_before_fixture_cleanup'] = True
+                restored = final_restored if slave is None else restored_observation()
+                assert restored is (not hangup_case), 'restoration is unavailable only after actual hangup'
+                current['restored_before_fixture_cleanup'] = restored
+                if hangup_case:
+                    assert terminal_lost
+                    current['terminal_unavailable_after_hangup']=True
                 report['interactions'].append(current)
                 current = None
         return bool(events)
@@ -300,12 +326,22 @@ def run_case(binary, shard, mode, deadline):
             elif stage == 'initial-control' and observation['resize_ack_hints'] >= 1:
                 current['stage'], current['stage_deadline'] = 'initial-size', now+10
             elif stage == 'initial-size' and b'ANV_REVIEWED_SIZE=24,80' in observed:
-                if mode in ['owner-sigterm','owner-detach']:
+                if mode in ['owner-sigterm','owner-detach','owner-hangup']:
                     current['control_identity'] = request_owned_cancel(runtime_root, mode)
-                    current['stage'], current['stage_deadline'] = ('detach-control' if mode=='owner-detach' else 'finish'), now+90
+                    current['stage'], current['stage_deadline'] = ('hangup-control' if hangup_case else 'detach-control' if mode=='owner-detach' else 'finish'), now+90
                     continue
                 set_size(40, 100)
                 current['stage'], current['stage_deadline'] = 'changed-control', None
+            elif stage=='hangup-control' and current.get('control_acknowledged')=='owner-hangup':
+                assert termios.tcgetattr(slave)!=original
+                selector.unregister(master)
+                os.close(master)
+                master=None
+                terminal_lost=True
+                assert terminal_unavailable_after_hangup(slave, original_identity)
+                current['terminal_master_closed_after_ack']=True
+                report['terminal_closed_by_owner_action']=True
+                current['stage'],current['stage_deadline']='finish',now+90
             elif stage=='detach-control' and current.get('control_acknowledged')=='owner-detach':
                 assert termios.tcgetattr(slave)!=original
                 assert os.write(master,b'\x10\x11')==2
@@ -331,9 +367,10 @@ def run_case(binary, shard, mode, deadline):
                 current['next_query'] = now+.25
             if current['stage_deadline'] is not None:
                 assert now < current['stage_deadline'], 'guest control observation deadline'
-        # Measure before closing the parent slave. Then require actual PTY
-        # EIO/EOF and owner-stderr EOF before hashing the complete transcript.
-        final_restored = termios.tcgetattr(slave) == original
+        # Measure before closing the parent slave. Hangup keeps a captured
+        # prefix only; other cases require actual PTY EIO/EOF. All require
+        # genuine protected owner-stderr EOF.
+        final_restored = restored_observation()
         os.close(slave)
         slave = None
         drain_deadline = min(deadline, time.monotonic()+10)
@@ -345,9 +382,9 @@ def run_case(binary, shard, mode, deadline):
         prefix = 'ANV_PODMAN_WORK_NORMAL_OBSERVATION='
         rows = [json.loads(line[len(prefix):]) for line in diagnostics.decode().splitlines() if line.startswith(prefix)]
         assert report['exit_code'] == 0 and current is None and len(report['interactions']) == 1
-        assert report['original_termios_restored_before_fixture_cleanup'] is True
+        assert report['original_termios_restored_before_fixture_cleanup'] is (not hangup_case)
         assert len(rows) == 1 and prefix.encode() not in terminal, 'owner-only report channel'
-        cancel_case = shard.endswith(('-cancel','-detach'))
+        cancel_case = shard.endswith(('-cancel','-detach','-hangup'))
         assert rows[0]['qualification_pass'] is (not cancel_case) and rows[0]['shard'] == shard
         if cancel_case:
             assert rows[0]['retained_refusal_pass'] is True
@@ -355,7 +392,7 @@ def run_case(binary, shard, mode, deadline):
         assert rows[0]['cases'][0]['case'] == expected_names[0]
         report['work_observation'] = rows[0]
         if cancel_case:
-            assert_no_owner_result(terminal)
+            assert_no_owner_result(terminal) # captured prefix only after terminal hangup
             row = rows[0]['cases'][0]
             assert row['signal_receipt']['control_identity']==report['interactions'][0]['control_identity']
             assert report['interactions'][0]['control_acknowledged']==mode
@@ -363,7 +400,12 @@ def run_case(binary, shard, mode, deadline):
             assert retained['poison_present'] is False
             assert [r['raw_base64'] for r in retained['records']]==row['records']
             report['retained_prefix_after_checker_exit'] = retained
-            report['owner_result_text_withheld'] = True
+            if hangup_case:
+                report['captured_prefix_has_no_owner_result_text']=True
+                report['terminal_capture_complete']=False
+                report['terminal_restoration_observation']='unavailable-after-actual-hangup'
+            else:
+                report['owner_result_text_withheld'] = True
         elif shard.endswith('-authority'):
             assert_no_owner_result(terminal)
             assert report['interactions'][0]['authority_mutation']['synced'] is True
@@ -382,8 +424,9 @@ def run_case(binary, shard, mode, deadline):
             assert b'ANV_REVIEWED_DONE' not in lines and b'ANV_REVIEWED_TTY_SUBPROCESS' not in lines
         report['interactions'][0]['end_offset'] = len(terminal)
         report['interactions'][0]['terminal_sha256'] = hashlib.sha256(terminal).hexdigest()
-        report['terminal_eof'] = report['owner_stderr_eof'] = True
-        assert b'synthetic-project-value' not in terminal, 'project secret absent from actual transcript'
+        report['terminal_eof'] = not hangup_case
+        report['owner_stderr_eof'] = True
+        assert b'synthetic-project-value' not in terminal, 'project secret absent from captured terminal bytes'
         report['qualification_pass'] = not cancel_case
         report['retained_refusal_pass'] = cancel_case
     except Exception as error:
@@ -405,7 +448,7 @@ def run_case(binary, shard, mode, deadline):
                 except Exception:
                     break
             report['owner_joined_after_fixture_cancel'] = process.poll() is not None
-        report['termios_restored_after_cancel_wait_before_forced_kill'] = final_restored if slave is None else termios.tcgetattr(slave) == original
+        report['termios_restored_after_cancel_wait_before_forced_kill'] = final_restored if slave is None else restored_observation()
     finally:
         if process is not None and process.poll() is None:
             report['fixture_forced_kill'] = True
@@ -420,8 +463,9 @@ def run_case(binary, shard, mode, deadline):
         if process is not None and process.stderr is not None and slave is not None:
             # Sample after owner exit/forced kill; never infer successful restore
             # from a pre-exit sample or from this fixture's following repair.
-            report['original_termios_restored_before_fixture_cleanup'] = termios.tcgetattr(slave) == original
-            termios.tcsetattr(slave, termios.TCSANOW, original)
+            report['original_termios_restored_before_fixture_cleanup'] = restored_observation()
+            if not terminal_lost:
+                termios.tcsetattr(slave, termios.TCSANOW, original)
             os.close(slave)
             slave = None
             drain_deadline = time.monotonic()+2
@@ -434,10 +478,11 @@ def run_case(binary, shard, mode, deadline):
             process.stderr.close()
         # Record restoration BEFORE this fixture-only repair. No failed owner
         # can acquire successful restoration/cleanup from this finally block.
-        if slave is not None:
+        if slave is not None and not terminal_lost:
             termios.tcsetattr(slave, termios.TCSANOW, original)
         selector.close()
-        os.close(master)
+        if master is not None:
+            os.close(master)
         if slave is not None:
             os.close(slave)
     for label, content in [('terminal', terminal), ('owner_stderr', diagnostics)]:
@@ -456,12 +501,12 @@ def main():
     for mode in modes:
         case = run_case(sys.argv[1], shard, mode, deadline)
         cases.append(case)
-        if case.get('retained_refusal_pass' if shard.endswith(('-cancel','-detach')) else 'qualification_pass') is not True:
+        if case.get('retained_refusal_pass' if shard.endswith(('-cancel','-detach','-hangup')) else 'qualification_pass') is not True:
             break
-    passed = len(cases)==len(modes) and all(c.get('retained_refusal_pass' if shard.endswith(('-cancel','-detach')) else 'qualification_pass') is True for c in cases)
+    passed = len(cases)==len(modes) and all(c.get('retained_refusal_pass' if shard.endswith(('-cancel','-detach','-hangup')) else 'qualification_pass') is True for c in cases)
     report = {'classification': work_classification(shard),
-              'qualification_pass': passed and not shard.endswith(('-cancel','-detach')),
-              'retained_refusal_pass': passed and shard.endswith(('-cancel','-detach')),
+              'qualification_pass': passed and not shard.endswith(('-cancel','-detach','-hangup')),
+              'retained_refusal_pass': passed and shard.endswith(('-cancel','-detach','-hangup')),
               'public_work_admitted': False, 'active_cancellation_cleanup_qualified': False,
               'full_product_completion': False, 'shard': shard, 'uid': os.geteuid(),
               'driver_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
