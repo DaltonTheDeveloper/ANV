@@ -94,6 +94,8 @@ def main():
                  'TestReviewedWorkspaceCLIFlowAndRevalidation', 'TestReviewedWorkspaceCLIRejectsUnlockInput']:
         assert '--- PASS: '+test+' (' in native_tests, 'new reviewed-workspace core control did not execute: '+test
     if system == 'linux':
+        for test in ['TestPIDFDPollInterruptedMeasurementBounds', 'TestPIDFDLiveAndTerminatedOwnedProcess']:
+            assert '--- PASS: '+test+' (' in native_tests, 'owned pidfd poll control did not execute: '+test
         for test in ['TestReviewedWorkspaceNativeCandidateRead', 'TestReviewedWorkspaceNativeNoInheritance',
                      'TestReviewedWorkspaceNativePIDAndClose', 'TestReviewedWorkspaceClosedStandardInput']:
             assert '--- PASS: '+test+' (' in native_tests, 'native capability/handle control did not execute: '+test

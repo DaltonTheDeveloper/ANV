@@ -1,0 +1,43 @@
+import hashlib,json,re,shutil,stat,subprocess,zipfile
+from pathlib import Path
+root=Path('/workspace/ANV');out=root/'harness/evidence'
+head='e00ef22763ea0b1e3a79cc6c3894aeaccf6df90a';commit='c4345d1d3a4decef9209d5ca69402b41e5e7a09d'
+git=lambda *args:subprocess.check_output(['git',*args],cwd=root)
+assert git('rev-parse',head+'^{tree}')==git('rev-parse',commit+'^{tree}')
+message='initial public work inputs verified; runtime, image, platform capabilities and terminal not checked; no paths reserved; execution repeats all checks\n'
+rows=[]
+for a in json.loads(Path('/workspace/scratch/anv-167-native-local.json').read_text()):
+ raw=Path(a['local_path']).read_bytes();assert len(raw)==a['size_in_bytes'] and 'sha256:'+hashlib.sha256(raw).hexdigest()==a['digest']
+ assert a['workflow_run']['head_sha']==head
+ with zipfile.ZipFile(a['local_path']) as z:
+  infos=z.infolist();assert len(infos)==3 and {i.filename for i in infos}=={'native-core.json','build-a/SHA256SUMS','build-b/SHA256SUMS'}
+  assert sum(i.file_size for i in infos)<=4<<20 and all(0<i.file_size<=2<<20 and not i.flag_bits&1 and stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG) for i in infos)
+  files={}
+  for i in infos:
+   with z.open(i) as f:b=f.read(i.file_size+1);assert len(b)==i.file_size and not f.read(1)
+   files[i.filename]=b
+  d=json.loads(files['native-core.json']);target=a['name'].removeprefix('native-checksums-').replace('-','/')
+  assert d['target']==target and d['source_commit']==commit
+  assert d['owner_work_plan_native_cli_verified'] is d['owner_work_plan_preflight_native_cli_verified'] is True
+  assert all(c['exit_code']==c['expected_exit_code'] for c in d['commands'])
+  tests=[c for c in d['commands'] if c['argv']==['go','test','-count=1','-v','./...']];assert len(tests)==1 and tests[0]['exit_code']==0
+  for group in ['TestOwnerWorkPlanCurrentInputPreflight','TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache','TestOwnerWorkPlanPreflightClosedCommandAndOutput']:
+   assert re.search(r'^--- PASS: '+group+r' \([0-9.]+s\)$',tests[0]['stdout'],re.M),group
+  saves=[c for c in d['commands'] if len(c['argv'])>2 and c['argv'][1]=='work-plan' and c['exit_code']==0];assert len(saves)==4
+  forms=set()
+  for save in saves:
+   binary,_,path,*args=save['argv'];forms.add(args[0]);digest=save['stdout'].strip();assert re.fullmatch('[0-9a-f]{64}',digest) and save['stdout']==digest+'\n'
+   checks=[c for c in d['commands'] if len(c['argv'])==4 and c['argv'][:3]==[binary,'work-plan-check',path]]
+   assert len(checks)==4 and [c['exit_code'] for c in checks]==[0,1,1,0]
+   assert [c['argv'][3] for c in checks]==[digest,'0'*64,digest,digest]
+   assert checks[0]['stdout']==checks[3]['stdout']==message and checks[1]['stdout']==checks[2]['stdout']==''
+  assert forms=={'work-changes','work-changes-pty','project-work-changes','project-work-changes-pty'}
+  table=files['build-a/SHA256SUMS'];assert table==files['build-b/SHA256SUMS'] and b'\r' not in table and table.endswith(b'\n')
+  assert all(re.fullmatch(rb'[0-9a-f]{64}  [A-Za-z0-9_./-]+',line) for line in table.splitlines())
+  names=[line.split(b'  ',1)[1] for line in table.splitlines()];assert names==sorted(set(names))
+  saved='167-166-'+a['name']+'.zip';shutil.copyfile(a['local_path'],out/saved)
+  rows.append({k:v for k,v in a.items() if k!='local_path'}|{'archive':'harness/evidence/'+saved,'target':target,'report_candidate_sha256':d['candidate_sha256'],'four_compiled_preflight_forms_verified':True,'new_go_groups_verified':True,'AB_receipt_equality_LF_order_verified':True})
+assert len(rows)==6
+result={'source_commit':head,'actual_checkout':commit,'same_full_git_tree':git('rev-parse',commit+'^{tree}').decode().strip(),'classification':'SIX_NATIVE_ORIGINAL_REPORT_AND_CHECKSUM_RECEIPTS_ONLY','artifacts':rows,'source166_preflight_native_component_verified':True,'candidate_bytes_reread':False,'full_source_reread':False,'full_assembly_archive_reread':False,'independent_native_execution':False,'current167_pidfd_acceptance':False,'full_product_completion':False}
+(out/'167-166-native-receipts.json').write_text(json.dumps(result,indent=2)+'\n')
+print('PASS6originalAPI/source/report/compiled4forms+3Gogroups/A-Breceipts; no newbinary/source/assembly/native-execution/current167claim')

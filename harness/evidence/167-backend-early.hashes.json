@@ -1,0 +1,22 @@
+{
+  "baseline_commit": "e00ef22763ea0b1e3a79cc6c3894aeaccf6df90a",
+  "scope": "Read-only early design; no implementation/tests/repro rerun/provider/network/CI/native execution",
+  "reference_sources": {
+    "internal/guard/kernel_linux.go": "9ca9db023568605c361191c6db27570922e43a9989a18f6bb410d525c5351999",
+    "internal/guard/kernel_linux_test.go": "279f6978d5e4f39f63b409c222c6ea45b311863436c380948d8e42626a5325f8",
+    "internal/guard/kernel_session.go": "41429816da280c652eb32a9663517bd1df6d7880cff49fad503393da53b187c1",
+    "internal/guard/work_changes_native_linux.go": "c3f84b1cc6e3f5e1884eab29698cce6aeef63bf39fcc6f204fb7587753cd50f4",
+    "harness/native_core.py": "d708f6b839cd913ab6f63f140b75dbdd16a465f0f08188e6cc3d889374402f17",
+    "harness/reviewed_controls.py": "14e22905604e84fce63a60b06e6a8b000ee7aafae4bf7709c01cb64eb98a3de8",
+    "harness/COMPLETION_CONTRACT.json": "748b0c7d9c12ae22757a088b6563dd00b3e7c6da08e52fc05a3337ab1a4a42e9"
+  },
+  "reference_note": "Baseline Git blobs except current phase-updated contract",
+  "supplied_repro_evidence": {
+    "/workspace/scratch/anv-167-pidfd-repro.go": "5ba50151b4c1c5c3db5fed0633e148e03e050e8cd20df43a037b721fa7886d1c",
+    "/workspace/scratch/anv-167-pidfd-repro.txt": "b8d6e1eb97533ebf84ddc4b6c082a3a08f58e5e219ba067630546a55689d943d"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-167-backend-early.md",
+    "sha256": "9fa81ae9af9d7cbfeed9c3af691f9ab3b92fabb37d97ad92f90e24cd08436230"
+  }
+}

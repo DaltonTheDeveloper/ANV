@@ -68,9 +68,31 @@ func kernelBirth(r *os.Root, pid int) (string, error) {
 	return fields[19], nil
 }
 func pidfdLive(fd int) bool {
-	p := []unix.PollFd{{Fd: int32(fd), Events: unix.POLLIN}}
-	n, e := unix.Poll(p, 0)
-	return e == nil && n == 0
+	return pidfdLiveUsing(fd, unix.Poll)
+}
+
+const pidfdPollAttempts = 8
+
+// A signal interruption is not a process event or a successful measurement.
+// Repeat only that read-only zero-timeout syscall, on the same owned fd, with
+// a fresh result frame and a finite bound. No earlier interrupted result grants
+// liveness; events, other errors and bound exhaustion still refuse.
+func pidfdLiveUsing(fd int, poll func([]unix.PollFd, int) (int, error)) bool {
+	if fd < 0 || int(int32(fd)) != fd || poll == nil {
+		return false
+	}
+	for attempt := 0; attempt < pidfdPollAttempts; attempt++ {
+		p := []unix.PollFd{{Fd: int32(fd), Events: unix.POLLIN}}
+		n, e := poll(p, 0)
+		if p[0].Revents != 0 {
+			return false
+		}
+		if e == unix.EINTR {
+			continue
+		}
+		return e == nil && n == 0
+	}
+	return false
 }
 func kernelNamespaceMapping(peerPID int) error {
 	if peerPID < 1 {
