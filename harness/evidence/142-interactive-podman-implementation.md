@@ -1,5 +1,7 @@
 # 142 private interactive Podman workflow; native acceptance pending
 
+Source2c633c0 has started [exactly four native PTY jobs](142-native-pty-started.json) in [run47026793066](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47026793066). They are not qualified yet.
+
 The finite Podman path could not interact with a terminal coding tool. This
 increment connects owned foreground Tty IO and bounded resize to the existing
 source/seed/candidate/owner-patch and product teardown path. It remains private:
