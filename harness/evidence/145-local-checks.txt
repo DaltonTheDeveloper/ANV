@@ -30,3 +30,16 @@ Nativefixture compile; dedicated fixture absent/skipped
 ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	0.005s
 
 These local controls do not qualify actual Podman or fullnative scope.
+
+Final exact operative e2ba7d4473271409d00d01759472a706cadd4e30 full race
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	(cached)
+?   	github.com/DaltonTheDeveloper/ANV/harness/backendprobe	[no test files]
+?   	github.com/DaltonTheDeveloper/ANV/harness/probe	[no test files]
+ok  	github.com/DaltonTheDeveloper/ANV/internal/approval	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/dotenv	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	63.147s
+ok  	github.com/DaltonTheDeveloper/ANV/internal/securefs	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/stage	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/vault	(cached)
+
+Final same-source vet exit0

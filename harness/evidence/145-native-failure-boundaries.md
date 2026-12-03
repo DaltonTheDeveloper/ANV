@@ -72,7 +72,8 @@ remain unchanged. This reduces only failed-path work, not required acceptance.
 
 ## Validation and independent review
 
-Local Go1.27.4 full race passes (guard62.443s), vet exits0 and32 Python controls
+Final operative e2ba7d4 Go1.27.4 full race passes (guard63.147s) and vet exits0;
+the earlier full race62.443s is retained separately.32 Python controls
 pass4.723s. Final targeted closed-label race controls pass1.022s after context
 labels. The updated native driver compiles and skips without its dedicated root
 fixture; that is not native acceptance. Diffcheck passes. Existing synthetic
