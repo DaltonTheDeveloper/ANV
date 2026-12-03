@@ -3,6 +3,53 @@
 Goal ACTIVE; full cross-platform release BLOCKED/all 80 aggregate gates pending.
 Same branch and draft PR2; no merge, publication, external posts or force push.
 
+## Captured normal PTY acceptance and current limits
+
+The143 PR PTY run47030183118 passed all4 AMD64/ARM64 × legacy/signed shards,
+with8 full/exit7 project cases. [Four original ZIPs/API digests and case index](144-native-pty-positive-results.json)
+retain actual24×80/40×100, guest interrupt/TTY subprocess/created Go test/DONE,
+protected owner receipts, exact patch/manual tree/original/resource flags,
+terminal restoration and two agent-bound resize pairs in every case. Existing
+pinned checks also pass in the independent [offline data review](144-native-data-review.md).
+This is captured normal component acceptance, not new independent native
+execution, binary equality, complete cancellation or public/full-product admission.
+
+Actual PR checkout9e63e995cd81c8bdffa6bf54abeb57a798296bea is a GitHub test merge,
+while its head is2725bdec95eabf7fcdf5c115b63da224e64febcc. Both full Git trees
+are04697901343bcc6da7902c766b9f0d9bf6ef92fb. The early index initially named only
+the head as source; it now explicitly records both actual checkout and head.
+The raw ZIPs were never changed. New144 checkoutee0483a0ae0a59359a55df0d773848d25343bd9a
+likewise has the exact tree ofa1f4b61953d7636ea9ca32598d248622d9d0e429.
+
+All8 passing changed-control waits are11.292–13.060s before their second ACK
+hint; actual guest40×100 follows. This measures why a ten-second window started
+before dispatch was inadequate in these runs. It does not retrospectively
+establish every historical failure cause or turn a hint into an original ACK.
+Provider/action/whole-work deadlines remain unchanged.
+
+Keep the duplicate143 push cohort separate:3/4 PTY and5/6 finite jobs pass;
+ARM64 legacy in each fails the old lifecycle prelude with DELETE transport
+timeout before Work. PR finite has4/6 passing shards (both AMD64 project and
+both cleanup-only recovery) and2 failed ARM project preludes. No union creates
+a full finite pass. [Failed push ZIPs/diagnostics](144-push-failures.json) and
+[failed PR finite ZIPs](144-early-finite-failures.json) preserve all four failures.
+
+New144 layered-image acceptance is still unqualified. Its first AMD64 signed
+case observed both sizes, interrupt and TTY subprocess, then the product refused
+agent outcome before terminal ACK/created Go test/DONE. Both resize ACKs survive,
+termios was restored, no forced fixture kill occurred, and no patch/cleanup was
+qualified. [Original ZIP and diagnostic index](144-layered-pty-failure.json)
+retain the failure. The ARM64 signed case completed the created Go test, then failed product exact
+cleanup with an unknown mutation result; its ZIP and journal prefix are also
+retained in that index. Both legacy shards passed. These are two distinct failures,
+not evidence of a common OOM/IO/image-layer cause. No unknown cleanup is retried.
+New144 has2/4 passing PTY shards and is unqualified.
+
+[Observed scheduling after the push](144-ci-scheduling-after.json) shows exactly
+8 PR workflows and no feature-push duplicates. The older143 runs were not
+cancelled, and144 finite started after its older PR family finished. Current144
+results remain pending/failed, without any gate promotion.
+
 ## Actual new failure evidence
 
 At source `2725bdec95eabf7fcdf5c115b63da224e64febcc`, the PR ARM64 legacy and
@@ -12,7 +59,7 @@ fixture-administrative exact container DELETE. [Both original ZIPs and API
 size/SHA256](144-early-finite-failures.json) are retained. The result remains
 unknown: no retry, inferred ACK, later-absence substitution or cleanup grant.
 It is not the same as an observed parent-context expiration. The exact transport
-cause is still not established. Other source143 results are still being collected.
+cause is still not established. See the completed source143 cohort results above.
 Earlier source2c633c0's six passing finite shards remain historical, separate
 from these failures; successes across different runs do not form a new full pass.
 
@@ -58,8 +105,7 @@ next phase waits in that workflow's event/ref group. GitHub permits one pending
 run and can replace an older pending run with a newer one; this is not a durable
 FIFO or a promise to retain every future queued phase. Avoid repeated operative
 pushes before the pending phase runs. Existing143 PR/push runs are allowed to
-finish; no restart/cancellation is requested. Actual queue behavior will be
-checked after the push.
+finish; no restart/cancellation is requested. Observed queue behavior is recorded above.
 
 ## Validation and independent review
 

@@ -1,5 +1,4 @@
 {
-  "source_commit": "2725bdec95eabf7fcdf5c115b63da224e64febcc",
   "run_id": 47030183185,
   "qualification_pass": false,
   "artifacts": [
@@ -23,5 +22,8 @@
       "diagnostic": "HTTP exchange transport timeout",
       "outcome": "unknown; no retry or cleanup authority"
     }
-  ]
+  ],
+  "pr_head_commit": "2725bdec95eabf7fcdf5c115b63da224e64febcc",
+  "actual_checkout_commit": "9e63e995cd81c8bdffa6bf54abeb57a798296bea",
+  "identical_full_git_tree": "04697901343bcc6da7902c766b9f0d9bf6ef92fb"
 }

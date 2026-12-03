@@ -4,8 +4,12 @@
 
 Two143 ARM64 finite shards failed the old lifecycle prelude before Work; the
 new diagnostic identifies DELETE transport timeout, with the exact result/cause
-still unknown. Original ZIPs and digests are retained. Corrected143 PTY results
-are still being collected.144 separates the original minimal prelude from the
+still unknown. Original ZIPs and digests are retained. The143 PR PTY run passes4/4shards/8normalcases; actual9e63merge tree equals
+2725head. Independent captured-data review passes; public/fullcancel stays
+unqualified. New144 PTY has2/4passinglegacyshards; AMDsigned fails after subprocess/before
+terminalACK, ARMsigned completes GoTest then fails exact cleanup unknown.
+Both failures retain prefixes/no patch.144 separates
+the original minimal prelude from the
 full Go Work image; actual large-image Work and product teardown stay mandatory.
 It also removes duplicate feature push/PR families while preserving every PR,
 main-push/manual job and queuing behind active runs. No gate is promoted.
@@ -14,7 +18,7 @@ Earlier143 findings, six passing2c633finite shards and failed142 PTY artifacts
 remain in their original phase evidence. Full cross-platform goal ACTIVE/release
 BLOCKED; no merge/publication.
 
-Updated 2026-12-03, 03:59 UTC. Prepared for independent ChatGPT/Codex review.
+Updated 2026-12-03, 04:13 UTC. Prepared for independent ChatGPT/Codex review.
 
 ## Historical142 implementation checkpoint before native results
 
