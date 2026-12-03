@@ -45,13 +45,15 @@ identity refusal, actual hangup EIO and closed-descriptor refusal. py_compile
 and diffcheck pass. These are local PTY/owned-child/synthetic controls, not actual
 native Podman acceptance. New four hangup jobs remain pending at commit time.
 
-The backend reviewer caught an impossible printed restoration
+[Backend review](151-backend-review.md) caught an impossible printed restoration
 phase expectation: runtime deliberately excludes an untyped phase from its closed
 diagnostic. Removed that assertion in Go/discovery; actual original-slave EIO and
 canonicalTX refusal supply the proof. Runtime error rendering remains unchanged.
 [Security review](151-security-review.md) confirms the final unavailable/prefix-only
-semantics and unchanged runtime boundary. Six-file exact hashes accompany the final security report. The backend closing
-report is pending at this commit; its confirmed finding is fixed as described.
+semantics and unchanged runtime boundary. Both final reports and exact six-file
+hashes are retained. Backend independent local copied PTY/pure-diagnostic
+controls pass2.048s; original logs, reproducer and initial/final manifests are
+retained alongside the report. No remaining confirmed finding in either scope.
 These bounded reviews do not certify unsupported product scope.
 
 ## Source150 actual results, including failures

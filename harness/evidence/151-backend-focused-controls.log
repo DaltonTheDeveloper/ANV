@@ -1,0 +1,9 @@
+=== RUN   TestPodmanOwnedTerminalNative
+=== RUN   TestPodmanOwnedTerminalNative/hangup
+--- PASS: TestPodmanOwnedTerminalNative (1.02s)
+    --- PASS: TestPodmanOwnedTerminalNative/hangup (1.02s)
+=== RUN   TestReviewHangupDiagnostic
+    review_hangup_diagnostic_test.go:6: guard refused: Podman owner refused; Podman transaction aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa returned no result; retain the selected profile/runtime state; guest/resources may remain; automatic Podman recovery unsupported
+--- PASS: TestReviewHangupDiagnostic (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	2.048s
