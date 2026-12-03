@@ -1,7 +1,7 @@
 # 138 private finite Podman coding workflow and product cleanup
 
 Implemented on the existing branch/PR, after pulling. This is a source-level
-increment awaiting actual two-architecture native CI. It is not public Podman
+increment awaiting actual two-architecture native CI. [In-progress job receipts](138-hosted-in-progress.json) pin source8173621; native LinuxAMD64/ARM64 and macOSARM64, both unit jobs and contract integrity have passed at this capture. The new [Podman acceptance run](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47013684539) is still running; no current artifact proof or Podman result is inferred. It is not public Podman
 CLI admission, PTY, active-cancellation cleanup or full-product completion.
 
 The private normal workflow plans exact TAR/base64 chunks and the full journal

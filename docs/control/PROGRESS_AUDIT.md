@@ -1,6 +1,6 @@
 # Progress and review brief
 
-Updated 2026-12-03, 01:39 UTC. Prepared for independent ChatGPT/Codex review.
+Updated 2026-12-03, 01:44 UTC. Prepared for independent ChatGPT/Codex review.
 
 ## Current Podman implementation checkpoint
 
@@ -8,7 +8,7 @@ Phase138 implements a private finite source/edit/test/reviewed-patch collection
 flow with product-owned teardown and unspent-seal cleanup-only recovery. Local
 full race checks pass; review findings on retirement/ancestry revalidation and
 diagnostics are fixed. Actual native AMD64/ARM64 acceptance is pending in the new
-workflow. Read [138 implementation, findings and reproduction](../../harness/evidence/138-implementation.md).
+workflow. [Live run](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47013684539); [captured job receipts](../../harness/evidence/138-hosted-in-progress.json). Native LinuxAMD64/ARM64 and macOSARM64, both unit jobs and contract integrity have passed in this initial capture. Other jobs remain running, with the full-product job failing as required. Read [138 implementation, findings and reproduction](../../harness/evidence/138-implementation.md).
 
 Public Podman admission, interactive PTY and active-cancellation cleanup remain
 unfinished. All80 aggregate full-product cells remain pending; release BLOCKED,
