@@ -1,5 +1,19 @@
 # ANV active handoff
 
+## Current155: live CI progress and review priorities
+
+At source0ee7357, all four new finite cancellation jobs and both recovery jobs
+report success; all six native CLI/core targets and assembly report success.
+The 10:16UTC snapshot is35success/21running/1required-full-product-failure
+across57jobs. Eight finite normal shards remain running. Original new artifacts
+are not yet inspected; no complete cohort, public/full-cancel or release claim.
+
+The implemented finite offline owner workflow still needs authority/unknown
+checks and active cancellation/recovery. VM/WSL2, portable trusted-app injection,
+dependency/network/auth/online agents and final release artifacts remain required.
+Read [155 progress](harness/evidence/155-progress.md) for what exists, actual blockers and what reviewers should prioritize.
+Goal ACTIVE; full cross-platform release BLOCKED/all80 aggregate gates pending.
+
 ## Current154: bounded normal shards and finite cancellation checks
 
 All16direct/16CLI/2recovery cases are preserved in separate900s normal contexts;
