@@ -1,27 +1,31 @@
 # ANV review brief
 
-Updated 2026-12-03, phase 174. Same `feat/anv-v0.1-verification` and
+Updated 2026-12-03, phase 175. Same `feat/anv-v0.1-verification` and
 [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Full product BLOCKED; goal active; all 80 aggregate completion gates pending.**
 These aggregate gates each require more than the passing component tests.
 
 ## Read this before judging progress
 
-Current174 fixes a demonstrated test assumption: both actual source76b650 Windows
-AMD64/ARM64 runs now pass aligned stream/default-name/private/read-only/copy/ADS
-controls, then fail only the two directory rename fixtures. The old rename errno
-was not printed. New controls permit only Windows sharing violation32, require
-unchanged custody/no retained output, explicit close, closed-authority refusal
-and successful quiescent rename; live replacement and current-refusal remain
-required where the OS allows them. Production code is unchanged. Actual new
-Windows acceptance and packaged CLI cases remain pending.
-[Source-bound observations and controls](../../harness/evidence/174-native-bundle-rename-controls.md).
+Current175 implements experimental finite remote transport/dispatch around the
+existing signed projection/guard/manual-patch path. Early implementation review
+found a real promoted ReaderFrom capture bypass and named-path/self-image identity
+gap, plus cancellation/publication/retention deficiencies; original reports,
+reproductions, fixes and bounded final review are retained. Local checks pass;
+new native/root and actual guarded remote end-to-end acceptance remain pending.
+This is not VM/WSL2/PTY/online/recovery qualification. [Evidence](../../harness/evidence/175-authenticated-remote-worker.md) ·
+[usable command/configuration guide](../REMOTE_WORKER.md).
 
-The latest product increment (171) adds keyless native application binary bundle
+Source95e5f56 separately passes six native jobs and assembly. Six original
+supplements verify the keyless app-bundle CLI flag and exact source/full tree;
+no current175/whole-platform/new-remote qualification follows.
+[Source-bound proof](../../harness/evidence/175-174-native-bundle-results.json).
+
+The earlier keyless-bundle increment (171) adds keyless native application binary bundle
 preparation: `app-stage` / `app-check`, private read-only copies, machine/dependency
 checks, original retention and digest checks. Native application approval,
 execution, process containment and credential delivery remain unsupported.
-The six-native CLI cases are wired and fresh acceptance is pending.
+Source95e5f56 has scoped six-native CLI proof; the new175 candidate needs refresh.
 [Usage](../NATIVE_APPLICATIONS.md) · [implementation/reviews](../../harness/evidence/171-keyless-native-bundle.md).
 
 Phase 169 repaired documentation only. The previous top-level `PROGRESS.md` opened
@@ -45,7 +49,7 @@ product changes. No merge, publishing, external post or force push is authorized
 | Offline reviewed coding loop on native rootful Linux Docker | [User guide](../USER_GUIDE.md), [reviewed workspace](../design/NATIVE_REVIEWED_WORKSPACE.md), `internal/guard/` | No equivalent desktop VM/WSL2 or online-agent qualification |
 | Explicit experimental native rootful Linux Podman finite and terminal workflows | [Finite guide](../FINITE_PODMAN_WORKFLOW.md), [terminal guide](../PODMAN_TERMINAL_WORKFLOW.md), [recovery limits](../PODMAN_RECOVERY.md) | Full active/unknown cancellation/recovery and common native/VM admission unfinished |
 | Offline dependency installation and saved work plans | [Dependency example](../../examples/dependencies/README.md), [work plans](../WORK_PLANS.md) | Offline local package only; no online registry/auth claim |
-| Keyless native application bundle preparation | [Usage](../NATIVE_APPLICATIONS.md), `internal/nativeapp/`, source-bound local tests/review | Six-native acceptance pending; no native approval, execution or credentials |
+| Keyless native application bundle preparation | [Usage](../NATIVE_APPLICATIONS.md), `internal/nativeapp/`, source-bound local tests/review | Source95e5f56 scoped six-native proof; current175 refresh pending; no approval, execution or credentials |
 | Latest selected-backend capability command | [Usage](../BACKEND_CHECKS.md), [phase-168 evidence](../../harness/evidence/168-source-free-podman-capability.md) | Two actual sourcefd98cc8 receipts verified; current171/native/full-backend admission separate; no recovery/new-platform grant |
 
 The agent must never receive project values, original dotenv files, owner stores,
@@ -86,7 +90,9 @@ comes from unfinished product requirements; no policy cause is invented.
 
 ## Remaining work in priority order
 
-1. Inspect refreshed six-native bundle acceptance and any failed prerequisites.
+1. Inspect fresh175 six-native transport/CLI and Linux root protocol results.
+   Then run actual guarded remote edit/create/delete/test/exit/refusal cases on
+   Docker and Podman with exact packaged CLI bytes and retained originals.
    Preserve original source-bound reports; fix demonstrated defects, retain
    unknown outcomes and reproduce the intended positive/negative case.
 2. Deliver a complete common Docker/Podman owner workflow through native and

@@ -54,6 +54,9 @@ func ownerWorkPath(value string) bool {
 }
 
 func validOwnerWorkArgs(args []string) bool {
+	if len(args) > 0 && args[0] == "remote-work" {
+		return validRemoteWorkArgs(args)
+	}
 	if len(args) == 0 || len(args) > 141 {
 		return false
 	}
@@ -210,6 +213,9 @@ const ownerWorkPlanCheckMessage = "initial public work inputs verified; runtime,
 // authority and does not certify a backend or the saved runtime/profile paths.
 func checkOwnerWorkPlan(ctx context.Context, plan ownerWorkPlan, out io.Writer) error {
 	args := plan.Args
+	if len(args) > 0 && args[0] == "remote-work" {
+		args = args[3:]
+	}
 	for len(args) > 0 && (args[0] == "--runtime-state" || args[0] == "--podman-profile") {
 		args = args[2:] // decodeOwnerWorkPlan has validated exact selector grammar
 	}

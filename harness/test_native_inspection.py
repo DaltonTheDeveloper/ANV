@@ -166,7 +166,7 @@ class NativeInspectionTests(unittest.TestCase):
             original.rename(inputs/('native-core-'+target.replace('/','-')))
         report=inputs/'native-core-windows-arm64/native-core.json'
         original_raw=report.read_bytes();original=json.loads(original_raw)
-        for flag in ['owner_work_plan_native_cli_verified', 'owner_work_plan_preflight_native_cli_verified', 'owner_native_application_bundle_cli_verified']:
+        for flag in ['owner_work_plan_native_cli_verified', 'owner_work_plan_preflight_native_cli_verified', 'owner_native_application_bundle_cli_verified', 'remote_worker_transport_and_key_cli_components_verified']:
             for name,value in [('missing',None),('false',False),('integer',1)]:
                 with self.subTest(flag=flag,name=name):
                     changed=dict(original)
@@ -183,6 +183,7 @@ class NativeInspectionTests(unittest.TestCase):
         self.assertTrue(all(row['owner_work_plan_native_cli_verified'] is True for row in manifest['targets']))
         self.assertTrue(all(row['owner_work_plan_preflight_native_cli_verified'] is True for row in manifest['targets']))
         self.assertTrue(all(row['owner_native_application_bundle_cli_verified'] is True for row in manifest['targets']))
+        self.assertTrue(all(row['remote_worker_transport_and_key_cli_components_verified'] is True for row in manifest['targets']))
         self.assertFalse(manifest['full_product_completion']);self.assertFalse(manifest['publication_authorized'])
 
     def test_actual_checksum_producer_has_platform_independent_order_and_lf(self):

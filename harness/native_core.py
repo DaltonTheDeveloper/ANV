@@ -78,6 +78,11 @@ def main():
                  'TestOwnerWorkPlanPreflightClosedCommandAndOutput']:
         assert '--- PASS: '+test+' (' in native_tests, 'owner work-plan control did not execute: '+test
     print('Native public owner work-plan canonical/dispatch/current-authority controls executed=true')
+    for test in ['TestRemoteCanonicalFramesAndCaptureBounds', 'TestRemotePinnedSSHAndOrderedFiniteResult',
+                 'TestRemoteSSHRefusalsWithholdPayloadAndResult', 'TestRemoteTransportKeyDomainAndSourceFreeCheck',
+                 'TestRemoteOwnerClosedGrammarAndSavedPlan', 'TestRemoteOwnerKeygenIgnoresStdinAndRetainsOnOutputFailure',
+                 'TestRemoteFinalBindingBeforePatchPublication']:
+        assert '--- PASS: '+test+' (' in native_tests, 'remote transport component control did not execute: '+test
     for test in ['TestPodmanCapabilityFixedPublicInputsAndResult', 'TestPodmanCapabilityPreflightRejectsBeforeWork',
                  'TestPodmanCapabilityCommandExactDispatchAndOutcome', 'TestPodmanCapabilityClosedOwnerGrammar']:
         assert '--- PASS: '+test+' (' in native_tests, 'source-free capability control did not execute: '+test
@@ -233,6 +238,15 @@ if ($LASTEXITCODE -ne 0) { throw 'Private synthetic application input failed' }
 if ($LASTEXITCODE -ne 0) { throw 'Private synthetic application owner failed' }
 ''', encoding='utf-8')
             command(['powershell.exe', '-NoProfile', '-NonInteractive', '-File', protect, '-Target', app_source])
+        remote_key = app_inputs / 'remote-transport.key'
+        public_transport = command([binary, 'remote-keygen', remote_key])
+        assert public_transport.startswith(b'ssh-ed25519 ') and public_transport.endswith(b'\n')
+        saved_transport = remote_key.read_bytes()
+        assert json.loads(saved_transport)['kind'] == 'anv-remote-worker-transport-key-1'
+        command([binary, 'remote-keygen', remote_key], expected=1)
+        assert remote_key.read_bytes() == saved_transport
+        command([binary, 'remote-check', app_inputs / 'missing-profile.json', '0'*64, 'sha256:'+'0'*64], expected=1)
+        assert remote_key.read_bytes() == saved_transport
         app_bundle = root / 'app-bundle'
         staged = command([binary, 'app-stage', app_source, app_bundle])
         manifest_bytes = (app_bundle / 'manifest.json').read_bytes()
@@ -538,6 +552,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Private synthetic application owner failed' }
               'owner_work_plan_native_cli_verified': True,
               'owner_work_plan_preflight_native_cli_verified': True,
               'owner_native_application_bundle_cli_verified': True,
+              'remote_worker_transport_and_key_cli_components_verified': True,
               'commands': records}
     (output / 'native-core.json').write_text(json.dumps(result, indent=2))
     print(f'Native {args.target} CLI/core smoke PASS; full completion gates remain pending')

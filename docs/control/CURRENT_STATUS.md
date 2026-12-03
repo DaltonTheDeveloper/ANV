@@ -1,26 +1,26 @@
 # ANV current status
 
-Updated 2026-12-03, phase 174. Goal ACTIVE; full cross-platform v0.1 BLOCKED.
-All 80 aggregate completion gates remain pending. Same branch and draft PR #2;
-no merge or publication authorized.
+Updated2026-12-03, phase175. Goal ACTIVE; full cross-platform v0.1 BLOCKED.
+All80 aggregate gates pending. Same branch/draft PR #2; no merge/publication.
 
-Both actual source76b650 Windows AMD64/ARM64 native logs pass aligned stream
-queries, private/read-only publication, binary-copy and ADS refusal controls.
-The only Go failures are the two pinned-directory rename fixtures. Packaged CLI
-cases have not run. The fixture correction requires unchanged custody, explicit
-close, closed-authority refusal and quiescent rename success for Windows error32;
-other targets still require live replacement refusal. Production code unchanged.
+Experimental remote finite worker transport/dispatch is implemented with pinned
+SSH, dedicated private transport auth, source-free capability before public file
+intake and the existing guest guard/local signed-projection manual-patch pipeline.
+Review-found capture, actual-running-image and cancellation/binding issues are
+fixed. Local full race/vet and72 Python checks pass. Fresh native/root and actual
+guarded remote end-to-end acceptance remain pending. Root/sudo is unavailable
+here; mandatory Linux CI controls cover that distinct prerequisite.
 
-Local full race/vet pass; Windows test cross-compilation is not execution.
-Refreshed six-native acceptance remains pending. [Evidence](../../harness/evidence/174-native-bundle-rename-controls.md).
-Native application approval, launch and credential delivery remain unsupported.
+Source95e5f56's six native jobs and assembly pass; six original supplement ZIPs
+verify keyless app-bundle CLI proof at exact source/full tree. This is not new175
+qualification, independent native execution, full source/assembly replay or native
+app approval/launch/credential delivery.
 
-Next: finish six-native bundle acceptance, then common Docker/Podman native/VM/
-WSL2 owner workflow, cancellation/recovery and explicit online policy/separate
-limited agent auth. Full native faults, attack matrix, six final packages,
-reproducibility and final review remain mandatory. Runner/account choices are
-deferred; no full-product completion date is defensible yet.
+VM/no-share/WSL2, remote PTY, online policies/limited real agents, complete recovery,
+portable trusted-app injection/faults, full attack matrix, final packages/repro/
+review remain mandatory. Runner/account choices deferred; no full-product ETA.
 
-Read [progress](../../PROGRESS.md), [review brief](PROGRESS_AUDIT.md),
-[handoff](../../HANDOFF.md), [release gate](../../RELEASE_GATE.json), and the
-[mandatory completion contract](../../harness/COMPLETION_CONTRACT.json).
+[Progress](../../PROGRESS.md) · [review brief](PROGRESS_AUDIT.md) ·
+[usage](../REMOTE_WORKER.md) · [evidence](../../harness/evidence/175-authenticated-remote-worker.md) ·
+[handoff](../../HANDOFF.md) · [gate](../../RELEASE_GATE.json) ·
+[contract](../../harness/COMPLETION_CONTRACT.json).

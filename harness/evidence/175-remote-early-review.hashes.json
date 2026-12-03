@@ -1,0 +1,17 @@
+{
+  "scope": "phase175 early proposal/current owner/guard adapter review only",
+  "reviewed_sha256": {
+    "docs/design/REMOTE_CODING_WORKER.md": "2de853c2119630d84063e8367da45c6f3309d8dad22465cac29ad9bb6ee45d5b",
+    "cmd/anv/work_changes.go": "432e81bd71010d6fe4fe08a320d42af9c2bdfdb643ac0d9b8112a1c9a9ea5a93",
+    "internal/guard/work_changes.go": "d90dc3ac796f32efc23df7d08dcaf5ff230c89e1ceb10ab7ec9bc3bcbde489ca",
+    "internal/guard/podman_owner.go": "b82e1c82dbbde2ff64ca658466c3b3b4447035c738b1750e5277c957ff891766"
+  },
+  "snapshot": "/workspace/scratch/anv-175-remote-early-50n5q8tg",
+  "report": {
+    "path": "/workspace/scratch/anv-175-remote-early.md",
+    "sha256": "af5dede3a54aec9f3894baf3ed6bfbdc3d11788a2ca07f760fff1f8290781586"
+  },
+  "verdict": "feasible trusted finite bridge; enablement blocked pending explicit intake/completion/retention/local-authority contracts",
+  "independent_execution": "none; no tests/native/provider/network/history replay",
+  "limits": "no hostile-worker attestation, native desktop VM/WSL2/PTY/online/recovery/release qualification"
+}

@@ -58,6 +58,21 @@ jobs:
         if: startsWith(matrix.target, 'linux/')
         shell: bash
         run: python harness/migration_filesystems.py native-out/anv /dev/shm "$RUNNER_TEMP" native-out/migration-cross-filesystem.json --with-fsize-failure
+      - name: Root-owned remote worker protocol controls
+        if: startsWith(matrix.target, 'linux/')
+        shell: bash
+        run: |
+          sudo -n env ANV_REQUIRE_ROOT_PROTOCOL=1 GOTOOLCHAIN=local GOENV=off GOWORK=off GOFLAGS= \
+            GOCACHE="$RUNNER_TEMP/anv-remote-root-cache" "$(command -v go)" test -race \
+            ./internal/remotework -run '^TestRemoteWorker(RootProtocolOrderingAndRefusals|PinsActualRunningImage)$' \
+            -count=1 -v > remote-root-protocol.txt
+          python -c "from pathlib import Path; assert 'ANV_REMOTE_ROOT_PROTOCOL_PASS' in Path('remote-root-protocol.txt').read_text()"
+      - uses: actions/upload-artifact@v4
+        if: always() && startsWith(matrix.target, 'linux/')
+        with:
+          name: remote-root-protocol-${{ matrix.artifact }}
+          path: remote-root-protocol.txt
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: success()
         with:

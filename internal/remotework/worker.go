@@ -1,0 +1,224 @@
+package remotework
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"io"
+	"os"
+	"path/filepath"
+	"runtime"
+	"strings"
+
+	"github.com/DaltonTheDeveloper/ANV/internal/guard"
+	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
+)
+
+const workerKind = "anv-public-finite-worker-config-1"
+
+type WorkerConfig struct {
+	Kind          string `json:"kind"`
+	Backend       string `json:"backend"`
+	Image         string `json:"image"`
+	StateParent   string `json:"state_parent"`
+	PodmanProfile string `json:"podman_profile"`
+}
+
+type workerOperations struct {
+	capability func(context.Context, string, WorkerConfig) error
+	work       func(context.Context, string, WorkerConfig, request) (Result, error)
+}
+
+func (c WorkerConfig) valid() bool {
+	return c.Kind == workerKind && backendString(c.Backend) && imageString(c.Image) && localPath(c.StateParent) && ((c.Backend == "docker" && c.PodmanProfile == "") || (c.Backend == "podman" && localPath(c.PodmanProfile)))
+}
+
+func guardedWork(ctx context.Context, state string, c WorkerConfig, r request) (Result, error) {
+	if c.Backend == "podman" {
+		x, e := guard.WorkPodmanChangesWithState(ctx, c.PodmanProfile, state, c.Image, r.Files, r.Candidates, r.Argv)
+		if e != nil {
+			return Result{}, Err
+		}
+		return Result{r.Nonce, x.Files, x.Stdout, x.Stderr, x.ExitCode, requestDigest(r)}, nil
+	}
+	var out, stderr cappedOutput
+	x, e := guard.WorkChangesWithState(ctx, state, c.Image, r.Files, r.Candidates, r.Argv, bytes.NewReader(nil), &out, &stderr)
+	if e != nil {
+		return Result{}, Err
+	}
+	return Result{r.Nonce, x.Files, out.Bytes(), stderr.Bytes(), x.ExitCode, requestDigest(r)}, nil
+}
+
+func guardedCapability(ctx context.Context, state string, c WorkerConfig) error {
+	r := request{Files: map[string][]byte{"capability.txt": []byte("ANV public remote capability control\n")}, Candidates: []string{"capability.txt", "optional.txt"}, Argv: []string{"/bin/sleep", "0"}}
+	x, e := guardedWork(ctx, state, c, r)
+	if e != nil || x.ExitCode != 0 || len(x.Files) != 1 || !bytes.Equal(x.Files["capability.txt"], r.Files["capability.txt"]) || len(x.Stdout) != 0 || len(x.Stderr) != 0 {
+		return Err
+	}
+	return nil
+}
+
+type runningWorker struct {
+	file *os.File
+	info os.FileInfo
+}
+
+func openRunningWorker() (*runningWorker, error) {
+	if runtime.GOOS != "linux" || (runtime.GOARCH != "amd64" && runtime.GOARCH != "arm64") {
+		return nil, Err
+	}
+	// This deliberate fixed kernel magic-link open pins the actual running image,
+	// including an old unlinked image after an ordinary atomic binary update.
+	f, e := os.Open("/proc/self/exe")
+	if e != nil {
+		return nil, Err
+	}
+	fi, e := f.Stat()
+	if e != nil || !fi.Mode().IsRegular() || fi.Size() <= 0 || fi.Size() > 128<<20 {
+		f.Close()
+		return nil, Err
+	}
+	return &runningWorker{f, fi}, nil
+}
+
+func fixedIdentityFile(name string) (string, error) {
+	f, e := os.Open(name)
+	if e != nil {
+		return "", Err
+	}
+	b, re := io.ReadAll(io.LimitReader(f, 65))
+	ce := f.Close()
+	if re != nil || ce != nil || len(b) > 64 {
+		return "", Err
+	}
+	return strings.TrimSuffix(string(b), "\n"), nil
+}
+
+func (w *runningWorker) identity() (machine, boot, executable string, e error) {
+	machine, e = fixedIdentityFile("/etc/machine-id")
+	if e != nil {
+		return "", "", "", Err
+	}
+	boot, e = fixedIdentityFile("/proc/sys/kernel/random/boot_id")
+	if e != nil || !digestString(machine, 32) || !validBoot(boot) {
+		return "", "", "", Err
+	}
+	if _, e = w.file.Seek(0, io.SeekStart); e != nil {
+		return "", "", "", Err
+	}
+	h := sha256.New()
+	n, re := io.Copy(h, io.LimitReader(w.file, (128<<20)+1))
+	after, ae := w.file.Stat()
+	if re != nil || ae != nil || n != w.info.Size() || !os.SameFile(w.info, after) || w.info.Size() != after.Size() || !w.info.ModTime().Equal(after.ModTime()) {
+		return "", "", "", Err
+	}
+	return machine, boot, hex.EncodeToString(h.Sum(nil)), nil
+}
+
+// Serve is the fixed trusted-owner entry point, not an agent command. State and
+// durable transaction evidence are retained. Connection loss never proves that
+// resources remain or that cleanup completed; it gives no retry/recovery grant.
+func Serve(parent context.Context, name string, in io.Reader, out io.Writer) (err error) {
+	reader, readOK := in.(io.Closer)
+	writer, writeOK := out.(io.Closer)
+	if !readOK || !writeOK {
+		return Err
+	}
+	ctx, cancel := context.WithTimeout(parent, sessionLimit)
+	defer cancel()
+	closed := make(chan struct{})
+	stop := context.AfterFunc(ctx, func() { defer close(closed); reader.Close(); writer.Close() })
+	defer func() {
+		if !stop() {
+			<-closed
+		}
+		if ctx.Err() != nil {
+			err = Err
+		}
+	}()
+	running, e := openRunningWorker()
+	if e != nil {
+		return Err
+	}
+	defer func() {
+		if running.file.Close() != nil {
+			err = Err
+		}
+	}()
+	return serveUsing(ctx, name, in, out, workerOperations{guardedCapability, guardedWork}, running.identity)
+}
+
+func serveUsing(parent context.Context, name string, in io.Reader, out io.Writer, ops workerOperations, identity func() (string, string, string, error)) error {
+	if contextOK(parent) != nil || runtime.GOOS != "linux" || os.Geteuid() != 0 || ops.capability == nil || ops.work == nil {
+		return Err
+	}
+	raw, configID, e := privateRead(name, 65536)
+	if e != nil {
+		return Err
+	}
+	var c WorkerConfig
+	if canonical(raw, &c) != nil || !c.valid() {
+		return Err
+	}
+	configHash := hash(raw)
+	machine, boot, executable, e := identity()
+	if e != nil {
+		return Err
+	}
+	r, e := os.OpenRoot(c.StateParent)
+	if e != nil {
+		return Err
+	}
+	private := securefs.PrivateRoot(r)
+	closeErr := r.Close()
+	if !private || closeErr != nil {
+		return Err
+	}
+	ctx, cancel := context.WithTimeout(parent, sessionLimit)
+	defer cancel()
+	var hello header
+	if frameRead(in, headerLimit, &hello) != nil || hello.Kind != protocol || !digestString(hello.Nonce, 32) || hello.Backend != c.Backend || hello.Image != c.Image || hello.Expected != (workerBinding{machine, boot, runtime.GOARCH, executable, configHash}) || (hello.RequestSHA256 != "" && !digestString(hello.RequestSHA256, 64)) || contextOK(ctx) != nil {
+		return Err
+	}
+	state := filepath.Join(c.StateParent, "remote-"+hello.Nonce)
+	if guard.InitRuntimeState(state) != nil || ops.capability(ctx, state, c) != nil || contextOK(ctx) != nil {
+		return Err
+	}
+	current := func() bool {
+		now, id, e := privateRead(name, 65536)
+		m, b, x, ie := identity()
+		return e == nil && id == configID && hash(now) == configHash && ie == nil && m == machine && b == boot && x == executable
+	}
+	if !current() || frameWrite(out, headerLimit, ready{hello, machine, boot, runtime.GOARCH, executable, configHash}) != nil {
+		return Err
+	}
+	// Capability-only closes its input here. A genuine EOF is required; a
+	// missing or truncated request must never be confused with that choice.
+	var prefix [1]byte
+	n, re := in.Read(prefix[:])
+	if n == 0 && re == io.EOF {
+		if hello.RequestSHA256 != "" {
+			return Err
+		}
+		return contextOK(ctx)
+	}
+	if n != 1 || re != nil {
+		return Err
+	}
+	var requestValue request
+	if frameRead(io.MultiReader(bytes.NewReader(prefix[:]), in), requestLimit, &requestValue) != nil || requestValue.Nonce != hello.Nonce || requestDigest(requestValue) != hello.RequestSHA256 || !validRequest(requestValue) || realEOF(in) != nil || contextOK(ctx) != nil || !current() {
+		return Err
+	}
+	result, e := ops.work(ctx, state, c, requestValue)
+	if e != nil || contextOK(ctx) != nil || !current() || !validResult(result, hello.Nonce, hello.RequestSHA256, requestValue.Candidates) {
+		return Err
+	}
+	if frameWrite(out, resultLimit, result) != nil {
+		return Err
+	}
+	if contextOK(ctx) != nil || !current() {
+		return Err
+	}
+	return nil
+}

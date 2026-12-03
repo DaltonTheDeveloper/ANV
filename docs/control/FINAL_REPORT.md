@@ -1,6 +1,37 @@
 # Full product completion is BLOCKED
 
-## Current 174: preserve native pinned-root protection in bundle tests
+## Current 175: experimental authenticated remote finite worker
+
+Added `remote-keygen`, `remote-check` and finite signed-projection `remote-work`,
+including saved work-plan support. Pure-Go pinned SSH, dedicated domain-tagged
+private transport auth, exact machine/boot/running-image/config bindings and a
+canonical request digest protect one connection. A source-free capability check
+precedes public file intake; actual Work repeats the existing Docker/Podman
+guard. Host signer/snapshot/change-plan checks and manual patch construction
+remain, with transport resampling after output and before publication.
+
+Early/implementation review found and fixed a promoted-method capture bypass,
+named-path running-image misidentification, cancellation/closure and publication
+binding gaps. Original findings/reproductions and final bounded review are
+retained. Local full race/vet and72 Python controls pass. This workspace has no
+root/sudo; root worker protocol controls and fresh six-native transport/CLI tests
+are mandatory in CI and remain pending. Actual guarded remote end-to-end,
+desktop VM/no-share, WSL2, PTY, online auth/network and full recovery are not
+qualified. [Usage](../REMOTE_WORKER.md) · [evidence](../../harness/evidence/175-authenticated-remote-worker.md).
+
+Separately, source95e5f56 passes all six native jobs and assembly. Six original
+supplement ZIPs verify keyless application bundle CLI proof at the exact merge
+checkout/full tree. This is original report inspection, not independent native
+execution or qualification of new175. Full source/assembly archives were not
+reread. No native app approval, launch or credentials are implemented.
+
+Full product BLOCKED/all80 aggregate gates pending; goal ACTIVE. Same branch/
+draft PR #2, no merge/publication. Next: source-matched native/root results and
+actual guarded remote edit/create/delete/test/refusal cases on both backends,
+then dedicated native/VM/WSL2 setup/recovery and limited real online agents.
+Runner/account choices remain deferred; the entire completion contract remains.
+
+## Historical 174: preserve native pinned-root protection in bundle tests
 
 Actual source76b650 Windows AMD64/ARM64 logs pass aligned/default-stream/private/
 read-only publication, binary-copy and ADS controls. Both fail only the bundle

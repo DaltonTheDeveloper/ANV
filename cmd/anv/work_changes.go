@@ -98,6 +98,12 @@ func runWorkChanges(ctx context.Context, args []string, in io.Reader, out io.Wri
 // The function parameter is a closed host adapter/test seam. CLI selection is
 // limited to built-in Docker or explicit Podman, never a plugin/environment hook.
 func runWorkChangesUsing(ctx context.Context, args []string, in io.Reader, out io.Writer, state string, work changesWorkRunner) error {
+	return runWorkChangesUsingFinal(ctx, args, in, out, state, work, nil)
+}
+
+// A remote owner adapter adds its current transport binding at the existing
+// final publication boundary. Ordinary Docker/Podman paths keep all checks.
+func runWorkChangesUsingFinal(ctx context.Context, args []string, in io.Reader, out io.Writer, state string, work changesWorkRunner, finalCheck func() error) error {
 	if ctx.Err() != nil || len(args) == 0 || !isWorkChanges(args[0]) {
 		return stage.Err
 	}
@@ -185,6 +191,14 @@ func runWorkChangesUsing(ctx context.Context, args []string, in io.Reader, out i
 	}
 	if e = ctx.Err(); e != nil {
 		return e
+	}
+	if finalCheck != nil {
+		if e := finalCheck(); e != nil {
+			return e
+		}
+		if e := ctx.Err(); e != nil {
+			return e
+		}
 	}
 	if e = writeNew(args[6], patch); e != nil {
 		return e

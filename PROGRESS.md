@@ -10,28 +10,33 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Area | Implemented progress | Remaining requirement |
 | --- | --- | --- |
 | CLI and vault | Common literal dotenv, encrypted owner-private storage, inert references, retained originals, migration/rotation/backup/recovery and signed projections; scoped six-native tests recorded | Portable trusted-application injection, exhaustive faults, actual WSL2 and current full-product native acceptance |
-| Coding workflow | Offline edit/test/subprocess/reviewed create/edit/delete patches; Docker and explicit experimental Podman finite/terminal paths on admitted native rootful Linux | Equivalent desktop VM/WSL2 paths, full cancellation and recovery |
+| Coding workflow | Offline edit/test/subprocess/reviewed create/edit/delete patches; Docker and explicit experimental Podman finite/terminal paths on admitted native rootful Linux | Actual remote guard acceptance, equivalent desktop VM/WSL2 paths, full cancellation and recovery |
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
 | Release | MIT source, native candidate builds and component evidence | Final six-target packages/installers, reproducibility, attack matrix and final independent review |
 
-Latest increment **174** corrects the bundle revalidation fixture for pinned
-Windows directories. Both actual Windows AMD64/ARM64 logs now show the aligned
-stream query, private/read-only publication, binary copy and ADS refusal controls
-passing. The two remaining failures are fixture rename attempts; packaged CLI
-cases have not run. The corrected fixture requires unchanged custody, explicit
-handle closure and a successful quiescent rename on Windows, and keeps live
-replacement checks where the OS allows them. [Evidence](harness/evidence/174-native-bundle-rename-controls.md).
+Latest increment **175** implements an experimental authenticated finite remote
+Linux worker: signed public projection, source-free capability before payload,
+existing Docker/Podman guard and the unchanged local manual patch pipeline.
+Dedicated transport authentication never becomes project or agent authentication.
+[Usage and limits](docs/REMOTE_WORKER.md) · [implementation/reviews](harness/evidence/175-authenticated-remote-worker.md).
 
-Local full race passes (nativeapp 4.526s; other compiled packages cached); vet
-exits 0. Windows test binaries cross-compile; actual refreshed Windows acceptance
-is pending. Production code and all 80 required gates are unchanged. Native
-application approval, execution and credential delivery remain unsupported.
+Local full race/vet and72 Python checks pass. Review-found capture, running-image,
+cancellation and publication binding gaps are fixed with original reproductions
+retained. Actual guarded remote end-to-end and fresh native/root acceptance are
+pending. This workspace has no root/sudo; CI requires root protocol controls.
+VM/no-share/WSL2, remote PTY, online policies/provider auth and full recovery are
+not qualified by transport tests.
+
+Source **95e5f56** separately passes all six native jobs and assembly. Its six
+original supplementary ZIPs verify keyless bundle CLI controls and exact source/
+full tree. This does not qualify the new175 candidate or native app execution/
+credentials. [Proof](harness/evidence/175-174-native-bundle-results.json).
 
 Prior product **fd98cc8** finished **70 success / 1 failure across 71 jobs**;
 only the mandatory incomplete-product gate fails. Both original Linux AMD64/ARM64
 capability receipts pass API/ZIP/source/full-tree and strict35-record checks.
 This is original receipt inspection, not independent native execution or a
-full-backend/current171 qualification. No candidate/full-source/assembly payloads
+full-backend/new175 qualification. No candidate/full-source/assembly payloads
 were reread. [Proof](harness/evidence/171-170-capability-results.json) ·
 [final job statuses](harness/evidence/171-170-jobs.json).
 
