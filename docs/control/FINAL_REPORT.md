@@ -1,6 +1,21 @@
 # Full product completion is BLOCKED
 
-## Current 175: experimental authenticated remote finite worker
+## Current 176: correct root CI log placement
+
+Actual source491a7ae Linux AMD64/ARM64 native CLI/core and mandatory root protocol
+steps pass. Original root ZIP/API/source/full-tree checks verify all six protocol
+cases and the held-image control. Jobs then fail supplementary packaging because
+the root log was written inside the checkout; clean-source validation correctly
+refuses it. [Evidence](../../harness/evidence/176-ci-clean-checkout.md).
+
+Moved only root log output/read/upload to runner temp. Required cases/marker,
+clean-checkout guard, budgets and runtime code remain. No ignore/clean waiver.
+Fresh complete native packaging is pending; root protocol component controls
+are not guarded remote backend/VM/agent qualification. Full product BLOCKED/all80
+pending; goal ACTIVE. Same branch/draft PR #2; no merge/publication. Continue
+actual packaged-CLI remote acceptance on both backends and all remaining scope.
+
+## Historical 175: experimental authenticated remote finite worker
 
 Added `remote-keygen`, `remote-check` and finite signed-projection `remote-work`,
 including saved work-plan support. Pure-Go pinned SSH, dedicated domain-tagged

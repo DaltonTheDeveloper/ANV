@@ -1,13 +1,19 @@
 # ANV review brief
 
-Updated 2026-12-03, phase 175. Same `feat/anv-v0.1-verification` and
+Updated 2026-12-03, phase 176. Same `feat/anv-v0.1-verification` and
 [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Full product BLOCKED; goal active; all 80 aggregate completion gates pending.**
 These aggregate gates each require more than the passing component tests.
 
 ## Read this before judging progress
 
-Current175 implements experimental finite remote transport/dispatch around the
+Current176 corrects a demonstrated CI output-placement defect: source175's
+Linux CLI/core and required root controls pass, but the root log is untracked in
+the checkout and packaging correctly refuses it. The fix moves only that log to
+runner temp; source validation stays strict. [Receipts/fix](../../harness/evidence/176-ci-clean-checkout.md).
+Full native packaging and actual guarded remote acceptance remain pending.
+
+Earlier175 implements experimental finite remote transport/dispatch around the
 existing signed projection/guard/manual-patch path. Early implementation review
 found a real promoted ReaderFrom capture bypass and named-path/self-image identity
 gap, plus cancellation/publication/retention deficiencies; original reports,

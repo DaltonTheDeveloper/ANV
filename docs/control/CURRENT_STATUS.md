@@ -1,7 +1,14 @@
 # ANV current status
 
-Updated2026-12-03, phase175. Goal ACTIVE; full cross-platform v0.1 BLOCKED.
+Updated2026-12-03, phase176. Goal ACTIVE; full cross-platform v0.1 BLOCKED.
 All80 aggregate gates pending. Same branch/draft PR #2; no merge/publication.
+
+Source491a7ae Linux CLI/core and root protocol steps pass; both jobs then fail
+supplementary packaging because the new root log dirties the source checkout.
+Only log output/read/upload moves to runner temp. Clean-source validation and
+all required cases/budgets remain. [Evidence](../../harness/evidence/176-ci-clean-checkout.md).
+Fresh complete packaging remains pending; root protocol controls do not qualify
+real remote backend execution.
 
 Experimental remote finite worker transport/dispatch is implemented with pinned
 SSH, dedicated private transport auth, source-free capability before public file

@@ -1,0 +1,25 @@
+{
+  "scope": "176 workflow output-placement only; original175 native root component reports, no runtime or gate change",
+  "files": [
+    {
+      "path": "harness/evidence/176-175-remote-root-protocol-linux-amd64.zip",
+      "bytes": 479,
+      "sha256": "665de599799f1c85ce6d48193b8e5293e6257ab0f2205ecc0264a5ec7dfddbc6"
+    },
+    {
+      "path": "harness/evidence/176-175-remote-root-protocol-linux-arm64.zip",
+      "bytes": 479,
+      "sha256": "54a1c383eef1bdfb354ca5cc882c2330a6ffcb4d40c99575c3c4b77314fe6d83"
+    },
+    {
+      "path": "harness/evidence/176-175-root-results.json",
+      "bytes": 2090,
+      "sha256": "dc988742063b1a1208f0ca24eabbdb85422779010cf441cbb976b3687c082994"
+    },
+    {
+      "path": "harness/evidence/176-ci-clean-checkout.md",
+      "bytes": 2768,
+      "sha256": "f400176641e4119c37af6088d81d688461cafe5d31cb75115bc25235fda0c517"
+    }
+  ]
+}

@@ -14,7 +14,13 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
 | Release | MIT source, native candidate builds and component evidence | Final six-target packages/installers, reproducibility, attack matrix and final independent review |
 
-Latest increment **175** implements an experimental authenticated finite remote
+Latest increment **176** fixes root CI log placement. Source491a7ae passes both
+Linux CLI/core and root protocol steps, but the log dirties the checkout and
+supplementary packaging correctly refuses it. The log now lives in runner temp;
+source checks and required controls stay intact. [Original results/fix](harness/evidence/176-ci-clean-checkout.md).
+Fresh complete native packaging and actual guarded remote acceptance are pending.
+
+Earlier increment **175** implements an experimental authenticated finite remote
 Linux worker: signed public projection, source-free capability before payload,
 existing Docker/Podman guard and the unchanged local manual patch pipeline.
 Dedicated transport authentication never becomes project or agent authentication.
