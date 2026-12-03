@@ -1,0 +1,30 @@
+{
+  "scope": "local host tooling protocol smoke only; not sandbox/nativeDocker/ANV/exactNode22image qualification",
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "rows": [
+    {
+      "ignore_scripts": "false",
+      "actual_install_exit": 0,
+      "root_and_dependency_hooks_match_expected": true
+    },
+    {
+      "ignore_scripts": "true",
+      "actual_install_exit": 0,
+      "root_and_dependency_hooks_match_expected": true
+    }
+  ],
+  "ordinary_installed_package_used_by_subprocess": true,
+  "offline_registry_ENOTCACHED": true,
+  "synthetic_directory": "/tmp/anv-163-npm-protocol-xnte2myj",
+  "full_product_complete": false,
+  "fixture_hashes": {
+    "package.json": "0972f16e7b72a79ea937b65ab31cb7f3116d32a40131d2141f1137ffdcf859ec",
+    "network.cjs": "148e1c080d2970701dbffc81bf30f92ef536a118f0542a8d51f1b562879da924",
+    "main.cjs": "453e95add3caa140875a1b3bb93830cf82f66f7788755a8eebd96d883eae9b31",
+    "task.cjs": "8d358ad36c4eda327f04f4db3f26853cb1ca46526952623c30137acd4a07bff5",
+    "obsolete.txt": "093f28376c129db401d3fe9850d369752f00b86893c0fe69f7a14554525d46ad",
+    "vendor/helper/package.json": "cc67e35d77211e65a982f1c4fb7d977f28ba4d1e80c9012cda3e66dc82034023",
+    "vendor/helper/index.cjs": "20c5c0b11d8b15fe4ab8ff6c40a22059305ae306cb884b52e4588f4cb7bebb43"
+  }
+}

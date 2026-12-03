@@ -53,7 +53,10 @@ class NativeInspectionTests(unittest.TestCase):
             if target=='darwin/amd64':source[9]=3 # different gzip OS header, identical raw tar
             files['anv-source.tar.gz']=bytes(source)
             for filename,raw in files.items():(build/filename).write_bytes(raw)
-            (build/'SHA256SUMS').write_bytes(''.join(inspection.digest(raw)+'  '+filename+'\n' for filename,raw in sorted(files.items())).encode())
+            checksum_bytes=''.join(inspection.digest(raw)+'  '+filename+'\n' for filename,raw in sorted(files.items())).encode()
+            if target.startswith('windows/'):
+                checksum_bytes=checksum_bytes.replace(b'\n',b'\r\n')
+            (build/'SHA256SUMS').write_bytes(checksum_bytes)
         (directory/('anv.exe' if target.startswith('windows/') else 'anv')).write_bytes(binary)
         system,arch=target.split('/')
         report={k:True for k in inspection.FLAGS}
@@ -130,6 +133,27 @@ class NativeInspectionTests(unittest.TestCase):
                 output=self.root/('refused-'+mode)
                 with self.assertRaises(ValueError):inspection.package_native(original,output,'linux/amd64',self.commit,repo=self.repo)
                 self.assertFalse(output.exists())
+
+    def test_windows_original_checksum_newlines_are_exact(self):
+        for target in ['windows/amd64','windows/arm64','linux/amd64']:
+            for ending in ['LF','CRLF','mixed','bare-CR','mismatch','extra']:
+                with self.subTest(target=target,ending=ending):
+                    original=self.native_input(target,'-'+ending)
+                    first=original/'build-a/SHA256SUMS';second=original/'build-b/SHA256SUMS'
+                    normal=first.read_bytes().replace(b'\r\n',b'\n')
+                    changed={'LF':normal,'CRLF':normal.replace(b'\n',b'\r\n'),
+                             'mixed':normal.replace(b'\n',b'\r\n',1),'bare-CR':normal.replace(b'\n',b'\r'),
+                             'mismatch':normal,'extra':normal+b'\n'}[ending]
+                    first.write_bytes(changed);second.write_bytes(changed)
+                    if ending=='mismatch':second.write_bytes(changed.replace(b'\n',b'\r\n'))
+                    output=self.root/('output-'+target.replace('/','-')+'-'+ending)
+                    accepts=ending=='LF' or ending=='CRLF' and target.startswith('windows/')
+                    if accepts:
+                        inspection.package_native(original,output,target,self.commit,repo=self.repo)
+                        self.assertEqual((output/'build-a.SHA256SUMS').read_bytes(),changed)
+                    else:
+                        with self.assertRaises(ValueError):inspection.package_native(original,output,target,self.commit,repo=self.repo)
+                        self.assertFalse(output.exists())
 
     def test_zip_and_external_binding_refusals(self):
         _,output,index,archive,sha,_=self.package()

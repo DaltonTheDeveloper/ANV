@@ -3,6 +3,9 @@
 MIT-licensed, local-first experimental credential isolation for coding agents.
 **Full-product release gate: BLOCKED. Native cross-platform and online-agent completion is mandatory; use synthetic data for development.**
 
+Current work, tests, failures and review priorities are in
+[CURRENT_STATUS.md](docs/control/CURRENT_STATUS.md) and the existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
+
 ANV parses common literal dotenv into an encrypted owner-private vault.
 The public `.anv` contains inert `NAME=anv://NAME` references. List and doctor
 show names/status only. `anv work` runs an offline coding program against selected
@@ -33,13 +36,20 @@ for each backend's verified scope.
 An explicit [experimental finite Podman owner path](docs/FINITE_PODMAN_WORKFLOW.md)
 now connects that edit/test/patch flow to the protected Podman profile. It gives
 the guest empty stdin and returns captured output after normal cleanup. New CLI
-native qualification, full cancellation, VM/WSL2 and online-agent gates remain pending.
+acceptance is recorded with its source-specific scope; full cancellation,
+VM/WSL2 and online-agent gates remain pending.
 
 The separately selected [Podman owner terminal workflow](docs/PODMAN_TERMINAL_WORKFLOW.md)
 supports the same reviewed coding loop on native rootful Linux. Known-terminal
 rejected results can now complete exact cleanup without files/status/patch; live
-terminal bytes already shown cannot be recalled. Fresh native acceptance of that
-cleanup path remains pending.
+terminal bytes already shown cannot be recalled. Twelve scoped signed/legacy
+AMD64/ARM64 cleanup cases pass at the recorded source; current acceptance and
+unsupported limits remain explicit in the linked evidence.
+
+The [offline dependency example](examples/dependencies/README.md) installs a
+reviewed local npm package inside the disposable coding workspace, uses it in a
+subprocess and exports an edit/create/delete patch. New native acceptance is
+pending. Online registry access and separate agent authentication remain unfinished.
 
 The untrusted agent must stay inside the guard. An agent with unrestricted shell
 access to the owner's host can bypass this boundary. Owners must review the

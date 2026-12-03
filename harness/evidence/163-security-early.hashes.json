@@ -1,0 +1,21 @@
+{
+  "baseline": "e0203e4b1843032e4571cadefff639240b726566",
+  "scope": "early offline local npm dependency architecture only",
+  "baseline_source_sha256": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "internal/guard/guard.go": "285ba6fdceed52fc3aec8a7da1f7b3119e9c30146930a5dd2a4101ae853d2aa4",
+    "internal/guard/work.go": "b1857dcb894cbb487ef1c357e4b7b3efb62f9b0a8e82b63114ce329c64ac37a0",
+    "internal/guard/work_changes.go": "d90dc3ac796f32efc23df7d08dcaf5ff230c89e1ceb10ab7ec9bc3bcbde489ca",
+    "internal/guard/work_changes_native_linux.go": "c52b19880696e672abc027375b4a8860754b23c61fdb6064899ba7666b2dd380",
+    "internal/guard/backend.go": "5951733af54b260acbe187b0ddc51ae33b65d505ec97092d66ac90c4db925030",
+    "harness/reviewed_workspace.sh": "1e00531ca45a103d36290abe457f8807c080d5c9c1902d0f24dde285d9d5a672",
+    "harness/reviewed_workspace.py": "2229d383f61423bfb684346dfd7b1f012ae39092725c935db9866ebfd4629f21",
+    ".github/workflows/reviewed-workspace.yml": "7bd3e677fc6608d97edb7d05fc455af192fca49bcb4e705cb24969b683bc65c5",
+    "docs/USER_GUIDE.md": "cdc0bcb3fea23174734ad78cc7192b8dd4ba1100cf05e989c94eecaa6c13e26d"
+  },
+  "report_sha256": "c395501354fe01b8c1c69e23296bbdb63c9adbbba4631156f3c589695a1b31a6",
+  "initial_image_constraint": "direct Node base Env conflicts with guard; refined scratch final accepted at design level",
+  "confirmed_inherent_design_blockers": [],
+  "implementation_reviewed": false,
+  "reviewer_tests_image_provider_network_ci_operations": false
+}

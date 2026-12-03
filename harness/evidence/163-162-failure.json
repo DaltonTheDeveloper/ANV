@@ -1,0 +1,29 @@
+{
+  "id": 15740351519,
+  "name": "podman-pty-amd64-pty-signed-detach",
+  "size_in_bytes": 38131,
+  "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15740351519",
+  "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15740351519/zip",
+  "expired": false,
+  "created_at": "2026-12-03T15:22:37Z",
+  "expires_at": "2027-03-03T15:13:16Z",
+  "updated_at": "2026-12-03T15:22:37Z",
+  "digest": "sha256:42e1b355375cb71941e6ba2e0ba732c16f843dcb35f3205f9c807143b24f6124",
+  "workflow_run": {
+    "id": 47135899923,
+    "repository_id": 1478773009,
+    "head_repository_id": 1478773009,
+    "head_branch": "feat/anv-v0.1-verification",
+    "head_sha": "e0203e4b1843032e4571cadefff639240b726566"
+  },
+  "observed_lines": [
+    "    podman_operations_acceptance_test.go:293: synthetic exec inspect {\"CanRemove\":true,\"ContainerID\":\"8b75e728a559b62086d438fba5e0e3fb33c913c67e8a017db7118a54ec73c1d7\",\"DetachKeys\":\"ctrl-p,ctrl-q\",\"ExitCode\":1,\"ID\":\"169ae6e414a0abe0556714cf478180f96f2fed569ff4efa94448a81d32e23834\",\"OpenStderr\":true,\"OpenStdin\":false,\"OpenStdout\":true,\"Running\":false,\"Pid\":0,\"ProcessConfig\":{\"arguments\":[\"exec-test\"],\"entrypoint\":\"/probe\",\"privileged\":false,\"tty\":false,\"user\":\"65534:65534\"}}",
+    "    podman_operations_acceptance_test.go:293: actual finite exec status: guard refused: finite exec final native session terminal=true code=1 wire={Status:101 ContentType:tcp Upgrade:application/vnd.docker.multiplexed-stream Connection:Upgrade}",
+    "--- FAIL: TestPodmanAuthenticatedLifecycle (25.84s)"
+  ],
+  "pty_error_type": null,
+  "pty_error_message": null,
+  "cause": "unknown",
+  "cleanup_or_absence_claim": false,
+  "qualification_pass": false
+}

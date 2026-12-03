@@ -156,7 +156,14 @@ def validate_payload(files, target, commit, source, repo=None):
     sums[binary_name(target)] = digest(files['candidate.bin'])
     sums['anv-source.tar.gz'] = source['sha256']
     expected = ''.join(sha+'  '+name+'\n' for name,sha in sorted(sums.items())).encode()
-    require(files['build-a.SHA256SUMS']==files['build-b.SHA256SUMS']==expected, 'original build checksum membership/equality')
+    # The unchanged native build producer uses Path.write_text. Native Windows
+    # translates LF to CRLF; preserve original table bytes and exact A/B equality.
+    # No generic whitespace normalization, mixed endings or Unix CRLF admission.
+    encodings = [expected]
+    if target.startswith('windows/'):
+        encodings.append(expected.replace(b'\n',b'\r\n'))
+    require(files['build-a.SHA256SUMS']==files['build-b.SHA256SUMS'] and
+            files['build-a.SHA256SUMS'] in encodings, 'original build checksum membership/equality')
     if target.startswith('linux/'):
         cross = json_object(files['migration-cross-filesystem.json'])
         require(cross['source_commit']==commit and cross['binary_sha256']==digest(files['candidate.bin']) and cross['source_checkout_clean'] is True, 'cross-filesystem source binding')

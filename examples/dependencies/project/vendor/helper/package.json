@@ -1,0 +1,1 @@
+{"name":"anv-offline-helper","version":"1.0.0","main":"index.cjs","scripts":{"install":"node -e \"require('node:fs').writeFileSync('install-hook-ran.txt','synthetic dependency lifecycle ran\\n')\""}}

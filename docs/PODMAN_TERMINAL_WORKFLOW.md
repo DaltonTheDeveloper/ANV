@@ -35,7 +35,10 @@ ANV0; accepted nonzero PTY statuses map to their verified value. This differs
 from the [finite workflow](FINITE_PODMAN_WORKFLOW.md), whose accepted nonzero
 status maps to ANV1.
 
-Implemented in161, awaiting fresh native acceptance: a genuinely terminal status
+Implemented in161; twelve scoped signed/legacy native AMD64/ARM64 cleanup cases
+pass at the source recorded in [162 evidence](../harness/evidence/162-161-native-results.json).
+Configured125/130/255 inputs are not independent numeric guest-status receipts;
+current-source and full-product acceptance remain separate. A genuinely terminal status
 125–255 remains outside result admission, while the existing exact pause/seal/
 cleanup proofs can complete. ANV exits1 with a cleanup-only refusal; it returns
 no selected files, guest status or patch. Terminal output already streamed cannot
