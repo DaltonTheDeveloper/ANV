@@ -1,0 +1,37 @@
+{
+  "base_commit": "ae9f4538b55e802559a7bc8ecc251cbdf6de5592",
+  "snapshot": "/workspace/scratch/anv-161-backend-final-2t7in2j3",
+  "sources": {
+    ".github/workflows/podman-pty.yml": "c4bd1a611f63adb380980827e5b06f6d5bf870f952d81e34fbe1ae98d009b944",
+    ".github/workflows/verify.yml": "e750fce5870c0b52bd3ba8ff6b2b6750ced2d6805b20607294914756c4cf2fcb",
+    "harness/completion.py": "273a046885ae49d850dba56e79d9cca90cd452812e481dcf4329f4d3bc8ef1e3",
+    "harness/podman_discovery.py": "3f635d29349fd6a399546208942c398351b64d6c81b6a52d8edb0b1d316fe165",
+    "harness/podman_work_pty.py": "0167b57f8a8f02d4ad145d4075b92254cb84b6ddf72f190462a5514d5b7d7b13",
+    "harness/probe/changes_linux.go": "7813d98b43ebe4bd9656c6852838ddc37a006022907fdcaa09c40988f429c3a6",
+    "harness/podman_pty_rejected_receipt.py": "b727c509ab73afd04b0a9ee376d13c60e340e19107b3fcf17a63a3eec17d2389",
+    "harness/test_podman_pty_rejected_receipt.py": "1420101c0b2b56e4f3f65e3b70aaf41cdd2c5db486debf457ed7ecec2bce5f08",
+    "internal/guard/podman_exec.go": "adbbb973e383d7ccd762dfdec14d7a6d1e3291c4ba4f009a989bb4f9d90c8424",
+    "internal/guard/podman_exec_tty_linux.go": "5a1a9ee48131c87ba732c61b273bc65c375c9a8f5313d2e530afa3b7385acfcd",
+    "internal/guard/podman_owner_linux.go": "6e747e854cad3be2266d85941810b9d1bcc2e972e1d18067bfb4c41464de8f6b",
+    "internal/guard/podman_rejected_cleanup_test.go": "a02fd82b8df782a577a0392aada2b041e3275eb2352dacf74d5ec8353da014cd",
+    "internal/guard/podman_work_acceptance_linux_test.go": "cc635f595adf4ad6a4172a847fc69da8d22d2e472b7d10e4aca5571ba784f162",
+    "internal/guard/podman_work_cleanup_linux.go": "1925119e3cdc490fe01950e5b12f5c0d1ff3c3775225342c1390f1d6d859ef22",
+    "internal/guard/podman_work_linux.go": "3f98e6e912f5718bdc0fdaaffe0ebd6e27bf08181cb1158a6688dc298d4a1e67",
+    "cmd/anv/main.go": "19426aebab05d8f960f028cdacc7bba0b4fc3c4592aeff834781449ad7f12dab"
+  },
+  "scope": "Read-only bounded phase161 final15 implementation sources plus1 help-only source; no native/provider execution or qualification",
+  "evidence": {
+    "161-normal-parity.py": "1eef879ddfd7c80727e5483c0e1e3ff034bdf797d12733c022b0599369a2face",
+    "161-normal-parity.py.log": "458ab7391684ebfb559a9a58100ac1813b687df63d9d65a3749d4cd240964624",
+    "161-independent-receipt-controls.py": "50b4ad4651d9c9d1222aa0fbaddf2de34be0b944bf08e457b073d158a3b93c9b",
+    "161-independent-receipt-controls.py.log": "377b1a5ca370b9a8253bb7600f12bf7a2dc9787bded9bc00b0df652444bf5f71",
+    "161-local-tests.log": "5b57f060f38202fd1e67f84c022d6ca2c2dbdb521c42b272a055ea8ff2f770e1",
+    "baseline-podman_exec_tty_linux.go.txt": "f1f163702eaeb2fd92719eea98ac2420308579aa7613315976c728a02c4715e3",
+    "161-help-only.diff": "e5b8eff2cf209b2f52f888388bae00218170d0bde68d82313e609b231a54b07d"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-161-backend-final.md",
+    "sha256": "a366e6d3e9afe963b1d48c8449c413b7442e961a71f66ff6e89fc6ef9456a730"
+  },
+  "report_before_help_addendum_sha256": "291e0b76557e1e6660ae27a05f57534d8a178094c3b6548b651940a3ddd53ff3"
+}

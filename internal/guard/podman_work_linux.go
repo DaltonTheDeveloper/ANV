@@ -161,11 +161,12 @@ func workPodmanSession(ctx context.Context, profile, state, image string, files 
 	if terminal == nil {
 		agent, rejectedCleanup, e = g.execFiniteAgent(ctx, plan.argv, input)
 	} else {
-		agent, e = g.execTTY(ctx, plan.argv, terminal)
+		agent, rejectedCleanup, e = g.execTTY(ctx, plan.argv, terminal)
 	}
 	if rejectedCleanup != nil {
 		// Own/close the handoff before any generic error return. This path
-		// never reads candidates or publishes buffered guest output.
+		// never reads candidates or publishes buffered guest output. Live TTY
+		// bytes were already streamed and cannot be recalled.
 		return result, finishRejectedPodmanCleanup(rejectedCleanup, e)
 	}
 	if e != nil || !agent.terminal || agent.code < 0 || agent.code >= 125 {

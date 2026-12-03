@@ -145,6 +145,14 @@ func reviewedChangeProbe(mode string, hostPaths []string) int {
 			time.Sleep(time.Hour) // actual cancellation fixture: no normal completion
 		}
 	}
+	switch mode {
+	case "pty-rejected-125":
+		rejectedCode, mode = 125, "pty-full"
+	case "pty-rejected-130":
+		rejectedCode, mode = 130, "pty-full"
+	case "pty-rejected-255":
+		rejectedCode, mode = 255, "pty-full"
+	}
 	pty := strings.HasPrefix(mode, "pty-")
 	if pty {
 		for _, fd := range []int{0, 1, 2} {

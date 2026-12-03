@@ -1,0 +1,71 @@
+{
+  "baseline": "ae9f4538b55e802559a7bc8ecc251cbdf6de5592",
+  "scope": "16-source Work-only PTY high-result cleanup review, including help-only CLI addendum; native acceptance pending",
+  "source_sha256": {
+    ".github/workflows/podman-pty.yml": "c4bd1a611f63adb380980827e5b06f6d5bf870f952d81e34fbe1ae98d009b944",
+    ".github/workflows/verify.yml": "e750fce5870c0b52bd3ba8ff6b2b6750ced2d6805b20607294914756c4cf2fcb",
+    "harness/completion.py": "273a046885ae49d850dba56e79d9cca90cd452812e481dcf4329f4d3bc8ef1e3",
+    "harness/podman_discovery.py": "3f635d29349fd6a399546208942c398351b64d6c81b6a52d8edb0b1d316fe165",
+    "harness/podman_work_pty.py": "0167b57f8a8f02d4ad145d4075b92254cb84b6ddf72f190462a5514d5b7d7b13",
+    "harness/probe/changes_linux.go": "7813d98b43ebe4bd9656c6852838ddc37a006022907fdcaa09c40988f429c3a6",
+    "harness/podman_pty_rejected_receipt.py": "b727c509ab73afd04b0a9ee376d13c60e340e19107b3fcf17a63a3eec17d2389",
+    "harness/test_podman_pty_rejected_receipt.py": "1420101c0b2b56e4f3f65e3b70aaf41cdd2c5db486debf457ed7ecec2bce5f08",
+    "internal/guard/podman_exec.go": "adbbb973e383d7ccd762dfdec14d7a6d1e3291c4ba4f009a989bb4f9d90c8424",
+    "internal/guard/podman_exec_tty_linux.go": "5a1a9ee48131c87ba732c61b273bc65c375c9a8f5313d2e530afa3b7385acfcd",
+    "internal/guard/podman_owner_linux.go": "6e747e854cad3be2266d85941810b9d1bcc2e972e1d18067bfb4c41464de8f6b",
+    "internal/guard/podman_rejected_cleanup_test.go": "a02fd82b8df782a577a0392aada2b041e3275eb2352dacf74d5ec8353da014cd",
+    "internal/guard/podman_work_acceptance_linux_test.go": "cc635f595adf4ad6a4172a847fc69da8d22d2e472b7d10e4aca5571ba784f162",
+    "internal/guard/podman_work_cleanup_linux.go": "1925119e3cdc490fe01950e5b12f5c0d1ff3c3775225342c1390f1d6d859ef22",
+    "internal/guard/podman_work_linux.go": "3f98e6e912f5718bdc0fdaaffe0ebd6e27bf08181cb1158a6688dc298d4a1e67",
+    "cmd/anv/main.go": "19426aebab05d8f960f028cdacc7bba0b4fc3c4592aeff834781449ad7f12dab"
+  },
+  "report_sha256": "e17db7af4288f0874641aa579e87b39474f35b5898648148922cb9ada8b1ab3a",
+  "artifacts_sha256": {
+    "/workspace/scratch/anv-161-security-source-controls.py": "63954132a47abd4159db0304af2dc337ee047a9f70adfcdd6ea7a815b1c94905",
+    "/workspace/scratch/anv-161-security-source-controls.json": "19b2352b8a1c5f098e24d6e2948ac4b120317b81d736e49a5756722546fb3bce",
+    "/workspace/scratch/anv-161-security-offline-go.log": "f73729dc39265f1f2faeb01e9fd4520010137054c11abb349c40d37ef3c3285f",
+    "/workspace/scratch/anv-161-security-offline-python.log": "8f30b43a8264a3b990c10bef062d2e293c9e47f1de8ecc2736d53a00fec1dee7",
+    "/workspace/scratch/anv-161-security-early.md": "8436b7188316d15a33c99fa418aeefde1e8cf1e949eeb9257f0764e7e5269cb5",
+    "/workspace/scratch/anv-161-security-early.hashes.json": "e93ce4f88b772ff97bad0b1d9d789292cee5a384da5d7df3ba8d8afd84f93942"
+  },
+  "source_parity": {
+    "TTY_entire_file_exact_after_enumerated_signature_context_and_high_branch_normalization": true,
+    "common_capsule_finish_and_API_outer_terminal_close_bodies_unchanged": true,
+    "ownerPTY_only_direct_checked_marker_detection_added": true,
+    "finite_actual_execution_body_unchanged": true,
+    "unchanged_file_sha256": {
+      "internal/guard/podman_provider.go": "53b326148528a5c568f27b0bf0a8d6874ffbec6ec8958681f0c056fa8b14b51f",
+      "internal/guard/podman_terminal_linux.go": "5e829db0487f3d614d61124b66a7e244101c8cd881b281e3beddc261488a0a4b",
+      "internal/guard/podman_owner.go": "b82e1c82dbbde2ff64ca658466c3b3b4447035c738b1750e5277c957ff891766",
+      "internal/guard/podman_work_recovery_linux.go": "8b404a35ca92bde695f61f55c9cf62e81d5a21e87e31667e11814d3bce3f0960",
+      "internal/guard/podman_journal_model.go": "173e86291ad5eb400ce5b0722adb96f03a63c479128c3ca42fe4bb4e87f6d5fb",
+      "internal/guard/work.go": "b1857dcb894cbb487ef1c357e4b7b3efb62f9b0a8e82b63114ce329c64ac37a0",
+      "internal/guard/backend.go": "5951733af54b260acbe187b0ddc51ae33b65d505ec97092d66ac90c4db925030",
+      "cmd/anv/main.go": "7c87a512108be0468eaf97031fa0b080c249fe85c5f9a117c665097bcd0debb9",
+      "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f"
+    },
+    "workflows_only_add_two_shards_and_offline_unit_step": true
+  },
+  "offline_checks": {
+    "go_groups": 4,
+    "go_seconds": 0.008,
+    "tty_witness_negative_cases": 51,
+    "python_methods": 3,
+    "python_receipt_mutations": 14,
+    "python_no_footer_negatives": 5,
+    "python_seconds": 0.008
+  },
+  "git_diff_check_passed": true,
+  "reviewer_real_terminal_provider_network_privileged_native_ci_operations": false,
+  "remaining_confirmed_findings": [],
+  "help_only_addendum": {
+    "file": "cmd/anv/main.go",
+    "source_sha256": "19426aebab05d8f960f028cdacc7bba0b4fc3c4592aeff834781449ad7f12dab",
+    "normalized_entire_main_matches_baseline": true,
+    "other_15_source_hashes_unchanged": true,
+    "prior_15_source_report_sha256": "18be3bc014a87fa6aae97f1cbd1e987388635c3cc2cf469dcd8a89edc5b481ea",
+    "prior_15_source_manifest_sha256": "4681430c765f2a89b7c17d69e5a2775ed235c3bbc69bf30a7287d8d2e5d8e29f",
+    "source_parity_snapshot_note": "prior15 controls retain historical main.go hash; only two help text lines changed afterward",
+    "tests_rerun": false
+  }
+}

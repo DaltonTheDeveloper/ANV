@@ -26,7 +26,8 @@ func workPodmanOwnerPTY(ctx context.Context, profile, state, image string, files
 	r, e := workPodmanTTY(ctx, profile, state, image, files, candidates, argv, in, out)
 	if e != nil {
 		if podmanTransaction("org.anv.run", r.transaction) {
-			e = &PodmanWorkRefusal{Transaction: r.transaction, cause: e}
+			_, completed := e.(*podmanResultCleanupCompleted)
+			e = &PodmanWorkRefusal{Transaction: r.transaction, cause: e, cleanupCompleted: completed}
 		}
 		return WorkPTYResult{}, e
 	}

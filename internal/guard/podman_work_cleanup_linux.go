@@ -39,10 +39,10 @@ type podmanWorkCleanup struct {
 	nativeCloseErr error
 }
 
-// The current finite exec owner serializes under mu and returns only after all
-// of its request/input/output pumps are joined and a genuine terminal ACK was
-// published. Future interactive ownership must join its resize/IO actors before
-// it may call this handover; a metadata seal cannot substitute for those facts.
+// The exec owner serializes under mu and returns only after all request/input/
+// output/resize actors are joined and a genuine terminal ACK was published.
+// Interactive ownership also requires checked terminal restoration. A metadata
+// seal cannot substitute for those facts.
 func (g *journaledPodman) sealWorkCleanup(ctx context.Context) (*podmanWorkCleanup, error) {
 	if g == nil {
 		return nil, Err

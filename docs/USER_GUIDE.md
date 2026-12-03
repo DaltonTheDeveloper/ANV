@@ -269,6 +269,11 @@ agent auth/network/dependency installation, Podman and Windows/macOS/WSL2 backen
 PTY admission remain unsupported. Termios restoration does not reset arbitrary
 terminal-emulator display sequences. Read [PTY scope and tests](design/WORKSPACE_PTY.md).
 
+The separately selected [experimental Podman owner terminal workflow](PODMAN_TERMINAL_WORKFLOW.md)
+requires an explicit protected profile/private runtime state and native rootful
+Linux. Its verified status policy and known-terminal cleanup differ from the
+Docker path above; public cross-platform backend admission remains unqualified.
+
 Atb28f95a, the internal fixed source-free Libpod resource lifecycle also passes
 actual rootful Linux amd64+arm64 tests (review059, actual061, artifacts062).
 Creation, ownership refusals, authenticated running/frozen transitions and exact

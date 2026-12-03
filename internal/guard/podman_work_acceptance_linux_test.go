@@ -40,6 +40,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	projectedCases := []bool{}
 	needRecovery := shard == "recovery"
 	pty := strings.HasPrefix(shard, "pty-")
+	ptyRejectedShard := shard == "pty-legacy-rejected" || shard == "pty-signed-rejected"
 	finiteRejectedShard := shard == "cli-legacy-rejected" || shard == "cli-signed-rejected"
 	finiteAuthorityShard := shard == "cli-legacy-authority" || shard == "cli-signed-authority"
 	finiteCLIShard := shard == "cli-legacy" || shard == "cli-signed" || finiteAuthorityShard
@@ -70,15 +71,15 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	}
 	if pty {
 		mode := os.Getenv("ANV_PODMAN_WORK_PTY_MODE")
-		if cancelShard && mode != retainedMode || !cancelShard && ((!authorityShard && mode != "full" && mode != "stream-failure") || (authorityShard && mode != "plan-change" && mode != "signer-change") || mode == "signer-change" && shard != "pty-signed-authority") {
+		if ptyRejectedShard && mode != "rejected-125" && mode != "rejected-130" && mode != "rejected-255" || !ptyRejectedShard && (cancelShard && mode != retainedMode || !cancelShard && ((!authorityShard && mode != "full" && mode != "stream-failure") || (authorityShard && mode != "plan-change" && mode != "signer-change") || mode == "signer-change" && shard != "pty-signed-authority")) {
 			t.Fatal("explicit independent PTY owner case required")
 		}
 		modes = []string{mode}
 	}
 	switch shard {
-	case "legacy", "cli-legacy-rejected", "cli-legacy", "cli-legacy-authority", "pty-legacy", "pty-legacy-authority", "pty-legacy-cancel", "pty-legacy-detach", "pty-legacy-hangup", "finite-legacy-cancel":
+	case "legacy", "cli-legacy-rejected", "cli-legacy", "cli-legacy-authority", "pty-legacy", "pty-legacy-rejected", "pty-legacy-authority", "pty-legacy-cancel", "pty-legacy-detach", "pty-legacy-hangup", "finite-legacy-cancel":
 		projectedCases = []bool{false}
-	case "signed", "cli-signed-rejected", "cli-signed", "cli-signed-authority", "pty-signed", "pty-signed-authority", "pty-signed-cancel", "pty-signed-detach", "pty-signed-hangup", "finite-signed-cancel":
+	case "signed", "cli-signed-rejected", "cli-signed", "cli-signed-authority", "pty-signed", "pty-signed-rejected", "pty-signed-authority", "pty-signed-cancel", "pty-signed-detach", "pty-signed-hangup", "finite-signed-cancel":
 		projectedCases = []bool{true}
 	case "recovery":
 	default:
@@ -139,7 +140,11 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 		}
 		if pty {
 			observation["classification"] = "ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY"
-			observation["interactive_normal_only"] = !authorityShard && !cancelShard
+			observation["interactive_normal_only"] = !authorityShard && !cancelShard && !ptyRejectedShard
+			if ptyRejectedShard {
+				observation["classification"] = "ACTUAL_NATIVE_PODMAN_PTY_REJECTED_RESULT_CLEANUP_COMPONENT_ONLY"
+				observation["rejected_result_cleanup_only"] = true
+			}
 			observation["retained_refusal_pass"] = cancelShard && !t.Failed() && len(rows) == expectedCases
 			if cancelShard {
 				observation["classification"] = "ACTUAL_NATIVE_PODMAN_OWNER_CANCEL_RETAINED_REFUSAL_ONLY"
@@ -325,6 +330,8 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 						e = nil
 					} else if authorityRefusal && ownerExit == 1 && ownerDiagnostics.String() == "ANV: operation refused (invalid input, permissions, or incomplete feature)\n" && ctx.Err() == nil {
 						e = nil // expected owner-authority refusal; never guest status
+					} else if ptyRejectedShard && ownerExit == 1 && ctx.Err() == nil {
+						e = nil // exact transaction-bound diagnostic is checked below
 					} else if ownerDiagnostics.Len() != 0 {
 						fmt.Fprint(os.Stderr, ownerDiagnostics.String()) // owner-only channel
 						e = Err
@@ -341,6 +348,12 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 							result.transaction = name // identity only; full loader checks below
 						}
 					}
+					if e == nil && ptyRejectedShard {
+						expected := "ANV: guard refused: Podman result policy refusal; Podman transaction " + result.transaction + " returned no result; exact cleanup completed; no reviewed files or guest status returned\n"
+						if ownerDiagnostics.String() != expected || result.transaction == "" {
+							t.Fatal("PTY rejected result lacked exact cleanup-only refusal")
+						}
+					}
 					if e == nil && cancelShard {
 						diagnostic := ownerDiagnostics.String()
 						suffix := "; Podman transaction " + result.transaction + " returned no result; retain the selected profile/runtime state; guest/resources may remain; automatic Podman recovery unsupported\n"
@@ -351,11 +364,11 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 							t.Fatal("retained diagnostic not bound to exact transaction/EOF")
 						}
 					}
-					if e == nil && (authorityRefusal || cancelShard) {
+					if e == nil && (authorityRefusal || cancelShard || ptyRejectedShard) {
 						if _, se := os.Lstat(patchPath); !os.IsNotExist(se) {
 							t.Fatal("owner authority refusal published a patch")
 						}
-						if !cancelShard {
+						if !cancelShard && !ptyRejectedShard {
 							changedPath, beforeBytes := planPath, rawPlan
 							if mode == "signer-change" {
 								changedPath = filepath.Join(owner, "owner.pub")
@@ -414,6 +427,10 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				if pty || finiteCancelShard {
 					row["owner_cli_exit_code"], row["owner_cli_stderr_sha256"] = ownerExit, serviceDigest(ownerDiagnostics.Bytes())
 				}
+				if ptyRejectedShard {
+					row["owner_cli_stderr"] = append([]byte(nil), ownerDiagnostics.Bytes()...)
+					row["runtime_state"] = state
+				}
 				if finiteCancelShard {
 					row["signal_receipt"], row["finite_ready_before_control"] = signalReceipt, finiteReady
 					row["owner_cli_stderr"] = append([]byte(nil), ownerDiagnostics.Bytes()...)
@@ -444,7 +461,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				want := 0
 				if mode == "stream-failure" {
 					want = 7
-				} else if authorityRefusal || cancelShard || finiteRejectedShard {
+				} else if authorityRefusal || cancelShard || finiteRejectedShard || ptyRejectedShard {
 					want = 1
 				}
 				var expectedStderr []byte
@@ -523,11 +540,15 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				}
 				row["records"] = append([][]byte(nil), journal.records...)
 				journal.close()
-				if finiteRejectedShard {
+				if finiteRejectedShard || ptyRejectedShard {
 					row["success"], row["source_retained"], row["exact_resource_sets_restored"], row["cleanup_completed"], row["owner_result_refused"], row["patch_withheld"] = true, true, true, true, true, true
 					row["exit_code"], row["exit_code_role"], row["guest_status_returned"] = 1, "owner-refusal-not-guest-status", false
 					expectedCode := map[string]int{"rejected-125": 125, "rejected-130": 130, "rejected-255": 255}[mode]
 					row["expected_rejected_exit_code"] = expectedCode
+					if ptyRejectedShard {
+						row["live_terminal_bytes_already_streamed"] = true
+						fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CASE_END="+name)
+					}
 					return
 				}
 				if authorityRefusal {

@@ -27,6 +27,7 @@ from podman_work_finite_cancel import validate_report as validate_finite_cancel_
 from finite_authority import validate_finite_authority_row
 from podman_cleanup_receipt import validate_recovery_cases
 from podman_rejected_receipt import CLASSIFICATION as REJECTED_CLASSIFICATION, validate_rejected_row
+from podman_pty_rejected_receipt import CLASSIFICATION as PTY_REJECTED_CLASSIFICATION, validate_pty_rejected_row
 from podman_work_pty import complete_lines as terminal_complete_lines
 
 PATH = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
@@ -261,7 +262,7 @@ def main():
     parser.add_argument('output')
     parser.add_argument('--managed-service', action='store_true')
     parser.add_argument('--work-flow', action='store_true')
-    parser.add_argument('--work-shard', choices=['legacy','signed','recovery','cli-legacy','cli-signed','cli-legacy-rejected','cli-signed-rejected','cli-legacy-authority','cli-signed-authority','finite-legacy-cancel','finite-signed-cancel','pty-legacy','pty-signed','pty-legacy-authority','pty-signed-authority','pty-legacy-cancel','pty-signed-cancel','pty-legacy-detach','pty-signed-detach','pty-legacy-hangup','pty-signed-hangup'])
+    parser.add_argument('--work-shard', choices=['legacy','signed','recovery','cli-legacy','cli-signed','cli-legacy-rejected','cli-signed-rejected','cli-legacy-authority','cli-signed-authority','finite-legacy-cancel','finite-signed-cancel','pty-legacy','pty-signed','pty-legacy-rejected','pty-signed-rejected','pty-legacy-authority','pty-signed-authority','pty-legacy-cancel','pty-signed-cancel','pty-legacy-detach','pty-signed-detach','pty-legacy-hangup','pty-signed-hangup'])
     parser.add_argument('--publication-shard', choices=['exec','phase'])
     args = parser.parse_args()
     if args.publication_shard and not args.managed_service:
@@ -756,12 +757,13 @@ os.close(procfd);os.close(pidfd)
                               'ANV_PODMAN_WORK_CLI='+str(managed_binary),
                               'ANV_PODMAN_WORK_SHARD='+args.work_shard]
             is_pty = args.work_shard.startswith('pty-')
+            is_pty_rejected = args.work_shard in ['pty-legacy-rejected','pty-signed-rejected']
             is_finite_cancel = args.work_shard in ['finite-legacy-cancel','finite-signed-cancel']
             is_finite_authority = args.work_shard in ['cli-legacy-authority','cli-signed-authority']
             is_finite_rejected = args.work_shard in ['cli-legacy-rejected','cli-signed-rejected']
             is_finite_owner = args.work_shard in ['cli-legacy','cli-signed'] or is_finite_authority
             is_authority = args.work_shard.endswith('-authority')
-            pty_modes = (['plan-change', 'signer-change'] if args.work_shard in ['pty-signed-authority','cli-signed-authority'] else ['plan-change']) if is_authority else ['full','stream-failure']
+            pty_modes = ['rejected-125','rejected-130','rejected-255'] if is_pty_rejected else (['plan-change', 'signer-change'] if args.work_shard in ['pty-signed-authority','cli-signed-authority'] else ['plan-change']) if is_authority else ['full','stream-failure']
             pty_count = len(pty_modes)
             if is_pty:
                 work_argv += ['/usr/bin/python3',pathlib.Path('harness/podman_work_pty.py').resolve(),profile_test]
@@ -868,7 +870,7 @@ os.close(procfd);os.close(pidfd)
             if is_pty:
                 terminal = json.loads(work_test.stdout)
                 report['interactive_work_terminal'] = terminal
-                expected_work_classification = 'ACTUAL_NATIVE_PODMAN_POSTRUN_AUTHORITY_REFUSAL_COMPONENT_ONLY' if is_authority else 'ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY'
+                expected_work_classification = PTY_REJECTED_CLASSIFICATION if is_pty_rejected else 'ACTUAL_NATIVE_PODMAN_POSTRUN_AUTHORITY_REFUSAL_COMPONENT_ONLY' if is_authority else 'ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY'
                 assert terminal['classification']==expected_work_classification
                 assert terminal['qualification_pass'] is True and terminal['shard']==args.work_shard and type(terminal['uid']) is int and terminal['uid']==0
                 assert all(terminal[key] is False for key in ['public_work_admitted','active_cancellation_cleanup_qualified','full_product_completion'])
@@ -911,11 +913,13 @@ os.close(procfd);os.close(pidfd)
             if is_finite_authority:
                 assert work['postrun_authority_refusal_only'] is True
             if is_pty:
-                assert work['interactive_normal_only'] is (not is_authority)
+                assert work['interactive_normal_only'] is (not is_authority and not is_pty_rejected)
+                if is_pty_rejected:
+                    assert work['rejected_result_cleanup_only'] is True and terminal['rejected_result_cleanup_only'] is True
                 assert work['postrun_authority_refusal_only'] is is_authority
                 assert work['owner_cli_used'] is True and work['owner_cli_sha256']==hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest()
             assert all(work[key] is False for key in ['public_work_admitted','pty_qualified','active_cancellation_cleanup_qualified','full_product_completion'])
-            expected = [(projected,mode) for projected in ([] if args.work_shard=='recovery' else [args.work_shard in ['signed','cli-signed','cli-signed-rejected','cli-signed-authority','pty-signed','pty-signed-authority']]) for mode in (pty_modes if is_pty or is_finite_authority else ['rejected-125','rejected-130','rejected-255'] if is_finite_rejected else ['full','stream-failure','all-deleted','noop'])]
+            expected = [(projected,mode) for projected in ([] if args.work_shard=='recovery' else [args.work_shard in ['signed','cli-signed','cli-signed-rejected','cli-signed-authority','pty-signed','pty-signed-rejected','pty-signed-authority']]) for mode in (pty_modes if is_pty or is_finite_authority else ['rejected-125','rejected-130','rejected-255'] if is_finite_rejected else ['full','stream-failure','all-deleted','noop'])]
             assert [(row['projected'],row['mode']) for row in work['cases']]==expected
             if is_pty:
                 assert [row['case'] for row in terminal['interactions']]==[str(projected).lower()+'-'+mode for projected,mode in expected]
@@ -931,12 +935,14 @@ os.close(procfd);os.close(pidfd)
                 assert all(row[key] is True for key in ['success','source_retained','exact_resource_sets_restored'])
                 if is_finite_rejected:
                     validate_rejected_row(row,work['image'])
+                elif is_pty_rejected:
+                    validate_pty_rejected_row(row,work['image'])
                 elif is_authority:
                     assert row['owner_authority_refused'] is True and row['patch_withheld'] is True
                     assert row['exit_code_role']=='owner-refusal-not-guest-status' and 'manual_patch_tree_verified' not in row and 'patch_sha256' not in row
                 else:
                     assert row['manual_patch_tree_verified'] is True
-                assert row['error'] is False and type(row['exit_code']) is int and row['exit_code']==(1 if is_authority or is_finite_rejected else 7 if row['mode']=='stream-failure' else 0)
+                assert row['error'] is False and type(row['exit_code']) is int and row['exit_code']==(1 if is_authority or is_finite_rejected or is_pty_rejected else 7 if row['mode']=='stream-failure' else 0)
                 if is_finite_owner:
                     finite=row['finite_owner_cli']
                     assert finite['runtime_state']==row['runtime_state']
@@ -969,7 +975,7 @@ os.close(procfd);os.close(pidfd)
                     assert finite_binding['transaction']==finite['transaction'] and finite_binding['image']==work['image'] and finite['records']==row['records']
                     assert not any(r['kind'].startswith('exec-resize-') for r in finite_records)
                     assert [r['kind'] for r in finite_records[-8:]]==['work-seal','container-remove-begin','container-remove-ack','container-absent','volume-remove-begin','volume-remove-ack','volume-absent','done']
-                if is_pty:
+                if is_pty and not is_pty_rejected:
                     assert type(row['owner_cli_exit_code']) is int and row['owner_cli_exit_code']==row['exit_code'] and row['owner_cli_stderr_sha256']==hashlib.sha256(b'ANV: operation refused (invalid input, permissions, or incomplete feature)\n' if is_authority else b'').hexdigest()
                 records = [json.loads(base64.b64decode(raw,validate=True)) for raw in row['records']]
                 assert [r['sequence'] for r in records]==list(range(len(records)))
@@ -986,13 +992,18 @@ os.close(procfd);os.close(pidfd)
                 assert [r['kind'] for r in records[-8:]]==['work-seal','container-remove-begin','container-remove-ack','container-absent','volume-remove-begin','volume-remove-ack','volume-absent','done']
             if not is_pty:
                 assert '--- PASS: TestPodmanWorkNormalNative (' in work_test.stdout.decode() and '--- SKIP:' not in work_test.stdout.decode()
-            if is_pty and not is_authority:
+            if is_pty and not is_authority and not is_pty_rejected:
                 for case, mode in zip(terminal['case_reports'], pty_modes):
                     assert case['owner_verified_status_footer_observed'] is True
                     code = 7 if mode=='stream-failure' else 0
                     footer = f'PTY session completed; reviewed patch exported (verified agent exit status {code}; text-100644 convention; original modes unverified)'.encode()
                     case_terminal = base64.b64decode(case['terminal_base64'],validate=True)
                     assert terminal_complete_lines(case_terminal).count(footer)==1
+            if is_pty_rejected:
+                for case in terminal['case_reports']:
+                    assert case['owner_result_text_withheld'] is True and case['rejected_result_cleanup_only'] is True
+                for marker in [b'PTY session completed;', b'PTY session ended;', b'reviewed patch exported', b'verified agent exit status', b'agent exit status']:
+                    assert marker not in terminal_data
             if is_pty and is_authority:
                 for case in terminal['case_reports']:
                     assert case['owner_result_text_withheld'] is True
@@ -1004,7 +1015,7 @@ os.close(procfd);os.close(pidfd)
                     assert re.fullmatch(r'unix:[0-9]+:[0-9]+',mutation['identity'])
                     assert all(re.fullmatch(r'[0-9a-f]{64}',mutation[k]) for k in ['before_sha256','after_sha256']) and mutation['before_sha256']!=mutation['after_sha256']
                     assert row['authority_before_sha256']==mutation['before_sha256'] and row['authority_after_sha256']==mutation['after_sha256']
-            caps[('integrated_rejected_result_cleanup_' if is_finite_rejected else 'integrated_postrun_authority_refusal_' if is_authority else 'integrated_finite_normal_work_')+args.work_shard+'_shard_only'] = True
+            caps[('integrated_pty_rejected_result_cleanup_' if is_pty_rejected else 'integrated_rejected_result_cleanup_' if is_finite_rejected else 'integrated_postrun_authority_refusal_' if is_authority else 'integrated_finite_normal_work_')+args.work_shard+'_shard_only'] = True
             work_pending = False
         server_socket = socket.socket()
         server_socket.bind(('127.0.0.1', 0))

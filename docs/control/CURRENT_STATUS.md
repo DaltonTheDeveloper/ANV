@@ -1,39 +1,41 @@
 # ANV current progress for review
 
-Updated2026-12-03. Same `feat/anv-v0.1-verification` branch, draft PR #2.
+Updated2026-12-03. Same `feat/anv-v0.1-verification` branch and draft PR #2.
 Goal ACTIVE; full cross-platform release BLOCKED. No merge/publication authorized.
 
-Current160 adds explicit `migrate-many`: several dotenv originals enter one
-encrypted generation, with all originals retained and excluded from signed
-agent snapshots through rotation and backup recovery. Duplicate names/casefold
-collisions refuse instead of inferring precedence. Single-original format stays
-compatible. No rebind, native-app injection or backend authority is introduced.
+Current161 implements exact cleanup after a genuinely terminal rejected PTY
+result125–255. All original joins, terminal restoration, terminal ACK/post-native,
+mutex, context, pause/seal/capsule and checked closure proofs remain required.
+Files/status/patch stay refused. Live terminal bytes already shown cannot be
+recalled. Active/unknown/detach/hangup outcomes retain their existing limits.
+Finite/default Docker behavior is preserved. [Terminal usage](../PODMAN_TERMINAL_WORKFLOW.md).
 
-Local full race/vet/45Python pass. Both bounded implementation reviews and exact
-source hashes accompany the checkpoint. Fresh native Windows/macOS/Linux AMD64/
-ARM64 CLI qualification remains pending. A local driver correctly refused building
-a candidate from the dirty checkout; it did not reach new CLI cases or waive the
-clean-build guard. [Command usage and limits](../design/MIGRATION.md).
+Local full race/vet and48 Python tests pass. Both final16-source reviews find no
+confirmed unresolved finding. Four new native signed/legacy AMD64/ARM64 shards
+add12 configured cases, preserving all65 old jobs (69 total) and existing time
+bounds. Fresh native acceptance remains pending; configured125/130/255 inputs do
+not independently attest each numeric guest status or real signal termination.
 
-Previous implementationa2e0ef8 finishes65 CI jobs:62success/3failure. All12 new
-finite rejected-range cleanup cases pass on actual native AMD64/ARM64; original
-ZIP/API size/hash/source/full-tree/strict receipt checks are retained. Configured
-125/130/255 inputs do not independently attest each numeric guest status.
-Two earlier lifecycle prerequisites fail (ARM service GET timeout, AMD retained
-native process lifetime), before their intended finite cases. Causes unknown.
-The third failure is the required full-product gate. No whole-cohort pass,
-current160/native VM/WSL2/online or full active-cancellation claim follows.
+Previousae9f453 CI finishes60success/5failure. Six source-matched native driver
+logs record the multi-original migration controls and success; assembly log/status
+also passes. The109–111MB native and69MB assembly bundles exceed the32MiB file
+reader limit and were not inspected; no new report/archive/binary proof is claimed.
+Four original failure ZIPs/source/full-tree/API hashes are retained. Failures:
+service readiness, finite authority EOF fixture, PTY initial resize and PTY finish
+refusal. Causes remain unknown. The fifth is the required full-product gate.
+No whole-cohort pass or causal repair is claimed.
 
-For another ChatGPT/Codex: start with [160 implementation/review/checks](../../harness/evidence/160-multiple-originals.md),
-[source159 native results and failures](../../harness/evidence/160-159-native-results.json),
+For another ChatGPT/Codex: start with [161 implementation/review/checks](../../harness/evidence/161-terminal-rejected-cleanup.md),
+[source160 logs/failures](../../harness/evidence/161-160-native-and-failures.json),
 [handoff](../../HANDOFF.md) and [release gate](../../RELEASE_GATE.json).
-Prioritize the usable workflow, current native results and remaining integrations;
-avoid duplicate CI/evidence-only replay that cannot unblock product work. All80
-required gates stay mandatory; a Linux milestone cannot complete the product.
+To speed review, add small receipt-artifact uploads alongside full native bundles
+in a future source increment; preserve full packages, source checks and all gates.
+Avoid duplicate CI or repeated old proof replay that cannot unblock product work.
 
-Remaining: migration rebind/exhaustive fault coverage, portable trusted app
-injection, common public Docker/Podman and desktop VM/WSL2 paths, full cancellation/
-unknown recovery, dependency installs/network policies, limited real Codex/Claude/
-generic auth, full native attack matrix, final six-platform packages/reproduction
-and final independent review. Runner/account choices remain deferred by the owner.
-There is no defensible full-product completion date yet.
+Remaining: full cancellation/unknown recovery, common public Docker/Podman and
+desktop VM/WSL2 paths, migration rebind/exhaustive faults, portable trusted app
+injection, dependency installs/network policies, limited real Codex/Claude/generic
+auth, complete native attack matrix, final six-platform packages/reproduction
+and final independent review. All80 required gates remain mandatory; a Linux
+component cannot complete the goal. Runner/account choices stay deferred.
+No defensible full-product completion date is supported yet.

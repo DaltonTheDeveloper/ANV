@@ -173,7 +173,8 @@ Owner input may use --key-file PATH before the command; rotate/recover also requ
 Work commands may use --runtime-state PRIVATE_RUNTIME_STATE before the command for crash records.
 Docker PTY requires foreground stdin/stdout and leaves guest status unverified.
 Explicit experimental Podman owner PTY verifies status; Ctrl-P/Ctrl-Q refuses without a patch and may retain resources, as can cancellation; no automatic recovery.
-Explicit Podman finite work-changes/project-work-changes never read owner stdin; use program arguments for the task. Nonzero finite guest status saves a valid review patch and exits ANV with status 1.
+Explicit Podman finite work-changes/project-work-changes never read owner stdin; use program arguments for the task. Verified guest statuses 1-124 can save a valid review patch; ANV exits 1.
+Genuinely terminal finite/PTY statuses 125-255 remain refused; exact cleanup can complete without files, status or patch. Live PTY bytes already shown cannot be recalled. Active/unknown outcomes gain no cleanup grant.
 Explicit Podman work-recover never reads owner stdin; active/cancelled/unknown work, spent seals and begun deletions remain ineligible. Keep the selected profile and state on refusal.
 Finite captured guest output is untrusted and may be displayed before final signer/snapshot/plan revalidation. Output failure withholds the patch; already displayed bytes cannot be recalled.
 Change plans use '-' for empty lists and require review of text-100644 mode conventions.

@@ -1,0 +1,282 @@
+{
+  "source_commit": "ae9f4538b55e802559a7bc8ecc251cbdf6de5592",
+  "actual_checkout": "c4f2dc2b1895a9bc1ffb3c53f68ba35e82447827",
+  "both_full_git_trees": "6ef87580d9a6a8aabe97fc3613ef52551787a6d0",
+  "native_scope": "six source-matched native driver job logs with multi-original marker and success; assembly job log/status. No native report or artifact binary bytes inspected; no independent native replay/full-product proof.",
+  "decoded_log_archive": {
+    "path": "harness/evidence/161-160-decoded-job-logs.zip",
+    "sha256": "d964cf1d93c89aea189e577ed1eef2ec6a3fb8b4e380e9dd10185f42c6c74f07",
+    "jobs": [
+      {
+        "job_id": 144289427884,
+        "name": "native-darwin-amd64",
+        "target": "darwin/amd64",
+        "archive_entry": "native-darwin-amd64.log",
+        "bytes": 29134,
+        "sha256": "5a556fb831016d90a5ecff68cc53bcdb5e9fb81630364b21060d7e8e3f85011d"
+      },
+      {
+        "job_id": 144289428428,
+        "name": "native-windows-amd64",
+        "target": "windows/amd64",
+        "archive_entry": "native-windows-amd64.log",
+        "bytes": 25465,
+        "sha256": "128fbe99528230b4b6db75e9165554903ca5a2d58429f16302cd26a222fb7ab8"
+      },
+      {
+        "job_id": 144289428291,
+        "name": "native-windows-arm64",
+        "target": "windows/arm64",
+        "archive_entry": "native-windows-arm64.log",
+        "bytes": 23875,
+        "sha256": "f99f994644dcecd18252385c898c1f213bd037f66875a033d9dc09e6e27ef1a7"
+      },
+      {
+        "job_id": 144289428539,
+        "name": "native-darwin-arm64",
+        "target": "darwin/arm64",
+        "archive_entry": "native-darwin-arm64.log",
+        "bytes": 23407,
+        "sha256": "bb1ef7fcd30df7fdd0cef587938cdad8a52d20504293f5f90d991841afbfda6c"
+      },
+      {
+        "job_id": 144289428400,
+        "name": "native-linux-arm64",
+        "target": "linux/arm64",
+        "archive_entry": "native-linux-arm64.log",
+        "bytes": 25012,
+        "sha256": "185bb418d8173498b9dc2b1403dd32c3ecd62dde0378938e29bbfe8aaeeded72"
+      },
+      {
+        "job_id": 144289428276,
+        "name": "native-linux-amd64",
+        "target": "linux/amd64",
+        "archive_entry": "native-linux-amd64.log",
+        "bytes": 25802,
+        "sha256": "50ee7640ccb955abca7587e0e999e8d0ee6269a9a5a134c37f18705d15a3def2"
+      },
+      {
+        "job_id": 144296328141,
+        "name": "assemble-native-candidate",
+        "target": null,
+        "archive_entry": "assemble-native-candidate.log",
+        "bytes": 21924,
+        "sha256": "2aa49ddb4fdc57597d28ea269c7560e6cf7fe3c26659571bfbc46f83e9930b34"
+      }
+    ]
+  },
+  "native_artifacts_NOT_downloaded": [
+    {
+      "id": 15727032870,
+      "name": "native-core-darwin-arm64",
+      "size_in_bytes": 109594674,
+      "digest": "sha256:de6a21a8436f84c2323a0e2d8d236a82cb81b1a0b84f24474b4acf1845ac5c27"
+    },
+    {
+      "id": 15726392632,
+      "name": "native-core-windows-amd64",
+      "size_in_bytes": 110521681,
+      "digest": "sha256:083fa5b933b045de7177178c95e4d80ac4d34e0106d374aa18b3eb6f611dd39f"
+    },
+    {
+      "id": 15726178030,
+      "name": "native-core-linux-amd64",
+      "size_in_bytes": 111349316,
+      "digest": "sha256:898fd69632dccd2c0830cc509557c20f6560e92affdb6dee698aca2aba3b7f45"
+    },
+    {
+      "id": 15725313532,
+      "name": "anv-six-native-development-candidate",
+      "size_in_bytes": 69424969,
+      "digest": "sha256:64042f88bd40580d092483eddecd267984b151fad195c26920c3b3073418252c"
+    },
+    {
+      "id": 15725312735,
+      "name": "native-core-windows-arm64",
+      "size_in_bytes": 109491796,
+      "digest": "sha256:0d9ca173a8911feae3c5476ce9954481b1ba654ec4a7ff6c96d75cb1cc7f68c0"
+    },
+    {
+      "id": 15725172165,
+      "name": "native-core-linux-arm64",
+      "size_in_bytes": 110326028,
+      "digest": "sha256:355e740795e95e5c355f8074055804831f177d3b0fedb94eafe0e806d2bb14e8"
+    },
+    {
+      "id": 15724444053,
+      "name": "native-core-darwin-amd64",
+      "size_in_bytes": 110348696,
+      "digest": "sha256:88d890c955ab9bc6ccb5a9ac5eadcff0ee0bb6b70d68f560c82b28cab91de1d0"
+    }
+  ],
+  "file_reader_limit_bytes": 33554432,
+  "artifact_limit_note": "Native bundles109-111MB and assembled bundle69MB exceed32MiB file-reader limit; raw ZIP/report/binary inspection remains outstanding. Future CI should upload small receipt artifacts separately while preserving full bundles.",
+  "failures": [
+    {
+      "artifact_id": 15726609186,
+      "name": "podman-finite-work-arm64-cli-legacy-rejected",
+      "bytes": 2920,
+      "sha256": "15f6cbcfd9a9d78e128aae1aa1c1bc25d19bc1ec0e4be622cf027a9b9a7f5e00",
+      "archive_path": "harness/evidence/161-160-podman-finite-work-arm64-cli-legacy-rejected.zip",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 11350,
+          "sha256": "03c5987b8082ce25360aa5acb8b33cd029eeea6573a69f7016d605c91565dc44"
+        },
+        {
+          "name": "server.log",
+          "bytes": 61,
+          "sha256": "a0d0ba769cc77d04612935c4441a16efe70a47d418fddfad3c0ed895c1b4311b"
+        }
+      ],
+      "observed_error_prefix": "product service readiness failed: ANV: guard refused: controlled service readiness unavailable",
+      "observed_lines": [],
+      "driver_observations": [],
+      "cause": "unknown",
+      "qualified": false,
+      "resource_absence_or_cleanup_claim": false
+    },
+    {
+      "artifact_id": 15725547967,
+      "name": "podman-finite-work-arm64-cli-signed-authority",
+      "bytes": 180699,
+      "sha256": "ba72543f653a1fee2dd40e5e59f84528ed4c1363fbc8340cff8a305998541700",
+      "archive_path": "harness/evidence/161-160-podman-finite-work-arm64-cli-signed-authority.zip",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 586166,
+          "sha256": "80a1066161c61bd56d9b4857b6c99906bc67df32e98b98bb6e976b6d65ba8fad"
+        },
+        {
+          "name": "server.log",
+          "bytes": 139,
+          "sha256": "ca8f969b125e190b52b0348090140ffa5e5a4644008fe5774a9d4d26b58c4f50"
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "bytes": 83658,
+          "sha256": "956f44eb6691112b5c52e0798adc00bd05b2ba1b7a3ce47de9516a7b3122a98a"
+        },
+        {
+          "name": "work-normal.log",
+          "bytes": 59398,
+          "sha256": "0cb93c6c342395afb75234ecdcdc7a508ccd70b1475d8700598035c571f005b6"
+        }
+      ],
+      "observed_error_prefix": "",
+      "observed_lines": [
+        "    podman_work_acceptance_linux_test.go:386: finite canonical CLI result 0 EOF",
+        "    podman_work_acceptance_linux_test.go:195: synthetic owner/runtime directory retained: /tmp/anv-native-podman-work-2247105179",
+        "--- FAIL: TestPodmanWorkNormalNative (267.99s)"
+      ],
+      "driver_observations": [],
+      "cause": "unknown",
+      "qualified": false,
+      "resource_absence_or_cleanup_claim": false
+    },
+    {
+      "artifact_id": 15726913095,
+      "name": "podman-pty-amd64-pty-signed-cancel",
+      "bytes": 173225,
+      "sha256": "a5f54c6aae012b9b8d9084a645e8614b89ae2ec73f4c3b78a16f8fbe0441b637",
+      "archive_path": "harness/evidence/161-160-podman-pty-amd64-pty-signed-cancel.zip",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 563125,
+          "sha256": "27af37656757e0b539b55175a55baccaf524e9f4c5af03a122db29e9a4950543"
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "bytes": 76505,
+          "sha256": "15543a5ff275f9a5a5fc457d419317b460ecb4339e46995a6a95ca6994ff2cf6"
+        },
+        {
+          "name": "server.log",
+          "bytes": 120,
+          "sha256": "069d8470748e9514003f03ad54f3e50d8b14448fc0e755921ff9b50631db41b9"
+        },
+        {
+          "name": "work-normal.log",
+          "bytes": 45304,
+          "sha256": "9a99586afdf3aa19803baff392b043950ca6e9d2044fdbdb989bc035e9e1ba99"
+        }
+      ],
+      "observed_error_prefix": "",
+      "observed_lines": [
+        "ANV: guard refused: Podman owner refused: Podman Work agent outcome unresolved: TTY joined attach IO: TTY initial resize; Podman transaction f03d3a1bb06e6178dd9bb97bb1e3752d returned no result; retain the selected profile/runtime state; guest/resources may remain; automatic Podman recovery unsupported"
+      ],
+      "driver_observations": [
+        {
+          "error_type": "AssertionError",
+          "error_stage": "initial-control",
+          "qualification_pass": false,
+          "retained_refusal_pass": null,
+          "fixture_forced_kill": null,
+          "owner_joined_after_fixture_cancel": null,
+          "termios_restored_after_cancel_wait_before_forced_kill": true
+        }
+      ],
+      "cause": "unknown",
+      "qualified": false,
+      "resource_absence_or_cleanup_claim": false
+    },
+    {
+      "artifact_id": 15725929353,
+      "name": "podman-pty-arm64-pty-signed",
+      "bytes": 183988,
+      "sha256": "7e2e62f0a543e9ad82ab5d36545d14fd5541850a57761d5b72afdaca81227c34",
+      "archive_path": "harness/evidence/161-160-podman-pty-arm64-pty-signed.zip",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 582571,
+          "sha256": "608bc73da8def2f8fa9179fb2e316b58b72b5c48b3a7887842947897cceb7067"
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "bytes": 82461,
+          "sha256": "5357e053f02da6f6d26cb6c29d7feae3b850c704759714a624869bab072ec1df"
+        },
+        {
+          "name": "server.log",
+          "bytes": 139,
+          "sha256": "7b0abc7fda6bd4c1b6bfae65a2314343dd7e4fe9666d9de3e94573d24e549b08"
+        },
+        {
+          "name": "work-normal.log",
+          "bytes": 54070,
+          "sha256": "6a4921bdae8d8b33a4f629bb094bcf21bad8a19b88f1404d95d9a44e8bc90469"
+        }
+      ],
+      "observed_error_prefix": "",
+      "observed_lines": [
+        "ANV: guard refused: Podman owner refused; Podman transaction 745b8c20eeccec7e033b77ab36083279 returned no result; retain the selected profile/runtime state; guest/resources may remain; automatic Podman recovery unsupported"
+      ],
+      "driver_observations": [
+        {
+          "error_type": "AssertionError",
+          "error_stage": "finish",
+          "qualification_pass": false,
+          "retained_refusal_pass": null,
+          "fixture_forced_kill": null,
+          "owner_joined_after_fixture_cancel": null,
+          "termios_restored_after_cancel_wait_before_forced_kill": true
+        }
+      ],
+      "cause": "unknown",
+      "qualified": false,
+      "resource_absence_or_cleanup_claim": false
+    }
+  ],
+  "whole_cohort_pass": false,
+  "full_product_complete": false,
+  "cohort_counts": {
+    "total": 65,
+    "success": 60,
+    "failure": 5
+  },
+  "numeric_error_note": "finite canonical CLI result 0 EOF is fixture error text, not an independent owner or guest exit status"
+}

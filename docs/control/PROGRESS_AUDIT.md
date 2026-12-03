@@ -1,6 +1,31 @@
 # Progress and review brief
 
-## Current160: multiple-original migration; cleanup component verified
+## Current161: terminal rejected-result cleanup; native acceptance pending
+
+Integrated PTY agents with a genuinely terminal125–255 status can now consume
+the existing exact pause/seal/cleanup capsule while still refusing files/status/
+patch. Joined actors, checked restoration, real terminal ACK/post-native gates,
+same mutex and original context remain mandatory; execution stays blocked.
+Live guest bytes were already streamed and cannot be recalled. Active/unknown/
+detach/hangup cleanup authority is unchanged. Finite/default Docker preserved.
+
+Local full race/vet/48Python and both final16-source bounded reviews pass.
+Four new signed/legacy AMD64/ARM64 shards add12 configured high-code cases,
+preserving65 existing jobs (69 total) and900s/45m caps. Native acceptance pending;
+configured125/130/255 are not independent numeric guest-status receipts.
+
+Sourceae9f453 finishes60success/5failure. Six native driver logs record the new
+multi-original controls and success; assembly logs/status pass. Actual checkout/
+full-tree equality checked.109–111MB native/69MB assembly bundles exceed the32MiB
+reader limit and were not inspected, so no new packaged-byte proof is claimed.
+Four original component failure ZIPs are retained: service readiness, finite
+authority EOF fixture, PTY initial resize, PTY finish refusal. Causes unknown;
+the fifth failure is the full-product gate. No whole-cohort/current161 pass.
+
+Read [161 evidence](../../harness/evidence/161-terminal-rejected-cleanup.md). Goal ACTIVE; full cross-platform release BLOCKED/all80 pending.
+Same branch/draft PR #2; no merge/publication authorized. Runner/accounts deferred.
+
+## Historical160: multiple-original migration; cleanup component verified
 
 Added explicit `migrate-many`:2–16 originals, one encrypted generation, strict
 duplicate/casefold-name refusal and bounded canonical objects. Every original

@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         arch: [amd64, arm64]
-        shard: [pty-legacy, pty-signed, pty-legacy-authority, pty-signed-authority, pty-legacy-cancel, pty-signed-cancel, pty-legacy-detach, pty-signed-detach, pty-legacy-hangup, pty-signed-hangup]
+        shard: [pty-legacy, pty-signed, pty-legacy-rejected, pty-signed-rejected, pty-legacy-authority, pty-signed-authority, pty-legacy-cancel, pty-signed-cancel, pty-legacy-detach, pty-signed-detach, pty-legacy-hangup, pty-signed-hangup]
         include:
           - arch: amd64
             runner: ubuntu-24.04

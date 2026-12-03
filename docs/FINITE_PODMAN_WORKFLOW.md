@@ -47,6 +47,9 @@ patch. Review/apply that patch separately; no host source is edited automaticall
 Guest status0 produces ANV status0. A verified nonzero guest status1–124 can still
 produce a valid review patch; the footer records that guest status and ANV exits1.
 This finite policy differs from the Podman PTY's verified process-exit mapping.
+The [PTY rejected-result cleanup path](PODMAN_TERMINAL_WORKFLOW.md)
+implemented in161 also keeps125–255 outside result admission; fresh native
+acceptance of that interactive cleanup path remains pending.
 
 Implemented in159, awaiting fresh native acceptance: when the finite agent has
 genuinely reached an API-verified terminal status outside0–124, ANV still refuses

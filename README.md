@@ -35,6 +35,12 @@ now connects that edit/test/patch flow to the protected Podman profile. It gives
 the guest empty stdin and returns captured output after normal cleanup. New CLI
 native qualification, full cancellation, VM/WSL2 and online-agent gates remain pending.
 
+The separately selected [Podman owner terminal workflow](docs/PODMAN_TERMINAL_WORKFLOW.md)
+supports the same reviewed coding loop on native rootful Linux. Known-terminal
+rejected results can now complete exact cleanup without files/status/patch; live
+terminal bytes already shown cannot be recalled. Fresh native acceptance of that
+cleanup path remains pending.
+
 The untrusted agent must stay inside the guard. An agent with unrestricted shell
 access to the owner's host can bypass this boundary. Owners must review the
 entire trusted image and exact plan. No universal protection claim is made.

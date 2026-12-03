@@ -80,6 +80,8 @@ def journal_observation(root):
 
 
 def authority_modes(shard):
+    if shard in ['pty-legacy-rejected','pty-signed-rejected']:
+        return ['rejected-125','rejected-130','rejected-255']
     if shard in ['pty-legacy-hangup','pty-signed-hangup']:
         return ['owner-hangup']
     if shard in ['pty-legacy-detach','pty-signed-detach']:
@@ -95,6 +97,8 @@ def authority_modes(shard):
 
 
 def work_classification(shard):
+    if shard in ['pty-legacy-rejected','pty-signed-rejected']:
+        return 'ACTUAL_NATIVE_PODMAN_PTY_REJECTED_RESULT_CLEANUP_COMPONENT_ONLY'
     if shard.endswith(('-cancel','-detach','-hangup')):
         return 'ACTUAL_NATIVE_PODMAN_OWNER_CANCEL_RETAINED_REFUSAL_ONLY'
     return ('ACTUAL_NATIVE_PODMAN_POSTRUN_AUTHORITY_REFUSAL_COMPONENT_ONLY'
@@ -406,6 +410,10 @@ def run_case(binary, shard, mode, deadline):
                 report['terminal_restoration_observation']='unavailable-after-actual-hangup'
             else:
                 report['owner_result_text_withheld'] = True
+        elif shard.endswith('-rejected'):
+            assert_no_owner_result(terminal)
+            report['owner_result_text_withheld'] = True
+            report['rejected_result_cleanup_only'] = True
         elif shard.endswith('-authority'):
             assert_no_owner_result(terminal)
             assert report['interactions'][0]['authority_mutation']['synced'] is True
@@ -506,6 +514,7 @@ def main():
     passed = len(cases)==len(modes) and all(c.get('retained_refusal_pass' if shard.endswith(('-cancel','-detach','-hangup')) else 'qualification_pass') is True for c in cases)
     report = {'classification': work_classification(shard),
               'qualification_pass': passed and not shard.endswith(('-cancel','-detach','-hangup')),
+              'rejected_result_cleanup_only': shard in ['pty-legacy-rejected','pty-signed-rejected'],
               'retained_refusal_pass': passed and shard.endswith(('-cancel','-detach','-hangup')),
               'public_work_admitted': False, 'active_cancellation_cleanup_qualified': False,
               'full_product_completion': False, 'shard': shard, 'uid': os.geteuid(),

@@ -1,0 +1,5 @@
+Isolated copied source; env -i PATH=/workspace/scratch/toolchain/go/bin:/usr/bin:/bin HOME=/home/agent GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off
+/workspace/scratch/toolchain/go/bin/go test -race ./internal/guard -run '^(TestPodmanTTYRejectedTerminalRequiresPrivateMode|TestPodmanRejectedTerminalRequiresPrivateOriginalWitness|TestPodmanCompletedRefusalRemainsNoResult)$' -count=1
+exit0; ok github.com/DaltonTheDeveloper/ANV/internal/guard 1.036s
+python3 -m unittest discover -s harness -p test_podman_pty_rejected_receipt.py -v
+exit0; 3 tests in0.013s; OK

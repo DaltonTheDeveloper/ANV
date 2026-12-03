@@ -51,6 +51,7 @@ type podmanExecResult struct {
 type podmanRejectedTerminal struct {
 	id   string
 	code int
+	tty  bool
 }
 
 func (*podmanRejectedTerminal) Error() string {
@@ -59,8 +60,20 @@ func (*podmanRejectedTerminal) Error() string {
 func (*podmanRejectedTerminal) Unwrap() error { return Err }
 
 func rejectedPodmanTerminal(result podmanExecResult, err error) bool {
+	return rejectedPodmanTerminalMode(result, err, false)
+}
+
+func rejectedPodmanTTYTerminal(result podmanExecResult, err error) bool {
+	return rejectedPodmanTerminalMode(result, err, true) && len(result.out) == 0 && len(result.stderr) == 0
+}
+
+func rejectedPodmanTerminalMode(result podmanExecResult, err error, tty bool) bool {
 	var rejected *podmanRejectedTerminal
-	return !errors.Is(err, errPodmanMutationUnknown) && !errors.Is(err, context.Canceled) && !errors.Is(err, context.DeadlineExceeded) && errors.As(err, &rejected) && rejected != nil && result.terminal && result.code >= 125 && result.code <= 255 && rejected.code == result.code && regexpContainerID(result.id) && rejected.id == result.id && result.candidate == result.id && result.wire.Status == 101 && result.wire.ContentType == "tcp" && result.wire.Upgrade == "application/vnd.docker.multiplexed-stream" && strings.EqualFold(result.wire.Connection, "Upgrade")
+	upgrade := "application/vnd.docker.multiplexed-stream"
+	if tty {
+		upgrade = "application/vnd.docker.raw-stream"
+	}
+	return !errors.Is(err, errPodmanMutationUnknown) && !errors.Is(err, context.Canceled) && !errors.Is(err, context.DeadlineExceeded) && errors.As(err, &rejected) && rejected != nil && rejected.tty == tty && result.terminal && result.code >= 125 && result.code <= 255 && rejected.code == result.code && regexpContainerID(result.id) && rejected.id == result.id && result.candidate == result.id && result.wire.Status == 101 && result.wire.ContentType == "tcp" && result.wire.Upgrade == upgrade && strings.EqualFold(result.wire.Connection, "Upgrade")
 }
 
 func validExecInput(argv []string, input []byte) bool {

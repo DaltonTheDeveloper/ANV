@@ -348,7 +348,7 @@ func (g *journaledPodman) resizeTTYLocked(ctx context.Context, id string, argv [
 	return nil
 }
 
-func (g *journaledPodman) execTTY(ctx context.Context, argv []string, terminal *podmanTerminal) (result podmanExecResult, err error) {
+func (g *journaledPodman) execTTY(ctx context.Context, argv []string, terminal *podmanTerminal) (result podmanExecResult, cleanup podmanSealedCleanup, err error) {
 	stage := "TTY owner admission"
 	var cause error
 	defer func() {
@@ -358,21 +358,22 @@ func (g *journaledPodman) execTTY(ctx context.Context, argv []string, terminal *
 		}
 	}()
 	if g == nil || terminal == nil {
-		return result, Err
+		return result, nil, Err
 	}
 	g.mu.Lock()
 	defer g.mu.Unlock()
+	ownerCtx := ctx // sealing revokes the linked actor lifetime
 	ctx, done := g.context(ctx)
 	defer done()
 	// g.close cancels the immutable lifetime BEFORE waiting for this mutex.
 	// Pumps never touch g/j or acquire it; controls run in this one owner actor.
 	if g.current(ctx) != nil || !validExecInput(argv, nil) || !g.j.state.work || g.j.state.phase != "running" || g.j.state.pending != "" || g.w.execBlocked || g.native(ctx, false) != nil {
-		return result, g.fail()
+		return result, nil, g.fail()
 	}
 	spec := podmanExecSpec{AttachStdin: true, AttachStdout: true, AttachStderr: true, DetachKeys: execDetachKeys, Tty: true, Cmd: append([]string{}, argv...), Env: []string{}, User: "65534:65534", WorkingDir: "/work"}
 	stage = "TTY exec create publication/native gate"
 	if g.publishLive(ctx, "exec-create-begin", "") != nil || g.native(ctx, false) != nil {
-		return result, g.fail()
+		return result, nil, g.fail()
 	}
 	g.w.execBlocked = true
 	stage = "TTY exec create exchange"
@@ -380,18 +381,18 @@ func (g *journaledPodman) execTTY(ctx context.Context, argv []string, terminal *
 	result.candidate = podmanCandidateCID(raw)
 	if e != nil || result.candidate == "" {
 		cause = e
-		return result, g.fail()
+		return result, nil, g.fail()
 	}
 	result.id = result.candidate
 	stage = "TTY created exec inspection exchange"
 	_, raw, e = g.w.operation(ctx, podmanExecInspect, result.id, nil)
 	if e != nil {
 		cause = e
-		return result, g.fail()
+		return result, nil, g.fail()
 	}
 	stage = "TTY created exec binding/start publication/native gate"
 	if _, _, e := podmanExecStateMode(raw, result.id, g.w.cid, argv, true, false, true); e != nil || g.native(ctx, false) != nil || g.publishLive(ctx, "exec-create-ack", result.id) != nil || g.publishLive(ctx, "exec-start-begin", "") != nil || g.native(ctx, false) != nil {
-		return result, g.fail()
+		return result, nil, g.fail()
 	}
 	result.wire, e = podmanExecTTYAttach(ctx, result.id, terminal, g.w.dial, g.w.api.current, func(ctx context.Context, rows, columns uint16) error {
 		return g.resizeTTYLocked(ctx, result.id, argv, rows, columns)
@@ -402,19 +403,19 @@ func (g *journaledPodman) execTTY(ctx context.Context, argv []string, terminal *
 	stage = "TTY joined attach IO"
 	if e != nil {
 		cause = e
-		return result, g.fail()
+		return result, nil, g.fail()
 	}
 	stage = "TTY joined terminal restoration"
 	if closed != nil {
-		return result, g.fail()
+		return result, nil, g.fail()
 	}
 	stage = "TTY joined original native gate"
 	if g.native(ctx, false) != nil {
-		return result, g.fail()
+		return result, nil, g.fail()
 	}
 	stage = "TTY joined current binding"
 	if g.current(ctx) != nil {
-		return result, g.fail()
+		return result, nil, g.fail()
 	}
 	final, stop := context.WithTimeout(ctx, 3*time.Second)
 	defer stop()
@@ -433,12 +434,12 @@ func (g *journaledPodman) execTTY(ctx context.Context, argv []string, terminal *
 			default:
 				stage += " [context cancelled at refusal]"
 			}
-			return result, g.fail()
+			return result, nil, g.fail()
 		}
 		stage = "TTY terminal exec state"
 		code, complete, e := podmanExecStateMode(raw, result.id, g.w.cid, argv, true, true, true)
 		if e != nil {
-			return result, g.fail()
+			return result, nil, g.fail()
 		}
 		if complete {
 			result.code, result.terminal = code, true
@@ -449,26 +450,37 @@ func (g *journaledPodman) execTTY(ctx context.Context, argv []string, terminal *
 		case <-final.Done():
 			timer.Stop()
 			stage = "TTY terminal exec readiness deadline"
-			return result, g.fail()
+			return result, nil, g.fail()
 		case <-timer.C:
 		}
 	}
 	stage = "TTY terminal original native gate"
 	if g.native(ctx, false) != nil {
-		return result, g.fail()
+		return result, nil, g.fail()
 	}
 	stage = "TTY terminal acknowledgement publication"
 	if g.publishLive(ctx, "exec-terminal-ack", "") != nil {
-		return result, g.fail()
+		return result, nil, g.fail()
 	}
 	stage = "TTY post-acknowledgement original native gate"
 	if g.native(ctx, false) != nil {
-		return result, g.fail()
+		return result, nil, g.fail()
 	}
 	stage = "TTY terminal exit-code bound"
 	if result.code >= 125 {
-		return result, g.fail()
+		policy := &podmanRejectedTerminal{id: result.id, code: result.code, tty: true}
+		if !rejectedPodmanTTYTerminal(result, policy) {
+			return result, nil, g.fail()
+		}
+		// All original IO/resize actors joined, terminal restoration and the
+		// genuine terminal ACK/post-native gates succeeded while mu stayed held.
+		// Keep execBlocked sticky; this capability permits destruction only.
+		cleanup, e := g.rejectedWorkCleanupLocked(ownerCtx, ctx)
+		if e != nil {
+			return result, nil, e
+		}
+		return podmanExecResult{}, cleanup, policy
 	}
 	g.w.execBlocked = false
-	return result, nil
+	return result, nil, nil
 }
