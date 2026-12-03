@@ -81,8 +81,12 @@ and [original controls](170-backend-review-controls.zip) are retained: isolated
 race PASS 1.444s; three mutations (two-minute ceiling, lost parent context,
 uncancelled child) were detected. Reviewed source hashes and eight unchanged
 reference hashes were checked. This does not provide native isolation
-certification. The separate security review is pending; no final security verdict
-is claimed. Fresh hosted qualification remains pending at push.
+certification. The separate [source-only security review](170-security-review.md)
+also found no concrete unresolved concern; it ran no tests/provider operations or
+historical replay. Its [five-source hashes](170-security-review.hashes.json) agree
+exactly with the author/backend hashes. Its verdict arrived after the product
+commit was pushed and is recorded in this documentation closeout; operative
+source is unchanged. Fresh hosted qualification remains pending.
 
 ## Remaining full-product work
 
@@ -92,3 +96,8 @@ limited real Codex/Claude/generic agents, portable trusted-app injection and nat
 faults, full attack matrix, six final binaries/installers/packages/reproducibility
 and final independent review remain required. Runner/account choices stay deferred
 by the owner. No Linux subset completion or defensible full-product ETA is claimed.
+
+Nine original workflows started for product `fd98cc89b3af1d0d51a2b7c63a4c505561e30eb0`.
+[Run-status snapshot](170-fresh-ci.json); no native acceptance follows yet.
+The documentation closeout leaves operative source unchanged and skips duplicate
+CI. No workflow was cancelled or rerun.

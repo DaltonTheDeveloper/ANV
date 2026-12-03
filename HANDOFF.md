@@ -8,7 +8,9 @@ all per-operation/cleanup/resource/security/native-fixture/job bounds remain.
 Source-168 AMD64 positive refused after a 120.20-second whole test, with state
 retained and zero project cases; the generic error does not prove the exact
 stage/cause. The separate two-minute cap was inconsistent with the full pipeline.
-Fresh actual acceptance is pending. [Change and evidence](harness/evidence/170-capability-session-budget.md).
+Local full race/vet and 12 completion controls pass; both bounded independent
+reviews find no further defect. Fresh actual acceptance is pending; nine original workflows started for product
+`fd98cc8`, with source unchanged by the review closeout. [Change and evidence](harness/evidence/170-capability-session-budget.md).
 Full cross-platform product BLOCKED/all80 pending; goal ACTIVE. Runner/account
 choices deferred; same branch/draft PR #2, no merge/publication.
 

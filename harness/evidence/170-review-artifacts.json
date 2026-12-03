@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scope": "Phase170 five-path bounded backend review and root local verification; no native qualification",
   "backend_review_complete": true,
-  "separate_security_review_status": "pending",
+  "separate_security_review_status": "complete, source-only, no concrete unresolved concern",
   "reviewed_sha256": {
     "cmd/anv/podman_capability.go": "cab4c7ec56d85df614d3d24cf7e5bee89c9c994ef065e27bf631ad333cc34133",
     "cmd/anv/work_changes.go": "432e81bd71010d6fe4fe08a320d42af9c2bdfdb643ac0d9b8112a1c9a9ea5a93",
@@ -42,8 +42,17 @@
     "harness/evidence/170-168-podman-amd64-legacy.zip": {
       "size_bytes": 167796,
       "sha256": "0c0fb4bd537e18df80db4312d7241b3a12fb63ca2a52396da31f8f18b981b7c2"
+    },
+    "harness/evidence/170-security-review.md": {
+      "size_bytes": 2000,
+      "sha256": "f124ed10c22bf0c76fe6263e881540bf68fc718aca1fc94678b7396e8e32c143"
+    },
+    "harness/evidence/170-security-review.hashes.json": {
+      "size_bytes": 904,
+      "sha256": "bcd39fb68d82325ebeea09f7f31dc3e8c4171c6a7b43a932129a5315abf78780"
     }
   },
   "native_capability_acceptance": false,
-  "full_product_completion": false
+  "full_product_completion": false,
+  "exact_five_source_hashes_agree": true
 }

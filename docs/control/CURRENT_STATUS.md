@@ -15,7 +15,7 @@ reviewed Work ceiling, preserving earlier caller deadlines and cancellation.
 Per-operation/cleanup/resource/security and native fixture/job bounds remain.
 The initial source-168 AMD64 positive refused after 120.20 seconds before project
 cases; state was retained. The generic refusal does not prove its failing stage
-or cause. Fresh native acceptance is pending. [Evidence](../../harness/evidence/170-capability-session-budget.md).
+or cause. Fresh native acceptance is pending. Local full race/vet and both bounded independent reviews pass. [Evidence](../../harness/evidence/170-capability-session-budget.md).
 
 At 19:57:56 UTC, source-168 APIs exposed 69 jobs: 3 success, 40 running,
 26 queued. This non-final observation is not a complete cohort or artifact proof;

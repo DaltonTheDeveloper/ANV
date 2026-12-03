@@ -19,7 +19,7 @@ command now shares the existing reviewed Work owner-session limit, retaining
 earlier cancellation and all operation/security checks. The separate two-minute
 limit was inconsistent with the full pipeline. Its first source-168 AMD64 positive
 refused after a 120.20-second whole test, with state retained and zero project
-cases. The exact failing stage/cause remains unknown; fresh acceptance is pending.
+cases. The exact failing stage/cause remains unknown; fresh acceptance is pending. Local full race/vet and both bounded independent reviews pass.
 [Change, verification and original failure](harness/evidence/170-capability-session-budget.md).
 
 At **19:57:56 UTC**, the source-168 CI job APIs exposed 69 jobs: 3 succeeded,
