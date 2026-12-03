@@ -1,6 +1,18 @@
 # Progress and review brief
 
-Updated 2026-12-03, 01:44 UTC. Prepared for independent ChatGPT/Codex review.
+Updated 2026-12-03, 01:57 UTC. Prepared for independent ChatGPT/Codex review.
+
+## Latest hosted checkpoint
+
+At source8173621 all22 ordinary CI jobs pass, including six native core/build
+pairs/assembly, both backend jobs, both existing PTY/reviewed Docker workflows,
+unit/source/Docker checks and four publication shards. The refreshed11-artifact
+proof passes exact source/build relationships,16 legacy PTY cases,42 reviewed
+cases and16 separate patch replays. This is implementation-author replay with
+unchanged independently reviewed verifier rules, not fresh independent replay.
+The two new finite Podman Work jobs are still running; no new Work qualification
+or full-product gate is granted. Private interactive terminal integration is now
+under implementation in the uncommitted tree; it is not part of source8173621.
 
 ## Current Podman implementation checkpoint
 

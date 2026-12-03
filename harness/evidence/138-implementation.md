@@ -1,7 +1,7 @@
 # 138 private finite Podman coding workflow and product cleanup
 
 Implemented on the existing branch/PR, after pulling. This is a source-level
-increment awaiting actual two-architecture native CI. [In-progress job receipts](138-hosted-in-progress.json) pin source8173621; native LinuxAMD64/ARM64 and macOSARM64, both unit jobs and contract integrity have passed at this capture. The new [Podman acceptance run](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47013684539) is still running; no current artifact proof or Podman result is inferred. It is not public Podman
+increment whose new two-architecture Podman Work acceptance is still running. All22 ordinary CI jobs now pass; the [refreshed11-artifact component proof](138-artifact-proof.json) passes exact native/source/Docker-workflow relationships, using the unchanged existing verifier. This does not qualify the new private Podman Work path. [In-progress job receipts](138-hosted-in-progress.json) pin source8173621; native LinuxAMD64/ARM64 and macOSARM64, both unit jobs and contract integrity have passed at this capture. The new [Podman acceptance run](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47013684539) is still running; no current artifact proof or Podman result is inferred. It is not public Podman
 CLI admission, PTY, active-cancellation cleanup or full-product completion.
 
 The private normal workflow plans exact TAR/base64 chunks and the full journal
@@ -98,3 +98,16 @@ network policy, separately limited real Codex/Claude/generic agents, packages,
 source-matched reproduction and final review remain unfinished. All80 aggregate
 full-product gates stay pending and RELEASE_GATE stays BLOCKED. No reliable full
 ETA, merge or publication authorization follows.
+
+
+## Next integration under construction
+
+The uncommitted phase139 tree adds owned nonblocking terminal OFDs under the
+reviewed serialized-actor design. Local real terminal input/output/cancellation,
+original-OFD flags and exact restore controls pass3.220s. Its first fixture run
+filled the master buffer then blocked Go's own final PASS output; the fixture
+now waits for completed blocked-write/restore control before draining. This is
+local terminal evidence only, not a Podman/PTY/product pass or new public route.
+The next integrated task is real Tty IO/resize/terminal proof and cancellation.
+Pinned source review excludes unsafe exec-stop/wait shortcuts; cleanup authority
+still needs exact stopped state/retirement and outstanding daemon-handler limits.
