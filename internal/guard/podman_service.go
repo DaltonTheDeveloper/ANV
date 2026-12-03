@@ -658,7 +658,7 @@ func ServePodman(ctx context.Context, name string, out io.Writer) error {
 				return Err
 			default:
 			}
-			if _, e = fmt.Fprintf(out, "controlled rootful Podman service ready; supervisor PID %d; service PID %d; workspace admission remains disabled\n", os.Getpid(), child.Process.Pid); e != nil {
+			if _, e = fmt.Fprintf(out, "controlled rootful Podman service ready; supervisor PID %d; service PID %d; full workspace qualification incomplete\n", os.Getpid(), child.Process.Pid); e != nil {
 				return Err
 			}
 			select {

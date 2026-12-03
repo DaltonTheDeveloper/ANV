@@ -33,10 +33,10 @@ type WorkResult struct {
 	ExitCode int
 }
 
-// WorkPTYResult represents an owner-ended disposable terminal session, not a
-// receipt of guest completion. The CLI can detach while guest code is live;
-// GuestExitStatus therefore remains nil. Files appear only after frozen export
-// and successful exact cleanup. No guard failure returns a usable result.
+// WorkPTYResult exposes a guest status only after actual terminal proof. Docker's
+// owner-ended terminal currently leaves it nil; the explicit Podman owner path
+// supplies a verified status. Files require frozen export and exact cleanup.
+// No guard failure returns a usable result.
 type WorkPTYResult struct {
 	Files           map[string][]byte
 	GuestExitStatus *int

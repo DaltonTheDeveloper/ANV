@@ -1,6 +1,24 @@
 # ANV active handoff
 
-## Current145: native failure boundaries and failed-case stop
+## Current146: experimental Podman owner CLI; native CLI checks pending
+
+Implemented explicit `--podman-profile` plus mandatory `--runtime-state` for the
+two reviewed-change PTY commands, using the existing terminal actor and owner
+publication checks. Known guest status is returned only after full normal
+termination/restoration/cleanup; failure returns no patch and may retain a
+running offline guest/public source/resources. Callable experimental code is
+not qualified public admission. Docker defaults remain unchanged.
+
+Prior source e2ba7d4 passes all 10 private normal shards: 16 finite cases, 8 PTY
+cases and 2 cleanup-only recoveries. A separate ARM64 baseline still fails after
+terminal ACK; cause unknown. New actual owner-CLI normal/failure qualification
+is pending. Local full race/vet/32 Python controls pass; two bounded independent
+reviews have no remaining confirmed finding after fixes. Read [146 implementation,
+evidence, reviews and next steps](harness/evidence/146-owner-workflow.md).
+Full goal ACTIVE; release BLOCKED/all 80 aggregate gates pending. No full-product
+ETA is supportable. Same branch/draft PR2; no merge or publication.
+
+## Historical145: native failure boundaries and failed-case stop
 
 Source144finishes22/22ordinaryjobs,4/6finite/recovery and2/4newPTYshards;
 full-product gate fails as required. Both ARM64 finite shards run4cases each,
@@ -77,23 +95,21 @@ platform/backend/online gates. Earlier failures remain in their original evidenc
 
 ## Immediate implementation work
 
-1. Run the143 correction through all four actual native PTY shards, two cases
-   per shard, and retain exact failures/stage times/diagnostic prefixes. An ACK
-   hint only starts observation; actual guest size, terminal/patch/cleanup proof
-   remain mandatory. All six finite/recovery shards passed at2c633c0; new source
-   still requires affected checks and final source-matched artifact refresh.
-2. Resolve the separate publication AMD64 forward-prelude refusal and any
-   repeated unknown DELETE without retry, admin substitution or raised bounds.
-   The actual retained publication CPU profile shows95.83% inclusive tool
-   fingerprint validation /81.75% flat SHA256; see143profiletop. This is a measured
-   optimization target, not failure causality or permission to cache/weaken checks.
-3. Finish qualified active-cancellation handling and public Podman owner dispatch
-   after real normal PTY acceptance/review. Integrated142 actor is already in
-   source; do not reapply139 stashes. Root implements; existing backend/security
-   agents perform read-only independent review.
-4. Finish mandatory native/VM/WSL2 equivalence, portable trusted-app injection,
-   dependencies/network policies, separately limited real agents, packages,
-   reproducibility and final review. Runner/account choices remain deferred.
+1. Run all four actual owner-CLI PTY normal shards (signed/legacy on AMD64/ARM64)
+   and retain exact statuses, patches, terminal restoration, journal closure,
+   source/build hashes and failures. The prior ten passing private shards do not
+   qualify the newly callable CLI. Never reapply obsolete 139 stashes.
+2. Add actual owner cancel/EOF/detach/unknown/restore/foreground and signer/plan
+   refusal controls on both architectures. Require withheld patch and joined IO;
+   retained unresolved resources are not cancellation cleanup or recovery proof.
+3. Diagnose the separate145 ARM64 baseline command124 post-terminal-ACK refusal
+   from retained closed-stage evidence. Do not infer causality from passing work
+   shards, retry an unknown mutation, substitute administrative cleanup, or cache
+   away fresh identity checks. The measured hashing hotspot is not causality.
+4. Finish qualified cancellation/public Podman admission and mandatory native/VM/
+   WSL2 equivalence, portable trusted injection, dependencies/network policies,
+   separately limited real agents, six packages/repro/docs and final review.
+   Runner/account choices remain deferred. All80 aggregate gates remain pending.
 
 Read the139 early backend/security reviews before stop/kill/wait or terminal work.
 Stop ACK is not literal daemon-handler join; KILL204/wait200/forced exec removal

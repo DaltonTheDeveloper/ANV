@@ -112,10 +112,10 @@ func newChangeWorkFixture(t *testing.T, project, pty, allDeleted bool) changeWor
 // This exercises dispatch/authority/publication only. The callback is not a
 // sandbox or native acceptance substitute; real root-run workflows are separate.
 func TestReviewedWorkspaceCLIFlowAndRevalidation(t *testing.T) {
-	for _, name := range []string{"legacy", "signed", "legacy-pty", "signed-pty", "all-deleted", "runtime-error", "cancel", "pre-cancel", "changed-plan", "changed-baseline", "changed-public", "unapproved-delete", "extra", "binary", "literal-refs", "oversize", "stream-failure", "pty-failure", "existing-output", "bad-plan-digest"} {
+	for _, name := range []string{"legacy", "signed", "legacy-pty", "signed-pty", "all-deleted", "runtime-error", "cancel", "pre-cancel", "changed-plan", "changed-baseline", "changed-public", "unapproved-delete", "extra", "binary", "literal-refs", "oversize", "stream-failure", "pty-failure", "pty-known-zero", "pty-known-seven", "missing-status", "existing-output", "bad-plan-digest"} {
 		t.Run(name, func(t *testing.T) {
 			project := name == "signed" || name == "signed-pty" || name == "changed-public"
-			pty := strings.HasSuffix(name, "-pty") || name == "pty-failure"
+			pty := strings.HasSuffix(name, "-pty") || strings.HasPrefix(name, "pty-")
 			f := newChangeWorkFixture(t, project, pty, name == "all-deleted")
 			ctx, cancel := context.WithCancel(context.Background())
 			defer cancel()
@@ -131,16 +131,16 @@ func TestReviewedWorkspaceCLIFlowAndRevalidation(t *testing.T) {
 				f.args[5] = strings.Repeat("0", 64)
 			}
 			calls := 0
-			work := func(_ context.Context, state, image string, files map[string][]byte, paths, argv []string, _ io.Reader, _ io.Writer, terminal bool) (map[string][]byte, int, error) {
+			work := func(_ context.Context, state, image string, files map[string][]byte, paths, argv []string, _ io.Reader, _ io.Writer, terminal bool) (map[string][]byte, *int, error) {
 				calls++
 				if state != "synthetic-state" || image != "sha256:"+strings.Repeat("a", 64) || terminal != pty || strings.Join(argv, ",") != "/probe,edit" || len(paths) < len(files) {
 					t.Fatal("wrong guarded dispatch")
 				}
 				if name == "runtime-error" {
-					return nil, 0, guard.Err
+					return nil, nil, guard.Err
 				}
 				if name == "all-deleted" {
-					return map[string][]byte{}, 0, nil
+					return map[string][]byte{}, new(int), nil
 				}
 				files["main.txt"] = []byte("after\n")
 				delete(files, "gone.txt")
@@ -172,16 +172,27 @@ func TestReviewedWorkspaceCLIFlowAndRevalidation(t *testing.T) {
 					files[".anv"] = []byte("API_KEY=literal\n")
 				case "oversize":
 					files["main.txt"] = bytes.Repeat([]byte{'a'}, (1<<20)+1)
-				case "stream-failure", "pty-failure":
-					return files, 7, nil
+				case "missing-status":
+					return files, nil, nil
+				case "pty-known-zero":
+					return files, new(int), nil
+				case "stream-failure", "pty-failure", "pty-known-seven":
+					status := 7
+					if name == "pty-failure" {
+						status = 125
+					}
+					return files, &status, nil
 				}
-				return files, 0, nil
+				if pty {
+					return files, nil, nil
+				}
+				return files, new(int), nil
 			}
 			var output bytes.Buffer
 			e := runWorkChangesUsing(ctx, f.args, bytes.NewReader(nil), &output, "synthetic-state", work)
-			good := name == "legacy" || name == "signed" || name == "legacy-pty" || name == "signed-pty" || name == "all-deleted" || name == "stream-failure"
+			good := name == "legacy" || name == "signed" || name == "legacy-pty" || name == "signed-pty" || name == "all-deleted" || name == "stream-failure" || name == "pty-known-zero" || name == "pty-known-seven"
 			if good {
-				if name == "stream-failure" {
+				if name == "stream-failure" || name == "pty-known-seven" {
 					if !errors.Is(e, guard.ErrAgentExit) {
 						t.Fatal("stream status missing", e)
 					}
@@ -192,8 +203,11 @@ func TestReviewedWorkspaceCLIFlowAndRevalidation(t *testing.T) {
 				if e != nil || !bytes.Contains(patch, []byte("deleted file mode 100644")) {
 					t.Fatal("review patch missing", e)
 				}
-				if !strings.Contains(output.String(), "original modes unverified") || pty && !strings.Contains(output.String(), "guest exit status unverified") {
+				if !strings.Contains(output.String(), "original modes unverified") || pty && !strings.HasPrefix(name, "pty-known-") && !strings.Contains(output.String(), "guest exit status unverified") {
 					t.Fatal("status convention missing")
+				}
+				if strings.HasPrefix(name, "pty-known-") && !strings.Contains(output.String(), "verified agent exit status") {
+					t.Fatal("verified terminal status not reported")
 				}
 			} else {
 				if e == nil {
@@ -251,6 +265,29 @@ func TestReviewedWorkspaceCLIRejectsUnlockInput(t *testing.T) {
 	if _, e := os.Stat(f.patch); !os.IsNotExist(e) {
 		t.Fatal("rejected input produced patch")
 	}
+}
+
+func TestExplicitPodmanOwnerOptionsRejectBeforeInput(t *testing.T) {
+	for _, args := range [][]string{
+		{"--podman-profile"}, {"--podman-profile", ""},
+		{"--podman-profile", "profile", "work-changes-pty"},
+		{"--runtime-state", "state", "--podman-profile", "profile", "work-changes"},
+		{"--runtime-state", "state", "--podman-profile", "profile", "work-pty"},
+		{"--runtime-state", "state", "--podman-profile", "profile", "--key-file", "key", "work-changes-pty"},
+		{"--runtime-state", "state", "--runtime-state", "other", "work-changes-pty"},
+		{"--runtime-state", "state", "--podman-profile", "profile", "--podman-profile", "other", "work-changes-pty"},
+		{"--key-file", "must-not-open", "--podman-profile", "profile", "work-changes-pty"},
+	} {
+		if e := run(context.Background(), args, rejectingOwnerInput{}, io.Discard); e == nil {
+			t.Fatal("unsupported owner option accepted", args)
+		}
+	}
+}
+
+type rejectingOwnerInput struct{}
+
+func (rejectingOwnerInput) Read([]byte) (int, error) {
+	panic("invalid owner options reached input")
 }
 
 type changesUnreadableInput struct{ reads int }

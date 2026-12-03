@@ -28,11 +28,32 @@ import (
 var version = "0.1.0-rc.1"
 
 func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error {
-	state := ""
-	if len(args) >= 2 && args[0] == "--runtime-state" {
-		state = args[1]
+	state, profile := "", ""
+	for len(args) > 0 && (args[0] == "--runtime-state" || args[0] == "--podman-profile") {
+		if len(args) < 2 || args[1] == "" {
+			return guard.Err
+		}
+		if args[0] == "--runtime-state" {
+			if state != "" {
+				return guard.Err
+			}
+			state = args[1]
+		} else {
+			if profile != "" {
+				return guard.Err
+			}
+			profile = args[1]
+		}
 		args = args[2:]
-		if state == "" || len(args) == 0 || args[0] != "work" && args[0] != "project-work" && args[0] != "work-pty" && args[0] != "project-work-pty" && !isWorkChanges(args[0]) {
+	}
+	if profile != "" {
+		if state == "" || len(args) == 0 || (args[0] != "work-changes-pty" && args[0] != "project-work-changes-pty") || guard.CheckPodmanOwnerPlatform() != nil {
+			return guard.Err
+		}
+		return runWorkChangesUsing(ctx, args, in, out, state, invokePodmanChangesWork(profile))
+	}
+	if state != "" {
+		if len(args) == 0 || args[0] != "work" && args[0] != "project-work" && args[0] != "work-pty" && args[0] != "project-work-pty" && !isWorkChanges(args[0]) {
 			return guard.Err
 		}
 	}
@@ -131,16 +152,19 @@ Commands:
   work-changes-pty SNAPSHOT DIGEST IMAGE_SHA256 PLAN PLAN_DIGEST NEW_PATCH /program [args...]
   project-work-changes OWNER_PUBLIC SNAPSHOT DIGEST IMAGE_SHA256 PLAN PLAN_DIGEST NEW_PATCH /program [args...]
   project-work-changes-pty OWNER_PUBLIC SNAPSHOT DIGEST IMAGE_SHA256 PLAN PLAN_DIGEST NEW_PATCH /program [args...]
+  --runtime-state STATE --podman-profile PROFILE work-changes-pty ...
+                                             (experimental native rootful Linux; retained cancellation, no automatic recovery)
   owner-init PRIVATE_DIRECTORY
   plan IMAGE_SHA256 MANIFEST_DIGEST KEY_CSV NEW_PLAN /program [args...]
   approve PRIVATE_DIRECTORY PLAN REVIEW_DIGEST NEW_SIGNATURE
   trusted-run PRIVATE_DIRECTORY PLAN SIGNATURE (32 raw key bytes on stdin)
   version
-Owner commands must execute outside the agent. Guarded runtimes currently require Linux Docker.
-Reviewed sandbox changes require a native rootful Linux operator/default Docker layout; no automatic elevation.
+Owner commands must execute outside the agent. Default guarded runtimes require Linux Docker.
+Reviewed sandbox changes require native rootful Linux; Docker uses its protected default layout, with no automatic elevation.
 Owner input may use --key-file PATH before the command; rotate/recover also require --new-key-file PATH.
 Work commands may use --runtime-state PRIVATE_RUNTIME_STATE before the command for crash records.
-PTY sessions require the foreground Linux Docker terminal on stdin/stdout; guest exit status is unverified.
+Docker PTY requires foreground stdin/stdout and leaves guest status unverified.
+Explicit experimental Podman owner PTY verifies status; cancellation may retain resources, without automatic recovery.
 Change plans use '-' for empty lists and require review of text-100644 mode conventions.
 Export-changes reads a separate quiescent owner-controlled copy; it does not run an agent or apply patches.
 Use synthetic data until release gates and independent review are satisfied.
@@ -158,7 +182,7 @@ Use synthetic data until release gates and independent review are satisfied.
 		if e := guard.InitPodmanService(ctx, args[1]); e != nil {
 			return e
 		}
-		_, e := fmt.Fprintln(out, "private rootful Podman provision created; workspace admission disabled")
+		_, e := fmt.Fprintln(out, "private rootful Podman provision created; experimental owner PTY requires explicit profile/runtime state; full backend qualification incomplete")
 		return e
 	}
 	if len(args) == 2 && args[0] == "podman-service" {
@@ -170,7 +194,7 @@ Use synthetic data until release gates and independent review are satisfied.
 		if e := guard.CheckPodmanService(ctx, args[1]); e != nil {
 			return e
 		}
-		_, e := fmt.Fprintln(out, "authenticated controlled Podman service check passed; workspace admission remains disabled")
+		_, e := fmt.Fprintln(out, "authenticated controlled Podman service check passed; full backend qualification incomplete")
 		return e
 	}
 	if len(args) == 3 && args[0] == "backend-recover" {
@@ -565,10 +589,15 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
 	defer stop()
 	if e := run(ctx, os.Args[1:], os.Stdin, os.Stdout); e != nil {
+		var verified *verifiedPTYExit
+		if errors.As(e, &verified) && verified.status > 0 && verified.status < 125 {
+			os.Exit(verified.status)
+		}
 		if errors.Is(e, guard.ErrAgentExit) {
 			os.Exit(1)
 		}
-		if errors.Is(e, guard.Err) {
+		var retained *guard.PodmanWorkRefusal
+		if errors.Is(e, guard.Err) || errors.As(e, &retained) {
 			fmt.Fprintln(os.Stderr, "ANV:", e)
 			os.Exit(1)
 		}

@@ -58,6 +58,11 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 		t.Fatal("explicit actual Work acceptance shard required")
 	}
 	expectedCases := len(projectedCases) * len(modes)
+	cliBytes, e := os.ReadFile(cli)
+	if e != nil || len(cliBytes) == 0 || len(cliBytes) > serviceToolByteLimit {
+		t.Fatal("actual owner CLI bytes")
+	}
+	cliDigest := serviceDigest(cliBytes)
 	t.Setenv("API_KEY", "synthetic-host-only")
 	t.Setenv("ANV_SYNTHETIC_LEAK", "synthetic-host-only")
 	parent := context.Background()
@@ -99,6 +104,8 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 		if pty {
 			observation["classification"] = "ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY"
 			observation["interactive_normal_only"] = true
+			observation["owner_cli_used"] = true
+			observation["owner_cli_sha256"] = cliDigest
 		}
 		raw, e := json.Marshal(observation)
 		if e != nil || len(raw) > 2<<20 {
@@ -196,16 +203,68 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				}
 				before := resources(t)
 				var result podmanBatchWorkResult
+				var cliPatch []byte
+				ownerExit := 0
+				var ownerDiagnostics bytes.Buffer
 				probeMode := mode
 				if pty {
 					probeMode = "pty-" + mode
 					fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CASE_BEGIN="+name)
 					fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_RUNTIME="+state)
-					result, e = workPodmanTTY(ctx, profile, state, image, baseline.Files(), candidates, []string{"/work-probe", "reviewed-change", probeMode, filepath.Join(source, "config.env"), filepath.Join(owner, "vault.bin"), key}, os.Stdin, os.Stdout)
+					planPath, patchPath := filepath.Join(base, "owner-plan.json"), filepath.Join(base, "owner-review.patch")
+					if os.WriteFile(planPath, rawPlan, 0600) != nil {
+						t.Fatal("owner CLI plan")
+					}
+					ownerArgs := []string{"--runtime-state", state, "--podman-profile", profile}
+					if projected {
+						ownerArgs = append(ownerArgs, "project-work-changes-pty", filepath.Join(owner, "owner.pub"))
+					} else {
+						ownerArgs = append(ownerArgs, "work-changes-pty")
+					}
+					ownerArgs = append(ownerArgs, snapshot, digest, image, planPath, serviceDigest(rawPlan), patchPath, "/work-probe", "reviewed-change", probeMode, filepath.Join(source, "config.env"), filepath.Join(owner, "vault.bin"), key)
+					child := exec.CommandContext(ctx, cli, ownerArgs...)
+					child.Env, child.Stdin, child.Stdout, child.Stderr = env, os.Stdin, os.Stdout, &ownerDiagnostics
+					child.Cancel = func() error {
+						if child.Process == nil {
+							return os.ErrProcessDone
+						}
+						return child.Process.Signal(syscall.SIGTERM)
+					}
+					child.WaitDelay = 10 * time.Second
+					e = child.Run()
+					if status, ok := e.(*exec.ExitError); ok {
+						ownerExit = status.ExitCode()
+						if mode == "stream-failure" && ownerExit == 7 {
+							e = nil // verified nonzero guest status is an expected positive
+						}
+					}
+					if ownerDiagnostics.Len() != 0 {
+						fmt.Fprint(os.Stderr, ownerDiagnostics.String()) // owner-only channel
+						e = Err
+					}
+					entries, readErr := os.ReadDir(state)
+					if readErr != nil || len(entries) > 132 {
+						t.Fatal("owner CLI journal enumeration")
+					}
+					for _, entry := range entries {
+						if name, ok := strings.CutSuffix(entry.Name(), ".podman-v2.000.json"); ok {
+							if result.transaction != "" || !podmanTransaction("org.anv.run", name) {
+								t.Fatal("owner CLI single transaction")
+							}
+							result.transaction = name // identity only; full loader checks below
+						}
+					}
+					if e == nil {
+						cliPatch, e = os.ReadFile(patchPath)
+					}
+					result.code = ownerExit
 				} else {
 					result, e = workPodmanBatch(ctx, profile, state, image, baseline.Files(), candidates, []string{"/work-probe", "reviewed-change", probeMode, filepath.Join(source, "config.env"), filepath.Join(owner, "vault.bin"), key}, nil)
 				}
 				row := map[string]any{"case": name, "projected": projected, "mode": mode, "transaction": result.transaction, "success": false}
+				if pty {
+					row["owner_cli_exit_code"], row["owner_cli_stderr_sha256"] = ownerExit, serviceDigest(ownerDiagnostics.Bytes())
+				}
 				defer func() {
 					for k, value := range map[string]any{"error": e != nil, "source_retained": false} {
 						if _, exists := row[k]; !exists {
@@ -239,12 +298,18 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 					}
 					expected["created_test.go"] = created[0][1]
 				}
-				if !reflect.DeepEqual(expected, result.files) || mode == "noop" && len(result.files) != len(selected) {
+				if !pty && (!reflect.DeepEqual(expected, result.files) || mode == "noop" && len(result.files) != len(selected)) {
 					t.Fatal("exact intended create/edit/delete tree")
 				}
-				patch, e := baseline.PatchChanges(plan, result.files)
+				patch, e := baseline.PatchChanges(plan, expected)
 				if e != nil {
 					t.Fatal("owner patch validation", e)
+				}
+				if pty {
+					if !bytes.Equal(cliPatch, patch) {
+						t.Fatal("actual owner CLI patch differs from the independent intended tree")
+					}
+					patch = cliPatch
 				}
 				applied, hooks := filepath.Join(base, "applied"), filepath.Join(base, "hooks")
 				if os.Mkdir(applied, 0700) != nil || os.Mkdir(hooks, 0700) != nil {
@@ -274,7 +339,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 						actual[filepath.ToSlash(relative)], e = os.ReadFile(path)
 					}
 					return e
-				}) != nil || !reflect.DeepEqual(actual, result.files) {
+				}) != nil || !reflect.DeepEqual(actual, expected) {
 					t.Fatal("exact separate Git tree")
 				}
 				for filename, data := range originals {

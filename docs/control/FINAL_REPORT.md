@@ -1,6 +1,24 @@
 # Full product completion is BLOCKED
 
-## Current145: native failure boundaries and failed-case stop
+## Current146: experimental Podman owner CLI; native CLI checks pending
+
+Implemented explicit `--podman-profile` plus mandatory `--runtime-state` for the
+two reviewed-change PTY commands, using the existing terminal actor and owner
+publication checks. Known guest status is returned only after full normal
+termination/restoration/cleanup; failure returns no patch and may retain a
+running offline guest/public source/resources. Callable experimental code is
+not qualified public admission. Docker defaults remain unchanged.
+
+Prior source e2ba7d4 passes all 10 private normal shards: 16 finite cases, 8 PTY
+cases and 2 cleanup-only recoveries. A separate ARM64 baseline still fails after
+terminal ACK; cause unknown. New actual owner-CLI normal/failure qualification
+is pending. Local full race/vet/32 Python controls pass; two bounded independent
+reviews have no remaining confirmed finding after fixes. Read [146 implementation,
+evidence, reviews and next steps](../../harness/evidence/146-owner-workflow.md).
+Full goal ACTIVE; release BLOCKED/all 80 aggregate gates pending. No full-product
+ETA is supportable. Same branch/draft PR2; no merge or publication.
+
+## Historical145: native failure boundaries and failed-case stop
 
 Source144finishes22/22ordinaryjobs,4/6finite/recovery and2/4newPTYshards;
 full-product gate fails as required. Both ARM64 finite shards run4cases each,

@@ -431,7 +431,9 @@ os.close(procfd);os.close(pidfd)
         call(['go', 'test', '-c', '-o', profile_test, './internal/guard'], custom_env=build_env)
         if args.managed_service:
             managed_binary = temporary / 'anv-service'
-            call(['go', 'build', '-trimpath', '-o', managed_binary, './cmd/anv'], custom_env=build_env)
+            # Match the native candidate's executable bytes, not a debug/VCS
+            # variant, for actual owner-CLI acceptance as well as service setup.
+            call(['go', 'build', '-trimpath', '-buildvcs=false', '-ldflags=-s -w -buildid=', '-o', managed_binary, './cmd/anv'], custom_env=build_env)
         runtime = temporary / 'context/runtime'
         for tool in ['/bin/tar', '/bin/sleep', '/bin/sh'] + (['/usr/bin/base64'] if args.work_flow else []):
             destination_root = temporary / 'context/work-runtime' if tool == '/usr/bin/base64' else runtime
@@ -797,6 +799,7 @@ os.close(procfd);os.close(pidfd)
             assert work['classification']==('ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY' if is_pty else 'ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY')
             if is_pty:
                 assert work['interactive_normal_only'] is True
+                assert work['owner_cli_used'] is True and work['owner_cli_sha256']==hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest()
             assert all(work[key] is False for key in ['public_work_admitted','pty_qualified','active_cancellation_cleanup_qualified','full_product_completion'])
             expected = [(projected,mode) for projected in ([] if args.work_shard=='recovery' else [args.work_shard.endswith('signed')]) for mode in (['full','stream-failure'] if is_pty else ['full','stream-failure','all-deleted','noop'])]
             assert [(row['projected'],row['mode']) for row in work['cases']]==expected
@@ -813,6 +816,8 @@ os.close(procfd);os.close(pidfd)
                 assert type(row['projected']) is bool and row['case']==str(row['projected']).lower()+'-'+row['mode']
                 assert all(row[key] is True for key in ['success','source_retained','exact_resource_sets_restored','manual_patch_tree_verified'])
                 assert row['error'] is False and type(row['exit_code']) is int and row['exit_code']==(7 if row['mode']=='stream-failure' else 0)
+                if is_pty:
+                    assert type(row['owner_cli_exit_code']) is int and row['owner_cli_exit_code']==row['exit_code'] and row['owner_cli_stderr_sha256']==hashlib.sha256(b'').hexdigest()
                 records = [json.loads(base64.b64decode(raw,validate=True)) for raw in row['records']]
                 assert [r['sequence'] for r in records]==list(range(len(records)))
                 assert records[2]['kind']=='provider-work-begin'

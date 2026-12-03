@@ -1,0 +1,33 @@
+//go:build linux
+
+package guard
+
+import (
+	"context"
+	"io"
+	"strings"
+
+	"golang.org/x/sys/unix"
+)
+
+func checkPodmanOwnerPlatform() error {
+	var host unix.Utsname
+	if !nativeChangesSupported() || unix.Uname(&host) != nil || strings.Contains(strings.ToLower(unix.ByteSliceToString(host.Release[:])), "microsoft") {
+		return workRefused("experimental Podman owner requires native rootful Linux; WSL/desktop-owner VM paths unqualified")
+	}
+	return nil
+}
+
+func workPodmanOwnerPTY(ctx context.Context, profile, state, image string, files map[string][]byte, candidates, argv []string, in io.Reader, out io.Writer) (WorkPTYResult, error) {
+	r, e := workPodmanTTY(ctx, profile, state, image, files, candidates, argv, in, out)
+	if e != nil {
+		if podmanTransaction("org.anv.run", r.transaction) {
+			e = &PodmanWorkRefusal{Transaction: r.transaction, cause: e}
+		}
+		return WorkPTYResult{}, e
+	}
+	if r.code < 0 || r.code >= 125 || r.files == nil {
+		return WorkPTYResult{}, Err
+	}
+	return WorkPTYResult{Files: r.files, GuestExitStatus: &r.code}, nil
+}

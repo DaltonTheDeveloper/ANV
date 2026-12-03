@@ -19,23 +19,44 @@ func isWorkChanges(command string) bool {
 	return command == "work-changes" || command == "work-changes-pty" || command == "project-work-changes" || command == "project-work-changes-pty"
 }
 
-type changesWorkRunner func(context.Context, string, string, map[string][]byte, []string, []string, io.Reader, io.Writer, bool) (map[string][]byte, int, error)
+type changesWorkRunner func(context.Context, string, string, map[string][]byte, []string, []string, io.Reader, io.Writer, bool) (map[string][]byte, *int, error)
 
-func invokeChangesWork(ctx context.Context, state, image string, files map[string][]byte, candidates, argv []string, in io.Reader, out io.Writer, pty bool) (map[string][]byte, int, error) {
+type verifiedPTYExit struct{ status int }
+
+func (e *verifiedPTYExit) Error() string { return guard.ErrAgentExit.Error() }
+func (e *verifiedPTYExit) Unwrap() error { return guard.ErrAgentExit }
+
+func invokeChangesWork(ctx context.Context, state, image string, files map[string][]byte, candidates, argv []string, in io.Reader, out io.Writer, pty bool) (map[string][]byte, *int, error) {
 	if pty {
 		result, e := guard.WorkChangesPTYWithState(ctx, state, image, files, candidates, argv, in, out, os.Stderr)
-		return result.Files, 0, e
+		return result.Files, result.GuestExitStatus, e
 	}
 	result, e := guard.WorkChangesWithState(ctx, state, image, files, candidates, argv, in, out, os.Stderr)
-	return result.Files, result.ExitCode, e
+	return result.Files, &result.ExitCode, e
+}
+
+func invokePodmanChangesWork(profile string) changesWorkRunner {
+	return func(ctx context.Context, state, image string, files map[string][]byte, candidates, argv []string, in io.Reader, out io.Writer, pty bool) (map[string][]byte, *int, error) {
+		if !pty || state == "" || profile == "" {
+			return nil, nil, guard.Err
+		}
+		result, e := guard.WorkPodmanChangesPTYWithState(ctx, profile, state, image, files, candidates, argv, in, out)
+		if e != nil {
+			return nil, nil, e
+		}
+		if result.GuestExitStatus == nil {
+			return nil, nil, guard.Err
+		}
+		return result.Files, result.GuestExitStatus, nil
+	}
 }
 
 func runWorkChanges(ctx context.Context, args []string, in io.Reader, out io.Writer, state string) error {
 	return runWorkChangesUsing(ctx, args, in, out, state, invokeChangesWork)
 }
 
-// The explicit function parameter is a closed unit-test seam, never a runtime
-// plugin, environment hook or user-selectable backend.
+// The function parameter is a closed host adapter/test seam. CLI selection is
+// limited to built-in Docker or explicit Podman, never a plugin/environment hook.
 func runWorkChangesUsing(ctx context.Context, args []string, in io.Reader, out io.Writer, state string, work changesWorkRunner) error {
 	if ctx.Err() != nil || len(args) == 0 || !isWorkChanges(args[0]) {
 		return stage.Err
@@ -94,7 +115,7 @@ func runWorkChangesUsing(ctx context.Context, args []string, in io.Reader, out i
 	if e != nil {
 		return e
 	}
-	if status < 0 || status >= 125 || pty && status != 0 {
+	if status == nil && !pty || status != nil && (*status < 0 || *status >= 125) {
 		return guard.Err
 	}
 	if ctx.Err() != nil {
@@ -128,14 +149,22 @@ func runWorkChangesUsing(ctx context.Context, args []string, in io.Reader, out i
 	if e = writeNew(args[6], patch); e != nil {
 		return e
 	}
-	if pty {
+	if pty && status == nil {
 		_, e = fmt.Fprintln(out, "PTY session ended; reviewed patch exported (guest exit status unverified; text-100644 convention; original modes unverified)")
 		return e
 	}
-	if _, e = fmt.Fprintf(out, "reviewed patch exported (agent exit status %d; text-100644 convention; original modes unverified)\n", status); e != nil {
+	if pty {
+		_, e = fmt.Fprintf(out, "PTY session completed; reviewed patch exported (verified agent exit status %d; text-100644 convention; original modes unverified)\n", *status)
+	} else {
+		_, e = fmt.Fprintf(out, "reviewed patch exported (agent exit status %d; text-100644 convention; original modes unverified)\n", *status)
+	}
+	if e != nil {
 		return e
 	}
-	if status != 0 {
+	if *status != 0 {
+		if pty {
+			return &verifiedPTYExit{status: *status}
+		}
 		return guard.ErrAgentExit
 	}
 	return nil

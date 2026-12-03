@@ -1,10 +1,12 @@
 # Integrated Podman coding workflow plan
 
-Status: phase138 implements the private finite normal flow and cleanup-only
-recovery; actual native acceptance is pending. Public admission, interactive
-IO/PTY and active-cancellation cleanup remain unfinished. The broader plan below
-remains mandatory. See [138](../../harness/evidence/138-implementation.md).
-The full80-cell native/VM/WSL2/backend/online contract is unchanged.
+Status: phase146 implements the callable experimental Podman owner PTY selection
+and verified normal exit-status bridge. All ten private normal finite/PTY/recovery
+shards pass at145; a separate ARM64 baseline still fails. The new actual owner
+CLI has not yet passed native normal/failure qualification. Public admission and
+full active-cancellation cleanup remain unqualified. Cancellation can retain an
+offline guest/public source/resources and withholds the patch. The full80-cell
+native/VM/WSL2/backend/online contract is unchanged. See [146](../../harness/evidence/146-owner-workflow.md).
 
 ## One owner flow
 
