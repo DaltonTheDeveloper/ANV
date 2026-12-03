@@ -79,7 +79,21 @@ func TestPodmanOwnedTerminalNative(t *testing.T) {
 			if _, e := terminal.read(ctx, raw[:]); e == nil {
 				t.Fatal("hung-up terminal supplied successful input")
 			}
+			// Read refusal can precede completion of the kernel's master-close
+			// hangup. Witness actual terminal loss before testing restoration.
+			for {
+				_, e := unix.IoctlGetTermios(terminal.input, unix.TCGETS)
+				if ctx.Err() != nil || e != nil && e != unix.EIO {
+					fmt.Fprintln(os.Stderr, "ANV_PODMAN_TERMINAL_HANGUP_EIO_REQUIRED")
+					t.Fatal("original owned terminal did not become unavailable", e, ctx.Err())
+				}
+				if e == unix.EIO {
+					break
+				}
+				time.Sleep(time.Millisecond)
+			}
 			if terminal.finish() == nil || !terminal.closed {
+				fmt.Fprintln(os.Stderr, "ANV_PODMAN_TERMINAL_HANGUP_RESTORE_REFUSED_REQUIRED")
 				t.Fatal("terminal disappearance claimed restored success")
 			}
 			fmt.Fprintln(os.Stderr, "ANV_PODMAN_TERMINAL_JOINED_UNAVAILABLE")
@@ -183,7 +197,8 @@ func TestPodmanOwnedTerminalNative(t *testing.T) {
 					}
 					line, e = reader.ReadString('\n')
 					if e != nil || line != "ANV_PODMAN_TERMINAL_JOINED_UNAVAILABLE\n" {
-						t.Fatal("joined hangup unavailable control", line, e)
+						waitError := child.Wait()
+						t.Fatal("joined hangup unavailable control", line, e, waitError)
 					}
 					if _, e = io.Copy(io.Discard, reader); e != nil {
 						t.Fatal("complete protected stderr EOF", e)

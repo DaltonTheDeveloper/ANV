@@ -1,6 +1,24 @@
 # Progress and review brief
 
-## Current151: native detach passes; terminal-hangup checks added
+## Current152: hangup cases pass; native test ordering repaired
+
+All4actual151 Podman hangup retained-refusal cases pass on signed/legacy AMD64/
+ARM64. They correctly keep restoration unavailable, terminalEOFfalse, captured
+prefix incomplete and cleanup/public/fullcancel false. Five original ZIPs,
+source/size/hash checks and the separate ARM64 lifecycle prerequisite failure
+are retained. Other151 jobs remain running at the recorded snapshot.
+
+Native LinuxAMD64 core failed the new local hangup primitive; assembly skipped.
+Local reproduction exposes a sampling race: read refusal can precede terminal
+loss. The test now requires exact owned-input EIO before testing restoration
+failure, with deadline refusal and better protected child diagnostics. Runtime
+bytes unchanged. Final1000local iterations and5race iterations pass; full race/
+vet and bounded independent reviews are retained. New hosted core proof pending.
+Read [152 evidence/reviews/reproduction](../../harness/evidence/152-workflow-progress.md) and [current review brief](CURRENT_STATUS.md).
+Goal ACTIVE; release BLOCKED/all80aggregate gates pending. Fullcancel/public/
+nativeVM/WSL2/online work remains. Same branch/draftPR2, no merge/publication.
+
+## Historical151: native detach passes; terminal-hangup checks added
 
 Source150 all16PodmanPTY jobs pass, including4new detach and4SIGTERM retained
 negatives;6native CLI/core targets/assembly and both Docker workflows pass.

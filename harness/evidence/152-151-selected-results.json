@@ -1,0 +1,207 @@
+{
+  "pr_head_commit": "214b6ab4ad567cab5749e838e60119106814e6b9",
+  "actual_checkout_commit": "6eb1ea1170544a08d67feadf1ef9e591a6dfbb91",
+  "identical_full_git_tree": "a8f1ff52c70bbfc45349985506d16577fca0f1e7",
+  "inspection_scope": "Implementation-author bounded API size/SHA/source, original ZIP and four hangup retained-refusal controls inspection; not independent native replay or packaged-byte proof. Other151 jobs still running; no full cohort pass.",
+  "full_product_completion": false,
+  "artifacts": [
+    {
+      "id": 15698105077,
+      "name": "podman-pty-amd64-pty-legacy-hangup",
+      "size_in_bytes": 279159,
+      "digest": "sha256:4570bcf128c9f49c2241771d97669363213229141fb0ceefe06ce98a244d6a3a",
+      "archive": "harness/evidence/152-151-podman-pty-amd64-pty-legacy-hangup.zip",
+      "source_commit": "6eb1ea1170544a08d67feadf1ef9e591a6dfbb91",
+      "qualification_pass": false,
+      "retained_refusal_pass": true,
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1018-aws"
+      },
+      "terminal": {
+        "original_termios_restored_before_fixture_cleanup": false,
+        "terminal_eof": false,
+        "terminal_capture_complete": false,
+        "owner_stderr_eof": true,
+        "terminal_restoration_observation": "unavailable-after-actual-hangup",
+        "captured_prefix_has_no_owner_result_text": true
+      },
+      "owned_child": {
+        "child_live_before_control": true,
+        "child_live_before_signal": false,
+        "control_accepted": true,
+        "control_action": "owner-hangup",
+        "control_identity": "unix:64512:5553263",
+        "joined_without_force": true,
+        "owner_stderr_eof": true,
+        "signal_dispatched": false
+      },
+      "retained_record_count": 26,
+      "case": {
+        "owner_cli_exit_code": 1,
+        "patch_withheld": true,
+        "cleanup_completed": false,
+        "exact_resource_sets_retained": true,
+        "cleanup_only_recovery_ineligible": true,
+        "journal_identity_and_bytes_unchanged": true,
+        "guest_exec_running_snapshot": true,
+        "guest_exec_terminal_snapshot": false
+      }
+    },
+    {
+      "id": 15697870249,
+      "name": "podman-pty-amd64-pty-signed-hangup",
+      "size_in_bytes": 297556,
+      "digest": "sha256:979d0c313ef50dedc06cbef697fa54dc17d35da9c8306c593f6decbaa2bca6b7",
+      "archive": "harness/evidence/152-151-podman-pty-amd64-pty-signed-hangup.zip",
+      "source_commit": "6eb1ea1170544a08d67feadf1ef9e591a6dfbb91",
+      "qualification_pass": false,
+      "retained_refusal_pass": true,
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "terminal": {
+        "original_termios_restored_before_fixture_cleanup": false,
+        "terminal_eof": false,
+        "terminal_capture_complete": false,
+        "owner_stderr_eof": true,
+        "terminal_restoration_observation": "unavailable-after-actual-hangup",
+        "captured_prefix_has_no_owner_result_text": true
+      },
+      "owned_child": {
+        "child_live_before_control": true,
+        "child_live_before_signal": false,
+        "control_accepted": true,
+        "control_action": "owner-hangup",
+        "control_identity": "unix:2049:4784938",
+        "joined_without_force": true,
+        "owner_stderr_eof": true,
+        "signal_dispatched": false
+      },
+      "retained_record_count": 26,
+      "case": {
+        "owner_cli_exit_code": 1,
+        "patch_withheld": true,
+        "cleanup_completed": false,
+        "exact_resource_sets_retained": true,
+        "cleanup_only_recovery_ineligible": true,
+        "journal_identity_and_bytes_unchanged": true,
+        "guest_exec_running_snapshot": true,
+        "guest_exec_terminal_snapshot": false
+      }
+    },
+    {
+      "id": 15695959501,
+      "name": "podman-pty-arm64-pty-signed-hangup",
+      "size_in_bytes": 281382,
+      "digest": "sha256:cdb0d592bb1e0fc8494223bfeeffc6566b75bb726eda3719ec71d8a5d159850b",
+      "archive": "harness/evidence/152-151-podman-pty-arm64-pty-signed-hangup.zip",
+      "source_commit": "6eb1ea1170544a08d67feadf1ef9e591a6dfbb91",
+      "qualification_pass": false,
+      "retained_refusal_pass": true,
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "terminal": {
+        "original_termios_restored_before_fixture_cleanup": false,
+        "terminal_eof": false,
+        "terminal_capture_complete": false,
+        "owner_stderr_eof": true,
+        "terminal_restoration_observation": "unavailable-after-actual-hangup",
+        "captured_prefix_has_no_owner_result_text": true
+      },
+      "owned_child": {
+        "child_live_before_control": true,
+        "child_live_before_signal": false,
+        "control_accepted": true,
+        "control_action": "owner-hangup",
+        "control_identity": "unix:2049:6293360",
+        "joined_without_force": true,
+        "owner_stderr_eof": true,
+        "signal_dispatched": false
+      },
+      "retained_record_count": 26,
+      "case": {
+        "owner_cli_exit_code": 1,
+        "patch_withheld": true,
+        "cleanup_completed": false,
+        "exact_resource_sets_retained": true,
+        "cleanup_only_recovery_ineligible": true,
+        "journal_identity_and_bytes_unchanged": true,
+        "guest_exec_running_snapshot": true,
+        "guest_exec_terminal_snapshot": false
+      }
+    },
+    {
+      "id": 15695874667,
+      "name": "podman-pty-arm64-pty-legacy-hangup",
+      "size_in_bytes": 287352,
+      "digest": "sha256:36a66321914c45d5350f5cbe624f10d2945c1536e4acbcfbcc903f1088d44053",
+      "archive": "harness/evidence/152-151-podman-pty-arm64-pty-legacy-hangup.zip",
+      "source_commit": "6eb1ea1170544a08d67feadf1ef9e591a6dfbb91",
+      "qualification_pass": false,
+      "retained_refusal_pass": true,
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "terminal": {
+        "original_termios_restored_before_fixture_cleanup": false,
+        "terminal_eof": false,
+        "terminal_capture_complete": false,
+        "owner_stderr_eof": true,
+        "terminal_restoration_observation": "unavailable-after-actual-hangup",
+        "captured_prefix_has_no_owner_result_text": true
+      },
+      "owned_child": {
+        "child_live_before_control": true,
+        "child_live_before_signal": false,
+        "control_accepted": true,
+        "control_action": "owner-hangup",
+        "control_identity": "unix:2049:6293358",
+        "joined_without_force": true,
+        "owner_stderr_eof": true,
+        "signal_dispatched": false
+      },
+      "retained_record_count": 26,
+      "case": {
+        "owner_cli_exit_code": 1,
+        "patch_withheld": true,
+        "cleanup_completed": false,
+        "exact_resource_sets_retained": true,
+        "cleanup_only_recovery_ineligible": true,
+        "journal_identity_and_bytes_unchanged": true,
+        "guest_exec_running_snapshot": true,
+        "guest_exec_terminal_snapshot": false
+      }
+    },
+    {
+      "id": 15695714212,
+      "name": "podman-pty-arm64-pty-signed-authority",
+      "size_in_bytes": 29727,
+      "digest": "sha256:75f5b08f1ea5edb79091e448f94f06e67c50a10c202232d798b19bf1ec7c85c7",
+      "archive": "harness/evidence/152-151-podman-pty-arm64-pty-signed-authority.zip",
+      "source_commit": "6eb1ea1170544a08d67feadf1ef9e591a6dfbb91",
+      "qualification_pass": false,
+      "retained_refusal_pass": false,
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "failed_command": [
+        "-test.count=1",
+        "-test.v"
+      ],
+      "failure_diagnostics": [
+        "    podman_operations_acceptance_test.go:130: retained session guard refused: native kernel process exited"
+      ]
+    }
+  ]
+}

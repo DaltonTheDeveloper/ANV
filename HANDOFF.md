@@ -1,6 +1,24 @@
 # ANV active handoff
 
-## Current151: native detach passes; terminal-hangup checks added
+## Current152: hangup cases pass; native test ordering repaired
+
+All4actual151 Podman hangup retained-refusal cases pass on signed/legacy AMD64/
+ARM64. They correctly keep restoration unavailable, terminalEOFfalse, captured
+prefix incomplete and cleanup/public/fullcancel false. Five original ZIPs,
+source/size/hash checks and the separate ARM64 lifecycle prerequisite failure
+are retained. Other151 jobs remain running at the recorded snapshot.
+
+Native LinuxAMD64 core failed the new local hangup primitive; assembly skipped.
+Local reproduction exposes a sampling race: read refusal can precede terminal
+loss. The test now requires exact owned-input EIO before testing restoration
+failure, with deadline refusal and better protected child diagnostics. Runtime
+bytes unchanged. Final1000local iterations and5race iterations pass; full race/
+vet and bounded independent reviews are retained. New hosted core proof pending.
+Read [152 evidence/reviews/reproduction](harness/evidence/152-workflow-progress.md) and [current review brief](docs/control/CURRENT_STATUS.md).
+Goal ACTIVE; release BLOCKED/all80aggregate gates pending. Fullcancel/public/
+nativeVM/WSL2/online work remains. Same branch/draftPR2, no merge/publication.
+
+## Historical151: native detach passes; terminal-hangup checks added
 
 Source150 all16PodmanPTY jobs pass, including4new detach and4SIGTERM retained
 negatives;6native CLI/core targets/assembly and both Docker workflows pass.
@@ -183,9 +201,9 @@ platform/backend/online gates. Earlier failures remain in their original evidenc
 
 ## Immediate implementation work
 
-1. Inspect4new hangup jobs; retain
-   exact native evidence. Hangup never claims restored termios/terminalEOF or
-   full captured transcript. All retained negatives keep public/fullcancel false.
+1. Obtain revised six-native-core acceptance after152hangup ordering repair;
+   inspect remaining151jobs and retain exact failures. All4actual151hangup
+   retained cases pass; no terminalEOF/restoration/fullcancel claim follows.
 2. Diagnose150AMD64publicationexec actual allocation/original native-start refusal
    before intended faults. Preserve no-receipt container-start prefix; no mutation
    retry/admin substitution/unknown-cause inference from unrelated green jobs.
