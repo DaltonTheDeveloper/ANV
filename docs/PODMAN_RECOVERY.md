@@ -9,12 +9,17 @@ refusal cases pass, plus four pending-policy retained-refusals. Original evidenc
 is retained in [158 observations](../harness/evidence/158-157-native-results.json).
 Current-source regression refresh is pending; full active recovery remains unsupported.
 
-This command applies when normal work already completed and durably handed off
+This command applies when known-terminal work already durably handed off
 cleanup, but no container-deletion request began. ANV checks the complete unspent
 cleanup seal, exclusive ownership of the journal, same original service/boot/image,
 paused container and fresh original native identity/parent. It then performs only
 the existing exact cleanup. It never resumes work or recovers a patch, selected
 files, captured guest output or guest status.
+
+The finite-agent rejected-range path added in159 can also reach this same seal
+before cleanup starts. A seal proves the required cleanup facts; it does not prove
+that the agent returned an accepted result in0–124. Recovery continues to return
+only a cleanup receipt. Fresh native acceptance of that new path remains pending.
 
 Run outside agents, using the original profile/state and exact image/transaction:
 

@@ -40,7 +40,8 @@ func workPodmanOwnerBatch(ctx context.Context, profile, state, image string, fil
 	r, e := workPodmanBatch(ctx, profile, state, image, files, candidates, argv, nil)
 	if e != nil {
 		if podmanTransaction("org.anv.run", r.transaction) {
-			e = &PodmanWorkRefusal{Transaction: r.transaction, cause: e}
+			_, completed := e.(*podmanResultCleanupCompleted)
+			e = &PodmanWorkRefusal{Transaction: r.transaction, cause: e, cleanupCompleted: completed}
 		}
 		return PodmanFiniteWorkResult{}, e
 	}

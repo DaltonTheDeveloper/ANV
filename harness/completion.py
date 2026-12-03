@@ -30,7 +30,7 @@ SOURCE_PATHS = ['cmd', 'internal', 'go.mod', 'go.sum', 'scripts', 'packaging',
                 'harness/verify_workspace_candidate.py', 'harness/reviewed_candidate.py',
                 'harness/test_reviewed_candidate.py',
                 'harness/native', 'harness/native_core.py', 'harness/backendprobe',
-                'harness/podman_cleanup_receipt.py', 'harness/test_podman_cleanup_receipt.py', 'harness/finite_authority.py', 'harness/test_finite_authority.py', 'harness/podman_discovery.py', 'harness/podman_work_pty.py', 'harness/podman_work_finite_cancel.py', 'harness/test_podman_work_finite_cancel.py', 'harness/podman_service_lifecycle.py',
+                'harness/podman_rejected_receipt.py', 'harness/test_podman_rejected_receipt.py', 'harness/podman_cleanup_receipt.py', 'harness/test_podman_cleanup_receipt.py', 'harness/finite_authority.py', 'harness/test_finite_authority.py', 'harness/podman_discovery.py', 'harness/podman_work_pty.py', 'harness/podman_work_finite_cancel.py', 'harness/test_podman_work_finite_cancel.py', 'harness/podman_service_lifecycle.py',
                 'harness/prepare_podman_ci.py', 'examples/workspace/Dockerfile']
 
 

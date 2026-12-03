@@ -1,6 +1,29 @@
 # Progress and review brief
 
-## Current158: native recovery passes; prerequisite failures preserved
+## Current159: finite rejected-result cleanup; native acceptance pending
+
+Implemented a finite-agent-only cleanup path for genuinely terminal results
+outside0–124. All original native/ownership/pause/seal/delete checks remain;
+the result is refused with no guest output/status/files/patch. PTY, active/unknown
+cancellation, seeds and accepted result range remain unchanged. No new portable
+or public backend qualification is claimed.
+
+Final local full race (guard101.768s), vet0 and45Python/5.634s pass. Independent
+19-source reviews fix a receipt binding gap and a structural-checker projection
+gap; original boundary hashes/digest remain pinned. Native new-feature acceptance
+is pending; four new shards add12 cases, preserving the previous61 jobs (65 total).
+Configured fixture codes125/130/255 are not independently observed guest statuses.
+
+Previous2f934a6 CI is final57success/4failure: one Docker ARM custody prelude,
+one Podman PTY ARM frozen-archive prelude, one finite ARM native postgate prelude,
+plus the required incomplete full-product gate. Three original failure ZIPs and
+source/full-tree/hash checks are retained; exact causes remain unknown.
+
+Read [159 evidence](../../harness/evidence/159-current-workflow.md) for implementation, findings, reproducible checks and remaining
+work. Goal ACTIVE; full cross-platform release BLOCKED/all80 aggregate gates
+pending. No merge or publication authorized. Runner/account choices remain deferred.
+
+## Historical158: native recovery passes; prerequisite failures preserved
 
 At source4fdca57 both actual native cleanup-only owner recovery jobs and all4
 pending-policy retained-refusal jobs pass;9original ZIPs/source/size/hash/strict

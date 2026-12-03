@@ -223,8 +223,9 @@ func TestPodmanLivePublicationClosedKindsAndFreshBinding(t *testing.T) {
 
 func TestPodmanLivePublicationFullBoundaryPreservation(t *testing.T) {
 	// Pinned46cf function text and ordered full/native/action calls. Only the
-	// local publication method name and the new single additional sealed-state
-	// refusal are normalized. This is a structural guard,
+	// local publication method name and the single additional sealed-state
+	// refusal are normalized. Closed wrappers are checked exactly before
+	// following their locked/legacy-false bodies. This is a structural guard,
 	// not a substitute for actual phase/custody/fault and request-order tests.
 	raw, e := os.ReadFile("podman_provider.go")
 	if e != nil {
@@ -239,6 +240,33 @@ func TestPodmanLivePublicationFullBoundaryPreservation(t *testing.T) {
 	}
 	expected := map[string]string{"current": "aff0a0fd33996b53935dc98ff5d94a81ae61cd2b7cb46dcfd97dd63e9db28063", "native": "85e95b8b4c7cf7aa6f29c84299355df4b9b4ccc5a64d3d85beb5f263ecd36415"}
 	var calls []string
+	wrappers := map[string]string{
+		"transition": `{
+if g == nil {
+return Err
+}
+g.mu.Lock()
+defer g.mu.Unlock()
+ctx, done := g.context(ctx)
+defer done()
+return g.transitionLocked(ctx, op)
+}`,
+		"execFinite": `{
+result, _, err := g.execFiniteMode(ctx, argv, input, false)
+return result, err
+}`,
+		"execFiniteAgent": `{
+return g.execFiniteMode(ctx, argv, input, true)
+}`,
+	}
+	formatBody := func(body *ast.BlockStmt) string {
+		var b bytes.Buffer
+		if format.Node(&b, fs, body) != nil {
+			t.Fatal("body format")
+		}
+		return b.String()
+	}
+	workOnlyBranches := 0
 	wanted := map[string]bool{"g.current": true, "g.native": true, "g.publish": true, "g.publishLive": true, "g.w.prepareCreateStrict": true, "g.w.createVolume": true, "g.w.createContainer": true, "g.w.transitionPrepared": true, "g.w.execFiniteGated": true, "g.w.frozenFileHeld": true, "g.w.captureRetirement": true, "g.w.api.holdKernel": true, "g.j.appendNativeStart": true}
 	for _, declaration := range file.Decls {
 		fn, ok := declaration.(*ast.FuncDecl)
@@ -259,9 +287,70 @@ func TestPodmanLivePublicationFullBoundaryPreservation(t *testing.T) {
 			}
 			delete(expected, fn.Name.Name)
 		}
-		switch fn.Name.Name {
-		case "create", "transition", "execFinite", "frozenFile":
+		if wrapper, ok := wrappers[fn.Name.Name]; ok {
+			wantedFile, err := parser.ParseFile(fs, "wrapper.go", "package guard\nfunc expected()"+wrapper, 0)
+			if err != nil || formatBody(fn.Body) != formatBody(wantedFile.Decls[0].(*ast.FuncDecl).Body) {
+				t.Fatal("closed legacy/Work wrapper changed", fn.Name.Name)
+			}
+			delete(wrappers, fn.Name.Name)
+		}
+		projectedName := fn.Name.Name
+		if projectedName == "transitionLocked" {
+			projectedName = "transition"
+		}
+		if projectedName == "execFiniteMode" {
+			projectedName = "execFinite"
+		}
+		projected := map[*ast.IfStmt]bool{}
+		if fn.Name.Name == "execFiniteMode" {
+			// Bind the projection to this exact immutable bool parameter. Only
+			// top-level, initializer/else-free branches may be unreachable when
+			// the closed legacy wrapper passes false.
+			if len(fn.Type.Params.List) != 4 {
+				t.Fatal("finite mode signature changed")
+			}
+			parameter := fn.Type.Params.List[3]
+			kind, ok := parameter.Type.(*ast.Ident)
+			if !ok || kind.Name != "bool" || len(parameter.Names) != 1 || parameter.Names[0].Name != "cleanupOnRejected" {
+				t.Fatal("finite mode flag parameter changed")
+			}
+			allowedUses := map[*ast.Ident]bool{}
+			for _, statement := range fn.Body.List {
+				branch, ok := statement.(*ast.IfStmt)
+				if !ok {
+					continue
+				}
+				conjunction, ok := branch.Cond.(*ast.BinaryExpr)
+				if !ok || conjunction.Op != token.LAND {
+					continue
+				}
+				flag, ok := conjunction.X.(*ast.Ident)
+				if !ok || flag.Name != "cleanupOnRejected" {
+					continue
+				}
+				if branch.Init != nil || branch.Else != nil {
+					t.Fatal("finite mode projection has reachable initializer/else")
+				}
+				projected[branch] = true
+				allowedUses[flag] = true
+			}
+			if len(projected) != 2 {
+				t.Fatal("finite mode projection branches changed")
+			}
 			ast.Inspect(fn.Body, func(node ast.Node) bool {
+				if id, ok := node.(*ast.Ident); ok && id.Name == "cleanupOnRejected" && !allowedUses[id] {
+					t.Fatal("finite mode flag reassigned, shadowed or otherwise used")
+				}
+				return true
+			})
+		}
+		switch fn.Name.Name {
+		case "create", "transitionLocked", "execFiniteMode", "frozenFile":
+			ast.Inspect(fn.Body, func(node ast.Node) bool {
+				if branch, ok := node.(*ast.IfStmt); ok && projected[branch] {
+					workOnlyBranches++
+					return false
+				}
 				call, ok := node.(*ast.CallExpr)
 				if !ok {
 					return true
@@ -271,7 +360,7 @@ func TestPodmanLivePublicationFullBoundaryPreservation(t *testing.T) {
 				if wanted[b.String()] {
 					b.Reset()
 					format.Node(&b, fs, call)
-					calls = append(calls, fn.Name.Name+":"+strings.Replace(b.String(), "g.publishLive(", "g.publish(", 1))
+					calls = append(calls, projectedName+":"+strings.Replace(b.String(), "g.publishLive(", "g.publish(", 1))
 				}
 				return true
 			})
@@ -279,6 +368,9 @@ func TestPodmanLivePublicationFullBoundaryPreservation(t *testing.T) {
 	}
 	if len(expected) != 0 {
 		t.Fatal("full validation body missing")
+	}
+	if len(wrappers) != 0 || workOnlyBranches != 2 {
+		t.Fatal("closed wrapper or bounded Work-only projection missing")
 	}
 	encoded, _ := json.Marshal(calls)
 	if fmt.Sprintf("%x", sha256.Sum256(encoded)) != "b44b46fb4850b8323788daa6740230b79764232da6850c2322de87fc51d921a9" {

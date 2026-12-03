@@ -1,0 +1,11 @@
+# Phase159 backend checker addendum — initial findings
+
+The original eighteen-source review remains unchanged. This read-only follow-up reviews only the structural oracle in podman_live_publication_test.go; its current SHA256 is a0abb4a3cdbdd0905ccc7c0d855d8ee87f77e4af0bde180fa248c1d1080ab788. No product source was edited and no runtime/provider path was executed. The corrected oracle is not yet verified.
+
+One confirmed Low finding blocks the new false-legacy projection claim. Exact wrapper text pins a false argument, but the checker does not establish that the two pruned conditions still read that immutable parameter, nor that an entire skipped IfStmt is unreachable. Five isolated valid-source mutations incorrectly pass: assigning the flag true, shadowing it in If.Init, adding a native call in If.Init, renaming the parameter while reading a true package-global flag, and adding a native call in Else. Initializers run before a false condition; else branches run when it is false. Pruning the entire node therefore hides reachable legacy calls. Parameter mutation also invalidates the false-argument premise.
+
+The unmodified positive passes. Four other mutations correctly fail: changing the legacy wrapper to true, removing a postnative boundary, adding a third excluded branch, and reordering ACK/native calls. All ten initial cases and exact provider-source hashes/logs are preserved under /workspace/scratch/anv-159-checker-addendum-xt9q9ki1.
+
+A narrow fix should pin the helper signature/flag parameter, register exactly the two expected top-level conditions with Init and Else absent, and scan the complete unpruned body so only their two operands refer to the flag. Keep all current/native body hashes and the original ordered legacy boundary digest b44b46fb4850b8323788daa6740230b79764232da6850c2322de87fc51d921a9. Replay these same ten controls after the implementer's fix, then rerun the required full suite. The structural oracle remains a supplement to actual custody/phase/request-order tests, not proof of arbitrary control-flow equivalence.
+
+The adjacent nineteen-source manifest records this initial finding state. The prior eighteen-source report/manifest are preserved. No corrected-checker pass or broader product/native qualification is claimed.

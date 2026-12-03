@@ -40,6 +40,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	projectedCases := []bool{}
 	needRecovery := shard == "recovery"
 	pty := strings.HasPrefix(shard, "pty-")
+	finiteRejectedShard := shard == "cli-legacy-rejected" || shard == "cli-signed-rejected"
 	finiteAuthorityShard := shard == "cli-legacy-authority" || shard == "cli-signed-authority"
 	finiteCLIShard := shard == "cli-legacy" || shard == "cli-signed" || finiteAuthorityShard
 	finiteCancelShard := shard == "finite-legacy-cancel" || shard == "finite-signed-cancel"
@@ -55,6 +56,9 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	}
 	cancelShard := strings.HasSuffix(shard, "-cancel") || detachShard || hangupShard
 	modes := []string{"full", "stream-failure", "all-deleted", "noop"}
+	if finiteRejectedShard {
+		modes = []string{"rejected-125", "rejected-130", "rejected-255"}
+	}
 	if finiteAuthorityShard {
 		modes = []string{"plan-change"}
 		if shard == "cli-signed-authority" {
@@ -72,9 +76,9 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 		modes = []string{mode}
 	}
 	switch shard {
-	case "legacy", "cli-legacy", "cli-legacy-authority", "pty-legacy", "pty-legacy-authority", "pty-legacy-cancel", "pty-legacy-detach", "pty-legacy-hangup", "finite-legacy-cancel":
+	case "legacy", "cli-legacy-rejected", "cli-legacy", "cli-legacy-authority", "pty-legacy", "pty-legacy-authority", "pty-legacy-cancel", "pty-legacy-detach", "pty-legacy-hangup", "finite-legacy-cancel":
 		projectedCases = []bool{false}
-	case "signed", "cli-signed", "cli-signed-authority", "pty-signed", "pty-signed-authority", "pty-signed-cancel", "pty-signed-detach", "pty-signed-hangup", "finite-signed-cancel":
+	case "signed", "cli-signed-rejected", "cli-signed", "cli-signed-authority", "pty-signed", "pty-signed-authority", "pty-signed-cancel", "pty-signed-detach", "pty-signed-hangup", "finite-signed-cancel":
 		projectedCases = []bool{true}
 	case "recovery":
 	default:
@@ -148,7 +152,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 			observation["owner_cli_sha256"] = cliDigest
 		}
 		if !pty {
-			observation["finite_owner_cli_used"] = finiteCLIShard || finiteCancelShard
+			observation["finite_owner_cli_used"] = finiteCLIShard || finiteCancelShard || finiteRejectedShard
 			observation["finite_owner_cli_sha256"] = cliDigest
 		}
 		if finiteCLIShard {
@@ -157,6 +161,10 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 		if finiteAuthorityShard {
 			observation["classification"] = "ACTUAL_NATIVE_PODMAN_FINITE_OWNER_AUTHORITY_REFUSAL_COMPONENT_ONLY"
 			observation["postrun_authority_refusal_only"] = true
+		}
+		if finiteRejectedShard {
+			observation["classification"] = "ACTUAL_NATIVE_PODMAN_FINITE_REJECTED_RESULT_CLEANUP_COMPONENT_ONLY"
+			observation["rejected_result_cleanup_only"] = true
 		}
 		if finiteCancelShard {
 			observation["classification"] = "ACTUAL_NATIVE_PODMAN_FINITE_CANCEL_RETAINED_REFUSAL_ONLY"
@@ -363,6 +371,12 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 						cliPatch, e = os.ReadFile(patchPath)
 					}
 					result.code = ownerExit
+				} else if finiteRejectedShard {
+					finiteCLIProof = checkPodmanRejectedOwnerCLI(t, ctx, finiteOwnerCLIControl{cli: cli, profile: profile, image: image, base: base, snapshot: snapshot, digest: digest, owner: owner, source: source, key: key, mode: mode, projected: projected, env: env, plan: rawPlan})
+					state = finiteCLIProof["runtime_state"].(string)
+					result.transaction = finiteCLIProof["transaction"].(string)
+					result.code = 1
+					result.stderr = finiteCLIProof["captured_stderr"].([]byte)
 				} else if finiteCLIShard {
 					expected := podmanNormalExpectedTree(t, baseline.Files(), mode)
 					patch, patchError := baseline.PatchChanges(plan, expected)
@@ -405,6 +419,10 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 					row["owner_cli_stderr"] = append([]byte(nil), ownerDiagnostics.Bytes()...)
 					row["runtime_state"], row["fixture_base"] = state, base
 				}
+				if finiteRejectedShard {
+					row["finite_rejected_owner_cli"] = finiteCLIProof
+					row["runtime_state"] = state
+				}
 				if finiteCLIShard {
 					row["finite_owner_cli"] = finiteCLIProof
 					if finiteAuthorityShard {
@@ -426,17 +444,20 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				want := 0
 				if mode == "stream-failure" {
 					want = 7
-				} else if authorityRefusal || cancelShard {
+				} else if authorityRefusal || cancelShard || finiteRejectedShard {
 					want = 1
 				}
 				var expectedStderr []byte
+				if finiteRejectedShard {
+					expectedStderr = finiteCLIProof["captured_stderr"].([]byte)
+				}
 				if finiteCLIShard {
 					expectedStderr = []byte("ANV_REVIEWED_FINITE_STDERR\n")
 					if finiteAuthorityShard {
 						expectedStderr = append(expectedStderr, []byte("ANV: operation refused (invalid input, permissions, or incomplete feature)\n")...)
 					}
 				}
-				if result.code != want || !bytes.Equal(result.stderr, expectedStderr) || !pty && !finiteCancelShard && !bytes.Contains(result.out, []byte("ANV_REVIEWED_DONE\n")) || bytes.Contains(result.out, []byte("synthetic-project-value")) {
+				if result.code != want || !bytes.Equal(result.stderr, expectedStderr) || !pty && !finiteCancelShard && !finiteRejectedShard && !bytes.Contains(result.out, []byte("ANV_REVIEWED_DONE\n")) || bytes.Contains(result.out, []byte("synthetic-project-value")) {
 					t.Fatal("real agent/test result")
 				}
 				for filename, data := range originals {
@@ -484,7 +505,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				if !reflect.DeepEqual(resources(t), before) {
 					t.Fatal("product cleanup did not restore exact resource sets")
 				}
-				if finiteCLIShard {
+				if finiteCLIShard || finiteRejectedShard {
 					finiteCLIProof["exact_resource_sets_restored"] = true
 				}
 				api, e := newPodmanAPI(ctx, profile)
@@ -502,6 +523,13 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				}
 				row["records"] = append([][]byte(nil), journal.records...)
 				journal.close()
+				if finiteRejectedShard {
+					row["success"], row["source_retained"], row["exact_resource_sets_restored"], row["cleanup_completed"], row["owner_result_refused"], row["patch_withheld"] = true, true, true, true, true, true
+					row["exit_code"], row["exit_code_role"], row["guest_status_returned"] = 1, "owner-refusal-not-guest-status", false
+					expectedCode := map[string]int{"rejected-125": 125, "rejected-130": 130, "rejected-255": 255}[mode]
+					row["expected_rejected_exit_code"] = expectedCode
+					return
+				}
 				if authorityRefusal {
 					row["success"], row["source_retained"], row["exact_resource_sets_restored"] = true, true, true
 					row["owner_authority_refused"], row["patch_withheld"] = true, true

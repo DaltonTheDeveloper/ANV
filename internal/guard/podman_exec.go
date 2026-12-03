@@ -8,6 +8,7 @@ import (
 	"context"
 	"encoding/binary"
 	"encoding/json"
+	"errors"
 	"io"
 	"net"
 	"net/http"
@@ -43,6 +44,23 @@ type podmanExecResult struct {
 	code          int
 	terminal      bool
 	wire          podmanExecWire
+}
+
+// Created only at the final reviewed-range refusal after real terminal
+// inspection, joined IO, native checks and a successful terminal gate.
+type podmanRejectedTerminal struct {
+	id   string
+	code int
+}
+
+func (*podmanRejectedTerminal) Error() string {
+	return "guard refused: exec status outside reviewed agent range"
+}
+func (*podmanRejectedTerminal) Unwrap() error { return Err }
+
+func rejectedPodmanTerminal(result podmanExecResult, err error) bool {
+	var rejected *podmanRejectedTerminal
+	return !errors.Is(err, errPodmanMutationUnknown) && !errors.Is(err, context.Canceled) && !errors.Is(err, context.DeadlineExceeded) && errors.As(err, &rejected) && rejected != nil && result.terminal && result.code >= 125 && result.code <= 255 && rejected.code == result.code && regexpContainerID(result.id) && rejected.id == result.id && result.candidate == result.id && result.wire.Status == 101 && result.wire.ContentType == "tcp" && result.wire.Upgrade == "application/vnd.docker.multiplexed-stream" && strings.EqualFold(result.wire.Connection, "Upgrade")
 }
 
 func validExecInput(argv []string, input []byte) bool {
@@ -416,7 +434,7 @@ func (w *podmanLifecycle) execFiniteGated(ctx context.Context, argv []string, in
 	w.execBlocked = false
 	stage = "finite exec reviewed status range"
 	if result.code >= 125 {
-		return result, workRefused("exec status outside reviewed agent range")
+		return result, &podmanRejectedTerminal{id: result.id, code: result.code}
 	}
 	return result, nil
 }

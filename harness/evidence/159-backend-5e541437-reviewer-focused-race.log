@@ -1,0 +1,78 @@
+=== RUN   TestPodmanRejectedCleanupClosesOnEveryOutcome
+=== RUN   TestPodmanRejectedCleanupClosesOnEveryOutcome/complete
+=== RUN   TestPodmanRejectedCleanupClosesOnEveryOutcome/wrong-proof
+=== RUN   TestPodmanRejectedCleanupClosesOnEveryOutcome/unknown-remove
+=== RUN   TestPodmanRejectedCleanupClosesOnEveryOutcome/close-error
+--- PASS: TestPodmanRejectedCleanupClosesOnEveryOutcome (0.00s)
+    --- PASS: TestPodmanRejectedCleanupClosesOnEveryOutcome/complete (0.00s)
+    --- PASS: TestPodmanRejectedCleanupClosesOnEveryOutcome/wrong-proof (0.00s)
+    --- PASS: TestPodmanRejectedCleanupClosesOnEveryOutcome/unknown-remove (0.00s)
+    --- PASS: TestPodmanRejectedCleanupClosesOnEveryOutcome/close-error (0.00s)
+=== RUN   TestPodmanRejectedCleanupCannotUseExpiredOrUnownedState
+--- PASS: TestPodmanRejectedCleanupCannotUseExpiredOrUnownedState (0.00s)
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/ordinary-error
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/unknown
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/cancelled
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/deadline
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/id
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/candidate
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/not-terminal
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/accepted-range
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/oversize-code
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/wire
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/ordinary-error#01
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/unknown#01
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/cancelled#01
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/deadline#01
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/id#01
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/candidate#01
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/not-terminal#01
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/accepted-range#01
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/oversize-code#01
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/wire#01
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/ordinary-error#02
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/unknown#02
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/cancelled#02
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/deadline#02
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/id#02
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/candidate#02
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/not-terminal#02
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/accepted-range#02
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/oversize-code#02
+=== RUN   TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/wire#02
+--- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/ordinary-error (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/unknown (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/cancelled (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/deadline (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/id (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/candidate (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/not-terminal (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/accepted-range (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/oversize-code (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/wire (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/ordinary-error#01 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/unknown#01 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/cancelled#01 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/deadline#01 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/id#01 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/candidate#01 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/not-terminal#01 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/accepted-range#01 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/oversize-code#01 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/wire#01 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/ordinary-error#02 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/unknown#02 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/cancelled#02 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/deadline#02 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/id#02 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/candidate#02 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/not-terminal#02 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/accepted-range#02 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/oversize-code#02 (0.00s)
+    --- PASS: TestPodmanRejectedTerminalRequiresPrivateOriginalWitness/wire#02 (0.00s)
+=== RUN   TestPodmanCompletedRefusalRemainsNoResult
+--- PASS: TestPodmanCompletedRefusalRemainsNoResult (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.050s

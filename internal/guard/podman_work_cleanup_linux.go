@@ -49,6 +49,12 @@ func (g *journaledPodman) sealWorkCleanup(ctx context.Context) (*podmanWorkClean
 	}
 	g.mu.Lock()
 	defer g.mu.Unlock()
+	return g.sealWorkCleanupLocked(ctx)
+}
+
+// Caller holds g.mu. ctx is the original cancellable caller context, not a
+// child of the lifetime this handoff intentionally revokes.
+func (g *journaledPodman) sealWorkCleanupLocked(ctx context.Context) (*podmanWorkCleanup, error) {
 	if g.current(ctx) != nil || !g.liveMatches() || !g.j.state.work || g.j.state.sealed || g.j.state.phase != "paused" || g.j.state.pending != "" || g.j.state.execution != "" || g.j.state.resizePending || g.native(ctx, true) != nil {
 		return nil, g.fail()
 	}
@@ -83,6 +89,25 @@ func (g *journaledPodman) sealWorkCleanup(ctx context.Context) (*podmanWorkClean
 		return nil, workRefused("Podman cleanup seal publication")
 	}
 	return c, nil
+}
+
+// Called only from the original Work agent's successful terminal-gate path,
+// under the same mutex. Journal bytes or an exit number alone cannot enter it.
+func (g *journaledPodman) rejectedWorkCleanupLocked(ownerCtx, actorCtx context.Context) (podmanSealedCleanup, error) {
+	if ownerCtx.Err() != nil || g.current(actorCtx) != nil || !g.j.state.work || g.j.state.phase != "running" || g.j.state.pending != "" || g.j.state.execution != "" || g.j.state.resizePending {
+		return nil, g.fail()
+	}
+	if err := g.transitionLocked(actorCtx, podmanContainerPause); err != nil {
+		return nil, err
+	}
+	cleanup, err := g.sealWorkCleanupLocked(ownerCtx)
+	if err != nil {
+		return nil, err
+	}
+	if cleanup == nil {
+		return nil, Err
+	}
+	return cleanup, nil
 }
 
 func (c *podmanWorkCleanup) current(ctx context.Context, sealed bool) error {

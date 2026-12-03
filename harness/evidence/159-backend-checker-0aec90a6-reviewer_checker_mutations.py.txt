@@ -1,0 +1,29 @@
+"""Read-only checker mutation controls in an isolated source copy; no runtime/provider path."""
+import hashlib,json,os,pathlib,subprocess,sys
+root=pathlib.Path(__file__).parent
+provider=root/'internal/guard/podman_provider.go'
+base=(root/'original-provider.go.txt').read_text()
+cases=[
+ ('positive',base,True),
+ ('legacy-mode-true',base.replace('g.execFiniteMode(ctx, argv, input, false)','g.execFiniteMode(ctx, argv, input, true)',1),False),
+ ('missing-postnative',base.replace('if !result.terminal || g.native(ctx, false) != nil {','if !result.terminal {',1),False),
+ ('third-projected-branch',base.replace('if cleanupOnRejected && !g.j.state.work {','if cleanupOnRejected && false {}\n\tif cleanupOnRejected && !g.j.state.work {',1),False),
+ ('flag-reassignment',base.replace('ownerCtx := ctx','cleanupOnRejected = true\n\townerCtx := ctx',1),False),
+ ('shadow-init',base.replace('if cleanupOnRejected && !g.j.state.work {','if cleanupOnRejected := true; cleanupOnRejected && !g.j.state.work {',1),False),
+ ('hidden-native-init',base.replace('if cleanupOnRejected && !g.j.state.work {','if g.native(ctx, false); cleanupOnRejected && !g.j.state.work {',1),False),
+ ('parameter-replaced-by-global',base.replace('cleanupOnRejected bool)', 'unusedMode bool)',1).replace('type journaledPodman struct {','var cleanupOnRejected = true\n\ntype journaledPodman struct {',1),False),
+ ('hidden-native-else',base.replace('if cleanupOnRejected && !g.j.state.work {\n\t\treturn podmanExecResult{}, nil, g.fail()\n\t}', 'if cleanupOnRejected && !g.j.state.work {\n\t\treturn podmanExecResult{}, nil, g.fail()\n\t} else { g.native(ctx, false) }',1),False),
+ ('reordered-ack-native',base.replace('if g.publishLive(ctx, ack, "") != nil || g.native(ctx, paused) != nil {','if g.native(ctx, paused) != nil || g.publishLive(ctx, ack, "") != nil {',1),False),
+]
+env={k:v for k,v in os.environ.items() if not k.startswith('ANV_')};env.update(PATH='/workspace/scratch/toolchain/go/bin:'+os.environ['PATH'],GOTOOLCHAIN='local',GOPROXY='off',GOSUMDB='off')
+label=sys.argv[1];only=set(sys.argv[2:]);rows=[]
+try:
+ for name,source,want in cases:
+  if only and name not in only:continue
+  assert name=='positive' or source!=base
+  provider.write_text(source)
+  proc=subprocess.run(['go','test','./internal/guard','-run','^TestPodmanLivePublicationFullBoundaryPreservation$','-count=1'],cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=90)
+  (root/(label+'-'+name+'.log')).write_bytes(proc.stdout)
+  row={'case':name,'expected_pass':want,'observed_pass':proc.returncode==0,'exit_code':proc.returncode,'provider_sha256':hashlib.sha256(source.encode()).hexdigest()};rows.append(row);print(json.dumps(row),flush=True)
+finally:provider.write_text(base)
+(root/(label+'-mutation-results.json')).write_text(json.dumps(rows,indent=2)+'\n')

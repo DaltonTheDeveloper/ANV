@@ -1,39 +1,36 @@
 # ANV current progress for review
 
-Updated 2026-12-03. Branch `feat/anv-v0.1-verification`, draft PR #2.
-Goal active; full release blocked. No merge or publication authorized.
+Updated2026-12-03. Branch `feat/anv-v0.1-verification`, draft PR #2.
+Goal active; full cross-platform release blocked. No merge/publication authorized.
 
-Both actual native AMD64/ARM64 cleanup-only owner CLI jobs pass at source4fdca57:
-active-lease refusal→original close→recovery success→spent-policy refusal and exact
-journal/resource checks. All four finite cancellation jobs pass the new CLI's
-pending-policy refusal followed by strict native retention. Nine original ZIPs,
-API size/hash/source/full-tree and unchanged strict-validator checks are retained.
-This is author bounded inspection, not independent native replay or packaged
-candidate-byte proof. [Command usage and limits](../PODMAN_RECOVERY.md).
+Implemented in159: a genuinely terminal finite agent result outside0–124 can
+complete exact normal cleanup while still returning no result, guest output,
+guest status, files or patch. It requires the original full native/ownership/
+pause/seal/delete proofs. Seeds, PTY, accepted result range and active/unknown
+cancellation behavior stay unchanged. New native acceptance is pending.
 
-That source's final61CI finishes57component successes and4failures. Three PTY
-jobs fail source-free readiness/finite-exec preludes before their intended PTY
-cases; the fourth failure is the required full-product gate. Exact causes remain
-unknown. No later pass erases these traces or establishes successful cleanup.
+Local full race (guard101.768s), vet0 and45 Python tests pass. Both bounded
+19-source reviews completed; receipt binding and checker projection findings are
+fixed. Original structural boundary hashes/digest remain unchanged. Twelve new
+native CLI cases in four shards bring the full applicable cohort to65 jobs,
+preserving all prior61 jobs. Their configured125/130/255 inputs do not provide an
+independent numeric guest-status receipt.
 
-New158 adds safe closed diagnostic labels for GET/readiness/finite-exec stages.
-Timeouts, calls/order, guards, partial results, failure classes, ACKs, no-retry and
-cleanup authority remain unchanged. Early review caught an outer error-chain
-change; it is fixed, preserving Err-only classification there and exact direct
-unwrap identities. Both final five-source manifests match with no remaining
-confirmed finding. Local full race (guard79.818s), vet0 and42Python/4.492s pass.
-Current-source native regression/diagnostic refresh remains pending. These labels
-help identify future refusals; they are not a diagnosis or repair of old failures.
+Previous source2f934a6 CI finishes57success/4failure. Failures are Docker ARM
+custody, Podman PTY ARM frozen archive, and finite ARM native postgate prerequisites,
+plus the required full-product gate. Causes remain unknown. All three original
+failure ZIPs and source/hash/tree checks are retained. No whole-cohort pass,
+causal repair, inferred resource absence or current-source qualification claim.
 
-Remaining: real active cancellation/unknown-outcome recovery and public/common
-backends; Windows/macOS VM and actual WSL2 equivalence; portable trusted-app
-injection; dependency/network/limited authentication and real online agents;
-six final installers/packages/reproducibility/docs/review. All80 aggregate gates
-remain pending; a Linux subset cannot satisfy completion. Runner/account choices
-remain deferred by the owner while implementation continues. No defensible full
-completion date or recorded cause for prior UI policy messages is available.
-Prioritize usable workflow gaps and original failed traces; reuse passed checks.
+For another ChatGPT/Codex: start with [159 implementation/review/checks](../../harness/evidence/159-current-workflow.md),
+[failure index](../../harness/evidence/159-158-failures.json),
+[handoff](../../HANDOFF.md) and [release gate](../../RELEASE_GATE.json).
+Prioritize native validation and usable workflow work; avoid repeated evidence-only
+replay or duplicate CI. Preserve the security boundary and all80 required gates.
 
-[158 evidence/reproduction](../../harness/evidence/158-current-workflow.md),
-[handoff](../../HANDOFF.md), [contract](../../harness/COMPLETION_CONTRACT.json),
-[release gate](../../RELEASE_GATE.json).
+Still required: full cancellation/unknown recovery, common public Docker/Podman,
+Windows/macOS VM and WSL2 paths, portable trusted app injection, dependency installs,
+explicit network policies and separately limited real Codex/Claude/generic auth,
+full native positive-negative matrix, final six-platform packages/reproduction and
+final independent review. Runner/account choices remain deferred by the owner.
+There is no defensible full-product completion date yet.

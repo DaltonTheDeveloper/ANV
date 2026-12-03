@@ -48,6 +48,23 @@ Guest status0 produces ANV status0. A verified nonzero guest status1–124 can s
 produce a valid review patch; the footer records that guest status and ANV exits1.
 This finite policy differs from the Podman PTY's verified process-exit mapping.
 
+Implemented in159, awaiting fresh native acceptance: when the finite agent has
+genuinely reached an API-verified terminal status outside0–124, ANV still refuses
+the result. It can now complete the existing exact pause/seal/cleanup path after
+all native, ownership and journal checks pass. The owner receives exit1 and a
+cleanup-only refusal diagnostic; no guest status, captured guest output, selected
+files or review patch are returned. The accepted result range stays0–124. This
+change applies to the integrated finite agent, not seed commands or the PTY path.
+The new synthetic native fixtures request125/130/255, but their owner receipts do
+not independently attest each numeric guest status; they test rejected-range
+cleanup and no-result behavior. They do not deliver a real signal to the guest.
+
+If terminal verification, current authority, freezing, sealing or exact cleanup
+cannot be proved, ANV retains the existing refusal/retention behavior. An active,
+cancelled or unknown execution gains no cleanup authority. A cleanup-completed
+diagnostic is emitted only after checked closure; a later output write can still
+fail after cleanup. Preserve the original profile/state on an unresolved refusal.
+
 Captured stdout/stderr are untrusted guest bytes, bounded by the finite transport.
 They are printed after cleanup and may appear before a later owner-authority
 check refuses patch export. Finite stderr is not the protected owner-only receipt
@@ -65,7 +82,8 @@ identifier and asks you to retain the selected profile/runtime state. A guest or
 resource may remain; this is not a recovery or deletion grant. No automatic
 active-cancellation cleanup, retry or adoption is implemented for this path.
 The explicit [cleanup-only recovery command](PODMAN_RECOVERY.md) can consume an
-already complete, unspent normal-work cleanup seal. Active/unknown/cancelled work
+already complete, unspent known-terminal work cleanup seal. Such a seal records
+cleanup facts, not acceptance of an agent result. Active/unknown/cancelled work
 remains ineligible; the retention diagnostic is not itself a cleanup grant.
 
 Fresh actual acceptance must cover signed/legacy owner CLI cases on AMD64/ARM64,

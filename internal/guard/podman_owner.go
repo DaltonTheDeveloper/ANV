@@ -10,11 +10,15 @@ import (
 // PodmanWorkRefusal carries only a nonsecret transaction identifier, never
 // result files or status. It is not a recovery, adoption or deletion grant.
 type PodmanWorkRefusal struct {
-	Transaction string
-	cause       error
+	Transaction      string
+	cause            error
+	cleanupCompleted bool
 }
 
 func (e *PodmanWorkRefusal) Error() string {
+	if e.cleanupCompleted {
+		return fmt.Sprintf("%v; Podman transaction %s returned no result; exact cleanup completed; no reviewed files or guest status returned", podmanStageFailure(Err, "Podman result policy refusal", nil), e.Transaction)
+	}
 	label := "Podman owner refused"
 	if errors.Is(e.cause, errPodmanMutationUnknown) {
 		label = "Podman mutation outcome unresolved"
@@ -23,6 +27,17 @@ func (e *PodmanWorkRefusal) Error() string {
 	return fmt.Sprintf("%v; Podman transaction %s returned no result; retain the selected profile/runtime state; guest/resources may remain; automatic Podman recovery unsupported", closed, e.Transaction)
 }
 func (e *PodmanWorkRefusal) Unwrap() error { return e.cause }
+
+// CleanupCompleted reports only the original checked cleanup path, never a
+// receipt reconstructed from a retained transaction or error text.
+func (e *PodmanWorkRefusal) CleanupCompleted() bool { return e != nil && e.cleanupCompleted }
+
+type podmanResultCleanupCompleted struct{}
+
+func (*podmanResultCleanupCompleted) Error() string {
+	return "guard refused: terminal exit outside reviewed result range; cleanup completed without a result"
+}
+func (*podmanResultCleanupCompleted) Unwrap() error { return Err }
 
 // CheckPodmanOwnerPlatform checks only the current owner platform. It is not
 // backend, VM, cancellation-cleanup or full-product qualification.

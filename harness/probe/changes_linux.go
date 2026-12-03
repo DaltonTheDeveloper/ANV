@@ -77,6 +77,7 @@ func reviewedUnexpectedFD() bool {
 
 func reviewedChangeProbe(mode string, hostPaths []string) int {
 	authority := mode == "finite-cli-authority"
+	rejectedCode := 0
 	if os.Getuid() != 65534 || os.Getgid() != 65534 || os.Getenv("API_KEY") != "" || os.Getenv("ANV_SYNTHETIC_LEAK") != "" || os.Getenv("HOME") != "/work/.anv-home" || reviewedUnexpectedFD() {
 		return 42
 	}
@@ -96,6 +97,17 @@ func reviewedChangeProbe(mode string, hostPaths []string) int {
 		}
 		fmt.Println("ANV_REVIEWED_FINITE_STDIN_EOF")
 		fmt.Fprintln(os.Stderr, "ANV_REVIEWED_FINITE_STDERR")
+		switch mode {
+		case "rejected-125":
+			rejectedCode = 125
+			mode = "full"
+		case "rejected-130":
+			rejectedCode = 130
+			mode = "full"
+		case "rejected-255":
+			rejectedCode = 255
+			mode = "full"
+		}
 		if mode == "authority" {
 			// Fixed public output exceeds the acceptance owner's verified pipe
 			// capacity plus consumed prefix. No guest input or host authority.
@@ -294,6 +306,9 @@ t.Log("ANV_REVIEWED_CREATED_TEST")
 		return 66
 	}
 	fmt.Println("ANV_REVIEWED_DONE")
+	if rejectedCode != 0 {
+		return rejectedCode
+	}
 	if mode == "stream-failure" || mode == "pty-stream-failure" {
 		return 7
 	}

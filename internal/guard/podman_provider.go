@@ -23,6 +23,12 @@ type journaledPodman struct {
 	closed   bool
 }
 
+// Original sealed ownership only: no source, exec, result or resume methods.
+type podmanSealedCleanup interface {
+	remove(context.Context) error
+	close() error
+}
+
 func newJournaledPodman(ctx context.Context, a *podmanAPI, image, transaction, directory string) (*journaledPodman, error) {
 	w, e := newPodmanLifecycle(a, image, transaction)
 	if e != nil || ctx.Err() != nil {
@@ -205,6 +211,11 @@ func (g *journaledPodman) transition(ctx context.Context, op podmanOp) error {
 	defer g.mu.Unlock()
 	ctx, done := g.context(ctx)
 	defer done()
+	return g.transitionLocked(ctx, op)
+}
+
+// Caller holds g.mu and supplies its still-live actor context.
+func (g *journaledPodman) transitionLocked(ctx context.Context, op podmanOp) error {
 	if g.current(ctx) != nil {
 		return g.failAt("provider transition current", nil)
 	}
@@ -265,15 +276,30 @@ func (g *journaledPodman) transition(ctx context.Context, op podmanOp) error {
 }
 
 func (g *journaledPodman) execFinite(ctx context.Context, argv []string, input []byte) (podmanExecResult, error) {
+	result, _, err := g.execFiniteMode(ctx, argv, input, false)
+	return result, err
+}
+
+// Only the integrated finite agent uses cleanupOnRejected. Seeds and legacy
+// private callers retain their original sticky-refusal behavior.
+func (g *journaledPodman) execFiniteAgent(ctx context.Context, argv []string, input []byte) (podmanExecResult, podmanSealedCleanup, error) {
+	return g.execFiniteMode(ctx, argv, input, true)
+}
+
+func (g *journaledPodman) execFiniteMode(ctx context.Context, argv []string, input []byte, cleanupOnRejected bool) (podmanExecResult, podmanSealedCleanup, error) {
 	if g == nil {
-		return podmanExecResult{}, Err
+		return podmanExecResult{}, nil, Err
 	}
 	g.mu.Lock()
 	defer g.mu.Unlock()
+	ownerCtx := ctx // seal revokes the actor lifetime; never pass that derived ctx
 	ctx, done := g.context(ctx)
 	defer done()
 	if g.current(ctx) != nil || !validExecInput(argv, input) || g.j.state.phase != "running" || g.native(ctx, false) != nil {
-		return podmanExecResult{}, g.fail()
+		return podmanExecResult{}, nil, g.fail()
+	}
+	if cleanupOnRejected && !g.j.state.work {
+		return podmanExecResult{}, nil, g.fail()
 	}
 	hooks := &podmanExecGates{
 		create: func() error {
@@ -305,15 +331,27 @@ func (g *journaledPodman) execFinite(ctx context.Context, argv []string, input [
 		},
 	}
 	result, e := g.w.execFiniteGated(ctx, argv, input, g.session, hooks)
+	if cleanupOnRejected && rejectedPodmanTerminal(result, e) {
+		// This original call has returned its successful terminal gate. A full
+		// post-ACK native check was skipped by the old policy-error path.
+		if g.native(ctx, false) != nil {
+			return podmanExecResult{}, nil, g.fail()
+		}
+		cleanup, closeErr := g.rejectedWorkCleanupLocked(ownerCtx, ctx)
+		if closeErr != nil {
+			return podmanExecResult{}, nil, closeErr
+		}
+		return podmanExecResult{}, cleanup, e
+	}
 	if e != nil {
-		return podmanExecResult{}, podmanStageFailure(g.fail(), "provider finite execution", e)
+		return podmanExecResult{}, nil, podmanStageFailure(g.fail(), "provider finite execution", e)
 	}
 	if !result.terminal || g.native(ctx, false) != nil {
 		// Even a complete visible ACK after a failed return cannot expose a
 		// successful result. The retained chain never permits recovered resume.
-		return podmanExecResult{}, podmanStageFailure(g.fail(), "provider finite terminal/native postgate", nil)
+		return podmanExecResult{}, nil, podmanStageFailure(g.fail(), "provider finite terminal/native postgate", nil)
 	}
-	return result, nil
+	return result, nil, nil
 }
 
 func (g *journaledPodman) frozenFile(ctx context.Context, relative string) ([]byte, error) {

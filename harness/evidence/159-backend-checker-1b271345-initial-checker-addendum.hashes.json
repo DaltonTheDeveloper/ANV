@@ -1,0 +1,55 @@
+{
+  "review_base": "2f934a6304ec592d4763663e128305b7cbb5d316",
+  "report": {
+    "path": "/workspace/scratch/anv-159-backend-checker-addendum.md",
+    "sha256": "91a2778f2f2b2e59d9959b0e166fa4fbc68aff628bcb10ec3c644b89b708d6a5"
+  },
+  "original_report": {
+    "path": "/workspace/scratch/anv-159-backend-final.md",
+    "sha256": "8d6e6ee453adce18325bce49adfad3a97cc647f54cabfc2f82917393352f81e4"
+  },
+  "reviewed_sources": {
+    ".github/workflows/podman-work.yml": "ed22e2b2c0c20f54d255102e60887e1aefd89210b5f2c1f26b9931627dec7161",
+    ".github/workflows/verify.yml": "7537dd7c9b6e35a27432ef525725941164c7ea9949241c32c492bc8ff0a3db7e",
+    "harness/completion.py": "e138269d283fc62fc2abb6fbd4978a8656760aa228b93ba160bd97d24cd6ee69",
+    "harness/podman_discovery.py": "392e4cba2eacea475834603d54557be47e0d30cef99223862417fc024364cdef",
+    "harness/probe/changes_linux.go": "e01a2bee5521535e6aa7fa9e8d6515a9af9547ae9c3462a34f9cd299511fb7fa",
+    "harness/podman_rejected_receipt.py": "3825f6df06c997bfc98f38ffd881d8741d919bc19fe88893d9919b33b2846509",
+    "harness/test_podman_rejected_receipt.py": "a9062d818ee45bc2a121eb5a8adae44da9e552223a76afee795c80b4c39c91ae",
+    "internal/guard/podman_exec.go": "a784fd54b31207d37a1b1fa9ac650e7529872414c414dd886c275c7faeef52a9",
+    "internal/guard/podman_owner.go": "b82e1c82dbbde2ff64ca658466c3b3b4447035c738b1750e5277c957ff891766",
+    "internal/guard/podman_owner_linux.go": "851dd9ab2ee0cb5cf38b4320d731930eaa02f3b8e17250064b4c09ed214d05a4",
+    "internal/guard/podman_owner_other.go": "816e764babd38c505d00df69bcbab06d798c869ba97ef55794136319f859fbb9",
+    "internal/guard/podman_provider.go": "53b326148528a5c568f27b0bf0a8d6874ffbec6ec8958681f0c056fa8b14b51f",
+    "internal/guard/podman_work_acceptance_linux_test.go": "09761416495eadebd1c79c2c5bf8130725dbffe615421e4fa0d2008711f66237",
+    "internal/guard/podman_work_cleanup_linux.go": "48337ee17f8ac3f84abf38eaff233e638225377dafdaac71de45c0a9e08c93af",
+    "internal/guard/podman_work_linux.go": "42fd4d00bddb1d8aa1fec5a0b9dbb4a6a75bd889c8b8b62a992690045c5f52c1",
+    "internal/guard/podman_rejected_cleanup_test.go": "934d33f8e0089f42f694dc382d7f223ca2ca8609819a88b4e88002e01537cfbb",
+    "internal/guard/podman_rejected_cleanup_linux_test.go": "52ffe2d31083ca4daa465950c14b787cbdf63a074c7e501038c911c4d4ea9883",
+    "internal/guard/podman_rejected_owner_acceptance_linux_test.go": "1bac9f26d2fbb8512b91095062a13095f474eec156e93f8687ba3562ce46adde",
+    "internal/guard/podman_live_publication_test.go": "a0abb4a3cdbdd0905ccc7c0d855d8ee87f77e4af0bde180fa248c1d1080ab788"
+  },
+  "findings": [
+    {
+      "severity": "Low",
+      "status": "open_pending_oracle_fix",
+      "summary": "false-legacy projection can prune reachable code or a different mutable flag"
+    }
+  ],
+  "controls": {
+    "/workspace/scratch/anv-159-checker-addendum-xt9q9ki1/initial-checker.go.txt": "a0abb4a3cdbdd0905ccc7c0d855d8ee87f77e4af0bde180fa248c1d1080ab788",
+    "/workspace/scratch/anv-159-checker-addendum-xt9q9ki1/original-provider.go.txt": "53b326148528a5c568f27b0bf0a8d6874ffbec6ec8958681f0c056fa8b14b51f",
+    "/workspace/scratch/anv-159-checker-addendum-xt9q9ki1/initial-checker-provenance.json": "7cc0e3e8dea2e2ed21521e189c0f328349b484c6bd9ee96615cb40dfa5ea3a71",
+    "/workspace/scratch/anv-159-checker-addendum-xt9q9ki1/reviewer_checker_mutations.py": "ee9e8ecc2b6cf766519a0dc28e76d0c539859fbe577e579ddc8455840bdeb31a",
+    "/workspace/scratch/anv-159-checker-addendum-xt9q9ki1/initial-mutation-results.json": "43f67562a27d7e67e50d7f717122cf7fce5f6c0fa2e95b14309c7f2b5a9cd0d7",
+    "/workspace/scratch/anv-159-checker-addendum-xt9q9ki1/initial-extra-mutation-results.json": "de993a08897da22bbc654467037936f0456af0d0a36cf7bc5cba54216f8e8304",
+    "/workspace/scratch/anv-159-checker-addendum-xt9q9ki1/initial-else-mutation-results.json": "888bef00a368cbf76d9287dcd738797ea7724f38ced64b2da24f132958902446"
+  },
+  "initial_results": {
+    "positive": 1,
+    "correct_refusals": 4,
+    "unexpected_passes": 5
+  },
+  "native_provider_execution": false,
+  "corrected_oracle_verified": false
+}

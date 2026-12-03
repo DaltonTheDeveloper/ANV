@@ -15,6 +15,10 @@ func recoverPodmanOwnerCleanup(context.Context, string, string, string, string) 
 	return Err
 }
 
+func (*journaledPodman) rejectedWorkCleanupLocked(context.Context, context.Context) (podmanSealedCleanup, error) {
+	return nil, Err
+}
+
 func workPodmanOwnerPTY(context.Context, string, string, string, map[string][]byte, []string, []string, io.Reader, io.Writer) (WorkPTYResult, error) {
 	return WorkPTYResult{}, Err
 }

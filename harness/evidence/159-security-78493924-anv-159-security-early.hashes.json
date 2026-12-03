@@ -1,0 +1,22 @@
+{
+  "baseline": "2f934a6304ec592d4763663e128305b7cbb5d316",
+  "scope": "early architecture only; baseline Git blobs, not new implementation",
+  "baseline_source_sha256": {
+    "internal/guard/podman_exec.go": "6160a6804befdb7541cf5965f5cb9aa018af95d65daef0a3a4d924b2628f20b7",
+    "internal/guard/podman_exec_tty_linux.go": "f1f163702eaeb2fd92719eea98ac2420308579aa7613315976c728a02c4715e3",
+    "internal/guard/podman_provider.go": "bae5956e5f8a09339edc64e408047913d46a9540dfde4c47f1541f2cf164ebec",
+    "internal/guard/podman_work_cleanup_linux.go": "048d02e4072c96452b0ad173912051476e860b256e29590339b64be7b622324f",
+    "internal/guard/podman_work_linux.go": "fc21e2c7e181320dc72aa94ab2652359496d2f58569a8e7a52aeb41ec2f156fc",
+    "internal/guard/podman_work.go": "a6c73f6e57c1b220d24af1ebcb7084c49ced5fca31a23575740e429d88c2e15c",
+    "internal/guard/podman_journal_model.go": "173e86291ad5eb400ce5b0722adb96f03a63c479128c3ca42fe4bb4e87f6d5fb",
+    "internal/guard/podman_operations.go": "aac1033aaf8db738ea0c9b9e6fcb674f74e90d13e467f7f85b7659edf24557de"
+  },
+  "report_sha256": "a2a01ea2dfc978c3b53af918c398d102834d4bd53734318dde29c7f986be18d8",
+  "key_constraints": [
+    "atomic terminal ACK/post-native/pause/seal under original mutex",
+    "separate still-cancellable original caller context from lifetime-linked execution context",
+    "no execBlocked reset or result admission for unknown states"
+  ],
+  "implementation_reviewed": false,
+  "tests_provider_network_privileged_operations": false
+}

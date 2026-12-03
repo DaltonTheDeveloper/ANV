@@ -10,6 +10,7 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"io"
 	"time"
@@ -156,10 +157,16 @@ func workPodmanSession(ctx context.Context, profile, state, image string, files 
 		return result, workRefused("Podman Work seeded unpause")
 	}
 	var agent podmanExecResult
+	var rejectedCleanup podmanSealedCleanup
 	if terminal == nil {
-		agent, e = g.execFinite(ctx, plan.argv, input)
+		agent, rejectedCleanup, e = g.execFiniteAgent(ctx, plan.argv, input)
 	} else {
 		agent, e = g.execTTY(ctx, plan.argv, terminal)
+	}
+	if rejectedCleanup != nil {
+		// Own/close the handoff before any generic error return. This path
+		// never reads candidates or publishes buffered guest output.
+		return result, finishRejectedPodmanCleanup(rejectedCleanup, e)
 	}
 	if e != nil || !agent.terminal || agent.code < 0 || agent.code >= 125 {
 		return result, podmanStageFailure(Err, "Podman Work agent outcome unresolved", e)
@@ -191,4 +198,25 @@ func workPodmanSession(ctx context.Context, profile, state, image string, files 
 	result.files, result.code = edited, agent.code
 	result.out, result.stderr = agent.out, agent.stderr
 	return result, nil
+}
+
+func finishRejectedPodmanCleanup(cleanup podmanSealedCleanup, policyErr error) error {
+	var rejected *podmanRejectedTerminal
+	if errors.Is(policyErr, errPodmanMutationUnknown) || errors.Is(policyErr, context.Canceled) || errors.Is(policyErr, context.DeadlineExceeded) || !errors.As(policyErr, &rejected) || rejected == nil || !regexpContainerID(rejected.id) || rejected.code < 125 || rejected.code > 255 {
+		_ = cleanup.close()
+		return workRefused("Podman rejected-result cleanup handoff policy")
+	}
+	clean, stop := context.WithTimeout(context.Background(), 25*time.Second)
+	err := cleanup.remove(clean)
+	stop()
+	closed := cleanup.close()
+	if err != nil {
+		return fmt.Errorf("Podman Work exact cleanup: %w", err)
+	}
+	if closed != nil {
+		return workRefused("Podman rejected-result handle closure")
+	}
+	// The caller's API/root closer can still replace this error before it
+	// reaches the owner adapter. Only the surviving marker renders completion.
+	return &podmanResultCleanupCompleted{}
 }
