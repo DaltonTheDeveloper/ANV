@@ -1,0 +1,18 @@
+.............................ANV acceptance evidence unpublishable: failure report storage did not complete; workflow failed
+...
+----------------------------------------------------------------------
+Ran 32 tests in 4.117s
+
+OK
+
+Python compilation/diffcheck pass. Static YAML comparison: all8 jobs/matrices/steps/permissions/groups unchanged. No production Go source changes; no new native provider run or redundant Go race run claimed.
+
+Final all-Python after scheduling edits
+.............................ANV acceptance evidence unpublishable: failure report storage did not complete; workflow failed
+...
+----------------------------------------------------------------------
+Ran 32 tests in 3.873s
+
+OK
+
+Review hash chain verified: image-review baseline workflow hashes superseded by exact final scheduling-addendum hashes; discovery/production hashes unchanged.

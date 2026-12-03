@@ -1,0 +1,27 @@
+{
+  "source_commit": "2725bdec95eabf7fcdf5c115b63da224e64febcc",
+  "run_id": 47030183185,
+  "qualification_pass": false,
+  "artifacts": [
+    {
+      "id": 15683431543,
+      "name": "podman-finite-work-arm64-legacy",
+      "size": 46928,
+      "digest": "sha256:619d0c0af61db3f83629c5098d5616c3f5042fb8f158cc47946f4408ec47475f",
+      "archive": "harness/evidence/144-failed-podman-finite-work-arm64-legacy.zip",
+      "stage": "TestPodmanAuthenticatedLifecycle fixture administrative exact DELETE, before Work",
+      "diagnostic": "HTTP exchange transport timeout",
+      "outcome": "unknown; no retry or cleanup authority"
+    },
+    {
+      "id": 15682403586,
+      "name": "podman-finite-work-arm64-signed",
+      "size": 46936,
+      "digest": "sha256:700a17da512eb53b165e30af0cc37699b300c77ecfc868264609da362641e2c6",
+      "archive": "harness/evidence/144-failed-podman-finite-work-arm64-signed.zip",
+      "stage": "TestPodmanAuthenticatedLifecycle fixture administrative exact DELETE, before Work",
+      "diagnostic": "HTTP exchange transport timeout",
+      "outcome": "unknown; no retry or cleanup authority"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "baseline": "2725bdec95eabf7fcdf5c115b63da224e64febcc",
+  "scope": "static split fixture-image/build/report/cleanup delta only",
+  "source_sha256": {
+    "harness/podman_discovery.py": "10014643d4c58091c5c355396f9f444527af70bd7b71dccb45ac62e7af7dd11e"
+  },
+  "baseline_source_sha256": "61e7daa1bb0a009af058b6484989c2b1e3f3fd8d1810cd53cf67e96e2f12f0f5",
+  "exact_diff_sha256": "cdf52320c677ae18a790e95aad53cf9810ce042e7490a4d30279e88861da12ce",
+  "git_diff_check_passed": true,
+  "experiments_or_provider_operations": false,
+  "report_sha256": "c811ba8783889b92b33c9f45c467e14b613347de0aed09ac8ea19f811f412ff5"
+}

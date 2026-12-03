@@ -1,10 +1,14 @@
 name: reviewed-workspace
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: reviewed-workspace-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   reviewed:
     name: reviewed-workspace-${{ matrix.arch }}

@@ -1,19 +1,20 @@
 # Progress and review brief
 
-## Current143: actual PTY failures; fixture correction
+## Current144: separate images and preserve complete CI evidence
 
-All four142 native PTY jobs failed: three reached a guest TTY/24×80 then timed
-out awaiting40×100; ARM64 signed failed the old prelude with unknown DELETE
-transport result. Cause is not established. Original failed ZIPs/digests are
-preserved. The correction synchronizes guest-size timing to diagnostic journal
-hints and preserves failure prefixes/owner cancellation, with all provider and
-whole-test bounds unchanged. No qualification or gate promotion.
-At2c633c0 all six finite/recovery shards pass (16project positives+both recovery),
-while AMD64 publication exec failed the old forward prelude; cause unknown.
-Read [143 findings, correction, reproduction and remaining work](../../harness/evidence/143-native-pty-failure-and-fixture.md).
+Two143 ARM64 finite shards failed the old lifecycle prelude before Work; the
+new diagnostic identifies DELETE transport timeout, with the exact result/cause
+still unknown. Original ZIPs and digests are retained. Corrected143 PTY results
+are still being collected.144 separates the original minimal prelude from the
+full Go Work image; actual large-image Work and product teardown stay mandatory.
+It also removes duplicate feature push/PR families while preserving every PR,
+main-push/manual job and queuing behind active runs. No gate is promoted.
+Read [144 evidence, exact changes, reviews and reproduction](../../harness/evidence/144-native-results-and-image-separation.md).
+Earlier143 findings, six passing2c633finite shards and failed142 PTY artifacts
+remain in their original phase evidence. Full cross-platform goal ACTIVE/release
+BLOCKED; no merge/publication.
 
-
-Updated 2026-12-03, 03:40 UTC. Prepared for independent ChatGPT/Codex review.
+Updated 2026-12-03, 03:59 UTC. Prepared for independent ChatGPT/Codex review.
 
 ## Historical142 implementation checkpoint before native results
 

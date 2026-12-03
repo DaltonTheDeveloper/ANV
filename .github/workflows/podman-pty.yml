@@ -1,10 +1,14 @@
 name: podman-pty
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: podman-pty-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   terminal:
     name: podman-pty-${{ matrix.arch }}-${{ matrix.shard }}

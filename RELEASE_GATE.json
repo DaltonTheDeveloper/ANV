@@ -292,9 +292,9 @@
   "development_candidate_verified_source": "e04b1c837f7cacc8edaa615bdd4ce9a99fcd70ef",
   "development_candidate_artifact_evidence": "harness/evidence/137-artifact-proof.json",
   "current_candidate_refresh_required": true,
-  "current_candidate_pending_reason": "143 preserves four failed142PTYshards and separatepublicationfailure; fixture ACK-hint timing/failure capture corrected, native correction results pending. Same2c633finite6/6(16project+bothrecovery) passes. No public/cancel/VM/online/fullproductpass.",
-  "current_operative_increment": "harness/evidence/143-native-pty-failure-and-fixture.md",
-  "current_operative_increment_review": "harness/evidence/143-security-review.md",
+  "current_candidate_pending_reason": "144 separates minimalprelude/fullGoWork images and deduplicates featureCI without removing PR/main/manual jobs;143ARMfinitepreludeDELETEtransporttimeouts retained, correctedPTYresults pending. No native144/public/cancel/VM/online/fullproductpass.",
+  "current_operative_increment": "harness/evidence/144-native-results-and-image-separation.md",
+  "current_operative_increment_review": "harness/evidence/144-security-review.md",
   "podman_integrated_work_plan": "docs/design/PODMAN_WORK_INTEGRATION.md",
   "podman_integrated_work_backend_review": "harness/evidence/137-backend-integration-review.md",
   "podman_integrated_work_security_review": "harness/evidence/137-security-integration-early.md",
@@ -316,5 +316,6 @@
   "podman_interactive_normal_implemented": true,
   "podman_interactive_normal_native_acceptance": false,
   "podman_interactive_normal_evidence": "harness/evidence/143-native-pty-failure-and-fixture.md",
-  "podman_interactive_native_failures": "harness/evidence/143-native-pty-failures.json"
+  "podman_interactive_native_failures": "harness/evidence/143-native-pty-failures.json",
+  "current_operative_scheduling_review": "harness/evidence/144-security-scheduling-addendum.md"
 }

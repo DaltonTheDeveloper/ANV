@@ -434,19 +434,19 @@ os.close(procfd);os.close(pidfd)
             call(['go', 'build', '-trimpath', '-o', managed_binary, './cmd/anv'], custom_env=build_env)
         runtime = temporary / 'context/runtime'
         for tool in ['/bin/tar', '/bin/sleep', '/bin/sh'] + (['/usr/bin/base64'] if args.work_flow else []):
+            destination_root = temporary / 'context/work-runtime' if tool == '/usr/bin/base64' else runtime
             dependencies = call(['/usr/bin/ldd', tool]).stdout.decode().split()
             for path in {tool, *(x for x in dependencies if x.startswith('/') and pathlib.Path(x).is_file())}:
-                dest = runtime / path.lstrip('/')
+                dest = destination_root / path.lstrip('/')
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(path, dest, follow_symlinks=True)
-        for directory in [runtime, *(p for p in runtime.rglob('*') if p.is_dir())]:
-            directory.chmod(0o755)
+        runtime_roots = [runtime] + ([temporary / 'context/work-runtime'] if args.work_flow else [])
+        for tree in runtime_roots:
+            for directory in [tree, *(p for p in tree.rglob('*') if p.is_dir())]:
+                directory.chmod(0o755)
         (temporary / 'context/control').mkdir()
         (temporary / 'context/control/marker').write_text('synthetic writable control\n')
         (temporary / 'context/Dockerfile').write_text('FROM scratch\nENV PATH='+PATH+'\nCOPY --chmod=0755 probe /probe\nCOPY --chmod=0755 runtime /\nCOPY --chown=65534:65534 --chmod=0700 control /control\n')
-        if args.work_flow:
-            with (temporary / 'context/Dockerfile').open('a') as dockerfile:
-                dockerfile.write('COPY --chmod=0755 work-probe /work-probe\nCOPY --chmod=0755 go /opt/go\n')
         runtime_exe = next(p for p in ['/usr/bin/crun', '/usr/bin/runc'] if pathlib.Path(p).is_file())
         server_argv = ['/usr/bin/podman', '--root='+str(temporary / 'graph'), '--runroot='+str(temporary / 'run'),
                        '--storage-driver=vfs', '--cgroup-manager=cgroupfs', '--events-backend=file', '--runtime='+runtime_exe,
@@ -537,6 +537,18 @@ os.close(procfd);os.close(pidfd)
         image_info = json.loads(pod('image', 'inspect', 'anv-discovery:'+token).stdout)[0]
         image = image_info['Id']
         report['image'] = image_info
+        if args.work_flow:
+            # Old source-free controls keep their minimal original filesystem.
+            # The actual Work cases still use the complete Go toolchain image
+            # and must prove its real product-owned teardown under all old bounds.
+            assert re.fullmatch(r'[0-9a-f]{64}', image)
+            (temporary / 'context/WorkDockerfile').write_text('FROM sha256:'+image+'\nCOPY --chmod=0755 work-runtime /\nCOPY --chmod=0755 work-probe /work-probe\nCOPY --chmod=0755 go /opt/go\n')
+            pod('build', '--pull=never', '--network=none', '--no-cache', '--file='+str(temporary / 'context/WorkDockerfile'), '--tag=anv-work-fixture:'+token, temporary / 'context')
+            work_image_info = json.loads(pod('image', 'inspect', 'anv-work-fixture:'+token).stdout)[0]
+            work_image = work_image_info['Id']
+            assert re.fullmatch(r'[0-9a-f]{64}', work_image) and work_image != image
+            report['work_image'] = work_image_info
+            report['separate_source_free_and_full_work_images'] = True
         if args.managed_service:
             # Reserve synthetic names before any typed API mutation. On any
             # failed/ambiguous create the fixture remains failed, even if later
@@ -733,7 +745,7 @@ os.close(procfd);os.close(pidfd)
             work_pending = True
             work_argv = ['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,
                               'ANV_PODMAN_SERVICE_PROFILE='+str(profile),
-                              'ANV_PODMAN_WORK_IMAGE=sha256:'+image,
+                              'ANV_PODMAN_WORK_IMAGE=sha256:'+work_image,
                               'ANV_PODMAN_WORK_CLI='+str(managed_binary),
                               'ANV_PODMAN_WORK_SHARD='+args.work_shard]
             is_pty = args.work_shard.startswith('pty-')
@@ -780,7 +792,7 @@ os.close(procfd);os.close(pidfd)
             assert len(rows)==1
             work = rows[0]
             report['integrated_finite_work'] = work
-            assert work_test.returncode==0 and work['qualification_pass'] is True and work['unspent_seal_cleanup_only_recovery'] is (args.work_shard=='recovery') and type(work['uid']) is int and work['uid']==0 and work['image']=='sha256:'+image
+            assert work_test.returncode==0 and work['qualification_pass'] is True and work['unspent_seal_cleanup_only_recovery'] is (args.work_shard=='recovery') and type(work['uid']) is int and work['uid']==0 and work['image']=='sha256:'+work_image
             assert work['shard']==args.work_shard and type(work['expected_case_count']) is int and work['expected_case_count']==(0 if args.work_shard=='recovery' else 2 if is_pty else 4)
             assert work['classification']==('ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY' if is_pty else 'ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY')
             if is_pty:
