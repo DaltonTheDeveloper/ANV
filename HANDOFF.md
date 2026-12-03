@@ -1,6 +1,23 @@
 # ANV active handoff
 
-## Current147: plan/signer refusal checks; latest native failures retained
+## Current148: bounded DELETE response wait; native repair pending
+
+Container removal now uses its existing10second request context instead of a
+separate3second response-header cutoff. Other operations keep3seconds; request
+and normal cleanup contexts remain10/25seconds. Authentication, receipts,
+native retirement, joins and no-retry rules are unchanged.19 new synthetic
+input cases/full race/vet/32Python pass; revised native acceptance is pending.
+
+At147 all4authority shards pass6 actual plan/signer refusals on both architectures;
+all22ordinary jobs pass. Finite4/6 and normalPTY2/4 remain incomplete. Three ARM
+Work cases still fail DELETE transport timeout; AMD64signedPTY separately refuses
+before READY with unknown cause. All14originalZIPs and exact source are retained.
+Read [148 implementation, reviews, results and reproduction](harness/evidence/148-delete-exchange-budget.md).
+Goal ACTIVE; release BLOCKED/all80aggregate gates pending. Public/full-cancel,
+nativeVM/WSL2/online/full-product scope remains unqualified. Same branch/draft
+PR2; no merge/publication or reliable full-product ETA.
+
+## Historical147: plan/signer refusal checks; latest native failures retained
 
 Added actual CLI post-run plan/signer-change refusal cases on both Linux
 architectures. They require genuine guest completion and exact product cleanup,
@@ -114,21 +131,20 @@ platform/backend/online gates. Earlier failures remain in their original evidenc
 
 ## Immediate implementation work
 
-1. Retain all four normal actual owner-CLI PTY outcomes and all four new authority
-   shard outcomes. No cross-run union grants whole normal/public qualification.
-2. Diagnose actual signed Work container DELETE exchange timeouts from retained
-   stages; outer cleanup context is active, precise timeout/root cause unknown.
-   Inspect existing header/operation/whole-cleanup bounds and negative controls.
-   Do not retry unknown mutations, substitute administrative cleanup or cache
-   away identity checks. Also retain old lifecycle/forward refusals separately.
-3. Add the distinct retained-unresolved owner cancel/EOF/detach/unknown/restore/
-   foreground controls on both architectures. Pin the owned child process for
-   signals, keep checker/terminal alive and audit supervisor/profile retention.
-   No patch; pending retained resources are not done or cancellation cleanup.
-4. Finish qualified cancellation/public Podman and full native/VM/WSL2 backend
+1. Run revised148 source through all normal/authorityPTY, finite/recovery and
+   ordinary native jobs, preserving exact source/candidate bytes and failures.
+   Prior147 authority6case success is bounded evidence at its original source.
+2. Verify the DELETE-only header exception with actual native receipts; do not
+   infer why daemon work took longer, retry older unknown DELETE or erase any
+   retained failure. AMD64signedPTY pre-READY refusal remains a separate unknown.
+3. Implement the distinct retained-unresolved cancel/EOF/detach/unknown/restore/
+   foreground controls on both architectures: exact owned process handle,
+   independent checker/terminal, exact retained journal/resources and no patch.
+   Audit supervisor/profile retention; pending resources are not done/cleanup.
+4. Finish qualified full cancellation/public Podman and mandatory native/VM/WSL2
    equivalence, portable trusted injection, dependencies/network policies,
-   separately limited real agents, six packages/repro/docs and final review.
-   Runner/account choices remain deferred; all80aggregate gates remain pending.
+   separately limited real agents, six final packages/repro/docs/final review.
+   Runner/account choices remain deferred; all80aggregate gates stay pending.
 
 Read the139 early backend/security reviews before stop/kill/wait or terminal work.
 Stop ACK is not literal daemon-handler join; KILL204/wait200/forced exec removal

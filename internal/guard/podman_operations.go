@@ -206,7 +206,15 @@ func podmanExchange(ctx context.Context, op podmanOp, target string, body []byte
 	}
 	child, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
-	transport := &http.Transport{DialContext: dial, Proxy: nil, DisableKeepAlives: true, DisableCompression: true, MaxResponseHeaderBytes: 16384, ResponseHeaderTimeout: 3 * time.Second}
+	headerTimeout := 3 * time.Second
+	if op == podmanContainerRemove {
+		// DELETE performs actual teardown before replying. Let this fixed op use
+		// its existing whole 10-second request context for headers and body;
+		// a 3-second header-only timer can abandon a still-bounded teardown.
+		// A timeout remains unknown and never authorizes another DELETE.
+		headerTimeout = 0
+	}
+	transport := &http.Transport{DialContext: dial, Proxy: nil, DisableKeepAlives: true, DisableCompression: true, MaxResponseHeaderBytes: 16384, ResponseHeaderTimeout: headerTimeout}
 	defer transport.CloseIdleConnections()
 	client := &http.Client{Transport: transport, CheckRedirect: func(*http.Request, []*http.Request) error { return Err }}
 	req, e := http.NewRequestWithContext(child, method, "http://anv.invalid/v4.9.3/libpod/"+resource, bytes.NewReader(body))

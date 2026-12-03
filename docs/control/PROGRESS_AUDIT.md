@@ -1,6 +1,23 @@
 # Progress and review brief
 
-## Current147: plan/signer refusal checks; latest native failures retained
+## Current148: bounded DELETE response wait; native repair pending
+
+Container removal now uses its existing10second request context instead of a
+separate3second response-header cutoff. Other operations keep3seconds; request
+and normal cleanup contexts remain10/25seconds. Authentication, receipts,
+native retirement, joins and no-retry rules are unchanged.19 new synthetic
+input cases/full race/vet/32Python pass; revised native acceptance is pending.
+
+At147 all4authority shards pass6 actual plan/signer refusals on both architectures;
+all22ordinary jobs pass. Finite4/6 and normalPTY2/4 remain incomplete. Three ARM
+Work cases still fail DELETE transport timeout; AMD64signedPTY separately refuses
+before READY with unknown cause. All14originalZIPs and exact source are retained.
+Read [148 implementation, reviews, results and reproduction](../../harness/evidence/148-delete-exchange-budget.md).
+Goal ACTIVE; release BLOCKED/all80aggregate gates pending. Public/full-cancel,
+nativeVM/WSL2/online/full-product scope remains unqualified. Same branch/draft
+PR2; no merge/publication or reliable full-product ETA.
+
+## Historical147: plan/signer refusal checks; latest native failures retained
 
 Added actual CLI post-run plan/signer-change refusal cases on both Linux
 architectures. They require genuine guest completion and exact product cleanup,
@@ -51,7 +68,7 @@ Read [145 evidence, reviews, reproduction and remaining work](../../harness/evid
 Earlier143 PR4/4PTY/8normalcase proof/data review remains historical in144;
 new145 native results are pending. Full goal ACTIVE/releaseBLOCKED/all80pending.
 
-Updated 2026-12-03, 06:07 UTC. Prepared for independent ChatGPT/Codex review.
+Updated 2026-12-03, 06:25 UTC. Prepared for independent ChatGPT/Codex review.
 
 ## Historical142 implementation checkpoint before native results
 
