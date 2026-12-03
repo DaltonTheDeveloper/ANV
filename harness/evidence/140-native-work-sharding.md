@@ -1,5 +1,7 @@
 # 140 native Podman fixture capacity and remaining acceptance
 
+Latest fixture commit01a413b has started [exactly six native jobs](140-six-jobs-started.json) in [run47017207026](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47017207026). They are not yet qualified.
+
 The first full Work run at8173621 failed on both architectures. The original
 [AMD64 ZIP](140-original-amd64-failed.zip), [ARM64 ZIP](140-original-arm64-failed.zip)
 and [bounded summary](140-initial-native-failure.json) preserve API ZIP digests,
