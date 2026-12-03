@@ -7,6 +7,14 @@ Read harness/COMPLETION_CONTRACT.json and docs/COMPLETION.md. Earlier subset
 readiness below is historical; it does not complete or narrow the new goal.
 No merge/publication is authorized. Branch and PR #2 remain unchanged.
 
+## Current work in progress
+
+Finite private Podman Work, product teardown and unspent-seal cleanup-only recovery
+are implemented in the uncommitted working tree. Local focused checks pass;
+independent implementation review and actual native CI remain pending. Public
+admission/PTY/active-cancellation cleanup are unfinished. Read [138 WIP](harness/evidence/138-work-in-progress.md).
+Full release stays BLOCKED/all80 pending. Last verified source stays e04b1c8.
+
 ## Latest verified coding workflow milestone
 
 Sourcee04b1c8 passes all22 ordinary CI jobs, including both normal Podman jobs,

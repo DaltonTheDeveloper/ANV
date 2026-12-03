@@ -1,6 +1,20 @@
 # Progress and review brief
 
-Updated 2026-12-03, 00:23 UTC. Prepared for independent ChatGPT/Codex review.
+Updated 2026-12-03, 01:31 UTC. Prepared for independent ChatGPT/Codex review.
+
+## Current implementation checkpoint
+
+Private finite Podman source/edit/test/reviewed-patch collection, product teardown
+and unspent-seal cleanup-only recovery are now implemented in the working tree.
+They are uncommitted, under independent implementation review and not yet run
+on the actual native fixture. Local focused race/compile checks pass; privileged
+acceptance skips locally and is not backend proof. Public admission, interactive
+PTY and active-cancellation cleanup remain unfinished. Read [138 WIP](../../harness/evidence/138-work-in-progress.md).
+
+Next: fix review findings, push the integrated increment to the existing branch
+and run AMD64/ARM64 native acceptance. All80 full-product gates remain pending.
+Latest verified source and historical evidence below remain e04b1c8/137. No
+reliable full-product ETA is available; the remaining work is substantial.
 
 ## Latest verified coding workflow milestone
 
