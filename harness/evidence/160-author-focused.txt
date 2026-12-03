@@ -1,0 +1,5 @@
+--- FAIL: TestMigrationManyRetainsEveryOriginalThroughLifecycle (0.06s)
+    testing.go:1619: TempDir RemoveAll cleanup: unlinkat /tmp/TestMigrationManyRetainsEveryOriginalThroughLifecycle3306368784/019/safe/ANV-MANIFEST.json: permission denied
+FAIL
+FAIL	github.com/DaltonTheDeveloper/ANV/internal/vault	0.262s
+FAIL

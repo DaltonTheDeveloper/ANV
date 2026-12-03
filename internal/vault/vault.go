@@ -183,7 +183,7 @@ func sorted(m map[string]string) []string {
 func Names(r *os.Root, key []byte) ([]string, error) {
 	_, m, archive, e := loadGeneration(r, key, false)
 	if archive != nil {
-		defer clear(archive.Raw)
+		defer archive.clear()
 	}
 	if e != nil {
 		return nil, Err
@@ -242,7 +242,7 @@ func Use(r *os.Root, key []byte, v approval.Verified, run func(map[string]string
 	}
 	_, m, archive, e := loadGeneration(r, key, false)
 	if archive != nil {
-		defer clear(archive.Raw)
+		defer archive.clear()
 	}
 	if e != nil {
 		return Err

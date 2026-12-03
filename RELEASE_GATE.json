@@ -377,9 +377,9 @@
   "source153_final_jobs": "harness/evidence/154-153-final-jobs.json",
   "source153_failure_evidence": "harness/evidence/154-153-native-results.json",
   "current_ci_required_job_count": 65,
-  "current_progress_checkpoint": "harness/evidence/159-current-workflow.md",
-  "current_ci_snapshot": "harness/evidence/159-158-final-jobs.json",
-  "current_ci_snapshot_scope": "Source2f934a6final61jobs57success4failure: DockerARMcustody/PodmanPTYARMfrozenarchive/finiteARMpostnative prerequisites fail beforeintendedcases +requiredfullgate. Original3failureZIP/API size/SHA/source/fulltree checked; causesunknown. No current159qualification/candidatebyteproof/independentnative replay.",
+  "current_progress_checkpoint": "harness/evidence/160-multiple-originals.md",
+  "current_ci_snapshot": "harness/evidence/160-159-final-jobs.json",
+  "current_ci_snapshot_scope": "Sourcea2e0ef8final65jobs62success3failure. New12finite rejectedrangecleanupcases PASS with4originalfeatureZIP/API size/SHA/source/fulltree/strictreceiptchecks; twooriginalprerequisitefailZIPs retained(ARMGETtimeout,AMDnative lifetime), causesunknown. No numericstatus/candidatebytes/independentnative replay/current160/fullproductqualification.",
   "podman_owner_finite_cli_verified_source": "0ee7357b087b78bb16ab18887b2b929f634368c0",
   "podman_owner_finite_cli_verified_evidence": "harness/evidence/156-154-finite-results.json",
   "podman_owner_finite_cancel_verified_source": "0ee7357b087b78bb16ab18887b2b929f634368c0",
@@ -423,5 +423,17 @@
     "harness/evidence/159-security-review.md"
   ],
   "source158_final_jobs": "harness/evidence/159-158-final-jobs.json",
-  "source158_failure_evidence": "harness/evidence/159-158-failures.json"
+  "source158_failure_evidence": "harness/evidence/159-158-failures.json",
+  "multi_original_migration_implemented": true,
+  "multi_original_migration_native_acceptance": false,
+  "multi_original_migration_scope": "Explicit2..16samepinnedsourceoriginals,totalraw1MiB,canonicalvault1MiB,archive2MiBminus1024enveloperoom; strictglobalduplicatecasefoldrefusal,UTF8roundtrip,alloriginalsretained/readhandlesnotlocks/twosequentialchecks. V1canonicalcompatible/V2closedlist; unionprojection/backup/rotation/recovery; norebind/nativeapp/backendgrant. Freshsixnative/WSL2/faultacceptancepending.",
+  "multi_original_migration_reviews": [
+    "harness/evidence/160-backend-review.md",
+    "harness/evidence/160-security-review.md"
+  ],
+  "podman_finite_rejected_cleanup_verified_source": "a2e0ef826060abce960e9e04c4add856170a3e0c",
+  "podman_finite_rejected_cleanup_verified_evidence": "harness/evidence/160-159-native-results.json",
+  "podman_finite_rejected_cleanup_verified_scope": "12actualsignedlegacyLinuxAMD64ARM64canonicalCLInoresult/owner1/emptyoutput/no gueststatuspatch/originals/exactcleanup/rawdoneproof pass at a2source; author4ZIP/API/source/fulltree/strictreceiptinspection. Expected125/130/255notindependentnumericstatus; notcandidatebyteproof/independentnative replay/current160/fullcancel/VM/online/fullproduct.",
+  "source159_final_jobs": "harness/evidence/160-159-final-jobs.json",
+  "source159_native_results": "harness/evidence/160-159-native-results.json"
 }

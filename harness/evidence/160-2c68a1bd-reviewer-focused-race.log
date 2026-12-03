@@ -1,0 +1,74 @@
+=== RUN   TestMigrationManyRetainsEveryOriginalThroughLifecycle
+--- PASS: TestMigrationManyRetainsEveryOriginalThroughLifecycle (0.11s)
+=== RUN   TestMigrationManyConflictsRefuseBeforeOutputs
+=== RUN   TestMigrationManyConflictsRefuseBeforeOutputs/duplicate-key
+=== RUN   TestMigrationManyConflictsRefuseBeforeOutputs/casefold-key
+=== RUN   TestMigrationManyConflictsRefuseBeforeOutputs/duplicate-path
+=== RUN   TestMigrationManyConflictsRefuseBeforeOutputs/missing
+=== RUN   TestMigrationManyConflictsRefuseBeforeOutputs/traversal
+=== RUN   TestMigrationManyConflictsRefuseBeforeOutputs/single
+=== RUN   TestMigrationManyConflictsRefuseBeforeOutputs/too-many
+=== RUN   TestMigrationManyConflictsRefuseBeforeOutputs/total-size
+--- PASS: TestMigrationManyConflictsRefuseBeforeOutputs (0.16s)
+    --- PASS: TestMigrationManyConflictsRefuseBeforeOutputs/duplicate-key (0.00s)
+    --- PASS: TestMigrationManyConflictsRefuseBeforeOutputs/casefold-key (0.00s)
+    --- PASS: TestMigrationManyConflictsRefuseBeforeOutputs/duplicate-path (0.00s)
+    --- PASS: TestMigrationManyConflictsRefuseBeforeOutputs/missing (0.00s)
+    --- PASS: TestMigrationManyConflictsRefuseBeforeOutputs/traversal (0.00s)
+    --- PASS: TestMigrationManyConflictsRefuseBeforeOutputs/single (0.00s)
+    --- PASS: TestMigrationManyConflictsRefuseBeforeOutputs/too-many (0.00s)
+    --- PASS: TestMigrationManyConflictsRefuseBeforeOutputs/total-size (0.15s)
+=== RUN   TestMigrationManyAuthenticatedArchiveMutationsRefused
+=== RUN   TestMigrationManyAuthenticatedArchiveMutationsRefused/version
+=== RUN   TestMigrationManyAuthenticatedArchiveMutationsRefused/mixed-version
+=== RUN   TestMigrationManyAuthenticatedArchiveMutationsRefused/legacy-raw
+=== RUN   TestMigrationManyAuthenticatedArchiveMutationsRefused/order
+=== RUN   TestMigrationManyAuthenticatedArchiveMutationsRefused/duplicate-id
+=== RUN   TestMigrationManyAuthenticatedArchiveMutationsRefused/duplicate-name
+=== RUN   TestMigrationManyAuthenticatedArchiveMutationsRefused/duplicate-key
+=== RUN   TestMigrationManyAuthenticatedArchiveMutationsRefused/casefold-key
+=== RUN   TestMigrationManyAuthenticatedArchiveMutationsRefused/one-original
+=== RUN   TestMigrationManyAuthenticatedArchiveMutationsRefused/unknown-field
+=== RUN   TestMigrationManyAuthenticatedArchiveMutationsRefused/invalid-utf8
+=== RUN   TestMigrationManyAuthenticatedArchiveMutationsRefused/windows-fold
+--- PASS: TestMigrationManyAuthenticatedArchiveMutationsRefused (0.28s)
+    --- PASS: TestMigrationManyAuthenticatedArchiveMutationsRefused/version (0.02s)
+    --- PASS: TestMigrationManyAuthenticatedArchiveMutationsRefused/mixed-version (0.02s)
+    --- PASS: TestMigrationManyAuthenticatedArchiveMutationsRefused/legacy-raw (0.02s)
+    --- PASS: TestMigrationManyAuthenticatedArchiveMutationsRefused/order (0.03s)
+    --- PASS: TestMigrationManyAuthenticatedArchiveMutationsRefused/duplicate-id (0.03s)
+    --- PASS: TestMigrationManyAuthenticatedArchiveMutationsRefused/duplicate-name (0.03s)
+    --- PASS: TestMigrationManyAuthenticatedArchiveMutationsRefused/duplicate-key (0.02s)
+    --- PASS: TestMigrationManyAuthenticatedArchiveMutationsRefused/casefold-key (0.02s)
+    --- PASS: TestMigrationManyAuthenticatedArchiveMutationsRefused/one-original (0.02s)
+    --- PASS: TestMigrationManyAuthenticatedArchiveMutationsRefused/unknown-field (0.02s)
+    --- PASS: TestMigrationManyAuthenticatedArchiveMutationsRefused/invalid-utf8 (0.02s)
+    --- PASS: TestMigrationManyAuthenticatedArchiveMutationsRefused/windows-fold (0.02s)
+=== RUN   TestMigrationManyPublicationFailureRemainsPending
+=== RUN   TestMigrationManyPublicationFailureRemainsPending/failure
+=== RUN   TestMigrationManyPublicationFailureRemainsPending/cancel
+=== RUN   TestMigrationManyPublicationFailureRemainsPending/second-original-changed
+--- PASS: TestMigrationManyPublicationFailureRemainsPending (0.07s)
+    --- PASS: TestMigrationManyPublicationFailureRemainsPending/failure (0.01s)
+    --- PASS: TestMigrationManyPublicationFailureRemainsPending/cancel (0.01s)
+    --- PASS: TestMigrationManyPublicationFailureRemainsPending/second-original-changed (0.01s)
+=== RUN   TestMigrationManyInvalidUTF8PathRefusesBeforeOutputs
+--- PASS: TestMigrationManyInvalidUTF8PathRefusesBeforeOutputs (0.00s)
+=== RUN   TestMigrationManyAllRawClearAndEncodedBound
+--- PASS: TestMigrationManyAllRawClearAndEncodedBound (0.25s)
+=== RUN   TestMigrationExactOriginalAndLifecycle
+--- PASS: TestMigrationExactOriginalAndLifecycle (0.08s)
+=== RUN   TestReviewerMigrationV1Canonical
+--- PASS: TestReviewerMigrationV1Canonical (0.00s)
+=== RUN   TestReviewerMigrationManySixteen
+--- PASS: TestReviewerMigrationManySixteen (0.03s)
+=== RUN   TestReviewerMigrationCanonicalVaultPreflight
+--- PASS: TestReviewerMigrationCanonicalVaultPreflight (0.41s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/vault	2.432s
+=== RUN   TestMigrateManyOwnerCLI
+--- PASS: TestMigrateManyOwnerCLI (0.02s)
+=== RUN   TestMigrateManyKeySelectorAndCountRefusals
+--- PASS: TestMigrateManyKeySelectorAndCountRefusals (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	1.043s

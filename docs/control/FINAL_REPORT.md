@@ -1,6 +1,29 @@
 # Full product completion is BLOCKED
 
-## Current159: finite rejected-result cleanup; native acceptance pending
+## Current160: multiple-original migration; cleanup component verified
+
+Added explicit `migrate-many`:2–16 originals, one encrypted generation, strict
+duplicate/casefold-name refusal and bounded canonical objects. Every original
+stays unchanged and excluded by path/native identity/raw copy through backup,
+rotation, recovery and signed projection. Single-original format stays compatible;
+no automatic precedence, rebind or host/agent execution fallback is added.
+
+Local race/vet/45Python pass. Fresh six-native CLI migration/lifecycle/union
+projection acceptance is pending. A local candidate build correctly refused the
+dirty checkout before new CLI cases; no guard was waived. Both bounded reviews
+are recorded with exact source hashes in [160 evidence](../../harness/evidence/160-multiple-originals.md).
+
+Sourcea2e0ef8 finishes62success/3failure. All12 rejected-range cleanup CLI cases
+pass on native AMD64/ARM64, with original4feature+2failure ZIPs/API hash/source/
+full-tree/log/unchanged strict receipt checks retained. Configured125/130/255 are
+not independent numeric guest-status receipts. Both failures precede intended
+finite work (ARM service GET timeout; AMD retained native lifetime), plus required
+full-product gate. Causes unknown; no whole-cohort/current160 qualification.
+
+Goal ACTIVE; full cross-platform release BLOCKED/all80 aggregate pending. Same
+branch/PR #2; no merge/publication authorized. Runner/account choices deferred.
+
+## Historical159: finite rejected-result cleanup; native acceptance pending
 
 Implemented a finite-agent-only cleanup path for genuinely terminal results
 outside0–124. All original native/ownership/pause/seal/delete checks remain;

@@ -75,6 +75,7 @@ def main():
             assert report['two_clean_native_builds_identical'] is True
             assert report['install_uninstall_and_tamper_refusal_verified'] is True
             assert report['migration_archive_lifecycle_and_signed_projection_verified'] is True
+            assert report['multi_original_migration_lifecycle_and_union_projection_verified'] is True
             assert report['workspace_journal_native_storage_lease_and_cli_verified'] is True
             assert report['manual_reviewed_changes_native_cli_verified'] is True
             assert report['reviewed_workspace_cli_and_metadata_controls_verified'] is True
@@ -119,6 +120,7 @@ def main():
                             'source_tar_sha256': tar_digest,
                             'linux_cross_filesystem_verified': crossfs is not None,
                             'manual_reviewed_changes_native_cli_verified': True,
+                            'multi_original_migration_lifecycle_and_union_projection_verified': True,
                             'reviewed_workspace_cli_and_metadata_controls_verified': True,
                             'report_sha256': hashlib.sha256((directory / 'native-core.json').read_bytes()).hexdigest()})
             binaries.append((candidate, name))

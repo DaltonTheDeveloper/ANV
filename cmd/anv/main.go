@@ -76,7 +76,7 @@ func runWithState(ctx context.Context, args []string, in io.Reader, out io.Write
 			return vault.Err
 		}
 		switch args[0] {
-		case "import", "migrate", "project-stage", "list", "doctor", "refs", "backup", "trusted-run", "rotate", "recover":
+		case "import", "migrate", "migrate-many", "project-stage", "list", "doctor", "refs", "backup", "trusted-run", "rotate", "recover":
 		default:
 			return vault.Err
 		}
@@ -85,8 +85,8 @@ func runWithState(ctx context.Context, args []string, in io.Reader, out io.Write
 			return vault.Err
 		}
 		source := ""
-		if args[0] == "migrate" {
-			if len(args) != 5 || args[1] == "" {
+		if args[0] == "migrate" || args[0] == "migrate-many" {
+			if len(args) < 2 || args[1] == "" || args[0] == "migrate" && len(args) != 5 || args[0] == "migrate-many" && (len(args) < 6 || len(args) > 20) {
 				return vault.Err
 			}
 			source = args[1]
@@ -131,6 +131,7 @@ Commands:
   podman-service-check PRIVATE_PROFILE        (authenticated read-only service check)
   import INPUT PRIVATE_DIRECTORY PUBLIC_ANV   (32 raw key bytes on stdin)
   migrate SOURCE_ROOT ORIGINAL_RELATIVE NEW_PRIVATE NEW_PUBLIC_ANV (key on stdin)
+  migrate-many SOURCE_ROOT NEW_PRIVATE NEW_PUBLIC_ANV FILE FILE [FILE...] (key on stdin)
   project-stage PRIVATE SOURCE_ROOT NEW_SNAPSHOT FILE [FILE...] (key on stdin)
   project-work OWNER_PUBLIC SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...]
   project-work-pty OWNER_PUBLIC SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...]
@@ -244,6 +245,18 @@ Use synthetic data until release gates and independent review are satisfied.
 			return e
 		}
 		_, e = fmt.Fprintln(out, "migration complete; original unchanged; use project-stage/project-work for isolated agents")
+		return e
+	}
+	if len(args) >= 6 && len(args) <= 20 && args[0] == "migrate-many" {
+		key, e := vault.Key(in)
+		if e != nil {
+			return e
+		}
+		defer clear(key)
+		if e = vault.MigrateMany(ctx, args[1], args[4:], args[2], args[3], key); e != nil {
+			return e
+		}
+		_, e = fmt.Fprintln(out, "migration complete; all originals unchanged; use project-stage/project-work for isolated agents")
 		return e
 	}
 	if len(args) >= 5 && args[0] == "project-stage" {

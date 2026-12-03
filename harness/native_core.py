@@ -58,6 +58,16 @@ def main():
     assert command(['go', 'env', 'GOHOSTOS', 'GOHOSTARCH', 'GOOS', 'GOARCH']).decode().split() == [system, expected_arch, system, expected_arch], 'Go toolchain/target is not native'
     command([sys.executable, '-m', 'unittest', 'discover', '-s', 'harness', '-p', 'test_source_archive.py'])
     native_tests = command(['go', 'test', '-count=1', '-v', './...']).decode(errors='replace')
+    for test in ['TestMigrationManyRetainsEveryOriginalThroughLifecycle',
+                 'TestMigrationManyConflictsRefuseBeforeOutputs',
+                 'TestMigrationManyAuthenticatedArchiveMutationsRefused',
+                 'TestMigrationManyPublicationFailureRemainsPending',
+                 'TestMigrationManyAllRawClearAndEncodedBound',
+                 'TestMigrateManyOwnerCLI', 'TestMigrateManyKeySelectorAndCountRefusals']:
+        assert '--- PASS: '+test+' (' in native_tests, 'multi-original control did not execute: '+test
+    if system == 'linux':
+        assert '--- PASS: TestMigrationManyInvalidUTF8PathRefusesBeforeOutputs (' in native_tests
+    print('Native multi-original migration/lifecycle/union projection and owner CLI controls executed=true')
     for test in ['TestJournalPrivateCanonicalLifecycle', 'TestJournalRequiresDistinctExplicitInitialization',
                  'TestJournalRefusesCorruptOrNoncanonicalRecords', 'TestJournalNativeProcessDeathReleasesLease',
                  'TestRuntimeStateCLIInitializationAndScope']:
@@ -304,6 +314,62 @@ def main():
             assert (target / 'original.bin').exists() and (target / 'migration.complete').exists()
         assert migration_input.read_bytes() == migration_raw
         snapshot.chmod(0o700)  # owner cleanup of synthetic read-only test snapshot
+        # Explicit multi-original generation: every original/copy stays excluded
+        # through rotation and backup recovery. No agent/backend is launched.
+        many_project, many_owner = root / 'many-project', root / 'many-owner'
+        many_project.mkdir()
+        many_raw = {'config.env': b'# first exact original\r\nFIRST=synthetic-first\r\n',
+                    '.env.local': b'\xef\xbb\xbf# second exact original\nSECOND="synthetic\\nsecond"\n'}
+        many_stats = {}
+        for name, raw in many_raw.items():
+            p = many_project / name
+            p.write_bytes(raw)
+            many_stats[name] = p.stat()
+        many_public = many_project / '.anv'
+        many_args = [binary, '--key-file', file_key, 'migrate-many', many_project, many_owner,
+                     many_public, 'config.env', '.env.local']
+        command(many_args)
+        assert many_public.read_bytes() == b'FIRST=anv://FIRST\nSECOND=anv://SECOND\n'
+        command([binary, '--key-file', file_key, 'doctor', many_owner])
+        assert command([binary, '--key-file', file_key, 'list', many_owner]) == b'FIRST\nSECOND\n'
+        for name, raw in many_raw.items():
+            assert (many_project / name).read_bytes() == raw
+            (many_project / ('copy-' + name)).write_bytes(raw)
+        (many_project / 'safe.txt').write_bytes(b'reviewed source\n')
+        # Duplicate names, including equal values, are refused before outputs.
+        (many_project / 'conflict.env').write_bytes(b'FIRST=synthetic-first\n')
+        conflict_owner = root / 'many-conflict'
+        conflict_public = many_project / 'conflict.anv'
+        command([binary, '--key-file', file_key, 'migrate-many', many_project, conflict_owner,
+                 conflict_public, 'config.env', 'conflict.env'], expected=1)
+        assert not conflict_owner.exists() and not conflict_public.exists()
+        many_backup = root / 'many-backup'
+        command([binary, '--key-file', file_key, 'backup', many_owner, many_backup])
+        assert {p.name for p in many_backup.iterdir()} == {'backup.bin', 'original.bin', 'backup.complete'}
+        many_generations = [(many_owner, file_key)]
+        for mode, origin in [('rotate', many_owner), ('recover', many_backup)]:
+            target = root / ('many-' + mode)
+            command([binary, '--key-file', file_key, '--new-key-file', next_file_key, mode, origin,
+                     target, many_project / (mode + '.anv')])
+            command([binary, '--key-file', next_file_key, 'doctor', target])
+            command([binary, '--key-file', file_key, 'doctor', target], expected=1)
+            many_generations.append((target, next_file_key))
+        for i, (generation, generation_key) in enumerate(many_generations):
+            for name in many_raw:
+                for selected in [name, 'copy-' + name]:
+                    command([binary, '--key-file', generation_key, 'project-stage', generation, many_project,
+                             root / ('many-refused-' + str(i) + '-' + selected), selected], expected=1)
+            selected_snapshot = root / ('many-safe-' + str(i))
+            digest = command([binary, '--key-file', generation_key, 'project-stage', generation, many_project,
+                              selected_snapshot, 'safe.txt', '.anv']).decode().strip()
+            assert len(digest) == 64 and (selected_snapshot / 'ANV-PROJECTION.sig').stat().st_size == 64
+            selected_snapshot.chmod(0o700)  # owner cleanup of synthetic snapshot
+            for name in ['vault.bin', 'original.bin', 'migration.complete']:
+                assert b'synthetic' not in (generation / name).read_bytes()
+        for name, raw in many_raw.items():
+            p = many_project / name
+            assert p.read_bytes() == raw and p.stat().st_ino == many_stats[name].st_ino
+            assert p.stat().st_mtime_ns == many_stats[name].st_mtime_ns
         prefix = root / 'installation with spaces'
         digest = hashlib.sha256(binary.read_bytes()).hexdigest()
         if system == 'windows':
@@ -343,6 +409,7 @@ def main():
               'two_clean_native_builds_identical': True,
               'install_uninstall_and_tamper_refusal_verified': True,
               'migration_archive_lifecycle_and_signed_projection_verified': True,
+              'multi_original_migration_lifecycle_and_union_projection_verified': True,
               'workspace_journal_native_storage_lease_and_cli_verified': True,
               'manual_reviewed_changes_native_cli_verified': True,
               'reviewed_workspace_cli_and_metadata_controls_verified': True,

@@ -9,9 +9,11 @@ show names/status only. `anv work` runs an offline coding program against select
 text in disposable private memory, streams input/output and exports a reviewable
 patch. A Linux Docker guard runs immutable images without host source mounts or
 project env. Owner-signed plans authorize a separate secret-bearing trusted run.
-Copy-only [migration](docs/design/MIGRATION.md) preserves an encrypted byte-exact
-original, and `project-stage`/`project-work` enforce a signed source projection
-that excludes that original, its known copies and private storage. Originals
+Copy-only [migration](docs/design/MIGRATION.md) preserves encrypted byte-exact
+originals. Explicit `migrate-many` combines2–16 inputs with duplicate names refused;
+fresh six-platform acceptance of that command is pending. `project-stage`/
+`project-work` enforce a signed source projection that excludes every migrated
+original, its known copies and private storage. Originals
 remain untouched on the host; legacy `stage`/`work` retain explicit-selection
 semantics without that migration policy.
 

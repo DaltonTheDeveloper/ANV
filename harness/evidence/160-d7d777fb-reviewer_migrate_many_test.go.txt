@@ -1,0 +1,93 @@
+package vault
+
+import (
+ "bytes"
+ "context"
+ "encoding/json"
+ "fmt"
+ "os"
+ "path/filepath"
+ "testing"
+
+ "github.com/DaltonTheDeveloper/ANV/internal/dotenv"
+ "github.com/DaltonTheDeveloper/ANV/internal/securefs"
+)
+
+func TestReviewerMigrationV1Canonical(t *testing.T) {
+ golden:=[]byte(`{"version":1,"source_os":"linux","source_root":"/synthetic","source_identity":"unix:1:2","original_relative":"a.env","original_identity":"unix:1:3","raw":"QT1zeW50aGV0aWMK"}`)
+ a:=originalArchive{Version:1,SourceOS:"linux",SourceRoot:"/synthetic",SourceIdentity:"unix:1:2",OriginalRelative:"a.env",OriginalIdentity:"unix:1:3",Raw:[]byte("A=synthetic\n")}
+ defer a.clear()
+ got,e:=json.Marshal(&a);if e!=nil||!bytes.Equal(got,golden){t.Fatal("V1 canonical bytes changed")}
+ var decoded originalArchive
+ if canonicalDecode(golden,&decoded)!=nil||decoded.Originals!=nil {t.Fatal("old canonical archive rejected")}
+ defer decoded.clear()
+ if values,e:=decoded.values();e!=nil||values["A"]!="synthetic"{t.Fatal("old values rejected")}
+ type oldArchive struct {
+  Version int `json:"version"`
+  SourceOS string `json:"source_os"`
+  SourceRoot string `json:"source_root"`
+  SourceIdentity string `json:"source_identity"`
+  OriginalRelative string `json:"original_relative"`
+  OriginalIdentity string `json:"original_identity"`
+  Raw []byte `json:"raw"`
+ }
+ var old oldArchive
+ dec:=json.NewDecoder(bytes.NewReader(golden));dec.DisallowUnknownFields()
+ if dec.Decode(&old)!=nil {t.Fatal("pinned old schema rejects old wire")}
+ a.Version=2;a.OriginalRelative="";a.OriginalIdentity="";a.Raw=nil
+ a.Originals=[]archivedOriginal{{Relative:"a.env",Identity:"unix:1:3",Raw:[]byte("A=synthetic\n")},{Relative:"b.env",Identity:"unix:1:4",Raw:[]byte("B=synthetic\n")}}
+ wire,e:=json.Marshal(&a);if e!=nil{t.Fatal(e)}
+ dec=json.NewDecoder(bytes.NewReader(wire));dec.DisallowUnknownFields()
+ if dec.Decode(&old)==nil {t.Fatal("old schema accepted V2")}
+ if _,e:=a.values();e!=nil{t.Fatal("V2 positive invalid")}
+}
+
+func TestReviewerMigrationManySixteen(t *testing.T) {
+ root:=t.TempDir();source,dest:=filepath.Join(root,"source"),filepath.Join(root,"private")
+ if os.Mkdir(source,0700)!=nil {t.Fatal("source")}
+ files:=[]string{};before:=map[string]os.FileInfo{};raws:=map[string][]byte{}
+ for i:=15;i>=0;i--{
+  name:=fmt.Sprintf("file-%02d.env",i);raw:=[]byte(fmt.Sprintf("KEY_%02d=synthetic-%02d\r\n",i,i))
+  if os.WriteFile(filepath.Join(source,name),raw,0600)!=nil{t.Fatal("original")}
+  info,e:=os.Stat(filepath.Join(source,name));if e!=nil{t.Fatal(e)}
+  files=append(files,name);before[name]=info;raws[name]=raw
+ }
+ key:=bytes.Repeat([]byte{119},32)
+ if e:=MigrateMany(context.Background(),source,files,dest,filepath.Join(source,".anv"),key);e!=nil{t.Fatal(e)}
+ r,e:=PrivateRoot(dest);if e!=nil{t.Fatal(e)};defer r.Close()
+ _,values,a,e:=loadGeneration(r,key,false);if e!=nil||a.Version!=2||len(a.Originals)!=16||len(values)!=16{t.Fatal("sixteen-file archive")}
+ defer a.clear()
+ for name,raw:=range raws{
+  b,e:=os.ReadFile(filepath.Join(source,name));info,se:=os.Stat(filepath.Join(source,name));prior:=before[name]
+  if e!=nil||se!=nil||!bytes.Equal(b,raw)||!os.SameFile(info,prior)||info.Mode()!=prior.Mode()||!info.ModTime().Equal(prior.ModTime()){t.Fatal("original changed")}
+ }
+ policy,e:=NewProjection(r,key);if e!=nil{t.Fatal(e)}
+ src,e:=os.OpenRoot(source);if e!=nil{t.Fatal(e)};defer src.Close()
+ if e:=policy.Validate(src,filepath.Join(root,"safe-snapshot"));e!=nil{t.Fatal(e)}
+ raw:=raws["file-15.env"]
+ if os.WriteFile(filepath.Join(source,"late-copy.env"),raw,0600)!=nil{t.Fatal("copy")}
+ f,e:=securefs.RelativeFile(src,"late-copy.env");if e!=nil{t.Fatal(e)}
+ refusal:=policy.Allow("late-copy.env",f,raw);f.Close()
+ if refusal==nil{t.Fatal("sixteenth raw-copy exclusion lost")}
+ if os.WriteFile(filepath.Join(source,"safe.txt"),[]byte("reviewed source\n"),0600)!=nil{t.Fatal("safe")}
+ f,e=securefs.RelativeFile(src,"safe.txt");if e!=nil{t.Fatal(e)}
+ allowed:=policy.Allow("safe.txt",f,[]byte("reviewed source\n"));f.Close();if allowed!=nil{t.Fatal("positive refused")}
+}
+
+func TestReviewerMigrationCanonicalVaultPreflight(t *testing.T) {
+ root:=t.TempDir();source,dest:=filepath.Join(root,"source"),filepath.Join(root,"private")
+ if os.Mkdir(source,0700)!=nil{t.Fatal("source")}
+ union:=map[string]string{};rawTotal:=0
+ for _,prefix:=range []string{"A","B"}{
+  var raw bytes.Buffer
+  for i:=0;i<4;i++{fmt.Fprintf(&raw,"%s%d='",prefix,i);raw.Write(bytes.Repeat([]byte{'\t'},65536));raw.WriteString("'\n")}
+  rawTotal+=raw.Len();m,e:=dotenv.Parse(bytes.NewReader(raw.Bytes()));if e!=nil{t.Fatal("invalid bound fixture")}
+  for k,v:=range m{union[k]=v}
+  if os.WriteFile(filepath.Join(source,prefix+".env"),raw.Bytes(),0600)!=nil{t.Fatal("input")}
+ }
+ canonical,e:=json.Marshal(migratedDocument{union,string(bytes.Repeat([]byte{'0'},64))})
+ if e!=nil||rawTotal>1<<20||len(canonical)<=1<<20{t.Fatal("bound fixture is vacuous")}
+ public:=filepath.Join(source,".anv")
+ if e:=MigrateMany(context.Background(),source,[]string{"A.env","B.env"},dest,public,bytes.Repeat([]byte{120},32));e==nil{t.Fatal("oversized canonical values accepted")}
+ for _,p:=range []string{dest,public}{if _,e:=os.Lstat(p);!os.IsNotExist(e){t.Fatal("bound refusal created output")}}
+}

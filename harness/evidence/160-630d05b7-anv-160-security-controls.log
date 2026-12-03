@@ -1,0 +1,12 @@
+=== RUN   TestSecurity160V1ExactCanonicalCompatibility
+--- PASS: TestSecurity160V1ExactCanonicalCompatibility (0.00s)
+=== RUN   TestSecurity160PartialDecodeClear
+--- PASS: TestSecurity160PartialDecodeClear (0.00s)
+=== RUN   TestSecurity160ExactRawAndArchiveBounds
+--- PASS: TestSecurity160ExactRawAndArchiveBounds (0.05s)
+=== RUN   TestSecurity160MergedCanonicalExpansionNoOutputs
+--- PASS: TestSecurity160MergedCanonicalExpansionNoOutputs (0.04s)
+=== RUN   TestSecurity160MaximumOriginalCountPositive
+--- PASS: TestSecurity160MaximumOriginalCountPositive (0.01s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/vault	0.101s

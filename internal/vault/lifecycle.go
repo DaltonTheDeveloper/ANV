@@ -35,7 +35,7 @@ func Backup(r *os.Root, key []byte, dest string) error {
 		return Err
 	}
 	if archive != nil {
-		defer clear(archive.Raw)
+		defer archive.clear()
 		if migrationDestination(archive, dest) != nil {
 			return Err
 		}
@@ -63,7 +63,7 @@ func Backup(r *os.Root, key []byte, dest string) error {
 	}
 	_, _, checked, e := loadGeneration(backup, key, true)
 	if checked != nil {
-		clear(checked.Raw)
+		checked.clear()
 	}
 	return e
 }
@@ -79,7 +79,7 @@ func Generation(r *os.Root, oldKey, newKey []byte, dest string, backup bool) (st
 		return "", Err
 	}
 	if archive != nil {
-		defer clear(archive.Raw)
+		defer archive.clear()
 		if migrationDestination(archive, dest) != nil {
 			return "", Err
 		}

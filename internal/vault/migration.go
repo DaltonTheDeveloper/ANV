@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"sort"
 
 	"github.com/DaltonTheDeveloper/ANV/internal/dotenv"
 	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
@@ -25,13 +26,14 @@ type migratedDocument struct {
 	ArchiveSHA256 string            `json:"archive_sha256"`
 }
 type originalArchive struct {
-	Version          int    `json:"version"`
-	SourceOS         string `json:"source_os"`
-	SourceRoot       string `json:"source_root"`
-	SourceIdentity   string `json:"source_identity"`
-	OriginalRelative string `json:"original_relative"`
-	OriginalIdentity string `json:"original_identity"`
-	Raw              []byte `json:"raw"`
+	Version          int                `json:"version"`
+	SourceOS         string             `json:"source_os"`
+	SourceRoot       string             `json:"source_root"`
+	SourceIdentity   string             `json:"source_identity"`
+	OriginalRelative string             `json:"original_relative"`
+	OriginalIdentity string             `json:"original_identity"`
+	Raw              []byte             `json:"raw"`
+	Originals        []archivedOriginal `json:"originals,omitempty"`
 }
 type migrationRecord struct {
 	VaultSHA256     string `json:"vault_sha256"`
@@ -105,14 +107,11 @@ func migrationObjects(r *os.Root, key, vaultBytes []byte) (*originalArchive, []b
 	defer clear(a)
 	var archive originalArchive
 	if canonicalDecode(a, &archive) != nil {
-		clear(archive.Raw)
+		archive.clear()
 		return nil, nil, Err
 	}
-	fail := func() (*originalArchive, []byte, error) { clear(archive.Raw); return nil, nil, Err }
-	if archive.Version != 1 || archive.SourceOS == "" || archive.SourceRoot == "" || archive.SourceIdentity == "" || archive.OriginalIdentity == "" || !securefs.RelativeName(archive.OriginalRelative) || len(archive.Raw) > 1<<20 {
-		return fail()
-	}
-	m, e := dotenv.Parse(bytes.NewReader(archive.Raw))
+	fail := func() (*originalArchive, []byte, error) { archive.clear(); return nil, nil, Err }
+	m, e := archive.values()
 	if e != nil {
 		return fail()
 	}
@@ -157,7 +156,7 @@ func loadGeneration(r *os.Root, key []byte, backup bool) ([]byte, map[string]str
 		return nil, nil, nil, Err
 	}
 	fail := func() ([]byte, map[string]string, *originalArchive, error) {
-		clear(archive.Raw)
+		archive.clear()
 		return nil, nil, nil, Err
 	}
 	recordName, format := "migration.complete", commitHeader
@@ -187,7 +186,7 @@ func loadGeneration(r *os.Root, key []byte, backup bool) ([]byte, map[string]str
 			return fail()
 		}
 	}
-	m, e := dotenv.Parse(bytes.NewReader(archive.Raw))
+	m, e := archive.values()
 	if e != nil {
 		return fail()
 	}
@@ -203,7 +202,7 @@ func completeMigration(r *os.Root, key []byte) error {
 	if e != nil {
 		return Err
 	}
-	defer clear(archive.Raw)
+	defer archive.clear()
 	pub, e := read(r, "owner.pub")
 	if e != nil || len(pub) != ed25519.PublicKeySize {
 		return Err
@@ -212,6 +211,9 @@ func completeMigration(r *os.Root, key []byte) error {
 }
 
 func writeMigrated(r *os.Root, key []byte, values map[string]string, archive *originalArchive) error {
+	if !archiveBounded(archive) {
+		return Err
+	}
 	if encryptedWrite(r, key, "original.bin", archiveHeader, archive) != nil {
 		return Err
 	}
@@ -234,7 +236,7 @@ func writeMigrated(r *os.Root, key []byte, values map[string]string, archive *or
 	if e != nil {
 		return Err
 	}
-	clear(a.Raw)
+	a.clear()
 	return nil
 }
 
@@ -245,9 +247,24 @@ func Migrate(ctx context.Context, source, relative, dest, public string, key []b
 	return migrate(ctx, source, relative, dest, public, key, nil)
 }
 func migrate(ctx context.Context, source, relative, dest, public string, key []byte, publish func(string, []byte) error) error {
-	if len(key) != 32 || source == "" || ctx.Err() != nil {
+	return migrateSet(ctx, source, []string{relative}, dest, public, key, publish)
+}
+
+// MigrateMany combines an explicit set without precedence, preserving every
+// byte-exact original and excluding every original from owner projections.
+func MigrateMany(ctx context.Context, source string, relatives []string, dest, public string, key []byte) error {
+	if len(relatives) < 2 {
 		return Err
 	}
+	return migrateSet(ctx, source, relatives, dest, public, key, nil)
+}
+
+func migrateSet(ctx context.Context, source string, relatives []string, dest, public string, key []byte, publish func(string, []byte) error) error {
+	if len(key) != 32 || source == "" || ctx.Err() != nil || len(relatives) == 0 || len(relatives) > maxOriginals {
+		return Err
+	}
+	relatives = append([]string(nil), relatives...)
+	sort.Strings(relatives)
 	source, e := securefs.CanonicalDirectory(source)
 	if e != nil {
 		return Err
@@ -291,25 +308,38 @@ func migrate(ctx context.Context, source, relative, dest, public string, key []b
 		// now name a replacement directory. Named identities are also rechecked.
 		publish = func(_ string, b []byte) error { return publishReferences(publicRoot, filepath.Base(public), b) }
 	}
-	f, e := securefs.RelativeFile(src, relative)
-	if e != nil {
+	a := &originalArchive{Version: 2, SourceOS: runtime.GOOS, SourceRoot: source, SourceIdentity: sourceID}
+	defer a.clear()
+	total := 0
+	for _, relative := range relatives {
+		if ctx.Err() != nil {
+			return Err
+		}
+		f, err := securefs.RelativeFile(src, relative)
+		if err != nil {
+			return Err
+		}
+		defer f.Close() // pin every original; sharing still permits owner changes
+		id, err := securefs.Identity(f)
+		if err != nil {
+			return Err
+		}
+		raw, err := io.ReadAll(io.LimitReader(f, int64(maxOriginalBytes-total)+1))
+		if err != nil || len(raw) > maxOriginalBytes-total {
+			clear(raw)
+			return Err
+		}
+		total += len(raw)
+		a.Originals = append(a.Originals, archivedOriginal{relative, id, raw})
+	}
+	if len(a.Originals) == 1 {
+		one := a.Originals[0]
+		a.Version, a.OriginalRelative, a.OriginalIdentity, a.Raw, a.Originals = 1, one.Relative, one.Identity, one.Raw, nil
+	}
+	values, e := a.values()
+	if e != nil || !archiveBounded(a) {
 		return Err
 	}
-	defer f.Close()
-	id, e := securefs.Identity(f)
-	if e != nil {
-		return Err
-	}
-	raw, e := io.ReadAll(io.LimitReader(f, (1<<20)+1))
-	if e != nil || len(raw) > 1<<20 {
-		return Err
-	}
-	defer clear(raw)
-	values, e := dotenv.Parse(bytes.NewReader(raw))
-	if e != nil {
-		return Err
-	}
-	a := &originalArchive{1, runtime.GOOS, source, sourceID, relative, id, raw}
 	// Refuse oversized canonical objects before creating a partial destination.
 	canonical, e := json.Marshal(migratedDocument{values, string(bytes.Repeat([]byte{'0'}, 64))})
 	if e != nil || len(canonical) > 1<<20 {
@@ -340,18 +370,21 @@ func migrate(ctx context.Context, source, relative, dest, public string, key []b
 				return false
 			}
 		}
-		current, e := securefs.RelativeFile(src, relative)
-		if e != nil {
-			return false
+		for _, original := range a.originals() {
+			current, e := securefs.RelativeFile(src, original.Relative)
+			if e != nil {
+				return false
+			}
+			currentID, idErr := securefs.Identity(current)
+			b, readErr := io.ReadAll(io.LimitReader(current, maxOriginalBytes+1))
+			closeErr := current.Close()
+			matches := idErr == nil && currentID == original.Identity && readErr == nil && closeErr == nil && bytes.Equal(b, original.Raw)
+			clear(b)
+			if !matches {
+				return false
+			}
 		}
-		defer current.Close()
-		currentID, e := securefs.Identity(current)
-		if e != nil || currentID != id {
-			return false
-		}
-		b, e := io.ReadAll(io.LimitReader(current, (1<<20)+1))
-		defer clear(b)
-		return e == nil && bytes.Equal(b, raw)
+		return true
 	}
 	if ctx.Err() != nil || !unchanged() || publish(public, []byte(publicNames(sorted(values)))) != nil {
 		return Err

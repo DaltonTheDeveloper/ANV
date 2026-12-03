@@ -14,10 +14,15 @@ import (
 // snapshot operation. It exposes neither keys, raw data nor secret fingerprints.
 // The returned object is never passed to an agent/backend.
 type Projection struct {
-	r                                                             *os.Root
-	sourceIdentity, originalRelative, originalIdentity, rawSHA256 string
-	privateIdentity, privatePath, sourceOS                        string
-	unlockSHA256, signingSHA256, seedSHA256                       string
+	r                                       *os.Root
+	sourceIdentity                          string
+	originals                               []originalExclusion
+	privateIdentity, privatePath, sourceOS  string
+	unlockSHA256, signingSHA256, seedSHA256 string
+}
+
+type originalExclusion struct {
+	relative, identity, rawSHA256 string
 }
 
 func NewProjection(r *os.Root, key []byte) (*Projection, error) {
@@ -25,7 +30,7 @@ func NewProjection(r *os.Root, key []byte) (*Projection, error) {
 	if e != nil || archive == nil {
 		return nil, Err
 	}
-	defer clear(archive.Raw)
+	defer archive.clear()
 	id, e := securefs.RootIdentity(r)
 	if e != nil {
 		return nil, Err
@@ -39,7 +44,11 @@ func NewProjection(r *os.Root, key []byte) (*Projection, error) {
 		return nil, Err
 	}
 	defer clear(signing)
-	return &Projection{r: r, sourceIdentity: archive.SourceIdentity, originalRelative: archive.OriginalRelative, originalIdentity: archive.OriginalIdentity, rawSHA256: hash(archive.Raw), privateIdentity: id, privatePath: private, sourceOS: archive.SourceOS, unlockSHA256: hash(key), signingSHA256: hash(signing), seedSHA256: hash(signing[:ed25519.SeedSize])}, nil
+	originals := make([]originalExclusion, 0, len(archive.originals()))
+	for _, original := range archive.originals() {
+		originals = append(originals, originalExclusion{original.Relative, original.Identity, hash(original.Raw)})
+	}
+	return &Projection{r: r, sourceIdentity: archive.SourceIdentity, originals: originals, privateIdentity: id, privatePath: private, sourceOS: archive.SourceOS, unlockSHA256: hash(key), signingSHA256: hash(signing), seedSHA256: hash(signing[:ed25519.SeedSize])}, nil
 }
 
 func (p *Projection) Validate(source *os.Root, dest string) error {
@@ -69,8 +78,13 @@ func (p *Projection) Validate(source *os.Root, dest string) error {
 func (p *Projection) Allow(name string, f *os.File, copied []byte) error {
 	id, e := securefs.Identity(f)
 	fingerprint := hash(copied)
-	if e != nil || id == p.originalIdentity || name == p.originalRelative || runtime.GOOS == "windows" && strings.EqualFold(name, p.originalRelative) || fingerprint == p.rawSHA256 || fingerprint == p.unlockSHA256 || fingerprint == p.signingSHA256 || fingerprint == p.seedSHA256 {
+	if e != nil || fingerprint == p.unlockSHA256 || fingerprint == p.signingSHA256 || fingerprint == p.seedSHA256 {
 		return Err
+	}
+	for _, original := range p.originals {
+		if id == original.identity || name == original.relative || runtime.GOOS == "windows" && strings.EqualFold(name, original.relative) || fingerprint == original.rawSHA256 {
+			return Err
+		}
 	}
 	return nil
 }
