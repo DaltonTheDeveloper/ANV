@@ -27,6 +27,7 @@ jobs:
       - run: python3 -m unittest discover -s harness -p test_podman_work_finite_cancel.py
       - run: python3 -m unittest discover -s harness -p test_finite_authority.py
       - run: python3 -m unittest discover -s harness -p test_podman_cleanup_receipt.py
+      - run: python3 -m unittest discover -s harness -p test_podman_capability_receipt.py
       - run: python3 -m unittest discover -s harness -p test_podman_rejected_receipt.py
       - run: python3 -m unittest discover -s harness -p test_podman_pty_rejected_receipt.py
       - run: python3 harness/evidence/096-validator-regressions.py

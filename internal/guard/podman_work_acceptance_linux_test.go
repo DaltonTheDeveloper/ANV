@@ -130,10 +130,14 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 		return result
 	}
 	rows := []map[string]any{}
+	var capabilityProof map[string]any
 	recoveryCases := []map[string]any{}
 	recovery := false
 	defer func() {
 		observation := map[string]any{"classification": "ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY", "shard": shard, "expected_case_count": expectedCases, "uid": os.Geteuid(), "image": image, "cases": rows, "unspent_seal_cleanup_only_recovery": recovery, "qualification_pass": !cancelShard && !t.Failed() && len(rows) == expectedCases && recovery == needRecovery, "public_work_admitted": false, "pty_qualified": false, "active_cancellation_cleanup_qualified": false, "full_product_completion": false}
+		if shard == "legacy" {
+			observation["source_free_owner_capability"] = capabilityProof
+		}
 		if needRecovery {
 			observation["cleanup_only_recovery_cases"] = recoveryCases
 			observation["cleanup_only_owner_cli_sha256"] = cliDigest
@@ -186,6 +190,10 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 			fmt.Println("ANV_PODMAN_WORK_NORMAL_OBSERVATION=" + string(raw))
 		}
 	}()
+	if shard == "legacy" {
+		capabilityProof = map[string]any{"owner_cli_sha256": cliDigest, "image": image, "success": false}
+		checkPodmanOwnerCapability(t, ctx, cli, profile, image, resources, capabilityProof)
+	}
 	for _, projected := range projectedCases {
 		for _, mode := range modes {
 			authorityRefusal := mode == "plan-change" || mode == "signer-change"

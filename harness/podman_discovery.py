@@ -26,6 +26,7 @@ from publication_matrix import case_names as publication_cases, checkpoint as pu
 from podman_work_finite_cancel import validate_report as validate_finite_cancel_report
 from finite_authority import validate_finite_authority_row
 from podman_cleanup_receipt import validate_recovery_cases
+from podman_capability_receipt import validate_capability
 from podman_rejected_receipt import CLASSIFICATION as REJECTED_CLASSIFICATION, validate_rejected_row
 from podman_pty_rejected_receipt import CLASSIFICATION as PTY_REJECTED_CLASSIFICATION, validate_pty_rejected_row
 from podman_work_pty import complete_lines as terminal_complete_lines
@@ -903,6 +904,8 @@ os.close(procfd);os.close(pidfd)
             report['integrated_finite_work'] = work
             assert work_test.returncode==0 and work['qualification_pass'] is True and work['unspent_seal_cleanup_only_recovery'] is (args.work_shard=='recovery') and type(work['uid']) is int and work['uid']==0 and work['image']=='sha256:'+work_image
             assert work['shard']==args.work_shard and type(work['expected_case_count']) is int and work['expected_case_count']==(0 if args.work_shard=='recovery' else pty_count if is_pty or is_finite_authority else 3 if is_finite_rejected else 4)
+            if args.work_shard=='legacy':
+                validate_capability(work['source_free_owner_capability'],'sha256:'+work_image,hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest())
             if args.work_shard=='recovery':
                 validate_recovery_cases(work,'sha256:'+work_image,hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest())
             assert work['classification']==(expected_work_classification if is_pty else REJECTED_CLASSIFICATION if is_finite_rejected else 'ACTUAL_NATIVE_PODMAN_FINITE_OWNER_AUTHORITY_REFUSAL_COMPONENT_ONLY' if is_finite_authority else 'ACTUAL_NATIVE_PODMAN_FINITE_OWNER_NORMAL_COMPONENT_ONLY' if is_finite_owner else 'ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY')

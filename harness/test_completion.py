@@ -1,4 +1,5 @@
 """Gate-integrity regressions; these unit fixtures are not native OS evidence."""
+import ast
 import copy
 import json
 import pathlib
@@ -12,6 +13,22 @@ import completion
 
 
 class CompletionIntegrity(unittest.TestCase):
+    def test_imported_verifiers_and_controls_are_fingerprinted(self):
+        pending=['podman_discovery','native_core','test_podman_capability_receipt','test_publication_matrix','test_completion']
+        visited=set()
+        while pending:
+            name=pending.pop()
+            if name in visited:
+                continue
+            visited.add(name)
+            path=completion.ROOT/'harness'/(name+'.py')
+            relative=path.relative_to(completion.ROOT).as_posix()
+            self.assertTrue(any(relative==item or relative.startswith(item+'/') for item in completion.SOURCE_PATHS),relative+' is outside the evidence source fingerprint')
+            for node in ast.walk(ast.parse(path.read_text())):
+                modules=([item.name.split('.')[0] for item in node.names] if isinstance(node,ast.Import)
+                         else [node.module.split('.')[0]] if isinstance(node,ast.ImportFrom) and node.module else [])
+                pending.extend(module for module in modules if (completion.ROOT/'harness'/(module+'.py')).is_file())
+
     def setUp(self):
         self.contract = json.loads((completion.ROOT / 'harness/COMPLETION_CONTRACT.json').read_text())
         self.release = json.loads((completion.ROOT / 'RELEASE_GATE.json').read_text())

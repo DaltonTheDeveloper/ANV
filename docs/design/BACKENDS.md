@@ -1,5 +1,11 @@
 # Common backend admission and current discovery
 
+The common `backend-check-changes` command now has an experimental explicit
+Podman profile/runtime-state route using only fixed generated public text and
+the existing finite owner path. It grants no new backend, cleanup or recovery
+authority. Actual new native acceptance is pending; Docker behavior is unchanged.
+Read [backend check usage and limits](../BACKEND_CHECKS.md).
+
 The mandatory product requires equivalent actual Docker and Podman enforcement
 on Linux, macOS, Windows and WSL2, on both required architectures. Existing
 production execution remains Linux Docker only. No Podman/VM/online support is

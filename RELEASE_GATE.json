@@ -377,9 +377,9 @@
   "source153_final_jobs": "harness/evidence/154-153-final-jobs.json",
   "source153_failure_evidence": "harness/evidence/154-153-native-results.json",
   "current_ci_required_job_count": 71,
-  "current_progress_checkpoint": "harness/evidence/167-pidfd-signal-interruptions.md",
-  "current_ci_snapshot": "harness/evidence/167-166-jobs.json",
-  "current_ci_snapshot_scope": "Sourcee00ef22 original71jobs at18:42:48UTC:65success4failure2running, NOT FINAL. Sixnative+assemblystatusesPASS; sixoriginalAPI-pinnedreport/checksumZIPs verify compiledpreflight4forms/3Gogroups/proofflags; candidatebytes/fullsource/fullassemblynotreread. Threecomponentfailuresunknown+mandatoryfullgate; new167pidfdfixnativebackendacceptancepending.",
+  "current_progress_checkpoint": "harness/evidence/168-source-free-podman-capability.md",
+  "current_ci_snapshot": "harness/evidence/168-167-final-jobs.json",
+  "current_ci_snapshot_scope": "Final source49f2953:69success2failure/all71originaljobs. Sixnative/core/assembly,Dockerreviewed/PTY,allPodmanWork/PTY statusesPASS. TwoLinuxoriginalAPI/source/report/checksumreceipts verifyPIDFDnewgroups/ownedchild; no binaries/fullsource/assembly reread. ARMpublication-phase service-readiness failure beforefaultmatrix, causeunknown, plusmandatoryfullproductgate. New168capabilityacceptancepending; no historicalcausal/fullbackend/fullproductpass.",
   "podman_owner_finite_cli_verified_source": "0ee7357b087b78bb16ab18887b2b929f634368c0",
   "podman_owner_finite_cli_verified_evidence": "harness/evidence/156-154-finite-results.json",
   "podman_owner_finite_cancel_verified_source": "0ee7357b087b78bb16ab18887b2b929f634368c0",
@@ -518,5 +518,15 @@
   "pidfd_interruption_reviews": [
     "harness/evidence/167-backend-review.md",
     "harness/evidence/167-security-review.md"
-  ]
+  ],
+  "source_free_podman_capability_implemented": true,
+  "source_free_podman_capability_native_acceptance": false,
+  "source_free_podman_capability_scope": "Explicitprofile/state through existingfiniteownerwork; fixedpublictext/candidates/sleep0, exactresult/nooutput/ctx, unchangedtypederrors, fixedCLIstatus. No project/key/input/auth/guestargv, automaticprovision/retry/restart/recovery/cleanup orVM/WSL2grant. Twoexistinglegacyjobs requirefreshpreprojectstate/negative/actualCLI/fullnativeboundjournal/resources. Newactualacceptancepending.",
+  "source_free_podman_capability_reviews": [
+    "harness/evidence/168-backend-review.md",
+    "harness/evidence/168-security-review.md"
+  ],
+  "pidfd_interruption_verified_source": "49f29530bea4a3575e7bcb5419b982975cf37839",
+  "pidfd_interruption_verified_evidence": "harness/evidence/168-167-native-receipts.json",
+  "pidfd_interruption_verified_scope": "TwoactualnativeLinuxoriginalAPI-pinnedreport/checksumreceipts verifynewboundedpollgroups/ownedlive\u2192terminalchildcontrols. Backendnormaljobstatusespass atsame exactsource; remainingpublicationfaultsetupfail preventswholebackendclaim. No historicalcause/zero-refusal/independentnativeexecution/fullproduct/current168qualification."
 }

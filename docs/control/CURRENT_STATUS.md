@@ -2,44 +2,45 @@
 
 Updated 2026-12-03. Existing `feat/anv-v0.1-verification`, draft PR #2.
 
-## Current 167: bounded pidfd interruption handling
+## Current 168: check the selected Podman workspace before project intake
 
-Fixed a reproduced availability defect in the shared Linux pidfd liveness probe.
-A signal-interrupted zero-timeout poll may be re-observed on the same owned fd,
-up to eight calls. Only literal EINTR with no event data can continue. Events,
-other errors, inconsistent results, invalid descriptors and exhaustion refuse.
-Every sample uses a fresh frame. Higher ownership/proc/namespace/Signal0/provider
-checks and operation/cleanup authority are unchanged. Actual new native backend
-acceptance remains pending. [Implementation and evidence](../../harness/evidence/167-pidfd-signal-interruptions.md).
+Added the experimental Podman route for `backend-check-changes IMAGE`: explicit
+protected profile plus initialized private runtime state, with the existing
+native owner-platform gate. The check submits only fixed generated public text,
+one absent candidate and `/bin/sleep 0` through the existing finite Work path.
+It validates exact returned text, empty output, exit0 and current context. The CLI
+prints one fixed status; typed refusals and retention limits remain. Docker
+behavior is unchanged. [Usage](../../docs/BACKEND_CHECKS.md).
 
-Owned-self-only signal stress reproduced 8,789 interrupted polls in 300,000 old
-probes. A separate exact-helper run recorded 299,997 live results, 3 refusals and
-11,593 interruptions. These artificial runs demonstrate a mechanism, not a
-controlled benchmark, zero-refusal guarantee or cause of a historical daemon
-failure. Deterministic bounds/event/error/fresh-frame tests and an actual owned
-live/terminated-child pidfd control pass. Full race/vet and 67 Python tests pass;
-after a review-found oracle correction, focused race passes in 2.061s. The test
-now pins eight independently of the implementation constant. Both final independent
-reviews find no unresolved blocker; original finding/control hashes are retained.
+Native acceptance is wired into the two existing legacy AMD64/ARM64 Work jobs,
+before project/key/vault creation: fresh private state, uninitialized-state
+negative, actual CLI initialization and success, complete service-bound journal,
+exact resource sets and checked observer closure. Failed state is retained.
+Actual new capability acceptance remains PENDING; no added backend/VM/WSL2,
+PTY/cancellation recovery, auth, cleanup or retry grant follows.
 
-Source e00ef22's six original native report/checksum ZIPs verify all four compiled
-preflight forms, wrong-digest/changed-plan/refreshed positives, three new Go groups
-and exact proof flags on Windows/macOS/Linux AMD64+ARM64. All six native jobs and
-assembly pass. Candidate binaries, full source and assembly archives were not
-reread or independently executed in this inspection. [Original receipts](../../harness/evidence/167-166-native-receipts.json).
+Local full race/vet and 72 Python tests pass. Independent review found and fixed
+status-write cancellation, missing native/execution receipt associations and a
+nested float/int binding comparison. The new verifier and controls are registered
+in ordinary CI and source freshness; an AST dependency check also closes the
+older publication-matrix fingerprint omission. Both final reviews find no unresolved defect. Their original
+finding/control evidence is recorded with [phase evidence](../../harness/evidence/168-source-free-podman-capability.md).
 
-The parent CI snapshot is not final: 65 success / 4 failure / 2 running at
-18:42:48 UTC across 71 jobs. Three original failed component archives are kept:
-Docker signed-full daemon process probe; Podman ARM source-free forward terminal
-publication gate; Podman AMD false-owner-detach initial-control assertion. Causes
-remain unknown; intended work and cleanup/absence cannot be inferred. The fourth
-failure is the required incomplete full-product gate. [Failure evidence](../../harness/evidence/167-166-failures.json).
+Parent source49f2953 CI is FINAL: 69 success / 2 failure across all71 jobs. Six
+native/core and assembly, both Docker reviewed/PTY jobs, and all Podman Work/PTY
+jobs pass. Two original Linux native report/checksum ZIPs verify the new bounded
+pidfd groups and actual owned-child controls. No candidate/full-source/assembly
+archives were reread or independently executed. The remaining component failure
+is ARM publication-phase service readiness, before its intended fault matrix;
+its cause is unknown. Original failure and exact source are retained. The other
+failure is the mandatory incomplete full-product gate. Passing jobs do not prove
+historical causes or a whole-cohort/full-backend repair.
 
-Goal ACTIVE; full cross-platform release BLOCKED, all 80 aggregate gates pending.
-Next: actual source-matched probe/backend observations and remaining common
-Docker/Podman native/VM/WSL2 admission/recovery, full cancellation, explicit online
-policies and limited real agents, trusted-app/migration faults, attack matrix,
-six final packages/reproduction and final review. Runner/account choices stay
-deferred. Same branch/draft PR #2; no merge or publication. No full-product ETA.
+Goal ACTIVE; full cross-platform release BLOCKED/all80 aggregate gates pending.
+Next: actual new capability results; common Docker/Podman native/VM/WSL2 admission
+and recovery, full cancellation, explicit online policies and limited real agents,
+portable trusted-app/migration faults, complete attack matrix, six final packages/
+reproduction and final review. Runner/account choices remain deferred. Same
+branch/draft PR #2; no merge/publication. No defensible full-product ETA.
 
 For another ChatGPT/Codex: read the linked evidence, [handoff](../../HANDOFF.md), [release gate](../../RELEASE_GATE.json) and [mandatory contract](../../harness/COMPLETION_CONTRACT.json). Keep implementation, exact-source component results and full-product requirements distinct.

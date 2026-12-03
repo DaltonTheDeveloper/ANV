@@ -6,6 +6,11 @@ MIT-licensed, local-first experimental credential isolation for coding agents.
 Current work, tests, failures and review priorities are in
 [CURRENT_STATUS.md](docs/control/CURRENT_STATUS.md) and the existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 
+Use the [synthetic backend check](docs/BACKEND_CHECKS.md) to test the selected
+reviewed workspace before supplying project inputs. The experimental Podman
+check requires its explicit protected profile and private runtime state; new
+native acceptance and broader backend/platform qualification remain separate.
+
 ANV parses common literal dotenv into an encrypted owner-private vault.
 The public `.anv` contains inert `NAME=anv://NAME` references. List and doctor
 show names/status only. `anv work` runs an offline coding program against selected

@@ -50,8 +50,11 @@ func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error 
 		args = args[2:]
 	}
 	if profile != "" {
-		if state == "" || len(args) == 0 || (!isWorkChanges(args[0]) && args[0] != "work-recover") || guard.CheckPodmanOwnerPlatform() != nil {
+		if state == "" || len(args) == 0 || (!isWorkChanges(args[0]) && args[0] != "work-recover" && args[0] != "backend-check-changes") || guard.CheckPodmanOwnerPlatform() != nil {
 			return guard.Err
+		}
+		if args[0] == "backend-check-changes" {
+			return runPodmanCapabilityCheck(ctx, args, state, profile, out, guard.CheckPodmanChanges)
 		}
 		if args[0] == "work-recover" {
 			return runPodmanCleanupRecovery(ctx, args, state, profile, out, guard.RecoverPodmanCleanupWithState)
@@ -152,7 +155,7 @@ Commands:
   project-export-changes OWNER_PUBLIC SNAPSHOT EDITED DIGEST PLAN PLAN_DIGEST NEW_PATCH
   guard IMAGE_SHA256 /absolute/program [args...]
   backend-check IMAGE_SHA256                  (synthetic Linux Docker check)
-  backend-check-changes IMAGE_SHA256          (synthetic native-root reviewed-workspace check)
+  backend-check-changes IMAGE_SHA256          (synthetic native-root check; Podman requires profile/runtime state)
   work SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...] (legacy)
   work-pty SNAPSHOT DIGEST IMAGE_SHA256 NEW_PATCH /program [args...] (legacy PTY session)
   work-changes SNAPSHOT DIGEST IMAGE_SHA256 PLAN PLAN_DIGEST NEW_PATCH /program [args...]

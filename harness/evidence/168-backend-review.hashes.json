@@ -1,0 +1,86 @@
+{
+  "baseline_commit": "49f29530bea4a3575e7bcb5419b982975cf37839",
+  "snapshot": "/workspace/scratch/anv-168-backend-final-3uggairk",
+  "scope": "Fourteen-code/three-document bounded read-only final; synthetic controls only, no provider/root/network/CI or native capability acceptance",
+  "sources": {
+    "cmd/anv/main.go": "8f3fe7d478cee61f80f2ae72c2d0efc8d52459f8f6dbc11ea34ce52093eef6d5",
+    "cmd/anv/podman_capability.go": "3ebb635661cb8d2be6821ef3694ac6fb1835f09c3480646ff4b312e18a849497",
+    "cmd/anv/podman_capability_test.go": "3939d68d5b9a9092c772fa981ad802cc47d0cba532c418082da74c796c18aa11",
+    "internal/guard/podman_capability.go": "84d6c02e12d72d42816439d03d8a6e664b374652bab0d44f9f24377a4a955099",
+    "internal/guard/podman_capability_test.go": "e3d02a1849e53c2a15d2a4dcb824218009cc85a2825c2874473d6ba12b6ce2bf",
+    "internal/guard/podman_capability_acceptance_linux_test.go": "2e655e311a5ba3f2de882cab1967565f644a3216f5ae08f789f6ad745501fe13",
+    "internal/guard/podman_work_acceptance_linux_test.go": "87661d9a882cff9eea876e3d023c189f403794a91dd2dc229e2913f0a46fdc15",
+    "harness/native_core.py": "d6ff00561d6dc6f57c0316be35e10b41f33e31af855b30756efe5435e699747e",
+    "harness/podman_discovery.py": "3cbde297776cbaa31b186cb7aa2683a92e48d3a0acf09ae66cce72234eb7e8a0",
+    "harness/podman_capability_receipt.py": "e79402a365ebc78bf110eab230071fc2104c61a033f8c5441dc5da1555d6ee26",
+    "harness/test_podman_capability_receipt.py": "ae78abbeecd6b0f91092ba8f96d119425c4f55d83459f0aa6a987bde1f83fee2",
+    "harness/completion.py": "b9aabd1dc81aaf83604184020636c363d09f1ee710fd8b681b0c624f27599bb1",
+    "harness/test_completion.py": "cd68ca89c53cbd04ac0c46582d1a23e69b67f47e7368311ea1cc8d642b5f316c",
+    ".github/workflows/verify.yml": "656448ca99f90410024d9ada4bdd7181158c095b52e1e2cc931320f4fb3c1266"
+  },
+  "documents": {
+    "docs/BACKEND_CHECKS.md": "bb555ed2dac076d66a372ede41d181bac4c26f62f04180f17ceb1ebdf397d82e",
+    "README.md": "774bbbfc88623269446b217e3821dc217d0afe13fc65c552497f3d5b16267a47",
+    "docs/design/BACKENDS.md": "c9f104e190255232f5691a6e93e7f542bcbd1651e1ec1684bc6dc6fbf85b299e"
+  },
+  "initial_sources": {
+    "cmd/anv/main.go": "8f3fe7d478cee61f80f2ae72c2d0efc8d52459f8f6dbc11ea34ce52093eef6d5",
+    "cmd/anv/podman_capability.go": "3ebb635661cb8d2be6821ef3694ac6fb1835f09c3480646ff4b312e18a849497",
+    "cmd/anv/podman_capability_test.go": "3939d68d5b9a9092c772fa981ad802cc47d0cba532c418082da74c796c18aa11",
+    "internal/guard/podman_capability.go": "84d6c02e12d72d42816439d03d8a6e664b374652bab0d44f9f24377a4a955099",
+    "internal/guard/podman_capability_test.go": "e3d02a1849e53c2a15d2a4dcb824218009cc85a2825c2874473d6ba12b6ce2bf",
+    "internal/guard/podman_capability_acceptance_linux_test.go": "25ef637ee6432c35c3c62baf7ee77c1669f8e8f0352bf78ff597ca946b3823e9",
+    "internal/guard/podman_work_acceptance_linux_test.go": "87661d9a882cff9eea876e3d023c189f403794a91dd2dc229e2913f0a46fdc15",
+    "harness/native_core.py": "d6ff00561d6dc6f57c0316be35e10b41f33e31af855b30756efe5435e699747e",
+    "harness/podman_discovery.py": "3cbde297776cbaa31b186cb7aa2683a92e48d3a0acf09ae66cce72234eb7e8a0",
+    "harness/podman_capability_receipt.py": "fbcde5dd3b1d7fd090897edf799401f765c7d1a0f88fb414920606002d249b48",
+    "harness/test_podman_capability_receipt.py": "47e2c82c927acc0a1cf9b1b2425b50b37122c4635500c5b25995992ac6feece1",
+    "harness/completion.py": "b9aabd1dc81aaf83604184020636c363d09f1ee710fd8b681b0c624f27599bb1",
+    "harness/test_completion.py": "cd68ca89c53cbd04ac0c46582d1a23e69b67f47e7368311ea1cc8d642b5f316c",
+    ".github/workflows/verify.yml": "656448ca99f90410024d9ada4bdd7181158c095b52e1e2cc931320f4fb3c1266"
+  },
+  "intermediate_variants": {
+    "before-nested-binding-fix/harness/podman_capability_receipt.py": "fbcde5dd3b1d7fd090897edf799401f765c7d1a0f88fb414920606002d249b48",
+    "before-nested-binding-fix/harness/test_podman_capability_receipt.py": "47e2c82c927acc0a1cf9b1b2425b50b37122c4635500c5b25995992ac6feece1",
+    "before-nested-binding-fix/harness/__pycache__/test_podman_capability_receipt.cpython-313.pyc": "9643c928e4b685ccac3608b619709406096f6add7b18278ec2a9150c78b41ec3",
+    "before-nested-binding-fix/harness/__pycache__/podman_capability_receipt.cpython-313.pyc": "826e5a9a9794ef5ba030bf11618e6fd84b2d6590abc36db5f78f613b34868801",
+    "before-capture-oracle-fix/internal/guard/podman_capability_acceptance_linux_test.go": "25ef637ee6432c35c3c62baf7ee77c1669f8e8f0352bf78ff597ca946b3823e9"
+  },
+  "unchanged_references": {
+    "internal/guard/podman_owner.go": "b82e1c82dbbde2ff64ca658466c3b3b4447035c738b1750e5277c957ff891766",
+    "internal/guard/podman_owner_linux.go": "6e747e854cad3be2266d85941810b9d1bcc2e972e1d18067bfb4c41464de8f6b",
+    "internal/guard/podman_owner_other.go": "816e764babd38c505d00df69bcbab06d798c869ba97ef55794136319f859fbb9",
+    "internal/guard/podman_provider.go": "e9718eba62496e5c9f79fa63cf69e6243ddad9030101d77ef894bca44bdcb991",
+    "internal/guard/podman_operations.go": "aac1033aaf8db738ea0c9b9e6fcb674f74e90d13e467f7f85b7659edf24557de",
+    "internal/guard/podman_exec.go": "adbbb973e383d7ccd762dfdec14d7a6d1e3291c4ba4f009a989bb4f9d90c8424",
+    "internal/guard/podman_exec_tty_linux.go": "5a1a9ee48131c87ba732c61b273bc65c375c9a8f5313d2e530afa3b7385acfcd",
+    "internal/guard/podman_work_linux.go": "3f98e6e912f5718bdc0fdaaffe0ebd6e27bf08181cb1158a6688dc298d4a1e67",
+    "internal/guard/podman_work_cleanup_linux.go": "1925119e3cdc490fe01950e5b12f5c0d1ff3c3775225342c1390f1d6d859ef22",
+    "internal/guard/work_changes.go": "d90dc3ac796f32efc23df7d08dcaf5ff230c89e1ceb10ab7ec9bc3bcbde489ca",
+    "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f",
+    "internal/guard/kernel_linux.go": "09faa35475b36d4a8c3c3b933ae835f3c0aa5c57bfe595f42958997ca7386672"
+  },
+  "evidence": {
+    "168-go-controls.log": "f74b69c8a41873ed65075fb21534113378e89aacae1ccaac1428bb6b5e9cccf7",
+    "168-nested-binding-controls.py": "95bb923f6392cd4c9d9d8720379051be03c94dac92d833ccf88a4a7eaecb67aa",
+    "168-final-capture-positive.log": "3a98fd22dd489dde760c6f7465bbaa87d5901d6441f62ad28ab3c12b107206a3",
+    "scope.json": "40082066dea7bc5a9b3d1fec210327158b7e1b8d5c70d08a68c8b0d7b6086bb0",
+    "old-capture-test-promoted-readfrom.log": "3e160d6f5bce8ca4cf74b9e71122f3ee80ea0edbd02794281ad46aca058590f0",
+    "missing-import-fingerprint.log": "88ed6913520b7e67e94d9a037895ebae8ade368d5419625105641d7ab0e98bb3",
+    "168-source-parity.log": "e68e0a7f851b1724e976d97faa6abe35fa83fafc6249f2ce66752656ce9ea05b",
+    "168-nested-before.log": "c2695926830bd3c258c3bc283b5ed547d0ec1ca07cc970de9831a9c44c32b909",
+    "168-source-parity.py": "914d29ac9bdd30c9ffe3c5a33bd0f8dd1c3f9fbcc5bc722bf587bfb6888d5097",
+    "168-receipt-controls.log": "a4ec61b37bb63ca817cb52ed5deb58a8f1e1d6cfd60cbbbd13872f82cf067392",
+    "RELEASE_GATE.json": "cc73d680176df864f1fdca0a02fd605e08fd3b1ed86ad8b60c1c2947a16e5b74",
+    "final-capture-test-promoted-readfrom.log": "3b8db86cbbc03d1e2bc50b747a920f8a246f19a3346e3108d4e7b8e91a52d508",
+    "168-oracle-mutation-controls.py": "42e3cc8511717ac12804fab082105a6767ae5c2a59cabb261f920110fa346eb0",
+    "168-initial-nested-float.log": "ed8d8238cfe0392d7f27d2a3ba405cbe6376622e6408adca50be51e534b7d7b0",
+    "168-oracle-mutation-controls.log": "ca0f79b21a03deed58b6c694b2410e7969ee734f1785065a1abe4591712a5599",
+    "168-nested-final.log": "9605f65e7c9f7b427c43d379fa44371053295453d5cf52f26a7a9d83a238ff5b",
+    "168-import-closure-control.log": "b4f5e076fb4b166b87d34e4921eb6fbdc45087ff6439bea980a9122a2b537b1e"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-168-backend-final.md",
+    "sha256": "01ad6563bceddbce6d0644eb36b7177be041c3f5c5aabd952d401e9c04cf8e47"
+  }
+}

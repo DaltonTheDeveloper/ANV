@@ -78,6 +78,9 @@ def main():
                  'TestOwnerWorkPlanPreflightClosedCommandAndOutput']:
         assert '--- PASS: '+test+' (' in native_tests, 'owner work-plan control did not execute: '+test
     print('Native public owner work-plan canonical/dispatch/current-authority controls executed=true')
+    for test in ['TestPodmanCapabilityFixedPublicInputsAndResult', 'TestPodmanCapabilityPreflightRejectsBeforeWork',
+                 'TestPodmanCapabilityCommandExactDispatchAndOutcome', 'TestPodmanCapabilityClosedOwnerGrammar']:
+        assert '--- PASS: '+test+' (' in native_tests, 'source-free capability control did not execute: '+test
     for test in ['TestJournalPrivateCanonicalLifecycle', 'TestJournalRequiresDistinctExplicitInitialization',
                  'TestJournalRefusesCorruptOrNoncanonicalRecords', 'TestJournalNativeProcessDeathReleasesLease',
                  'TestRuntimeStateCLIInitializationAndScope']:
@@ -94,7 +97,7 @@ def main():
                  'TestReviewedWorkspaceCLIFlowAndRevalidation', 'TestReviewedWorkspaceCLIRejectsUnlockInput']:
         assert '--- PASS: '+test+' (' in native_tests, 'new reviewed-workspace core control did not execute: '+test
     if system == 'linux':
-        for test in ['TestPIDFDPollInterruptedMeasurementBounds', 'TestPIDFDLiveAndTerminatedOwnedProcess']:
+        for test in ['TestPIDFDPollInterruptedMeasurementBounds', 'TestPIDFDLiveAndTerminatedOwnedProcess', 'TestPodmanCapabilityCaptureBounds']:
             assert '--- PASS: '+test+' (' in native_tests, 'owned pidfd poll control did not execute: '+test
         for test in ['TestReviewedWorkspaceNativeCandidateRead', 'TestReviewedWorkspaceNativeNoInheritance',
                      'TestReviewedWorkspaceNativePIDAndClose', 'TestReviewedWorkspaceClosedStandardInput']:
