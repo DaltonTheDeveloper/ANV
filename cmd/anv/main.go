@@ -47,8 +47,11 @@ func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error 
 		args = args[2:]
 	}
 	if profile != "" {
-		if state == "" || len(args) == 0 || !isWorkChanges(args[0]) || guard.CheckPodmanOwnerPlatform() != nil {
+		if state == "" || len(args) == 0 || (!isWorkChanges(args[0]) && args[0] != "work-recover") || guard.CheckPodmanOwnerPlatform() != nil {
 			return guard.Err
+		}
+		if args[0] == "work-recover" {
+			return runPodmanCleanupRecovery(ctx, args, state, profile, out, guard.RecoverPodmanCleanupWithState)
 		}
 		return runWorkChangesUsing(ctx, args, in, out, state, invokePodmanChangesWork(profile))
 	}
@@ -156,6 +159,8 @@ Commands:
                                              (experimental native rootful Linux; retained cancellation, no automatic recovery)
   --runtime-state STATE --podman-profile PROFILE work-changes ...
                                              (experimental finite owner; empty guest stdin, captured output after cleanup)
+  --runtime-state STATE --podman-profile PROFILE work-recover IMAGE_SHA256 TRANSACTION
+                                             (cleanup only; complete unspent normal-work seal required; no result recovered)
   owner-init PRIVATE_DIRECTORY
   plan IMAGE_SHA256 MANIFEST_DIGEST KEY_CSV NEW_PLAN /program [args...]
   approve PRIVATE_DIRECTORY PLAN REVIEW_DIGEST NEW_SIGNATURE
@@ -168,6 +173,7 @@ Work commands may use --runtime-state PRIVATE_RUNTIME_STATE before the command f
 Docker PTY requires foreground stdin/stdout and leaves guest status unverified.
 Explicit experimental Podman owner PTY verifies status; Ctrl-P/Ctrl-Q refuses without a patch and may retain resources, as can cancellation; no automatic recovery.
 Explicit Podman finite work-changes/project-work-changes never read owner stdin; use program arguments for the task. Nonzero finite guest status saves a valid review patch and exits ANV with status 1.
+Explicit Podman work-recover never reads owner stdin; active/cancelled/unknown work, spent seals and begun deletions remain ineligible. Keep the selected profile and state on refusal.
 Finite captured guest output is untrusted and may be displayed before final signer/snapshot/plan revalidation. Output failure withholds the patch; already displayed bytes cannot be recalled.
 Change plans use '-' for empty lists and require review of text-100644 mode conventions.
 Export-changes reads a separate quiescent owner-controlled copy; it does not run an agent or apply patches.

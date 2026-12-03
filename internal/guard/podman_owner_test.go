@@ -35,6 +35,20 @@ func TestPodmanFiniteOwnerPrecancelHasNoResult(t *testing.T) {
 	}
 }
 
+func TestPodmanCleanupOwnerPreflight(t *testing.T) {
+	image, tx := "sha256:"+strings.Repeat("a", 64), strings.Repeat("b", 32)
+	for _, fields := range [][4]string{{"", "state", image, tx}, {"profile", "", image, tx}, {"profile", "state", "tag", tx}, {"profile", "state", image, "not-a-transaction"}} {
+		if e := RecoverPodmanCleanupWithState(context.Background(), fields[0], fields[1], fields[2], fields[3]); !errors.Is(e, Err) {
+			t.Fatal("invalid cleanup selection accepted", e)
+		}
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if e := RecoverPodmanCleanupWithState(ctx, "must-not-open", "must-not-open", image, tx); !errors.Is(e, Err) {
+		t.Fatal("cancelled cleanup accepted", e)
+	}
+}
+
 type unreadableOwnerInput struct{}
 
 func (unreadableOwnerInput) Read([]byte) (int, error) { panic("invalid owner read input") }

@@ -18,6 +18,10 @@ func checkPodmanOwnerPlatform() error {
 	return nil
 }
 
+func recoverPodmanOwnerCleanup(ctx context.Context, profile, state, image, transaction string) error {
+	return recoverPodmanWorkCleanup(ctx, profile, state, image, transaction)
+}
+
 func workPodmanOwnerPTY(ctx context.Context, profile, state, image string, files map[string][]byte, candidates, argv []string, in io.Reader, out io.Writer) (WorkPTYResult, error) {
 	r, e := workPodmanTTY(ctx, profile, state, image, files, candidates, argv, in, out)
 	if e != nil {

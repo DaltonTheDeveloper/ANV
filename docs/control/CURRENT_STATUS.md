@@ -1,41 +1,44 @@
 # ANV current progress for review
 
-Updated 2026-12-03 10:42 UTC. Branch `feat/anv-v0.1-verification`, draft PR #2.
-Goal active. Full v0.1 release blocked; no merge or publication authorized.
+Updated 2026-12-03. Branch `feat/anv-v0.1-verification`, draft PR #2.
+Goal active; full release blocked. No merge or publication authorized.
 
-The experimental finite offline owner edit/test/patch workflow now passes all16
-actual owner CLI normal cases at source0ee7357, across native Linux AMD64/ARM64
-and signed/legacy modes. All16 direct cases and both cleanup-only recoveries also
-pass. Four finite SIGTERM retained-refusal cases pass; they retain unresolved
-state and do not implement automatic active cleanup. Fourteen original ZIPs,
-source/tree/API sizes/hashes and bounded report inspection are committed.
+New product command: `anv --runtime-state STATE --podman-profile PROFILE
+work-recover IMAGE TX` exposes the existing cleanup-only normal-seal recovery.
+It never reads stdin/vault keys or returns files/output/guest status. Eligibility,
+original native/service/lease checks and no-prior-deletion/no-retry rules remain
+unchanged. Active/unknown/cancelled work and spent seals remain ineligible.
+This is experimental native-root Linux; new actual native CLI acceptance is pending.
+[Usage and output-loss limits](../PODMAN_RECOVERY.md).
 
-Final source0ee7357 CI:56component jobs pass and the required full-product gate
-fails. Six native CLI/core targets and assembly, Docker workflows, both Podman
-baselines, publication,20PTY and14finite jobs pass. Earlier unknown failures
-remain preserved; later passes do not explain their causes. No packaged-candidate
-byte proof or independent native replay is claimed for this checkpoint.
+Actual acceptance now preserves both old internal recovery cases and adds fresh
+canonical CLI active-lease refusal→original-close→success→spent refusal cases.
+Four finite cancellation cases also require the CLI's exact unspent-policy
+refusal after all observation leases close, then repeat strict native retention.
+No active cleanup, recovery of results or broader backend admission is claimed.
 
-New156 adds four native finite authority shards/six cases. A fixed owner pipe
-pauses output publication before synthetic plan/signer mutation; exact complete
-output, owner refusal/no patch and normal native cleanup are required. Guest
-status in these negatives is expected, not a verified status receipt. Production
-runtime is unchanged. Local race/vet/39Python and both11-source independent reviews pass;
-status-label and classification-check findings are fixed. New native authority and current-source61job results remain pending.
+Local full Go race (guard83.213s before final format fixes), final focused race,
+vet0 and42Python/4.641s pass. Both16-source final independent reviews match with
+no remaining confirmed finding. A Low report-chain gap and a producer empty-byte
+JSON encoding issue are fixed and preserved in the evidence.
 
-Critical remaining product work: unknown outcomes and active cancellation/
-recovery/public backend use; Windows/macOS VM and actual WSL2 equivalence;
+Previous source d1367c0 CI finishes60component successes/1failed required full
+gate. All six actual finite owner authority cases pass; four original ZIPs,
+size/hash/source/full-tree and bounded unchanged-validator inspection are retained.
+Other job passes include six native CLI/core targets/assembly, Docker, baseline,
+publication,20PTY and18finite jobs. No independent native replay or packaged-byte
+proof is claimed for this checkpoint. Older unknown failures remain separate.
+
+Remaining critical product work: active cancellation/unknown-outcome recovery
+and common public backends; Windows/macOS VM and actual WSL2 equivalence;
 portable trusted-app injection; dependency/network/limited authentication and
-real online agents; final six-platform packages/reproducibility/docs/review.
-All80 aggregate gates remain pending. No Linux subset can complete the contract.
+real online agents; six final installers/packages/reproducibility/docs/review.
+All80 aggregate gates remain pending. No Linux subset satisfies completion.
 Runner/account choices remain deferred by the owner; implementation continues.
+No defensible full-product date or recorded cause for earlier UI policy messages
+is available. Prioritize usable workflow gaps and actual failed traces; reuse
+passed checks when source permits.
 
-Review concrete workflow gaps and original failed traces, reuse passed checks
-where source permits, and avoid substituting another model verifier for a usable
-product increment. No defensible full-product date or cause for earlier UI policy
-messages is established.
-
-[156 evidence and reproduction](../../harness/evidence/156-finite-progress.md),
-[finite usage](../FINITE_PODMAN_WORKFLOW.md), [handoff](../../HANDOFF.md),
-[completion contract](../../harness/COMPLETION_CONTRACT.json),
+[157 evidence/reproduction](../../harness/evidence/157-owner-cleanup-recovery.md),
+[handoff](../../HANDOFF.md), [completion contract](../../harness/COMPLETION_CONTRACT.json),
 [release gate](../../RELEASE_GATE.json).

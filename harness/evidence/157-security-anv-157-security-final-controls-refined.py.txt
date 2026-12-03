@@ -1,0 +1,28 @@
+"""Final actual-validator controls with valid surrounding hash chains."""
+import base64,copy,hashlib,json,pathlib,sys
+sys.dont_write_bytecode=True
+sys.path.insert(0,'/workspace/ANV/harness')
+from podman_cleanup_receipt import _record_chain,validate_recovery_cases
+from test_podman_cleanup_receipt import CleanupReceiptTests
+fixture,image=CleanupReceiptTests().recovery_cases()
+def outcome(work):
+    try: validate_recovery_cases(work,image,'d'*64)
+    except (AssertionError,KeyError,ValueError,TypeError,IndexError): return 'refused'
+    return 'accepted'
+results={'synthetic_positive':outcome(copy.deepcopy(fixture))}
+for name in ['different-raw-prefix-valid-chains','broken-hash-link','boolean-sequence']:
+    work=copy.deepcopy(fixture);row=work['cleanup_only_recovery_cases'][1]
+    if name=='different-raw-prefix-valid-chains':
+        last=base64.b64decode(row['sealed_records'][-1])
+        row['sealed_records'][-1]=base64.b64encode(last+b' ').decode()
+        _record_chain(row['sealed_records']);_record_chain(row['done_records'])
+        assert [json.loads(base64.b64decode(v)) for v in row['sealed_records']]==[json.loads(base64.b64decode(v)) for v in row['done_records'][:len(row['sealed_records'])]]
+    else:
+        for key in ['sealed_records','done_records']:
+            record=json.loads(base64.b64decode(row[key][1]))
+            if name=='broken-hash-link':record['previous_sha256']='0'*64
+            else:record['sequence']=True
+            row[key][1]=base64.b64encode(json.dumps(record,separators=(',',':')).encode()).decode()
+    results[name]=outcome(work)
+assert results=={'synthetic_positive':'accepted','different-raw-prefix-valid-chains':'refused','broken-hash-link':'refused','boolean-sequence':'refused'},results
+print(json.dumps({'scope':'offline actual-validator format controls only','source_sha256':hashlib.sha256(pathlib.Path('/workspace/ANV/harness/podman_cleanup_receipt.py').read_bytes()).hexdigest(),'results':results},indent=2))

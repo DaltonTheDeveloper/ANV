@@ -11,6 +11,10 @@ func checkPodmanOwnerPlatform() error {
 	return workRefused("experimental Podman owner requires native rootful Linux; this owner platform is unqualified")
 }
 
+func recoverPodmanOwnerCleanup(context.Context, string, string, string, string) error {
+	return Err
+}
+
 func workPodmanOwnerPTY(context.Context, string, string, string, map[string][]byte, []string, []string, io.Reader, io.Writer) (WorkPTYResult, error) {
 	return WorkPTYResult{}, Err
 }

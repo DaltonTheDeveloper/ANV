@@ -1,0 +1,29 @@
+"""Offline actual-validator contrasts; no process/provider/native proof."""
+import base64,copy,hashlib,json,pathlib,sys
+sys.dont_write_bytecode=True
+sys.path.insert(0,'/workspace/ANV/harness')
+from podman_cleanup_receipt import validate_recovery_cases
+from test_podman_cleanup_receipt import CleanupReceiptTests
+
+def mutate(work,kind):
+    row=work['cleanup_only_recovery_cases'][1]
+    if kind=='different-raw-prefix':
+        raw=base64.b64decode(row['sealed_records'][0])
+        row['sealed_records'][0]=base64.b64encode(json.dumps(json.loads(raw),indent=2).encode()).decode()
+    else:
+        for name in ['sealed_records','done_records']:
+            values=[json.loads(base64.b64decode(v)) for v in row[name]]
+            if kind=='broken-hash-link': values[1]['previous_sha256']='not-a-sha256'
+            elif kind=='boolean-sequence': values[1]['sequence']=True
+            row[name]=[base64.b64encode(json.dumps(v).encode()).decode() for v in values]
+
+def outcome(work,image):
+    try: validate_recovery_cases(work,image,'d'*64)
+    except (AssertionError,KeyError,ValueError,TypeError,IndexError): return 'refused'
+    return 'accepted'
+
+fixture,image=CleanupReceiptTests().recovery_cases()
+results={'synthetic_positive':outcome(copy.deepcopy(fixture),image)}
+for name in ['different-raw-prefix','broken-hash-link','boolean-sequence']:
+    work=copy.deepcopy(fixture);mutate(work,name);results[name]=outcome(work,image)
+print(json.dumps({'scope':'offline format only','source_sha256':hashlib.sha256(pathlib.Path('/workspace/ANV/harness/podman_cleanup_receipt.py').read_bytes()).hexdigest(),'results':results},indent=2))

@@ -1,0 +1,27 @@
+{
+  "baseline": "d1367c0916a455a22d61a0f532b91c9ee3d0a188",
+  "scope": "early design only; no new wrapper/CLI implementation reviewed",
+  "source_sha256": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "HANDOFF.md": "c6bec2be90b24420a0fb1e788d970192049198efdafb795f1ce9f9d4c49ac29c",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e",
+    "docs/control/FINAL_REPORT.md": "1fdcf0c6c2b5c1596923e0d547d824da02d9084c1c4ff18f67c487ad2b6c6d5b",
+    "RELEASE_GATE.json": "d99b08603f6b27e5dd6fd7bcee6b62648d8378fb87990f05f7407f6da1ef3703",
+    "docs/design/PODMAN_WORK_INTEGRATION.md": "8bf8c80e5033bce286692cd3c653dd41bf5d59d9c0f5139b12dcf876e69c291b",
+    "docs/design/PODMAN_V2_PROVIDER_GATES.md": "a0aff9e411fc72b49b256bec459b803f551afb9003d4f4a7bd12db0b43150d6d",
+    "harness/evidence/080-early-v2-provider-recovery-review.md": "4fad65b68911e4faa42a02c3ac75223669b7d3e16e29ad69e5564b09b9fba483",
+    "harness/evidence/138-security-review.md": "2508dcadbbd38a7a90402194c3ee76ebae00451d315c76285125609d79993345",
+    "internal/guard/podman_work_recovery_linux.go": "8b404a35ca92bde695f61f55c9cf62e81d5a21e87e31667e11814d3bce3f0960",
+    "internal/guard/podman_work_cleanup_linux.go": "048d02e4072c96452b0ad173912051476e860b256e29590339b64be7b622324f",
+    "internal/guard/podman_owner.go": "03d3dd134861faafcee4f40f19600b5674d90422aef7501b59c21dc8bb678449",
+    "internal/guard/podman_owner_linux.go": "ebf443c42a7b70f57ad4bb34b731a990b332a60d4cd31452f9238cb755f96317",
+    "internal/guard/podman_owner_other.go": "c7ad563148796d2111a432fe473086dd46a915d05c904d9a5980ceff1d4a434a",
+    "internal/guard/podman_journal_store.go": "7283643565d2df99946708b32f9c681bacedb5a611355ce60ff002676d661d64",
+    "internal/guard/work_changes_native_linux.go": "c52b19880696e672abc027375b4a8860754b23c61fdb6064899ba7666b2dd380",
+    "internal/guard/podman_work_acceptance_linux_test.go": "473769c2bd47a3bbc78df9bc284c98e4db2bd7e68ed3d2e3e3761bcccc5eaaff",
+    "cmd/anv/main.go": "f63a3d199d1a2fcf4294bf45719b7477a2a2ee37ea236d80241660666e92cf63"
+  },
+  "report_sha256": "12ff6ddbca6c763c63b2e22caf68db2120d3f267028ecd0f4cb8de84246ff183",
+  "reviewer_tests_provider_network_privileged_operations": false,
+  "confirmed_findings": []
+}

@@ -125,9 +125,14 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 		return result
 	}
 	rows := []map[string]any{}
+	recoveryCases := []map[string]any{}
 	recovery := false
 	defer func() {
 		observation := map[string]any{"classification": "ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY", "shard": shard, "expected_case_count": expectedCases, "uid": os.Geteuid(), "image": image, "cases": rows, "unspent_seal_cleanup_only_recovery": recovery, "qualification_pass": !cancelShard && !t.Failed() && len(rows) == expectedCases && recovery == needRecovery, "public_work_admitted": false, "pty_qualified": false, "active_cancellation_cleanup_qualified": false, "full_product_completion": false}
+		if needRecovery {
+			observation["cleanup_only_recovery_cases"] = recoveryCases
+			observation["cleanup_only_owner_cli_sha256"] = cliDigest
+		}
 		if pty {
 			observation["classification"] = "ACTUAL_NATIVE_PODMAN_INTERACTIVE_NORMAL_COMPONENT_ONLY"
 			observation["interactive_normal_only"] = !authorityShard && !cancelShard
@@ -444,6 +449,19 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				}
 				if cancelShard {
 					proof := checkPodmanCancelRetentionMode(t, ctx, profile, state, image, result.transaction, guestArgs, before, resources, !finiteCancelShard)
+					if finiteCancelShard {
+						refusal := checkPodmanCleanupOwnerCLI(t, ctx, cli, profile, state, image, result.transaction, env, false)
+						if string(refusal["stderr"].([]byte)) != "ANV: guard refused: Podman recovery requires an unspent complete cleanup seal\n" {
+							t.Fatal("pending CLI refusal was not the unspent-seal policy")
+						}
+						after := checkPodmanCancelRetentionMode(t, ctx, profile, state, image, result.transaction, guestArgs, before, resources, false)
+						if !reflect.DeepEqual(after["records"], proof["records"]) {
+							t.Fatal("pending CLI changed original journal")
+						}
+						row["cleanup_only_owner_cli_refusal"] = refusal
+						row["cleanup_only_owner_cli_journal_resources_unchanged"] = true
+						proof = after
+					}
 					for k, v := range proof {
 						row[k] = v
 					}
@@ -558,76 +576,124 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	if !needRecovery {
 		return
 	}
-	t.Run("unspent-seal-source-free-recovery", func(t *testing.T) {
-		before := resources(t)
-		base, e := os.MkdirTemp("", "anv-native-podman-recovery-")
-		if e != nil {
-			t.Fatal(e)
+	for _, ownerCLI := range []bool{false, true} {
+		mode := "internal-child"
+		if ownerCLI {
+			mode = "canonical-owner-cli"
 		}
-		defer func() {
-			if t.Failed() {
-				t.Log("failed source-free recovery directory retained:", base)
-			} else if e := os.RemoveAll(base); e != nil {
-				t.Error("successful recovery fixture directory cleanup", e)
+		if !t.Run("unspent-seal-source-free-recovery-"+mode, func(t *testing.T) {
+			before := resources(t)
+			base, e := os.MkdirTemp("", "anv-native-podman-recovery-")
+			if e != nil {
+				t.Fatal(e)
 			}
-		}()
-		state := filepath.Join(base, "state")
-		if InitRuntimeState(state) != nil {
-			t.Fatal("source-free recovery state")
+			defer func() {
+				if t.Failed() {
+					t.Log("failed source-free recovery directory retained:", base)
+				} else if e := os.RemoveAll(base); e != nil {
+					t.Error("successful recovery fixture directory cleanup", e)
+				}
+			}()
+			state := filepath.Join(base, "state")
+			if InitRuntimeState(state) != nil {
+				t.Fatal("source-free recovery state")
+			}
+			api, e := newPodmanAPI(ctx, profile)
+			if e != nil {
+				t.Fatal(e)
+			}
+			defer api.close()
+			token := make([]byte, 16)
+			if _, e := rand.Read(token); e != nil {
+				t.Fatal(e)
+			}
+			tx := hex.EncodeToString(token)
+			g, e := newWorkPodman(ctx, api, image, tx, state)
+			if e != nil {
+				t.Fatal(e)
+			}
+			defer g.close()
+			if g.create(ctx) != nil || g.transition(ctx, podmanContainerStart) != nil || g.transition(ctx, podmanContainerPause) != nil {
+				t.Fatal("actual source-free known normal prefix")
+			}
+			originalData := g.owned.data
+			if info, e := originalData.Stat(); e != nil || !info.IsDir() {
+				t.Fatal("original live data-handle positive control", e)
+			}
+			capsule, e := g.sealWorkCleanup(ctx)
+			if e != nil {
+				t.Fatal("original joined owner seal", e)
+			}
+			var probe [1]byte
+			if _, e := originalData.Read(probe[:]); !errors.Is(e, os.ErrClosed) {
+				t.Fatal("original data capability survived cleanup handover", e)
+			}
+			if _, e := g.execFinite(ctx, []string{"/bin/sleep", "0"}, nil); e == nil {
+				t.Fatal("sealed original owner resumed Work")
+			}
+			sealedRecords := append([][]byte(nil), capsule.journal.records...)
+			binding := capsule.binding
+			proof := map[string]any{"mode": mode, "transaction": tx, "source_free": true, "sealed_records": sealedRecords}
+			if ownerCLI {
+				present := resources(t)
+				proof["active_lease_refusal"] = checkPodmanCleanupOwnerCLI(t, ctx, cli, profile, state, image, tx, env, false)
+				if capsule.current(ctx, true) != nil || !reflect.DeepEqual(capsule.journal.records, sealedRecords) || !reflect.DeepEqual(resources(t), present) {
+					t.Fatal("active lease CLI changed original sealed authority/resources")
+				}
+				container, err := observePodmanContainer(ctx, api, binding, capsule.cid)
+				if err != nil || container.presence != podmanPresent || container.state != "paused" {
+					t.Fatal("active lease CLI changed original paused state")
+				}
+				proof["active_lease_records_resources_unchanged"] = true
+			}
+			if e := capsule.close(); e != nil {
+				t.Fatal("original joined owner seal and handle closure", e)
+			}
+			if ownerCLI {
+				proof["owner_cli_success"] = checkPodmanCleanupOwnerCLI(t, ctx, cli, profile, state, image, tx, env, true)
+			} else {
+				// A new process has no original Work data/pidfd/parent handles. Only
+				// the explicit unspent cleanup grant and fresh native checks are used.
+				executable, e := os.Executable()
+				if e != nil {
+					t.Fatal(e)
+				}
+				child := exec.CommandContext(ctx, executable, "-test.run=^TestPodmanWorkRecoverChildNative$", "-test.count=1", "-test.v")
+				child.Env = []string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "ANV_PODMAN_SERVICE_PROFILE=" + profile, "ANV_PODMAN_WORK_IMAGE=" + image, "ANV_PODMAN_WORK_RECOVER_STATE=" + state, "ANV_PODMAN_WORK_RECOVER_TX=" + tx}
+				output, e := child.CombinedOutput()
+				if e != nil || !bytes.Contains(output, []byte("--- PASS: TestPodmanWorkRecoverChildNative (")) || bytes.Contains(output, []byte("--- SKIP:")) {
+					t.Fatalf("fresh process cleanup-only recovery: %v %s", e, output)
+				}
+			}
+			completed, err := loadV2Journal(state, binding)
+			if err != nil || !completed.state.done || !completed.state.sealed || !completed.current() {
+				t.Fatal("recovery CLI complete original journal", err)
+			}
+			doneRecords := append([][]byte(nil), completed.records...)
+			completed.close() // replay must test spent authority, not our observation lease
+			proof["done_records"] = doneRecords
+			if ownerCLI {
+				replay := checkPodmanCleanupOwnerCLI(t, ctx, cli, profile, state, image, tx, env, false)
+				if string(replay["stderr"].([]byte)) != "ANV: guard refused: Podman recovery requires an unspent complete cleanup seal\n" {
+					t.Fatal("spent CLI refusal was not the unspent-seal policy")
+				}
+				proof["spent_refusal"] = replay
+			}
+			if recoverPodmanWorkCleanup(ctx, profile, state, image, tx) == nil || !reflect.DeepEqual(resources(t), before) {
+				t.Fatal("done prefix was replayed as mutation authority or resource sets changed")
+			}
+			after, err := loadV2Journal(state, binding)
+			if err != nil || !after.current() || !after.state.done || !reflect.DeepEqual(after.records, doneRecords) {
+				t.Fatal("spent replay changed original done journal", err)
+			}
+			after.close()
+			proof["done_records_resources_unchanged"], proof["success"] = true, true
+			recoveryCases = append(recoveryCases, proof)
+		}) {
+			t.FailNow()
 		}
-		api, e := newPodmanAPI(ctx, profile)
-		if e != nil {
-			t.Fatal(e)
-		}
-		defer api.close()
-		token := make([]byte, 16)
-		if _, e := rand.Read(token); e != nil {
-			t.Fatal(e)
-		}
-		tx := hex.EncodeToString(token)
-		g, e := newWorkPodman(ctx, api, image, tx, state)
-		if e != nil {
-			t.Fatal(e)
-		}
-		defer g.close()
-		if g.create(ctx) != nil || g.transition(ctx, podmanContainerStart) != nil || g.transition(ctx, podmanContainerPause) != nil {
-			t.Fatal("actual source-free known normal prefix")
-		}
-		originalData := g.owned.data
-		if info, e := originalData.Stat(); e != nil || !info.IsDir() {
-			t.Fatal("original live data-handle positive control", e)
-		}
-		capsule, e := g.sealWorkCleanup(ctx)
-		if e != nil {
-			t.Fatal("original joined owner seal", e)
-		}
-		var probe [1]byte
-		if _, e := originalData.Read(probe[:]); !errors.Is(e, os.ErrClosed) {
-			t.Fatal("original data capability survived cleanup handover", e)
-		}
-		if _, e := g.execFinite(ctx, []string{"/bin/sleep", "0"}, nil); e == nil {
-			t.Fatal("sealed original owner resumed Work")
-		}
-		if e := capsule.close(); e != nil {
-			t.Fatal("original joined owner seal and handle closure", e)
-		}
-		// A new process has no original Work data/pidfd/parent handles. Only
-		// the explicit unspent cleanup grant and fresh native checks are used.
-		executable, e := os.Executable()
-		if e != nil {
-			t.Fatal(e)
-		}
-		child := exec.CommandContext(ctx, executable, "-test.run=^TestPodmanWorkRecoverChildNative$", "-test.count=1", "-test.v")
-		child.Env = []string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "ANV_PODMAN_SERVICE_PROFILE=" + profile, "ANV_PODMAN_WORK_IMAGE=" + image, "ANV_PODMAN_WORK_RECOVER_STATE=" + state, "ANV_PODMAN_WORK_RECOVER_TX=" + tx}
-		output, e := child.CombinedOutput()
-		if e != nil || !bytes.Contains(output, []byte("--- PASS: TestPodmanWorkRecoverChildNative (")) || bytes.Contains(output, []byte("--- SKIP:")) {
-			t.Fatalf("fresh process cleanup-only recovery: %v %s", e, output)
-		}
-		if recoverPodmanWorkCleanup(ctx, profile, state, image, tx) == nil || !reflect.DeepEqual(resources(t), before) {
-			t.Fatal("done prefix was replayed as mutation authority or resource sets changed")
-		}
-		recovery = true
-	})
+	}
+	recovery = len(recoveryCases) == 2
 }
 
 func TestPodmanWorkRecoverChildNative(t *testing.T) {

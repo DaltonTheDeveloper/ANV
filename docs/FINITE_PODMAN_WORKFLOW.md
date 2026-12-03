@@ -64,6 +64,9 @@ For an unresolved original transaction, the backend refusal prints its nonsecret
 identifier and asks you to retain the selected profile/runtime state. A guest or
 resource may remain; this is not a recovery or deletion grant. No automatic
 active-cancellation cleanup, retry or adoption is implemented for this path.
+The explicit [cleanup-only recovery command](PODMAN_RECOVERY.md) can consume an
+already complete, unspent normal-work cleanup seal. Active/unknown/cancelled work
+remains ineligible; the retention diagnostic is not itself a cleanup grant.
 
 Fresh actual acceptance must cover signed/legacy owner CLI cases on AMD64/ARM64,
 empty guest stdin while an unused owner pipe stays open, verified0/7 status,

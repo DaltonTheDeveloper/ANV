@@ -292,9 +292,9 @@
   "development_candidate_verified_source": "e04b1c837f7cacc8edaa615bdd4ce9a99fcd70ef",
   "development_candidate_artifact_evidence": "harness/evidence/137-artifact-proof.json",
   "current_candidate_refresh_required": true,
-  "current_candidate_pending_reason": "156finiteauthority6actualcasesimplemented; native/current61jobacceptancepending. Source0ee full56componentspass but all80fullproductgatespending; fullcancel/public/nativeVM/WSL2/online/finalrelease remainunfinished.",
-  "current_operative_increment": "harness/evidence/156-finite-progress.md",
-  "current_operative_increment_review": "harness/evidence/156-security-review.md",
+  "current_candidate_pending_reason": "157ownerCLIcleanup-onlyrecovery implementedwithunchangedunspentsealgrant; newactualcanonicalCLI/lease/spent/pending-policy acceptance and current61CIpending. Fullactivecancel/unknownrecovery/public/nativeVM/WSL2/online/finalrelease/all80 remainunfinished.",
+  "current_operative_increment": "harness/evidence/157-owner-cleanup-recovery.md",
+  "current_operative_increment_review": "harness/evidence/157-security-review.md",
   "podman_integrated_work_plan": "docs/design/PODMAN_WORK_INTEGRATION.md",
   "podman_integrated_work_backend_review": "harness/evidence/137-backend-integration-review.md",
   "podman_integrated_work_security_review": "harness/evidence/137-security-integration-early.md",
@@ -377,9 +377,9 @@
   "source153_final_jobs": "harness/evidence/154-153-final-jobs.json",
   "source153_failure_evidence": "harness/evidence/154-153-native-results.json",
   "current_ci_required_job_count": 61,
-  "current_progress_checkpoint": "harness/evidence/156-finite-progress.md",
-  "current_ci_snapshot": "harness/evidence/156-154-final-jobs.json",
-  "current_ci_snapshot_scope": "Source0ee7357 final57jobs56componentpass/1requiredfullgatefailure.14originalfiniteZIPs/source/fulltree/API size/SHA checked;16direct+16CLI normal cases/2recovery/4retained-onlycancelpass. No independentnative replay or packagedbyteproof. New156authority/current61CIpending.",
+  "current_progress_checkpoint": "harness/evidence/157-owner-cleanup-recovery.md",
+  "current_ci_snapshot": "harness/evidence/157-156-final-jobs.json",
+  "current_ci_snapshot_scope": "Sourced1367c0final61jobs60componentpass/1requiredfullgatefailure. All6actualfiniteauthoritycases/4originalZIPs size/SHA/source/fulltree/unchangedvalidator checked. No independentnative replay/packagedbyteproof. New157ownerCLIcleanupnativequalificationpending.",
   "podman_owner_finite_cli_verified_source": "0ee7357b087b78bb16ab18887b2b929f634368c0",
   "podman_owner_finite_cli_verified_evidence": "harness/evidence/156-154-finite-results.json",
   "podman_owner_finite_cancel_verified_source": "0ee7357b087b78bb16ab18887b2b929f634368c0",
@@ -393,5 +393,16 @@
   "podman_owner_finite_authority_reviews": [
     "harness/evidence/156-backend-review.md",
     "harness/evidence/156-security-review.md"
-  ]
+  ],
+  "podman_cleanup_owner_cli_implemented": true,
+  "podman_cleanup_owner_cli_native_acceptance": false,
+  "podman_cleanup_owner_cli_scope": "Explicitnative-rootLinuxprofile/state/image/TX work-recover; noinput/vault/result. OnlycompleteunspentnormalWorkseal, sameAPI/boot/native/lease and no-prior-delete. Noactive/unknown/pending/spent/begun-deletionadoption/retry; outputcanfailaftercleanup. Newnativeacceptancepending.",
+  "podman_cleanup_owner_cli_reviews": [
+    "harness/evidence/157-backend-review.md",
+    "harness/evidence/157-security-review.md"
+  ],
+  "podman_owner_finite_authority_verified_source": "d1367c0916a455a22d61a0f532b91c9ee3d0a188",
+  "podman_owner_finite_authority_verified_evidence": "harness/evidence/157-156-authority-results.json",
+  "podman_owner_finite_authority_verified_scope": "Sixactualsigned/legacyAMD64/ARM64plan/signerrefusalsatd136: original4ZIP/API/source/fulltree/unchangedreportvalidator/rawhash/pacing/no patch/normaldone/source/resources checked. Expectedguestcodeonly, owner1actual. Notindependentnative replay/packagedbyteproof/fullproduct/current157qualification.",
+  "source156_final_jobs": "harness/evidence/157-156-final-jobs.json"
 }

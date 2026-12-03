@@ -9,6 +9,7 @@ import sys
 import unittest
 
 import podman_work_finite_cancel as verifier
+from test_podman_cleanup_receipt import cleanup_receipt
 
 
 def encoded(value):
@@ -40,6 +41,8 @@ def report_fixture():
                signal_receipt=signal,owner_cli_stderr=base64.b64encode(diagnostic).decode(),owner_cli_stderr_sha256=hashlib.sha256(diagnostic).hexdigest(),guest_exec_running_snapshot=True,guest_exec_terminal_snapshot=False,
                records=raw_records,intent=intent,binding=binding,container_id='c'*64,agent_exec_id='e'*64,volume='anv-work-'+tx,
                recovery_refusal='guard refused: Podman recovery requires an unspent complete cleanup seal',finite_ready_before_control=ready,exec_inspect_snapshot=encoded(execution))
+    row['cleanup_only_owner_cli_refusal']=cleanup_receipt(transaction=tx)
+    row['cleanup_only_owner_cli_journal_resources_unchanged']=True
     work={k:False for k in ['qualification_pass','public_work_admitted','pty_qualified','active_cancellation_cleanup_qualified','full_product_completion']}
     work.update(classification=verifier.CLASSIFICATION,shard='finite-signed-cancel',retained_refusal_pass=True,finite_owner_cli_used=True,finite_owner_cli_sha256='d'*64,uid=0,expected_case_count=1,cases=[row])
     report={k:False for k in ['qualification_pass','public_work_admitted','active_cancellation_cleanup_qualified','full_product_completion']}

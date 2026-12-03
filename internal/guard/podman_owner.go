@@ -47,6 +47,16 @@ func WorkPodmanChangesWithState(ctx context.Context, profile, state, image strin
 	return workPodmanOwnerBatch(ctx, profile, state, image, files, candidates, argv)
 }
 
+// RecoverPodmanCleanupWithState consumes only an existing unspent complete
+// normal-work cleanup seal. It cannot adopt active/unknown work, retry a begun
+// deletion or recover files, captured output or a guest status.
+func RecoverPodmanCleanupWithState(ctx context.Context, profile, state, image, transaction string) error {
+	if checkPodmanOwnerPlatform() != nil || ctx.Err() != nil || profile == "" || state == "" || !imageID.MatchString(image) || !podmanTransaction("org.anv.run", transaction) {
+		return workRefused("experimental Podman cleanup-only recovery requires native rootful Linux and explicit profile/state/image/transaction")
+	}
+	return recoverPodmanOwnerCleanup(ctx, profile, state, image, transaction)
+}
+
 // WorkPodmanChangesPTYWithState is an explicit experimental native owner path.
 // It never reads a vault/unlock key or falls back to another runtime. Cancellation
 // and unknown outcomes retain the profile/state and withhold files and status.

@@ -1,6 +1,20 @@
 # ANV active handoff
 
-## Current156: finite workflow passes; authority checks added
+## Current157: explicit cleanup-only owner recovery
+
+Implemented work-recover with explicit private state/profile/image/transaction,
+native-root Linux fence and unchanged unspent normal-seal recovery authority.
+No active/pending/unknown/spent or begun-deletion recovery, result or retry grant.
+Native cases preserve old internal recovery and add canonical CLI lease refusal,
+post-close success, spent refusal and pending-policy/native-retention checks.
+
+Local full race/vet/42Python and both final16-source independent reviews pass;
+report-chain/empty-channel issues are fixed. New native CLI qualification is
+pending. Previous d136CI finishes60component successes/1required full-gate failure;
+all6finite authority cases/4original ZIPs are verified. Read [157 evidence](harness/evidence/157-owner-cleanup-recovery.md) and current
+review brief. Goal ACTIVE; full cross-platform release BLOCKED/all80 pending.
+
+## Historical156: finite workflow passes; authority checks added
 
 Source0ee7357 finishes56componentjobsPASS/1required-full-product-failure.
 Fourteen original finite ZIPs/source/size/hash checks retain all16direct and16CLI

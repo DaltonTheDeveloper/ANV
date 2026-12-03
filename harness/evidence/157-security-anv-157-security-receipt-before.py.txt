@@ -1,0 +1,50 @@
+"""Bounded receipts for actual owner cleanup-only CLI acceptance."""
+import base64
+import hashlib
+import json
+import re
+
+if not __debug__:
+    raise RuntimeError('optimized cleanup receipt validation refused')
+
+UNSPENT_REFUSAL = b'ANV: guard refused: Podman recovery requires an unspent complete cleanup seal\n'
+
+
+def validate_cleanup_receipt(receipt, transaction, success):
+    assert re.fullmatch('[0-9a-f]{32}', transaction)
+    assert receipt['transaction'] == transaction and type(receipt['success']) is bool and receipt['success'] is success
+    assert type(receipt['owner_cli_exit_code']) is int and receipt['owner_cli_exit_code'] == (0 if success else 1)
+    assert receipt['unused_owner_stdin_writer_held_open'] is True and receipt['real_output_eof_and_process_join'] is True
+    out = base64.b64decode(receipt['stdout'], validate=True)
+    err = base64.b64decode(receipt['stderr'], validate=True)
+    assert len(out) + len(err) <= 8192
+    assert hashlib.sha256(out).hexdigest() == receipt['stdout_sha256'] and hashlib.sha256(err).hexdigest() == receipt['stderr_sha256']
+    if success:
+        assert out == ('Podman cleanup-only recovery completed for transaction '+transaction+'; no files, output or guest status recovered\n').encode() and err == b''
+    else:
+        assert out == b'' and err.startswith(b'ANV: guard refused') and err.count(b'\n') == 1 and err.endswith(b'\n')
+    return out, err
+
+
+def validate_recovery_cases(work, image, cli_sha256):
+    assert work['cleanup_only_owner_cli_sha256'] == cli_sha256
+    cases = work['cleanup_only_recovery_cases']
+    assert [row['mode'] for row in cases] == ['internal-child', 'canonical-owner-cli']
+    assert cases[0]['transaction'] != cases[1]['transaction']
+    for row in cases:
+        assert all(row[k] is True for k in ['source_free', 'success', 'done_records_resources_unchanged'])
+        sealed = [json.loads(base64.b64decode(raw, validate=True)) for raw in row['sealed_records']]
+        done = [json.loads(base64.b64decode(raw, validate=True)) for raw in row['done_records']]
+        assert [r['sequence'] for r in done] == list(range(len(done)))
+        assert done[:len(sealed)] == sealed and sealed[-1]['kind'] == 'work-seal'
+        assert not any(r['kind'] == 'container-remove-begin' for r in sealed)
+        assert [r['kind'] for r in done[len(sealed):]] == ['container-remove-begin', 'container-remove-ack', 'container-absent', 'volume-remove-begin', 'volume-remove-ack', 'volume-absent', 'done']
+        binding = sealed[0]['intent']['binding']
+        assert binding['transaction'] == row['transaction'] and binding['image'] == image
+        if row['mode'] == 'canonical-owner-cli':
+            assert row['active_lease_records_resources_unchanged'] is True
+            validate_cleanup_receipt(row['active_lease_refusal'], row['transaction'], False)
+            validate_cleanup_receipt(row['owner_cli_success'], row['transaction'], True)
+            _, err = validate_cleanup_receipt(row['spent_refusal'], row['transaction'], False)
+            assert err == UNSPENT_REFUSAL
+    return cases

@@ -15,6 +15,7 @@ import subprocess
 import sys
 
 from podman_work_pty import complete_retained_journal
+from podman_cleanup_receipt import UNSPENT_REFUSAL, validate_cleanup_receipt
 
 CLASSIFICATION = 'ACTUAL_NATIVE_PODMAN_FINITE_CANCEL_RETAINED_REFUSAL_ONLY'
 PREFIX = 'ANV_PODMAN_WORK_NORMAL_OBSERVATION='
@@ -47,6 +48,9 @@ def validate_report(report, shard, cli_sha256):
     assert type(row['owner_cli_exit_code']) is int and type(row['exit_code']) is int and row['owner_cli_exit_code']==row['exit_code']==1 and row['exit_code_role']=='owner-refusal-not-guest-status'
     assert all(row[k] is True for k in ['success','source_retained','owner_refusal','patch_withheld','owner_stdout_empty','native_original_identity_snapshot','exact_resource_sets_retained','cleanup_only_recovery_ineligible','journal_identity_and_bytes_unchanged'])
     assert row['cleanup_completed'] is False and 'manual_patch_tree_verified' not in row and 'patch_sha256' not in row
+    assert row['cleanup_only_owner_cli_journal_resources_unchanged'] is True
+    _, cleanup_error = validate_cleanup_receipt(row['cleanup_only_owner_cli_refusal'], row['transaction'], False)
+    assert cleanup_error == UNSPENT_REFUSAL
     signal=row['signal_receipt']
     assert signal['control_action']=='owner-sigterm' and all(signal[k] is True for k in ['control_accepted','child_live_before_control','child_live_before_signal','signal_dispatched','joined_without_force','owner_stdout_eof','owner_stderr_eof'])
     assert stderr.splitlines()==[b'ANV_PODMAN_PTY_CONTROL_ACK=owner-sigterm',('ANV_PODMAN_FINITE_CASE_END='+row['case']).encode()]
