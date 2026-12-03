@@ -1,0 +1,18 @@
+=== RUN   TestPodmanClosedFailurePreservesOriginalIdentity
+--- PASS: TestPodmanClosedFailurePreservesOriginalIdentity (0.00s)
+=== RUN   TestPodmanFinitePreflightStageHasNoActions
+--- PASS: TestPodmanFinitePreflightStageHasNoActions (0.00s)
+=== RUN   TestPodmanGETClosedRefusalsAndWire
+=== RUN   TestPodmanGETClosedRefusalsAndWire/success
+=== RUN   TestPodmanGETClosedRefusalsAndWire/status
+=== RUN   TestPodmanGETClosedRefusalsAndWire/bound
+=== RUN   TestPodmanGETClosedRefusalsAndWire/json
+=== RUN   TestPodmanGETClosedRefusalsAndWire/identity
+--- PASS: TestPodmanGETClosedRefusalsAndWire (0.01s)
+    --- PASS: TestPodmanGETClosedRefusalsAndWire/success (0.00s)
+    --- PASS: TestPodmanGETClosedRefusalsAndWire/status (0.00s)
+    --- PASS: TestPodmanGETClosedRefusalsAndWire/bound (0.00s)
+    --- PASS: TestPodmanGETClosedRefusalsAndWire/json (0.00s)
+    --- PASS: TestPodmanGETClosedRefusalsAndWire/identity (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.031s

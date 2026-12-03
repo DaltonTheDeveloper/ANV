@@ -1,6 +1,20 @@
 # Full product completion is BLOCKED
 
-## Current157: explicit cleanup-only owner recovery
+## Current158: native recovery passes; prerequisite failures preserved
+
+At source4fdca57 both actual native cleanup-only owner recovery jobs and all4
+pending-policy retained-refusal jobs pass;9original ZIPs/source/size/hash/strict
+report checks are retained. Final61CI is57success/4failure:3PTY jobs fail older
+readiness/finite-exec prerequisites before their intended cases, plus requiredfullgate.
+Exact causes remain unknown; no cleanup/absence or causal-repair claim is made.
+
+Added closed GET/readiness/finite-exec diagnostics, preserving all calls, bounds,
+refusal classes, partial results, ACKs and cleanup gates. Early error-chain risk
+fixed; both five-source reviews and local race/vet/42Python pass. Native new-source
+refresh pending. Read [158 evidence](../../harness/evidence/158-current-workflow.md). Goal ACTIVE; full cross-platform release BLOCKED/
+all80aggregate pending. NativeVM/WSL2/online/fullactivecancel remain required.
+
+## Historical157: explicit cleanup-only owner recovery
 
 Implemented work-recover with explicit private state/profile/image/transaction,
 native-root Linux fence and unchanged unspent normal-seal recovery authority.

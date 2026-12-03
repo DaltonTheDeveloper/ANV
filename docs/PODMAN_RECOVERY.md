@@ -4,7 +4,10 @@
 It requires the same explicit protected Podman profile and private runtime state
 as the experimental [finite workflow](FINITE_PODMAN_WORKFLOW.md). Native rootful
 Linux is required; Windows/macOS/WSL2/desktop VM paths remain unqualified.
-Implementation is present; new actual native CLI acceptance is pending.
+At source4fdca57, actual AMD64/ARM64 canonical CLI recovery, live-lease and spent
+refusal cases pass, plus four pending-policy retained-refusals. Original evidence
+is retained in [158 observations](../harness/evidence/158-157-native-results.json).
+Current-source regression refresh is pending; full active recovery remains unsupported.
 
 This command applies when normal work already completed and durably handed off
 cleanup, but no container-deletion request began. ANV checks the complete unspent

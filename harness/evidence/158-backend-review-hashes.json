@@ -1,0 +1,32 @@
+{
+  "review_base": "4fdca57cbc60e9529f628c1b68d5edbe6f8421b7",
+  "report": {
+    "path": "/workspace/scratch/anv-158-backend-final.md",
+    "sha256": "9ec51f2bd5ae5c8f40ac37d7efed2cc46e0bd3627ab475d1965ab24c7d4c5e80"
+  },
+  "reviewed_sources": {
+    "internal/guard/podman_operations.go": "aac1033aaf8db738ea0c9b9e6fcb674f74e90d13e467f7f85b7659edf24557de",
+    "internal/guard/podman_api.go": "0996062a781b1c9ac7612c0f5e99633eb2196d487ac54b6428a7d67ace7f7576",
+    "internal/guard/podman_exec.go": "6160a6804befdb7541cf5965f5cb9aa018af95d65daef0a3a4d924b2628f20b7",
+    "internal/guard/podman_provider.go": "bae5956e5f8a09339edc64e408047913d46a9540dfde4c47f1541f2cf164ebec",
+    "internal/guard/podman_diagnostics_test.go": "d62ed1a2b9b9ba77c267d55dcd6cf4ed736380dd5a2ca18b674339d2c3ca2dee"
+  },
+  "controls": {
+    "/workspace/scratch/anv-158-backend-final-tby_xskj/reviewed-hashes.json": "40d64f5c82ce61cf20e4b32da5e5218bf4fd722fdd3e7b3e705f80dc93faeac1",
+    "/workspace/scratch/anv-158-backend-final-tby_xskj/reviewed.diff": "3355676e235be6b849c8b01e6b4ed08a2a7fd015ef1502f0c34a6c2cee333e3c",
+    "/workspace/scratch/anv-158-backend-final-tby_xskj/baseline-podman_operations.go": "de4dd7e8647a77f85a146bb33a12c21d485ef4dbc62a62aea4fdc96fa09faefe",
+    "/workspace/scratch/anv-158-backend-final-tby_xskj/baseline-podman_api.go": "acf711e379f6f37fb74d381398180a524625cc8f109cebb2ed42a2581eb03e8b",
+    "/workspace/scratch/anv-158-backend-final-tby_xskj/baseline-podman_exec.go": "cbffa1b6efcf263fd4ec1e89c85217dbbbb7a1d3e4cd15930acabd3afbc1cd63",
+    "/workspace/scratch/anv-158-backend-final-tby_xskj/baseline-podman_provider.go": "9fb477c9c3838181e1685324340215597a0410aa4123ef0151218d41f6de66e3",
+    "/workspace/scratch/anv-158-backend-final-tby_xskj/reviewer-focused-race.log": "d9ba65cd8238be0b992d03b622d8563bd9420c65978d8ad1cae0fd761fe3a55e",
+    "/workspace/scratch/anv-158-backend-final-tby_xskj/reviewer_parity.go": "d776208fe0dd1c3d3a9c628c825a16d9bdd583748b1e5c188e1cba471a5ea350",
+    "/workspace/scratch/anv-158-backend-final-tby_xskj/reviewer-parity.log": "75b04006967090e5942ff4fd117c537597233ff47754962716313495b2edc9f4"
+  },
+  "results": {
+    "focused_race": "PASS three diagnostic groups1.031s",
+    "normalized_ast": "PASS nine comparisons after correcting reviewer label-count assumption13→15"
+  },
+  "native_provider_execution": false,
+  "historical_causes_established": false,
+  "full_product_qualified": false
+}

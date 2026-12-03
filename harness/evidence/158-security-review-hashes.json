@@ -1,0 +1,23 @@
+{
+  "baseline": "4fdca57cbc60e9529f628c1b68d5edbe6f8421b7",
+  "scope": "five-file bounded diagnostic implementation review",
+  "source_sha256": {
+    "internal/guard/podman_operations.go": "aac1033aaf8db738ea0c9b9e6fcb674f74e90d13e467f7f85b7659edf24557de",
+    "internal/guard/podman_api.go": "0996062a781b1c9ac7612c0f5e99633eb2196d487ac54b6428a7d67ace7f7576",
+    "internal/guard/podman_exec.go": "6160a6804befdb7541cf5965f5cb9aa018af95d65daef0a3a4d924b2628f20b7",
+    "internal/guard/podman_provider.go": "bae5956e5f8a09339edc64e408047913d46a9540dfde4c47f1541f2cf164ebec",
+    "internal/guard/podman_diagnostics_test.go": "d62ed1a2b9b9ba77c267d55dcd6cf4ed736380dd5a2ca18b674339d2c3ca2dee"
+  },
+  "report_sha256": "657c6406889ea0a867cd7cfca8feff36bf0d330e43f52c46ab822c561a31ec26",
+  "artifacts_sha256": {
+    "/workspace/scratch/anv-158-security-parity-controls.py": "a2793ae132fd190d7e8472fdd3deb8fc7cbd10f751c7b1dc89ca6217497f66f6",
+    "/workspace/scratch/anv-158-security-parity-controls.json": "760afd04632798b2ade33e479112cdad49af4685fea44e779412baa42d9cf590",
+    "/workspace/scratch/anv-158-security-early.md": "8abf50226dece946d87c3ec7534d0cb429eade809b603680dacdae1a2d38912a",
+    "/workspace/scratch/anv-158-security-early.hashes.json": "ab89d1e47851f6827dbc4268f87cab826c65cc660ae96ad11c3d2dcc2159a1ff"
+  },
+  "early_design_identity_hazard": "corrected; outer base remains g.fail() Err, label-only lower propagation",
+  "exact_baseline_normalization_passed_for_all_four_production_files": true,
+  "git_diff_check_passed": true,
+  "reviewer_go_cli_owned_child_terminal_native_provider_network_privileged_operations": false,
+  "remaining_confirmed_findings": []
+}

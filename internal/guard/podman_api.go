@@ -123,7 +123,7 @@ func podmanServiceGET(ctx context.Context, resource string, dial func(context.Co
 }
 func podmanGET(ctx context.Context, resource string, dial func(context.Context, string, string) (net.Conn, error), current func(context.Context) error) ([]byte, error) {
 	if resource != "version" && resource != "info" && !(strings.HasPrefix(resource, "containers/") && strings.HasSuffix(resource, "/json") && regexpContainerID(strings.TrimSuffix(strings.TrimPrefix(resource, "containers/"), "/json"))) && !(strings.HasPrefix(resource, "volumes/") && strings.HasSuffix(resource, "/json") && kernelVolumeName(strings.TrimSuffix(strings.TrimPrefix(resource, "volumes/"), "/json"))) {
-		return nil, Err
+		return nil, podmanOperationFailure(Err, "service GET resource policy")
 	}
 	child, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
@@ -132,22 +132,28 @@ func podmanGET(ctx context.Context, resource string, dial func(context.Context, 
 	client := &http.Client{Transport: transport, CheckRedirect: func(*http.Request, []*http.Request) error { return Err }}
 	req, e := http.NewRequestWithContext(child, http.MethodGet, "http://anv.invalid/v4.9.3/libpod/"+resource, nil)
 	if e != nil {
-		return nil, Err
+		return nil, podmanOperationFailure(Err, "service GET request construction")
 	}
 	response, e := client.Do(req)
 	if e != nil {
-		return nil, Err
+		return nil, podmanOperationFailure(Err, "service GET: "+podmanHTTPTransportStage(child, e))
 	}
 	defer response.Body.Close()
 	if response.StatusCode != http.StatusOK {
-		return nil, Err
+		return nil, podmanOperationFailure(Err, "service GET status policy")
 	}
 	b, e := io.ReadAll(io.LimitReader(response.Body, 65537))
-	if e != nil || len(b) > 65536 || current(child) != nil {
-		return nil, Err
+	if e != nil {
+		return nil, podmanOperationFailure(Err, "service GET body: "+podmanHTTPTransportStage(child, e))
+	}
+	if len(b) > 65536 {
+		return nil, podmanOperationFailure(Err, "service GET body bound")
+	}
+	if current(child) != nil {
+		return nil, podmanOperationFailure(Err, "service GET identity postgate")
 	}
 	if _, e := podmanJSON(b); e != nil {
-		return nil, Err
+		return nil, podmanOperationFailure(Err, "service GET JSON policy")
 	}
 	return b, nil
 }

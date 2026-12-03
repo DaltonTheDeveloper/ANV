@@ -1,0 +1,324 @@
+{
+  "head_commit": "4fdca57cbc60e9529f628c1b68d5edbe6f8421b7",
+  "actual_checkout_commit": "bb808c27b39e93bdb8895dce3f1b6e12d3130d90",
+  "identical_full_git_tree": "1cf599ab875a5e406cee76d49188662d9e07b31f",
+  "scope": "Author bounded original9ZIP/API size/SHA/source/fulltree inspection and unchanged157strict recovery/finitecancel validators, rawhash/record/receipt relationships. Two native recovery jobs with oldinternal+canonicalCLI lease-positive-spent cases, four pending CLI retained-refusals; three failures before intended PTY cases preserved. No independent native replay, packagedbyteproof, current158 qualification or earlier rootcause claim; no downloaded executable run.",
+  "full_product_completion": false,
+  "artifacts": [
+    {
+      "id": 15712429341,
+      "name": "podman-finite-work-arm64-recovery",
+      "size_in_bytes": 196634,
+      "digest": "sha256:e9c563c1ed2a4bcba3933e311d6133812c7a9b217da0d21b0d2d82ff0b6c938e",
+      "archive": "harness/evidence/158-157-podman-finite-work-arm64-recovery.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "qualification_pass": true,
+      "recovery_cases": [
+        {
+          "mode": "internal-child",
+          "transaction": "c4599534ce75038adf23243f1b6a2938",
+          "source_free": true,
+          "success": true,
+          "done_records_resources_unchanged": true
+        },
+        {
+          "mode": "canonical-owner-cli",
+          "transaction": "ae37c639fe991fe4b8c5a24b1cb686d3",
+          "source_free": true,
+          "success": true,
+          "done_records_resources_unchanged": true,
+          "active_lease_records_resources_unchanged": true,
+          "cli_results": {
+            "active_lease_refusal": {
+              "owner_cli_exit_code": 1,
+              "success": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "560a46577fad3926ce966aa6be95fe0d2eff20819d7c23560ed6419313825de0",
+              "unused_owner_stdin_writer_held_open": true,
+              "real_output_eof_and_process_join": true
+            },
+            "owner_cli_success": {
+              "owner_cli_exit_code": 0,
+              "success": true,
+              "stdout_sha256": "8fd1f10675fdd66d5f74142c5222646accee1faed775c38d9a31bfb04b573f55",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "unused_owner_stdin_writer_held_open": true,
+              "real_output_eof_and_process_join": true
+            },
+            "spent_refusal": {
+              "owner_cli_exit_code": 1,
+              "success": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "41b6fedacb21ff95290962b518554a2506106341ab618a17c0650b2e4974dfac",
+              "unused_owner_stdin_writer_held_open": true,
+              "real_output_eof_and_process_join": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 15713230201,
+      "name": "podman-finite-work-amd64-finite-signed-cancel",
+      "size_in_bytes": 236993,
+      "digest": "sha256:ca06e07833408c071908cd61ea9683115ee737d2fc20f221796ae47cf2860140",
+      "archive": "harness/evidence/158-157-podman-finite-work-amd64-finite-signed-cancel.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "qualification_pass": false,
+      "retained_refusal_pass": true,
+      "transaction": "bce52564925b4f7d7dd554bc8b187a66",
+      "pending_cli_policy_refused": true,
+      "pending_records_resources_unchanged": true
+    },
+    {
+      "id": 15712423324,
+      "name": "podman-finite-work-amd64-finite-legacy-cancel",
+      "size_in_bytes": 255603,
+      "digest": "sha256:9a937fe738325660db7f35e4d1d810af34a32a64331d80f3c41f4a37acf18598",
+      "archive": "harness/evidence/158-157-podman-finite-work-amd64-finite-legacy-cancel.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "qualification_pass": false,
+      "retained_refusal_pass": true,
+      "transaction": "e68eff7e7aa0112ab48dc532c4e1b750",
+      "pending_cli_policy_refused": true,
+      "pending_records_resources_unchanged": true
+    },
+    {
+      "id": 15713405348,
+      "name": "podman-finite-work-amd64-recovery",
+      "size_in_bytes": 206816,
+      "digest": "sha256:7042508ed3b5834470ff9457d2d81a6b21a1fc8561362b2f9637aed3fd5118e0",
+      "archive": "harness/evidence/158-157-podman-finite-work-amd64-recovery.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "qualification_pass": true,
+      "recovery_cases": [
+        {
+          "mode": "internal-child",
+          "transaction": "b67284e39245cf9b0b84fba878759ac9",
+          "source_free": true,
+          "success": true,
+          "done_records_resources_unchanged": true
+        },
+        {
+          "mode": "canonical-owner-cli",
+          "transaction": "314300c47bb45b0832562d9015100bff",
+          "source_free": true,
+          "success": true,
+          "done_records_resources_unchanged": true,
+          "active_lease_records_resources_unchanged": true,
+          "cli_results": {
+            "active_lease_refusal": {
+              "owner_cli_exit_code": 1,
+              "success": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "560a46577fad3926ce966aa6be95fe0d2eff20819d7c23560ed6419313825de0",
+              "unused_owner_stdin_writer_held_open": true,
+              "real_output_eof_and_process_join": true
+            },
+            "owner_cli_success": {
+              "owner_cli_exit_code": 0,
+              "success": true,
+              "stdout_sha256": "21d193dea6bbaf7eb6ec7153bdbd9dfeac96281b548035a6d4654eee59fac4ec",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "unused_owner_stdin_writer_held_open": true,
+              "real_output_eof_and_process_join": true
+            },
+            "spent_refusal": {
+              "owner_cli_exit_code": 1,
+              "success": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "41b6fedacb21ff95290962b518554a2506106341ab618a17c0650b2e4974dfac",
+              "unused_owner_stdin_writer_held_open": true,
+              "real_output_eof_and_process_join": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 15711179156,
+      "name": "podman-finite-work-arm64-finite-signed-cancel",
+      "size_in_bytes": 242727,
+      "digest": "sha256:59b056a811f77eca82c3e034c2c0c8562cce2031293f36d4e58cabc048cfc1d5",
+      "archive": "harness/evidence/158-157-podman-finite-work-arm64-finite-signed-cancel.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "qualification_pass": false,
+      "retained_refusal_pass": true,
+      "transaction": "f3017c0ad8998a7d0a2ae838a7719d54",
+      "pending_cli_policy_refused": true,
+      "pending_records_resources_unchanged": true
+    },
+    {
+      "id": 15711538457,
+      "name": "podman-finite-work-arm64-finite-legacy-cancel",
+      "size_in_bytes": 240783,
+      "digest": "sha256:f8d0b3202e42cbb6627fbc224ae5e6bef0fd1b057097dd734f166f8934106eea",
+      "archive": "harness/evidence/158-157-podman-finite-work-arm64-finite-legacy-cancel.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "qualification_pass": false,
+      "retained_refusal_pass": true,
+      "transaction": "b9f57886b7ef7b3f854ac05765238fb4",
+      "pending_cli_policy_refused": true,
+      "pending_records_resources_unchanged": true
+    },
+    {
+      "id": 15712049592,
+      "name": "podman-pty-amd64-pty-signed",
+      "size_in_bytes": 89630,
+      "digest": "sha256:f07a886897a6a0304e8ca1b7bff2f28da84953593ecc059f0f3540d3508de829",
+      "archive": "harness/evidence/158-157-podman-pty-amd64-pty-signed.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1018-aws"
+      },
+      "qualification_pass": false,
+      "failed_test": "-test.run=^TestPodmanJournaledForward$",
+      "closed_diagnostics": [
+        "    podman_provider_acceptance_test.go:384: actual journaled finite command 0 guard refused",
+        "--- FAIL: TestPodmanJournaledForward (27.11s)"
+      ],
+      "intended_pty_work_not_reached": true,
+      "cleanup_errors": [
+        "forward/publication probe unresolved or failed; exact dedicated profile retained, no forward resource adoption/cleanup"
+      ],
+      "fixture_and_service_teardown_skipped": null,
+      "precise_cause": "unknown; no timeout/identity/policy cause inferred",
+      "observation_classification": "INCOMPLETE_FORWARD_PROTOTYPE_DIAGNOSTIC_ONLY",
+      "last_trace": [
+        {
+          "stage": "directory-sync"
+        },
+        {
+          "stage": "file-sync"
+        },
+        {
+          "stage": "file-close"
+        },
+        {
+          "stage": "directory-sync"
+        },
+        {
+          "stage": "request-write",
+          "connection": 7,
+          "method": "POST",
+          "resource": "/v4.9.3/libpod/containers/e01b64fbd5f8684f91b663402a9a2b234b6888c196e1f9ef17aed005c38f5cb8/exec"
+        },
+        {
+          "stage": "response-header",
+          "connection": 7,
+          "status": 201
+        },
+        {
+          "stage": "request-write",
+          "connection": 8,
+          "method": "GET",
+          "resource": "/v4.9.3/libpod/exec/547c7074b3913f546824f3a13a08d9c5e84d1bbe1f33fd44fae140a4aefe9af1/json"
+        },
+        {
+          "stage": "response-header",
+          "connection": 8,
+          "status": 200
+        }
+      ],
+      "phase": "running",
+      "pending": "exec-create",
+      "fixture_deadline_exceeded": false
+    },
+    {
+      "id": 15712024670,
+      "name": "podman-pty-arm64-pty-legacy-authority",
+      "size_in_bytes": 15881,
+      "digest": "sha256:49011b06bfbfa15940b0a506ce6caffee4a9263818c41b0011cfbf667e2a8eac",
+      "archive": "harness/evidence/158-157-podman-pty-arm64-pty-legacy-authority.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "qualification_pass": false,
+      "failed_test": "-test.run=^TestPodmanAuthenticatedLifecycle$",
+      "closed_diagnostics": [
+        "    podman_operations_acceptance_test.go:90: actual direct lifecycle create guard refused: controlled Podman operation readiness",
+        "--- FAIL: TestPodmanAuthenticatedLifecycle (13.49s)"
+      ],
+      "intended_pty_work_not_reached": true,
+      "cleanup_errors": [
+        "source-free lifecycle unresolved or failed; original mutation completion not established, exact fixture retained",
+        "cannot establish container absence"
+      ],
+      "fixture_and_service_teardown_skipped": null,
+      "precise_cause": "unknown; no timeout/identity/policy cause inferred",
+      "observation_classification": "AUTHENTICATED_SYNTHETIC_API_OBSERVATIONS_ONLY",
+      "finite_exec": []
+    },
+    {
+      "id": 15711592347,
+      "name": "podman-pty-amd64-pty-signed-detach",
+      "size_in_bytes": 36508,
+      "digest": "sha256:d60d4a80144d8243b5d34fb71b632c0a1eeabe2c6b19b811e13aed138ee2c28c",
+      "archive": "harness/evidence/158-157-podman-pty-amd64-pty-signed-detach.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1018-aws"
+      },
+      "qualification_pass": false,
+      "failed_test": "-test.run=^TestPodmanAuthenticatedLifecycle$",
+      "closed_diagnostics": [
+        "    podman_operations_acceptance_test.go:258: actual finite exec status: guard refused terminal=false code=0 wire={Status:0 ContentType: Upgrade: Connection:}",
+        "--- FAIL: TestPodmanAuthenticatedLifecycle (12.80s)"
+      ],
+      "intended_pty_work_not_reached": true,
+      "cleanup_errors": [
+        "source-free lifecycle unresolved or failed; original mutation completion not established, exact fixture retained"
+      ],
+      "fixture_and_service_teardown_skipped": true,
+      "precise_cause": "unknown; no timeout/identity/policy cause inferred",
+      "observation_classification": "AUTHENTICATED_SYNTHETIC_API_OBSERVATIONS_ONLY",
+      "finite_exec": [
+        {
+          "argv": [
+            "/probe",
+            "exec-io"
+          ],
+          "exec_id": "",
+          "exit_code": 0,
+          "input_bytes": 0,
+          "refused": true,
+          "terminal_verified": false,
+          "wire": {
+            "status": 0,
+            "content_type": "",
+            "upgrade": "",
+            "connection": ""
+          }
+        }
+      ]
+    }
+  ]
+}

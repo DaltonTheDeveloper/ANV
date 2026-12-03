@@ -307,16 +307,23 @@ func (w *podmanLifecycle) execFinite(ctx context.Context, argv []string, input [
 	return w.execFiniteGated(ctx, argv, input, nil, nil)
 }
 
-func (w *podmanLifecycle) execFiniteGated(ctx context.Context, argv []string, input []byte, held *kernelSession, gates *podmanExecGates) (podmanExecResult, error) {
-	result := podmanExecResult{}
+func (w *podmanLifecycle) execFiniteGated(ctx context.Context, argv []string, input []byte, held *kernelSession, gates *podmanExecGates) (result podmanExecResult, err error) {
+	stage := "finite exec gate configuration"
+	defer func() {
+		if err != nil {
+			err = podmanClosedFailure(err, stage)
+		}
+	}()
 	if w.journaled && (held == nil || gates == nil) || !w.journaled && (held != nil || gates != nil) || gates != nil && (gates.create == nil || gates.created == nil || gates.start == nil || gates.terminal == nil) {
 		return result, Err
 	}
+	stage = "finite exec input/ownership admission"
 	if !validExecInput(argv, input) || w.execBlocked || w.owned(ctx) != nil {
 		return result, Err
 	}
 	workspace := kernelWorkspace{Name: w.volume, Label: "org.anv.run", Transaction: w.transaction}
 	session := held
+	stage = "finite exec original native session"
 	if session == nil {
 		_, fresh, e := w.api.holdKernel(ctx, w.cid, workspace, nil, false)
 		if e != nil {
@@ -332,36 +339,44 @@ func (w *podmanLifecycle) execFiniteGated(ctx context.Context, argv []string, in
 			return result, e
 		}
 	}
+	stage = "finite exec specification"
 	stdin := len(input) > 0
 	spec := podmanExecSpec{AttachStdin: stdin, AttachStdout: true, AttachStderr: true, DetachKeys: execDetachKeys, Cmd: append([]string{}, argv...), Env: []string{}, User: "65534:65534", WorkingDir: "/work"}
 	encoded, encodeErr := json.Marshal(spec)
 	if encodeErr != nil || len(encoded) > 16384 {
 		return result, Err
 	}
+	stage = "finite exec create publication gate"
 	if gates != nil && gates.create() != nil {
 		return result, Err
 	}
 	w.execBlocked = true
+	stage = "finite exec create exchange"
 	_, b, e := w.operation(ctx, podmanExecCreate, w.cid, spec)
 	result.candidate = podmanCandidateCID(b)
 	if e != nil || result.candidate == "" {
 		return result, errPodmanMutationUnknown
 	}
 	result.id = result.candidate
+	stage = "finite exec created inspect exchange"
 	_, b, e = w.operation(ctx, podmanExecInspect, result.id, nil)
 	if e != nil {
 		return result, Err
 	}
+	stage = "finite exec created metadata policy"
 	if _, _, e := podmanExecState(b, result.id, w.cid, argv, stdin, false); e != nil {
 		return result, e
 	}
+	stage = "finite exec created/start publication gates"
 	if gates != nil && (gates.created(result.id) != nil || gates.start(result.id) != nil) {
 		return result, Err
 	}
+	stage = "finite exec authenticated attach"
 	result.wire, result.out, result.stderr, e = podmanExecAttach(ctx, result.id, input, w.dial, w.api.current)
 	if e != nil {
 		return result, e
 	}
+	stage = "finite exec terminal verification"
 	terminal, cancel := context.WithTimeout(ctx, 3*time.Second)
 	defer cancel()
 	for {
@@ -386,16 +401,20 @@ func (w *podmanLifecycle) execFiniteGated(ctx context.Context, argv []string, in
 		case <-timer.C:
 		}
 	}
+	stage = "finite exec final ownership"
 	if w.owned(ctx) != nil {
 		return result, Err
 	}
+	stage = "finite exec final native session"
 	if _, e = session.check(ctx, false); e != nil {
 		return result, e
 	}
+	stage = "finite exec terminal publication gate"
 	if gates != nil && gates.terminal(result.id) != nil {
 		return result, Err
 	}
 	w.execBlocked = false
+	stage = "finite exec reviewed status range"
 	if result.code >= 125 {
 		return result, workRefused("exec status outside reviewed agent range")
 	}

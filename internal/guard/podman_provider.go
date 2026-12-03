@@ -305,10 +305,13 @@ func (g *journaledPodman) execFinite(ctx context.Context, argv []string, input [
 		},
 	}
 	result, e := g.w.execFiniteGated(ctx, argv, input, g.session, hooks)
-	if e != nil || !result.terminal || g.native(ctx, false) != nil {
+	if e != nil {
+		return podmanExecResult{}, podmanStageFailure(g.fail(), "provider finite execution", e)
+	}
+	if !result.terminal || g.native(ctx, false) != nil {
 		// Even a complete visible ACK after a failed return cannot expose a
 		// successful result. The retained chain never permits recovered resume.
-		return podmanExecResult{}, g.fail()
+		return podmanExecResult{}, podmanStageFailure(g.fail(), "provider finite terminal/native postgate", nil)
 	}
 	return result, nil
 }

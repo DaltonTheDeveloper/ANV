@@ -26,15 +26,36 @@ var errPodmanMutationUnknown = errors.New("guard refused: controlled Podman muta
 // callers preserve their original refusal sentinel without rendering a raw
 // transport/provider/guest error or adding it to the errors.Is authority chain.
 type podmanFailureStage struct {
-	base  error
-	stage string
+	base    error
+	stage   string
+	display error // optional closed label; the original identity stays in base
 }
 
-func (e *podmanFailureStage) Error() string { return fmt.Sprintf("%v: %s", e.base, e.stage) }
+func (e *podmanFailureStage) Error() string {
+	base := e.base
+	if e.display != nil {
+		base = e.display
+	}
+	return fmt.Sprintf("%v: %s", base, e.stage)
+}
 func (e *podmanFailureStage) Unwrap() error { return e.base }
 
 func podmanOperationFailure(base error, stage string) error {
 	return &podmanFailureStage{base: base, stage: stage}
+}
+
+// Retain every original errors.Is identity without rendering an arbitrary
+// lower error's text. Only closed source labels enter stage/display.
+func podmanClosedFailure(cause error, stage string) error {
+	display := Err
+	if errors.Is(cause, errPodmanMutationUnknown) {
+		display = errPodmanMutationUnknown
+	}
+	var lower *podmanFailureStage
+	if errors.As(cause, &lower) {
+		stage += ": " + lower.stage
+	}
+	return &podmanFailureStage{base: cause, stage: stage, display: display}
 }
 
 func podmanStageFailure(base error, stage string, cause error) error {
@@ -465,8 +486,14 @@ func (w *podmanLifecycle) prepareCreateMode(ctx context.Context, strict bool) er
 	}
 	version, ve := w.api.readService(ctx, "version")
 	info, ie := w.api.readService(ctx, "info")
-	if ve != nil || ie != nil || podmanAPIReadiness(version, info, w.api.provision) != nil {
-		return workRefused("controlled Podman operation readiness")
+	if ve != nil {
+		return podmanStageFailure(Err, "controlled Podman operation readiness version read", ve)
+	}
+	if ie != nil {
+		return podmanStageFailure(Err, "controlled Podman operation readiness info read", ie)
+	}
+	if podmanAPIReadiness(version, info, w.api.provision) != nil {
+		return workRefused("controlled Podman operation readiness policy")
 	}
 	_, b, e := w.operation(ctx, podmanImageRead, w.image, nil)
 	if e != nil || validatePodmanImage(b, w.image, w.api.provision.profile.Arch) != nil {
