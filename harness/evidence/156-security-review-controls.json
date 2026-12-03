@@ -1,0 +1,17 @@
+{
+  "scope": "offline synthetic report-format controls only; no real pipe/process/provider/native attestation",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest test_finite_authority -v",
+  "cwd": "/workspace/ANV/harness",
+  "methods_passed": 2,
+  "mutation_subcases": 16,
+  "elapsed_seconds": 0.004,
+  "source_sha256": {
+    "harness/finite_authority.py": "9ff5b9e618fce378bd584b00eacde95bfa8f4953a45e43b6ce2005ce30bd778e",
+    "harness/test_finite_authority.py": "1c9ed89df94e7fef7212d9b5326a96d0b7feae6696f061e3a28b41876eef8b8c"
+  },
+  "result": "PASS",
+  "includes_corrected_finding_regressions": [
+    "invented verified_guest_exit_code refused",
+    "expected nonzero guest code refused"
+  ]
+}

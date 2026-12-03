@@ -1,0 +1,10 @@
+amd64-signer-positive: ACCEPTED
+arm64-signer-positive: ACCEPTED
+legacy-plan-positive: ACCEPTED
+rehash-wrong-payload: REFUSED
+rehash-duplicate-done: REFUSED
+unbound-arch: REFUSED
+rehash-owner-footer: REFUSED
+float-capacity: REFUSED
+linked-unchanged-mutation: REFUSED
+PASS 9 synthetic cases

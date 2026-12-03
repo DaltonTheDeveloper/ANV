@@ -1,0 +1,49 @@
+import base64,hashlib,json,zipfile
+from pathlib import Path
+root=Path(__file__).resolve().parents[2]; rows=[]; direct=cli=0
+for a in json.loads((root/'harness/evidence/156-154-finite-results.json').read_text())['artifacts']:
+ data=(root/a['archive']).read_bytes();assert len(data)==a['size_in_bytes'] and 'sha256:'+hashlib.sha256(data).hexdigest()==a['digest']
+ dest=root/'harness/evidence'/('156-154-'+a['name']+'.zip');dest.write_bytes(data)
+ with zipfile.ZipFile(dest) as z:
+  assert len(z.infolist())<=12 and sum(i.file_size for i in z.infolist())<8<<20
+  assert z.getinfo('discovery.json').file_size<4<<20 and z.getinfo('work-normal.log').file_size<=2<<20
+  d=json.loads(z.read('discovery.json'));log=z.read('work-normal.log')
+ assert d['source_commit']=='5865fb247697e8c3224939279bca9992c0388799' and d['host']['system']=='Linux'
+ assert hashlib.sha256(log).hexdigest()==d['work_normal_log']['sha256'] and len(log)==d['work_normal_log']['size_bytes']
+ row={k:a[k] for k in ['id','name','size_in_bytes','digest']};row.update(archive=str(dest.relative_to(root)),host=d['host'],qualification_pass=d['qualification_pass'])
+ if 'cancel' in a['name']:
+  assert d['retained_refusal_pass'] is True and d['qualification_pass'] is False and d['fixture_and_service_teardown_skipped'] is True
+  row['retained_refusal_pass']=True;rows.append(row);continue
+ assert d['qualification_pass'] is True and d['full_product_completion'] is False
+ found=[json.loads(l.split('=',1)[1]) for l in log.decode().splitlines() if l.startswith('ANV_PODMAN_WORK_NORMAL_OBSERVATION=')];assert len(found)==1
+ w=found[0];assert w==d['integrated_finite_work'] and w['qualification_pass'] is True
+ assert '--- PASS: TestPodmanWorkNormalNative (' in log.decode() and '--- SKIP:' not in log.decode()
+ assert all(w[k] is False for k in ['public_work_admitted','pty_qualified','active_cancellation_cleanup_qualified','full_product_completion'])
+ recovery=a['name'].endswith('-recovery');assert w['unspent_seal_cleanup_only_recovery'] is recovery
+ assert len(w['cases'])==w['expected_case_count']==(0 if recovery else 4)
+ row['cases']=[]
+ for c in w['cases']:
+  assert all(c[k] is True for k in ['success','source_retained','exact_resource_sets_restored','manual_patch_tree_verified']) and c['error'] is False
+  rec=[json.loads(base64.b64decode(b,validate=True)) for b in c['records']]
+  assert [r['sequence'] for r in rec]==list(range(len(rec))) and rec[0]['intent']['binding']['transaction']==c['transaction']
+  assert [r['kind'] for r in rec[-8:]]==['work-seal','container-remove-begin','container-remove-ack','container-absent','volume-remove-begin','volume-remove-ack','volume-absent','done']
+  case={k:c[k] for k in ['case','mode','projected','transaction','exit_code','patch_sha256','manual_patch_tree_verified','source_retained','exact_resource_sets_restored']}
+  if 'finite_owner_cli' in c:
+   cli+=1;f=c['finite_owner_cli'];assert f['runtime_state']==c['runtime_state'] and f['transaction']==c['transaction'] and f['records']==c['records']
+   assert all(f[k] is True for k in ['guest_empty_stdin_eof','owner_stdin_writer_held_open','source_retained','complete_done_journal','exact_resource_sets_restored'])
+   assert f['verified_guest_exit_code']==c['exit_code'] and f['owner_cli_exit_code']==(1 if c['exit_code'] else 0) and f['patch_sha256']==c['patch_sha256']
+   out=base64.b64decode(f['captured_stdout'],validate=True);err=base64.b64decode(f['captured_stderr'],validate=True)
+   assert len(out)+len(err)<=1<<20 and hashlib.sha256(out).hexdigest()==f['captured_stdout_sha256'] and hashlib.sha256(err).hexdigest()==f['captured_stderr_sha256']
+   footer=('reviewed patch exported (agent exit status %d; text-100644 convention; original modes unverified)\n'%c['exit_code']).encode()
+   assert out.endswith(footer) and out.splitlines().count(footer.rstrip(b'\n'))==1 and out.splitlines().count(b'ANV_REVIEWED_FINITE_STDIN_EOF')==1 and out.splitlines().count(b'ANV_REVIEWED_DONE')==1
+   assert err==b'ANV_REVIEWED_FINITE_STDERR\n' and all(v not in out+err for v in [b'synthetic-project-value',b'synthetic-host-only'])
+   case['owner_cli']={k:f[k] for k in ['owner_cli_exit_code','verified_guest_exit_code','captured_stdout_sha256','captured_stderr_sha256','guest_empty_stdin_eof','owner_stdin_writer_held_open']}
+  else:direct+=1
+  row['cases'].append(case)
+ rows.append(row)
+assert direct==cli==16 and len(rows)==14
+jobs=json.loads((root/'harness/evidence/156-154-final-jobs.json').read_text());alljobs=[j for r in jobs['runs'] for j in r['jobs']]
+assert len(alljobs)==57 and sum(j['conclusion']=='success' for j in alljobs)==56 and [j['name'] for j in alljobs if j['conclusion']=='failure']==['full-product-completion']
+report={'pr_head_commit':'0ee7357b087b78bb16ab18887b2b929f634368c0','actual_checkout_commit':'5865fb247697e8c3224939279bca9992c0388799','identical_full_git_tree':'a3038b66862ea6579e90bc38348810c371daa4bd','inspection_scope':'Author bounded original ZIP API size/SHA/source, canonical report/raw output/hash/journal relationships and Go per-case receipts. Full trees fetched/compared. No independent native replay, packaged candidate-byte proof, downloaded executable execution or full product qualification. Direct16+CLI16 normal cases and2cleanup-only recoveries pass;4finite cancellation retained-refusal cases validated separately.','full_product_completion':False,'direct_cases':direct,'owner_cli_cases':cli,'artifacts':rows}
+(root/'harness/evidence/156-154-finite-results.json').write_text(json.dumps(report,indent=2)+'\n')
+print('14original ZIPs/API size/SHA/source;16direct+16CLI normal cases and2recovery;4retained-refusals separate;57jobs56success1requiredfullgatefailure')

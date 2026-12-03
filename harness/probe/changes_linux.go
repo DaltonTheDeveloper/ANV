@@ -76,6 +76,7 @@ func reviewedUnexpectedFD() bool {
 }
 
 func reviewedChangeProbe(mode string, hostPaths []string) int {
+	authority := mode == "finite-cli-authority"
 	if os.Getuid() != 65534 || os.Getgid() != 65534 || os.Getenv("API_KEY") != "" || os.Getenv("ANV_SYNTHETIC_LEAK") != "" || os.Getenv("HOME") != "/work/.anv-home" || reviewedUnexpectedFD() {
 		return 42
 	}
@@ -95,6 +96,15 @@ func reviewedChangeProbe(mode string, hostPaths []string) int {
 		}
 		fmt.Println("ANV_REVIEWED_FINITE_STDIN_EOF")
 		fmt.Fprintln(os.Stderr, "ANV_REVIEWED_FINITE_STDERR")
+		if mode == "authority" {
+			// Fixed public output exceeds the acceptance owner's verified pipe
+			// capacity plus consumed prefix. No guest input or host authority.
+			payload := "ANV_FINITE_AUTHORITY_PUBLIC_OUTPUT=" + strings.Repeat("A", 16384) + "\n"
+			if n, e := os.Stdout.WriteString(payload); e != nil || n != len(payload) {
+				return 73
+			}
+			mode = "full"
+		}
 	}
 	fmt.Println("ANV_REVIEWED_CONFINEMENT_OK")
 	fmt.Println("ANV_REVIEWED_MODE=" + mode)
@@ -264,7 +274,17 @@ if s,e:=os.Stat("new-empty.txt");e!=nil||s.Size()!=0{t.Fatal("empty create missi
 t.Log("ANV_REVIEWED_CREATED_TEST")
 }
 `
-		if os.WriteFile("created_test.go", []byte(created), 0600) != nil || runWorkspaceTests("-v") != nil {
+		if os.WriteFile("created_test.go", []byte(created), 0600) != nil {
+			return 64
+		}
+		if authority {
+			// Deliberately deterministic synthetic emission. Actual go test still
+			// runs; its variable timing text is not forwarded by this closed mode.
+			if runWorkspaceTestsOutput(io.Discard, io.Discard, "-v") != nil {
+				return 64
+			}
+			fmt.Println("ANV_FINITE_AUTHORITY_TESTS_PASS")
+		} else if runWorkspaceTests("-v") != nil {
 			return 64
 		}
 		if os.Mkdir(".anv-home/unselected-cache", 0700) != nil || os.WriteFile(".anv-home/unselected-cache/binary", []byte{0, 1, 2, 3}, 0600) != nil {

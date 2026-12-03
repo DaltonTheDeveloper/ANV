@@ -1,0 +1,44 @@
+{
+  "baseline": "d79c25fc821d0ae4f3ca4cc6c04513a8106e20fc",
+  "scope": "eleven-file static finite post-run authority fixture and offline CI registration review",
+  "source_sha256": {
+    ".github/workflows/podman-work.yml": "a292404330f197d8d285837901a22ce628fbaab679c54978feffad2a9201bcdf",
+    "harness/completion.py": "e8be30b7d4cafd68e32831ce07584f1baa8c5fd1b7cc39220187d3c26033121f",
+    "harness/podman_discovery.py": "4a3d62487a825204d9210fc98f77a299c07896f92c739e44b87eb0fd8b488e39",
+    "harness/probe/changes_linux.go": "37539dd2a271b9f1629b89cf2b7685482b0b769668c82d73f7f400ee18ac0851",
+    "harness/probe/main.go": "209e376b9c7000cea425e51cdb2bbfef6d0f279e37ae66e08ff6bd924d33216d",
+    "harness/finite_authority.py": "9ff5b9e618fce378bd584b00eacde95bfa8f4953a45e43b6ce2005ce30bd778e",
+    "harness/test_finite_authority.py": "1c9ed89df94e7fef7212d9b5326a96d0b7feae6696f061e3a28b41876eef8b8c",
+    "internal/guard/podman_finite_owner_acceptance_linux_test.go": "e606c6815970aa15b6efab37dbf4184acb67d1c753bbf35ca4d4e2801678f489",
+    "internal/guard/podman_work_acceptance_linux_test.go": "473769c2bd47a3bbc78df9bc284c98e4db2bd7e68ed3d2e3e3761bcccc5eaaff",
+    "internal/guard/podman_finite_authority_control_linux_test.go": "931b5e377444049075f0825140980227e739bffa9c97b2bdeb8c017395e5e7e2",
+    ".github/workflows/verify.yml": "688c8722bcc1152d50ecec5334b2c422bdd380b3b7c5567bc9d1e4de884ef694"
+  },
+  "unchanged_production_source_sha256": {
+    "cmd/anv/main.go": "f13a1ea0cc851a12bba79f1da8b7b01a297f7cced3fa429f0d4c48f0b692c156",
+    "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f",
+    "internal/guard/podman_owner.go": "a1f19b6f0f4992671e67add9ca4e603a4ad250995f636dd268f055b10a369de1",
+    "internal/guard/podman_owner_linux.go": "d52a5e02476444da4b5afb19266ae337f0885ed2bd9a564d97ff3de840405271",
+    "internal/guard/podman_work_linux.go": "fc21e2c7e181320dc72aa94ab2652359496d2f58569a8e7a52aeb41ec2f156fc",
+    "internal/guard/podman_exec.go": "cbffa1b6efcf263fd4ec1e89c85217dbbbb7a1d3e4cd15930acabd3afbc1cd63",
+    "internal/guard/podman_operations.go": "de4dd7e8647a77f85a146bb33a12c21d485ef4dbc62a62aea4fdc96fa09faefe",
+    "internal/guard/podman_work_cleanup_linux.go": "048d02e4072c96452b0ad173912051476e860b256e29590339b64be7b622324f",
+    "internal/guard/podman_work_recovery_linux.go": "8b404a35ca92bde695f61f55c9cf62e81d5a21e87e31667e11814d3bce3f0960",
+    "internal/guard/podman_exec_tty_linux.go": "f1f163702eaeb2fd92719eea98ac2420308579aa7613315976c728a02c4715e3"
+  },
+  "workflow_shard_extension_only": true,
+  "completion_source_paths_only": true,
+  "git_diff_check_passed": true,
+  "finding_f1_status": "corrected; expected code distinguished from unavailable verified status",
+  "offline_controls": {
+    "path": "/workspace/scratch/anv-156-security-final.controls.json",
+    "sha256": "baef41940091898a442d3156ba236843ce2ead38cb486002336eab3225f44410",
+    "methods_passed": 2,
+    "mutation_subcases": 16
+  },
+  "reviewer_pipe_process_native_provider_network_privileged_operations": false,
+  "report_sha256": "5e59c2c98ce55341f943a157cdd2259c0ff4a9ffc68f3a0ef3be6e0561082d72",
+  "verify_workflow_only_adds_two_offline_test_steps": true,
+  "prior_ten_file_report_sha256": "192a96fd994af6bc0fb79a1a7cb0a6fa23e11b33747b15d2b35daaee84c329fd",
+  "prior_ten_file_manifest_sha256": "bf4eb0b688005140ded970ad077ebaef63f73300f241ab3c06bda6fb96e844b4"
+}

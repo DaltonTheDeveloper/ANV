@@ -219,7 +219,11 @@
       ],
       "evidence": null,
       "backend": "podman",
-      "profile": "generic"
+      "profile": "generic",
+      "partial_progress": {
+        "coverage": "156: source0ee7357 full57CI finishes56componentpass plusrequiredfullgatefailure. Original14finiteZIPs/API size/SHA/source/fulltree checked;16direct+16CLI normalcases/2recovery pass and4finiteSIGTERM retainedrefusals separatelyvalidate. New4finiteauthorityshards/6cases implemented; nativepending, runtimeunchanged. Localrace/vet/39Python pass; both11sourcefinalreviewsmatch/findingsfixed.61newjobs required; nofullcancel/public/nativeVM/WSL2/online/all80qualification.",
+        "evidence": "harness/evidence/156-finite-progress.md"
+      }
     },
     {
       "id": "native:linux/arm64",
@@ -393,7 +397,11 @@
       ],
       "evidence": null,
       "backend": "podman",
-      "profile": "generic"
+      "profile": "generic",
+      "partial_progress": {
+        "coverage": "156: source0ee7357 full57CI finishes56componentpass plusrequiredfullgatefailure. Original14finiteZIPs/API size/SHA/source/fulltree checked;16direct+16CLI normalcases/2recovery pass and4finiteSIGTERM retainedrefusals separatelyvalidate. New4finiteauthorityshards/6cases implemented; nativepending, runtimeunchanged. Localrace/vet/39Python pass; both11sourcefinalreviewsmatch/findingsfixed.61newjobs required; nofullcancel/public/nativeVM/WSL2/online/all80qualification.",
+        "evidence": "harness/evidence/156-finite-progress.md"
+      }
     },
     {
       "id": "native:darwin/amd64",

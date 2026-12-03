@@ -1,6 +1,20 @@
 # Full product completion is BLOCKED
 
-## Current155: live CI progress and review priorities
+## Current156: finite workflow passes; authority checks added
+
+Source0ee7357 finishes56componentjobsPASS/1required-full-product-failure.
+Fourteen original finite ZIPs/source/size/hash checks retain all16direct and16CLI
+normal cases, both recoveries and4strict cancellation retained-refusals. These
+are scoped native Linux components, not public/full-cancel/full-product admission.
+
+Added4actual finite owner authority shards/6cases: verified pipe ordering pauses
+publication before synthetic plan/signer mutation; exact output/refusal/no patch,
+normal done/resources/originals remain required. Production runtime unchanged.
+Local race/vet/39Python pass; both final11-source reviews match with no remaining
+finding. New native acceptance is pending. CI now61jobs. Read [156 evidence](../../harness/evidence/156-finite-progress.md) and the current review brief.
+Goal ACTIVE; full cross-platform release BLOCKED/all80 aggregate gates pending.
+
+## Historical155: live CI progress and review priorities
 
 At source0ee7357, all four new finite cancellation jobs and both recovery jobs
 report success; all six native CLI/core targets and assembly report success.
@@ -14,7 +28,7 @@ dependency/network/auth/online agents and final release artifacts remain require
 Read [155 progress](../../harness/evidence/155-progress.md) for what exists, actual blockers and what reviewers should prioritize.
 Goal ACTIVE; full cross-platform release BLOCKED/all80 aggregate gates pending.
 
-## Current154: bounded normal shards and finite cancellation checks
+## Historical154: bounded normal shards and finite cancellation checks
 
 All16direct/16CLI/2recovery cases are preserved in separate900s normal contexts;
 source153's paired8transaction jobs hit that cap after10completed pairs. Four

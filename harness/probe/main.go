@@ -225,13 +225,17 @@ func main() {
 }
 
 func runWorkspaceTests(extra ...string) error {
+	return runWorkspaceTestsOutput(os.Stdout, os.Stderr, extra...)
+}
+
+func runWorkspaceTestsOutput(stdout, stderr io.Writer, extra ...string) error {
 	args := append([]string{"test", "-p=1"}, extra...)
 	args = append(args, "./...")
 	c := exec.Command("/opt/go/bin/go", args...)
 	// Keep the public cold-cache compiler fixture within the existing sandbox
 	// budget; do not enlarge resource limits to make an acceptance test pass.
 	c.Env = append(os.Environ(), "CGO_ENABLED=0", "GOMAXPROCS=1", "GOMEMLIMIT=96MiB", "GOGC=25")
-	c.Stdout = os.Stdout
-	c.Stderr = os.Stderr
+	c.Stdout = stdout
+	c.Stderr = stderr
 	return c.Run()
 }

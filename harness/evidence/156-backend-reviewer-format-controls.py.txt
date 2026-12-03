@@ -1,0 +1,24 @@
+"""Independent synthetic format controls; no native/provider proof."""
+import base64, copy, hashlib, pathlib, sys
+sys.path.insert(0,str(pathlib.Path(__file__).parent/'harness'))
+from test_finite_authority import FiniteAuthorityReportTests
+from finite_authority import validate_finite_authority_row
+base=FiniteAuthorityReportTests().row()
+def change_raw(row,label,fn):
+ f=row['finite_owner_cli'];raw=fn(base64.b64decode(f['captured_'+label]));f['captured_'+label]=base64.b64encode(raw).decode();f['captured_'+label+'_sha256']=hashlib.sha256(raw).hexdigest()
+cases=[]
+cases.append(('amd64-signer-positive',copy.deepcopy(base),True))
+r=copy.deepcopy(base);r['native_arch']='arm64';change_raw(r,'stdout',lambda b:b.replace(b'ARCH=amd64',b'ARCH=arm64'));cases.append(('arm64-signer-positive',r,True))
+r=copy.deepcopy(base);r['projected']=False;r['mode']='plan-change';r['finite_owner_cli']['authority_mutation']['mode']='plan-change';cases.append(('legacy-plan-positive',r,True))
+r=copy.deepcopy(base);change_raw(r,'stdout',lambda b:b.replace(b'A'*16384,b'B'+b'A'*16383));cases.append(('rehash-wrong-payload',r,False))
+r=copy.deepcopy(base);change_raw(r,'stdout',lambda b:b+b'ANV_REVIEWED_DONE\n');cases.append(('rehash-duplicate-done',r,False))
+r=copy.deepcopy(base);r['native_arch']='arm64';cases.append(('unbound-arch',r,False))
+r=copy.deepcopy(base);change_raw(r,'stderr',lambda b:b+b'reviewed patch exported\n');cases.append(('rehash-owner-footer',r,False))
+r=copy.deepcopy(base);r['finite_owner_cli']['publication_pacing']['pipe_capacity_bytes']=4096.0;cases.append(('float-capacity',r,False))
+r=copy.deepcopy(base);r['finite_owner_cli']['authority_mutation']['after_sha256']='a'*64;r['authority_after_sha256']='a'*64;cases.append(('linked-unchanged-mutation',r,False))
+for name,row,want in cases:
+ try:validate_finite_authority_row(row);accepted=True
+ except (AssertionError,KeyError,ValueError,TypeError):accepted=False
+ if accepted!=want:raise RuntimeError(name+' unexpected acceptance='+str(accepted))
+ print(name+': '+('ACCEPTED' if accepted else 'REFUSED'))
+print('PASS '+str(len(cases))+' synthetic cases')

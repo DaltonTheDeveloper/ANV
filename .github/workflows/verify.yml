@@ -22,6 +22,8 @@ jobs:
       - run: python3 -m unittest discover -s harness -p test_publication_matrix.py
       - run: python3 -m unittest discover -s harness -p test_reviewed_controls.py
       - run: python3 -m unittest discover -s harness -p test_reviewed_candidate.py
+      - run: python3 -m unittest discover -s harness -p test_podman_work_finite_cancel.py
+      - run: python3 -m unittest discover -s harness -p test_finite_authority.py
       - run: python3 harness/evidence/096-validator-regressions.py
       - run: python3 harness/evidence/100-publication-validator-regressions.py
   full-product-completion:

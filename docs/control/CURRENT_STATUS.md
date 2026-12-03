@@ -1,35 +1,41 @@
 # ANV current progress for review
 
-Updated 2026-12-03 10:16 UTC. Branch `feat/anv-v0.1-verification`, draft PR #2.
+Updated 2026-12-03 10:42 UTC. Branch `feat/anv-v0.1-verification`, draft PR #2.
 Goal active. Full v0.1 release blocked; no merge or publication authorized.
 
-The experimental finite offline owner edit/test/patch workflow is implemented.
-At source0ee7357 all four new finite SIGTERM retained-refusal jobs, both recovery
-jobs, all six native CLI/core targets and candidate assembly report success.
-The latest snapshot is35successful/21running/1failed required full-product gate
-across57jobs. Eight finite normal shards are still running. These are job-status
-observations; original new artifact inspection and complete qualification remain
-pending. Cancellation retains unresolved state; automatic active cleanup remains
-unfinished. See [finite usage](../FINITE_PODMAN_WORKFLOW.md).
+The experimental finite offline owner edit/test/patch workflow now passes all16
+actual owner CLI normal cases at source0ee7357, across native Linux AMD64/ARM64
+and signed/legacy modes. All16 direct cases and both cleanup-only recoveries also
+pass. Four finite SIGTERM retained-refusal cases pass; they retain unresolved
+state and do not implement automatic active cleanup. Fourteen original ZIPs,
+source/tree/API sizes/hashes and bounded report inspection are committed.
 
-Source153's four paired normal shards exceeded900seconds; phase154 separates
-direct and CLI contexts without removing cases or increasing the deadline. Its
-separate ARM64 PTY authority failure remains unexplained. Earlier failed traces
-remain preserved, even when later jobs pass.
+Final source0ee7357 CI:56component jobs pass and the required full-product gate
+fails. Six native CLI/core targets and assembly, Docker workflows, both Podman
+baselines, publication,20PTY and14finite jobs pass. Earlier unknown failures
+remain preserved; later passes do not explain their causes. No packaged-candidate
+byte proof or independent native replay is claimed for this checkpoint.
 
-The critical remaining product work is active cancellation/recovery and common
-public backend use; Windows/macOS VM and WSL2 equivalence; portable trusted-app
-injection; dependency/network/limited authentication and real online agent use;
-then final six-platform packaging, reproducibility and independent review.
-No Linux subset can complete the full contract. Runner/account selection remains
-deferred by the owner and does not prevent current implementation work.
+New156 adds four native finite authority shards/six cases. A fixed owner pipe
+pauses output publication before synthetic plan/signer mutation; exact complete
+output, owner refusal/no patch and normal native cleanup are required. Guest
+status in these negatives is expected, not a verified status receipt. Production
+runtime is unchanged. Local race/vet/39Python and both11-source independent reviews pass;
+status-label and classification-check findings are fixed. New native authority and current-source61job results remain pending.
 
-To speed review, inspect concrete workflow gaps and failed native traces, reuse
-passed checks where source permits, and avoid spending each increment on another
-standalone model verifier. There is no defensible full-product date yet, and no
-recorded cause for prior UI policy messages.
+Critical remaining product work: unknown outcomes and active cancellation/
+recovery/public backend use; Windows/macOS VM and actual WSL2 equivalence;
+portable trusted-app injection; dependency/network/limited authentication and
+real online agents; final six-platform packages/reproducibility/docs/review.
+All80 aggregate gates remain pending. No Linux subset can complete the contract.
+Runner/account choices remain deferred by the owner; implementation continues.
 
-[155 checkpoint and review priorities](../../harness/evidence/155-progress.md)
-contains the job snapshot, scope, blockers and next work. [Handoff](../../HANDOFF.md),
-[completion contract](../../harness/COMPLETION_CONTRACT.json) and
-[release gate](../../RELEASE_GATE.json) preserve all80 required aggregate gates.
+Review concrete workflow gaps and original failed traces, reuse passed checks
+where source permits, and avoid substituting another model verifier for a usable
+product increment. No defensible full-product date or cause for earlier UI policy
+messages is established.
+
+[156 evidence and reproduction](../../harness/evidence/156-finite-progress.md),
+[finite usage](../FINITE_PODMAN_WORKFLOW.md), [handoff](../../HANDOFF.md),
+[completion contract](../../harness/COMPLETION_CONTRACT.json),
+[release gate](../../RELEASE_GATE.json).

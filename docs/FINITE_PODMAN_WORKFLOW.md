@@ -1,6 +1,9 @@
 # Experimental finite Podman coding workflow
 
-Implemented in153; actual new CLI qualification is pending. Use synthetic data.
+Implemented in153. All16 actual native owner normal cases pass at source0ee7357
+(AMD64/ARM64, signed/legacy); original artifacts are retained in
+[156 evidence](../harness/evidence/156-154-finite-results.json). New authority
+acceptance and current-source refresh are pending. Use synthetic data.
 This explicit owner path requires native rootful Linux, an already provisioned
 [protected Podman service](design/PODMAN_SERVICE.md), a reviewed immutable image,
 and a private runtime-state directory. The default backend remains Docker.
@@ -66,5 +69,7 @@ Fresh actual acceptance must cover signed/legacy owner CLI cases on AMD64/ARM64,
 empty guest stdin while an unused owner pipe stays open, verified0/7 status,
 create/edit/delete/noop, exact separate patch application, original retention,
 native done journals and resource cleanup. The existing direct finite tests stay
-required. Native finite cancellation/unknown/authority cases remain unqualified.
+required. Four finite SIGTERM retained-refusal cases pass at source0ee7357. They prove
+refusal/retention, not active cleanup. Native finite unknown/authority cases and
+current-source refresh remain unqualified.
 See [current status](control/CURRENT_STATUS.md) and [153 evidence](../harness/evidence/153-finite-owner-workflow.md).

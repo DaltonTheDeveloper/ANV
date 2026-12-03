@@ -16,6 +16,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"reflect"
+	"runtime"
 	"sort"
 	"strings"
 	"syscall"
@@ -39,7 +40,8 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	projectedCases := []bool{}
 	needRecovery := shard == "recovery"
 	pty := strings.HasPrefix(shard, "pty-")
-	finiteCLIShard := shard == "cli-legacy" || shard == "cli-signed"
+	finiteAuthorityShard := shard == "cli-legacy-authority" || shard == "cli-signed-authority"
+	finiteCLIShard := shard == "cli-legacy" || shard == "cli-signed" || finiteAuthorityShard
 	finiteCancelShard := shard == "finite-legacy-cancel" || shard == "finite-signed-cancel"
 	authorityShard := strings.HasSuffix(shard, "-authority")
 	detachShard := strings.HasSuffix(shard, "-detach")
@@ -53,6 +55,12 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	}
 	cancelShard := strings.HasSuffix(shard, "-cancel") || detachShard || hangupShard
 	modes := []string{"full", "stream-failure", "all-deleted", "noop"}
+	if finiteAuthorityShard {
+		modes = []string{"plan-change"}
+		if shard == "cli-signed-authority" {
+			modes = append(modes, "signer-change")
+		}
+	}
 	if finiteCancelShard {
 		modes = []string{"owner-sigterm"}
 	}
@@ -64,9 +72,9 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 		modes = []string{mode}
 	}
 	switch shard {
-	case "legacy", "cli-legacy", "pty-legacy", "pty-legacy-authority", "pty-legacy-cancel", "pty-legacy-detach", "pty-legacy-hangup", "finite-legacy-cancel":
+	case "legacy", "cli-legacy", "cli-legacy-authority", "pty-legacy", "pty-legacy-authority", "pty-legacy-cancel", "pty-legacy-detach", "pty-legacy-hangup", "finite-legacy-cancel":
 		projectedCases = []bool{false}
-	case "signed", "cli-signed", "pty-signed", "pty-signed-authority", "pty-signed-cancel", "pty-signed-detach", "pty-signed-hangup", "finite-signed-cancel":
+	case "signed", "cli-signed", "cli-signed-authority", "pty-signed", "pty-signed-authority", "pty-signed-cancel", "pty-signed-detach", "pty-signed-hangup", "finite-signed-cancel":
 		projectedCases = []bool{true}
 	case "recovery":
 	default:
@@ -140,6 +148,10 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 		}
 		if finiteCLIShard {
 			observation["classification"] = "ACTUAL_NATIVE_PODMAN_FINITE_OWNER_NORMAL_COMPONENT_ONLY"
+		}
+		if finiteAuthorityShard {
+			observation["classification"] = "ACTUAL_NATIVE_PODMAN_FINITE_OWNER_AUTHORITY_REFUSAL_COMPONENT_ONLY"
+			observation["postrun_authority_refusal_only"] = true
 		}
 		if finiteCancelShard {
 			observation["classification"] = "ACTUAL_NATIVE_PODMAN_FINITE_CANCEL_RETAINED_REFUSAL_ONLY"
@@ -355,7 +367,14 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 					finiteCLIProof = checkPodmanFiniteOwnerCLI(t, ctx, finiteOwnerCLIControl{cli: cli, profile: profile, image: image, base: base, snapshot: snapshot, digest: digest, owner: owner, source: source, key: key, mode: mode, projected: projected, env: env, plan: rawPlan, patch: patch, originals: originals, originalInfo: originalInfo})
 					state = finiteCLIProof["runtime_state"].(string)
 					result.transaction = finiteCLIProof["transaction"].(string)
-					result.code = finiteCLIProof["verified_guest_exit_code"].(int)
+					if finiteAuthorityShard {
+						ownerExit = finiteCLIProof["owner_cli_exit_code"].(int)
+						result.code = ownerExit
+						mutation := finiteCLIProof["authority_mutation"].(map[string]any)
+						authorityBefore, authorityAfter = mutation["before_sha256"].(string), mutation["after_sha256"].(string)
+					} else {
+						result.code = finiteCLIProof["verified_guest_exit_code"].(int)
+					}
 					result.out, result.stderr = finiteCLIProof["captured_stdout"].([]byte), finiteCLIProof["captured_stderr"].([]byte)
 				} else if finiteCancelShard {
 					var diagnostic []byte
@@ -383,6 +402,9 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				}
 				if finiteCLIShard {
 					row["finite_owner_cli"] = finiteCLIProof
+					if finiteAuthorityShard {
+						row["native_arch"] = runtime.GOARCH
+					}
 					row["runtime_state"] = state
 				}
 				defer func() {
@@ -405,6 +427,9 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 				var expectedStderr []byte
 				if finiteCLIShard {
 					expectedStderr = []byte("ANV_REVIEWED_FINITE_STDERR\n")
+					if finiteAuthorityShard {
+						expectedStderr = append(expectedStderr, []byte("ANV: operation refused (invalid input, permissions, or incomplete feature)\n")...)
+					}
 				}
 				if result.code != want || !bytes.Equal(result.stderr, expectedStderr) || !pty && !finiteCancelShard && !bytes.Contains(result.out, []byte("ANV_REVIEWED_DONE\n")) || bytes.Contains(result.out, []byte("synthetic-project-value")) {
 					t.Fatal("real agent/test result")
@@ -464,7 +489,9 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 					row["owner_authority_refused"], row["patch_withheld"] = true, true
 					row["authority_before_sha256"], row["authority_after_sha256"] = authorityBefore, authorityAfter
 					row["exit_code"], row["exit_code_role"] = ownerExit, "owner-refusal-not-guest-status"
-					fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CASE_END="+name)
+					if pty {
+						fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CASE_END="+name)
+					}
 					return
 				}
 				expected := podmanNormalExpectedTree(t, baseline.Files(), mode)
