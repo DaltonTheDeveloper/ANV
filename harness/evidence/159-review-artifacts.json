@@ -250,5 +250,115 @@
     "original_path": "/workspace/scratch/anv-159-required-final.txt",
     "sha256": "fb57e2173821299c3f4393f126f98fddb29331df637b64cd7ed782b4156ffdd1",
     "saved_path": "harness/evidence/159-author-required-final.txt"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/oracle_initial_test.go",
+    "sha256": "a0abb4a3cdbdd0905ccc7c0d855d8ee87f77e4af0bde180fa248c1d1080ab788",
+    "saved_path": "harness/evidence/159-security-oracle-36975b0b-oracle_initial_test.go.txt"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/oracle_final_test.go",
+    "sha256": "1893938398aed784db885619a29e822110c7bf4e6ef9847b2397d466d796d235",
+    "saved_path": "harness/evidence/159-security-oracle-dfd7f4d9-oracle_final_test.go.txt"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/overlay.json",
+    "sha256": "6d6f11474e822e71b4ef9680688856909a408797eb63da571b6c1fb49d75fc72",
+    "saved_path": "harness/evidence/159-security-oracle-7da7e872-overlay.json"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/overlay-final.json",
+    "sha256": "7b214c012d62a021d957af3fe1e347527987fa7cc5148c99f3dcdec118ad5818",
+    "saved_path": "harness/evidence/159-security-oracle-0392e9ee-overlay-final.json"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/replay.py",
+    "sha256": "c0b2e52d8de8d3e120c2a7616553daf970976bf1b589f11571c4b5cec787e80b",
+    "saved_path": "harness/evidence/159-security-oracle-c29724b0-replay.py.txt"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/initial-results.json",
+    "sha256": "56e0579173026802dd9d53aecbc4e52d5a9d27d17b01cb18bc27ea4fd2359568",
+    "saved_path": "harness/evidence/159-security-oracle-59435a03-initial-results.json"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/final-results.json",
+    "sha256": "3548b7462ff7ea9f5713ec790fddb428ebe8eb83cfc2691b4bf4e82a9251fc8e",
+    "saved_path": "harness/evidence/159-security-oracle-cf6285d5-final-results.json"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/initial-finding.json",
+    "sha256": "ffcea97ad5ef3976f99255844d380eaa3959617702a2581609862ccfee622778",
+    "saved_path": "harness/evidence/159-security-oracle-eb1da9a1-initial-finding.json"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/positive-initial.log",
+    "sha256": "5f67db443344dfb37b7f9631a5b0787c0b6ef0f920de047b22925cb04fc57bd9",
+    "saved_path": "harness/evidence/159-security-oracle-d8e19ca5-positive-initial.log"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/positive-final.log",
+    "sha256": "5f67db443344dfb37b7f9631a5b0787c0b6ef0f920de047b22925cb04fc57bd9",
+    "saved_path": "harness/evidence/159-security-oracle-29849fec-positive-final.log"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/reachable_else-initial.log",
+    "sha256": "5f67db443344dfb37b7f9631a5b0787c0b6ef0f920de047b22925cb04fc57bd9",
+    "saved_path": "harness/evidence/159-security-oracle-8351fc09-reachable_else-initial.log"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/reachable_else-final.log",
+    "sha256": "7b54e3e0232adb35bbda19b9a23e90b43e635a0d7c2a07d224b9f8de9984b539",
+    "saved_path": "harness/evidence/159-security-oracle-49b5e678-reachable_else-final.log"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/flag_assignment-initial.log",
+    "sha256": "5f67db443344dfb37b7f9631a5b0787c0b6ef0f920de047b22925cb04fc57bd9",
+    "saved_path": "harness/evidence/159-security-oracle-9fda56e6-flag_assignment-initial.log"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/flag_assignment-final.log",
+    "sha256": "65f1695dbb76469f57578e40ce72c3ab22653ceebafdad27babfb72f1e806087",
+    "saved_path": "harness/evidence/159-security-oracle-1b1d3cc7-flag_assignment-final.log"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/reachable_initializer-initial.log",
+    "sha256": "5f67db443344dfb37b7f9631a5b0787c0b6ef0f920de047b22925cb04fc57bd9",
+    "saved_path": "harness/evidence/159-security-oracle-c445219f-reachable_initializer-initial.log"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/reachable_initializer-final.log",
+    "sha256": "7b54e3e0232adb35bbda19b9a23e90b43e635a0d7c2a07d224b9f8de9984b539",
+    "saved_path": "harness/evidence/159-security-oracle-f6fcb66a-reachable_initializer-final.log"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/positive/podman_provider.go",
+    "sha256": "53b326148528a5c568f27b0bf0a8d6874ffbec6ec8958681f0c056fa8b14b51f",
+    "saved_path": "harness/evidence/159-security-oracle-dc59dfc9-podman_provider.go.txt"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/reachable_else/podman_provider.go",
+    "sha256": "7755125e1190a8d25f8ba3eec5885acefb15778f38346ceb094285e981656b2f",
+    "saved_path": "harness/evidence/159-security-oracle-8aff8ea4-podman_provider.go.txt"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/flag_assignment/podman_provider.go",
+    "sha256": "c1708b834dacfa430f1e710c92924177df90cb6455c7e13d59f15ebcbf8c3f06",
+    "saved_path": "harness/evidence/159-security-oracle-d8839480-podman_provider.go.txt"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-oracle-controls/reachable_initializer/podman_provider.go",
+    "sha256": "427c37919edc7687409b69122e35cc3e634814e1efbe763068afdec9a056222a",
+    "saved_path": "harness/evidence/159-security-oracle-cc64ed77-podman_provider.go.txt"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-full-race.txt",
+    "sha256": "e713997903faee85a72edd03e5a7fce176bb94143275ea9a9322047b1db067fe",
+    "saved_path": "harness/evidence/159-author-full-race-initial-failure.txt"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-159-new-snapshot.json",
+    "sha256": "ae2329e8491030eff11f9c0439c6dca92045c5e8e6f6038e44fb86807b198505",
+    "saved_path": "harness/evidence/159-ci-in-progress.json"
   }
 ]

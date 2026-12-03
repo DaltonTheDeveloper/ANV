@@ -34,3 +34,7 @@ explicit network policies and separately limited real Codex/Claude/generic auth,
 full native positive-negative matrix, final six-platform packages/reproduction and
 final independent review. Runner/account choices remain deferred by the owner.
 There is no defensible full-product completion date yet.
+
+Pushed implementation: [`a2e0ef8`](https://github.com/DaltonTheDeveloper/ANV/commit/a2e0ef826060abce960e9e04c4add856170a3e0c).
+Native CI is in progress; [source-pinned run links/snapshot](../../harness/evidence/159-current-workflow.md#pushed-source-and-live-ci-checkpoint).
+No new-feature native pass is claimed until its complete receipts are checked.

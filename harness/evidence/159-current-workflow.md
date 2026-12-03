@@ -122,3 +122,22 @@ real Codex/Claude/generic authentication, full positive-negative native matrix,
 final six-platform installers/packages/reproduction and final independent review.
 Runner/account choices remain deferred by the owner. No reliable full-product ETA
 is supported by the unfinished integrations and acceptance gates.
+
+## Pushed source and live CI checkpoint
+
+Implementation source is `a2e0ef826060abce960e9e04c4add856170a3e0c`, pushed to
+the existing branch and PR #2. [Partial65-job snapshot](159-ci-in-progress.json)
+is NOT a final cohort result or feature qualification. The required full-product
+gate fails as expected; remaining native workflows must finish. Follow these runs:
+
+- [finite work/new rejected-result cases](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47108986075)
+- [Podman PTY](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47108986132)
+- [six native core targets/assembly](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47108986180)
+- [verify/full gate](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47108986059)
+
+Security review's nested oracle controls and the first failing full-race log are
+also retained in the [artifact index](159-review-artifacts.json). The follow-up
+commit is documentation/evidence only and uses `[skip ci]` to avoid duplicating
+the running source-matched cohort. No implementation, security or build file
+changes or gate waivers accompany it. Read results against their exact source,
+not the follow-up documentation commit. Leave current native acceptance pending.
