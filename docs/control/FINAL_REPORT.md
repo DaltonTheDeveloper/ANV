@@ -1,22 +1,18 @@
 # Full product completion is BLOCKED
 
-## Current144: separate images and preserve complete CI evidence
+## Current145: native failure boundaries and failed-case stop
 
-Two143 ARM64 finite shards failed the old lifecycle prelude before Work; the
-new diagnostic identifies DELETE transport timeout, with the exact result/cause
-still unknown. Original ZIPs and digests are retained. The143 PR PTY run passes4/4shards/8normalcases; actual9e63merge tree equals
-2725head. Independent captured-data review passes; public/fullcancel stays
-unqualified. New144 PTY has2/4passinglegacyshards; AMDsigned fails after subprocess/before
-terminalACK, ARMsigned completes GoTest then fails exact cleanup unknown.
-Both failures retain prefixes/no patch.144 separates
-the original minimal prelude from the
-full Go Work image; actual large-image Work and product teardown stay mandatory.
-It also removes duplicate feature push/PR families while preserving every PR,
-main-push/manual job and queuing behind active runs. No gate is promoted.
-Read [144 evidence, exact changes, reviews and reproduction](../../harness/evidence/144-native-results-and-image-separation.md).
-Earlier143 findings, six passing2c633finite shards and failed142 PTY artifacts
-remain in their original phase evidence. Full cross-platform goal ACTIVE/release
-BLOCKED; no merge/publication.
+Source144finishes22/22ordinaryjobs,4/6finite/recovery and2/4newPTYshards;
+full-product gate fails as required. Both ARM64 finite shards run4cases each,
+all8 fail exact cleanup unknown; original ZIPs/digests retained. Signed PTY has
+distinct AMDpre-terminal/ARMpost-seal-delete unknown outcomes. No patch/cleanup
+or public/full-cancel qualification follows.145 preserves closed lower stages
+and original failure classes, samples context status before cancellation, and
+stops fixture transactions after the first failed case while all4 remain required.
+All provider/IO/cleanup predicates/budgets/joins/no-retry rules stay unchanged.
+Read [145 evidence, reviews, reproduction and remaining work](../../harness/evidence/145-native-failure-boundaries.md).
+Earlier143 PR4/4PTY/8normalcase proof/data review remains historical in144;
+new145 native results are pending. Full goal ACTIVE/releaseBLOCKED/all80pending.
 
 The owner expanded the mandatory goal beyond the completed Linux/offline milestone.
 RELEASE_GATE.json is now BLOCKED for the full Windows/macOS/Linux amd64+arm64 and

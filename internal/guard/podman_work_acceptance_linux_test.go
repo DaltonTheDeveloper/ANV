@@ -114,7 +114,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 	for _, projected := range projectedCases {
 		for _, mode := range modes {
 			name := fmt.Sprintf("%t-%s", projected, mode)
-			t.Run(name, func(t *testing.T) {
+			if !t.Run(name, func(t *testing.T) {
 				base, e := os.MkdirTemp("", "anv-native-podman-work-")
 				if e != nil {
 					t.Fatal(e)
@@ -311,7 +311,11 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 					row["stdout_capture"] = "external-owned-terminal-transcript"
 					fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CASE_END="+name)
 				}
-			})
+			}) {
+				// Preserve the failed owner/profile before starting another Work
+				// transaction. All expected cases remain mandatory for success.
+				t.FailNow()
+			}
 		}
 	}
 	if !needRecovery {

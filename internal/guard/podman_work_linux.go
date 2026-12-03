@@ -162,7 +162,7 @@ func workPodmanSession(ctx context.Context, profile, state, image string, files 
 		agent, e = g.execTTY(ctx, plan.argv, terminal)
 	}
 	if e != nil || !agent.terminal || agent.code < 0 || agent.code >= 125 {
-		return result, workRefused("Podman Work agent outcome unresolved")
+		return result, podmanStageFailure(Err, "Podman Work agent outcome unresolved", e)
 	}
 	if g.transition(ctx, podmanContainerPause) != nil {
 		return result, workRefused("Podman Work final pause")

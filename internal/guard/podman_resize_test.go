@@ -46,6 +46,29 @@ func TestPodmanHTTPTransportClosedDiagnostics(t *testing.T) {
 	}
 }
 
+func TestPodmanClosedStagePreservesCallerClassAndHidesRawCause(t *testing.T) {
+	private := errors.New("private provider endpoint and payload")
+	for _, base := range []error{Err, errPodmanMutationUnknown} {
+		lower := podmanOperationFailure(errPodmanMutationUnknown, "HTTP exchange transport timeout")
+		for _, tc := range []struct {
+			cause  error
+			detail string
+		}{{nil, ""}, {private, ""}, {context.Canceled, ""}, {context.DeadlineExceeded, ""},
+			{lower, ": HTTP exchange transport timeout"}, {errors.Join(private, lower), ": HTTP exchange transport timeout"}} {
+			got := podmanStageFailure(base, "owner boundary", tc.cause)
+			want := base.Error() + ": owner boundary" + tc.detail
+			if got.Error() != want || strings.Contains(got.Error(), "private") || errors.Is(got, private) {
+				t.Fatal("closed diagnostics exposed raw cause", got)
+			}
+			for _, sentinel := range []error{Err, errPodmanMutationUnknown, context.Canceled, context.DeadlineExceeded} {
+				if errors.Is(got, sentinel) != errors.Is(base, sentinel) {
+					t.Fatal("diagnostics changed caller failure classification", got)
+				}
+			}
+		}
+	}
+}
+
 func TestPodmanResizeClosedWireAndRefusals(t *testing.T) {
 	id := strings.Repeat("c", 64)
 	dial, count := operationWire(t, operationResponse(201, ""), func(r *http.Request) {

@@ -22,8 +22,27 @@ import (
 
 var errPodmanMutationUnknown = errors.New("guard refused: controlled Podman mutation outcome unresolved")
 
+// Only internal closed labels enter stage. Carrying the label separately lets
+// callers preserve their original refusal sentinel without rendering a raw
+// transport/provider/guest error or adding it to the errors.Is authority chain.
+type podmanFailureStage struct {
+	base  error
+	stage string
+}
+
+func (e *podmanFailureStage) Error() string { return fmt.Sprintf("%v: %s", e.base, e.stage) }
+func (e *podmanFailureStage) Unwrap() error { return e.base }
+
 func podmanOperationFailure(base error, stage string) error {
-	return fmt.Errorf("%w: %s", base, stage)
+	return &podmanFailureStage{base: base, stage: stage}
+}
+
+func podmanStageFailure(base error, stage string, cause error) error {
+	var lower *podmanFailureStage
+	if errors.As(cause, &lower) {
+		stage += ": " + lower.stage // no raw cause text or extra wrapped sentinel
+	}
+	return podmanOperationFailure(base, stage)
 }
 
 // Closed labels only: no endpoint, provider text, response or wrapped raw error.

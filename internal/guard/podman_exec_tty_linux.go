@@ -31,6 +31,12 @@ func (t *podmanTerminal) size() (unix.Winsize, error) {
 }
 
 func podmanExecTTYAttach(ctx context.Context, id string, terminal *podmanTerminal, dial func(context.Context, string, string) (net.Conn, error), current func(context.Context) error, resize func(context.Context, uint16, uint16) error) (wire podmanExecWire, err error) {
+	stage := "TTY attach admission"
+	defer func() {
+		if err != nil {
+			err = podmanStageFailure(err, stage, nil)
+		}
+	}()
 	if !regexpContainerID(id) || ctx.Err() != nil || current(ctx) != nil || terminal == nil || resize == nil {
 		return wire, Err
 	}
@@ -40,6 +46,7 @@ func podmanExecTTYAttach(ctx context.Context, id string, terminal *podmanTermina
 	}
 	session, stopSession := context.WithTimeout(ctx, time.Hour)
 	defer stopSession()
+	stage = "TTY authenticated dial"
 	conn, e := dial(session, "unix", "")
 	if e != nil {
 		return wire, Err
@@ -56,6 +63,7 @@ func podmanExecTTYAttach(ctx context.Context, id string, terminal *podmanTermina
 		conn.Close()
 	}()
 	defer func() { stopIO(); conn.Close(); <-watchDone }()
+	stage = "TTY upgrade request/deadline"
 	if conn.SetDeadline(time.Now().Add(3*time.Second)) != nil {
 		return wire, Err
 	}
@@ -76,6 +84,7 @@ func podmanExecTTYAttach(ctx context.Context, id string, terminal *podmanTermina
 	header := &execHeaderReader{conn: conn, remaining: 16384}
 	buffer := bufio.NewReader(header)
 	response, e := http.ReadResponse(buffer, req)
+	stage = "TTY upgrade response"
 	if e != nil {
 		return wire, errPodmanMutationUnknown
 	}
@@ -84,6 +93,7 @@ func podmanExecTTYAttach(ctx context.Context, id string, terminal *podmanTermina
 		return wire, errPodmanMutationUnknown
 	}
 	header.stream = true // preserve all buffered raw post-header bytes
+	stage = "TTY upgrade binding/raw entry"
 	if conn.SetDeadline(time.Time{}) != nil || current(session) != nil || terminal.enterRaw() != nil {
 		return wire, errPodmanMutationUnknown
 	}
@@ -177,6 +187,7 @@ func podmanExecTTYAttach(ctx context.Context, id string, terminal *podmanTermina
 	initialAcknowledged := false
 	// The start body's initial geometry is best-effort in pinned Libpod.
 	// Reserve and acknowledge one initial control, then coalesce later changes.
+	stage = "TTY initial resize"
 	if !fatalIO.Load() && controlContext.Err() == nil {
 		dispatched++
 		if resize(controlContext, initial.Row, initial.Col) != nil {
@@ -189,9 +200,11 @@ func podmanExecTTYAttach(ctx context.Context, id string, terminal *podmanTermina
 	for {
 		select {
 		case <-session.Done():
+			stage = "TTY session cancelled"
 			return wire, errPodmanMutationUnknown
 		case <-inputDone:
 			inputJoined = true
+			stage = "TTY unexpected owner input completion"
 			return wire, errPodmanMutationUnknown // owner EOF/read/write error is not completion
 		case outputErr := <-outputDone:
 			outputJoined = true
@@ -200,7 +213,28 @@ func podmanExecTTYAttach(ctx context.Context, id string, terminal *podmanTermina
 			conn.Close()
 			input := <-inputDone
 			inputJoined = true
-			if !initialAcknowledged || fatalIO.Load() || !input.stopped || outputErr != io.EOF || session.Err() != nil || current(session) != nil {
+			stage = "TTY missing initial resize acknowledgement"
+			if !initialAcknowledged {
+				return wire, errPodmanMutationUnknown
+			}
+			stage = "TTY fatal IO before output completion"
+			if fatalIO.Load() {
+				return wire, errPodmanMutationUnknown
+			}
+			stage = "TTY input not intentionally stopped at output completion"
+			if !input.stopped {
+				return wire, errPodmanMutationUnknown
+			}
+			stage = "TTY output completion is not EOF"
+			if outputErr != io.EOF {
+				return wire, errPodmanMutationUnknown
+			}
+			stage = "TTY session cancelled at output completion"
+			if session.Err() != nil {
+				return wire, errPodmanMutationUnknown
+			}
+			stage = "TTY output completion binding"
+			if current(session) != nil {
 				return wire, errPodmanMutationUnknown
 			}
 			// Raw EOF alone grants no result: the owner must still verify exact
@@ -211,6 +245,7 @@ func podmanExecTTYAttach(ctx context.Context, id string, terminal *podmanTermina
 				continue
 			}
 			size, e := terminal.size()
+			stage = "TTY owner geometry refresh"
 			if e != nil {
 				return wire, errPodmanMutationUnknown
 			}
@@ -218,9 +253,11 @@ func podmanExecTTYAttach(ctx context.Context, id string, terminal *podmanTermina
 				continue // read-only geometry refresh never dispatches a POST flood
 			}
 			if dispatched >= podmanWorkResizeLimit {
+				stage = "TTY resize count bound"
 				return wire, workRefused("Podman dispatched resize count exhausted")
 			}
 			dispatched++
+			stage = "TTY changed resize"
 			if resize(controlContext, size.Row, size.Col) != nil {
 				return wire, errPodmanMutationUnknown
 			}
@@ -273,9 +310,12 @@ func (g *journaledPodman) resizeTTYLocked(ctx context.Context, id string, argv [
 }
 
 func (g *journaledPodman) execTTY(ctx context.Context, argv []string, terminal *podmanTerminal) (result podmanExecResult, err error) {
+	stage := "TTY owner admission"
+	var cause error
 	defer func() {
 		if err != nil {
 			result = podmanExecResult{}
+			err = podmanStageFailure(err, stage, cause)
 		}
 	}()
 	if g == nil || terminal == nil {
@@ -291,20 +331,26 @@ func (g *journaledPodman) execTTY(ctx context.Context, argv []string, terminal *
 		return result, g.fail()
 	}
 	spec := podmanExecSpec{AttachStdin: true, AttachStdout: true, AttachStderr: true, DetachKeys: execDetachKeys, Tty: true, Cmd: append([]string{}, argv...), Env: []string{}, User: "65534:65534", WorkingDir: "/work"}
+	stage = "TTY exec create publication/native gate"
 	if g.publishLive(ctx, "exec-create-begin", "") != nil || g.native(ctx, false) != nil {
 		return result, g.fail()
 	}
 	g.w.execBlocked = true
+	stage = "TTY exec create exchange"
 	_, raw, e := g.w.operation(ctx, podmanExecCreate, g.w.cid, spec)
 	result.candidate = podmanCandidateCID(raw)
 	if e != nil || result.candidate == "" {
+		cause = e
 		return result, g.fail()
 	}
 	result.id = result.candidate
+	stage = "TTY created exec inspection exchange"
 	_, raw, e = g.w.operation(ctx, podmanExecInspect, result.id, nil)
 	if e != nil {
+		cause = e
 		return result, g.fail()
 	}
+	stage = "TTY created exec binding/start publication/native gate"
 	if _, _, e := podmanExecStateMode(raw, result.id, g.w.cid, argv, true, false, true); e != nil || g.native(ctx, false) != nil || g.publishLive(ctx, "exec-create-ack", result.id) != nil || g.publishLive(ctx, "exec-start-begin", "") != nil || g.native(ctx, false) != nil {
 		return result, g.fail()
 	}
@@ -314,16 +360,43 @@ func (g *journaledPodman) execTTY(ctx context.Context, argv []string, terminal *
 	// All owned IO/control/watcher users have joined before restore, on BOTH
 	// success and failure. A restoration error cannot expose files or a patch.
 	closed := terminal.finish()
-	if e != nil || closed != nil || g.native(ctx, false) != nil || g.current(ctx) != nil {
+	stage = "TTY joined attach IO"
+	if e != nil {
+		cause = e
+		return result, g.fail()
+	}
+	stage = "TTY joined terminal restoration"
+	if closed != nil {
+		return result, g.fail()
+	}
+	stage = "TTY joined original native gate"
+	if g.native(ctx, false) != nil {
+		return result, g.fail()
+	}
+	stage = "TTY joined current binding"
+	if g.current(ctx) != nil {
 		return result, g.fail()
 	}
 	final, stop := context.WithTimeout(ctx, 3*time.Second)
 	defer stop()
 	for {
+		stage = "TTY terminal exec inspection exchange"
 		_, raw, e = g.w.operation(final, podmanExecInspect, result.id, nil)
 		if e != nil {
+			cause = e
+			// Snapshot before g.fail cancels the owner lifetime. A deferred
+			// read after fail would misleadingly report our own cancellation.
+			switch final.Err() {
+			case nil:
+				stage += " [context active at refusal]"
+			case context.DeadlineExceeded:
+				stage += " [context deadline expired at refusal]"
+			default:
+				stage += " [context cancelled at refusal]"
+			}
 			return result, g.fail()
 		}
+		stage = "TTY terminal exec state"
 		code, complete, e := podmanExecStateMode(raw, result.id, g.w.cid, argv, true, true, true)
 		if e != nil {
 			return result, g.fail()
@@ -336,11 +409,25 @@ func (g *journaledPodman) execTTY(ctx context.Context, argv []string, terminal *
 		select {
 		case <-final.Done():
 			timer.Stop()
+			stage = "TTY terminal exec readiness deadline"
 			return result, g.fail()
 		case <-timer.C:
 		}
 	}
-	if g.native(ctx, false) != nil || g.publishLive(ctx, "exec-terminal-ack", "") != nil || g.native(ctx, false) != nil || result.code >= 125 {
+	stage = "TTY terminal original native gate"
+	if g.native(ctx, false) != nil {
+		return result, g.fail()
+	}
+	stage = "TTY terminal acknowledgement publication"
+	if g.publishLive(ctx, "exec-terminal-ack", "") != nil {
+		return result, g.fail()
+	}
+	stage = "TTY post-acknowledgement original native gate"
+	if g.native(ctx, false) != nil {
+		return result, g.fail()
+	}
+	stage = "TTY terminal exit-code bound"
+	if result.code >= 125 {
 		return result, g.fail()
 	}
 	g.w.execBlocked = false

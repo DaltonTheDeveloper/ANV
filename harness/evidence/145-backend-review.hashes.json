@@ -1,0 +1,63 @@
+{
+  "base_commit": "5bbb7480ec20e557556c770e576480d033fdc00b",
+  "head_at_review": "5bbb7480ec20e557556c770e576480d033fdc00b",
+  "reviewed_Go_files": {
+    "internal/guard/podman_operations.go": {
+      "base_sha256": "f6e60cfbbcd871f95191abe3e0a8b87da689c659a61f70c8e19ed1cd035f3417",
+      "reviewed_sha256": "7f639bb8c58e36e4de0ee5975506afa40294160b4dfeae24f689d9ce7627fe05"
+    },
+    "internal/guard/podman_exec_tty_linux.go": {
+      "base_sha256": "636000ab69ad82b1099a8660c21acc8b8b7565354c185ef507294c5aec23c48b",
+      "reviewed_sha256": "df3e6fe4dba18fde6835403c5ccb71022b92087d1b836e785f456e7d9797b560"
+    },
+    "internal/guard/podman_work_cleanup_linux.go": {
+      "base_sha256": "f5a17fae0815eeb9eb6c3310edea87c8f7e918f64de214b4f90253fcfcd6d6a8",
+      "reviewed_sha256": "048d02e4072c96452b0ad173912051476e860b256e29590339b64be7b622324f"
+    },
+    "internal/guard/podman_work_linux.go": {
+      "base_sha256": "a263878f8a3bce812409d3801f859f60f07321cb5f2fb7cc4208e111f69bcd05",
+      "reviewed_sha256": "fc21e2c7e181320dc72aa94ab2652359496d2f58569a8e7a52aeb41ec2f156fc"
+    },
+    "internal/guard/podman_resize_test.go": {
+      "base_sha256": "ba252605719629de209546fb0ec014026cac4a8a7ec751261e1e758948cea789",
+      "reviewed_sha256": "1e6d7c26eab0e84119aa9a904e731e1d7c3f460bf4fd68f9f6c8b5bbc4dd1dd9"
+    },
+    "internal/guard/podman_work_acceptance_linux_test.go": {
+      "base_sha256": "2779e9b26d1cd9697ed1cbd15cd84387e28e5791cf6d673cbf0cb17c70e51979",
+      "reviewed_sha256": "d6298066028bcc7e41f3d5ecf421fbc77492b6d2372746b6c5df489d0ddcde31"
+    }
+  },
+  "whitespace_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "report_sha256": "1b73cc8e56113747bbb55216cd961d0596c14e9dae902b8fa01bffd1e8158c25",
+  "scope": "Static exact-diff review; no reviewer tests/provider/native execution; only requested evidence report and manifest written.",
+  "unresolved_blocking_findings": [],
+  "new_native_qualification": false,
+  "prior_review_report_sha256": "31ee6a7c322fc7b6b1e8c136e987542e63c0b2ba816428399bf21cfa0848d940",
+  "prior_review_manifest_sha256": "9e7f3390e98414c7ebd10f81384f073448edaa09c9a8b6dba720320ab0ed074a",
+  "final_context_status_addendum": {
+    "changed_files": [
+      "internal/guard/podman_exec_tty_linux.go",
+      "internal/guard/podman_work_cleanup_linux.go"
+    ],
+    "TTY_snapshot": "before g.fail",
+    "cleanup_snapshot": "error defer before caller stop",
+    "fixed_status_only_no_causality": true,
+    "reviewer_tests_or_native_execution": false
+  },
+  "acceptance_driver_addendum": {
+    "static_review_only": true,
+    "scope_Go_file_count": 6,
+    "product_hashes_unchanged": true,
+    "prior_report_sha256": "ac8a7b9da650890391bfa69a314d3462d366f60bace3baaa168f1da02f90be2d",
+    "failure_stops_later_transactions": true,
+    "all_cases_still_required_for_success": true
+  }
+}
