@@ -4,7 +4,7 @@ import gzip
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import stat
 import subprocess
 import sys
@@ -31,6 +31,10 @@ class NativeInspectionTests(unittest.TestCase):
         (self.repo/'harness/migration_filesystems.py').write_bytes(self.driver)
         (self.repo/'crlf.txt').write_bytes(b'exact\r\nsource\r\n')
         (self.repo/'binary.dat').write_bytes(bytes(range(256)))
+        for name,raw in {'LICENSE':b'synthetic MIT\n','THIRD_PARTY_NOTICES.md':b'synthetic notices\n',
+                         **{'packaging/'+name:b'synthetic packaging fixture; never executed\n' for name in
+                            ['install.sh','uninstall.sh','Install-Anv.ps1','Uninstall-Anv.ps1','README.md']}}.items():
+            file=self.repo/name;file.parent.mkdir(parents=True,exist_ok=True);file.write_bytes(raw)
         self.git('add','.')
         self.git('-c','user.name=ANV synthetic fixture','-c','user.email=synthetic@invalid','commit','-qm','synthetic')
         self.commit=self.git('rev-parse','HEAD').decode().strip()
@@ -154,6 +158,45 @@ class NativeInspectionTests(unittest.TestCase):
                     else:
                         with self.assertRaises(ValueError):inspection.package_native(original,output,target,self.commit,repo=self.repo)
                         self.assertFalse(output.exists())
+
+    def test_full_primary_assembly_requires_exact_work_plan_proof(self):
+        inputs=self.root/'primary-inputs';inputs.mkdir()
+        for target in sorted(inspection.TARGETS):
+            original=self.native_input(target,'-primary')
+            original.rename(inputs/('native-core-'+target.replace('/','-')))
+        report=inputs/'native-core-windows-arm64/native-core.json'
+        original_raw=report.read_bytes();original=json.loads(original_raw)
+        for name,value in [('missing',None),('false',False),('integer',1)]:
+            with self.subTest(name=name):
+                changed=dict(original)
+                if value is None:del changed['owner_work_plan_native_cli_verified']
+                else:changed['owner_work_plan_native_cli_verified']=value
+                report.write_bytes(json.dumps(changed).encode());output=self.root/('assembly-refused-'+name)
+                result=subprocess.run([sys.executable,str(ROOT/'scripts/assemble-candidate.py'),str(inputs),str(output)],cwd=self.repo,capture_output=True,timeout=20)
+                self.assertNotEqual(result.returncode,0);self.assertFalse(output.exists())
+        report.write_bytes(original_raw);output=self.root/'assembly-positive'
+        result=subprocess.run([sys.executable,str(ROOT/'scripts/assemble-candidate.py'),str(inputs),str(output)],cwd=self.repo,capture_output=True,timeout=20)
+        self.assertEqual(result.returncode,0,result.stderr)
+        manifest=json.loads((output/'NATIVE_PROVENANCE.json').read_bytes())
+        self.assertEqual(len(manifest['targets']),6)
+        self.assertTrue(all(row['owner_work_plan_native_cli_verified'] is True for row in manifest['targets']))
+        self.assertFalse(manifest['full_product_completion']);self.assertFalse(manifest['publication_authorized'])
+
+    def test_actual_checksum_producer_has_platform_independent_order_and_lf(self):
+        # Execute the actual build stanza on real fixture files. PureWindowsPath
+        # demonstrates the earlier native Path ordering without claiming native
+        # Windows execution here; native_core also runs this suite on all6 hosts.
+        names=['anv-windows-amd64.exe','SOURCE_COMMIT','BUILD_PROFILE','anv-source.tar.gz','LICENSE','THIRD_PARTY_NOTICES.md','TOOLCHAIN']
+        self.assertNotEqual([p.name for p in sorted(map(PurePosixPath,names))],
+                            [p.name for p in sorted(map(PureWindowsPath,names))])
+        directory=self.root/'actual-checksums';directory.mkdir()
+        for name in reversed(names):(directory/name).write_bytes(('synthetic '+name+'\n').encode())
+        code=(ROOT/'scripts/build-release.sh').read_text().split("<<'CHECKSUMS'\n",1)[1].split('\nCHECKSUMS',1)[0]
+        with mock.patch.object(sys,'argv',['checksum-fixture',str(directory)]):
+            exec(compile(code,'scripts/build-release.sh:CHECKSUMS','exec'),{})
+        expected=''.join(inspection.digest((directory/name).read_bytes())+'  '+name+'\n' for name in sorted(names)).encode('utf-8')
+        self.assertEqual((directory/'SHA256SUMS').read_bytes(),expected)
+        self.assertNotIn(b'\r',expected)
 
     def test_zip_and_external_binding_refusals(self):
         _,output,index,archive,sha,_=self.package()

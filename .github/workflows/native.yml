@@ -64,6 +64,17 @@ jobs:
           name: native-core-${{ matrix.artifact }}
           path: native-out/
           if-no-files-found: error
+      - name: Preserve original native checksum receipts
+        # Preserve the small original tables/report before supplementary parsing.
+        # Full native uploads above remain unchanged and mandatory.
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-checksums-${{ matrix.artifact }}
+          path: |
+            native-out/build-a/SHA256SUMS
+            native-out/build-b/SHA256SUMS
+            native-out/native-core.json
+          if-no-files-found: error
       - name: Prepare bounded supplementary inspection artifacts
         shell: bash
         run: |

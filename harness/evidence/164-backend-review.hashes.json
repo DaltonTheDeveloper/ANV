@@ -1,0 +1,38 @@
+{
+  "baseline_commit": "49b67bbd183d97bfca1d67d4952b7d46738bdf02",
+  "snapshot": "/workspace/scratch/anv-164-backend-final-mz7hzvbk",
+  "scope": "Eight-source bounded read-only final; isolated synthetic Go/Python controls, no candidate/provider/network/CI execution",
+  "sources": {
+    "cmd/anv/main.go": "bb05bffac7ed5c0b10a88719e3a568f1d78b166928fa6d60c36bf00828829ea8",
+    "cmd/anv/work_plan.go": "6988ed3e5159a000c34e5dadd82809619394240a9b5e27d9674d43b53c67473a",
+    "cmd/anv/work_plan_test.go": "36cc0e5e679c76a6b25142d429a79120650c995fcf44fe6213601ad7ee31d262",
+    "harness/native_core.py": "79bc4643ab40e8b1e061d242e4bece20e208f35fd9d38a2a1e101250143e1396",
+    "harness/native_inspection.py": "005ee84d0fa82c08b4c86371a424f17e97fa1396f3ffb2d6681765fa072744f2",
+    "harness/dependency_workspace.py": "2016fc54387d32b65531fcdcd13c13333ae67c2d40efddf4678b9116094f2bad",
+    "scripts/assemble-candidate.py": "a90610b124acdd281c20bcf23a72d10e8b9fc873e6b61d04e31b9513dc465337",
+    "harness/test_native_inspection.py": "4e1ef6f605f9906e181f99a37194182897bd8df6e900b388d8b473b32e4056a3"
+  },
+  "initial_sources": {
+    "cmd/anv/main.go": "bb05bffac7ed5c0b10a88719e3a568f1d78b166928fa6d60c36bf00828829ea8",
+    "cmd/anv/work_plan.go": "6988ed3e5159a000c34e5dadd82809619394240a9b5e27d9674d43b53c67473a",
+    "cmd/anv/work_plan_test.go": "36cc0e5e679c76a6b25142d429a79120650c995fcf44fe6213601ad7ee31d262",
+    "harness/native_core.py": "79bc4643ab40e8b1e061d242e4bece20e208f35fd9d38a2a1e101250143e1396",
+    "harness/native_inspection.py": "005ee84d0fa82c08b4c86371a424f17e97fa1396f3ffb2d6681765fa072744f2",
+    "harness/dependency_workspace.py": "2016fc54387d32b65531fcdcd13c13333ae67c2d40efddf4678b9116094f2bad",
+    "scripts/assemble-candidate.py": "a90610b124acdd281c20bcf23a72d10e8b9fc873e6b61d04e31b9513dc465337",
+    "harness/test_native_inspection.py": "4e1ef6f605f9906e181f99a37194182897bd8df6e900b388d8b473b32e4056a3"
+  },
+  "evidence": {
+    "164-dispatch-parity.py": "e2579f4b07b9c4b7bdcd3acb28f6294ab79456faf86fd5f97d79c1e91fc3c11b",
+    "scope.json": "9396830d55034d5dcb17bb152ae6eb5c49f9c05f5c4c10e9e54c062b851193c2",
+    "164-work-plan-controls.log": "8e1a1a95ace68a1bc201fa08c5936064aa10231aab370f83cf9980b5808b3f9e",
+    "164-final-assembler-control.log": "b0e39cc5d3508a38a4b22bb36ac1db938573412f2819f1f8881dfcdbbf23e7b8",
+    "164-fixed-fixture-positive.log": "9646a7a311bb9217b32ca62432a431888ef8f14afa33f70939bb0c176fd8cdeb",
+    "164-dispatch-parity.log": "ffd179efcbb992269fbcb85c1557759e2912a3aad7827ca6cd6b36a0ab75999e",
+    "cmd/anv/reviewer_work_plan_test.go": "0a42673940dad094905370556d8faf3227e82cc9e07090d46a7d27fbaf93073b"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-164-backend-final.md",
+    "sha256": "45b7143982086cb3ac65b3ea0d1e245b6d88c9bbe0c2b959cd44057ab3620cf6"
+  }
+}

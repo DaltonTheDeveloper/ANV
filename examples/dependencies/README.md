@@ -6,8 +6,10 @@ subprocess uses it, and the scripted task edits, creates and deletes text files.
 ANV exports a patch for separate owner review. Installed packages and caches are
 temporary workspace data; they are not exported or mounted from the host.
 
-Implemented example and acceptance harness; actual new native CI acceptance is
-pending. The usable runtime scope remains experimental native rootful Linux
+The original eight signed/legacy install/cache-miss cases pass on actual native
+AMD64/ARM64 at the [recorded source](../../harness/evidence/164-163-dependency-results.json).
+The new saved-work-plan invocation below still needs fresh native acceptance.
+The usable runtime scope remains experimental native rootful Linux
 Docker. This does not qualify Podman, desktop VMs, WSL2, online registries or real
 Codex/Claude authentication. Those remain required by the full-product contract.
 The existing scoped Podman commands are documented separately; this npm example
@@ -44,10 +46,12 @@ PLAN_DIGEST=$("$ANV" change-plan "$DEMO_ROOT/snapshot" "$SNAPSHOT_DIGEST" \
 "$ANV" runtime-init "$DEMO_ROOT/runtime"
 
 # Inspect the snapshot/plan and retain both printed digests before running.
-"$ANV" --runtime-state "$DEMO_ROOT/runtime" work-changes \
+WORK_DIGEST=$("$ANV" work-plan "$DEMO_ROOT/work.json" \
+  --runtime-state "$DEMO_ROOT/runtime" work-changes \
   "$DEMO_ROOT/snapshot" "$SNAPSHOT_DIGEST" "$IMAGE_ID" \
   "$DEMO_ROOT/plan.json" "$PLAN_DIGEST" "$DEMO_ROOT/review.patch" \
-  /usr/local/bin/node /work/task.cjs install
+  /usr/local/bin/node /work/task.cjs install)
+"$ANV" work-run "$DEMO_ROOT/work.json" "$WORK_DIGEST"
 ```
 
 Review `review.patch` separately. Expected changes are `before` to `after` in

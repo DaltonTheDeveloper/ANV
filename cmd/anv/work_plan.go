@@ -1,0 +1,199 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"runtime"
+	"strings"
+	"unicode/utf8"
+
+	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
+	"github.com/DaltonTheDeveloper/ANV/internal/stage"
+)
+
+const workPlanKind = "anv-offline-reviewed-work-1"
+const workPlanLimit = 65536
+
+// This public file records owner intent, never cached execution authority. The
+// caller must retain its digest separately and keep it outside the agent.
+type ownerWorkPlan struct {
+	Version int      `json:"version"`
+	Kind    string   `json:"kind"`
+	Args    []string `json:"args"`
+}
+
+type workPlanRunner func(context.Context, []string, io.Reader, io.Writer) error
+
+func canonicalWorkDigest(value string) bool {
+	if len(value) != 64 || strings.ToLower(value) != value {
+		return false
+	}
+	_, e := hex.DecodeString(value)
+	return e == nil
+}
+
+func ownerWorkPath(value string) bool {
+	if value == "" || len(value) > 4096 || !utf8.ValidString(value) || strings.ContainsRune(value, 0) || !filepath.IsAbs(value) {
+		return false
+	}
+	if runtime.GOOS == "windows" {
+		// Plain native drive paths only; no UNC/device spelling that could
+		// contact a remote server or reinterpret a plan as a device path.
+		volume := filepath.VolumeName(value)
+		return len(volume) == 2 && volume[1] == ':' && ((volume[0] >= 'a' && volume[0] <= 'z') || (volume[0] >= 'A' && volume[0] <= 'Z'))
+	}
+	return true
+}
+
+func validOwnerWorkArgs(args []string) bool {
+	if len(args) == 0 || len(args) > 141 {
+		return false
+	}
+	for _, arg := range args {
+		if !utf8.ValidString(arg) || strings.ContainsRune(arg, 0) {
+			return false
+		}
+	}
+	state, profile := false, false
+	for len(args) > 0 && (args[0] == "--runtime-state" || args[0] == "--podman-profile") {
+		if len(args) < 2 || !ownerWorkPath(args[1]) {
+			return false
+		}
+		if args[0] == "--runtime-state" {
+			if state {
+				return false
+			}
+			state = true
+		} else {
+			if profile {
+				return false
+			}
+			profile = true
+		}
+		args = args[2:]
+	}
+	if profile && !state || len(args) == 0 || !isWorkChanges(args[0]) {
+		return false
+	}
+	offset := 1
+	if strings.HasPrefix(args[0], "project-") {
+		offset++
+		if len(args) < offset || !ownerWorkPath(args[1]) {
+			return false
+		}
+	}
+	if len(args) < offset+7 {
+		return false
+	}
+	for _, i := range []int{offset, offset + 3, offset + 5} {
+		if !ownerWorkPath(args[i]) {
+			return false
+		}
+	}
+	if !canonicalWorkDigest(args[offset+1]) || !canonicalWorkDigest(args[offset+4]) || !strings.HasPrefix(args[offset+2], "sha256:") || !canonicalWorkDigest(strings.TrimPrefix(args[offset+2], "sha256:")) {
+		return false
+	}
+	program := args[offset+6:]
+	if len(program) == 0 || len(program) > 128 || !strings.HasPrefix(program[0], "/") {
+		return false
+	}
+	total := 0
+	for _, arg := range program {
+		total += len(arg)
+	}
+	return total <= 16384
+}
+
+func encodeOwnerWorkPlan(args []string) ([]byte, error) {
+	if !validOwnerWorkArgs(args) {
+		return nil, stage.Err
+	}
+	plan := ownerWorkPlan{1, workPlanKind, append([]string(nil), args...)}
+	raw, e := json.Marshal(plan)
+	if e != nil || len(raw) > workPlanLimit {
+		return nil, stage.Err
+	}
+	return raw, nil
+}
+
+func decodeOwnerWorkPlan(raw []byte, expected string) (ownerWorkPlan, error) {
+	var plan ownerWorkPlan
+	if len(raw) == 0 || len(raw) > workPlanLimit || !canonicalWorkDigest(expected) {
+		return plan, stage.Err
+	}
+	hash := sha256.Sum256(raw)
+	if hex.EncodeToString(hash[:]) != expected {
+		return plan, stage.Err
+	}
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder.DisallowUnknownFields()
+	if decoder.Decode(&plan) != nil || plan.Version != 1 || plan.Kind != workPlanKind || !validOwnerWorkArgs(plan.Args) {
+		return ownerWorkPlan{}, stage.Err
+	}
+	canonical, e := json.Marshal(plan)
+	if e != nil || !bytes.Equal(raw, canonical) {
+		return ownerWorkPlan{}, stage.Err
+	}
+	return plan, nil
+}
+
+func readOwnerWorkPlan(name string) ([]byte, error) {
+	f, e := securefs.OpenFile(name, os.O_RDONLY, 0)
+	if e != nil {
+		return nil, stage.Err
+	}
+	info, statErr := f.Stat()
+	if statErr != nil || !info.Mode().IsRegular() || info.Size() <= 0 || info.Size() > workPlanLimit || !securefs.SingleLink(f) {
+		_ = f.Close()
+		return nil, stage.Err
+	}
+	raw, readErr := io.ReadAll(io.LimitReader(f, workPlanLimit+1))
+	closeErr := f.Close()
+	if readErr != nil || closeErr != nil || len(raw) > workPlanLimit || int64(len(raw)) != info.Size() {
+		return nil, stage.Err
+	}
+	return raw, nil
+}
+
+func runOwnerWorkPlan(ctx context.Context, args []string, in io.Reader, out io.Writer) error {
+	return runOwnerWorkPlanUsing(ctx, args, in, out, run)
+}
+
+// The private runner seam is only for tests. Production always re-enters run,
+// which performs the original current platform/authority/guard/cleanup checks.
+func runOwnerWorkPlanUsing(ctx context.Context, args []string, in io.Reader, out io.Writer, execute workPlanRunner) error {
+	if ctx.Err() != nil || len(args) < 3 || !ownerWorkPath(args[1]) {
+		return stage.Err
+	}
+	if args[0] == "work-plan" {
+		raw, e := encodeOwnerWorkPlan(args[2:])
+		if e != nil {
+			return e
+		}
+		if e = writeNew(args[1], raw); e != nil {
+			return e
+		}
+		hash := sha256.Sum256(raw)
+		_, e = fmt.Fprintln(out, hex.EncodeToString(hash[:]))
+		return e
+	}
+	if args[0] != "work-run" || len(args) != 3 || execute == nil {
+		return stage.Err
+	}
+	raw, e := readOwnerWorkPlan(args[1])
+	if e != nil {
+		return e
+	}
+	plan, e := decodeOwnerWorkPlan(raw, args[2])
+	if e != nil || ctx.Err() != nil {
+		return stage.Err
+	}
+	return execute(ctx, plan.Args, in, out)
+}

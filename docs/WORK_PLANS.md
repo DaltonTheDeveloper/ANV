@@ -1,0 +1,63 @@
+# Save and run a reviewed coding-work command
+
+`work-plan` saves the exact public arguments for an existing reviewed-change
+command. `work-run` checks a separately retained SHA256 digest and invokes the
+existing dispatcher with those arguments and the original input/output handles.
+This avoids reconstructing snapshot, image, change-plan and backend settings for
+a later invocation. Native acceptance of the new command is pending; it does
+not admit another backend, platform, network mode or agent.
+
+Prepare and review the snapshot, immutable image and change plan using the
+[user guide](USER_GUIDE.md). Run owner commands outside any agent:
+
+```sh
+WORK_DIGEST=$(anv work-plan /owner/new-work.json \
+  --runtime-state /owner/runtime \
+  work-changes /owner/snapshot SNAPSHOT_DIGEST sha256:REVIEWED_IMAGE_ID \
+  /owner/changes.json CHANGE_PLAN_DIGEST /owner/new-review.patch \
+  /absolute/program --task 'edit selected public files and run their tests')
+
+# Review the saved public JSON; keep its printed digest separately.
+anv work-run /owner/new-work.json "$WORK_DIGEST"
+```
+
+Replace placeholders with reviewed values. Owner paths must be absolute on the
+current host; Windows plans use ordinary drive paths, excluding UNC/device-prefix
+forms. The guest program uses an absolute POSIX path such as `/usr/local/bin/node`,
+including when a plan is prepared on Windows. Saving checks bounded syntax only;
+it does not open the stored snapshot, signer, profile, runtime or image, initialize
+resources, consume terminal input, or certify that those inputs exist or qualify.
+The plan file itself uses the existing owner-controlled filesystem access rules.
+
+The four allowed commands are `work-changes`, `work-changes-pty`,
+`project-work-changes`, and `project-work-changes-pty`. Signed forms retain the
+owner public-key argument in its original position. The only optional leading
+selectors are `--runtime-state` and `--podman-profile`, each once; Podman requires
+runtime state. A Podman plan can be prepared before moving to the supported
+operator, but running it still requires the existing native rootful Linux profile.
+There is no automatic backend or platform fallback.
+
+The JSON contains only `version`, `kind` and exact `args`. It has no environment,
+input stream, unlock key, network or authentication field. Do not put project
+secrets or authentication values in task arguments. Keep the plan and its digest
+outside the agent; a digest supplied by the agent or freshly recomputed from an
+unreviewed replacement is not owner verification. Canonical bytes, external digest,
+valid UTF-8, exact command layouts and existing argv bounds are required.
+
+Every run performs the existing current signer/snapshot/change-plan/patch-path,
+platform, profile, guard, terminal and cleanup checks. Saving does not cache their
+authority, revoke them, replace a signed trusted-run approval, or grant recovery.
+PTY input/output descriptor identities pass through unchanged. Task arguments
+after `/program` remain literal program arguments, including flags; ANV does
+not reinterpret them as owner options or expand shell/environment text.
+
+The plan is reusable public intent, not a single-use token or an automatic retry.
+An already-created patch still causes refusal. Use a newly reviewed plan and
+output path for a new task; changing any saved argument requires a new digest.
+Changing the file does not alter an invocation whose verified arguments were
+already loaded. Active/unknown failures retain existing state and recovery
+limits. A missing or mismatched digest never reaches the runtime.
+
+This remains an offline feature. Online authentication, full active cancellation,
+common native/VM/WSL2 backend support and full-product gates remain mandatory
+unfinished work. See [current status](control/CURRENT_STATUS.md).

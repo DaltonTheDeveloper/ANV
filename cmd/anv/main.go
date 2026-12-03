@@ -28,6 +28,9 @@ import (
 var version = "0.1.0-rc.1"
 
 func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error {
+	if len(args) > 0 && (args[0] == "work-plan" || args[0] == "work-run") {
+		return runOwnerWorkPlan(ctx, args, in, out)
+	}
 	state, profile := "", ""
 	for len(args) > 0 && (args[0] == "--runtime-state" || args[0] == "--podman-profile") {
 		if len(args) < 2 || args[1] == "" {
@@ -156,6 +159,8 @@ Commands:
   work-changes-pty SNAPSHOT DIGEST IMAGE_SHA256 PLAN PLAN_DIGEST NEW_PATCH /program [args...]
   project-work-changes OWNER_PUBLIC SNAPSHOT DIGEST IMAGE_SHA256 PLAN PLAN_DIGEST NEW_PATCH /program [args...]
   project-work-changes-pty OWNER_PUBLIC SNAPSHOT DIGEST IMAGE_SHA256 PLAN PLAN_DIGEST NEW_PATCH /program [args...]
+  work-plan NEW_OWNER_PLAN [runtime options] WORK_CHANGES_COMMAND [exact existing arguments...]
+  work-run OWNER_PLAN EXPECTED_PLAN_DIGEST   (revalidate and run the saved offline command)
   --runtime-state STATE --podman-profile PROFILE work-changes-pty ...
                                              (experimental native rootful Linux; retained cancellation, no automatic recovery)
   --runtime-state STATE --podman-profile PROFILE work-changes ...
@@ -178,6 +183,7 @@ Genuinely terminal finite/PTY statuses 125-255 remain refused; exact cleanup can
 Explicit Podman work-recover never reads owner stdin; active/cancelled/unknown work, spent seals and begun deletions remain ineligible. Keep the selected profile and state on refusal.
 Finite captured guest output is untrusted and may be displayed before final signer/snapshot/plan revalidation. Output failure withholds the patch; already displayed bytes cannot be recalled.
 Change plans use '-' for empty lists and require review of text-100644 mode conventions.
+Work plans store public arguments only and require absolute owner paths; retain their digest separately outside the agent. They grant no cached authority; every run repeats the existing checks. Do not put credentials in arguments.
 Export-changes reads a separate quiescent owner-controlled copy; it does not run an agent or apply patches.
 Use synthetic data until release gates and independent review are satisfied.
 `)

@@ -1,0 +1,92 @@
+[
+  {
+    "id": 15745557099,
+    "name": "reviewed-workspace-amd64",
+    "size_in_bytes": 4440,
+    "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15745557099",
+    "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15745557099/zip",
+    "expired": false,
+    "created_at": "2026-12-03T15:46:19Z",
+    "expires_at": "2027-03-03T15:45:25Z",
+    "updated_at": "2026-12-03T15:46:19Z",
+    "digest": "sha256:32b5da58151de8ed9e6f936c089e41e1f77c821c6714202436395733a16dfe26",
+    "workflow_run": {
+      "id": 47142374147,
+      "repository_id": 1478773009,
+      "head_repository_id": 1478773009,
+      "head_branch": "feat/anv-v0.1-verification",
+      "head_sha": "49b67bbd183d97bfca1d67d4952b7d46738bdf02"
+    },
+    "archive": "harness/evidence/164-163-reviewed-workspace-amd64.zip",
+    "report_source_commit": "db560a0ee52d12fe81aa5c87f14857a4e04d6010",
+    "qualification_pass": false,
+    "failure_type": "AssertionError",
+    "failure_message": "(['/tmp/tmp.kqUvVO3Tk5/anv', 'backend-check-changes', 'sha256:a8f674a6c32e5d66176bb24b1f4c841715c42a29a64cc2c51ef82e0ee2fb5255'], 1, b'', b'ANV: guard refused: reviewed workspace daemon lifetime/mapping: current daemon custody: reviewed workspace running custody\\n')",
+    "last_case": null,
+    "last_case_error": "",
+    "observed_lines": [],
+    "cause": "unknown",
+    "cleanup_or_absence_claim": false
+  },
+  {
+    "id": 15745576919,
+    "name": "reviewed-workspace-arm64",
+    "size_in_bytes": 14387,
+    "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15745576919",
+    "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15745576919/zip",
+    "expired": false,
+    "created_at": "2026-12-03T15:53:41Z",
+    "expires_at": "2027-03-03T15:45:25Z",
+    "updated_at": "2026-12-03T15:53:41Z",
+    "digest": "sha256:ee79257f643fe92a5d7c9d0b2ca4d4a1ea084fcf5da5affa2e2d79b76e625b06",
+    "workflow_run": {
+      "id": 47142374147,
+      "repository_id": 1478773009,
+      "head_repository_id": 1478773009,
+      "head_branch": "feat/anv-v0.1-verification",
+      "head_sha": "49b67bbd183d97bfca1d67d4952b7d46738bdf02"
+    },
+    "archive": "harness/evidence/164-163-reviewed-workspace-arm64.zip",
+    "report_source_commit": "db560a0ee52d12fe81aa5c87f14857a4e04d6010",
+    "qualification_pass": false,
+    "failure_type": "AssertionError",
+    "failure_message": "",
+    "last_case": "socket-delete",
+    "last_case_error": "",
+    "observed_lines": [],
+    "cause": "unknown",
+    "cleanup_or_absence_claim": false
+  },
+  {
+    "id": 15744438226,
+    "name": "podman-finite-work-amd64-cli-signed-rejected",
+    "size_in_bytes": 97426,
+    "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15744438226",
+    "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15744438226/zip",
+    "expired": false,
+    "created_at": "2026-12-03T15:47:51Z",
+    "expires_at": "2027-03-03T15:45:25Z",
+    "updated_at": "2026-12-03T15:47:51Z",
+    "digest": "sha256:7f28a5e3fd364001cbb5865a1fd9ac9426f5861a67cb29cfcf8491b543fa81f8",
+    "workflow_run": {
+      "id": 47142373946,
+      "repository_id": 1478773009,
+      "head_repository_id": 1478773009,
+      "head_branch": "feat/anv-v0.1-verification",
+      "head_sha": "49b67bbd183d97bfca1d67d4952b7d46738bdf02"
+    },
+    "archive": "harness/evidence/164-163-podman-finite-work-amd64-cli-signed-rejected.zip",
+    "report_source_commit": "db560a0ee52d12fe81aa5c87f14857a4e04d6010",
+    "qualification_pass": false,
+    "failure_type": null,
+    "failure_message": "",
+    "last_case": null,
+    "last_case_error": "",
+    "observed_lines": [
+      "    podman_provider_acceptance_test.go:384: actual journaled finite command 0 guard refused: provider finite terminal/native postgate",
+      "--- FAIL: TestPodmanJournaledForward (35.80s)"
+    ],
+    "cause": "unknown",
+    "cleanup_or_absence_claim": false
+  }
+]

@@ -30,7 +30,7 @@ printf '%s\n' "native=$platform/$architecture" "CGO_ENABLED=$cgo" > "$release_ou
 "$build_python" - "$release_out" <<'CHECKSUMS'
 import hashlib,pathlib,sys
 root=pathlib.Path(sys.argv[1])
-files=sorted(p for p in root.iterdir() if p.is_file())
-(root/'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in files))
+files=sorted((p for p in root.iterdir() if p.is_file()), key=lambda p:p.name)
+(root/'SHA256SUMS').write_bytes(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in files).encode('utf-8'))
 CHECKSUMS
 echo "Native candidate created in $release_out; assemble all six native-tested outputs. Nothing published."

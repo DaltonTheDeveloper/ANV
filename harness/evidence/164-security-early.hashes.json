@@ -1,0 +1,24 @@
+{
+  "review": "phase164 early design only",
+  "head": "49b67bbd183d97bfca1d67d4952b7d46738bdf02",
+  "files": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e",
+    "HANDOFF.md": "508e4d1c95a06545fbb15ae4921833e5a30fadc9cdfbcaf587a773c84acca407",
+    "docs/control/FINAL_REPORT.md": "8efd1ef434c7efe9ec3f68649025236b957f6ae30ac644c5ae68f97415a801b3",
+    "RELEASE_GATE.json": "487b3013ac4470e784ceeadd325944ead611739bfd870087e431246dd6c5f028",
+    "harness/COMPLETION_CONTRACT.json": "1200664ef5b2933e552ee0bbb5044ffdda609d6ea1918c950da53dbe2e502b9d",
+    "cmd/anv/main.go": "19426aebab05d8f960f028cdacc7bba0b4fc3c4592aeff834781449ad7f12dab",
+    "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f",
+    "internal/guard/work.go": "b1857dcb894cbb487ef1c357e4b7b3efb62f9b0a8e82b63114ce329c64ac37a0",
+    "internal/guard/podman_exec.go": "adbbb973e383d7ccd762dfdec14d7a6d1e3291c4ba4f009a989bb4f9d90c8424",
+    "examples/dependencies/README.md": "e613f6663c250c2672be8f34d0c1ab1e08de8e66e9f6266752b48a129d376bdd",
+    "harness/evidence/163-offline-dependency-workflow.md": "53080efbf9ac839acd9e5b0a1dd338e0b16d7243b6be9f5a22f3bd93c4645f6f"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-164-security-early.md",
+    "sha256": "7e5b28016e42716379eeb8c4022fb1d9c2c5c7495ce5c6689d9eceb1a9defa84"
+  },
+  "tests_run": [],
+  "scope": "read-only existing sources; proposed work-plan/work-run unimplemented"
+}

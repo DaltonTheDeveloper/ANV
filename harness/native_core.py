@@ -57,6 +57,7 @@ def main():
         return p.stdout
     assert command(['go', 'env', 'GOHOSTOS', 'GOHOSTARCH', 'GOOS', 'GOARCH']).decode().split() == [system, expected_arch, system, expected_arch], 'Go toolchain/target is not native'
     command([sys.executable, '-m', 'unittest', 'discover', '-s', 'harness', '-p', 'test_source_archive.py'])
+    command([sys.executable, '-m', 'unittest', 'discover', '-s', 'harness', '-p', 'test_native_inspection.py'])
     native_tests = command(['go', 'test', '-count=1', '-v', './...']).decode(errors='replace')
     for test in ['TestMigrationManyRetainsEveryOriginalThroughLifecycle',
                  'TestMigrationManyConflictsRefuseBeforeOutputs',
@@ -68,6 +69,12 @@ def main():
     if system == 'linux':
         assert '--- PASS: TestMigrationManyInvalidUTF8PathRefusesBeforeOutputs (' in native_tests
     print('Native multi-original migration/lifecycle/union projection and owner CLI controls executed=true')
+    for test in ['TestOwnerWorkPlanStaticSaveExactDispatch', 'TestOwnerWorkPlanClosedGrammarAndBounds',
+                 'TestOwnerWorkPlanCanonicalDigestAndReadRefusals',
+                 'TestOwnerWorkPlanRevalidatesCurrentChangeAuthority',
+                 'TestOwnerWorkPlanNoOuterKeyOrRuntimeOverrides']:
+        assert '--- PASS: '+test+' (' in native_tests, 'owner work-plan control did not execute: '+test
+    print('Native public owner work-plan canonical/dispatch/current-authority controls executed=true')
     for test in ['TestJournalPrivateCanonicalLifecycle', 'TestJournalRequiresDistinctExplicitInitialization',
                  'TestJournalRefusesCorruptOrNoncanonicalRecords', 'TestJournalNativeProcessDeathReleasesLease',
                  'TestRuntimeStateCLIInitializationAndScope']:
@@ -263,6 +270,42 @@ def main():
                                change_plan, 'new.txt,empty.txt', 'main.txt']).decode().strip()
         plan_raw = change_plan.read_bytes();plan = json.loads(plan_raw)
         assert hashlib.sha256(plan_raw).hexdigest() == plan_digest
+        # Reusable public work intent is syntax/integrity only. It cannot cache
+        # platform/source/signer authority or turn these non-root/native jobs
+        # into a backend admission test. Actual root-run execution is separate.
+        legacy_work_snapshot = root / 'legacy-work-snapshot'
+        legacy_work_digest = command([binary, 'stage', project, legacy_work_snapshot, 'main.txt', '.anv']).decode().strip()
+        legacy_work_changes = root / 'legacy-work-changes.json'
+        legacy_work_change_digest = command([binary, 'change-plan', legacy_work_snapshot, legacy_work_digest,
+                                             legacy_work_changes, 'new.txt,empty.txt', 'main.txt']).decode().strip()
+        for work_command in ['work-changes', 'work-changes-pty', 'project-work-changes', 'project-work-changes-pty']:
+            saved_work = root / (work_command+'-work.json')
+            saved_patch = root / (work_command+'-refused.patch')
+            saved_args = [work_command]
+            if work_command.startswith('project-'):
+                saved_args += [migrated / 'owner.pub']
+                work_snapshot, work_snapshot_digest = snapshot, projected_digest
+                work_changes, work_change_digest = change_plan, plan_digest
+            else:
+                work_snapshot, work_snapshot_digest = legacy_work_snapshot, legacy_work_digest
+                work_changes, work_change_digest = legacy_work_changes, legacy_work_change_digest
+            saved_args += [work_snapshot, work_snapshot_digest, 'sha256:'+'f'*64,
+                           work_changes, work_change_digest, saved_patch, '/probe', 'public task\nUnicode: λ']
+            work_digest = command([binary, 'work-plan', saved_work, *saved_args]).decode().strip()
+            saved_raw = saved_work.read_bytes()
+            assert work_digest == hashlib.sha256(saved_raw).hexdigest()
+            saved_object = json.loads(saved_raw)
+            assert saved_object == {'version':1,'kind':'anv-offline-reviewed-work-1',
+                                    'args':list(map(str,saved_args))}
+            command([binary, 'work-plan', saved_work, *saved_args], expected=1)
+            assert saved_work.read_bytes() == saved_raw
+            command([binary, 'work-run', saved_work, '0'*64], expected=1)
+            command([binary, 'work-run', saved_work, work_digest, '--runtime-state', root/'override'], expected=1)
+            assert not saved_patch.exists()
+            if system != 'linux' or os.geteuid() != 0:
+                command([binary, 'work-run', saved_work, work_digest], expected=1)
+                assert 'reviewed changes require native rootful Linux operator' in records[-1]['stderr']
+                assert not saved_patch.exists()
         assert plan['snapshot'] == projected_digest and plan['mode_convention'] == 'text-100644'
         edited = root / 'manual-edited';edited.mkdir()
         references = (snapshot / '.anv').read_bytes()
@@ -413,6 +456,7 @@ def main():
               'workspace_journal_native_storage_lease_and_cli_verified': True,
               'manual_reviewed_changes_native_cli_verified': True,
               'reviewed_workspace_cli_and_metadata_controls_verified': True,
+              'owner_work_plan_native_cli_verified': True,
               'commands': records}
     (output / 'native-core.json').write_text(json.dumps(result, indent=2))
     print(f'Native {args.target} CLI/core smoke PASS; full completion gates remain pending')

@@ -286,7 +286,12 @@ def main():
                         patch=output/(name+'.patch');command=[args.binary,'--runtime-state',state,'project-work-changes' if signed else 'work-changes']
                         if signed:command+=[owner/'owner.pub']
                         command+=[snapshot,snapshot_digest,args.image,plan,plan_digest,patch,'/usr/local/bin/node','/work/task.cjs',mode,'--network-canary',address,str(port),source/'config.env',owner/'vault.bin',key]
-                        streams=run(command,env=dict(ENV,API_KEY='synthetic-host-only',ANV_SYNTHETIC_LEAK='synthetic-host-only',NPM_TOKEN='synthetic-host-only',NODE_AUTH_TOKEN='synthetic-host-only'))
+                        saved_work=base/(name+'-work.json')
+                        saved_digest=run([args.binary,'work-plan',saved_work,*command[1:]])['stdout'].decode().strip()
+                        saved_raw=saved_work.read_bytes()
+                        assert saved_digest==sha(saved_raw)
+                        assert json.loads(saved_raw)=={'version':1,'kind':'anv-offline-reviewed-work-1','args':list(map(str,command[1:]))}
+                        streams=run([args.binary,'work-run',saved_work,saved_digest],env=dict(ENV,API_KEY='synthetic-host-only',ANV_SYNTHETIC_LEAK='synthetic-host-only',NPM_TOKEN='synthetic-host-only',NODE_AUTH_TOKEN='synthetic-host-only'))
                         transaction,diagnostic=split_runtime_status(streams['stderr'],True)
                         assert diagnostic==b'' and b'ANV_NETWORK_CANARY_BLOCKED\n' in streams['stdout']
                         marker=b'ANV_OFFLINE_DEPENDENCY_INSTALL_USE_SUBPROCESS_EDIT_CREATE_DELETE_OK\n' if mode=='install' else b'ANV_OFFLINE_DEPENDENCY_CACHE_MISS_REFUSED\n'
@@ -320,6 +325,7 @@ def main():
                                                 'exit_code':0,'dual_eof_verified':True,'network_canary_denied':True,
                                                 'original_bytes_identity_mode_mtime_retained':True,'exact_resource_sets_restored':True,
                                                 'manual_patch_exact_tree_verified':True,'patch_sha256':sha(content),
+                                                'digest_bound_work_plan_used':True,'work_plan_sha256':saved_digest,
                                                 'patch_bytes':len(content),'stdout_sha256':sha(streams['stdout']),'stderr_sha256':sha(streams['stderr'])})
                 assert len(report['cases'])==4
             finally:

@@ -48,8 +48,11 @@ unsupported limits remain explicit in the linked evidence.
 
 The [offline dependency example](examples/dependencies/README.md) installs a
 reviewed local npm package inside the disposable coding workspace, uses it in a
-subprocess and exports an edit/create/delete patch. New native acceptance is
-pending. Online registry access and separate agent authentication remain unfinished.
+subprocess and exports an edit/create/delete patch. Eight original native cases
+pass at the recorded source. New [saved work plans](docs/WORK_PLANS.md) retain
+reviewed public arguments behind a separate digest and re-enter existing checks;
+fresh native acceptance of that adapter is pending. Online registry access and
+separate agent authentication remain unfinished.
 
 The untrusted agent must stay inside the guard. An agent with unrestricted shell
 access to the owner's host can bypass this boundary. Owners must review the
