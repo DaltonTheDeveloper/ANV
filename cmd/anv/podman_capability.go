@@ -4,7 +4,6 @@ import (
 	"context"
 	"io"
 	"strings"
-	"time"
 
 	"github.com/DaltonTheDeveloper/ANV/internal/guard"
 )
@@ -19,7 +18,7 @@ func runPodmanCapabilityCheck(ctx context.Context, args []string, state, profile
 	if !strings.HasPrefix(args[1], "sha256:") || !canonicalWorkDigest(strings.TrimPrefix(args[1], "sha256:")) {
 		return guard.Err
 	}
-	ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
+	ctx, cancel := context.WithTimeout(ctx, reviewedWorkSessionLimit)
 	defer cancel()
 	if e := check(ctx, profile, state, args[1]); e != nil {
 		return e

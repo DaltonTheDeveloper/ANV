@@ -19,6 +19,11 @@ func isWorkChanges(command string) bool {
 	return command == "work-changes" || command == "work-changes-pty" || command == "project-work-changes" || command == "project-work-changes-pty"
 }
 
+// The source-free Podman capability check executes this same reviewed Work
+// pipeline. Keep one owner-session budget; earlier parent deadlines still win.
+// Provider exchanges, cleanup and unknown-outcome policy have separate bounds.
+const reviewedWorkSessionLimit = 30 * time.Minute
+
 type changesWorkRunner func(context.Context, string, string, map[string][]byte, []string, []string, io.Reader, io.Writer, bool) (map[string][]byte, *int, error)
 
 type verifiedPTYExit struct{ status int }
@@ -144,7 +149,7 @@ func runWorkChangesUsing(ctx context.Context, args []string, in io.Reader, out i
 	if e != nil {
 		return e
 	}
-	ctx, cancel := context.WithTimeout(ctx, 30*time.Minute)
+	ctx, cancel := context.WithTimeout(ctx, reviewedWorkSessionLimit)
 	defer cancel()
 	edited, status, e := work(ctx, state, args[3], baseline.Files(), candidates, args[7:], in, out, pty)
 	if e != nil {

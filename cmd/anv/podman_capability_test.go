@@ -15,10 +15,21 @@ import (
 
 func TestPodmanCapabilityCommandExactDispatchAndOutcome(t *testing.T) {
 	image := "sha256:" + strings.Repeat("a", 64)
-	for _, mode := range []string{"success", "refusal", "cancel", "cancel-output", "short-output", "output-error"} {
+	for _, mode := range []string{"success", "short-parent", "long-parent", "refusal", "cancel", "cancel-output", "short-output", "output-error"} {
 		t.Run(mode, func(t *testing.T) {
 			ctx, cancel := context.WithCancel(context.Background())
 			defer cancel()
+			var parentDeadline time.Time
+			if mode == "short-parent" || mode == "long-parent" {
+				duration := 30 * time.Second
+				if mode == "long-parent" {
+					duration = 2 * time.Hour
+				}
+				parentDeadline = time.Now().Add(duration)
+				var stop context.CancelFunc
+				ctx, stop = context.WithDeadline(ctx, parentDeadline)
+				defer stop()
+			}
 			var output bytes.Buffer
 			var writer io.Writer = &output
 			sentinel := errors.New("output refused")
@@ -33,11 +44,21 @@ func TestPodmanCapabilityCommandExactDispatchAndOutcome(t *testing.T) {
 			}
 			refusal := &guard.PodmanWorkRefusal{Transaction: strings.Repeat("b", 32)}
 			calls := 0
+			started := time.Now()
+			var childContext context.Context
 			e := runPodmanCapabilityCheck(ctx, []string{"backend-check-changes", image}, "state", "profile", writer, func(c context.Context, p, s, i string) error {
 				calls++
+				childContext = c
 				deadline, ok := c.Deadline()
-				if p != "profile" || s != "state" || i != image || !ok || time.Until(deadline) <= 0 || time.Until(deadline) > 2*time.Minute {
+				if p != "profile" || s != "state" || i != image || !ok || time.Until(deadline) <= 0 {
 					t.Fatal("capability dispatch/context changed")
+				}
+				if mode == "short-parent" {
+					if !deadline.Equal(parentDeadline) {
+						t.Fatal("capability extended the earlier parent deadline")
+					}
+				} else if deadline.Before(started.Add(30*time.Minute)) || deadline.After(time.Now().Add(30*time.Minute)) {
+					t.Fatal("capability did not use the bounded reviewed Work session budget")
 				}
 				if mode == "refusal" {
 					return refusal
@@ -47,13 +68,17 @@ func TestPodmanCapabilityCommandExactDispatchAndOutcome(t *testing.T) {
 				}
 				return nil
 			})
-			if calls != 1 || (mode == "success") != (e == nil) {
+			success := mode == "success" || mode == "short-parent" || mode == "long-parent"
+			if calls != 1 || success != (e == nil) {
 				t.Fatal("capability route/result", e, calls)
 			}
-			if mode == "success" && output.String() != podmanCapabilityMessage {
+			if childContext == nil || childContext.Err() != context.Canceled {
+				t.Fatal("capability child context outlived the call")
+			}
+			if success && output.String() != podmanCapabilityMessage {
 				t.Fatal("wrong status", output.String())
 			}
-			if mode != "success" && output.Len() != 0 {
+			if !success && output.Len() != 0 {
 				t.Fatal("failure announced capability")
 			}
 			if mode == "refusal" && e != refusal || mode == "short-output" && e != io.ErrShortWrite || mode == "output-error" && e != sentinel {

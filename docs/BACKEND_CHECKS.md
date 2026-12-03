@@ -30,6 +30,12 @@ initialize a profile, start/restart a service, pull an image, select another
 engine or change a privilege, network or isolation setting. Podman requires both
 selectors; `--runtime-state` alone does not add a Docker check mode.
 
+The Podman check uses the same thirty-minute owner-session ceiling as reviewed
+Work, because it runs that complete pipeline. An earlier caller deadline or
+cancellation still wins. Individual requests, cleanup, resource limits and
+unknown-outcome retention keep their existing bounds; this is not a retry or
+recovery grant. The native acceptance fixture and CI job deadlines are unchanged.
+
 A successful Podman check prints one fixed status line. It verifies this new
 finite transaction's result and normal cleanup; it does not certify an empty
 service, reconcile previous work, reserve future capability or qualify PTY,
@@ -41,6 +47,12 @@ profile/runtime state and exact transaction diagnostic. Do not infer absence,
 restart the service, delete state or repeat a failed operation as recovery.
 Existing recovery limitations apply; this command grants no new cleanup action.
 Even a success status can be lost or partially written if owner output fails.
+
+The first source-168 AMD64 positive returned a refusal after the whole test ran
+120.20 seconds, before any project cases; its state was retained. The generic
+refusal does not identify the failing stage. That CLI had a separate two-minute
+ceiling; the shared budget change requires fresh native proof and is not a claim
+that every prior failure had that cause.
 
 Local wrapper/receipt tests are implemented. Actual new Podman capability
 acceptance is pending in the existing AMD64/ARM64 legacy Work jobs, before any

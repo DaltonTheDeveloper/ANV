@@ -1,6 +1,18 @@
 # Full product completion is BLOCKED
 
-## Current 169: concise GitHub progress and review handoff
+## Current 170: use the existing reviewed Work session budget
+
+The source-free Podman capability check now shares the normal thirty-minute
+reviewed Work owner-session ceiling. Earlier parent deadlines/cancellation and
+all per-operation/cleanup/resource/security/native-fixture/job bounds remain.
+Source-168 AMD64 positive refused after a 120.20-second whole test, with state
+retained and zero project cases; the generic error does not prove the exact
+stage/cause. The separate two-minute cap was inconsistent with the full pipeline.
+Fresh actual acceptance is pending. [Change and evidence](../../harness/evidence/170-capability-session-budget.md).
+Full cross-platform product BLOCKED/all80 pending; goal ACTIVE. Runner/account
+choices deferred; same branch/draft PR #2, no merge/publication.
+
+## Historical 169: concise GitHub progress and review handoff
 
 Documentation-only update: [PROGRESS](../../PROGRESS.md) and the
 [review brief](PROGRESS_AUDIT.md) now separate implemented workflows, exact-source

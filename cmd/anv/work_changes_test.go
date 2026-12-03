@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/DaltonTheDeveloper/ANV/internal/guard"
 	"github.com/DaltonTheDeveloper/ANV/internal/stage"
@@ -131,8 +132,13 @@ func TestReviewedWorkspaceCLIFlowAndRevalidation(t *testing.T) {
 				f.args[5] = strings.Repeat("0", 64)
 			}
 			calls := 0
-			work := func(_ context.Context, state, image string, files map[string][]byte, paths, argv []string, _ io.Reader, _ io.Writer, terminal bool) (map[string][]byte, *int, error) {
+			started := time.Now()
+			work := func(child context.Context, state, image string, files map[string][]byte, paths, argv []string, _ io.Reader, _ io.Writer, terminal bool) (map[string][]byte, *int, error) {
 				calls++
+				deadline, ok := child.Deadline()
+				if !ok || deadline.Before(started.Add(30*time.Minute)) || deadline.After(time.Now().Add(30*time.Minute)) {
+					t.Fatal("reviewed Work session budget changed")
+				}
 				if state != "synthetic-state" || image != "sha256:"+strings.Repeat("a", 64) || terminal != pty || strings.Join(argv, ",") != "/probe,edit" || len(paths) < len(files) {
 					t.Fatal("wrong guarded dispatch")
 				}

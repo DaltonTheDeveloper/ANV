@@ -1,14 +1,22 @@
 # ANV review brief
 
-Updated 2026-12-03, phase 169. Same `feat/anv-v0.1-verification` and
+Updated 2026-12-03, phase 170. Same `feat/anv-v0.1-verification` and
 [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Full product BLOCKED; goal active; all 80 aggregate completion gates pending.**
 These aggregate gates each require more than the passing component tests.
 
 ## Read this before judging progress
 
-The latest product source is `093deeed7bcadeb02ad38fb1d80976f6fc228e69` (168).
-Phase 169 repairs documentation only. The previous top-level `PROGRESS.md` opened
+The latest product increment (170) shares the existing thirty-minute reviewed
+Work owner-session ceiling with the source-free Podman capability command.
+Earlier cancellation and per-operation/security/native-fixture/job limits remain.
+Its initial source-168 AMD64 positive refused after a 120.20-second whole test,
+with retained state and zero project cases. The separate two-minute CLI ceiling
+was inconsistent with the full Work pipeline, but the generic failure does not
+prove its exact stage/cause. Fresh native acceptance remains pending.
+[Change and original failure](../../harness/evidence/170-capability-session-budget.md).
+
+Phase 169 repaired documentation only. The previous top-level `PROGRESS.md` opened
 with a phase-132 failure, while the newer handoff described phase 168. The old
 audit also repeated many historical updates above its review advice. This made
 current progress hard to assess. The new entry points are compact; all old text
@@ -68,7 +76,7 @@ to explain the current CI queue or the remaining product work.
 
 ## Remaining work in priority order
 
-1. Inspect actual source-168 capability acceptance and any failed prerequisites.
+1. Inspect fresh phase-170 capability acceptance and other failed prerequisites.
    Preserve original source-bound reports; fix demonstrated defects, retain
    unknown outcomes and reproduce the intended positive/negative case.
 2. Deliver a complete common Docker/Podman owner workflow through native and

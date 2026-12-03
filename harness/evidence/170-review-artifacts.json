@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "scope": "Phase170 five-path bounded backend review and root local verification; no native qualification",
+  "backend_review_complete": true,
+  "separate_security_review_status": "pending",
+  "reviewed_sha256": {
+    "cmd/anv/podman_capability.go": "cab4c7ec56d85df614d3d24cf7e5bee89c9c994ef065e27bf631ad333cc34133",
+    "cmd/anv/work_changes.go": "432e81bd71010d6fe4fe08a320d42af9c2bdfdb643ac0d9b8112a1c9a9ea5a93",
+    "cmd/anv/podman_capability_test.go": "868103d0e268ea2a7b1bb18ff68dc917018798366e4c0810d2d10ec505fd7e78",
+    "cmd/anv/work_changes_test.go": "f64802d2005d004c0de8b8233f184f6d63ce2caaac2f1c4a1958129f69c95643",
+    "docs/BACKEND_CHECKS.md": "d35305d77517b46c0104512f040d055b0f466a482413ddd4a49e7aa21b924f00"
+  },
+  "artifacts": {
+    "harness/evidence/170-backend-review.md": {
+      "size_bytes": 3732,
+      "sha256": "5a099b3169fed848760941e2d6884b9303a55f8a8f2103a73c14bb70b7f107c0"
+    },
+    "harness/evidence/170-backend-review.hashes.json": {
+      "size_bytes": 3337,
+      "sha256": "cd4b559051663d7b53d3ca07e62d907d4bc72d370026043a0fbc8629705fdb05"
+    },
+    "harness/evidence/170-backend-review-controls.zip": {
+      "size_bytes": 2648,
+      "sha256": "e135f31e6fbc2dbefe1cc5a380f3a5d7c4147bbd54aff240ebba48163cd2181c"
+    },
+    "harness/evidence/170-race.txt": {
+      "size_bytes": 583,
+      "sha256": "5c1f04558e5ab9d9076998a14eaf2c2cb9e21a5535c78df56cc4a76dd563c2a6"
+    },
+    "harness/evidence/170-vet.txt": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "harness/evidence/170-completion-tests.txt": {
+      "size_bytes": 111,
+      "sha256": "012ea5ac55751167d12e7485db409628d8a47e38e29551ea95d65efa2bacdfff"
+    },
+    "harness/evidence/170-168-capability-failure.json": {
+      "size_bytes": 1773,
+      "sha256": "79e8d098f2300bad5bbe17fbd36765c704bc1ccc50378923a78a46a699933962"
+    },
+    "harness/evidence/170-168-podman-amd64-legacy.zip": {
+      "size_bytes": 167796,
+      "sha256": "0c0fb4bd537e18df80db4312d7241b3a12fb63ca2a52396da31f8f18b981b7c2"
+    }
+  },
+  "native_capability_acceptance": false,
+  "full_product_completion": false
+}

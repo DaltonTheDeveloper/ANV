@@ -14,10 +14,13 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
 | Release | MIT source, native candidate builds and component evidence | Final six-target packages/installers, reproducibility, attack matrix and final independent review |
 
-Latest product source is **`093deeed7bcadeb02ad38fb1d80976f6fc228e69` (phase 168)**:
-a source-free `backend-check-changes` for the explicit Podman path. Local race/vet,
-72 Python tests and bounded independent review pass; fresh actual native acceptance
-is pending. [Implementation, findings and original evidence](harness/evidence/168-source-free-podman-capability.md).
+Latest product increment is **phase 170**: the source-free Podman capability
+command now shares the existing reviewed Work owner-session limit, retaining
+earlier cancellation and all operation/security checks. The separate two-minute
+limit was inconsistent with the full pipeline. Its first source-168 AMD64 positive
+refused after a 120.20-second whole test, with state retained and zero project
+cases. The exact failing stage/cause remains unknown; fresh acceptance is pending.
+[Change, verification and original failure](harness/evidence/170-capability-session-budget.md).
 
 At **19:57:56 UTC**, the source-168 CI job APIs exposed 69 jobs: 3 succeeded,
 40 running and 26 queued. This is a non-final observation, not a full cohort or
@@ -27,8 +30,7 @@ The preceding source `49f2953` finished with 69 success / 2 failure across 71 jo
 one ARM publication service-readiness prerequisite of unknown cause, plus the
 mandatory incomplete-product gate. [Final snapshot](harness/evidence/168-167-final-jobs.json).
 
-This update repairs stale progress entry points; it changes no product, guard,
-verification code or gate requirement. Older reports are retained in
+Phase 169 repaired stale progress entry points without changing product code. Older reports are retained in
 [progress history](PROGRESS_HISTORY_168.md) and the
 [audit history](docs/control/PROGRESS_AUDIT_HISTORY_168.md).
 

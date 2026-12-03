@@ -1,6 +1,6 @@
 # ANV current status
 
-Updated 2026-12-03, phase 169. Goal ACTIVE; full cross-platform release BLOCKED.
+Updated 2026-12-03, phase 170. Goal ACTIVE; full cross-platform release BLOCKED.
 Same `feat/anv-v0.1-verification`, draft [PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 No merge or publication is authorized.
 
@@ -9,11 +9,13 @@ Start with the compact [progress page](../../PROGRESS.md) and
 verification limits, remaining product work and ways to accelerate execution.
 [Historical updates](PROGRESS_AUDIT_HISTORY_168.md) remain available.
 
-Latest product source: **`093deeed7bcadeb02ad38fb1d80976f6fc228e69` (168)**.
-The explicit experimental Podman `backend-check-changes` uses fixed generated
-public input through the existing finite owner path. Local race/vet and 72 Python
-tests pass; bounded independent reviews find no unresolved defect after fixes.
-New native capability acceptance is PENDING. [Evidence](../../harness/evidence/168-source-free-podman-capability.md).
+Latest product increment: **170, common reviewed Work owner-session budget**.
+The fixed-input Podman capability check now uses the existing thirty-minute
+reviewed Work ceiling, preserving earlier caller deadlines and cancellation.
+Per-operation/cleanup/resource/security and native fixture/job bounds remain.
+The initial source-168 AMD64 positive refused after 120.20 seconds before project
+cases; state was retained. The generic refusal does not prove its failing stage
+or cause. Fresh native acceptance is pending. [Evidence](../../harness/evidence/170-capability-session-budget.md).
 
 At 19:57:56 UTC, source-168 APIs exposed 69 jobs: 3 success, 40 running,
 26 queued. This non-final observation is not a complete cohort or artifact proof;
@@ -22,7 +24,7 @@ Previous source `49f2953` finished 69 success / 2 failure across 71 jobs:
 ARM publication service-readiness prerequisite of unknown cause and the mandatory
 incomplete-product gate. [Original final snapshot](../../harness/evidence/168-167-final-jobs.json).
 
-Phase 169 changes documentation only. All 80 aggregate gates remain pending.
+Phase 169 changed documentation only. All 80 aggregate gates remain pending.
 Common Docker/Podman desktop VM/WSL2 execution/recovery, full cancellation,
 online policies/separate limited real agents, portable trusted-app/fault coverage,
 full matrix, final packages/reproducibility and final review remain required.

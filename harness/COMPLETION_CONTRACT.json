@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "objective": "Complete cross-platform ANV product; Linux-only subset cannot satisfy this contract",
-  "current_implementation_work": "169: documentation-only progress repair for external review. Current product source remains 093deeed (168): source-free Podman capability command implemented and independently reviewed, new native acceptance pending. Top-level progress and review brief now distinguish implemented components, exact-source observations, unfinished product work and external prerequisites; historical audit retained. Full Windows/macOS/Linux amd64+arm64 plus WSL2, Docker/Podman, online-agent and artifact requirements unchanged; all80 gates pending. No guard, fallback, retry, cleanup, platform or release authority changed.",
+  "current_implementation_work": "170: source-free Podman capability command now shares existing30min reviewedWork owner-session budget; earlierparent deadlines/cancel stillwin. NormalWork budget unchanged, peroperation/cleanup/resource/nativefixture/job limits unchanged. Literaldeadline/shortparent/longparent/childlifetime/error/result controls PASS; fullrace(cmd1.925s,guard79.541s),vet0,12completioncontrolsPASS. Originalsource168AMDpositive refusedwhole120.20s afternegative/init, state retained/0projectcases; exactstagecauseunknown, freshactualacceptancepending. All80fullproductgatespending; bounded backend review PASS/no further defect, three mutations detected; separate security verdict pending.",
   "required_platforms": [
     "linux/amd64",
     "linux/arm64",
