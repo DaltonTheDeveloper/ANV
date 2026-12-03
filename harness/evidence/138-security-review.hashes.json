@@ -31,9 +31,7 @@
     "internal/guard/volume_parent_linux.go": "2f85988380918264bf24e7995fe220191bef29d9c92fb3ba86385d58af3a92f0",
     "internal/guard/podman_work_test.go": "99d0e735a546a25f5d0ce3401156ef18a3f5eb36ff3eea0aafc3f7c8ac4a0d82",
     "internal/guard/podman_live_publication_test.go": "cedbbcb70e60ea685ec2cb95a6614a6cbd0a16972b1ace0633fc55e8191a609b",
-    "internal/guard/podman_work_acceptance_linux_test.go": "97261e4cc3a4d5189a350a2048147fd55fab69dc3288e979f8b25144c0415f8a",
-    "harness/COMPLETION_CONTRACT.json": "7a6ae449ba46c843bafdded8e02d83cb01296731d4ba92cb2a6470815f3923de",
-    "RELEASE_GATE.json": "67fb5a0a8ee0445adc2bb769437a28e90201a02501de02d126f0ac18ce821b6f"
+    "internal/guard/podman_work_acceptance_linux_test.go": "97261e4cc3a4d5189a350a2048147fd55fab69dc3288e979f8b25144c0415f8a"
   },
   "file_sha256": {
     "focused-offline.log": "e9d9c30c94e64cba2e720c68d7f123a0c92e0beddc65607f2d00fcdaa1ed28f9",
@@ -48,5 +46,17 @@
     "passed_full_product_gates": 0,
     "pending_full_product_gates": 80
   },
-  "report_sha256": "2508dcadbbd38a7a90402194c3ee76ebae00451d315c76285125609d79993345"
+  "report_sha256": "2508dcadbbd38a7a90402194c3ee76ebae00451d315c76285125609d79993345",
+  "observed_metadata_sha256": {
+    "harness/COMPLETION_CONTRACT.json": "7a6ae449ba46c843bafdded8e02d83cb01296731d4ba92cb2a6470815f3923de",
+    "RELEASE_GATE.json": "67fb5a0a8ee0445adc2bb769437a28e90201a02501de02d126f0ac18ce821b6f"
+  },
+  "metadata_note": "These two copied metadata snapshots changed after review; core final source/test hashes remain exact. No metadata pass gate was granted.",
+  "current_full_product_gate_status_counts": {
+    "pending": 80,
+    "blocked": 0,
+    "pass": 0,
+    "fail": 0
+  },
+  "final_core_source_drift": []
 }
