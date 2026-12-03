@@ -1,0 +1,21 @@
+{
+  "scope": "phase174 single test-file static review",
+  "baseline": "76b650310c7192611a3c2cf24f03343fd38adaa0",
+  "reviewed_source_sha256": {
+    "internal/nativeapp/bundle_test.go": "7399c93e037a1062387d8a3ad69d4d157cb448295cb9f9119beaa9e75adfd5de"
+  },
+  "reviewed_copy": {
+    "path": "/workspace/scratch/anv-174-backend-review-0dif3yps/bundle_test.go",
+    "sha256": "7399c93e037a1062387d8a3ad69d4d157cb448295cb9f9119beaa9e75adfd5de"
+  },
+  "captured_stdout": {
+    "path": "/workspace/scratch/anv174-arm-native-tests.txt",
+    "sha256": "8f3a467bb3a932eb40e7044c220656563caf19743b5fd330b585b7ad0af74bca"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-174-backend-review.md",
+    "sha256": "4f4944f79e7c78a47b411da48fc2f0cb49481944538fa76618b419089c0fc5e5"
+  },
+  "finding_status": "no blocker or additional concrete defect",
+  "limits": "no independent tests/native/provider calls; original rename errno unknown, fresh Windows32 prerequisite unqualified"
+}

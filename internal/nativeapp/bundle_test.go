@@ -3,10 +3,12 @@ package nativeapp
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"syscall"
 	"testing"
 
 	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
@@ -170,6 +172,9 @@ func TestNativeApplicationBundleRevalidatesOriginalObjects(t *testing.T) {
 				t.Fatal(e)
 			}
 			defer b.Close()
+			if b.current() != nil {
+				t.Fatal("unchanged bundle positive")
+			}
 			entry := filepath.Join(destination, entryName())
 			switch mode {
 			case "bytes":
@@ -200,8 +205,33 @@ func TestNativeApplicationBundleRevalidatesOriginalObjects(t *testing.T) {
 				}
 			case "replacement", "root-alias":
 				retained := destination + "-retained"
-				if os.Rename(destination, retained) != nil {
-					t.Fatal("fixture rename")
+				before, e := os.Lstat(destination)
+				if e != nil {
+					t.Fatal("original directory stat")
+				}
+				if e := os.Rename(destination, retained); e != nil {
+					// Windows denies renaming this pinned root. Require the
+					// specific sharing-violation class, unchanged custody and a
+					// successful rename after closing our own bundle handles.
+					if runtime.GOOS != "windows" || !errors.Is(e, syscall.Errno(32)) {
+						t.Fatal("unexpected native rename refusal")
+					}
+					after, e := os.Lstat(destination)
+					if e != nil || !os.SameFile(before, after) || b.current() != nil {
+						t.Fatal("blocked rename changed bundle custody")
+					}
+					if _, e := os.Lstat(retained); !os.IsNotExist(e) {
+						t.Fatal("blocked rename created retained path")
+					}
+					if b.Close() != nil || b.current() == nil {
+						t.Fatal("quiescent bundle lifecycle")
+					}
+					if os.Rename(destination, retained) != nil {
+						t.Fatal("quiescent owner rename did not succeed")
+					}
+					t.Log("synthetic bundle: live_rename_blocked=true unchanged_custody=true closed_authority_refused=true quiescent_rename_succeeded=true")
+				} else {
+					t.Log("synthetic bundle: live_rename_succeeded=true")
 				}
 				if mode == "replacement" {
 					if securefs.MkdirPrivate(destination) != nil {
@@ -210,9 +240,21 @@ func TestNativeApplicationBundleRevalidatesOriginalObjects(t *testing.T) {
 				} else if e := os.Symlink(retained, destination); e != nil {
 					t.Fatal(e)
 				}
+				if opened, e := Open(destination); e == nil {
+					opened.Close()
+					t.Fatal("replacement or alias reopened as bundle")
+				}
+				retainedBytes, e := os.ReadFile(filepath.Join(retained, entryName()))
+				if e != nil || !bytes.Equal(retainedBytes, image) {
+					t.Fatal("rename control changed retained executable")
+				}
 			}
 			if b.current() == nil {
 				t.Fatal("changed bundle retained authority")
+			}
+			original, e := os.ReadFile(source)
+			if e != nil || !bytes.Equal(original, image) {
+				t.Fatal("revalidation control changed original")
 			}
 		})
 	}

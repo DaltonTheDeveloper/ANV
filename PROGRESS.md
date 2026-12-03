@@ -14,17 +14,18 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
 | Release | MIT source, native candidate builds and component evidence | Final six-target packages/installers, reproducibility, attack matrix and final independent review |
 
-Latest increment **173** guarantees eight-byte alignment for the Windows native
-stream-query buffer. Actual ARM diagnostics locate the refusal at stream query
-errno998; privacy/stat/size and publication calls pass. Same-handle query and
-strict rejection policy are unchanged. Original address/cause was not captured;
-fresh native aligned positive tests are required. Review finds no additional
-defect. [Evidence](harness/evidence/173-aligned-windows-stream-buffer.md).
+Latest increment **174** corrects the bundle revalidation fixture for pinned
+Windows directories. Both actual Windows AMD64/ARM64 logs now show the aligned
+stream query, private/read-only publication, binary copy and ADS refusal controls
+passing. The two remaining failures are fixture rename attempts; packaged CLI
+cases have not run. The corrected fixture requires unchanged custody, explicit
+handle closure and a successful quiescent rename on Windows, and keeps live
+replacement checks where the OS allows them. [Evidence](harness/evidence/174-native-bundle-rename-controls.md).
 
-The bundle path remains experimental with Windows acceptance incomplete. Native
-application approval/execution/credentials remain unsupported; all80 full-product
-gates stay pending. Source65fd Linux/macOS jobs passed while Windows failed and
-assembly skipped; those observations cannot qualify the new candidate.
+Local full race passes (nativeapp 4.526s; other compiled packages cached); vet
+exits 0. Windows test binaries cross-compile; actual refreshed Windows acceptance
+is pending. Production code and all 80 required gates are unchanged. Native
+application approval, execution and credential delivery remain unsupported.
 
 Prior product **fd98cc8** finished **70 success / 1 failure across 71 jobs**;
 only the mandatory incomplete-product gate fails. Both original Linux AMD64/ARM64

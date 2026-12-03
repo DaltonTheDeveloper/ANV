@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "objective": "Complete cross-platform ANV product; Linux-only subset cannot satisfy this contract",
-  "current_implementation_work": "173: observedb37 WindowsARM Stage source-attributes refusal at streamquery errno998; privacy/stat/size/close and publicationcallsPASS. Replaced bytearray with owned1024B uint64-aligned storage/aliasbyteview, samehandle/class/size/strictstream predicates. Required aligned/native/layout/alias+offset controls; finalreview no additional defect. FullGo race cached/vet0/72Python11.239PASS; WinAMD/ARM crosscompile only. Originalpointer/causeunproven and freshnativeacceptancepending. No nativeapproval/launch/credentials; all80fullproductgatespending.",
+  "current_implementation_work": "174: source76b650 actual WindowsAMD64/ARM64 aligned/default-stream and publication positives PASS; deliberately offset stream query refuses errno998. Remaining bundle revalidation fixture assumes pinned directory rename succeeds; correct native-OS refusal branch with unchanged-object positive and quiescent rename control while retaining actual replacement refusal where rename is allowed. No production guard/admission change, no native approval/launch/credentials. Full80 gates stay pending; fresh six-native acceptance required.",
   "required_platforms": [
     "linux/amd64",
     "linux/arm64",

@@ -1,25 +1,21 @@
 # ANV review brief
 
-Updated 2026-12-03, phase 173. Same `feat/anv-v0.1-verification` and
+Updated 2026-12-03, phase 174. Same `feat/anv-v0.1-verification` and
 [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Full product BLOCKED; goal active; all 80 aggregate completion gates pending.**
 These aggregate gates each require more than the passing component tests.
 
 ## Read this before judging progress
 
-Current173 addresses an identified ABI requirement in the Windows stream query:
-actual ARM diagnostics report errno998 at source attributes, while privacy/stat/
-size and publication calls pass. New aligned storage preserves the1024-byte
-same-handle query and strict stream policy. Fresh native success is pending; the
-old pointer alignment and historical cause were not captured.
-[Original observations, reference and review](../../harness/evidence/173-aligned-windows-stream-buffer.md).
-
-Current172 diagnoses source65fd6ce's actual WindowsAMD64/ARM64 bundle-positive
-refusals. LinuxAMD64/ARM64 and macOSAMD64/ARM64 job statuses pass; assembly is
-skipped because Windows fails. The cause is unknown. Original logs/source are
-retained; closed diagnostic labels and mandatory Windows API/publication
-positives are added without changing admission or cleanup. Fresh native output
-is required. [Evidence](../../harness/evidence/172-windows-bundle-diagnostics.md).
+Current174 fixes a demonstrated test assumption: both actual source76b650 Windows
+AMD64/ARM64 runs now pass aligned stream/default-name/private/read-only/copy/ADS
+controls, then fail only the two directory rename fixtures. The old rename errno
+was not printed. New controls permit only Windows sharing violation32, require
+unchanged custody/no retained output, explicit close, closed-authority refusal
+and successful quiescent rename; live replacement and current-refusal remain
+required where the OS allows them. Production code is unchanged. Actual new
+Windows acceptance and packaged CLI cases remain pending.
+[Source-bound observations and controls](../../harness/evidence/174-native-bundle-rename-controls.md).
 
 The latest product increment (171) adds keyless native application binary bundle
 preparation: `app-stage` / `app-check`, private read-only copies, machine/dependency
@@ -90,7 +86,7 @@ comes from unfinished product requirements; no policy cause is invented.
 
 ## Remaining work in priority order
 
-1. Inspect fresh phase171 six-native bundle acceptance and any failed prerequisites.
+1. Inspect refreshed six-native bundle acceptance and any failed prerequisites.
    Preserve original source-bound reports; fix demonstrated defects, retain
    unknown outcomes and reproduce the intended positive/negative case.
 2. Deliver a complete common Docker/Podman owner workflow through native and

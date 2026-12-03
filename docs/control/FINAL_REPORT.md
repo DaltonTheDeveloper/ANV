@@ -1,6 +1,27 @@
 # Full product completion is BLOCKED
 
-## Current 173: guarantee native stream-query buffer alignment
+## Current 174: preserve native pinned-root protection in bundle tests
+
+Actual source76b650 Windows AMD64/ARM64 logs pass aligned/default-stream/private/
+read-only publication, binary-copy and ADS controls. Both fail only the bundle
+revalidation fixture's two directory renames. Its original errno is not logged;
+packaged CLI acceptance has not run. Exact source/tree and both original logs
+are retained.
+
+The fixture now accepts only Windows sharing-violation errno32 on live rename,
+requires unchanged directory/current bundle and no new retained path, closes its
+own handles, requires closed-authority refusal and quiescent rename success,
+then checks replacement/alias refusal and retained/original bytes. Other native
+targets must still rename live and reject changed custody. Production code is
+unchanged. Full race/vet and cross-build checks pass; fresh native acceptance
+remains pending. [Evidence](../../harness/evidence/174-native-bundle-rename-controls.md).
+
+Full product BLOCKED/all80 pending; goal ACTIVE. No native app approval/launch/
+credentials; no merge/publication/account or runner decision. Next: finish this
+six-native candidate check, then common Docker/Podman VM/WSL2 workflow and online
+policy/auth integration. Full completion still requires the entire contract.
+
+## Historical 173: guarantee native stream-query buffer alignment
 
 Actualb37 WindowsARM diagnostics identify the refusal at source attributes:
 default-stream query errno998, while private/stat/size/close and all publication
