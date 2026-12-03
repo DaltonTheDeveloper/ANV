@@ -32,6 +32,18 @@ remain required unfinished scope. All80 aggregate full-product cells remain
 pending; goal ACTIVE. No merge or publication. Next: diagnose the evidenced
 Podman failure and integrate a whole usable Podman coding/recovery workflow.
 
+## Current Podman diagnostic increment
+
+The next operative source136 splits the failed three-way identity guard into
+fixed process-lifetime/service-continuity/namespace diagnostics with identical
+short-circuit order, predicates and cleanup. It also adds the three candidate
+verifier dependencies to mandatory source freshness. Focused race tests and10
+completion tests pass; independent bounded review confirms unchanged behavior
+and actual Git per-dependency omission controls. Fresh affected CI/artifacts
+are required;135 remains historical proof at94db. Read [136](harness/evidence/136-podman-diagnostics.md).
+The Podman alias assertion is unchanged; no cause, intended-negative success,
+public Work/recovery admission or new current candidate qualification is inferred.
+
 ## Historical first hosted result (superseded above)
 
 At `55a24c5`, all six native core/build jobs and assembly, both legacy Linux

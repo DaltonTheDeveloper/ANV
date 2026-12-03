@@ -498,8 +498,14 @@ func (a *podmanAPI) holdKernel(ctx context.Context, id string, workspace kernelW
 	if e != nil || validatePodmanVolume(append(append([]byte{'['}, volume...), ']'), workspace.Name, workspace.Label, workspace.Transaction, mountpoint) != nil || kernelVolumeCurrent(a.provision, workspace.Name, f) != nil {
 		return kernelMeasurement{}, nil, workRefused("changed live memory volume ownership")
 	}
-	if lifetime.current(measurement.Identity) != nil || a.current(ctx) != nil || kernelNamespaceMapping(a.peer.PID) != nil {
-		return kernelMeasurement{}, nil, workRefused("changed native process/service identity")
+	if lifetime.current(measurement.Identity) != nil {
+		return kernelMeasurement{}, nil, workRefused("changed native process/service identity: retained process lifetime")
+	}
+	if a.current(ctx) != nil {
+		return kernelMeasurement{}, nil, workRefused("changed native process/service identity: authenticated service continuity")
+	}
+	if kernelNamespaceMapping(a.peer.PID) != nil {
+		return kernelMeasurement{}, nil, workRefused("changed native process/service identity: native service namespace mapping")
 	}
 	parent, e := captureVolumeParent(a.provision, workspace.Name)
 	if e != nil {

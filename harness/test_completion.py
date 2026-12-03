@@ -66,6 +66,29 @@ class CompletionIntegrity(unittest.TestCase):
         new = completion.source_digest('40dbb9dc079e800565ca53bff38c1e48773798a0')
         self.assertNotEqual(old, new)
 
+    def test_each_candidate_verifier_dependency_invalidates_source_proof(self):
+        # Real isolated Git trees differ only in one verifier dependency each;
+        # an unchanged application cannot hide changed acceptance authority.
+        import os
+        names = ['verify_workspace_candidate.py', 'reviewed_candidate.py', 'test_reviewed_candidate.py']
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            environment = {'PATH': os.defpath, 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': os.devnull}
+            def git(*args, data=None):
+                return subprocess.check_output(['git', '-C', str(root), *args], input=data, env=environment).decode().strip()
+            git('init', '--bare', '--template=', '-q')
+            original = git('hash-object', '-w', '--stdin', data=b'original synthetic verifier\n')
+            changed = git('hash-object', '-w', '--stdin', data=b'changed synthetic verifier\n')
+            def tree(modified=None):
+                entries = ''.join('100644 blob '+(changed if name == modified else original)+'\t'+name+'\n' for name in sorted(names))
+                child = git('mktree', data=entries.encode())
+                return git('mktree', data=('040000 tree '+child+'\tharness\n').encode())
+            with patch.object(completion, 'ROOT', root):
+                baseline = completion.source_digest(tree())
+                for name in names:
+                    with self.subTest(name=name):
+                        self.assertNotEqual(completion.source_digest(tree(name)), baseline)
+
     def test_optimized_recovery_cannot_skip_acceptance_controls(self):
         # No argv or fixture: the guard must fail before reading paths or
         # creating processes/resources, rather than reaching argument parsing.

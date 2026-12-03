@@ -27,6 +27,8 @@ SOURCE_PATHS = ['cmd', 'internal', 'go.mod', 'go.sum', 'scripts', 'packaging',
                 'harness/workspace_recovery.py',
                 'harness/reviewed_workspace.py', 'harness/reviewed_workspace.sh',
                 'harness/reviewed_controls.py', 'harness/test_reviewed_controls.py',
+                'harness/verify_workspace_candidate.py', 'harness/reviewed_candidate.py',
+                'harness/test_reviewed_candidate.py',
                 'harness/native', 'harness/native_core.py', 'harness/backendprobe',
                 'harness/podman_discovery.py', 'harness/podman_service_lifecycle.py',
                 'harness/prepare_podman_ci.py', 'examples/workspace/Dockerfile']

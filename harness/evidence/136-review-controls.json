@@ -1,0 +1,58 @@
+{
+  "scope": "original reviewed threefile delta, metadata snapshot and actualGit omission controls; no runtime admission",
+  "archive": "136-review-controls.tar.gz",
+  "archive_sha256": "6437506f651d2c0d36116b4436699d276ada69927b57aaf56b71a5ccb6e80713",
+  "archive_bytes": 27432,
+  "records": [
+    {
+      "name": "source/internal/guard/kernel.go",
+      "bytes": 16545,
+      "sha256": "cc050bbb1eaee043b6d613c806e2c108041e0777fb693459294b42a7687691f1"
+    },
+    {
+      "name": "source/harness/completion.py",
+      "bytes": 8248,
+      "sha256": "d2eca919a72bfab187d47993341270238731c41554c1291085a3b1388fe8ecbb"
+    },
+    {
+      "name": "source/harness/test_completion.py",
+      "bytes": 5992,
+      "sha256": "fd929baf7040a44b63acc9b0c4356932bb7d3e9a7afb66c0608ba4bb619b1626"
+    },
+    {
+      "name": "source/harness/COMPLETION_CONTRACT.json",
+      "bytes": 66578,
+      "sha256": "aae9d118d90457920cd2bd436279d4fab3e03784050f61ee028bca67e18a3f34"
+    },
+    {
+      "name": "source/RELEASE_GATE.json",
+      "bytes": 37726,
+      "sha256": "f884595a534db5e37c77a8da5259207591c6b096be357bc98cdc91084c6f2e31"
+    },
+    {
+      "name": "controls/harness/security_source_invalidation_control.py",
+      "bytes": 1842,
+      "sha256": "420d8015a3e8e1c426c24d253e60d74e40f18828a2974a0a6ec240253dbd2cbc"
+    },
+    {
+      "name": "controls/source-invalidation-controls.log",
+      "bytes": 188,
+      "sha256": "5ad31f8327a869183eaebc964c7496262aa12bbe5f1c8a949384c4ac45f7a4ec"
+    },
+    {
+      "name": "controls/source-invalidation-controls.json",
+      "bytes": 691,
+      "sha256": "cf7bfea5d0a925e60a0586c9eba397edc7e14e56692076825d2f2042343c5288"
+    },
+    {
+      "name": "controls/diagnostic-source-control.log",
+      "bytes": 157,
+      "sha256": "78c304cf11f26545e4dd433b53bf66e759643cabc2d5f2242b8d174ea9b972c5"
+    },
+    {
+      "name": "controls/kernel.before.go",
+      "bytes": 16258,
+      "sha256": "aae3a97ae1bdfb93575c510f179dd7113dc8cdb217acc7f8a8c1d44a5a4533c1"
+    }
+  ]
+}
