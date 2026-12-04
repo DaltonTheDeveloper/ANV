@@ -6,16 +6,20 @@ to an explicitly administered Linux Docker worker. Local direct execution also
 exists for an explicit root operator with root-owned private inputs; silently
 sudoing a normal user's profile is refused.
 
-At source `6e04ce9`, actual Linux policy/image checks, pinned same-connection
-SSH preflight and guarded interactive tool input/resize pass. The actual offline
-empty-auth Codex UI starts and exits with checked restoration/cleanup, but its
-display compatibility still fails. The interactive path is implemented and under
-repair/verification. The last real-mode attempt (`47301297743`) received an empty
-`ANV_TEST_OPENAI_API_KEY` binding before any provider call; the credential-free
-checks do not establish whether provisioning has changed. Authenticated coding
-acceptance, online recovery, Claude/generic agents and the full native/VM/WSL2
-matrix remain required. The full release is BLOCKED; a successful single workflow
-does not complete the cross-platform contract.
+At source `4f3906a`, the latest real-mode run passes actual Linux policy/image,
+pinned same-connection SSH capability and guarded interactive tool controls.
+Actions supplies an empty `ANV_TEST_OPENAI_API_KEY` binding at credential staging,
+so no provider/model request occurs. All six native component jobs and candidate
+assembly pass, including both development Mac Homebrew workflows; this is not the
+full native/backend/agent contract.
+
+The separate empty-auth Codex UI starts and exits with checked restoration and
+cleanup but refuses a keyboard PUSH. The current implementation uses Codex's
+fixed official keyboard-enhancement-disable option in both closed launch paths
+and consumes only its exact zero cleanup locally; actual rebuilt-image UI
+acceptance remains pending. Host terminal filtering stays strict. Authenticated
+coding, online recovery, Claude/generic agents and the full native/VM/WSL2 matrix
+remain required. Full release BLOCKED; no Linux subset completes the contract.
 
 ## Prepare the worker
 
@@ -162,6 +166,22 @@ anv agent-profile-pty /owner/private/agent-pty.json codex /owner/private/provide
 anv --remote-worker /owner/private/remote.json REMOTE_PROFILE_SHA256 agent-work-pty /owner/private/agent-pty.json AGENT_PTY_PROFILE_SHA256 project-work-changes-pty /owner/private/project/owner.pub /owner/private/snapshot SNAPSHOT_SHA256 IMAGE_SHA256 /owner/private/changes.json CHANGE_PLAN_SHA256 /owner/new-terminal.patch
 ```
 
+You can save that exact interactive invocation and launch it later from your
+native terminal:
+
+```sh
+anv work-plan /owner/private/terminal-plan.json --remote-worker /owner/private/remote.json REMOTE_PROFILE_SHA256 agent-work-pty /owner/private/agent-pty.json AGENT_PTY_PROFILE_SHA256 project-work-changes-pty /owner/private/project/owner.pub /owner/private/snapshot SNAPSHOT_SHA256 IMAGE_SHA256 /owner/private/changes.json CHANGE_PLAN_SHA256 /owner/new-terminal.patch
+anv work-run /owner/private/terminal-plan.json TERMINAL_PLAN_SHA256
+```
+
+Review the public plan and retain its printed digest separately. Its distinct
+interactive kind records the exact profile paths, digests and command pair;
+saving reads no authentication or profile input and makes no connection. Every
+`work-run` repeats native terminal enrollment and all existing execution/final
+checks. The plan carries no credential bytes or reusable terminal authority.
+`work-plan-check` refuses online plans. An existing patch still refuses a later
+run; use a new reviewed intent and output path for a new task.
+
 This requires an actual attached native console on Windows or a foreground
 controlling terminal with a UTF-8-compatible emulator on Linux/macOS. Redirected
 input/output and unsupported consoles refuse. Your keystrokes go to the agent;
@@ -188,7 +208,7 @@ attached-client completion does not attest a guest exit status or passing tests;
 review the patch and use the separate fresh offline test workflow.
 
 Finite profiles and saved finite work plans cannot authorize this terminal.
-Local direct online PTY, saved interactive plans, automatic online recovery,
+Local direct online PTY, automatic online recovery,
 other agent terminals and the complete backend/architecture/profile matrix remain
 unsupported or unqualified implementation scope. Cancellation, detach or unknown
 teardown withholds a patch and retains private evidence; it grants no automatic

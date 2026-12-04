@@ -71,6 +71,13 @@ class QueryAdapter:
             # Explicit zero flags are idempotent in this non-Kitty virtual
             # profile. Do not change the owner emulator or input encoding.
             self.record('keyboard-zero-reset-local-only');self.previous='keyboard-reset';return '', ''
+        if value=='\x1b[>4;0m':
+            # Pinned SDK exit cleanup disables xterm ModifyOtherKeys even when
+            # keyboard enhancement was disabled at startup. The virtual legacy
+            # profile never enables it, so consume this exact reset locally.
+            self.record('modify-other-keys-reset-local-only');self.previous='keyboard-reset';return '', ''
+        if value.startswith('\x1b[>') and value.endswith('m'):
+            self.refuse('unsupported-keyboard-other')
         if value.startswith('\x1b[') and value.endswith('u') and value!='\x1b[u':
             # No protocol pushes, alternate POP parameters, or unknown keyboard
             # controls become owner modes or silently acquire compatibility.

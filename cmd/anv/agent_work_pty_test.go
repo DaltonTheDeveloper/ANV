@@ -260,7 +260,11 @@ func TestOnlineAgentPTYRejectsFiniteProfileAndNonterminalBeforeAuth(t *testing.T
 func TestOnlineAgentPTYSavedFinitePlansAndSelectorsRemainClosed(t *testing.T) {
 	base := t.TempDir()
 	args := []string{"--remote-worker", filepath.Join(base, "remote"), strings.Repeat("a", 64), "agent-work-pty", filepath.Join(base, "agent"), strings.Repeat("b", 64), "project-work-changes-pty", filepath.Join(base, "owner.pub"), filepath.Join(base, "snapshot"), strings.Repeat("c", 64), "sha256:" + strings.Repeat("d", 64), filepath.Join(base, "changes"), strings.Repeat("e", 64), filepath.Join(base, "patch")}
-	if _, e := encodeOwnerWorkPlan(args); e == nil {
+	finite, e := json.Marshal(ownerWorkPlan{1, onlineWorkPlanKind, args})
+	if e != nil {
+		t.Fatal(e)
+	}
+	if _, e := decodeOwnerWorkPlan(finite, workPlanDigest(finite)); e == nil {
 		t.Fatal("finite saved plan acquired owner terminal authority")
 	}
 	for _, input := range [][]string{

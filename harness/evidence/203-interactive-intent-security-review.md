@@ -1,0 +1,16 @@
+# Independent saved interactive intent review
+
+Verdict: no scoped blocker in the six frozen paths. All source hashes matched the author manifest before review and after the affected controls.
+
+The new `anv-online-interactive-reviewed-work-1` domain accepts only the literal 14-argument pinned remote `agent-work-pty` / `project-work-changes-pty` pair. Finite online/offline domains remain separate, finite canonical bytes remain unchanged, and mixed modes, outer selectors, appended arguments, wrong/rehashed domains and noncanonical/unknown/duplicate JSON fields refuse. Existing clean native absolute path, fixed image/digest, JSON size and UTF-8 grammar checks are reused.
+
+Saving creates only public exact intent and a digest; it opens no referenced profile, auth, signed-project input or terminal and makes no worker connection. The plan schema still contains only version/kind/args. The original production `runOwnerWorkPlan`/`runOwnerWorkPlanUsing` dispatcher and caller input/output passage were compared byte-for-byte with the base and are unchanged. `work-plan-check` still refuses both online kinds. A loaded plan grants no cached profile/auth/capability/terminal/session or cleanup authority.
+
+Production replay re-enters the existing explicit remote PTY route. Current interactive profile/policy and signed public project checks precede fresh owner-terminal admission; the lazy credential callback remains behind the same connection's checked Ready. Checked Finish precedes existing final profile/policy/auth/transport/context checks and patch export. The actual public route still requires the original os.Stdin/os.Stdout and ownerterminal.Open; alternate IO cannot turn a saved file into terminal authority. No guard/backend/worker/credential implementation changed in this slice.
+
+Independent focused control: `GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off /workspace/scratch/toolchain/go/bin/go test -mod=readonly -race ./cmd/anv -run '^(TestOwnerOnlinePTYWorkPlan.*|TestOnlineAgentPTYSavedFinitePlansAndSelectorsRemainClosed)$' -count=1` passed. This runs the four new saved-interactive groups and the changed finite-plan closed-domain group. They exercise static save without referenced files, exact repeated single dispatcher reentry/context/callerIO, old finite canonical bytes, literal/domain/refusal checks, signed patch success and restore/transport/profile/Ready refusals, zero credential callback on Ready refusal, real production redirected-IO refusal, no patch/cache/auth in the plan, and pre-dispatch cancellation.
+
+The signed patch success uses controlled transport/terminal seams and executes no returned application code. The real-dispatch control deliberately refuses alternate IO; it is not native interactive-agent acceptance. No root, backend/daemon, provider/model, target-OS terminal or application execution occurred. No historical artifacts were revisited and no source edits were made. Docs correctly distinguish saved intent from actual interactive acceptance, recovery and unfinished platform/product gates.
+
+Frozen author manifest: `/workspace/scratch/anv-saved-interactive-plan-mb81mhv3/source-hashes.json`
+Manifest SHA256: `6662ac34147d8ebf5a278424145db12df0f260424d7124de40087af736ebb335`

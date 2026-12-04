@@ -23,7 +23,7 @@ class GuestTerminalAdapterTests(unittest.TestCase):
                  (b'\x1b]10;?\x07',b'\x1b]10;rgb:dddd/dddd/dddd\x1b\\'),
                  (b'\x1b]11;?\x1b\\',b'\x1b]11;rgb:0000/0000/0000\x1b\\'),
                  (b'\x1b[?1004h',b''),(b'\x1b[?1004l',b''),
-                 (b'\x1b[<u',b''),(b'\x1b[<1u',b''),(b'\x1b[=0u',b'')]
+                 (b'\x1b[<u',b''),(b'\x1b[<1u',b''),(b'\x1b[=0u',b''),(b'\x1b[>4;0m',b'')]
         for query,expected in queries:
             for split in range(len(query)+1):
                 adapter=QueryAdapter();visible=b'';reply=b''
@@ -97,6 +97,17 @@ class GuestTerminalAdapterTests(unittest.TestCase):
         # authoritative host filter; it is not a Kitty cleanup POP.
         self.assertEqual(QueryAdapter().feed(b'\x1b[u'),(b'\x1b[u',b''))
 
+    def test_nonzero_or_malformed_modify_other_keys_refuses_at_all_splits(self):
+        for bad in [b'\x1b[>4;1m',b'\x1b[>4;2m',b'\x1b[>4;00m',b'\x1b[>4m',
+                    b'\x1b[>4;0;1m',b'\x1b[>4;0:m']:
+            for split in range(len(bad)+1):
+                adapter=QueryAdapter();visible=b'';replies=b''
+                with self.assertRaises(ValueError):
+                    for part in (bad[:split],bad[split:]):
+                        output,reply=adapter.feed(part);visible+=output;replies+=reply
+                self.assertEqual((visible,replies),(b'',b''))
+                self.assertEqual(adapter.failure,'unsupported-keyboard-other')
+
     @unittest.skipUnless(sys.platform.startswith('linux'),'Image relay Linux PTY control')
     def test_actual_authored_child_gets_private_replies_resize_and_checked_eof(self):
         # This is authored synthetic code, never the actual SDK or model code.
@@ -116,7 +127,7 @@ deadline=time.monotonic()+2
 while os.get_terminal_size(0)!=(100,40):
     assert time.monotonic()<deadline
     time.sleep(.025)
-os.write(1,b'SYNTHETIC_RESIZE_OK\n\x1b[<1u\x1b[<u')
+os.write(1,b'SYNTHETIC_RESIZE_OK\n\x1b[<1u\x1b[<u\x1b[>4;0m')
 '''
         runner='import sys;sys.path.insert(0,sys.argv[1]);from anv_codex_terminal import run_terminal;raise SystemExit(run_terminal([sys.executable,"-I","-c",sys.argv[2]],{"PATH":"/usr/bin:/bin","LANG":"C.UTF-8"}))'
         master,slave=pty.openpty();child=None
@@ -143,7 +154,7 @@ os.write(1,b'SYNTHETIC_RESIZE_OK\n\x1b[<1u\x1b[<u')
             self.assertEqual(child.wait(timeout=2),0)
             self.assertTrue(bytes(result).startswith(BASELINE))
             self.assertIn(b'VISIBLE_BEFORE_QUERY'+BASELINE,result)
-            for forbidden in [b'\x1b[6n',b'\x1b]10;',b'\x1b[?1004h',b'\x1b[1;1R',b'\x1b[<u',b'\x1b[<1u',b'\x1b[=0u']:
+            for forbidden in [b'\x1b[6n',b'\x1b]10;',b'\x1b[?1004h',b'\x1b[1;1R',b'\x1b[<u',b'\x1b[<1u',b'\x1b[=0u',b'\x1b[>4;0m']:
                 self.assertNotIn(forbidden,result)
             self.assertEqual(termios.tcgetattr(slave),original)
         finally:

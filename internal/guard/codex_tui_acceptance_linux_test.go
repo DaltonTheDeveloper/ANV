@@ -83,6 +83,7 @@ func bootstrapQueries(raw []byte) map[string]int {
 		{"kitty-push-all-keys", []byte("\x1b[>15u")}, {"kitty-push-associated-text", []byte("\x1b[>31u")},
 		{"kitty-pop-default", []byte("\x1b[<u")}, {"kitty-pop-one", []byte("\x1b[<1u")},
 		{"kitty-set-zero-reset", []byte("\x1b[=0u")},
+		{"modify-other-keys-zero-reset", []byte("\x1b[>4;0m")},
 		{"application-cursor-enable", []byte("\x1b[?1h")}, {"application-cursor-disable", []byte("\x1b[?1l")},
 		{"autowrap-enable", []byte("\x1b[?7h")}, {"autowrap-disable", []byte("\x1b[?7l")},
 		{"cursor-blink-enable", []byte("\x1b[?12h")}, {"cursor-blink-disable", []byte("\x1b[?12l")},
@@ -363,7 +364,7 @@ func validBootstrapLocalQueries(s codexBootstrapStatus) bool {
 	allowed := map[string]bool{"cursor-position-dsr": true, "keyboard-protocol-query": true,
 		"primary-device-attributes": true, "focus-events-local-only": true,
 		"foreground-color-query": true, "background-color-query": true, "keyboard-cleanup-local-only": true,
-		"keyboard-zero-reset-local-only": true}
+		"keyboard-zero-reset-local-only": true, "modify-other-keys-reset-local-only": true}
 	total := 0
 	for name, n := range s.LocalQueries {
 		if !allowed[name] || n < 1 || n > 16 {
@@ -398,11 +399,11 @@ func TestBootstrapLocalQueryFactsAreClosed(t *testing.T) {
 }
 
 func TestBootstrapQueryClassificationNeverCopiesPayload(t *testing.T) {
-	value := bootstrapQueries([]byte("\x1b[6n\x1b[?u\x1b]52;c;PRIVATE_PAYLOAD\a\x1b[>1u\x1b[<1u\x1b[?7l\x1b[=0u\x1b[=00u\x1b[>987654uPRIVATE_BODY"))
+	value := bootstrapQueries([]byte("\x1b[6n\x1b[?u\x1b]52;c;PRIVATE_PAYLOAD\a\x1b[>1u\x1b[<1u\x1b[?7l\x1b[=0u\x1b[=00u\x1b[>4;0m\x1b[>4;00m\x1b[>987654uPRIVATE_BODY"))
 	if value["cursor-position-dsr"] != 1 || value["keyboard-protocol-query"] != 1 || value["osc-clipboard"] != 1 {
 		t.Fatal("closed query classification")
 	}
-	if value["kitty-push-disambiguate"] != 1 || value["kitty-pop-one"] != 1 || value["autowrap-disable"] != 1 || value["kitty-set-zero-reset"] != 1 {
+	if value["kitty-push-disambiguate"] != 1 || value["kitty-pop-one"] != 1 || value["autowrap-disable"] != 1 || value["kitty-set-zero-reset"] != 1 || value["modify-other-keys-zero-reset"] != 1 {
 		t.Fatal("exact fixed-mode observations missing")
 	}
 	raw, _ := json.Marshal(value)

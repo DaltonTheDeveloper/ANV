@@ -21,6 +21,7 @@ import (
 
 const workPlanKind = "anv-offline-reviewed-work-1"
 const onlineWorkPlanKind = "anv-online-reviewed-work-1"
+const onlinePTYWorkPlanKind = "anv-online-interactive-reviewed-work-1"
 const workPlanLimit = 65536
 
 // This public file records owner intent, never cached execution authority. The
@@ -119,7 +120,17 @@ func validOwnerWorkArgs(args []string) bool {
 // Online plans name only the existing pinned remote agent command. Saving this
 // public intent opens no profile, credential, project or network connection.
 func validOnlineOwnerWorkArgs(args []string) bool {
-	if len(args) != 14 || args[0] != "--remote-worker" || args[3] != "agent-work" || args[6] != "project-work-changes" {
+	return validRemoteAgentOwnerWorkArgs(args, "agent-work", "project-work-changes")
+}
+
+// Interactive intent has its own domain and requires both explicit terminal
+// commands. A finite plan cannot acquire terminal authority by changing its args.
+func validOnlinePTYOwnerWorkArgs(args []string) bool {
+	return validRemoteAgentOwnerWorkArgs(args, "agent-work-pty", "project-work-changes-pty")
+}
+
+func validRemoteAgentOwnerWorkArgs(args []string, agentCommand, changeCommand string) bool {
+	if len(args) != 14 || args[0] != "--remote-worker" || args[3] != agentCommand || args[6] != changeCommand {
 		return false
 	}
 	for _, arg := range args {
@@ -141,12 +152,16 @@ func validOnlineOwnerWorkArgs(args []string) bool {
 }
 
 func encodeOwnerWorkPlan(args []string) ([]byte, error) {
-	kind := workPlanKind
-	if !validOwnerWorkArgs(args) {
+	var kind string
+	switch {
+	case validOwnerWorkArgs(args):
+		kind = workPlanKind
+	case validOnlineOwnerWorkArgs(args):
 		kind = onlineWorkPlanKind
-		if !validOnlineOwnerWorkArgs(args) {
-			return nil, stage.Err
-		}
+	case validOnlinePTYOwnerWorkArgs(args):
+		kind = onlinePTYWorkPlanKind
+	default:
+		return nil, stage.Err
 	}
 	plan := ownerWorkPlan{1, kind, append([]string(nil), args...)}
 	raw, e := json.Marshal(plan)
@@ -170,7 +185,8 @@ func decodeOwnerWorkPlan(raw []byte, expected string) (ownerWorkPlan, error) {
 	if decoder.Decode(&plan) != nil || plan.Version != 1 {
 		return ownerWorkPlan{}, stage.Err
 	}
-	if (plan.Kind != workPlanKind || !validOwnerWorkArgs(plan.Args)) && (plan.Kind != onlineWorkPlanKind || !validOnlineOwnerWorkArgs(plan.Args)) {
+	if (plan.Kind != workPlanKind || !validOwnerWorkArgs(plan.Args)) && (plan.Kind != onlineWorkPlanKind || !validOnlineOwnerWorkArgs(plan.Args)) &&
+		(plan.Kind != onlinePTYWorkPlanKind || !validOnlinePTYOwnerWorkArgs(plan.Args)) {
 		return ownerWorkPlan{}, stage.Err
 	}
 	canonical, e := json.Marshal(plan)

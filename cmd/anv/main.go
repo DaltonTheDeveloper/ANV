@@ -173,7 +173,7 @@ Commands:
                                              (experimental finite signed public projection; no owner stdin)
   agent-profile NEW_PRIVATE_PROFILE codex AUTH_FILE AUTH_DIGEST POLICY_FILE POLICY_DIGEST IMAGE_SHA256 TASK --separate-limited-account
   agent-profile-pty NEW_PRIVATE_PROFILE codex AUTH_FILE AUTH_DIGEST POLICY_FILE POLICY_DIGEST IMAGE_SHA256 TASK --separate-limited-account
-                                             (explicit interactive profile; finite profiles and saved online plans do not authorize a terminal)
+                                             (explicit interactive profile; finite profiles and finite saved plans do not authorize a terminal)
   agent-auth-import NEW_PRIVATE_AUTH_FILE --stdin --separate-limited-account
                                              (dedicated single-consumer pipe only; 30s EOF deadline; one optional LF/CRLF; prints only SHA256)
                                              (owner asserts a separate limited Codex account; no account-provenance check; no overwrite)
@@ -219,6 +219,8 @@ Commands:
   work-plan NEW_OWNER_PLAN [runtime options] WORK_CHANGES_COMMAND [exact existing arguments...]
   work-plan NEW_OWNER_PLAN --remote-worker PROFILE DIGEST agent-work [exact existing arguments...]
                                              (public online intent only; no auth/profile reads or connection while saving)
+  work-plan NEW_OWNER_PLAN --remote-worker PROFILE DIGEST agent-work-pty [exact existing interactive arguments...]
+                                             (distinct interactive intent; work-run requires the current native terminal and interactive profile)
   work-plan-check OWNER_PLAN EXPECTED_PLAN_DIGEST (offline public-input check only; online plans refuse)
   work-run OWNER_PLAN EXPECTED_PLAN_DIGEST   (revalidate and run the saved offline or pinned remote online command)
   --runtime-state STATE --podman-profile PROFILE work-changes-pty ...

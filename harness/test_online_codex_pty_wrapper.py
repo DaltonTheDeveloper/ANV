@@ -33,6 +33,7 @@ class ControlledPTYWrapperTests(unittest.TestCase):
 
     def environment_is_closed_and_sibling(self,env):
         self.assertEqual(env['TERM'],'xterm-256color')
+        self.assertEqual(env['CODEX_TUI_DISABLE_KEYBOARD_ENHANCEMENT'],'1')
         temporary=Path(env['TMPDIR']);self.assertEqual(temporary,self.auth/'tmp')
         for name in ['HOME','CODEX_HOME']:
             home=Path(env[name]);self.assertEqual(home.parent,self.auth)
@@ -66,7 +67,7 @@ class ControlledPTYWrapperTests(unittest.TestCase):
             self.assertNotIn('stdin',options);self.assertNotIn('stdout',options);self.assertNotIn('stderr',options)
             self.assertTrue(options['close_fds']);self.environment_is_closed_and_sibling(options['env'])
             return SimpleNamespace(returncode=0)
-        with mock.patch.object(wrapper,'AUTH',self.owned),mock.patch.object(wrapper,'os',system),mock.patch.object(wrapper.Path,'cwd',return_value=Path('/work')),mock.patch.object(wrapper.sys,'argv',['wrapper','--task','ANV_ONLINE_TTY_CAPABILITY']),mock.patch.object(wrapper.subprocess,'run',side_effect=controlled):
+        with mock.patch.dict(os.environ,{'CODEX_TUI_DISABLE_KEYBOARD_ENHANCEMENT':'0'}),mock.patch.object(wrapper,'AUTH',self.owned),mock.patch.object(wrapper,'os',system),mock.patch.object(wrapper.Path,'cwd',return_value=Path('/work')),mock.patch.object(wrapper.sys,'argv',['wrapper','--task','ANV_ONLINE_TTY_CAPABILITY']),mock.patch.object(wrapper.subprocess,'run',side_effect=controlled):
             self.assertEqual(wrapper.main(),0)
         self.assertEqual(system.opened,[])
         with mock.patch.object(wrapper,'os',system),mock.patch.object(system,'isatty',return_value=False),mock.patch.object(wrapper.Path,'cwd',return_value=Path('/work')),mock.patch.object(wrapper.sys,'argv',['wrapper','--task','Ordinary interactive task']):
@@ -94,7 +95,7 @@ class ControlledPTYWrapperTests(unittest.TestCase):
             self.assertEqual(len(system.opened),1)
             with self.assertRaises(OSError):os.fstat(system.opened[0])
             raise RelayRecorded()
-        with mock.patch.object(wrapper,'AUTH',self.owned),mock.patch.object(wrapper,'KEY',key),mock.patch.object(wrapper,'os',system),mock.patch.object(wrapper.Path,'cwd',return_value=Path('/work')),mock.patch.object(wrapper.sys,'argv',['wrapper','--task','--cloud']),mock.patch.object(wrapper.subprocess,'run',side_effect=login),mock.patch.object(wrapper,'run_terminal',side_effect=execute):
+        with mock.patch.dict(os.environ,{'CODEX_TUI_DISABLE_KEYBOARD_ENHANCEMENT':'0'}),mock.patch.object(wrapper,'AUTH',self.owned),mock.patch.object(wrapper,'KEY',key),mock.patch.object(wrapper,'os',system),mock.patch.object(wrapper.Path,'cwd',return_value=Path('/work')),mock.patch.object(wrapper.sys,'argv',['wrapper','--task','--cloud']),mock.patch.object(wrapper.subprocess,'run',side_effect=login),mock.patch.object(wrapper,'run_terminal',side_effect=execute):
             with self.assertRaises(RelayRecorded):wrapper.main()
 
     @unittest.skipUnless(os.name=='posix','Authored isolated PTY program control')

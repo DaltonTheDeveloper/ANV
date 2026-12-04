@@ -3,7 +3,7 @@
 `work-plan` saves the exact public arguments for an existing reviewed-change
 command. `work-run` checks a separately retained SHA256 digest and invokes the
 existing dispatcher with those arguments and the original input/output handles.
-`work-plan-check` samples the same initial public-input checks before execution,
+For offline plans, `work-plan-check` samples the same initial public-input checks before execution,
 so changed or missing inputs can be corrected without starting a sandbox.
 This avoids reconstructing snapshot, image, change-plan and backend settings for
 a later invocation. Six native CLI targets and eight finite Docker saved-plan
@@ -51,13 +51,44 @@ authority reloads; every actual run repeats both initial and final checks. A
 successful check writes no patch or saved approval, and a later change can refuse
 the run. The new command's six-native compiled CLI acceptance is pending.
 
-The four allowed commands are `work-changes`, `work-changes-pty`,
+The four offline commands are `work-changes`, `work-changes-pty`,
 `project-work-changes`, and `project-work-changes-pty`. Signed forms retain the
 owner public-key argument in its original position. The only optional leading
 selectors are `--runtime-state` and `--podman-profile`, each once; Podman requires
 runtime state. A Podman plan can be prepared before moving to the supported
 operator, but running it still requires the existing native rootful Linux profile.
 There is no automatic backend or platform fallback.
+
+The pinned remote online workflow also supports saved intent. Finite
+`agent-work ... project-work-changes` commands retain their existing
+`anv-online-reviewed-work-1` kind. The explicit interactive
+`agent-work-pty ... project-work-changes-pty` pair uses a separate
+`anv-online-interactive-reviewed-work-1` kind:
+
+```sh
+PTY_PLAN_SHA256=$(anv work-plan /owner/private/interactive-plan.json \
+  --remote-worker /owner/private/remote.json REMOTE_PROFILE_SHA256 \
+  agent-work-pty /owner/private/agent-pty.json AGENT_PTY_PROFILE_SHA256 \
+  project-work-changes-pty /owner/private/project/owner.pub \
+  /owner/private/snapshot SNAPSHOT_SHA256 IMAGE_SHA256 \
+  /owner/private/changes.json CHANGE_PLAN_SHA256 /owner/new-terminal.patch)
+
+# Review the public JSON and retain the printed digest outside the agent.
+# Run from the actual native owner terminal, with its original input/output.
+anv work-run /owner/private/interactive-plan.json "$PTY_PLAN_SHA256"
+```
+
+Use the separately created interactive agent profile and the same reviewed
+inputs as the [online coding workflow](ONLINE_CODING.md). Saving opens no profile
+or authentication file, reads no terminal input and contacts no worker. Each
+interactive `work-run` enrolls the current native terminal again and repeats
+the existing signed-input, profile, worker-capability and lazy authentication
+checks. Terminal restoration, joined worker completion and final current-input
+checks still precede manual patch export. Authentication remains in its separate
+private file and transport frame. A saved plan contains neither its bytes nor a
+terminal session. Finite plans and profiles cannot acquire the interactive
+domain, and mixed finite/interactive command pairs refuse. `work-plan-check`
+refuses both online kinds; it does not grant online capability or authentication.
 
 The JSON contains only `version`, `kind` and exact `args`. It has no environment,
 input stream, unlock key, network or authentication field. Do not put project
@@ -80,6 +111,7 @@ Changing the file does not alter an invocation whose verified arguments were
 already loaded. Active/unknown failures retain existing state and recovery
 limits. A missing or mismatched digest never reaches the runtime.
 
-This remains an offline feature. Online authentication, full active cancellation,
-common native/VM/WSL2 backend support and full-product gates remain mandatory
-unfinished work. See [current status](control/CURRENT_STATUS.md).
+Saved intent does not extend the supported backend, terminal or agent scope.
+Actual guarded interactive-agent acceptance, recovery, common native/VM/WSL2
+backend support and full-product gates remain separate mandatory work. See
+[current status](control/CURRENT_STATUS.md).

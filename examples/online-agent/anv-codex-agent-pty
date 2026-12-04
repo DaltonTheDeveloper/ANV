@@ -71,6 +71,7 @@ def environment(capability=False):
     return {'PATH':'/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
             'HOME':str(home),'CODEX_HOME':str(codex_home),'TMPDIR':str(temporary),
             'TERM':'xterm-256color','LANG':'C.UTF-8','LC_ALL':'C.UTF-8',
+            'CODEX_TUI_DISABLE_KEYBOARD_ENHANCEMENT':'1',
             'TOKIO_WORKER_THREADS':'2','RAYON_NUM_THREADS':'2'}
 
 

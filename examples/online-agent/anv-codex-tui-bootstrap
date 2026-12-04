@@ -55,12 +55,18 @@ def fresh_environment(work):
     return {'PATH':'/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
             'HOME':str(home),'CODEX_HOME':str(codex),'TMPDIR':str(temporary),
             'TERM':'xterm-256color','LANG':'C.UTF-8','LC_ALL':'C.UTF-8',
+            'CODEX_TUI_DISABLE_KEYBOARD_ENHANCEMENT':'1',
             'TOKIO_WORKER_THREADS':'2','RAYON_NUM_THREADS':'2'}
 
 
 def child_terminal():
     os.setsid()
     fcntl.ioctl(0,termios.TIOCSCTTY,0)
+
+
+def start_ui(slave,environment):
+    return subprocess.Popen(command(),stdin=slave,stdout=slave,stderr=slave,env=environment,
+                            close_fds=True,preexec_fn=child_terminal)
 
 
 def write_result(value):
@@ -122,8 +128,7 @@ def main():
         os.set_blocking(master,False)
         # No positional prompt or input text can start a model task. The only
         # fixture keyboard bytes admitted below are ESC/Ctrl-C exit controls.
-        child=subprocess.Popen(command(),stdin=slave,stdout=slave,stderr=slave,env=environment,
-                               close_fds=True,preexec_fn=child_terminal)
+        child=start_ui(slave,environment)
         os.close(slave);slave=-1
         with selectors.DefaultSelector() as watch:
             watch.register(master,selectors.EVENT_READ,'ui')
