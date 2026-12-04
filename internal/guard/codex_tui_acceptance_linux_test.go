@@ -84,6 +84,8 @@ func bootstrapQueries(raw []byte) map[string]int {
 		{"kitty-pop-default", []byte("\x1b[<u")}, {"kitty-pop-one", []byte("\x1b[<1u")},
 		{"kitty-set-zero-reset", []byte("\x1b[=0u")},
 		{"modify-other-keys-zero-reset", []byte("\x1b[>4;0m")},
+		{"alternate-scroll-mode-query", []byte("\x1b[?1007$p")},
+		{"bidi-mode-query", []byte("\x1b[8$p")},
 		{"application-cursor-enable", []byte("\x1b[?1h")}, {"application-cursor-disable", []byte("\x1b[?1l")},
 		{"autowrap-enable", []byte("\x1b[?7h")}, {"autowrap-disable", []byte("\x1b[?7l")},
 		{"cursor-blink-enable", []byte("\x1b[?12h")}, {"cursor-blink-disable", []byte("\x1b[?12l")},
@@ -355,7 +357,8 @@ func validBootstrapLocalQueries(s codexBootstrapStatus) bool {
 		"escape-bound": true, "csi-byte": true, "osc-escape": true, "osc-byte": true, "control-string": true,
 		"control-byte": true, "reply-bound": true, "invalid-utf8": true, "incomplete-output": true,
 		"unsupported-keyboard-set": true, "unsupported-keyboard-push": true,
-		"unsupported-keyboard-pop": true, "unsupported-keyboard-other": true}
+		"unsupported-keyboard-pop": true, "unsupported-keyboard-other": true,
+		"unsupported-terminal-mode-query": true, "unsupported-terminal-mode-toggle": true}
 	previous := map[string]bool{"stream-start": true, "cursor-rebaseline": true, "startup-query": true,
 		"focus-mode": true, "keyboard-cleanup": true, "keyboard-reset": true, "csi-output": true, "esc-output": true, "text": true, "control-whitespace": true}
 	if !reasons[s.LocalRefusal] || !previous[s.LocalPrevious] || s.LocalRefused != (s.LocalRefusal != "none") {
@@ -364,7 +367,8 @@ func validBootstrapLocalQueries(s codexBootstrapStatus) bool {
 	allowed := map[string]bool{"cursor-position-dsr": true, "keyboard-protocol-query": true,
 		"primary-device-attributes": true, "focus-events-local-only": true,
 		"foreground-color-query": true, "background-color-query": true, "keyboard-cleanup-local-only": true,
-		"keyboard-zero-reset-local-only": true, "modify-other-keys-reset-local-only": true}
+		"keyboard-zero-reset-local-only": true, "modify-other-keys-reset-local-only": true,
+		"alternate-scroll-mode-query": true, "bidi-mode-query-unsupported": true}
 	total := 0
 	for name, n := range s.LocalQueries {
 		if !allowed[name] || n < 1 || n > 16 {
@@ -376,7 +380,7 @@ func validBootstrapLocalQueries(s codexBootstrapStatus) bool {
 }
 
 func TestBootstrapLocalQueryFactsAreClosed(t *testing.T) {
-	s := codexBootstrapStatus{LocalProfile: "anv-codex-legacy-local-1", LocalQueries: map[string]int{"cursor-position-dsr": 1, "keyboard-zero-reset-local-only": 1, "keyboard-cleanup-local-only": 2}, LocalReplyBytes: 6, LocalRefusal: "none", LocalPrevious: "keyboard-reset"}
+	s := codexBootstrapStatus{LocalProfile: "anv-codex-legacy-local-1", LocalQueries: map[string]int{"cursor-position-dsr": 1, "keyboard-zero-reset-local-only": 1, "keyboard-cleanup-local-only": 2, "alternate-scroll-mode-query": 1, "bidi-mode-query-unsupported": 1}, LocalReplyBytes: 6, LocalRefusal: "none", LocalPrevious: "keyboard-reset"}
 	if !validBootstrapLocalQueries(s) {
 		t.Fatal("fixed guest-local facts refused")
 	}
@@ -398,13 +402,30 @@ func TestBootstrapLocalQueryFactsAreClosed(t *testing.T) {
 	}
 }
 
+func TestBootstrapUnknownModeTogglesStillHitStrictOwnerFilter(t *testing.T) {
+	// The guest adapter recognizes only its two exact queries. Unknown query
+	// and toggle spelling remains forbidden by the actual display filter too,
+	// including prefixes combined with an otherwise permitted cursor mode.
+	for _, token := range []string{"\x1b[?1007h", "\x1b[?1007l", "\x1b[?01007h", "\x1b[?01007l",
+		"\x1b[?1007;25h", "\x1b[?25;1007l", "\x1b[8h", "\x1b[8l", "\x1b[08h", "\x1b[08l", "\x1b[8;1h",
+		"\x1b[?01007$p", "\x1b[?1007;25$p", "\x1b[08$p", "\x1b[8;1007$p"} {
+		filter := ownerterminal.NewOutputFilter()
+		if out, e := filter.Feed([]byte(token)); e == nil || len(out) != 0 || filter.Finish() == nil {
+			t.Fatal("unsupported mode spelling reached owner display")
+		}
+	}
+}
+
 func TestBootstrapQueryClassificationNeverCopiesPayload(t *testing.T) {
-	value := bootstrapQueries([]byte("\x1b[6n\x1b[?u\x1b]52;c;PRIVATE_PAYLOAD\a\x1b[>1u\x1b[<1u\x1b[?7l\x1b[=0u\x1b[=00u\x1b[>4;0m\x1b[>4;00m\x1b[>987654uPRIVATE_BODY"))
+	value := bootstrapQueries([]byte("\x1b[6n\x1b[?u\x1b]52;c;PRIVATE_PAYLOAD\a\x1b[>1u\x1b[<1u\x1b[?7l\x1b[=0u\x1b[=00u\x1b[>4;0m\x1b[>4;00m\x1b[8$p\x1b[?1007$p\x1b[?01007$p\x1b[>987654uPRIVATE_BODY"))
 	if value["cursor-position-dsr"] != 1 || value["keyboard-protocol-query"] != 1 || value["osc-clipboard"] != 1 {
 		t.Fatal("closed query classification")
 	}
 	if value["kitty-push-disambiguate"] != 1 || value["kitty-pop-one"] != 1 || value["autowrap-disable"] != 1 || value["kitty-set-zero-reset"] != 1 || value["modify-other-keys-zero-reset"] != 1 {
 		t.Fatal("exact fixed-mode observations missing")
+	}
+	if value["alternate-scroll-mode-query"] != 1 || value["bidi-mode-query"] != 1 {
+		t.Fatal("exact startup mode observations missing")
 	}
 	raw, _ := json.Marshal(value)
 	if bytes.Contains(raw, []byte("PRIVATE_PAYLOAD")) || bytes.Contains(raw, []byte("PRIVATE_BODY")) || bytes.Contains(raw, []byte("987654")) || bytes.Contains(raw, []byte{0x1b}) {

@@ -9,11 +9,11 @@ Read [AGENTS.md](AGENTS.md), [current report](docs/control/FINAL_REPORT.md), [re
 - Source `c46e122` passes all six native Linux/macOS/Windows AMD64/ARM64 component jobs and assembly, including original terminal input/resize/cancellation/restoration and ordinary-owner install/import preparation.
 - Both Mac development Homebrew packages pass install, test, normal uninstall and untap with private-group/no-sudo/network/IPC/retention/cleanup predicates. This is development-package proof, not final product release proof.
 - Latest real-mode attempt at `4f3906a`, [run 47342246717](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47342246717), passes policy, immutable Codex image, pinned SSH capability and guarded interactive tool controls. Credential staging receives an empty `ANV_TEST_OPENAI_API_KEY` binding. No provider/model request occurs.
-- Actual empty-auth/network-none Codex UI startup reaches a refused keyboard PUSH. Pinned public Codex source identifies an official keyboard-enhancement-disable option; compatibility implementation and independent review are complete; actual new-image acceptance is pending. Host display/input security must remain intact.
+- Latest credential-free UI run47345082311 at70dcf passes the official keyboard-disable setting and guest adapter; strict owner filtering still refuses unknown CSI. The full pinned startup batch now has reviewed handling for exact virtual scroll-mode and optional BiDi inspection queries. New-image whole-stream acceptance is pending; owner filtering/modes remain unchanged.
 
 ## Next implementation work
 
-1. Finish source-based SDK compatibility and run its actual credential-free guarded UI control. Do not guess a new escape sequence per run or relax the owner filter.
+1. Finish source-based SDK compatibility through its actual credential-free guarded UI control. Do not guess a new escape sequence per run or relax the owner filter.
 2. Deliver reusable trusted Linux worker setup and saved interactive owner intent using the existing protocol/guard. These are implementation work; VM no-share validation and native deployment acceptance remain separate.
 3. Once Actions supplies the designated dedicated, spending-limited account, run one actual normal-owner install/import/Codex-edit/test/manual-patch/fresh-isolated-retest scenario. Never use internal or project credentials. Do not repeat empty-binding checks without a provisioning change.
 4. Complete shared VM/WSL2 deployment, full cancellation/recovery, dependencies, Claude/generic and remaining backend/profile matrix, trusted-application injection/faults, final packages/reproducibility and final review. Do not relabel these as hardware-only prerequisites.

@@ -19,7 +19,7 @@ from anv_codex_terminal import BASELINE,QueryAdapter
 
 class GuestTerminalAdapterTests(unittest.TestCase):
     def test_exact_startup_queries_all_chunk_splits_are_guest_local(self):
-        queries=[(b'\x1b[6n',b'\x1b[1;1R'),(b'\x1b[?u',b''),(b'\x1b[c',b'\x1b[?1;0c'),
+        queries=[(b'\x1b[8$p',b''),(b'\x1b[?1007$p',b'\x1b[?1007;2$y'),(b'\x1b[6n',b'\x1b[1;1R'),(b'\x1b[?u',b''),(b'\x1b[c',b'\x1b[?1;0c'),
                  (b'\x1b]10;?\x07',b'\x1b]10;rgb:dddd/dddd/dddd\x1b\\'),
                  (b'\x1b]11;?\x1b\\',b'\x1b]11;rgb:0000/0000/0000\x1b\\'),
                  (b'\x1b[?1004h',b''),(b'\x1b[?1004l',b''),
@@ -108,6 +108,17 @@ class GuestTerminalAdapterTests(unittest.TestCase):
                 self.assertEqual((visible,replies),(b'',b''))
                 self.assertEqual(adapter.failure,'unsupported-keyboard-other')
 
+    def test_mode_query_variants_and_alternate_scroll_toggles_refuse_at_all_splits(self):
+        for bad in [b'\x1b[?01007$p',b'\x1b[?1007;1$p',b'\x1b[?1007;25$p',b'\x1b[1007$p',b'\x1b[?25$p',
+                    b'\x1b[08$p',b'\x1b[?8$p',b'\x1b[8;1$p',b'\x1b[8;1007$p',
+                    b'\x1b[?1007h',b'\x1b[?1007l',b'\x1b[8h',b'\x1b[8l']:
+            for split in range(len(bad)+1):
+                adapter=QueryAdapter();visible=b'';replies=b''
+                with self.assertRaises(ValueError):
+                    for part in (bad[:split],bad[split:]):
+                        output,reply=adapter.feed(part);visible+=output;replies+=reply
+                self.assertEqual((visible,replies),(b'',b''))
+
     @unittest.skipUnless(sys.platform.startswith('linux'),'Image relay Linux PTY control')
     def test_actual_authored_child_gets_private_replies_resize_and_checked_eof(self):
         # This is authored synthetic code, never the actual SDK or model code.
@@ -115,8 +126,8 @@ class GuestTerminalAdapterTests(unittest.TestCase):
 assert all(os.isatty(fd) for fd in (0,1,2))
 tty.setraw(0)
 os.write(1,b'\x1b[=0uVISIBLE_BEFORE_QUERY')
-queries=b'\x1b[6n\x1b[?u\x1b[c\x1b]10;?\x07\x1b]11;?\x1b\\\x1b[?1004h'
-answer=b'\x1b[1;1R\x1b[?1;0c\x1b]10;rgb:dddd/dddd/dddd\x1b\\\x1b]11;rgb:0000/0000/0000\x1b\\'
+queries=b'\x1b[8$p\x1b[?1007$p\x1b[6n\x1b[?u\x1b[c\x1b]10;?\x07\x1b]11;?\x1b\\\x1b[?1004h'
+answer=b'\x1b[?1007;2$y\x1b[1;1R\x1b[?1;0c\x1b]10;rgb:dddd/dddd/dddd\x1b\\\x1b]11;rgb:0000/0000/0000\x1b\\'
 os.write(1,queries)
 received=b''
 while len(received)<len(answer):received+=os.read(0,len(answer)-len(received))
@@ -154,7 +165,7 @@ os.write(1,b'SYNTHETIC_RESIZE_OK\n\x1b[<1u\x1b[<u\x1b[>4;0m')
             self.assertEqual(child.wait(timeout=2),0)
             self.assertTrue(bytes(result).startswith(BASELINE))
             self.assertIn(b'VISIBLE_BEFORE_QUERY'+BASELINE,result)
-            for forbidden in [b'\x1b[6n',b'\x1b]10;',b'\x1b[?1004h',b'\x1b[1;1R',b'\x1b[<u',b'\x1b[<1u',b'\x1b[=0u',b'\x1b[>4;0m']:
+            for forbidden in [b'\x1b[6n',b'\x1b]10;',b'\x1b[?1004h',b'\x1b[1;1R',b'\x1b[<u',b'\x1b[<1u',b'\x1b[=0u',b'\x1b[>4;0m',b'\x1b[?1007$p',b'\x1b[?1007;2$y',b'\x1b[8$p']:
                 self.assertNotIn(forbidden,result)
             self.assertEqual(termios.tcgetattr(slave),original)
         finally:

@@ -10,7 +10,7 @@
 | Mac development package | Both architectures install, formula-test, normally uninstall and untap; strict private groups/no-sudo/network/IPC/retention/cleanup pass | Final source-matched release packages and full product acceptance remain required |
 | Source-free Codex and pinned Linux worker | Latest real-mode `4f3906a` run passes actual policy/image/SSH capability and guarded interactive-tool control | The worker check is not a VM/no-share attestation or authenticated coding run |
 | Real Codex application edit/test | Driver and isolated/manual-review pipeline implemented; latest attempt reaches credential staging | Actions provides an empty designated test-secret binding, so no model request or application result exists |
-| Interactive Codex UI | Actual empty-auth UI starts/exits with restoration and cleanup; complete keyboard PUSH is refused | Whole-stream compatibility remains unfinished; pinned official SDK option is being implemented |
+| Interactive Codex UI | Actual empty-auth UI starts/exits with restoration and cleanup; strict host filter still refuses unknown CSI after the official keyboard setting works | Whole-stream compatibility remains unfinished; pinned official SDK option is being implemented |
 | Recovery and wider profiles | Scoped vault/backup, Docker and narrow Podman mechanisms exist with separate evidence | Full active cancellation/recovery, dependencies, other agents, VM/WSL2, backend/profile and final attack matrix remain incomplete |
 
 The main implementation includes strict dotenv import, encrypted owner-private vault and inert references, signed public projections, bounded source transfer, offline edit/test/manual patch, pinned shared Linux SSH transport, separate limited-agent auth, explicit direct-network policy, and native owner terminal adapters. These features do not together establish the full completion contract.
@@ -21,9 +21,11 @@ Source: `4f3906a89839db0f02d0a193e12d97357f9b7c01`. [Run 47342246717](https://gi
 
 - Policy, immutable Codex image, actual pinned OpenSSH pre-auth capability and guarded interactive tool controls pass.
 - Dedicated account staging fails with `BLOCKED_LIMITED_TEST_ACCOUNT_MISSING`; model step is skipped. The checked public receipt contains only status flags. No provider request or project credential is used.
-- The separate empty-auth/network-none SDK UI control fails at keyboard PUSH, before known terminal queries. Host filter/exit/EOF/join/restoration/cleanup pass in that scoped control.
+- The separate empty-auth/network-none SDK UI control latest70dcf run passes guest query handling/cleanup but fails the host filter with unknown CSI. Exit/EOF/join/restoration/cleanup pass in that scoped control.
 
-Earlier pre-auth SSH refusals were intermittent: a later pass does not establish their cause. The failed Mac supplementary-group/package paths are repaired at their recorded sources; both actual Mac package workflows now pass without weakening groups or privilege checks. The pinned SDK source now supplies a functional keyboard-compatibility direction, rather than another unknown-sequence guess.
+Earlier owner-reported usage-policy notices have no established technical cause in the repository evidence; GitHub access and independent reviewer assignment are resolved. Current blocks are concrete implementation/acceptance and account requirements.
+
+Earlier pre-auth SSH refusals were intermittent: a later pass does not establish their cause. The failed Mac supplementary-group/package paths are repaired at their recorded sources; both actual Mac package workflows now pass without weakening groups or privilege checks. The pinned SDK source identifies the complete startup batch. The official keyboard setting is now actual-tested; reviewed fixed guest-local query handling awaits the next whole-stream test.
 
 ## Remaining work and prerequisites
 

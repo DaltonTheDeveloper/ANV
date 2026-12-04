@@ -11,7 +11,7 @@ Same branch `feat/anv-v0.1-verification`, draft [PR #2](https://github.com/Dalto
 | Mac development package install/test/normal uninstall | Both architectures pass with private groups/no-sudo and other security checks |
 | Source-free actual Codex image and pinned Linux SSH capability | Latest 4f real-mode attempt passes |
 | Real authenticated edit/test/manual patch/fresh isolated retest | Not executed: Actions supplies no value for designated test secret |
-| Actual Codex UI compatibility | Refused keyboard PUSH; fixed official SDK option implemented from pinned source; new-image UI acceptance pending |
+| Actual Codex UI compatibility | Official keyboard option passes at70dcf; host filter still refuses unknown CSI; complete source-backed startup-query fix reviewed, new-image acceptance pending |
 | Shared native VM/WSL2, complete recovery, other profiles and final release | Required implementation and qualification remain unfinished |
 
 ## Latest blockers and repairs

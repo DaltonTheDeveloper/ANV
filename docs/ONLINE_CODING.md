@@ -14,10 +14,12 @@ assembly pass, including both development Mac Homebrew workflows; this is not th
 full native/backend/agent contract.
 
 The separate empty-auth Codex UI starts and exits with checked restoration and
-cleanup but refuses a keyboard PUSH. The current implementation uses Codex's
-fixed official keyboard-enhancement-disable option in both closed launch paths
-and consumes only its exact zero cleanup locally; actual rebuilt-image UI
-acceptance remains pending. Host terminal filtering stays strict. Authenticated
+cleanup but its host display filter still refuses unknown CSI. The official keyboard
+enhancement-disable option works in actual source70dcf preflight. The current
+implementation additionally handles only the two fixed startup mode queries
+inside the guest: virtual alternate-scroll disabled, and optional BiDi unknown
+with no reply. No owner query or terminal mode change is added. Actual
+rebuilt-image whole-stream acceptance remains pending. Host terminal filtering stays strict. Authenticated
 coding, online recovery, Claude/generic agents and the full native/VM/WSL2 matrix
 remain required. Full release BLOCKED; no Linux subset completes the contract.
 

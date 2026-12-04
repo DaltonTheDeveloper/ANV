@@ -49,6 +49,20 @@ class QueryAdapter:
         self.counts[name]=count
 
     def token(self,value):
+        if value=='\x1b[8$p':
+            # Optional BiDi inspection is unsupported by this virtual profile.
+            # Silence makes the SDK retain None; it asserts no physical owner
+            # ordering state and never asks or reconfigures that terminal.
+            self.record('bidi-mode-query-unsupported');self.previous='startup-query';return '', ''
+        if value=='\x1b[?1007$p':
+            # The pinned SDK always probes alternate scrolling at startup. It
+            # is disabled in this virtual profile; never ask/change the owner.
+            self.record('alternate-scroll-mode-query');self.previous='startup-query'
+            return '', '\x1b[?1007;2$y'
+        if value.startswith('\x1b[') and value.endswith('$p'):
+            self.refuse('unsupported-terminal-mode-query')
+        if value in ('\x1b[?1007h','\x1b[?1007l','\x1b[8h','\x1b[8l'):
+            self.refuse('unsupported-terminal-mode-toggle')
         if value=='\x1b[6n':
             if self.cursor_answered:self.refuse('multiple-cursor-query')
             self.cursor_answered=True;self.record('cursor-position-dsr')

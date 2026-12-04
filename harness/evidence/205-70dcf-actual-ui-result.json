@@ -1,0 +1,78 @@
+{
+  "kind": "anv-fresh-empty-auth-ui-result-203-1",
+  "source_commit": "70dcf907554cce13ec43b7ef31104d9b73487afb",
+  "run": 47345082311,
+  "job": 145083056111,
+  "artifact": {
+    "id": 15846084009,
+    "name": "offline-codex-ui-startup-linux-amd64",
+    "zip_bytes": 1686,
+    "zip_sha256": "1a49e737e1c8f2577bb3fcc6c46d3031d889b478eba2274c668ff407e143d59b",
+    "already_verified_local_zip": "/workspace/scratch/anv203-ui-failure-15846084009.zip"
+  },
+  "image": "sha256:e9cd607580e9708f3ab25983be97e6f1da5df5995243ff37c5c2038e13f3f583",
+  "producer": {
+    "exit_code": 1,
+    "required_markers_pass": false,
+    "private_log_bytes": 344,
+    "private_log_sha256": "1e1251e4c0c2257618854d5db3286a6cef6c57425e336b7a6dee5171d224aee5"
+  },
+  "classification": "ACTUAL_OFFLINE_CODEX_UI_STARTUP_OR_FILTER_REFUSED",
+  "sole_failed_ui_predicate": "production_filter_accepted",
+  "production_filter_accepted": false,
+  "production_filter_refusal_class": "unknown-csi",
+  "guest_local_adapter_refused": false,
+  "guest_local_refusal": "none",
+  "guest_local_previous_token": "csi-output",
+  "guest_local_queries": {
+    "background-color-query": 1,
+    "cursor-position-dsr": 1,
+    "focus-events-local-only": 2,
+    "foreground-color-query": 1,
+    "keyboard-cleanup-local-only": 2,
+    "modify-other-keys-reset-local-only": 1,
+    "primary-device-attributes": 2
+  },
+  "guest_local_reply_bytes": 70,
+  "replies_guest_private_only": true,
+  "sdk_query_patterns_relevant": {
+    "keyboard-protocol-query": 0,
+    "cursor-position-dsr": 1,
+    "foreground-color-query": 1,
+    "background-color-query": 1,
+    "primary-device-attributes": 2,
+    "focus-events-enable": 1,
+    "kitty-pop-default": 1,
+    "kitty-pop-one": 1,
+    "modify-other-keys-zero-reset": 1,
+    "alternate-scroll-mode-query": "NOT_IN_THAT_SOURCE_SCHEMA",
+    "bidi-mode-query": "NOT_IN_THAT_SOURCE_SCHEMA"
+  },
+  "sdk": {
+    "official_process_started": true,
+    "raw_mode_observed": true,
+    "output_observed": true,
+    "output_bytes": 1928,
+    "output_sha256": "d66cb40f5e8c93a19d7a3079253f7beace44359d1298e5043e49d71d8e82d491",
+    "child_waited": true,
+    "exit_code": 0,
+    "exit_method": "owner-control",
+    "terminal_eof": true,
+    "exit_control_forwarded_bytes": 1
+  },
+  "transcript": {
+    "private": true,
+    "bytes": 2126,
+    "sha256": "3ccc00fc8ba577416e241890455c4e0c87a5098c8c1631fe65ec0f332d0685c2"
+  },
+  "network_none_observed": true,
+  "owner_terminal_restored": true,
+  "guard_cleanup_verified": true,
+  "auth_file_created": false,
+  "provider_auth_supplied": false,
+  "model_prompt_supplied": false,
+  "real_model_qualified": false,
+  "full_product_completion": false,
+  "exact_first_refused_token": "NOT_ESTABLISHED_BY_THIS_CLOSED_METADATA",
+  "provenance_note": "Structured summary from already-read closed JSON only; no ZIP reread, SDK raw read, account or model log access."
+}
