@@ -1,6 +1,19 @@
 # ANV current status
 
-## Current 193: reusable online intent and first actual failure repairs
+## Current 194: native owner preparation and actual SSH pass; account still missing
+
+At source849879f, all six native core suites and owner installation/import/staging
+preparations pass; both Linux and both Windows jobs pass completely. Actual
+pinned same-connection SSH capability and exact service/account/sudoers/config
+retirement pass. The authenticated attempt reaches credential staging, then
+Actions reports the designated test secret missing; no provider call occurs.
+Mac installed0555/owner/group/single-link/version checks pass; Homebrew test lacks
+its optional formula_test bundle cache. The reviewed offline cache preparation fix now awaits native execution
+without runtime network access. Required interactive online-terminal code is
+being implemented; it is not yet native qualified. [Exact current outcomes](../../harness/evidence/194-current-functional-results.json),
+[cache fix and remaining work](../../harness/evidence/194-mac-cache-and-current-results.md).
+
+## Historical 193: reusable online intent and first actual failure repairs
 
 The exact pinned remote coding invocation can now be saved with `work-plan` and
 run with `work-run PLAN SHA`, repeating the existing current checks. Driver and

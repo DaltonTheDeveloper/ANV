@@ -328,5 +328,107 @@ class HomebrewFixtureGroupTests(unittest.TestCase):
                 self.assertFalse(homebrew_fixture.sudo_listing_denied(code,stdout,stderr,name))
 
 
+class HomebrewFormulaTestGemTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary=tempfile.TemporaryDirectory(prefix='anv-public-gem-controls-')
+        self.addCleanup(self.temporary.cleanup)
+        self.base=Path(self.temporary.name)
+        self.payloads={'core':b'opaque-public-core-archive','formula-test':b'opaque-public-test-archive','native':b'opaque-public-native-archive'}
+        self.gemfile=b'source "https://rubygems.org"\nruby ">= 4.0.0"\ngroup :formula_test, optional: true do\n  gem "formula-test", require: false\nend\ngroup :style, optional: true do\n  gem "style", require: false\nend\ngem "core"\n'
+        self.lock=('GEM\n  remote: https://rubygems.org/\n  specs:\n    core (1.0.0)\n    formula-test (1.2.3)\n      native (>= 2, < 3)\n    native (2.1.0)\n    style (1.0.0)\n\nPLATFORMS\n  arm64-darwin\n\nDEPENDENCIES\n  core\n  formula-test\n  style\n\nCHECKSUMS\n'+''.join('  '+name+' ('+version+') sha256='+hashlib.sha256(self.payloads.get(name,b'style')).hexdigest()+'\n' for name,version in [('core','1.0.0'),('formula-test','1.2.3'),('native','2.1.0'),('style','1.0.0')])+'\nRUBY VERSION\n  ruby 4.0.10\n\nBUNDLED WITH\n  4.0.20\n').encode()
+        roots,archives=homebrew_fixture.formula_test_gem_closure(self.gemfile,self.lock)
+        self.manifest={'version':1,'homebrew_commit':'a'*40,'gemfile_sha256':hashlib.sha256(self.gemfile).hexdigest(),'lock_sha256':hashlib.sha256(self.lock).hexdigest(),'roots':roots,'archives':archives}
+
+    def test_exact_default_and_formula_test_closure_excludes_other_optional_groups(self):
+        roots,archives=homebrew_fixture.formula_test_gem_closure(self.gemfile,self.lock)
+        self.assertEqual(roots,['core','formula-test'])
+        self.assertEqual([row['name'] for row in archives],['core','formula-test','native'])
+        self.assertEqual(archives[-1]['sha256'],hashlib.sha256(self.payloads['native']).hexdigest())
+
+    def test_unknown_dsl_sources_ambiguous_versions_missing_checksums_and_constraints_refuse(self):
+        for bad in [self.gemfile+b'system("unexpected")\n',self.gemfile.replace(b'gem "core"',b'gem "core", path: "/tmp"'),self.gemfile.replace(b'https://rubygems.org',b'http://rubygems.org'),self.gemfile.replace(b'optional: true',b'optional: false')]:
+            with self.subTest(gemfile=bad),self.assertRaises(AssertionError):
+                homebrew_fixture.formula_test_gem_closure(bad,self.lock)
+        digest=hashlib.sha256(self.payloads['native']).hexdigest().encode()
+        for bad in [self.lock.replace(b'https://rubygems.org/',b'https://other.invalid/'),self.lock.replace(b'PLATFORMS',b'GIT'),self.lock.replace(b'    native (2.1.0)',b'    native (2.1.0)\n    native (2.2.0)'),self.lock.replace(b'  native (2.1.0) sha256='+digest+b'\n',b''),self.lock.replace(b'native (>= 2, < 3)',b'native (>= 3)'),self.lock.replace(b'native (>= 2, < 3)',b'native (wildcard)'),self.lock.replace(b'    native (2.1.0)',b'    native (2.1.0-arm64-darwin)')]:
+            with self.subTest(lock=bad),self.assertRaises(AssertionError):
+                homebrew_fixture.formula_test_gem_closure(self.gemfile,bad)
+        for version,constraint in [('2.0.9','~> 2.0.1'),('2.9','~> 2.0'),('3','~> 3'),('2.1','!= 2.0, <= 2.1')]:
+            homebrew_fixture.checked_gem_constraint(version,constraint)
+        for version,constraint in [('2.1','~> 2.0.1'),('3','~> 2.0'),('2.0','!= 2'),('2.0.pre','>= 0'),('2','*')]:
+            with self.subTest(version=version,constraint=constraint),self.assertRaises(AssertionError):
+                homebrew_fixture.checked_gem_constraint(version,constraint)
+
+    def test_fetch_is_fixed_https_opaque_data_only_and_immutable_after_exact_checksums(self):
+        destination=self.base/'archives'
+        destination.mkdir()
+        calls=[]
+        payloads=self.payloads
+        class Connection:
+            def __init__(self,host,port,timeout,context):
+                calls.append((host,port,timeout,context is not None))
+            def request(self,method,path,headers):
+                calls.append((method,path,headers))
+                name=next(name for name in payloads if path.startswith('/downloads/'+name+'-'))
+                self.response=io.BytesIO(payloads[name])
+                self.size=len(payloads[name])
+            def getresponse(self):
+                return SimpleNamespace(status=200,getheader=lambda name: str(self.size) if name=='Content-Length' else None,read=self.response.read)
+            def close(self):
+                pass
+        with mock.patch.object(homebrew_fixture.http.client,'HTTPSConnection',Connection):
+            result=homebrew_fixture.fetch_public_gem_archives(self.manifest,destination)
+        self.assertEqual(result['count'],3)
+        self.assertEqual(result['bytes'],sum(map(len,payloads.values())))
+        self.assertEqual(destination.stat().st_mode & 0o777,0o555)
+        for item in self.manifest['archives']:
+            path=destination/(item['name']+'-'+item['version']+'.gem')
+            self.assertEqual(path.read_bytes(),payloads[item['name']])
+            self.assertEqual(path.stat().st_mode & 0o777,0o444)
+        for call in calls[::2]:
+            self.assertEqual(call,('rubygems.org',443,15,True))
+        for call in calls[1::2]:
+            self.assertEqual(call[0],'GET')
+            self.assertTrue(call[1].startswith('/downloads/') and call[1].endswith('.gem'))
+
+    def test_fetch_refuses_redirect_encoding_bad_checksum_size_collision_and_deadline(self):
+        first=self.manifest['archives'][0]
+        raw=self.payloads[first['name']]
+        for case in ['redirect','encoded','checksum','length','oversize','total','collision','deadline']:
+            with self.subTest(case=case):
+                target=self.base/case
+                target.mkdir()
+                if case=='collision':
+                    (target/'retained').write_bytes(b'unchanged')
+                response=SimpleNamespace(status=302 if case=='redirect' else 200,
+                    getheader=lambda name: ('gzip' if case=='encoded' else None) if name=='Content-Encoding' else (str(len(raw)+1) if case=='length' else None),
+                    read=io.BytesIO(b'changed' if case=='checksum' else raw).read)
+                connection=SimpleNamespace(request=mock.Mock(),getresponse=lambda:response,close=mock.Mock())
+                with mock.patch.object(homebrew_fixture.http.client,'HTTPSConnection',return_value=connection), \
+                     mock.patch.object(homebrew_fixture,'GEM_LIMIT',len(raw)-1 if case=='oversize' else 16<<20), \
+                     mock.patch.object(homebrew_fixture,'GEM_TOTAL_LIMIT',len(raw)-1 if case=='total' else 64<<20), \
+                     mock.patch.object(homebrew_fixture.time,'monotonic',side_effect=[0,121] if case=='deadline' else None,return_value=0), \
+                     self.assertRaises(AssertionError):
+                    homebrew_fixture.fetch_public_gem_archives(self.manifest,target)
+                if case=='collision':
+                    self.assertEqual((target/'retained').read_bytes(),b'unchanged')
+                self.assertTrue(target.exists())
+
+    def test_manifest_cannot_choose_urls_paths_duplicate_or_unbounded_archives(self):
+        for change in [{'url':'https://other.invalid/'},{'version':True},{'archives':self.manifest['archives']*6},{'roots':['../escape']},{'archives':[dict(self.manifest['archives'][0],name='../escape')]},{'archives':[dict(self.manifest['archives'][0],version='1?token=secret')]}]:
+            with self.subTest(change=change),self.assertRaises(AssertionError):
+                homebrew_fixture.checked_gem_manifest(self.manifest|change)
+
+    def test_optimized_entrypoints_refuse_before_arguments_paths_or_network(self):
+        for arguments in [[],['--fetch-public-gems'],['--fetch-public-gems',str(self.base/'missing'),str(self.base/'uncreated')]]:
+            with self.subTest(arguments=arguments):
+                result=homebrew_fixture.subprocess.run([sys.executable,'-O',homebrew_fixture.__file__,*arguments],
+                    stdin=homebrew_fixture.subprocess.DEVNULL,capture_output=True,timeout=5,env={'PATH':os.defpath})
+                self.assertNotEqual(result.returncode,0)
+                self.assertEqual(result.stdout,b'')
+                self.assertIn(b'RuntimeError: Optimized validation refused',result.stderr)
+                self.assertFalse((self.base/'uncreated').exists())
+
+
 if __name__ == '__main__':
     unittest.main()

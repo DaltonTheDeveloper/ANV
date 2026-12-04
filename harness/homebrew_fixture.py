@@ -1,6 +1,7 @@
 """Provision a synthetic native macOS Homebrew fixture, never a user installation.
 
-Explicitly creates and retains a disabled-login non-admin account and a fresh
+Explicitly fetches checksum-locked public test-gem archives without executing
+them, then creates and retains a disabled-login non-admin account and a fresh
 offline custom prefix on a disposable acceptance runner. Does not repair/remove
 existing accounts, installations or failed fixtures. Run only with the opt-in.
 """
@@ -8,6 +9,7 @@ import argparse
 import ctypes
 import grp
 import hashlib
+import http.client
 import json
 import os
 from pathlib import Path
@@ -17,9 +19,11 @@ import re
 import secrets
 import shutil
 import stat
+import ssl
 import subprocess
 import sys
 import tempfile
+import time
 import uuid
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,6 +38,186 @@ DARWIN_DIRECTORY_GROUPS = {'everyone': 12, 'localaccounts': 61}
 DARWIN_OPTIONAL_DIRECTORY_GROUPS = {'_lpoperator': 100, 'com.apple.sharepoint.group.1': 701}
 SOURCE_FILES = ('harness/homebrew_fixture.py', 'harness/homebrew_package.py',
                 'packaging/build_homebrew.py', 'LICENSE', 'THIRD_PARTY_NOTICES.md')
+GEM_LIMIT = 16 << 20
+GEM_TOTAL_LIMIT = 64 << 20
+
+
+def checked_gem_constraint(version, constraint):
+    def numbers(raw):
+        assert re.fullmatch(r'[0-9]{1,8}(?:\.[0-9]{1,8}){0,3}',raw), 'Unsupported locked gem version/constraint'
+        return tuple(int(part) for part in raw.split('.'))
+    actual=numbers(version)
+    for term in constraint.split(', '):
+        match=re.fullmatch(r'(~>|>=|<=|!=|>|<|=)? ?([0-9.]+)',term)
+        assert match, 'Unsupported gem dependency constraint'
+        expected=numbers(match[2])
+        width=max(len(actual),len(expected))
+        a=actual+(0,)*(width-len(actual))
+        b=expected+(0,)*(width-len(expected))
+        operator=match[1] or '='
+        if operator=='~>':
+            upper=list(expected[:-1] if len(expected)>1 else expected)
+            upper[-1]+=1
+            u=tuple(upper)+(0,)*(width-len(upper))
+            allowed=b<=a<u
+        else:
+            allowed={'=':a==b,'!=':a!=b,'>':a>b,'<':a<b,'>=':a>=b,'<=':a<=b}[operator]
+        assert allowed, 'Locked formula-test dependency violates its constraint'
+
+
+def formula_test_gem_closure(gemfile, lock):
+    """Read the supported declarative lock syntax, never evaluate Ruby as root."""
+    assert len(gemfile) <= 16384 and len(lock) <= 1 << 20
+    roots, group, sources, rubies, saw_test = set(), None, 0, 0, False
+    for line in gemfile.decode('utf-8','strict').splitlines():
+        line=line.strip()
+        if not line or line.startswith('#'):
+            continue
+        if line == 'source "https://rubygems.org"':
+            assert group is None
+            sources += 1
+        elif re.fullmatch(r'ruby ">= [0-9]+\.[0-9]+\.[0-9]+"',line):
+            assert group is None
+            rubies += 1
+        elif match := re.fullmatch(r'group (:[a-z_]+(?:, :[a-z_]+)*), optional: true do',line):
+            assert group is None
+            group=match[1].split(', ')
+            saw_test |= ':formula_test' in group
+        elif line == 'end':
+            assert group is not None
+            group=None
+        elif match := re.fullmatch(r'gem "([a-zA-Z0-9_-]{1,80})"(?:, require: false)?',line):
+            if group is None or ':formula_test' in group:
+                assert match[1] not in roots
+                roots.add(match[1])
+        else:
+            raise AssertionError('Unsupported declarative Homebrew Gemfile')
+    assert group is None and sources == rubies == 1 and saw_test and 1 <= len(roots) <= 16
+    sections, section, specs, checksums, current = [], None, {}, {}, None
+    remote_count=0
+    for line in lock.decode('utf-8','strict').splitlines():
+        assert len(line) <= 1024
+        if not line:
+            continue
+        if not line.startswith(' '):
+            assert line in ['GEM','PLATFORMS','DEPENDENCIES','CHECKSUMS','RUBY VERSION','BUNDLED WITH'] and line not in sections
+            section=line
+            sections.append(line)
+            continue
+        if section == 'GEM':
+            if line == '  remote: https://rubygems.org/':
+                remote_count += 1
+            elif line == '  specs:':
+                pass
+            elif match := re.fullmatch(r'    ([a-zA-Z0-9_-]{1,80}) \(([0-9][A-Za-z0-9_.-]{0,95})\)',line):
+                current=(match[1],match[2])
+                assert current not in specs
+                specs[current]={}
+            elif match := re.fullmatch(r'      ([a-zA-Z0-9_-]{1,80})(?: \(([^()]+)\))?',line):
+                assert current in specs
+                assert match[1] not in specs[current]
+                specs[current][match[1]]=match[2] or '>= 0'
+            else:
+                raise AssertionError('Unsupported Homebrew locked gem source/specification')
+        elif section == 'CHECKSUMS':
+            match=re.fullmatch(r'  ([a-zA-Z0-9_-]{1,80}) \(([0-9][A-Za-z0-9_.-]{0,95})\) sha256=([0-9a-f]{64})',line)
+            assert match
+            key=(match[1],match[2])
+            assert key not in checksums
+            checksums[key]=match[3]
+        else:
+            assert section in ['PLATFORMS','DEPENDENCIES','RUBY VERSION','BUNDLED WITH']
+    assert remote_count == 1 and sections == ['GEM','PLATFORMS','DEPENDENCIES','CHECKSUMS','RUBY VERSION','BUNDLED WITH']
+    selected, pending = {}, set(roots)
+    while pending:
+        name=pending.pop()
+        if name in selected:
+            continue
+        candidates=[key for key in specs if key[0]==name]
+        assert len(candidates)==1, 'Ambiguous/missing locked formula-test gem'
+        key=candidates[0]
+        assert key in checksums
+        selected[name]={'name':name,'version':key[1],'sha256':checksums[key]}
+        assert len(selected) <= 16, 'Formula-test gem closure exceeds bound'
+        pending.update(specs[key].keys()-selected.keys())
+    for item in selected.values():
+        checked_gem_constraint(item['version'],'>= 0')
+        for dependency,constraint in specs[(item['name'],item['version'])].items():
+            checked_gem_constraint(selected[dependency]['version'],constraint)
+    return sorted(roots), [selected[name] for name in sorted(selected)]
+
+
+def checked_gem_manifest(value):
+    assert set(value)=={'version','homebrew_commit','gemfile_sha256','lock_sha256','roots','archives'}
+    assert type(value['version']) is int and value['version']==1
+    assert re.fullmatch(r'[0-9a-f]{40}',value['homebrew_commit'])
+    assert all(re.fullmatch(r'[0-9a-f]{64}',value[key]) for key in ['gemfile_sha256','lock_sha256'])
+    roots=value['roots']
+    assert type(roots) is list and roots==sorted(set(roots)) and 1 <= len(roots) <= 16
+    assert all(type(name) is str and re.fullmatch(r'[a-zA-Z0-9_-]{1,80}',name) for name in roots)
+    archives=value['archives']
+    assert type(archives) is list and 1 <= len(archives) <= 16
+    names=[]
+    for item in archives:
+        assert set(item)=={'name','version','sha256'}
+        assert re.fullmatch(r'[a-zA-Z0-9_-]{1,80}',item['name'])
+        assert re.fullmatch(r'[0-9][A-Za-z0-9_.-]{0,95}',item['version'])
+        assert re.fullmatch(r'[0-9a-f]{64}',item['sha256'])
+        names.append(item['name'])
+    assert names==sorted(set(names)) and set(roots)<=set(names)
+    return value
+
+
+def fetch_public_gem_archives(manifest, destination):
+    """Fetch opaque checksum-pinned data only; no gem unpacking/install/eval."""
+    checked_gem_manifest(manifest)
+    assert destination.is_dir() and not destination.is_symlink() and not list(destination.iterdir())
+    deadline=time.monotonic()+120
+    total=0
+    for item in manifest['archives']:
+        filename=item['name']+'-'+item['version']+'.gem'
+        connection=http.client.HTTPSConnection('rubygems.org',443,timeout=15,context=ssl.create_default_context())
+        try:
+            assert time.monotonic() < deadline
+            connection.request('GET','/downloads/'+filename,headers={'User-Agent':'ANV-native-fixture/1','Accept':'application/octet-stream'})
+            response=connection.getresponse()
+            assert response.status==200 and response.getheader('Content-Encoding') in (None,'identity'), 'No redirects or encoded public gem responses'
+            length=response.getheader('Content-Length')
+            if length is not None:
+                assert re.fullmatch(r'[0-9]{1,10}',length) and 0 < int(length) <= GEM_LIMIT
+            fd=os.open(destination/filename,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)
+            digest=hashlib.sha256()
+            count=0
+            with os.fdopen(fd,'wb') as output:
+                while True:
+                    assert time.monotonic() < deadline
+                    data=response.read(min(65536,GEM_LIMIT+1-count))
+                    if not data:
+                        break
+                    count += len(data)
+                    total += len(data)
+                    assert count <= GEM_LIMIT and total <= GEM_TOTAL_LIMIT
+                    digest.update(data)
+                    output.write(data)
+                assert count > 0 and (length is None or count==int(length)) and digest.hexdigest()==item['sha256'], 'Public gem checksum/size mismatch'
+                output.flush()
+                os.fsync(output.fileno())
+                os.fchmod(output.fileno(),0o444)
+        finally:
+            connection.close()
+    destination.chmod(0o555)
+    return {'classification':'FETCHED_PUBLIC_CHECKSUM_LOCKED_GEMS_ONLY','count':len(manifest['archives']),'bytes':total}
+
+
+def read_staged_gem_archive(context,item):
+    filename=item['name']+'-'+item['version']+'.gem'
+    path=ROOT.parent/'gem-archives'/filename
+    s=path.lstat()
+    assert s.st_uid==0 and s.st_mode & 0o222==0
+    assert [s.st_dev,s.st_ino,s.st_size]==context['formula_test_gem_identities']['archives'][filename]
+    raw=read_regular(path,GEM_LIMIT)[0]
+    assert hashlib.sha256(raw).hexdigest()==item['sha256']
+    return raw
 
 
 def sha(path):
@@ -274,7 +458,7 @@ def load_context(path):
     s = path.lstat()
     assert stat.S_ISREG(s.st_mode) and s.st_uid == 0 and s.st_mode & 0o222 == 0
     context = json.loads(read_regular(path, 16384)[0])
-    assert set(context) == {'source_commit', 'files', 'account', 'cached_brew_commit', 'cache_hashes'}
+    assert set(context) == {'source_commit', 'files', 'account', 'cached_brew_commit', 'cache_hashes','formula_test_gems','formula_test_gem_identities'}
     assert re.fullmatch('[0-9a-f]{40}', context['source_commit'])
     assert set(context['files']) == set(SOURCE_FILES)
     for name, expected in context['files'].items():
@@ -292,6 +476,26 @@ def load_context(path):
     assert context['account']['primary_group']['gid']==actual['gid']
     qualified = checked_directory_groups(context['account']['directory_groups'], actual['gid'], context['account']['primary_group']['name'])
     assert qualified['directory_group_roles'] == context['account']['directory_group_roles']
+    manifest=checked_gem_manifest(context['formula_test_gems'])
+    assert manifest['homebrew_commit']==context['cached_brew_commit']
+    gemfile=read_regular(ROOT.parent/'prefix/Library/Homebrew/Gemfile',16384)[0]
+    lock=read_regular(ROOT.parent/'prefix/Library/Homebrew/Gemfile.lock',1<<20)[0]
+    assert hashlib.sha256(gemfile).hexdigest()==manifest['gemfile_sha256']
+    assert hashlib.sha256(lock).hexdigest()==manifest['lock_sha256']
+    roots,archives=formula_test_gem_closure(gemfile,lock)
+    assert (roots,archives)==(manifest['roots'],manifest['archives'])
+    identities=context['formula_test_gem_identities']
+    assert set(identities)=={'inputs','archives'} and set(identities['inputs'])=={'Gemfile','Gemfile.lock'}
+    for name in identities['inputs']:
+        s=(ROOT.parent/'prefix/Library/Homebrew'/name).lstat()
+        assert [s.st_dev,s.st_ino,s.st_size]==identities['inputs'][name]
+    archive_root=ROOT.parent/'gem-archives'
+    s=archive_root.lstat()
+    assert stat.S_ISDIR(s.st_mode) and s.st_uid==0 and s.st_mode & 0o222==0
+    assert {p.name for p in archive_root.iterdir()}=={item['name']+'-'+item['version']+'.gem' for item in archives}
+    assert set(identities['archives'])=={p.name for p in archive_root.iterdir()}
+    for item in archives:
+        read_staged_gem_archive(context,item)
     return context
 
 
@@ -411,6 +615,34 @@ def main():
     # Keep the original installation/cache completely outside the test account.
     assert inventory(prefix/'Library/Homebrew/vendor/portable-ruby')
     assert not run(['/usr/bin/git','-C',prefix,'status','--porcelain'])
+    gem_inputs=[]
+    for name,limit in [('Gemfile',16384),('Gemfile.lock',1<<20)]:
+        raw=read_regular(prefix/'Library/Homebrew'/name,limit)[0]
+        assert raw==run(['/usr/bin/git','-c','safe.directory='+str(cached),'-C',cached,
+                        'show',brew_source+':Library/Homebrew/'+name],log_content=False)
+        gem_inputs.append(raw)
+    roots,archives=formula_test_gem_closure(*gem_inputs)
+    gem_manifest={'version':1,'homebrew_commit':brew_source,'gemfile_sha256':hashlib.sha256(gem_inputs[0]).hexdigest(),
+                  'lock_sha256':hashlib.sha256(gem_inputs[1]).hexdigest(),'roots':roots,'archives':archives}
+    checked_gem_manifest(gem_manifest)
+    manifest_path=fixture/'gem-fetch.json'
+    manifest_path.write_text(json.dumps(gem_manifest,sort_keys=True)+'\n')
+    manifest_path.chmod(0o444)
+    gem_archives=fixture/'gem-archives'
+    gem_archives.mkdir(mode=0o755)
+    # A bounded child fetches opaque public data only. No newly fetched code is
+    # unpacked/evaluated before the existing unprivileged outer sandbox below.
+    run([sys.executable,'-I',staged/'harness/homebrew_fixture.py','--fetch-public-gems',manifest_path,gem_archives])
+    gem_identities={'inputs':{},'archives':{}}
+    for name in ['Gemfile','Gemfile.lock']:
+        s=(prefix/'Library/Homebrew'/name).lstat()
+        gem_identities['inputs'][name]=[s.st_dev,s.st_ino,s.st_size]
+    for item in archives:
+        filename=item['name']+'-'+item['version']+'.gem'
+        path=gem_archives/filename
+        assert hashlib.sha256(read_regular(path,GEM_LIMIT)[0]).hexdigest()==item['sha256']
+        s=path.lstat()
+        gem_identities['archives'][filename]=[s.st_dev,s.st_ino,s.st_size]
     user = 'anvbrew'+secrets.token_hex(6)
     try:
         pwd.getpwnam(user)
@@ -480,7 +712,8 @@ def main():
                 os.chown(Path(base)/name,uid,gid,follow_symlinks=False)
     os.chown(out,uid,gid)
     context = {'source_commit':source,'files':files,'account':account,
-               'cached_brew_commit':brew_source,'cache_hashes':caches}
+               'cached_brew_commit':brew_source,'cache_hashes':caches,'formula_test_gems':gem_manifest,
+               'formula_test_gem_identities':gem_identities}
     context_path = staged/'FIXTURE_CONTEXT.json'
     context_path.write_text(json.dumps(context,indent=2)+'\n')
     context_path.chmod(0o444)
@@ -507,4 +740,17 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if not __debug__:
+        raise RuntimeError('Optimized validation refused')
+    if sys.argv[1:2]==['--fetch-public-gems']:
+        assert __debug__ and platform.system()=='Darwin' and os.getuid()==os.geteuid()==0 and len(sys.argv)==4
+        manifest_path=Path(sys.argv[2])
+        destination=Path(sys.argv[3])
+        assert manifest_path==manifest_path.resolve(strict=True) and destination==manifest_path.parent/'gem-archives'
+        for path in [manifest_path,destination]:
+            s=path.lstat()
+            assert s.st_uid==0 and s.st_mode & 0o022==0
+        manifest=json.loads(read_regular(manifest_path,16384)[0])
+        print(json.dumps(fetch_public_gem_archives(manifest,destination),sort_keys=True))
+    else:
+        main()

@@ -55,7 +55,7 @@ def main():
     args = parser.parse_args()
     assert platform.system() == 'Darwin' and os.geteuid() != 0
     arch = {'x86_64': 'amd64', 'arm64': 'arm64'}[platform.machine().lower()]
-    from homebrew_fixture import load_context, require_unprivileged
+    from homebrew_fixture import load_context, require_unprivileged, read_regular, read_staged_gem_archive, GEM_LIMIT
     context = None
     if args.custom_prefix:
         assert args.fixture_context and args.existing_output
@@ -140,6 +140,11 @@ def main():
     namespace, namespace_identity = None, None
     keg, keg_identity = None, None
     held_archives = {}
+    pinned_gem_inputs = {}
+    if context:
+        for name,key in [('Gemfile','gemfile_sha256'),('Gemfile.lock','lock_sha256')]:
+            path=prefix/'Library/Homebrew'/name
+            pinned_gem_inputs[path]=(context['formula_test_gem_identities']['inputs'][name],context['formula_test_gems'][key])
     def command(argv, expected=0, sandboxed=True):
         if context:
             actual = require_unprivileged()
@@ -151,6 +156,9 @@ def main():
         assert not ipc_root.is_symlink() and identity(ipc_root) == ipc_identity
         assert ipc_root.stat().st_uid == os.geteuid() and ipc_root.stat().st_mode & 0o077 == 0
         assert all(sha(path) == digest for path, digest in held_archives.items())
+        for path,(expected_identity,digest) in pinned_gem_inputs.items():
+            s=path.lstat()
+            assert [s.st_dev,s.st_ino,s.st_size]==expected_identity and sha(path)==digest
         if namespace is not None:
             assert not namespace.is_symlink() and identity(namespace) == namespace_identity
         if tap is not None:
@@ -357,6 +365,44 @@ def main():
     assert installed_mode == 0o555
     assert (prefix/'bin/anv').is_symlink() and (prefix/'bin/anv').resolve() == installed.resolve()
     assert command([installed, 'version']) == VERSION_OUTPUT
+    if context:
+        # Fetch-only root setup supplied checksum-locked public archives. Only
+        # this dropped account, inside the unchanged policy, may load/build them.
+        api=command([ruby,'--disable-gems','-rrbconfig','-e','puts RbConfig::CONFIG.fetch("ruby_version")']).decode().strip()
+        assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',api)
+        gem_home=prefix/'Library/Homebrew/vendor/bundle/ruby'/api
+        assert gem_home==gem_home.resolve(strict=True) and gem_home.is_dir()
+        assert gem_home.stat().st_uid==os.getuid() and gem_home.stat().st_mode & 0o022==0
+        gem_cache=gem_home/'cache'
+        gem_cache.mkdir(mode=0o755,exist_ok=True)
+        assert not gem_cache.is_symlink() and gem_cache.stat().st_uid==os.getuid() and gem_cache.stat().st_mode & 0o022==0
+        for item in context['formula_test_gems']['archives']:
+            raw=read_staged_gem_archive(context,item)
+            target=gem_cache/(item['name']+'-'+item['version']+'.gem')
+            if exists(target):
+                assert read_regular(target,GEM_LIMIT)[0]==raw
+            else:
+                build_homebrew.write_new(target,raw)
+            assert target.stat().st_uid==os.getuid() and target.stat().st_mode & 0o022==0
+        bundle=ruby.parent/'bundle'
+        assert bundle.is_file() and not bundle.is_symlink() and bundle.stat().st_uid==os.getuid()
+        saved_env=env.copy()
+        env.update({'PATH':str(ruby.parent)+':'+env['PATH'],'GEM_HOME':str(gem_home),'GEM_PATH':str(gem_home),
+                    'BUNDLE_GEMFILE':str(prefix/'Library/Homebrew/Gemfile'),'BUNDLE_WITH':'formula_test',
+                    'BUNDLE_FROZEN':'true','BUNDLE_IGNORE_CONFIG':'1',
+                    'BUNDLE_JOBS':'1','BUNDLE_RETRY':'0',
+                    'BUNDLE_USER_HOME':str(fixture/'home/.bundle'),'BUNDLE_USER_CACHE':str(fixture/'cache/bundle')})
+        try:
+            command([ruby,bundle,'install','--local'])
+            command([ruby,bundle,'check'])
+        finally:
+            env.clear()
+            env.update(saved_env)
+        pending['formula_test_dependency_preparation']={'classification':'ACTUAL_UNPRIVILEGED_SANDBOXED_LOCAL_BUNDLE',
+                    'archive_count':len(context['formula_test_gems']['archives']),'ruby_api':api,
+                    'gemfile_sha256':context['formula_test_gems']['gemfile_sha256'],
+                    'lock_sha256':context['formula_test_gems']['lock_sha256']}
+        (out/'pending.json').write_text(json.dumps(pending,indent=2)+'\n')
     command([brew, 'test', full_formula])
     command([brew, 'uninstall', '--formula', full_formula])
     keg = None  # The successful owned uninstall must have removed this exact keg.
