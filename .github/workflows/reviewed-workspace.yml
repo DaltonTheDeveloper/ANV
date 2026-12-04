@@ -24,7 +24,7 @@ permissions:
   contents: read
 concurrency:
   group: reviewed-workspace-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   online-policy:
     name: online-policy-linux-amd64
