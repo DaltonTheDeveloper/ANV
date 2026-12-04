@@ -16,10 +16,12 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 
 ## Live native acceptance result
 
-Actual Linux root online protocol13 cases and legacy compatibility PASS. Native
-online policy refuses at netns-firewall; real Codex is gated off before credential
-access. The next run diagnoses exact nft kernel readback in an owned isolated
-namespace, preserving strict admission. [Current result and next test](harness/evidence/187-native-online-gate.md).
+The isolated kernel test identified the Linux blocker: nftables removes a
+redundant TCP protocol expression, which the strict readback comparator rejects.
+The compiler correction preserves typed IPv4/TCP rules and unknown-schema denial.
+Actual full network acceptance and real Codex remain pending; neither run reached
+provider authentication. Mac/Windows driver work continues in parallel.
+[Observed failure, correction and remaining work](harness/evidence/188-online-firewall-correction.md).
 
 ## Current 186: implement the developer workflow first
 

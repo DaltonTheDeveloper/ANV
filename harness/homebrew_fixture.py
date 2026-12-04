@@ -115,6 +115,34 @@ def copy_cache(source, destination, merge_existing=False):
     return hashlib.sha256(json.dumps(before, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
+def directory_group_records(groups):
+    """Record bounded name/GID facts; these observations grant no membership.
+
+    Keep this independent of checked_directory_groups so a refused membership
+    retains its actual native name instead of requiring a guessed allowlist.
+    """
+    if not isinstance(groups,list) or not 1 <= len(groups) <= 16 or any(type(g) is not int or not 0 <= g <= 0xffffffff for g in groups):
+        return [{'status':'invalid-native-group-list'}]
+    records=[]
+    for gid in groups:
+        row={'gid':gid,'status':'unresolved'}
+        try:
+            value=grp.getgrgid(gid)
+            name=value.gr_name
+            if not isinstance(name,str) or not re.fullmatch(r'[A-Za-z0-9_.-]{1,128}',name):
+                row['status']='unqualified-name'
+            else:
+                row['name']=name
+                reverse=grp.getgrnam(name)
+                row['roundtrip_gid']=reverse.gr_gid
+                row['status']='matched' if value.gr_gid==gid==reverse.gr_gid and reverse.gr_name==name else 'mismatched'
+                row['in_existing_directory_policy']=DARWIN_DIRECTORY_GROUPS.get(name)==gid
+        except (KeyError,OSError):
+            pass
+        records.append(row)
+    return records
+
+
 def checked_directory_groups(groups, primary):
     """Qualify only the new local account's fixed native group memberships.
 
@@ -348,6 +376,7 @@ def main():
     # Preserve the actual directory result even when an unknown membership
     # refuses. It is not an observation of the process's kernel group list.
     account['directory_groups'] = groups
+    account['directory_group_records'] = directory_group_records(groups)
     (out/'setup-pending.json').write_text(json.dumps(pending,indent=2)+'\n')
     account.update(checked_directory_groups(groups,gid))
     (out/'setup-pending.json').write_text(json.dumps(pending,indent=2)+'\n')

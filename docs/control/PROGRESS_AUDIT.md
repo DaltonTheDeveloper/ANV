@@ -23,6 +23,16 @@ uses a real pinned Codex and a normal owner connected to the trusted root worker
 CI reuses the existing fixed-command SSH peer; OpenSSH/VM deployment has separate
 acceptance. Model code/tests never execute on the host.
 
+## Current acceptance blocker
+
+The root online protocol passes all 13 cases and legacy compatibility. The next
+isolated kernel test identified nftables eliding a redundant TCP expression;
+ANV's strict rule comparison refuses that different representation. The compiler
+correction preserves typed IPv4/TCP tuples and unknown-schema denial. Full native
+network controls and the real Codex run remain pending. No provider credential
+step or model call ran in either failed attempt.
+[Original current result and correction](../../harness/evidence/188-online-firewall-correction.md).
+
 ## Latest implementation and review
 
 [Workflow instructions](../ONLINE_CODING.md) and
@@ -57,7 +67,7 @@ ANV_TEST_OPENAI_API_KEY; funded model access/connectivity; actual macOS/Windows/
 ARM64/WSL2 runners with a reachable pinned Linux worker; actual desktop VM/no-share
 hardware/configuration. Do not reuse internal runtime or project credentials.
 The current macOS fixture correction needs only the existing hosted Mac runner/
-cache/admin prerequisites; its old supplementary IDs remain unobserved.
+cache/admin prerequisites; its current supplementary IDs are known, but their native names/roles still need observation before any qualification.
 
 ## Speed up useful work
 

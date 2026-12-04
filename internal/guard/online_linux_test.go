@@ -86,24 +86,29 @@ func TestOnlineNFTKernelRoundTrip(t *testing.T) {
 		}
 		return out.Bytes(), nil
 	}
-	if _, e = run(onlineNftProgram(table, "unused", policy, false, true, false), "-j", "-f", "-"); e != nil {
-		t.Fatal("production compiler synthetic namespace apply refused")
-	}
-	raw, e := run(nil, "-j", "list", "table", "inet", table)
-	if e != nil {
-		t.Fatal("owned synthetic table readback")
-	}
-	if validateOnlineNft(raw, table, "unused", policy, false, true) != nil {
-		// This namespace/table contains only the above fixed public tuples.
-		// No Docker, host rules, project/config data or credentials exist here.
-		t.Fatalf("production strict comparator refused fixed public synthetic table:\n%s", raw)
-	}
-	if _, e = run(nil, "delete", "table", "inet", table); e != nil {
-		t.Fatal("owned synthetic table removal")
-	}
-	raw, e = run(nil, "-j", "list", "tables")
-	if e != nil || !onlineTableAbsent(raw, table) {
-		t.Fatal("synthetic table absence not observed")
+	for _, shape := range []struct {
+		name         string
+		host, active bool
+	}{{"guest", false, true}, {"host-blocked", true, false}, {"host-active", true, true}} {
+		if _, e = run(onlineNftProgram(table, "unused", policy, shape.host, shape.active, false), "-j", "-f", "-"); e != nil {
+			t.Fatal("production compiler synthetic namespace apply refused", shape.name)
+		}
+		raw, e := run(nil, "-j", "list", "table", "inet", table)
+		if e != nil {
+			t.Fatal("owned synthetic table readback", shape.name)
+		}
+		if validateOnlineNft(raw, table, "unused", policy, shape.host, shape.active) != nil {
+			// This namespace/table contains only fixed public tuples and an
+			// unused interface name; these are never actual host rules.
+			t.Fatalf("production strict comparator refused fixed public synthetic %s table:\n%s", shape.name, raw)
+		}
+		if _, e = run(nil, "delete", "table", "inet", table); e != nil {
+			t.Fatal("owned synthetic table removal", shape.name)
+		}
+		raw, e = run(nil, "-j", "list", "tables")
+		if e != nil || !onlineTableAbsent(raw, table) {
+			t.Fatal("synthetic table absence not observed", shape.name)
+		}
 	}
 	t.Log("ANV_ONLINE_NFT_KERNEL_ROUNDTRIP_PASS")
 }

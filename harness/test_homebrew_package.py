@@ -240,6 +240,22 @@ class HomebrewFixtureGroupTests(unittest.TestCase):
         with self.assertRaises((AssertionError,KeyError)):
             homebrew_fixture.checked_directory_groups([20,12],20)
 
+    def test_directory_diagnostics_record_names_without_qualifying_extra_memberships(self):
+        self.roles.update({'_lpoperator':100,'com.apple.sharepoint.group.1':701})
+        groups=[20,12,61,100,701]
+        rows=homebrew_fixture.directory_group_records(groups)
+        self.assertEqual([row['gid'] for row in rows],groups)
+        self.assertEqual([row['status'] for row in rows],['matched']*5)
+        self.assertEqual(rows[-2]['name'],'_lpoperator')
+        self.assertFalse(rows[-2]['in_existing_directory_policy'])
+        self.assertFalse(rows[-1]['in_existing_directory_policy'])
+        with self.assertRaises(AssertionError):
+            homebrew_fixture.checked_directory_groups(groups,20)
+        self.assertEqual(homebrew_fixture.directory_group_records([999]),[{'gid':999,'status':'unresolved'}])
+        with mock.patch.object(homebrew_fixture.grp,'getgrgid',return_value=SimpleNamespace(gr_gid=20,gr_name='admin')):
+            self.assertEqual(homebrew_fixture.directory_group_records([20])[0]['status'],'mismatched')
+        self.assertEqual(homebrew_fixture.directory_group_records([True]),[{'status':'invalid-native-group-list'}])
+
     def test_kernel_drop_checks_use_legacy_process_list_not_python_directory_list(self):
         with mock.patch.object(homebrew_fixture.platform,'system',return_value='Darwin'), \
              mock.patch.object(homebrew_fixture,'darwin_kernel_groups',return_value=[20]), \

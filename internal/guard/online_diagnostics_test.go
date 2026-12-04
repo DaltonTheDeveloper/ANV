@@ -22,12 +22,12 @@ func TestOnlineFailureHintsAreClosedAndDoNotAdmitSchema(t *testing.T) {
 		t.Fatal("diagnostic normalization broadened admission")
 	}
 	facts := onlineFirewallShape(raw, table, bridge, policy, false, true)
-	if facts == nil || facts.Rules != 4 || facts.ExpectedRules != 4 || facts.Expressions != 19 || facts.ExpectedExpressions != 18 || facts.NFProtoIPv4Matches != 1 || facts.CTScalarStates != 2 {
+	if facts == nil || facts.Rules != 4 || facts.ExpectedRules != 4 || facts.Expressions != 15 || facts.ExpectedExpressions != 14 || facts.NFProtoIPv4Matches != 1 || facts.CTScalarStates != 2 {
 		t.Fatal("bounded shape mismatch", facts)
 	}
 	err := &OnlineRefusal{Phase: "netns-firewall", Detail: "guest-firewall-schema", Firewall: facts}
 	message := err.Error()
-	if !strings.Contains(message, "expressions:19/18") || !strings.Contains(message, "nfproto-ipv4:1") || strings.Contains(message, "1.1.1.1") || strings.Contains(message, "example.org") || strings.Contains(message, table) {
+	if !strings.Contains(message, "expressions:15/14") || !strings.Contains(message, "nfproto-ipv4:1") || strings.Contains(message, "1.1.1.1") || strings.Contains(message, "example.org") || strings.Contains(message, table) {
 		t.Fatal("facts omitted or raw rule value exposed", message)
 	}
 	err.Detail = "synthetic-private-source-secret"

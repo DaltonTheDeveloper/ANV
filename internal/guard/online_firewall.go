@@ -45,6 +45,9 @@ func nftPayload(protocol, field string) nftObject {
 
 // Each generated rule is a closed exact tuple, with no loopback/established
 // catch-all and no DNS, IPv6, gateway, metadata or bridge-peer allowance.
+// Typed ip-address and tcp-port payload expressions impose IPv4/TCP matching.
+// nft1.0.9 readback omits a separate redundant meta-l4proto dependency; emit
+// its exact native representation instead of accepting unknown expressions.
 func onlineNftObjects(table, bridge string, policy OnlinePolicy, host, active bool) []nftObject {
 	objects := []nftObject{{"table": nftObject{"family": "inet", "name": table}}}
 	chain := func(name, hook string, priority int, verdict string) {
@@ -59,8 +62,8 @@ func onlineNftObjects(table, bridge string, policy OnlinePolicy, host, active bo
 		rule("input", nftMatch(nftMeta("iifname"), bridge), nftObject{"drop": nil})
 		if active {
 			for _, tuple := range onlineTuples(policy) {
-				rule("forward", nftMatch(nftMeta("iifname"), bridge), nftMatch(nftMeta("l4proto"), "tcp"), nftMatch(nftPayload("ip", "daddr"), tuple.address), nftMatch(nftPayload("tcp", "dport"), tuple.port), nftObject{"accept": nil})
-				rule("forward", nftMatch(nftMeta("oifname"), bridge), nftMatch(nftMeta("l4proto"), "tcp"), nftMatch(nftPayload("ip", "saddr"), tuple.address), nftMatch(nftPayload("tcp", "sport"), tuple.port), nftMatch(nftObject{"ct": nftObject{"key": "state"}}, "established"), nftObject{"accept": nil})
+				rule("forward", nftMatch(nftMeta("iifname"), bridge), nftMatch(nftPayload("ip", "daddr"), tuple.address), nftMatch(nftPayload("tcp", "dport"), tuple.port), nftObject{"accept": nil})
+				rule("forward", nftMatch(nftMeta("oifname"), bridge), nftMatch(nftPayload("ip", "saddr"), tuple.address), nftMatch(nftPayload("tcp", "sport"), tuple.port), nftMatch(nftObject{"ct": nftObject{"key": "state"}}, "established"), nftObject{"accept": nil})
 			}
 		}
 		rule("forward", nftMatch(nftMeta("iifname"), bridge), nftObject{"drop": nil})
@@ -70,8 +73,8 @@ func onlineNftObjects(table, bridge string, policy OnlinePolicy, host, active bo
 		chain("output", "output", 0, "drop")
 		chain("forward", "forward", 0, "drop")
 		for _, tuple := range onlineTuples(policy) {
-			rule("output", nftMatch(nftMeta("l4proto"), "tcp"), nftMatch(nftPayload("ip", "daddr"), tuple.address), nftMatch(nftPayload("tcp", "dport"), tuple.port), nftObject{"accept": nil})
-			rule("input", nftMatch(nftMeta("l4proto"), "tcp"), nftMatch(nftPayload("ip", "saddr"), tuple.address), nftMatch(nftPayload("tcp", "sport"), tuple.port), nftMatch(nftObject{"ct": nftObject{"key": "state"}}, "established"), nftObject{"accept": nil})
+			rule("output", nftMatch(nftPayload("ip", "daddr"), tuple.address), nftMatch(nftPayload("tcp", "dport"), tuple.port), nftObject{"accept": nil})
+			rule("input", nftMatch(nftPayload("ip", "saddr"), tuple.address), nftMatch(nftPayload("tcp", "sport"), tuple.port), nftMatch(nftObject{"ct": nftObject{"key": "state"}}, "established"), nftObject{"accept": nil})
 		}
 	}
 	return objects
