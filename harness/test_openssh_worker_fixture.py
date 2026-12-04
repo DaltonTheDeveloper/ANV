@@ -1,10 +1,12 @@
 """Inert OpenSSH deployment controls; no account/daemon/provider operation."""
 import base64
+import hashlib
 import json
 import os
 from pathlib import Path
 import select
 import signal
+import stat
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -59,7 +61,7 @@ class OpenSSHDeploymentControls(unittest.TestCase):
     def test_daemon_is_explicit_loopback_key_only_no_forwarding_or_startup_hooks(self):
         raw=fixture.sshd_configuration('anvssh0123456789abcdef',22222,
               '/var/lib/anv-online-worker-synthetic/key','/var/lib/anv-online-worker-synthetic/pid',
-              '/run/anv-ssh-synthetic/authorized_keys','/run/anv-ssh-synthetic/forced-worker').decode()
+              '/var/lib/anv-ssh-synthetic/authorized_keys','/var/lib/anv-ssh-synthetic/forced-worker').decode()
         observed=dict(line.split(' ',1) for line in raw.splitlines())
         for name,value in {'AddressFamily':'inet','ListenAddress':'127.0.0.1','PermitRootLogin':'no',
                            'AuthenticationMethods':'publickey','PasswordAuthentication':'no',
@@ -73,6 +75,72 @@ class OpenSSHDeploymentControls(unittest.TestCase):
         self.assertNotIn('AcceptEnv',observed)
         for value in ['0.0.0.0','PermitRootLogin yes','PasswordAuthentication yes']:
             self.assertNotIn(value,raw)
+
+    def execution_fixture(self):
+        owned=fixture.OpenSSHWorker.__new__(fixture.OpenSSHWorker)
+        owned.user='anvssh0123456789abcdef'
+        owned.public=fixture.public_service_directory(owned.user)
+        owned.binary=Path('/var/lib/anv-online-worker-synthetic/anv')
+        script=owned.public/'forced-worker'
+        raw=fixture.force_command(owned.binary,'/usr/bin/sudo')
+        binary=b'inert public worker bytes'
+        identity=(42,123,stat.S_IFREG|0o555,0,0,1,len(raw),1,2)
+        held=(42,456,stat.S_IFREG|0o555,0,0,1,len(binary),1,2)
+        owned.owned={script:identity};owned.binary_identity=held
+        owned.binary_sha=hashlib.sha256(binary).hexdigest()
+        owned.entry=SimpleNamespace(pw_name=owned.user,pw_uid=23456,pw_gid=23456,pw_dir=str(owned.public),pw_shell='/bin/sh')
+        return owned,script,raw,identity,binary,held
+
+    def test_public_entry_uses_one_fresh_varlib_namespace_without_private_or_run_fallback(self):
+        user='anvssh0123456789abcdef'
+        self.assertEqual(fixture.public_service_directory(user),Path('/var/lib/anv-ssh-0123456789abcdef'))
+        for invalid in ['root','anvssh0123456789abcdef/../../run','anvssh0123456789abcdeg']:
+            with self.subTest(user=invalid),self.assertRaises(ValueError):fixture.public_service_directory(invalid)
+
+    def test_exact_entry_exec_probe_is_nonroot_group_cleared_nnp_no_original_command_and_bounded(self):
+        owned,script,raw,identity,binary,held=self.execution_fixture()
+        records=[(raw,identity),(binary,held),(raw,identity),(binary,held)]
+        with mock.patch.object(fixture,'protected_directory') as protected, \
+             mock.patch.object(fixture,'read_regular',side_effect=records), \
+             mock.patch.object(fixture.os,'statvfs',return_value=SimpleNamespace(f_flag=0)), \
+             mock.patch.object(fixture,'bounded_native_run',return_value=(126,{'stdout':b'','stderr':b''})) as run:
+            owned._entry_exec_preflight(script)
+        argv,env=run.call_args.args
+        self.assertEqual(argv[:7],['/usr/bin/setpriv','--reuid=23456','--regid=23456','--clear-groups','--no-new-privs','--','/usr/bin/env'])
+        self.assertEqual(argv[7:],['-i','--chdir='+str(owned.public),'PATH=/usr/bin:/bin','HOME='+str(owned.public),'LC_ALL=C',str(script)])
+        self.assertNotIn('/bin/sh',argv)
+        self.assertEqual(env,{'PATH':'/usr/bin:/bin','HOME':str(owned.public),'LC_ALL':'C'})
+        self.assertEqual(run.call_args.kwargs,{'timeout':5,'limit':4096})
+        self.assertEqual(protected.call_args_list,[mock.call(owned.public,0o755),mock.call(owned.public,0o755)])
+
+    def test_exec_probe_refuses_noexec_wrong_device_custody_or_stderr_without_retry(self):
+        for case in ['noexec','device','script-bytes','script-identity','binary-identity','root-service','stdout','stderr','wrong-exit','changed-after']:
+            with self.subTest(case=case):
+                owned,script,raw,identity,binary,held=self.execution_fixture()
+                first=raw if case!='script-bytes' else raw+b'changed'
+                initial=identity if case!='script-identity' else (42,789,*identity[2:])
+                current=held if case!='binary-identity' else (42,789,*held[2:])
+                if case=='device':
+                    owned.binary_identity=(43,*held[1:]);current=owned.binary_identity
+                if case=='root-service':owned.entry.pw_uid=0
+                records=[(first,initial),(binary,current),
+                         (raw+b'changed' if case=='changed-after' else raw,identity),(binary,held)]
+                streams={'stdout':b'output' if case=='stdout' else b'','stderr':b'private synthetic warning' if case=='stderr' else b''}
+                with mock.patch.object(fixture,'protected_directory'), \
+                     mock.patch.object(fixture,'read_regular',side_effect=records), \
+                     mock.patch.object(fixture.os,'statvfs',return_value=SimpleNamespace(f_flag=os.ST_NOEXEC if case=='noexec' else 0)), \
+                     mock.patch.object(fixture,'bounded_native_run',return_value=(0 if case=='wrong-exit' else 126,streams)) as run, \
+                     self.assertRaises((ValueError,RuntimeError)):
+                    owned._entry_exec_preflight(script)
+                self.assertLessEqual(run.call_count,1)
+                if case in ['noexec','device','script-bytes','script-identity','binary-identity','root-service']:
+                    run.assert_not_called()
+
+    def test_native_tool_original_namespace_or_resolved_owner_must_stay_protected(self):
+        with self.assertRaises(ValueError):fixture.protected_native_tool('/tmp/untrusted/setpriv')
+        with mock.patch.object(Path,'lstat',return_value=SimpleNamespace(st_mode=stat.S_IFDIR|0o755,st_uid=1000)), \
+             self.assertRaisesRegex(ValueError,'Root-controlled native tool namespace'):
+            fixture.protected_native_tool('/usr/bin/setpriv')
 
     def test_unknown_or_active_children_retain_account_and_files_without_signals(self):
         owned=fixture.OpenSSHWorker.__new__(fixture.OpenSSHWorker)

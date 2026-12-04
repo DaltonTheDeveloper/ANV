@@ -88,6 +88,11 @@ worker as root. A private installation checkpoint records observations, not
 capability, cleanup or release authority. No real agent has run just because
 installation, service activity or an owner source-free check succeeded.
 
+Preflight failures report only a fixed prerequisite category, never command output
+or input paths. An empty unit-file inventory may exit1 under systemd; only
+complete empty stdout and stderr are accepted for that fixed query. All other
+commands retain their normal strict success rules.
+
 Existing files, accounts, units, stale unit/prefix/global overrides or occupied
 endpoints are refused before setup. Activation also requires the manager's
 resolved DropInPaths to be empty before starting the exact unit.

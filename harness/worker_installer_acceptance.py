@@ -39,7 +39,13 @@ PASS_FACTS = {'ordinary_owner_identity_verified', 'ordinary_owner_transport_key_
               'ordinary_owner_source_free_check_passed', 'installed_service_active_after_check',
               'installed_service_enabled_after_check', 'installed_files_current'}
 INSTALLER_REFUSAL_STAGES = {'preflight', 'reserve', 'directories', 'files', 'account', 'host-key',
-                            'admin-validation', 'description', 'activation', 'final-validation', 'prepared'}
+                            'admin-validation', 'description', 'activation', 'final-validation', 'prepared',
+                            'preflight-platform', 'preflight-directories', 'preflight-collisions',
+                            'preflight-unit-files', 'preflight-unit-loaded', 'preflight-binary', 'preflight-transport-key',
+                            'preflight-online-policy', 'preflight-image', 'preflight-post-image-collisions', 'preflight-listen',
+                            'preflight-tool-sshd', 'preflight-tool-ssh-keygen', 'preflight-tool-useradd',
+                            'preflight-tool-visudo', 'preflight-tool-sudo', 'preflight-tool-env', 'preflight-tool-sh',
+                            'preflight-tool-systemctl', 'preflight-tool-docker'}
 
 
 class Refused(Exception):

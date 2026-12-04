@@ -149,6 +149,50 @@ class WorkerInstallerTests(unittest.TestCase):
         start=source.index("command(['/usr/bin/systemctl','--quiet','start',SERVICE])",reload)
         self.assertLess(reload,guard);self.assertLess(guard,start)
 
+    def test_fixed_unit_inventory_absence_and_all_other_outcomes_refuse(self):
+        empty={'stdout':b'','stderr':b''}
+        for kind,code in [('list-unit-files',0),('list-unit-files',1),('list-units',0)]:
+            with self.subTest(kind=kind,code=code),mock.patch.object(worker,'bounded_run',return_value=(code,empty)) as run:
+                worker.unit_inventory_absent(kind)
+                self.assertEqual(run.call_args.args[0],['/usr/bin/systemctl',kind,'--all','--full','--no-legend','--no-pager',worker.SERVICE])
+        for kind in ['list-unit-files','list-units']:
+            bad=[(2,empty),(-1,empty),(True,empty),(0,{'stdout':b'\n','stderr':b''}),
+                 (1,{'stdout':b'foreign.service enabled\n','stderr':b''}),
+                 (1,{'stdout':b'','stderr':b'query failed\n'}),(0,{'stdout':b'','stderr':b'warning'})]
+            if kind=='list-units':bad.append((1,empty))
+            for code,streams in bad:
+                with self.subTest(kind=kind,code=code,streams=streams),mock.patch.object(worker,'bounded_run',return_value=(code,streams)),self.assertRaises(worker.Refused):
+                    worker.unit_inventory_absent(kind)
+        with mock.patch.object(worker,'bounded_run',side_effect=AssertionError('unknown inventory dispatched')),self.assertRaises(worker.Refused):
+            worker.unit_inventory_absent('unknown')
+        with mock.patch.object(worker,'bounded_run',return_value=(1,empty)),self.assertRaises(worker.Refused):
+            worker.command(['/fixed/other-operation'])
+
+    def test_actual_systemctl_absent_unit_files_in_own_empty_root(self):
+        if not Path('/usr/bin/systemctl').is_file():self.skipTest('systemctl absent on this unit-test host')
+        native=worker.bounded_run
+        def local_inventory(argv):
+            return native([argv[0],'--root',str(self.base),*argv[1:]])
+        observed=local_inventory(['/usr/bin/systemctl','list-unit-files','--all','--full','--no-legend','--no-pager',worker.SERVICE])
+        self.assertEqual(observed,(1,{'stdout':b'','stderr':b''}))
+        with mock.patch.object(worker,'bounded_run',side_effect=local_inventory):
+            worker.unit_inventory_absent('list-unit-files')
+        # The old generic-command rule refuses this real, complete absence.
+        with mock.patch.object(worker,'bounded_run',return_value=observed),self.assertRaises(worker.Refused):
+            worker.command(['/usr/bin/systemctl','list-unit-files'])
+
+    def test_preflight_stage_labels_are_closed_and_hide_causes(self):
+        canary='private-error-path-or-input'
+        for stage in worker.PREFLIGHT_STAGES:
+            with self.subTest(stage=stage),self.assertRaises(worker.Refused) as caught:
+                with worker.preflight_at(stage):raise OSError(canary)
+            self.assertEqual(caught.exception.stage,stage)
+            self.assertNotIn(canary,str(caught.exception))
+        with self.assertRaises(worker.Refused) as caught:
+            with worker.preflight_at(canary):self.fail('unknown stage entered')
+        self.assertEqual(caught.exception.stage,'preflight')
+        with worker.preflight_at('preflight-image'):pass
+
     def test_generated_transport_is_separate_fixed_and_no_ambient_authority(self):
         entry=worker.forced_entry().decode();sshd=worker.sshd_text('127.0.0.1',2222).decode()
         self.assertIn(worker.WORKER_COMMAND,entry);self.assertIn('exec /usr/bin/env -i ',entry)

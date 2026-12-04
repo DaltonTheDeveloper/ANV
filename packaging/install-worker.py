@@ -12,6 +12,7 @@ if __name__ == '__main__' and not sys.flags.isolated:
 
 import argparse
 import base64
+from contextlib import contextmanager
 import grp
 import hashlib
 import ipaddress
@@ -49,7 +50,12 @@ ENV = {'PATH':'/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin', 'HOME':'/nonexiste
 TOOLS = ['/usr/sbin/sshd','/usr/bin/ssh-keygen','/usr/sbin/useradd',
          '/usr/sbin/visudo','/usr/bin/sudo','/usr/bin/env','/bin/sh',
          '/usr/bin/systemctl','/usr/bin/docker']
-STAGES = {'preflight','reserve','directories','files','account','host-key',
+PREFLIGHT_STAGES = {'preflight-platform','preflight-directories','preflight-collisions',
+    'preflight-unit-files','preflight-unit-loaded','preflight-binary','preflight-transport-key',
+    'preflight-online-policy','preflight-image','preflight-post-image-collisions','preflight-listen',
+    'preflight-tool-sshd','preflight-tool-ssh-keygen','preflight-tool-useradd','preflight-tool-visudo',
+    'preflight-tool-sudo','preflight-tool-env','preflight-tool-sh','preflight-tool-systemctl','preflight-tool-docker'}
+STAGES = PREFLIGHT_STAGES | {'preflight','reserve','directories','files','account','host-key',
           'admin-validation','description','activation','final-validation','prepared'}
 
 
@@ -313,43 +319,73 @@ def collisions():
         raise Refused('Existing service identity refused')
 
 
+@contextmanager
+def preflight_at(stage):
+    # Closed failure-only hint. No captured command/error/input data is rendered.
+    require(stage in PREFLIGHT_STAGES)
+    try:
+        yield
+    except (Exception,KeyboardInterrupt):
+        raise Refused(stage) from None
+
+
+def unit_inventory_absent(kind):
+    require(kind in ('list-unit-files','list-units'))
+    code,streams=bounded_run(['/usr/bin/systemctl',kind,'--all','--full','--no-legend','--no-pager',SERVICE])
+    # systemd list-unit-files returns ENOENT/exit1 for zero matching files.
+    # This is an absence observation only with BOTH complete streams empty.
+    allowed=(0,1) if kind=='list-unit-files' else (0,)
+    require(type(code) is int and code in allowed and streams=={'stdout':b'','stderr':b''})
+
+
 def preflight(a):
-    require(sys.platform=='linux' and os.getuid()==os.geteuid()==0)
-    require(b'microsoft' not in Path('/proc/sys/kernel/osrelease').read_bytes().lower())
-    require(Path('/proc/1/comm').read_bytes()==b'systemd\n')
-    for path in [PRIVATE.parent,CONFIG.parent,SSH.parent,SUDOERS.parent,UNIT.parent,Path('/run/sshd')]:
-        protected_directory(path)
+    with preflight_at('preflight-platform'):
+        require(sys.platform=='linux' and os.getuid()==os.geteuid()==0)
+        require(b'microsoft' not in Path('/proc/sys/kernel/osrelease').read_bytes().lower())
+        require(Path('/proc/1/comm').read_bytes()==b'systemd\n')
+    with preflight_at('preflight-directories'):
+        for path in [PRIVATE.parent,CONFIG.parent,SSH.parent,SUDOERS.parent,UNIT.parent,Path('/run/sshd')]:
+            protected_directory(path)
     for name in TOOLS:
-        tool=Path(name).resolve(strict=True)
-        protected_directory(tool.parent)
-        info=tool.stat()
-        require(stat.S_ISREG(info.st_mode) and info.st_uid==0 and info.st_mode&0o022==0)
-    collisions()
-    for kind in ['list-unit-files','list-units']:
-        require(command(['/usr/bin/systemctl',kind,'--all','--full','--no-legend','--no-pager',SERVICE])==b'')
-    binary,binary_id=read_regular(a.binary,128<<20)
-    require(digest(binary)==a.binary_sha)
-    native_binary(binary)
-    require(binary_id[2] & (stat.S_ISUID|stat.S_ISGID)==0)
-    transport,transport_id=read_regular(a.transport_public_key,1024)
-    key=public_key(transport)
+        with preflight_at('preflight-tool-'+Path(name).name):
+            tool=Path(name).resolve(strict=True)
+            protected_directory(tool.parent)
+            info=tool.stat()
+            require(stat.S_ISREG(info.st_mode) and info.st_uid==0 and info.st_mode&0o022==0)
+    with preflight_at('preflight-collisions'):
+        collisions()
+    for kind,stage in [('list-unit-files','preflight-unit-files'),('list-units','preflight-unit-loaded')]:
+        with preflight_at(stage):
+            unit_inventory_absent(kind)
+    with preflight_at('preflight-binary'):
+        binary,binary_id=read_regular(a.binary,128<<20)
+        require(digest(binary)==a.binary_sha)
+        native_binary(binary)
+        require(binary_id[2] & (stat.S_ISUID|stat.S_ISGID)==0)
+    with preflight_at('preflight-transport-key'):
+        transport,transport_id=read_regular(a.transport_public_key,1024)
+        key=public_key(transport)
     policy,policy_id=None,None
     if a.online_policy is not None:
-        policy,policy_id=read_regular(a.online_policy,16384)
-        online_policy(policy,a.online_policy_sha)
+        with preflight_at('preflight-online-policy'):
+            policy,policy_id=read_regular(a.online_policy,16384)
+            online_policy(policy,a.online_policy_sha)
     # An explicitly absent protected config path prevents host Docker auth/config
     # discovery. Image inspect is read-only; there is no pull or registry path.
-    image=command(['/usr/bin/docker','--config',PRIVATE/'docker-client','--host=unix:///var/run/docker.sock',
-                   'image','inspect','--format={{.Id}}',a.image],timeout=10)
-    require(image==a.image.encode()+b'\n')
-    collisions()  # Also refuse any unexpected persistent effect of a prerequisite.
-    lease=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
-    try:
-        lease.bind((a.listen_address,a.port))
-        return binary,binary_id,key,transport_id,policy,policy_id,lease
-    except BaseException:
-        lease.close()
-        raise
+    with preflight_at('preflight-image'):
+        image=command(['/usr/bin/docker','--config',PRIVATE/'docker-client','--host=unix:///var/run/docker.sock',
+                       'image','inspect','--format={{.Id}}',a.image],timeout=10)
+        require(image==a.image.encode()+b'\n')
+    with preflight_at('preflight-post-image-collisions'):
+        collisions()  # Also refuse any unexpected persistent effect of a prerequisite.
+    with preflight_at('preflight-listen'):
+        lease=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+        try:
+            lease.bind((a.listen_address,a.port))
+            return binary,binary_id,key,transport_id,policy,policy_id,lease
+        except BaseException:
+            lease.close()
+            raise
 
 
 def sync_directory(path):

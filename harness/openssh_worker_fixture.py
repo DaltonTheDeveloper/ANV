@@ -25,6 +25,8 @@ from online_acceptance_platform import bounded_native_run
 
 WORKER_COMMAND='/usr/local/libexec/anv remote-worker /etc/anv/remote-worker.json'
 CONFIG='/etc/anv/remote-worker.json'
+NATIVE_SSH_TOOLS=('/usr/sbin/sshd','/usr/bin/ssh-keygen','/usr/sbin/useradd','/usr/sbin/userdel',
+                  '/usr/sbin/groupdel','/usr/bin/sudo','/usr/sbin/visudo','/usr/bin/setpriv','/usr/bin/env','/bin/sh')
 JOIN_STAGES={'initial-state','listener-liveness','quiesce-fixture-children','join-terminal-fixture-children','quiesce-listener-children',
              'quiesce-service-processes','listener-signal','listener-wait','listener-exit-status',
              'postjoin-fixture-children','postjoin-service-processes','service-identity','owned-file-identities',
@@ -204,6 +206,36 @@ def service_name(value):
     return value
 
 
+def public_service_directory(user):
+    service_name(user)
+    return Path('/var/lib')/('anv-ssh-'+user[6:])
+
+
+def protected_native_tool(name):
+    if name not in NATIVE_SSH_TOOLS:raise ValueError('Fixed native SSH tool required')
+    original=Path(name)
+    for part in [*reversed(original.parents),original]:
+        info=part.lstat()
+        if info.st_uid!=0:raise ValueError('Root-controlled native tool namespace required')
+        if stat.S_ISLNK(info.st_mode):
+            target=part.resolve(strict=True)
+            resolved=target.lstat()
+            if resolved.st_uid!=0 or resolved.st_mode&0o022:
+                raise ValueError('Protected native tool alias target required')
+            if stat.S_ISDIR(resolved.st_mode):protected_directory(target)
+            else:protected_directory(target.parent)
+        elif info.st_mode&0o022:
+            raise ValueError('Protected native tool namespace required')
+        elif part!=original and not stat.S_ISDIR(info.st_mode):
+            raise ValueError('Native tool directory namespace required')
+    tool=original.resolve(strict=True)
+    protected_directory(tool.parent)
+    info=tool.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_uid!=0 or info.st_mode&0o022:
+        raise ValueError('Protected native administrator tool required')
+    return tool
+
+
 def force_command(binary,sudo):
     if not re.fullmatch(r'/var/lib/anv-online-worker-[A-Za-z0-9_-]+/anv',str(binary)):
         raise ValueError('Fixed protected fixture worker path required')
@@ -277,11 +309,11 @@ class OpenSSHWorker:
         raw,info=read_regular(self.binary,128<<20)
         if info[3]!=0 or info[2]&0o022 or hashlib.sha256(raw).hexdigest()!=binary_sha256:
             raise ValueError('Protected matching worker candidate required')
-        self.binary_sha=binary_sha256;self.public_key=canonical_public_key(public_key)
+        self.binary_sha=binary_sha256;self.binary_identity=info;self.public_key=canonical_public_key(public_key)
         self.env=dict(root_env)
         if set(self.env)-{'PATH','HOME','LC_ALL'}:raise ValueError('Closed root fixture environment required')
         self.user='anvssh'+secrets.token_hex(8)
-        self.public=Path('/run')/('anv-ssh-'+self.user[6:])
+        self.public=public_service_directory(self.user)
         self.sudoers=Path('/etc/sudoers.d')/('anv-online-'+self.user)
         self.server=None;self.pidfd=None;self.log=None;self.entry=None;self.subreaper=None
         self._supervisor_pid=None
@@ -328,16 +360,40 @@ class OpenSSHWorker:
             finally:os.close(fd)
         return joined
 
+    def _entry_exec_preflight(self,script):
+        if self.public!=public_service_directory(self.user) or script!=self.public/'forced-worker':
+            raise ValueError('Fixed public service execution path required')
+        protected_directory(self.public,0o755)
+        raw,identity=read_regular(script)
+        binary,held=read_regular(self.binary,128<<20)
+        if (identity!=self.owned[script] or raw!=force_command(self.binary,'/usr/bin/sudo') or
+                stat.S_IMODE(identity[2])!=0o555 or identity[3]!=0 or held!=self.binary_identity or
+                hashlib.sha256(binary).hexdigest()!=self.binary_sha or identity[0]!=held[0]):
+            raise ValueError('Original same-device service entry custody required')
+        if not hasattr(os,'ST_NOEXEC') or os.statvfs(script).f_flag&os.ST_NOEXEC:
+            raise ValueError('Executable native public service filesystem required')
+        uid,gid=self.entry.pw_uid,self.entry.pw_gid
+        if (type(uid) is not int or type(gid) is not int or not 0<uid<=0xffffffff or not 0<gid<=0xffffffff or
+                self.entry.pw_name!=self.user or self.entry.pw_dir!=str(self.public) or self.entry.pw_shell!='/bin/sh'):
+            raise ValueError('Original non-root service execution identity required')
+        # No original command is supplied: the exact script must reject before
+        # sudo. Direct exec of its pathname exercises mount/search/shebang
+        # execution as this UID; it never reads the script through an interpreter.
+        env={'PATH':'/usr/bin:/bin','HOME':str(self.public),'LC_ALL':'C'}
+        argv=['/usr/bin/setpriv',f'--reuid={uid}',f'--regid={gid}','--clear-groups','--no-new-privs','--',
+              '/usr/bin/env','-i','--chdir='+str(self.public),'PATH=/usr/bin:/bin','HOME='+str(self.public),'LC_ALL=C',str(script)]
+        code,streams=bounded_native_run(argv,env,timeout=5,limit=4096)
+        if type(code) is not int or code!=126 or streams!={'stdout':b'','stderr':b''}:
+            raise RuntimeError('Service kernel-exec rejection preflight refused; resources retained')
+        protected_directory(self.public,0o755)
+        if read_regular(script)!=(raw,identity) or read_regular(self.binary,128<<20)!=(binary,held):
+            raise RuntimeError('Service executable custody changed; resources retained')
+
     def start(self):
         if self.server is not None or self.started:raise ValueError('New SSH fixture only')
-        for name in ['/usr/sbin/sshd','/usr/bin/ssh-keygen','/usr/sbin/useradd','/usr/sbin/userdel',
-                     '/usr/sbin/groupdel','/usr/bin/sudo','/usr/sbin/visudo']:
-            tool=Path(name).resolve(strict=True)
-            protected_directory(tool.parent)
-            info=tool.lstat()
-            if not stat.S_ISREG(info.st_mode) or info.st_uid!=0 or info.st_mode&0o022:
-                raise ValueError('Protected native administrator tools required')
+        for name in NATIVE_SSH_TOOLS:protected_native_tool(name)
         protected_directory(Path('/run/sshd'))
+        protected_directory(Path('/var/lib'))
         protected_directory(self.sudoers.parent)
         for lookup in [pwd.getpwnam,grp.getgrnam]:
             try:lookup(self.user)
@@ -359,6 +415,9 @@ class OpenSSHWorker:
         if (self.entry.pw_uid==0 or self.entry.pw_gid==0 or self.entry.pw_dir!=str(self.public) or
                 self.entry.pw_shell!='/bin/sh' or set(os.getgrouplist(self.user,self.entry.pw_gid))!={self.entry.pw_gid}):
             raise ValueError('Dedicated non-admin service identity refused')
+        # This is an execution prerequisite only, not SSH/sudo/worker or cleanup
+        # authority. Failure precedes creation of its narrow sudoers grant.
+        self._entry_exec_preflight(script)
         self.owned[self.sudoers]=create(self.sudoers,sudoers_text(self.user,self.binary),0o440)
         self.admin(['/usr/sbin/visudo','-c','-f',str(self.sudoers)])
         host_key=self.private/'openssh-hostkey'

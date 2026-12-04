@@ -145,9 +145,11 @@ class WorkerInstallerAcceptanceTests(unittest.TestCase):
         for code, stdout, stderr in [(0, b'', exact), (2, b'', exact), (True, b'', exact),
                                      (1, canary, exact), (1, b'', exact[:-1]), (1, b'', exact[:40]),
                                      (1, b'', exact+b'\n'), (1, b'', canary+exact),
-                                     (1, b'', exact+canary), (1, b'', template(canary.decode()))]:
+                                     (1, b'', exact+canary), (1, b'', template(canary.decode())),
+                                     (1, b'', template('preflight-unreviewed-stage'))]:
             self.assertEqual(driver.installer_refusal_stage(code, stdout, stderr), 'unavailable')
-        for stderr, expected in [(exact, 'activation'), (exact+canary, 'unavailable')]:
+        for stderr, expected in [(exact, 'activation'), (template('preflight-unit-files'), 'preflight-unit-files'),
+                                 (exact+canary, 'unavailable')]:
             with tempfile.TemporaryDirectory() as temporary, mock.patch.object(driver, 'protected_directory'):
                 output = Path(temporary)
                 accepted = driver.Acceptance(output, 1001, 1002, 'a'*64, 'b'*64, 'sha256:'+'c'*64, 'amd64')
