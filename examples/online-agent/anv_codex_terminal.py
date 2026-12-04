@@ -26,92 +26,103 @@ STREAM_LIMIT=16<<20
 class QueryAdapter:
     """Continuous bounded tokenizer; returned replies are guest-input ONLY.
 
-    A fresh clear/home establishes the one startup cursor response. This is a
+    At the first cursor query, an ordered clear/home commands a virtual origin
+    before the one startup cursor response. It does not observe or attest the
+    physical owner's screen. This is a
     conservative virtual legacy terminal profile: Kitty and focus events are
     unavailable, and colors are fixed hints, not observations of the owner.
     """
     def __init__(self):
         self.decoder=codecs.getincrementaldecoder('utf-8')('strict')
         self.pending='';self.ended=False;self.failed=False
-        self.origin=True;self.cursor_answered=False;self.counts={};self.reply_bytes=0
+        self.cursor_answered=False;self.counts={};self.reply_bytes=0
+        self.failure='none';self.previous='stream-start'
+
+    def refuse(self,reason):
+        if self.failure=='none':self.failure=reason
+        self.failed=True
+        raise ValueError('Guest terminal adapter refused')
 
     def record(self,name):
         count=self.counts.get(name,0)+1
-        if count>16 or sum(self.counts.values())>=64:raise ValueError('Guest query count bound')
+        if count>16 or sum(self.counts.values())>=64:self.refuse('query-count-bound')
         self.counts[name]=count
 
     def token(self,value):
         if value=='\x1b[6n':
-            if not self.origin or self.cursor_answered:raise ValueError('Unqualified cursor query')
+            if self.cursor_answered:self.refuse('multiple-cursor-query')
             self.cursor_answered=True;self.record('cursor-position-dsr')
-            return '', '\x1b[1;1R'
+            self.previous='cursor-rebaseline'
+            return BASELINE.decode('ascii'), '\x1b[1;1R'
         if value=='\x1b[?u':
             # No Kitty response: the following legacy DA terminates detection
             # without advertising an enhanced keyboard protocol we do not use.
-            self.record('keyboard-protocol-query');return '', ''
+            self.record('keyboard-protocol-query');self.previous='startup-query';return '', ''
         if value=='\x1b[c':
-            self.record('primary-device-attributes');return '', '\x1b[?1;0c'
+            self.record('primary-device-attributes');self.previous='startup-query';return '', '\x1b[?1;0c'
         if value in ('\x1b[?1004h','\x1b[?1004l'):
-            self.record('focus-events-local-only');return '', ''
+            self.record('focus-events-local-only');self.previous='focus-mode';return '', ''
         if value.startswith('\x1b]'):
             if value.endswith('\x07'):body=value[2:-1]
             elif value.endswith('\x1b\\'):body=value[2:-2]
-            else:raise ValueError('Guest OSC terminator required')
+            else:self.refuse('osc-terminator')
             colors={'10;?':('foreground-color-query','10;rgb:dddd/dddd/dddd'),
                     '11;?':('background-color-query','11;rgb:0000/0000/0000')}
-            if body not in colors:raise ValueError('Unknown guest OSC refused')
+            if body not in colors:self.refuse('unknown-osc')
             name,reply=colors[body];self.record(name)
+            self.previous='startup-query'
             return '', '\x1b]'+reply+'\x1b\\'
         # Forward complete non-query tokens only to the existing strict owner
         # filter. Unknown CSI/ESC modes remain refused there, never waived.
-        if value not in ('\x1b[?25h','\x1b[?25l','\x1b[?2004h','\x1b[?2004l','\x1b[?2026h','\x1b[?2026l','\x1b(B') and not (value.startswith('\x1b[') and value.endswith('m')):
-            self.origin=False
+        self.previous='csi-output' if value.startswith('\x1b[') else 'esc-output'
         return value,''
 
     def feed(self,data):
         if self.ended or self.failed or not isinstance(data,bytes) or len(data)>QUEUE_LIMIT:
-            raise ValueError('Guest query stream refused')
+            self.refuse('stream-state' if self.ended or self.failed else 'input-bound')
         display=[];replies=[]
         try:
             for char in self.decoder.decode(data):
                 if self.pending:
                     self.pending+=char
-                    if len(self.pending)>128:raise ValueError('Guest escape bound')
+                    if len(self.pending)>128:self.refuse('escape-bound')
                     prefix=self.pending
                     complete=False
                     if prefix=='\x1b[' or prefix=='\x1b]' or prefix=='\x1b(':continue
                     if prefix.startswith('\x1b['):
-                        if not ' '<=char<='~':raise ValueError('Guest CSI byte refused')
+                        if not ' '<=char<='~':self.refuse('csi-byte')
                         complete='@'<=char<='~'
                     elif prefix.startswith('\x1b]'):
                         if char=='\x07' or prefix.endswith('\x1b\\'):complete=True
                         elif char=='\x1b':continue
-                        elif len(prefix)>2 and prefix[-2]=='\x1b':raise ValueError('Guest OSC escape refused')
-                        elif not ' '<=char<='~':raise ValueError('Guest OSC byte refused')
+                        elif len(prefix)>2 and prefix[-2]=='\x1b':self.refuse('osc-escape')
+                        elif not ' '<=char<='~':self.refuse('osc-byte')
                     elif prefix.startswith('\x1b('):complete=len(prefix)==3
                     else:
-                        if char in 'PX^_':raise ValueError('Guest control string refused')
+                        if char in 'PX^_':self.refuse('control-string')
                         complete=True
                     if complete:
                         visible,reply=self.token(prefix);display.append(visible);replies.append(reply);self.pending=''
                     continue
                 if char=='\x1b':self.pending=char;continue
-                if unicodedata.category(char)=='Cc' and char not in '\b\t\r\n':raise ValueError('Guest control byte refused')
+                if unicodedata.category(char)=='Cc' and char not in '\b\t\r\n':self.refuse('control-byte')
                 display.append(char)
-                if char!='\r':self.origin=False
+                self.previous='text' if char not in '\b\t\r\n' else 'control-whitespace'
             result=''.join(display).encode('utf-8');reply=''.join(replies).encode('ascii')
             self.reply_bytes+=len(reply)
-            if self.reply_bytes>4096:raise ValueError('Guest query reply bound')
+            if self.reply_bytes>4096:self.refuse('reply-bound')
             return result,reply
         except (ValueError,UnicodeError):
+            if self.failure=='none':self.failure='invalid-utf8'
             self.failed=True;raise
 
     def finish(self):
-        if self.ended or self.failed:raise ValueError('Guest query stream refused')
+        if self.ended or self.failed:self.refuse('stream-state')
         self.ended=True
         try:
-            if self.decoder.decode(b'',final=True) or self.pending:raise ValueError('Incomplete guest output')
+            if self.decoder.decode(b'',final=True) or self.pending:self.refuse('incomplete-output')
         except (ValueError,UnicodeError):
+            if self.failure=='none':self.failure='invalid-utf8'
             self.failed=True;raise
 
 

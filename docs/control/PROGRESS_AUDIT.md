@@ -4,7 +4,17 @@ Same `feat/anv-v0.1-verification`, draft [PR #2](https://github.com/DaltonTheDev
 Full MIT cross-platform v0.1 release BLOCKED; goal active. The full80-gate
 [contract](../../harness/COMPLETION_CONTRACT.json) has not been reduced.
 
-## Current 198: actual guarded Linux terminal tool passes
+## Current 199: Windows native input passes; Darwin and SDK fixes await execution
+
+Source5ad6 passes native Linux jobs and Windows core/owner preparation on both
+architectures, including mandatory composed input/resize/cancel/restoration.
+Its actual SDK UI passes the host filter and checked exit/cleanup but its local
+query adapter refuses. The reviewed first-query virtual baseline correction and
+Darwin primary Select on the same owned handle now await fresh actual tests.
+[Results, source diagnosis, reviews and remaining scope](../../harness/evidence/199-functional-corrections.md).
+All80 mandatory gates remain pending; no authenticated model run or full release.
+
+## Historical 198: actual guarded Linux terminal tool passes
 
 Source6e04 passes policy/image, pinned same-connection SSH preflight and actual
 isolated terminal input/resize/tool execution with checked restoration/cleanup.

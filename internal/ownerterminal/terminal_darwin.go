@@ -154,6 +154,40 @@ func (t *darwinTerminal) interrupted(ctx context.Context) error {
 	}
 }
 
+// darwinSelectReady waits only on the original owned nonblocking terminal.
+// Darwin's /dev/tty alias can report POLLNVAL through poll even while its
+// checked foreground/termios operations succeed. select is the primary native
+// readiness API here; there is no descriptor reopen or secondary fallback.
+func darwinSelectReady(fd int, event int16, wait time.Duration, call func(int, *unix.FdSet, *unix.FdSet, *unix.FdSet, *unix.Timeval) (int, error)) (bool, error) {
+	var selected unix.FdSet
+	if fd < 3 || fd >= unix.FD_SETSIZE || fd >= len(selected.Bits)*unix.NFDBITS ||
+		(event != unix.POLLIN && event != unix.POLLOUT) || wait <= 0 || wait > 50*time.Millisecond || call == nil {
+		return false, errors.New("owner terminal select request refused")
+	}
+	selected.Set(fd) // Bounds are checked before any native FD_SET operation.
+	expected := selected
+	var read, write *unix.FdSet
+	if event == unix.POLLIN {
+		read = &selected
+	} else {
+		write = &selected
+	}
+	// Round down to the native microsecond resolution. This never extends an
+	// earlier caller deadline; a sub-microsecond remainder uses a zero wait.
+	timeout := unix.NsecToTimeval(int64(wait/time.Microsecond) * int64(time.Microsecond))
+	n, e := call(fd+1, read, write, nil, &timeout)
+	if e != nil {
+		return false, e
+	}
+	if n == 0 && selected == (unix.FdSet{}) {
+		return false, nil
+	}
+	if n == 1 && selected == expected {
+		return true, nil
+	}
+	return false, errors.New("owner terminal select result refused")
+}
+
 func (t *darwinTerminal) ready(ctx context.Context, fd int, event int16) error {
 	for {
 		if err := t.interrupted(ctx); err != nil {
@@ -162,38 +196,28 @@ func (t *darwinTerminal) ready(ctx context.Context, fd int, event int16) error {
 		if err := t.foreground(); err != nil {
 			return err
 		}
-		wait := 50
+		wait := 50 * time.Millisecond
 		if deadline, ok := ctx.Deadline(); ok {
 			remaining := time.Until(deadline)
 			if remaining <= 0 {
 				return context.DeadlineExceeded
 			}
-			if remaining < time.Duration(wait)*time.Millisecond {
-				wait = int(remaining / time.Millisecond)
-				if remaining%time.Millisecond != 0 {
-					wait++
-				}
+			if remaining < wait {
+				wait = remaining
 			}
 		}
-		p := []unix.PollFd{{Fd: int32(fd), Events: event}}
-		_, err := unix.Poll(p, wait)
+		ready, err := darwinSelectReady(fd, event, wait, unix.Select)
 		if err == unix.EINTR {
-			continue
+			continue // Re-enter both cancellation and foreground custody fences.
 		}
 		if err != nil {
-			return fmt.Errorf("owner terminal poll: %w", err)
+			return fmt.Errorf("owner terminal select: %w", err)
 		}
 		if err = t.interrupted(ctx); err != nil {
 			return err
 		}
-		if p[0].Revents&unix.POLLNVAL != 0 {
-			return io.ErrClosedPipe
-		}
-		if p[0].Revents&event != 0 {
+		if ready {
 			return t.foreground()
-		}
-		if p[0].Revents&(unix.POLLHUP|unix.POLLERR) != 0 {
-			return io.EOF
 		}
 	}
 }

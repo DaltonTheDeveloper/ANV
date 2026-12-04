@@ -38,6 +38,8 @@ type codexBootstrapStatus struct {
 	OutputLimit     bool           `json:"output_limit_hit"`
 	LocalProfile    string         `json:"guest_local_query_profile"`
 	LocalRefused    bool           `json:"guest_local_adapter_refused"`
+	LocalRefusal    string         `json:"guest_local_refusal"`
+	LocalPrevious   string         `json:"guest_local_previous_token"`
 	LocalQueries    map[string]int `json:"guest_local_queries"`
 	LocalReplyBytes int            `json:"guest_local_reply_bytes"`
 	AuthCreated     bool           `json:"auth_file_created"`
@@ -220,6 +222,8 @@ func TestCodexTUIOfflineNative(t *testing.T) {
 	metadata["auth_file_created"] = s.AuthCreated
 	metadata["guest_local_query_profile"] = s.LocalProfile
 	metadata["guest_local_adapter_refused"] = s.LocalRefused
+	metadata["guest_local_refusal"] = s.LocalRefusal
+	metadata["guest_local_previous_token"] = s.LocalPrevious
 	metadata["guest_local_queries"] = s.LocalQueries
 	metadata["guest_local_reply_bytes"] = s.LocalReplyBytes
 	compatible := s.Kind == "anv-codex-empty-auth-ui-bootstrap-1" && s.Started && s.Waited && s.RawMode && s.Output && s.TerminalEOF &&
@@ -333,6 +337,15 @@ func validBootstrapLocalQueries(s codexBootstrapStatus) bool {
 	if s.LocalProfile != "anv-codex-legacy-local-1" || s.LocalQueries == nil || s.LocalReplyBytes < 0 || s.LocalReplyBytes > 4096 {
 		return false
 	}
+	reasons := map[string]bool{"none": true, "query-count-bound": true, "multiple-cursor-query": true,
+		"osc-terminator": true, "unknown-osc": true, "stream-state": true, "input-bound": true,
+		"escape-bound": true, "csi-byte": true, "osc-escape": true, "osc-byte": true, "control-string": true,
+		"control-byte": true, "reply-bound": true, "invalid-utf8": true, "incomplete-output": true}
+	previous := map[string]bool{"stream-start": true, "cursor-rebaseline": true, "startup-query": true,
+		"focus-mode": true, "csi-output": true, "esc-output": true, "text": true, "control-whitespace": true}
+	if !reasons[s.LocalRefusal] || !previous[s.LocalPrevious] || s.LocalRefused != (s.LocalRefusal != "none") {
+		return false
+	}
 	allowed := map[string]bool{"cursor-position-dsr": true, "keyboard-protocol-query": true,
 		"primary-device-attributes": true, "focus-events-local-only": true,
 		"foreground-color-query": true, "background-color-query": true}
@@ -347,7 +360,7 @@ func validBootstrapLocalQueries(s codexBootstrapStatus) bool {
 }
 
 func TestBootstrapLocalQueryFactsAreClosed(t *testing.T) {
-	s := codexBootstrapStatus{LocalProfile: "anv-codex-legacy-local-1", LocalQueries: map[string]int{"cursor-position-dsr": 1}, LocalReplyBytes: 6}
+	s := codexBootstrapStatus{LocalProfile: "anv-codex-legacy-local-1", LocalQueries: map[string]int{"cursor-position-dsr": 1}, LocalReplyBytes: 6, LocalRefusal: "none", LocalPrevious: "stream-start"}
 	if !validBootstrapLocalQueries(s) {
 		t.Fatal("fixed guest-local facts refused")
 	}
@@ -356,6 +369,16 @@ func TestBootstrapLocalQueryFactsAreClosed(t *testing.T) {
 		if validBootstrapLocalQueries(s) {
 			t.Fatal("unknown query metadata accepted")
 		}
+	}
+	s.LocalQueries = map[string]int{}
+	s.LocalRefusal = "PRIVATE_PAYLOAD"
+	if validBootstrapLocalQueries(s) {
+		t.Fatal("raw refusal class accepted")
+	}
+	s.LocalRefusal = "none"
+	s.LocalPrevious = "PRIVATE_PAYLOAD"
+	if validBootstrapLocalQueries(s) {
+		t.Fatal("raw previous-token class accepted")
 	}
 }
 

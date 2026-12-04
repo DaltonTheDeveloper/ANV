@@ -28,7 +28,7 @@ class GuestTerminalAdapterTests(unittest.TestCase):
                 adapter=QueryAdapter();visible=b'';reply=b''
                 for part in (query[:split],query[split:]):
                     output,answer=adapter.feed(part);visible+=output;reply+=answer
-                adapter.finish();self.assertEqual(visible,b'');self.assertEqual(reply,expected)
+                adapter.finish();self.assertEqual(visible,BASELINE if query==b'\x1b[6n' else b'');self.assertEqual(reply,expected)
                 self.assertEqual(sum(adapter.counts.values()),1)
         adapter=QueryAdapter();visible,reply=adapter.feed(b'\x1b[?u\x1b[c')
         self.assertEqual(visible,b'');self.assertEqual(reply,b'\x1b[?1;0c')
@@ -52,21 +52,33 @@ class GuestTerminalAdapterTests(unittest.TestCase):
         # filter, never consumed or answered under this narrow compatibility.
         adapter=QueryAdapter();self.assertEqual(adapter.feed(b'\x1b[18t'),(b'\x1b[18t',b''))
 
-    def test_cursor_origin_and_query_budgets_are_fail_closed(self):
+    def test_first_cursor_query_commands_origin_after_visible_output_but_second_refuses(self):
         for prefix in [b'visible',b'\n',b'\x1b[3C']:
-            adapter=QueryAdapter();adapter.feed(prefix)
-            with self.assertRaises(ValueError):adapter.feed(b'\x1b[6n')
+            adapter=QueryAdapter();self.assertEqual(adapter.feed(prefix),(prefix,b''))
+            self.assertEqual(adapter.feed(b'\x1b[6n'),(BASELINE,b'\x1b[1;1R'))
+            self.assertEqual(adapter.previous,'cursor-rebaseline')
         adapter=QueryAdapter();adapter.feed(b'\x1b[6n')
         with self.assertRaises(ValueError):adapter.feed(b'\x1b[6n')
+        self.assertEqual(adapter.failure,'multiple-cursor-query')
+        self.assertEqual(adapter.previous,'cursor-rebaseline')
         adapter=QueryAdapter()
         with self.assertRaises(ValueError):adapter.feed(b'\x1b[c'*17)
+        self.assertEqual(adapter.failure,'query-count-bound')
         adapter=QueryAdapter()
         with self.assertRaises(ValueError):adapter.feed(b'\x1b['+b'0'*128)
+        self.assertEqual(adapter.failure,'escape-bound')
         # Valid Unicode whose continuation byte is 0x9b remains printable;
         # the production POSIX session enrolls UTF-8 before displaying it.
         value='\u061b'.encode();adapter=QueryAdapter()
         self.assertEqual(adapter.feed(value[:1]),(b'',b''))
         self.assertEqual(adapter.feed(value[1:]),(value,b''));adapter.finish()
+
+    def test_refusal_and_previous_token_facts_are_closed_and_sticky(self):
+        adapter=QueryAdapter();adapter.feed(b'known synthetic prefix')
+        with self.assertRaises(ValueError):adapter.feed(b'\x1b]52;c;PRIVATE_PAYLOAD\x07')
+        self.assertEqual((adapter.failure,adapter.previous),('unknown-osc','text'))
+        with self.assertRaises(ValueError):adapter.feed(b'no fallback')
+        self.assertEqual((adapter.failure,adapter.previous),('unknown-osc','text'))
 
     @unittest.skipUnless(sys.platform.startswith('linux'),'Image relay Linux PTY control')
     def test_actual_authored_child_gets_private_replies_resize_and_checked_eof(self):
@@ -74,6 +86,7 @@ class GuestTerminalAdapterTests(unittest.TestCase):
         synthetic=r'''import os,termios,time,tty
 assert all(os.isatty(fd) for fd in (0,1,2))
 tty.setraw(0)
+os.write(1,b'VISIBLE_BEFORE_QUERY')
 queries=b'\x1b[6n\x1b[?u\x1b[c\x1b]10;?\x07\x1b]11;?\x1b\\\x1b[?1004h'
 answer=b'\x1b[1;1R\x1b[?1;0c\x1b]10;rgb:dddd/dddd/dddd\x1b\\\x1b]11;rgb:0000/0000/0000\x1b\\'
 os.write(1,queries)
@@ -112,6 +125,7 @@ os.write(1,b'SYNTHETIC_RESIZE_OK\n')
                         self.assertEqual(os.write(master,b'x'),1);sent=True
             self.assertEqual(child.wait(timeout=2),0)
             self.assertTrue(bytes(result).startswith(BASELINE))
+            self.assertIn(b'VISIBLE_BEFORE_QUERY'+BASELINE,result)
             for forbidden in [b'\x1b[6n',b'\x1b]10;',b'\x1b[?1004h',b'\x1b[1;1R']:
                 self.assertNotIn(forbidden,result)
             self.assertEqual(termios.tcgetattr(slave),original)

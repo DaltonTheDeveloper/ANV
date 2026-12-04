@@ -1,0 +1,18 @@
+{
+  "kind": "anv-native-windows-ownerterminal-current-observation-1",
+  "source": "5ad6fb7",
+  "run": 47324632361,
+  "job": 145012515603,
+  "architecture": "arm64",
+  "native_core_step": "success",
+  "owner_preparation_step": "success",
+  "observed_log_marker": "Native owner terminal/profile/display component controls executed=true; guarded/real-agent acceptance separate",
+  "mandatory_cases": [
+    "io-restore",
+    "foreign-mode-restore",
+    "write-cancel"
+  ],
+  "case_evidence": "Current native_core requires parent PASS from go test -v; parent unconditionally executes all3 checked native ConPTY cases. Individual successful Go output/timings are captured and not printed.",
+  "scope": "Native component proof only; shared guarded interactive actual-agent workflow and full product remain separate.",
+  "source_changes": "none"
+}

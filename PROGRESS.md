@@ -1,6 +1,6 @@
 # ANV progress — start here
 
-Latest implementation:198. Branch `feat/anv-v0.1-verification`, existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
+Latest implementation:199. Branch `feat/anv-v0.1-verification`, existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Goal active; full cross-platform v0.1 release BLOCKED.** No merge or publication is authorized.
 
 For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_AUDIT.md),
@@ -10,11 +10,21 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Area | Implemented progress | Remaining requirement |
 | --- | --- | --- |
 | CLI and vault | Common literal dotenv, encrypted owner-private storage, inert references, retained originals, migration/rotation/backup/recovery and signed projections; scoped six-native tests recorded | Portable trusted-application injection, exhaustive faults, actual WSL2 and current full-product native acceptance |
-| Coding workflow | Offline edit/test/subprocess/reviewed create/edit/delete patches; Docker and explicit experimental Podman finite/terminal paths on admitted native rootful Linux | Broader Podman qualification, equivalent desktop VM/WSL2 paths, full cancellation and recovery |
-| Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
+| Coding workflow | Offline edit/test/manual patches; explicit finite and interactive Codex/shared SSH worker paths; actual Linux guarded terminal tool and Windows native input/cancel/restore pass | Real authenticated application loop, current SDK/Darwin verification, desktop VM/WSL2, broader backends and full recovery |
+| Dependencies and agents | Offline npm example, saved finite plans, private limited-provider import, same-connection pre-auth checks and actual Linux network-policy controls | Authenticated Codex/Claude/generic and online dependency workflows across required profiles |
 | Release | MIT source, native candidate builds and component evidence | Actual Homebrew/WinGet and final six-target packages/reproducibility, attack matrix and final independent review |
 
-## Current 198: actual guarded Linux terminal tool passes
+## Current 199: Windows native input passes; Darwin and SDK fixes await execution
+
+Source5ad6 passes native Linux jobs and Windows core/owner preparation on both
+architectures, including mandatory composed input/resize/cancel/restoration.
+Its actual SDK UI passes the host filter and checked exit/cleanup but its local
+query adapter refuses. The reviewed first-query virtual baseline correction and
+Darwin primary Select on the same owned handle now await fresh actual tests.
+[Results, source diagnosis, reviews and remaining scope](harness/evidence/199-functional-corrections.md).
+All80 mandatory gates remain pending; no authenticated model run or full release.
+
+## Historical 198: actual guarded Linux terminal tool passes
 
 Source6e04 passes policy/image, pinned same-connection SSH preflight and actual
 isolated terminal input/resize/tool execution with checked restoration/cleanup.

@@ -213,6 +213,7 @@ def main():
                 'terminal_eof':inner_eof,'output_limit_hit':limit_hit,
                 'guest_local_query_profile':'anv-codex-legacy-local-1',
                 'guest_local_adapter_refused':adapter_refused,
+                'guest_local_refusal':adapter.failure,'guest_local_previous_token':adapter.previous,
                 'guest_local_queries':dict(sorted(adapter.counts.items())),'guest_local_reply_bytes':adapter.reply_bytes,
                 'auth_file_created':(Path(environment['CODEX_HOME'])/'auth.json').exists(),
                 'provider_auth_supplied':False,'model_prompt_supplied':False,'full_product_completion':False}
