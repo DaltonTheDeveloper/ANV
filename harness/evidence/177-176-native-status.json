@@ -2,5 +2,48 @@
   "source_commit": "ddbe459f8842040676d49b7f061d683f581444ce",
   "run_id": 47231781730,
   "scope": "GitHub API job statuses only: all six native jobs and assembly success. No original payload replay or new177 actual remote/backend/VM/online qualification.",
-  "jobs": []
+  "jobs": [
+    {
+      "id": 144700458256,
+      "name": "native-linux-amd64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144700458670,
+      "name": "native-windows-amd64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144700458722,
+      "name": "native-darwin-arm64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144700458756,
+      "name": "native-darwin-amd64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144700458780,
+      "name": "native-windows-arm64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144700458829,
+      "name": "native-linux-arm64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144704653825,
+      "name": "assemble-native-candidate",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
 }
