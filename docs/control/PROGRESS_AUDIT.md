@@ -8,7 +8,7 @@ Full MIT cross-platform v0.1 release BLOCKED; goal active. The full80-gate
 
 | Developer outcome | Current result |
 | --- | --- |
-| Install ANV as an ordinary owner | Actual workflow preparation passes on Linux/macOS, both architectures; Windows tool check refuses |
+| Install ANV as an ordinary owner | Actual workflow preparation passes on Linux/macOS, both architectures; Windows native protected-directory creation passes, then installer fails |
 | Import dotenv and retain its original | Actual workflow migration/retention passes on Linux/macOS, both architectures |
 | Stage signed public files outside private stores | Actual workflow preparation passes on Linux/macOS, both architectures |
 | Launch real Codex through admitted shared isolation | Actual isolation and Codex image bootstrap pass; real model blocked by unavailable test secret |
@@ -20,24 +20,29 @@ Full MIT cross-platform v0.1 release BLOCKED; goal active. The full80-gate
 Do not call a mock, prepared fixture, readable receipt or root-only local
 demonstration a complete ordinary-developer online workflow. The first live run
 uses a real pinned Codex and a normal owner connected to the trusted root worker.
-CI reuses the existing fixed-command SSH peer; OpenSSH/VM deployment has separate
-acceptance. Model code/tests never execute on the host.
+CI now exercises actual restricted OpenSSH before provider-key staging; VM
+deployment remains unfinished. Model code/tests never execute on the host.
 
-## Current acceptance blocker
+## Current acceptance blockers
 
-Source17cf848 passes source-free actual Codex image bootstrap in2.87s and all six
-native core suites, including provider-key import. Owner install/import/staging
-passes on Linux/macOS, both architectures. The actual model/application workflow
-has not run: the designated Actions secret is unavailable.
+Source b4d9297 passes the actual Codex image and native online policy. Actual
+OpenSSH authentication/forced root-worker capability is reached with callback1,
+then owned service join fails. The callback grants no cleanup/result authority;
+next source adds closed failure-stage/process-count diagnostics. No provider or
+model request is sent in credential-free mode.
 
-Windows passes tools then fails in its directory/installer setup; current source
-uses native protected creation and PowerShell7. Homebrew reaches actual Python
-kernel checks and24 controls, then rejects staff; a fresh private group replaces
-that fixture choice while preserving every security check. Both native fixes and
-the newly implemented actual restricted OpenSSH route require current acceptance.
-[Current results](../../harness/evidence/191-current-functional-results.json) and
-[implementation/reviews](../../harness/evidence/191-real-ssh-and-native-setup.md).
+All six native core suites pass; Linux native jobs pass completely. Windows
+protected-directory creation passes, then PowerShell7 installer exits1 quickly;
+new closed installer-stage diagnostics await native qualification. Mac ARM fresh
+private-group/no-sudo checks pass; its next PermissionError concerns evidence-path
+traversal. Matching output/upload paths now use unique /private/tmp output.
+Both Mac package steps fail; only ARM payload is inspected here.
 
+The actual model/application workflow has not run. The last real-mode check found
+the designated Actions test secret unavailable. Account availability is separate
+from remaining implementation; diagnostics and a corrected fixture are not
+completed product gates. [Exact results](../../harness/evidence/192-current-functional-results.json)
+and [repairs/remaining work](../../harness/evidence/192-workflow-failures-and-repairs.md).
 
 ## Latest implementation and review
 
@@ -72,8 +77,9 @@ External: owner-designated spending-limited test credential in Actions secret
 ANV_TEST_OPENAI_API_KEY; funded model access/connectivity; actual macOS/Windows/
 ARM64/WSL2 runners with a reachable pinned Linux worker; actual desktop VM/no-share
 hardware/configuration. Do not reuse internal runtime or project credentials.
-The current macOS fixture correction needs only the existing hosted Mac runner/
-cache/admin prerequisites; its current supplementary IDs are known, but their native names/roles still need observation before any qualification.
+The current macOS evidence-path correction needs only the existing hosted Mac
+runner/cache/admin prerequisites. Group/no-sudo checks passed in the inspected
+ARM receipt; later package/network controls have not run in that attempt.
 
 ## Speed up useful work
 

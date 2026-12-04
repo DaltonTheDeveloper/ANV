@@ -25,6 +25,101 @@ from online_acceptance_platform import bounded_native_run
 
 WORKER_COMMAND='/usr/local/libexec/anv remote-worker /etc/anv/remote-worker.json'
 CONFIG='/etc/anv/remote-worker.json'
+JOIN_STAGES={'initial-state','listener-liveness','quiesce-fixture-children','quiesce-listener-children',
+             'quiesce-service-processes','listener-signal','listener-wait','listener-exit-status',
+             'postjoin-fixture-children','postjoin-service-processes','service-identity','owned-file-identities',
+             'sudoers-retirement','service-user-retirement','service-user-absence','service-group-identity',
+             'service-group-retirement','service-group-absence','public-files-retirement','public-directory-retirement',
+             'final-child-observation','subreaper-restoration','pidfd-close','private-log-close',
+             'worker-config-retirement','transport-receipt-publication','unknown-stage'}
+PROCESS_STATES={'R':'running','S':'sleeping','D':'uninterruptible','Z':'zombie','T':'stopped',
+                't':'tracing-stop','I':'idle','X':'dead','x':'dead','P':'parked'}
+
+
+def observation_error(error):
+    if isinstance(error,FileNotFoundError):return 'not-found'
+    if isinstance(error,PermissionError):return 'permission-denied'
+    if isinstance(error,ValueError):return 'invalid-or-bound'
+    if isinstance(error,OSError):return 'os-error'
+    return 'unavailable'
+
+
+def process_info(pid):
+    # Read only bounded status metadata, never cmdline/environ or private logs.
+    with open(f'/proc/{pid}/status','rb') as stream:raw=stream.read(65537)
+    if len(raw)>65536:raise ValueError('Process status observation bound')
+    states=re.findall(rb'^State:\s+([A-Za-z])(?:[ \t]|$)',raw,re.MULTILINE)
+    identifiers=re.findall(rb'^Uid:[ \t]+([0-9]+)[ \t]+([0-9]+)[ \t]+([0-9]+)[ \t]+([0-9]+)$',raw,re.MULTILINE)
+    if len(states)!=1 or len(identifiers)!=1:raise ValueError('Process metadata observation refused')
+    uids=tuple(map(int,identifiers[0]))
+    if any(value>0xffffffff for value in uids):raise ValueError('UID observation bound')
+    return PROCESS_STATES.get(states[0].decode(),'other'),uids
+
+
+def process_counts(pids,service_uid,*,available=True,error=None):
+    if not available:
+        return {'available':False,'snapshot_complete':False,'error':error,
+                'count':None,'states':None,'uid_roles':None,'service_uid_fields':None}
+    states={name:0 for name in [*dict.fromkeys(PROCESS_STATES.values()),'other','gone','unreadable']}
+    roles={name:0 for name in ['root','service','root-and-service','other','unknown']}
+    uid_fields={name:0 for name in ['real','effective','saved','filesystem']}
+    result={'available':available,'snapshot_complete':available,'error':error,
+            'count':len(pids) if available else None,'states':states,'uid_roles':roles,'service_uid_fields':uid_fields}
+    for pid in pids:
+        try:state,uids=process_info(pid)
+        except Exception as failed:
+            states['gone' if isinstance(failed,FileNotFoundError) else 'unreadable']+=1
+            roles['unknown']+=1;result['snapshot_complete']=False
+            continue
+        states[state]+=1
+        service=service_uid is not None and service_uid in uids
+        role='root-and-service' if service and 0 in uids else 'service' if service else 'root' if 0 in uids else 'other'
+        roles[role]+=1
+        for name,value in zip(uid_fields,uids):
+            if value==service_uid:uid_fields[name]+=1
+    return result
+
+
+def join_process_observations(listener_pid,service_uid):
+    # Independent best-effort samples can explain refusal but confer no process
+    # identity, result or cleanup authority. Missing reads never become zero.
+    def sample_children(pid):
+        try:return children(pid),True,None
+        except Exception as error:return set(),False,observation_error(error)
+    direct,direct_ok,direct_error=sample_children(os.getpid())
+    if listener_pid is None:listener,listener_ok,listener_error=set(),False,'not-started'
+    else:listener,listener_ok,listener_error=sample_children(listener_pid)
+    descendants=set(listener);pending=list(listener);tree_ok=listener_ok;tree_error=listener_error
+    while pending:
+        if len(descendants)>1024:tree_ok=False;tree_error='invalid-or-bound';break
+        nested,complete,error=sample_children(pending.pop())
+        if not complete:tree_ok=False;tree_error=error
+        if len(descendants|nested)>1024:tree_ok=False;tree_error='invalid-or-bound';break
+        pending.extend(nested-descendants);descendants.update(nested)
+    result={'atomic_snapshot':False,
+            'fixture_direct':process_counts(direct,service_uid,available=direct_ok,error=direct_error),
+            'listener_direct':process_counts(listener,service_uid,available=listener_ok,error=listener_error),
+            'listener_descendants':process_counts(descendants,service_uid,available=tree_ok,error=tree_error)}
+    account=set();scanned=0;unreadable=0;scan_error=None
+    if service_uid is None:scan_error='not-provisioned'
+    else:
+        try:
+            for row in os.scandir('/proc'):
+                if not row.name.isdigit():continue
+                scanned+=1
+                if scanned>65536:raise ValueError('Process scan bound')
+                try:state,uids=process_info(int(row.name))
+                except FileNotFoundError:continue
+                except Exception:unreadable+=1;continue
+                if service_uid in uids:account.add(int(row.name))
+        except Exception as error:scan_error=observation_error(error)
+    observed=process_counts(account,service_uid,available=scan_error is None,error=scan_error)
+    observed.update(scanned_count=min(scanned,65536),unreadable_entries=unreadable,
+                    relation_counts=None if scan_error else {'fixture_direct':len(account&direct),'listener_subtree':len(account&descendants),
+                                                            'outside_observed_tree':len(account-direct-descendants)})
+    if unreadable:observed['snapshot_complete']=False
+    result['service_account']=observed
+    return result
 
 
 def validate_ready_receipt(raw,profile_sha,image,policy_sha):
@@ -189,6 +284,7 @@ class OpenSSHWorker:
         self.sudoers=Path('/etc/sudoers.d')/('anv-online-'+self.user)
         self.server=None;self.pidfd=None;self.log=None;self.entry=None;self.subreaper=None
         self.started=False;self.closed=False;self.owned={}
+        self.close_stage='initial-state'
 
     def admin(self,argv,timeout=30):
         code,streams=bounded_native_run(argv,self.env,timeout=timeout,limit=65536)
@@ -268,52 +364,101 @@ class OpenSSHWorker:
                 'pid':self.server.pid,'binary_sha256':self.binary_sha,'transport':'openssh-forced-command'}
 
     def close(self):
+        self.close_stage='initial-state'
         if self.closed:raise ValueError('SSH fixture already closed')
         if not self.started or self.server is None or self.server.poll() is not None:
             raise RuntimeError('OpenSSH setup/listener outcome unknown; resources retained')
         deadline=time.monotonic()+15
         while True:
+            self.close_stage='listener-liveness'
             if self.server.poll() is not None:raise RuntimeError('Unexpected listener exit; resources retained')
+            self.close_stage='quiesce-fixture-children'
             observed=children(os.getpid())
-            if observed=={self.server.pid} and not children(self.server.pid) and not account_has_process(self.entry.pw_uid):break
+            quiescent=observed=={self.server.pid}
+            if quiescent:
+                self.close_stage='quiesce-listener-children'
+                quiescent=not children(self.server.pid)
+            if quiescent:
+                self.close_stage='quiesce-service-processes'
+                quiescent=not account_has_process(self.entry.pw_uid)
+            if quiescent:break
             if time.monotonic()>=deadline:raise RuntimeError('Active/unknown SSH descendants; resources retained')
             time.sleep(.02)
         # pidfd names only the exact listener we started, never a reused PID or
         # process group. Adoption detects raced/orphaned sessions after shutdown.
+        self.close_stage='listener-signal'
         signal.pidfd_send_signal(self.pidfd,signal.SIGTERM)
+        self.close_stage='listener-wait'
         self.server.wait(timeout=10)
-        if self.server.returncode not in (0,-signal.SIGTERM) or children(os.getpid()) or account_has_process(self.entry.pw_uid):
+        self.close_stage='listener-exit-status'
+        if self.server.returncode not in (0,-signal.SIGTERM):
             raise RuntimeError('SSH join/adopted/account process outcome unknown; resources retained')
+        self.close_stage='postjoin-fixture-children'
+        if children(os.getpid()):
+            raise RuntimeError('SSH join/adopted/account process outcome unknown; resources retained')
+        self.close_stage='postjoin-service-processes'
+        if account_has_process(self.entry.pw_uid):
+            raise RuntimeError('SSH join/adopted/account process outcome unknown; resources retained')
+        self.close_stage='service-identity'
         current=pwd.getpwnam(self.user)
         group=grp.getgrnam(self.user)
         if (current!=self.entry or group.gr_gid!=self.entry.pw_gid or group.gr_mem or
                 set(os.getgrouplist(self.user,self.entry.pw_gid))!={self.entry.pw_gid}):
             raise RuntimeError('Service identity changed; resources retained')
+        self.close_stage='owned-file-identities'
         for path,identity in self.owned.items():
             if read_regular(path)[1]!=identity:raise RuntimeError('Fixture file identity changed; resources retained')
+        self.close_stage='sudoers-retirement'
         self.sudoers.unlink()
+        self.close_stage='service-user-retirement'
         self.admin(['/usr/sbin/userdel',self.user])
+        self.close_stage='service-user-absence'
         try:pwd.getpwnam(self.user)
         except KeyError:pass
         else:raise RuntimeError('Owned service account removal unconfirmed')
+        self.close_stage='service-group-identity'
         try:remaining=grp.getgrnam(self.user)
         except KeyError:pass
         else:
             if remaining.gr_gid!=self.entry.pw_gid or remaining.gr_mem:
                 raise RuntimeError('Owned service group changed; retained')
+            self.close_stage='service-group-retirement'
             self.admin(['/usr/sbin/groupdel',self.user])
+        self.close_stage='service-group-absence'
         try:grp.getgrnam(self.user)
         except KeyError:pass
         else:raise RuntimeError('Owned service group removal unconfirmed')
+        self.close_stage='public-files-retirement'
         for path in [self.public/'authorized_keys',self.public/'forced-worker']:path.unlink()
+        self.close_stage='public-directory-retirement'
         self.public.rmdir()
+        self.close_stage='final-child-observation'
         if children(os.getpid()):raise RuntimeError('Final adopted child outcome unknown')
+        self.close_stage='subreaper-restoration'
         library,previous=self.subreaper
         if library.prctl(36,previous,0,0,0)!=0:raise OSError(ctypes.get_errno(),'Subreaper restoration refused')
+        self.close_stage='pidfd-close'
         os.close(self.pidfd);self.pidfd=None
+        self.close_stage='private-log-close'
         self.log.close();self.closed=True
         return {'classification':'ACTUAL_OPENSSH_OWNED_LISTENER_AND_SERVICE_CLOSED',
                 'transport':'openssh-forced-command','active':0,'binary_sha256':self.binary_sha,
                 'listener_joined':True,'unknown_or_adopted_children':False,'service_account_removed':True,
                 'sudoers_removed':True,'fixture_modified_global_sshd_or_default_keys':False,
                 'full_product_completion':False,'vm_or_no_share_qualification':False}
+
+    def join_failure_receipt(self):
+        server=getattr(self,'server',None)
+        listener_pid=getattr(server,'pid',None)
+        code=getattr(server,'returncode',None)
+        state=('not-started' if server is None else 'no-returncode-recorded' if code is None else
+               'exited-zero' if code==0 else 'term-signal' if code==-signal.SIGTERM else 'other-recorded-exit')
+        service_uid=getattr(getattr(self,'entry',None),'pw_uid',None)
+        stage=getattr(self,'close_stage','unknown-stage')
+        try:observations=join_process_observations(listener_pid,service_uid)
+        except Exception:observations={'available':False,'error':'unavailable'}
+        return {'kind':'anv-openssh-join-failure-1','classification':'OPENSSH_JOIN_REFUSED_RESOURCES_RETAINED',
+                'transport':'openssh-forced-command','failure_stage':stage if stage in JOIN_STAGES else 'unknown-stage',
+                'listener_poll_outcome':state,'process_observations':observations,
+                'observation_only':True,'remaining_resources_retained':True,
+                'result_authority':False,'cleanup_authority':False,'full_product_completion':False}

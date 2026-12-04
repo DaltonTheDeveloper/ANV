@@ -7,7 +7,7 @@ exists for an explicit root operator with root-owned private inputs; silently
 sudoing a normal user's profile is refused.
 
 Actual Linux native direct-network isolation and the actual Codex image's
-source-free tool/bootstrap check pass at source `17cf848`. Authenticated
+source-free tool/bootstrap check pass at source `b4d9297`. Authenticated
 acceptance is pending: the designated Actions secret resolves empty in run
 `47275373320`, before any provider call. The full release remains BLOCKED;
 interactive online PTY, online recovery, Claude/generic online agents and the full
@@ -144,8 +144,9 @@ provider call. The current CI route deploys an actual loopback OpenSSH daemon
 with a fresh locked service account and one exact forced root-worker command.
 It validates a source-free owner connection and joined service/account/config
 retirement before staging the key. No forwarding, PTY, user environment, global
-SSH config or default-key change is enabled. Actual native qualification of this
-new route is pending; it provides no VM/no-share qualification. The legacy
+SSH config or default-key change is enabled. At b4d9297 the actual connection reaches the forced-worker capability, then
+owned service join fails, so this route remains unqualified. Closed join
+diagnostics await native execution; it provides no VM/no-share qualification. The legacy
 synthetic peer remains an explicitly selected protocol fixture.
 
 The acceptance driver uses the same owner CLI and pinned Linux worker on Linux,

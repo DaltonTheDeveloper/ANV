@@ -84,6 +84,7 @@ class OpenSSHDeploymentControls(unittest.TestCase):
                 owned.close()
         send.assert_not_called();owned.admin.assert_not_called();owned.server.wait.assert_not_called()
         self.assertFalse(owned.closed)
+        self.assertEqual(owned.close_stage,'quiesce-fixture-children')
 
     def test_changed_account_identity_after_known_listener_join_cannot_delete_account(self):
         owned=fixture.OpenSSHWorker.__new__(fixture.OpenSSHWorker)
@@ -96,6 +97,48 @@ class OpenSSHDeploymentControls(unittest.TestCase):
                 owned.close()
         send.assert_called_once_with(42,signal.SIGTERM)
         owned.admin.assert_not_called();self.assertFalse(owned.closed)
+        self.assertEqual(owned.close_stage,'service-identity')
+
+    def test_join_diagnostics_count_states_and_roles_without_pids_or_private_text(self):
+        parent,listener,zombie,worker,outside,unreadable=range(876543210,876543216)
+        service=987654321
+        def descendants(pid):
+            return {parent:{listener,zombie},listener:{worker},worker:set()}[pid]
+        def observed(pid):
+            if pid==unreadable:raise PermissionError('/private/DO_NOT_PUBLISH canary')
+            return ({listener:'running',zombie:'zombie',worker:'sleeping',outside:'sleeping'}[pid],
+                    (service,)*4 if pid in {worker,outside} else (0,)*4)
+        rows=[SimpleNamespace(name=str(pid)) for pid in [listener,zombie,worker,outside,unreadable]]
+        with mock.patch.object(fixture.os,'getpid',return_value=parent),mock.patch.object(fixture,'children',side_effect=descendants),mock.patch.object(fixture,'process_info',side_effect=observed),mock.patch.object(fixture.os,'scandir',return_value=rows):
+            facts=fixture.join_process_observations(listener,service)
+        self.assertEqual(facts['fixture_direct']['states']['zombie'],1)
+        self.assertEqual(facts['fixture_direct']['uid_roles']['root'],2)
+        self.assertEqual(facts['service_account']['count'],2)
+        self.assertEqual(facts['service_account']['relation_counts'],{'fixture_direct':0,'listener_subtree':1,'outside_observed_tree':1})
+        self.assertEqual(facts['service_account']['service_uid_fields'],{'real':2,'effective':2,'saved':2,'filesystem':2})
+        self.assertEqual(facts['service_account']['unreadable_entries'],1)
+        self.assertFalse(facts['service_account']['snapshot_complete'])
+        raw=json.dumps(facts)
+        for private in [*map(str,[parent,listener,zombie,worker,outside,unreadable,service]),'/private/','DO_NOT_PUBLISH']:
+            self.assertNotIn(private,raw)
+
+    def test_missing_observations_are_unavailable_not_zero_or_cleanup_authority(self):
+        with mock.patch.object(fixture,'children',side_effect=FileNotFoundError('/private/DO_NOT_PUBLISH')),mock.patch.object(fixture.os,'scandir',return_value=[]):
+            facts=fixture.join_process_observations(123,456)
+        for name in ['fixture_direct','listener_direct','listener_descendants']:
+            self.assertFalse(facts[name]['available']);self.assertFalse(facts[name]['snapshot_complete'])
+            self.assertIsNone(facts[name]['count']);self.assertEqual(facts[name]['error'],'not-found')
+        owned=fixture.OpenSSHWorker.__new__(fixture.OpenSSHWorker)
+        owned.server=SimpleNamespace(pid=123,returncode=None);owned.entry=SimpleNamespace(pw_uid=456)
+        owned.close_stage='/private/UNREVIEWED_STAGE'
+        with mock.patch.object(fixture,'join_process_observations',return_value=facts):
+            receipt=owned.join_failure_receipt()
+        self.assertEqual(receipt['failure_stage'],'unknown-stage')
+        self.assertTrue(receipt['observation_only']);self.assertTrue(receipt['remaining_resources_retained'])
+        for name in ['cleanup_authority','result_authority','full_product_completion']:
+            self.assertIs(receipt[name],False)
+        self.assertNotIn('active',receipt);self.assertNotIn('listener_joined',receipt)
+        self.assertNotIn('/private/',json.dumps(receipt))
 
     def test_fixture_reader_does_not_accept_hardlinks_or_mutate_original(self):
         with tempfile.TemporaryDirectory(prefix='anv-openssh-inert-') as temporary:

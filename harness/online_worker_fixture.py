@@ -228,11 +228,20 @@ def main():
     finally:
         if openssh is not None:
             phase('owned-openssh-join')
-            final=openssh.close()
-            if accepted:
-                remove_created_config(config_dir,created_config,config_ids)
-                final['created_worker_config_removed']=True
-            create(output/'public-peer-stats.json',json.dumps(final,indent=2).encode()+b'\n',0o644,owner=(uid,gid))
+            try:
+                final=openssh.close()
+                if accepted:
+                    openssh.close_stage='worker-config-retirement'
+                    remove_created_config(config_dir,created_config,config_ids)
+                    final['created_worker_config_removed']=True
+                openssh.close_stage='transport-receipt-publication'
+                create(output/'public-peer-stats.json',json.dumps(final,indent=2).encode()+b'\n',0o644,owner=(uid,gid))
+            except BaseException:
+                # Closed, read-only metadata only. Preserve the original failed
+                # producer; this receipt grants no result or cleanup authority.
+                failed=openssh.join_failure_receipt()
+                create(output/'public-peer-stats.json',json.dumps(failed,indent=2).encode()+b'\n',0o644,owner=(uid,gid))
+                raise
         elif server is not None:
             phase('owned-peer-join')
             if server.poll() is None:server.send_signal(signal.SIGTERM)

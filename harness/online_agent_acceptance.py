@@ -45,6 +45,41 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def windows_installer_diagnostic(stderr):
+    """Closed trusted-installer facts; never disclose stderr, paths or argv.
+
+    A PowerShell startup/policy failure can happen before the reviewed script
+    enters its catch block. Record only fixed observed marker classes then;
+    never infer a more specific cause from a byte count or stream digest.
+    """
+    prefix=b'ANV_WINDOWS_INSTALL_FAILURE '
+    rows=[line[len(prefix):] for line in stderr.splitlines() if line.startswith(prefix)]
+    if rows:
+        try:
+            if len(rows)!=1 or len(rows[0])>1024:raise ValueError()
+            facts=json.loads(rows[0])
+            stages={'validate-input','verify-source','check-destinations','create-directories','private-staging','copy-binary','verify-copy','create-receipt','publish-and-cleanup'}
+            categories={'access-denied','io','argument','unsupported','security','missing-command','runtime','other'}
+            if (set(facts)!={'kind','stage','category','hresult'} or facts['kind']!='anv-windows-installer-refusal-1' or
+                    facts['stage'] not in stages or facts['category'] not in categories or
+                    type(facts['hresult']) is not int or not -(1<<31)<=facts['hresult']<(1<<31) or
+                    json.dumps(facts,separators=(',',':')).encode()!=rows[0]):raise ValueError()
+            return facts
+        except (ValueError,TypeError,KeyError):
+            return {'kind':'anv-windows-installer-diagnostic-1','observed_markers':['invalid-closed-receipt']}
+    lowered=stderr.lower()
+    markers=[]
+    for label,patterns in [
+            ('execution-policy-refusal',[b'running scripts is disabled',b'not digitally signed',b'pssecurityexception']),
+            ('entrypoint-argument-refusal',[b'argument for the parameter',b'is not recognized as the name of a script file']),
+            ('command-discovery-refusal',[b'commandnotfoundexception',b'is not recognized as a name of a cmdlet']),
+            ('script-parse-refusal',[b'parsererror',b'parseexception']),
+            ('module-load-refusal',[b'could not be loaded',b'module could not be loaded']),
+            ('access-refusal',[b'unauthorizedaccessexception',b'access is denied'])]:
+        if any(pattern in lowered for pattern in patterns):markers.append(label)
+    return {'kind':'anv-windows-installer-diagnostic-1','observed_markers':markers or ['unclassified-stderr']}
+
+
 def regular(path, limit=LIMIT):
     fd = open_owned_file(path)
     try:
@@ -263,6 +298,8 @@ def main():
         record = {'command':operation,'exit_code':code,
                   **{name+'_sha256':sha(raw) for name,raw in streams.items()},
                   **{name+'_bytes':len(raw) for name,raw in streams.items()}}
+        if operation=='install' and str(argv[0])==str(tools.get('powershell')) and code!=expected:
+            record['windows_installer_diagnostic']=windows_installer_diagnostic(streams['stderr'])
         report['commands'].append(record)
         checkpoint()
         if save:

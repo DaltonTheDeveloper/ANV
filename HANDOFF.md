@@ -1,6 +1,18 @@
 # ANV active handoff
 
-## Live native acceptance result
+## Current 192: actual SSH capability reached; cleanup and native setup still block
+
+At b4d9297, actual Codex image and network-policy checks pass. The real pinned
+SSH connection reaches forced-worker capability, then owned join fails; no
+provider/auth/model frame is sent. All six native core suites pass. Linux/Mac
+owner preparation passes, Windows installer and both Mac package steps fail.
+The Mac ARM private-group/no-sudo checks pass; the next error is evidence-path
+traversal. Matching output/upload paths are corrected; closed SSH/installer
+failure diagnostics retain every security predicate. New native qualification
+and the real coding workflow remain pending. [Actual results](harness/evidence/192-current-functional-results.json),
+[repairs and remaining implementation](harness/evidence/192-workflow-failures-and-repairs.md).
+
+## Historical 191 qualification snapshot
 
 Source17cf848 passes actual Codex image bootstrap inside the admitted Linux
 sandbox (2.87s, credential-free) and all six native core suites, including private
@@ -9,7 +21,7 @@ Windows setup and Homebrew still fail later; source corrections await native CI.
 No authenticated model/application run has occurred because the designated test
 secret remains unavailable. [Current actual results](harness/evidence/191-current-functional-results.json).
 
-## Current 191: real SSH deployment and native setup
+## Historical 191: real SSH deployment and native setup
 
 The existing owner workflow now has an actual restricted OpenSSH service route
 and a source-free same-connection probe before credential staging. Unknown

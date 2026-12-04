@@ -87,6 +87,20 @@ class OnlineAcceptanceAssetTests(unittest.TestCase):
             acceptance.replay_calculator_patch(refused,self.root/'refused',originals,run)
         self.assertFalse((self.root/'refused').exists())
 
+    def test_windows_installer_diagnostic_is_closed_and_never_echoes_error_text(self):
+        facts={'kind':'anv-windows-installer-refusal-1','stage':'verify-source','category':'missing-command','hresult':-2146233087}
+        receipt=b'ANV_WINDOWS_INSTALL_FAILURE '+json.dumps(facts,separators=(',',':')).encode()+b'\r\n'
+        self.assertEqual(acceptance.windows_installer_diagnostic(receipt),facts)
+        for data in [receipt*2,receipt.replace(b'"verify-source"',b'"C:\\owner\\private"'),receipt.replace(b'-2146233087',b'true'),receipt.replace(b'-2146233087',b'4294967296'),receipt.replace(b'"kind":',b'"unknown":'),b'ANV_WINDOWS_INSTALL_FAILURE invalid']:
+            with self.subTest(digest=hashlib.sha256(data).hexdigest()):
+                self.assertEqual(acceptance.windows_installer_diagnostic(data),{'kind':'anv-windows-installer-diagnostic-1','observed_markers':['invalid-closed-receipt']})
+        secret=b'sk-synthetic-private-diagnostic-must-not-print'
+        for message,label in [(b'running scripts is disabled','execution-policy-refusal'),(b'CommandNotFoundException','command-discovery-refusal'),(b'ParserError','script-parse-refusal'),(b'Access is denied','access-refusal'),(b'unknown failure','unclassified-stderr')]:
+            diagnostic=acceptance.windows_installer_diagnostic(secret+b' C:\\private\\input '+message)
+            self.assertEqual(diagnostic,{'kind':'anv-windows-installer-diagnostic-1','observed_markers':[label]})
+            encoded=json.dumps(diagnostic).encode()
+            self.assertNotIn(secret,encoded);self.assertNotIn(b'private',encoded)
+
     def test_exact_fixture_blobs_ignore_crlf_working_copy_without_executing_it(self):
         repo=self.root/'repo';repo.mkdir()
         fixture=repo/'examples/online-agent/project';fixture.mkdir(parents=True)

@@ -1,0 +1,11 @@
+# Phase192 Windows installer diagnostics: bounded security review
+
+No confirmed unresolved blocker in the final three-file diagnostic delta. Author confirmed the frozen hashes matched the reviewed copies; no Windows or PowerShell execution is claimed by this review.
+
+`packaging/Install-Anv.ps1` retains its installation, validation, private staging, checksum, exclusive publication and existing cleanup operations. The new outer try/catch assigns fixed stages and on failure exits1 with only a closed exception category and signed int32 HResult. Exception message, stack, path, argv and ErrorRecord are not emitted by this new receipt. Startup/parse/parameter-binding failures can precede the script catch; the host classifier handles those separately without claiming the catch covered them.
+
+`online_agent_acceptance.py` records diagnostics only after a failing installer invocation. A script receipt must have the exact canonical fields, closed stage/category and an exact integer int32 HResult; malformed/duplicate/extra/unsafe receipts become a fixed invalid-receipt marker. The fallback publishes only fixed observed stderr marker classes, never raw text. These are observations, not a proven cause, and cannot convert a failed installer to success. Existing deadlines, EOF requirements, expected status and workflow checks remain unchanged.
+
+The newly added copied-source malformed-receipt/privacy test passed: `python3 -m unittest test_online_agent_acceptance.OnlineAcceptanceAssetTests.test_windows_installer_diagnostic_is_closed_and_never_echoes_error_text` (1 test, PASS0.001s). Covers duplicate receipts, unsafe stage, bool/out-of-range HResult, wrong fields, malformed data and private-text sentinels in fallback stderr. Snapshot: `/workspace/scratch/anv-security-windows-diagnostics-rawzy2gv`.
+
+No installation, root operation, provider, real credentials, Windows API, PowerShell runtime or historical artifact replay occurred. The historical Windows installer cause remains unknown; actual Windows stage/category receipts and successful installer execution must come from the next native run. This diagnostic change is not a repair claim or product qualification. Shared production files were not edited and full-product gates remain unchanged.
