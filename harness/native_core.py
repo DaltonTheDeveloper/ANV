@@ -81,6 +81,24 @@ def main():
                  'TestOwnerOnlineWorkPlanCheckAndDispatcherRefuseWithoutResult']:
         assert '--- PASS: '+test+' (' in native_tests, 'owner work-plan control did not execute: '+test
     print('Native public owner work-plan canonical/dispatch/current-authority controls executed=true')
+    terminal_tests = ['TestOnlineAgentPTYProfileDomainIsExplicitAndFiniteBytesRemainUnchanged',
+                      'TestOnlineAgentPTYFinishAndFinalAuthorityWithholdPatch',
+                      'TestOnlineAgentPTYRejectsFiniteProfileAndNonterminalBeforeAuth',
+                      'TestOnlineAgentPTYSavedFinitePlansAndSelectorsRemainClosed',
+                      'TestScreenFilterRefusesQueryClipboardAndEnvelopesAtEverySplit',
+                      'TestSessionRefusalAndResetFailureStillRestoreAndClose']
+    terminal_tests += {
+        'linux': ['TestLinuxOwnedTerminalRoundTripResizeCancelAndRestore',
+                  'TestLinuxOwnerTerminalRefusesRedirectedAndInvalidGeometry'],
+        'darwin': ['TestDarwinOwnedTerminalRoundTripResizeCancelAndRestore',
+                   'TestDarwinOwnerTerminalRefusesRedirectedAndInvalidGeometry'],
+        'windows': ['TestOwnerTerminalWindowsOwnedConPTY',
+                    'TestOwnerTerminalWindowsKeyRecordsAndViewport',
+                    'TestOwnerTerminalWindowsRefusesPipeAndFileWithoutGlobalStdioSubstitution'],
+    }[system]
+    for test in terminal_tests:
+        assert '--- PASS: '+test+' (' in native_tests, 'native owner terminal control did not execute: '+test
+    print('Native owner terminal/profile/display component controls executed=true; guarded/real-agent acceptance separate')
     for test in ['TestRemoteCanonicalFramesAndCaptureBounds', 'TestRemotePinnedSSHAndOrderedFiniteResult',
                  'TestRemoteSSHRefusalsWithholdPayloadAndResult', 'TestRemoteTransportKeyDomainAndSourceFreeCheck',
                  'TestRemoteOwnerClosedGrammarAndSavedPlan', 'TestRemoteOwnerKeygenIgnoresStdinAndRetainsOnOutputFailure',

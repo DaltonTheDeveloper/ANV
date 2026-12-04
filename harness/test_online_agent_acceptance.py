@@ -48,7 +48,7 @@ class OnlineAcceptanceAssetTests(unittest.TestCase):
         inputs = self.root/'inputs'
         inputs.mkdir()
         (inputs/'codex.lock.json').write_text(json.dumps(lock))
-        for name in ['anv-codex-agent','anv-online-verify']:
+        for name in ['anv-codex-agent','anv-codex-agent-pty','anv-codex-tui-bootstrap','anv-online-verify']:
             (inputs/name).write_bytes(b'inert test source\n')
         return archive,inputs
 
@@ -89,6 +89,12 @@ class OnlineAcceptanceAssetTests(unittest.TestCase):
             report = context.prepare('amd64',self.root/'context',archive)
             self.assertFalse(report['native_execution_verified'])
             self.assertFalse(report['contains_auth_or_project_source'])
+            self.assertIn('anv-codex-agent-pty',report['files'])
+            self.assertIn('anv-codex-tui-bootstrap',report['files'])
+            self.assertIn('COPY anv-codex-agent-pty /usr/local/libexec/anv-codex-agent-pty',
+                          (self.root/'context/Dockerfile').read_text())
+            self.assertIn('COPY anv-codex-tui-bootstrap /usr/local/libexec/anv-codex-tui-bootstrap',
+                          (self.root/'context/Dockerfile').read_text())
             with self.assertRaises(ValueError):
                 context.prepare('amd64',self.root/'context',archive)
         self.assertEqual((self.root/'context/vendor/test-linux-target/bin/codex').read_bytes(),b'public inert fixture\n')

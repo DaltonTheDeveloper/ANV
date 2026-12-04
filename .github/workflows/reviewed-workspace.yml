@@ -96,9 +96,10 @@ jobs:
           python3 examples/online-agent/build_context.py amd64 "$RUNNER_TEMP/anv-real-codex-build/context" --fetch
           docker build --network=none --iidfile "$RUNNER_TEMP/anv-real-codex-build/image.id" "$RUNNER_TEMP/anv-real-codex-build/context"
       - name: Source-free actual Codex image capability before provider authentication
+        id: finite_image_capability
         run: |
           python3 harness/prepare_online_test_inputs.py "$RUNNER_TEMP/anv-real-codex-build" --public-preflight
-          go test -c -o "$RUNNER_TEMP/anv-real-codex-build/guard.test" ./internal/guard
+          CGO_ENABLED=0 go test -c -trimpath -buildvcs=false -o "$RUNNER_TEMP/anv-real-codex-build/guard.test" ./internal/guard
           mkdir -m 700 "$RUNNER_TEMP/anv-real-codex-preflight-public"
           sudo -n /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin \
             ANV_REQUIRE_ONLINE_NATIVE=1 \
@@ -123,6 +124,7 @@ jobs:
           path: ${{ runner.temp }}/anv-real-codex-preflight-public/codex-image-preflight.log
           if-no-files-found: warn
       - name: Actual OpenSSH owner capability before provider authentication
+        id: ssh_owner_capability
         run: |
           python3 harness/run_online_owner_acceptance.py "$RUNNER_TEMP/anv-real-codex-build" \
             "$RUNNER_TEMP/anv-openssh-capability-public" --capability-only
@@ -148,6 +150,78 @@ jobs:
           path: |
             ${{ runner.temp }}/anv-real-codex-public/*.json
             ${{ runner.temp }}/anv-real-codex-public/*.txt
+          if-no-files-found: warn
+      - name: Actual guarded interactive Codex tool capability
+        if: always() && !cancelled() && steps.finite_image_capability.outcome == 'success' && steps.ssh_owner_capability.outcome == 'success'
+        run: |
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/anv-native-pty-private" "$RUNNER_TEMP/anv-native-pty-public"
+          if sudo -n /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin \
+            HOME="$RUNNER_TEMP/anv-native-pty-private" LC_ALL=C \
+            ANV_REQUIRE_ONLINE_NATIVE=1 \
+            ANV_TEST_ONLINE_IMAGE="$(cat "$RUNNER_TEMP/anv-real-codex-build/image.id")" \
+            ANV_TEST_ONLINE_POLICY="$RUNNER_TEMP/anv-real-codex-build/preflight-policy.json" \
+            ANV_TEST_ONLINE_EVIDENCE_DIR="$RUNNER_TEMP/anv-native-pty-private" \
+            ANV_TEST_ONLINE_PTY_PUBLIC_DIR="$RUNNER_TEMP/anv-native-pty-public" \
+            "$RUNNER_TEMP/anv-real-codex-build/guard.test" -test.v -test.count=1 \
+            -test.run '^TestOnlineCodexPTYNative$' -test.timeout=6m \
+            > "$RUNNER_TEMP/anv-native-pty-private/test.log" 2>&1
+          then
+            anv_pty_code=0
+          else
+            anv_pty_code=$?
+          fi
+          python3 - "$RUNNER_TEMP/anv-native-pty-private/test.log" "$RUNNER_TEMP/anv-native-pty-public/producer.json" "$anv_pty_code" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          sys.path.insert(0,'harness')
+          from run_online_owner_acceptance import bounded_file
+          raw=bounded_file(Path(sys.argv[1]),1<<20)
+          code=int(sys.argv[3])
+          passed=(code==0 and b'--- PASS: TestOnlineCodexPTYNative (' in raw and b'ANV_ONLINE_CODEX_PTY_TOOL_PASS' in raw and b'--- SKIP:' not in raw and b'--- FAIL:' not in raw)
+          Path(sys.argv[2]).write_text(json.dumps({'kind':'anv-interactive-component-producer-1','case':'native-online-pty-tool','exit_code':code,'required_markers_pass':passed,'private_log_bytes':len(raw),'private_log_sha256':hashlib.sha256(raw).hexdigest(),'provider_auth_supplied':False,'real_model_qualified':False,'full_product_completion':False},indent=2)+'\n')
+          if not passed:raise SystemExit('Actual native PTY tool control refused; private fixture retained')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-online-pty-tool-linux-amd64
+          path: ${{ runner.temp }}/anv-native-pty-public/*.json
+          if-no-files-found: warn
+      - name: Actual network-none empty-auth Codex UI startup
+        if: always() && !cancelled() && steps.finite_image_capability.outcome == 'success' && steps.ssh_owner_capability.outcome == 'success'
+        run: |
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/anv-codex-ui-private" "$RUNNER_TEMP/anv-codex-ui-public"
+          if sudo -n /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin \
+            HOME="$RUNNER_TEMP/anv-codex-ui-private" LC_ALL=C \
+            ANV_REQUIRE_CODEX_TUI_NATIVE=1 \
+            ANV_TEST_ONLINE_IMAGE="$(cat "$RUNNER_TEMP/anv-real-codex-build/image.id")" \
+            ANV_TEST_CODEX_TUI_PUBLIC_DIR="$RUNNER_TEMP/anv-codex-ui-public" \
+            "$RUNNER_TEMP/anv-real-codex-build/guard.test" -test.v -test.count=1 \
+            -test.run '^TestCodexTUIOfflineNative$' -test.timeout=6m \
+            > "$RUNNER_TEMP/anv-codex-ui-private/test.log" 2>&1
+          then
+            anv_ui_code=0
+          else
+            anv_ui_code=$?
+          fi
+          python3 - "$RUNNER_TEMP/anv-codex-ui-private/test.log" "$RUNNER_TEMP/anv-codex-ui-public/producer.json" "$anv_ui_code" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          sys.path.insert(0,'harness')
+          from run_online_owner_acceptance import bounded_file
+          raw=bounded_file(Path(sys.argv[1]),1<<20)
+          code=int(sys.argv[3])
+          passed=(code==0 and b'--- PASS: TestCodexTUIOfflineNative (' in raw and b'ANV_OFFLINE_CODEX_UI_BOOTSTRAP_PASS' in raw and b'--- SKIP:' not in raw and b'--- FAIL:' not in raw)
+          Path(sys.argv[2]).write_text(json.dumps({'kind':'anv-interactive-component-producer-1','case':'network-none-empty-auth-codex-ui','exit_code':code,'required_markers_pass':passed,'private_log_bytes':len(raw),'private_log_sha256':hashlib.sha256(raw).hexdigest(),'provider_auth_supplied':False,'real_model_qualified':False,'full_product_completion':False},indent=2)+'\n')
+          if not passed:raise SystemExit('Actual empty-auth Codex UI compatibility refused; private fixture retained')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-codex-ui-startup-linux-amd64
+          path: ${{ runner.temp }}/anv-codex-ui-public/*.json
           if-no-files-found: warn
   reviewed:
     if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only)

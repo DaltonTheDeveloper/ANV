@@ -20,6 +20,7 @@ type onlineSession struct {
 	failureDetail                                           string
 	firewallFacts                                           *OnlineFirewallFacts
 	policy                                                  OnlinePolicy
+	interactive                                             bool
 	auth                                                    LimitedProviderAuth
 	client                                                  runtimeClient
 	native                                                  *nativeChangesSession
@@ -122,6 +123,10 @@ func (s *onlineSession) openJournal(ctx context.Context, directory string) error
 	}
 	// Different filename and closed kind: legacy offline recovery cannot load
 	// this as a V1 intent or authorize online network/auth cleanup.
+	kind := "anv-direct-online-workspace-1"
+	if s.interactive {
+		kind = "anv-direct-online-pty-workspace-1"
+	}
 	intent := struct {
 		Version     int    `json:"version"`
 		Kind        string `json:"kind"`
@@ -136,7 +141,7 @@ func (s *onlineSession) openJournal(ctx context.Context, directory string) error
 		Bridge      string `json:"bridge"`
 		Firewall    string `json:"firewall"`
 		Policy      string `json:"policy_sha256"`
-	}{1, "anv-direct-online-workspace-1", "docker", "unix:///var/run/docker.sock", j.intent.Engine, s.image, s.transaction, j.rootID, leaseID, s.network, s.bridge, s.table, onlinePolicyHash(s.policy)}
+	}{1, kind, "docker", "unix:///var/run/docker.sock", j.intent.Engine, s.image, s.transaction, j.rootID, leaseID, s.network, s.bridge, s.table, onlinePolicyHash(s.policy)}
 	raw, e := json.Marshal(intent)
 	if e != nil || j.write(".online.intent.json", raw) != nil {
 		return errOnlinePolicy

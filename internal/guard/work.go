@@ -177,7 +177,7 @@ func workWithRuntimeOptions(ctx context.Context, stateDir, id string, files map[
 				result = WorkResult{}
 			}
 		}()
-		if pty || native == nil || stateDir == "" || online.begin(ctx, client, native, stateDir, transaction, id) != nil {
+		if pty != online.interactive || native == nil || stateDir == "" || online.begin(ctx, client, native, stateDir, transaction, id) != nil {
 			return result, workRefused("online workspace policy setup; state retained")
 		}
 		online.phase = "container-capture"

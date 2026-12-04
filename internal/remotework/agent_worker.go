@@ -59,6 +59,13 @@ func serveProtocolUsing(ctx context.Context, name string, in io.Reader, out io.W
 		binary.BigEndian.PutUint32(prefix[:], uint32(len(raw)))
 		return serveUsing(ctx, name, io.MultiReader(bytes.NewReader(prefix[:]), bytes.NewReader(raw), in), out, finite, identity)
 	}
+	if tag.Kind == agentPTYProtocol {
+		var hello agentPTYHello
+		if canonical(raw, &hello) != nil {
+			return Err
+		}
+		return serveAgentPTY(ctx, name, hello, in, out, identity)
+	}
 	var hello agentHeader
 	if tag.Kind != agentProtocol || canonical(raw, &hello) != nil {
 		return Err

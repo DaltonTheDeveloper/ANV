@@ -142,6 +142,50 @@ the start. ANV's verified outer container remains the security boundary: no
 privileged/host fallback, capabilities, writable root, host mounts or sockets are
 added. A wrapper run directly outside ANV does not attest an admitted sandbox.
 
+## Interactive terminal path under verification
+
+The explicit interactive profile and pinned remote command are implemented.
+Actual Codex TUI startup, native guarded interaction and authenticated app
+acceptance are still required. Those compatibility checks are remaining work
+separate from the unavailable Actions account. Use the finite workflow above
+for its existing independently scoped behavior; a successful terminal component
+test does not qualify a real coding session.
+
+Use the same reviewed snapshot, change plan, limited credential and pinned worker:
+
+```sh
+anv agent-profile-pty /owner/private/agent-pty.json codex /owner/private/provider.key AUTH_SHA256 /owner/private/online-policy.json POLICY_SHA256 IMAGE_SHA256 'Fix the selected application and test it' --separate-limited-account
+anv --remote-worker /owner/private/remote.json REMOTE_PROFILE_SHA256 agent-work-pty /owner/private/agent-pty.json AGENT_PTY_PROFILE_SHA256 project-work-changes-pty /owner/private/project/owner.pub /owner/private/snapshot SNAPSHOT_SHA256 IMAGE_SHA256 /owner/private/changes.json CHANGE_PLAN_SHA256 /owner/new-terminal.patch
+```
+
+This requires an actual attached native console on Windows or a foreground
+controlling terminal with a UTF-8-compatible emulator on Linux/macOS. Redirected
+input/output and unsupported consoles refuse. Your keystrokes go to the agent;
+authentication uses its separate private credential-file stdin before the
+interactive process starts. Project credentials and owner stores are excluded.
+
+The display accepts a bounded ANSI subset and refuses terminal queries,
+clipboard controls and unknown modes. POSIX display starts in UTF-8 mode and
+finishes in a documented neutral cursor/paste/synchronized-output baseline.
+Native kernel terminal modes and owned handles are checked and restored;
+unknown prior emulator state or encoding is not snapshotted or reconstructed.
+Arbitrary legacy emulators are not qualified.
+
+The same pinned connection checks worker identity and source-free finite
+image/policy capability before reading authentication. That readiness result
+alone does not certify the interactive UI. Candidate files require verified
+worker completion, joined I/O, native terminal restoration and current signed
+input/authentication/profile checks before manual patch export. Docker's
+attached-client completion does not attest a guest exit status or passing tests;
+review the patch and use the separate fresh offline test workflow.
+
+Finite profiles and saved finite work plans cannot authorize this terminal.
+Local direct online PTY, saved interactive plans, automatic online recovery,
+other agent terminals and the complete backend/architecture/profile matrix remain
+unsupported or unqualified implementation scope. Cancellation, detach or unknown
+teardown withholds a patch and retains private evidence; it grants no automatic
+cleanup or recovery authority.
+
 ## Acceptance and remaining prerequisites
 
 `harness/online_agent_acceptance.py` installs ANV as an ordinary owner, imports a
@@ -156,7 +200,12 @@ isolation checks, a source-free capability run in the actual Codex image, and
 explicit limited-account inputs. The capability uses fixed public data and its
 public synthetic bootstrap token; it makes no provider/model request. The designated test secret
 is `ANV_TEST_OPENAI_API_KEY`; an empty/missing secret reports BLOCKED without a
-provider call. The current CI route deploys an actual loopback OpenSSH daemon
+provider call. The last real-mode run47301297743 stopped with
+`BLOCKED_LIMITED_TEST_ACCOUNT_MISSING` after image/SSH checks passed. This means
+the job received an empty secret binding; a repository/organization secret must
+be available to this repository, and an environment-scoped secret additionally
+needs the correct job environment. No environment label has been supplied for
+that binding. Never put the key in chat, repository files or command arguments. The current CI route deploys an actual loopback OpenSSH daemon
 with a fresh locked service account and one exact forced root-worker command.
 It validates a source-free owner connection and joined service/account/config
 retirement before staging the key. No forwarding, PTY, user environment, global

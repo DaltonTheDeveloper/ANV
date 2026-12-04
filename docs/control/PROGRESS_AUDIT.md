@@ -4,7 +4,19 @@ Same `feat/anv-v0.1-verification`, draft [PR #2](https://github.com/DaltonTheDev
 Full MIT cross-platform v0.1 release BLOCKED; goal active. The full80-gate
 [contract](../../harness/COMPLETION_CONTRACT.json) has not been reduced.
 
-## Current 195: exact Homebrew source/cache compatibility fixes
+## Current 196: interactive coding path under native/UI verification
+
+Explicit interactive profile, pinned remote PTY protocol, owned Linux worker
+terminal and Linux/macOS/Windows owner adapters are implemented and source-reviewed.
+Full local Go race/vet and39 Python/contract checks pass. Actual guarded native
+TTY, Codex UI compatibility and authenticated coding acceptance remain required.
+The new controls run after the finite workflow and keep raw output private.
+[Implementation, reviews and remaining scope](../../harness/evidence/196-interactive-coding-implementation.md).
+The account binding remains empty; Mac formula test now passes but normal
+uninstall needs its official core-source cache prerequisite. All80 requirements
+remain unchanged/pending; no release/merge/publication.
+
+## Historical 195: exact Homebrew source/cache compatibility fixes
 
 At source935940b, all six native core and owner install/import/staging preparations
 pass; Linux and Windows complete jobs pass on both architectures. Mac package

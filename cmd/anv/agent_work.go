@@ -50,9 +50,14 @@ func onlineImage(value string) bool {
 }
 
 func (p onlineAgentProfile) valid() bool {
-	return p.Kind == onlineAgentProfileKind && p.Agent == "codex" && p.AuthPurpose == separateAgentAuthPurpose &&
+	return p.validFor(onlineAgentProfileKind)
+}
+
+func (p onlineAgentProfile) validFor(kind string) bool {
+	task := strings.TrimSpace(p.Task)
+	return (kind == onlineAgentProfileKind || kind == onlineAgentPTYProfileKind) && p.Kind == kind && p.Agent == "codex" && p.AuthPurpose == separateAgentAuthPurpose &&
 		onlineAgentPath(p.AuthFile) && onlineAgentPath(p.PolicyFile) && canonicalWorkDigest(p.AuthSHA256) && canonicalWorkDigest(p.PolicySHA256) &&
-		onlineImage(p.Image) && len(p.Task) > 0 && len(p.Task) <= 12000 && utf8.ValidString(p.Task) && strings.TrimSpace(p.Task) != "" && p.Task != "ANV_ONLINE_CAPABILITY" && !strings.ContainsRune(p.Task, 0)
+		onlineImage(p.Image) && len(p.Task) > 0 && len(p.Task) <= 12000 && utf8.ValidString(p.Task) && task != "" && task != "ANV_ONLINE_CAPABILITY" && task != "ANV_ONLINE_TTY_CAPABILITY" && !strings.ContainsRune(p.Task, 0)
 }
 
 // Files are bounded native-owner-private inputs. The same-name identity check
@@ -118,6 +123,10 @@ func (f onlineAgentFile) current(limit int) bool {
 }
 
 func decodeOnlineAgentProfile(raw []byte, expected string) (onlineAgentProfile, error) {
+	return decodeOnlineAgentProfileForKind(raw, expected, onlineAgentProfileKind)
+}
+
+func decodeOnlineAgentProfileForKind(raw []byte, expected, kind string) (onlineAgentProfile, error) {
 	var p onlineAgentProfile
 	h := sha256.Sum256(raw)
 	if len(raw) == 0 || len(raw) > 65536 || !canonicalWorkDigest(expected) || hex.EncodeToString(h[:]) != expected {
@@ -125,7 +134,7 @@ func decodeOnlineAgentProfile(raw []byte, expected string) (onlineAgentProfile, 
 	}
 	d := json.NewDecoder(bytes.NewReader(raw))
 	d.DisallowUnknownFields()
-	if d.Decode(&p) != nil || !p.valid() {
+	if d.Decode(&p) != nil || !p.validFor(kind) {
 		return onlineAgentProfile{}, stage.Err
 	}
 	canonical, e := json.Marshal(p)
@@ -231,11 +240,15 @@ func writeOnlineAgentProfile(name string, raw []byte) error {
 }
 
 func runOnlineAgentProfile(ctx context.Context, args []string, out io.Writer) error {
-	if ctx.Err() != nil || len(args) != 10 || args[0] != "agent-profile" || args[9] != "--separate-limited-account" {
+	return runOnlineAgentProfileForKind(ctx, args, out, "agent-profile", onlineAgentProfileKind)
+}
+
+func runOnlineAgentProfileForKind(ctx context.Context, args []string, out io.Writer, command, kind string) error {
+	if ctx.Err() != nil || len(args) != 10 || args[0] != command || args[9] != "--separate-limited-account" {
 		return stage.Err
 	}
-	p := onlineAgentProfile{onlineAgentProfileKind, args[2], separateAgentAuthPurpose, args[3], args[4], args[5], args[6], args[7], args[8]}
-	if !p.valid() || !onlineAgentPath(args[1]) || args[1] == p.AuthFile || args[1] == p.PolicyFile {
+	p := onlineAgentProfile{kind, args[2], separateAgentAuthPurpose, args[3], args[4], args[5], args[6], args[7], args[8]}
+	if !p.validFor(kind) || !onlineAgentPath(args[1]) || args[1] == p.AuthFile || args[1] == p.PolicyFile {
 		return stage.Err
 	}
 	_, policy, auth, e := readOnlineAgentInputs(p)

@@ -1,6 +1,6 @@
 # ANV progress — start here
 
-Latest implementation:195. Branch `feat/anv-v0.1-verification`, existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
+Latest implementation:196. Branch `feat/anv-v0.1-verification`, existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Goal active; full cross-platform v0.1 release BLOCKED.** No merge or publication is authorized.
 
 For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_AUDIT.md),
@@ -14,7 +14,19 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
 | Release | MIT source, native candidate builds and component evidence | Actual Homebrew/WinGet and final six-target packages/reproducibility, attack matrix and final independent review |
 
-## Current 195: exact Homebrew source/cache compatibility fixes
+## Current 196: interactive coding path under native/UI verification
+
+Explicit interactive profile, pinned remote PTY protocol, owned Linux worker
+terminal and Linux/macOS/Windows owner adapters are implemented and source-reviewed.
+Full local Go race/vet and39 Python/contract checks pass. Actual guarded native
+TTY, Codex UI compatibility and authenticated coding acceptance remain required.
+The new controls run after the finite workflow and keep raw output private.
+[Implementation, reviews and remaining scope](harness/evidence/196-interactive-coding-implementation.md).
+The account binding remains empty; Mac formula test now passes but normal
+uninstall needs its official core-source cache prerequisite. All80 requirements
+remain unchanged/pending; no release/merge/publication.
+
+## Historical 195: exact Homebrew source/cache compatibility fixes
 
 At source935940b, all six native core and owner install/import/staging preparations
 pass; Linux and Windows complete jobs pass on both architectures. Mac package

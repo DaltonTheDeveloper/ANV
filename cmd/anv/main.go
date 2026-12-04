@@ -29,17 +29,30 @@ import (
 var version = "0.1.0-rc.1"
 
 func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error {
+	if len(args) > 0 && args[0] == "remote-agent-pty-worker" {
+		return runAgentPTYWorker(ctx, args)
+	}
 	if len(args) > 0 && args[0] == "agent-auth-import" {
 		return runAgentAuthImport(ctx, args, in, out)
 	}
 	if len(args) > 0 && args[0] == "--remote-worker" {
-		if len(args) != 14 || args[3] != "agent-work" {
+		if len(args) != 14 {
 			return stage.Err
 		}
-		return runRemoteOnlineAgentWork(ctx, args[3:], out, args[1], args[2])
+		switch args[3] {
+		case "agent-work":
+			return runRemoteOnlineAgentWork(ctx, args[3:], out, args[1], args[2])
+		case "agent-work-pty":
+			return runRemoteOnlineAgentPTYWork(ctx, args[3:], in, out, args[1], args[2])
+		default:
+			return stage.Err
+		}
 	}
 	if len(args) > 0 && args[0] == "agent-profile" {
 		return runOnlineAgentProfile(ctx, args, out)
+	}
+	if len(args) > 0 && args[0] == "agent-profile-pty" {
+		return runOnlineAgentPTYProfile(ctx, args, out)
 	}
 	if len(args) > 0 && (args[0] == "remote-keygen" || args[0] == "remote-describe" || args[0] == "remote-profile" || args[0] == "remote-check" || args[0] == "remote-work" || args[0] == "remote-worker") {
 		return runRemoteWork(ctx, args, in, out)
@@ -159,6 +172,8 @@ Commands:
   remote-work PRIVATE_PROFILE PROFILE_DIGEST project-work-changes [exact existing arguments...]
                                              (experimental finite signed public projection; no owner stdin)
   agent-profile NEW_PRIVATE_PROFILE codex AUTH_FILE AUTH_DIGEST POLICY_FILE POLICY_DIGEST IMAGE_SHA256 TASK --separate-limited-account
+  agent-profile-pty NEW_PRIVATE_PROFILE codex AUTH_FILE AUTH_DIGEST POLICY_FILE POLICY_DIGEST IMAGE_SHA256 TASK --separate-limited-account
+                                             (explicit interactive profile; finite profiles and saved online plans do not authorize a terminal)
   agent-auth-import NEW_PRIVATE_AUTH_FILE --stdin --separate-limited-account
                                              (dedicated single-consumer pipe only; 30s EOF deadline; one optional LF/CRLF; prints only SHA256)
                                              (owner asserts a separate limited Codex account; no account-provenance check; no overwrite)
@@ -167,6 +182,9 @@ Commands:
                                              (explicit direct-online Codex; separate limited provider auth; no project credentials)
   --remote-worker REMOTE_PROFILE REMOTE_DIGEST agent-work [exact existing agent-work arguments...]
                                              (pinned shared Linux worker; provider auth only after explicit online capability)
+  --remote-worker REMOTE_PROFILE REMOTE_DIGEST agent-work-pty PROFILE PROFILE_DIGEST project-work-changes-pty OWNER_PUBLIC SNAPSHOT SNAPSHOT_DIGEST IMAGE_SHA256 CHANGE_PLAN PLAN_DIGEST NEW_PATCH
+                                             (foreground native owner terminal; pinned shared Linux worker; separate interactive profile/wrapper)
+                                             (filtered live display; checked restoration before patch; Docker guest exit status unverified)
   backend-recover PRIVATE_RUNTIME_STATE TRANSACTION (offline workspace cleanup)
   podman-service-init NEW_PRIVATE_PROFILE     (explicit rootful Linux operator)
   podman-service PRIVATE_PROFILE              (foreground controlled service only)

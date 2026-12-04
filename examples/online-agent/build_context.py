@@ -108,7 +108,7 @@ def prepare(architecture, output, archive=None, fetch=False):
                 manifest[str(target.relative_to(output))] = {'bytes': total, 'sha256': digest.hexdigest()}
             if seen != set(selected):
                 raise ValueError('Required native Codex members absent')
-        for name in ['anv-codex-agent', 'anv-online-verify']:
+        for name in ['anv-codex-agent', 'anv-codex-agent-pty', 'anv-codex-tui-bootstrap', 'anv-online-verify']:
             target = output/name
             shutil.copyfile(HERE/name, target)
             target.chmod(0o555)
@@ -123,6 +123,8 @@ COPY vendor /opt/codex/vendor
 COPY package.json /opt/codex/package.json
 COPY README.upstream.md /opt/codex/README.upstream.md
 COPY anv-codex-agent /usr/local/libexec/anv-codex-agent
+COPY anv-codex-agent-pty /usr/local/libexec/anv-codex-agent-pty
+COPY anv-codex-tui-bootstrap /usr/local/libexec/anv-codex-tui-bootstrap
 COPY anv-online-verify /usr/local/libexec/anv-online-verify
 RUN ["/bin/ln", "-s", "{codex}", "/usr/local/bin/codex"]
 RUN ["/bin/ln", "-s", "{rg}", "/usr/local/bin/rg"]
