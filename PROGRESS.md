@@ -1,6 +1,6 @@
 # ANV progress — start here
 
-Latest implementation:197. Branch `feat/anv-v0.1-verification`, existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
+Latest implementation:198. Branch `feat/anv-v0.1-verification`, existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Goal active; full cross-platform v0.1 release BLOCKED.** No merge or publication is authorized.
 
 For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_AUDIT.md),
@@ -14,7 +14,19 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
 | Release | MIT source, native candidate builds and component evidence | Actual Homebrew/WinGet and final six-target packages/reproducibility, attack matrix and final independent review |
 
-## Current 197: first native terminal failures isolated
+## Current 198: actual guarded Linux terminal tool passes
+
+Source6e04 passes policy/image, pinned same-connection SSH preflight and actual
+isolated terminal input/resize/tool execution with checked restoration/cleanup.
+The actual empty-auth Codex UI starts/exits safely but its display compatibility
+fails; local query handling is in progress. Windows admission/cancel/restore now
+pass, while Unicode/key input still fails. Darwin bounded fixture diagnosis and
+Homebrew official-core offline cache preparation continue separately.
+Closed finite SSH failure diagnostics preserve the earlier unexplained refusal.
+[Current results, reviews and remaining work](harness/evidence/198-linux-interactive-groundtruth.md).
+No authenticated model run/full product gate is complete; all80 requirements unchanged.
+
+## Historical 197: first native terminal failures isolated
 
 Source854 passes Linux native terminal/core/owner workflows. Windows ConPTY child
 startup inherits redirected handles; its minimal startup correction is reviewed

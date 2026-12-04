@@ -8,6 +8,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"net"
+	"sync/atomic"
 	"time"
 
 	"github.com/DaltonTheDeveloper/ANV/internal/guard"
@@ -69,20 +70,27 @@ func RunAgent(parent context.Context, name, expected, image string, files map[st
 		return Completed{}, Err
 	}
 	nonce := hex.EncodeToString(entropy[:])
+	stage := "public-request"
+	var extendedStderr atomic.Bool
 	defer func() {
 		if err != nil {
 			completed = Completed{}
-			err = &Refusal{nonce}
+			if extendedStderr.Load() {
+				stage = "ssh-extended-stderr"
+			}
+			err = &agentFailure{&Refusal{nonce}, closedAgentFailureStage(stage)}
 		}
 	}()
 	req := ownedAgentRequest(nonce, files, candidates, argv, policySHA)
 	if !validAgentRequest(req) {
 		return Completed{}, Err
 	}
+	stage = "profile"
 	b, e := loadProfile(name, expected)
 	if e != nil || b.profile.Backend != "docker" {
 		return Completed{}, Err
 	}
+	stage = "transport-key"
 	signer, e := b.signer()
 	if e != nil || !agentTransportMaterialAbsent(b, req) {
 		return Completed{}, Err
@@ -96,6 +104,7 @@ func RunAgent(parent context.Context, name, expected, image string, files map[st
 		}
 	}()
 	deadline, _ := ctx.Deadline()
+	stage = "tcp-dial"
 	conn, e := (&net.Dialer{Timeout: handshakeLimit}).DialContext(ctx, "tcp", b.profile.Address)
 	if e != nil {
 		return Completed{}, Err
@@ -112,6 +121,7 @@ func RunAgent(parent context.Context, name, expected, image string, files map[st
 	if deadline.Before(handshakeEnd) {
 		handshakeEnd = deadline
 	}
+	stage = "handshake-deadline"
 	if conn.SetDeadline(handshakeEnd) != nil {
 		return Completed{}, Err
 	}
@@ -122,29 +132,35 @@ func RunAgent(parent context.Context, name, expected, image string, files map[st
 		}
 		return nil
 	}}
+	stage = "ssh-handshake"
 	connection, channels, requests, e := ssh.NewClientConn(conn, b.profile.Address, sshConfig)
 	if e != nil {
 		return Completed{}, Err
 	}
 	client := ssh.NewClient(connection, channels, requests)
 	defer client.Close()
+	stage = "session-deadline"
 	if conn.SetDeadline(deadline) != nil {
 		return Completed{}, Err
 	}
+	stage = "ssh-session"
 	session, e := client.NewSession()
 	if e != nil {
 		return Completed{}, Err
 	}
 	defer session.Close()
+	stage = "stdin-pipe"
 	in, e := session.StdinPipe()
 	if e != nil {
 		return Completed{}, Err
 	}
+	stage = "stdout-pipe"
 	out, e := session.StdoutPipe()
 	if e != nil {
 		return Completed{}, Err
 	}
-	session.Stderr = rejectSSHStderr{conn}
+	session.Stderr = agentRejectSSHStderr{conn, &extendedStderr}
+	stage = "worker-start"
 	if session.Start(WorkerCommand) != nil {
 		return Completed{}, Err
 	}
@@ -157,33 +173,100 @@ func RunAgent(parent context.Context, name, expected, image string, files map[st
 		}
 	}()
 	hello := agentHeader{agentProtocol, nonce, "docker", image, policySHA, agentDigest(req), workerBinding{b.profile.Machine, b.profile.Boot, b.profile.Architecture, b.profile.WorkerSHA256, b.profile.ConfigSHA256}}
+	stage = "hello-write"
 	if frameWrite(in, agentHeaderLimit, hello) != nil {
 		return Completed{}, Err
 	}
 	var ready agentReady
-	if frameRead(out, agentHeaderLimit, &ready) != nil || ready.Kind != agentReadyKind || ready.Header != hello || contextOK(ctx) != nil || !b.current() {
+	stage = "ready-frame"
+	if frameRead(out, agentHeaderLimit, &ready) != nil {
+		return Completed{}, Err
+	}
+	stage = "ready-kind"
+	if ready.Kind != agentReadyKind {
+		return Completed{}, Err
+	}
+	stage = "ready-header"
+	if ready.Header != hello {
+		return Completed{}, Err
+	}
+	stage = "ready-context"
+	if contextOK(ctx) != nil {
+		return Completed{}, Err
+	}
+	stage = "ready-binding"
+	if !b.current() {
 		return Completed{}, Err
 	}
 	// There is no retry after this call or any attempted credential delivery.
+	stage = "auth-callback"
 	auth, e := readAuth()
 	defer clear(auth.Token)
 	secret := agentAuth{agentAuthKind, nonce, policySHA, hello.RequestSHA256, auth.Purpose, auth.Provider, auth.Token}
-	if e != nil || !validAgentAuth(secret, hello) || agentContains(req.Files, req.Argv, auth.Token) || contextOK(ctx) != nil || !b.current() {
+	if e != nil {
 		return Completed{}, Err
 	}
-	if frameWrite(in, requestLimit, req) != nil || writeAgentAuth(in, secret) != nil || in.Close() != nil {
+	stage = "auth-format"
+	if !validAgentAuth(secret, hello) {
+		return Completed{}, Err
+	}
+	stage = "auth-public-material"
+	if agentContains(req.Files, req.Argv, auth.Token) {
+		return Completed{}, Err
+	}
+	stage = "auth-context"
+	if contextOK(ctx) != nil {
+		return Completed{}, Err
+	}
+	stage = "auth-binding"
+	if !b.current() {
+		return Completed{}, Err
+	}
+	stage = "public-request-write"
+	if frameWrite(in, requestLimit, req) != nil {
+		return Completed{}, Err
+	}
+	stage = "auth-write"
+	if writeAgentAuth(in, secret) != nil {
+		return Completed{}, Err
+	}
+	stage = "input-close"
+	if in.Close() != nil {
 		return Completed{}, Err
 	}
 	var response agentResult
-	if frameRead(out, resultLimit, &response) != nil || response.Kind != agentResultKind || !validResult(response.Result, nonce, hello.RequestSHA256, req.Candidates) || agentResultContains(response.Result, auth.Token) {
+	stage = "result-frame"
+	if frameRead(out, resultLimit, &response) != nil {
 		return Completed{}, Err
 	}
+	stage = "result-kind"
+	if response.Kind != agentResultKind {
+		return Completed{}, Err
+	}
+	stage = "result-validation"
+	if !validResult(response.Result, nonce, hello.RequestSHA256, req.Candidates) {
+		return Completed{}, Err
+	}
+	stage = "result-auth-material"
+	if agentResultContains(response.Result, auth.Token) {
+		return Completed{}, Err
+	}
+	stage = "result-eof"
 	if realEOF(out) != nil {
 		return Completed{}, Err
 	}
+	stage = "ssh-wait"
 	waitErr := session.Wait()
 	waited = true
-	if waitErr != nil || contextOK(ctx) != nil || !b.current() {
+	if waitErr != nil {
+		return Completed{}, Err
+	}
+	stage = "final-context"
+	if contextOK(ctx) != nil {
+		return Completed{}, Err
+	}
+	stage = "final-binding"
+	if !b.current() {
 		return Completed{}, Err
 	}
 	return Completed{response.Result, b}, nil

@@ -1,0 +1,21 @@
+{
+  "source_commit": "6e04ce97faa5c4d2eb97e18eaa0c05e7240524cf",
+  "manual_run": 47320479428,
+  "image_job": 144998835973,
+  "policy": "PASS",
+  "image_capability": "PASS",
+  "finite_same_connection_ssh_capability": "PASS",
+  "guarded_native_pty_tool": "PASS",
+  "empty_auth_ui": "FAIL_PRODUCTION_FILTER_COMPATIBILITY",
+  "real_model_run": false,
+  "full_product_completion": false,
+  "native_run": 47320488262,
+  "linux_amd64": "PASS",
+  "linux_arm64": "PASS",
+  "windows_amd64": "FAIL_UNICODE_KEY_INPUT",
+  "windows_arm64": "FAIL_CORE",
+  "darwin_amd64": "IN_PROGRESS_KNOWN_FIXTURE_WAIT",
+  "darwin_arm64": "IN_PROGRESS_KNOWN_FIXTURE_WAIT",
+  "prior_ssh_failure_cause": "UNKNOWN",
+  "scope": "Author bounded small-original receipt inspection and current API statuses, not independent native replay or aggregate gate qualification"
+}

@@ -8,6 +8,8 @@ import sys
 import stat
 import re
 
+from online_worker_fixture import validate_ready_probe_failure, READY_PROBE_REFUSAL, READY_PROBE_PREFIX
+
 ROOT=Path(__file__).resolve().parent.parent
 STAGES={'inputs','administrator-config','owner-transport-key','fixed-ssh-peer',
         'administrator-description','owner-pinned-profile','owner-real-agent-workflow','owned-peer-join','complete',
@@ -49,7 +51,7 @@ def verify_openssh_join(value,binary_sha):
 def verify_owner_command_failure(value):
     fields={'kind','stage','outcome','exit_code','capture_within_bound','stdout_bytes','stdout_sha256',
             'stderr_bytes','stderr_sha256','result_authority','cleanup_authority','actual_model_executed','full_product_completion'}
-    assert isinstance(value,dict) and set(value)==fields
+    assert isinstance(value,dict) and set(value) in (fields,fields|{'probe_failure'})
     assert value['kind']=='anv-owner-command-failure-1'
     assert value['stage'] in {'owner-transport-key','owner-pinned-profile','owner-capability-probe'}
     assert value['outcome'] in {'exit-refused','stderr-refused','capture-bound-exceeded','timed-out-outcome-unknown','launch-or-join-failed-unknown'}
@@ -69,6 +71,13 @@ def verify_owner_command_failure(value):
     if value['outcome']=='capture-bound-exceeded':assert value['capture_within_bound'] is False
     if value['outcome']=='exit-refused':assert code!=0 and value['capture_within_bound'] is True
     if value['outcome']=='stderr-refused':assert code==0 and value['capture_within_bound'] is True and value['stderr_bytes']>0
+    if 'probe_failure' in value:
+        validate_ready_probe_failure(value['probe_failure'])
+        assert value['stage']=='owner-capability-probe' and value['outcome']=='exit-refused' and code==1
+        assert value['capture_within_bound'] is True and value['stdout_bytes']==0 and value['stderr_bytes']<=4096
+        assert value['stdout_sha256']==hashlib.sha256(b'').hexdigest()
+        raw=READY_PROBE_REFUSAL+READY_PROBE_PREFIX+json.dumps(value['probe_failure'],separators=(',',':')).encode()+b'\n'
+        assert value['stderr_bytes']==len(raw) and value['stderr_sha256']==hashlib.sha256(raw).hexdigest()
 
 
 def main():

@@ -57,6 +57,59 @@ class OwnerLauncherTests(unittest.TestCase):
                     self.assertEqual(value['stdout_sha256'],hashlib.sha256(stdout).hexdigest())
                     self.assertEqual(value['stderr_bytes'],len(stderr))
 
+    def test_probe_failure_observation_is_closed_and_preserves_original_failure(self):
+        facts={'kind':'anv-agent-ready-probe-failure-1','stage':'callback-count','client_stage':'ready-frame',
+               'callback_count':0,'callback_admitted':False,'caller_context':'active',
+               'result_fields_present':False,'observation_only':True,'result_authority':False,
+               'cleanup_authority':False,'full_product_completion':False}
+        raw=json.dumps(facts,separators=(',',':')).encode()
+        stderr=worker.READY_PROBE_REFUSAL+worker.READY_PROBE_PREFIX+raw+b'\n'
+        self.assertEqual(worker.parse_ready_probe_failure(stderr),facts)
+        variants=[stderr+b'private extra line\n',stderr.replace(b'ready-frame',b'private raw cause'),
+                  stderr.replace(b'"callback_count":0',b'"callback_count":false'),
+                  stderr.replace(b'"observation_only":true',b'"observation_only":1'),
+                  stderr.replace(b'"cleanup_authority":false',b'"cleanup_authority":true'),
+                  stderr.replace(b'"callback_admitted":false',b'"callback_admitted":true'),
+                  stderr.replace(b'"caller_context":"active"',b'"caller_context":"private context"'),
+                  stderr.replace(b'"stage":',b'"stage":"private raw value","stage":',1),
+                  stderr.replace(b'"kind":',b'"private":"sk-synthetic-hidden-value","kind":',1),
+                  stderr.replace(b'{',b'{ ',1),b'private raw stderr',stderr+b'x'*4096]
+        for number,captured in enumerate([stderr]+variants):
+            with self.subTest(number=number),tempfile.TemporaryDirectory() as temp:
+                output=Path(temp)
+                with mock.patch.object(worker.subprocess,'run',return_value=subprocess.CompletedProcess([],1,b'',captured)),self.assertRaises(AssertionError):
+                    worker.run_owner_command(['/fixed/probe'],stage='owner-capability-probe',output=output,
+                        uid=os.getuid(),gid=os.getgid(),environment={})
+                saved=(output/'public-owner-command-failure.json').read_bytes();value=json.loads(saved)
+                launcher.verify_owner_command_failure(value)
+                self.assertEqual(value['stderr_sha256'],hashlib.sha256(captured).hexdigest())
+                self.assertEqual(value['stderr_bytes'],len(captured))
+                self.assertEqual('probe_failure' in value,number==0)
+                self.assertNotIn(b'private raw',saved);self.assertNotIn(b'sk-synthetic',saved)
+                self.assertFalse(value['result_authority']);self.assertFalse(value['cleanup_authority'])
+        with tempfile.TemporaryDirectory() as temp:
+            worker.owner_command_failure(Path(temp),os.getuid(),os.getgid(),'owner-pinned-profile','exit-refused',1,b'',stderr)
+            self.assertNotIn('probe_failure',json.loads((Path(temp)/'public-owner-command-failure.json').read_bytes()))
+
+    def test_parent_rejects_invented_probe_authority_and_wrong_channel(self):
+        facts={'kind':'anv-agent-ready-probe-failure-1','stage':'callback-count','client_stage':'ready-frame',
+               'callback_count':0,'callback_admitted':False,'caller_context':'active',
+               'result_fields_present':False,'observation_only':True,'result_authority':False,
+               'cleanup_authority':False,'full_product_completion':False}
+        with tempfile.TemporaryDirectory() as temp:
+            worker.owner_command_failure(Path(temp),os.getuid(),os.getgid(),'owner-capability-probe','exit-refused',1,b'',
+                worker.READY_PROBE_REFUSAL+worker.READY_PROBE_PREFIX+json.dumps(facts,separators=(',',':')).encode()+b'\n')
+            value=json.loads((Path(temp)/'public-owner-command-failure.json').read_bytes())
+        launcher.verify_owner_command_failure(value)
+        for name,changed in [('stage','owner-transport-key'),('exit_code',7),('stdout_bytes',1),('stderr_bytes',4097),('stderr_sha256','a'*64)]:
+            with self.subTest(name=name):
+                mutant=dict(value);mutant[name]=changed
+                with self.assertRaises((AssertionError,ValueError)):launcher.verify_owner_command_failure(mutant)
+        for name,changed in [('result_authority',True),('callback_count',False),('client_stage','private cause')]:
+            with self.subTest(name=name):
+                mutant=dict(value);mutant['probe_failure']=dict(facts);mutant['probe_failure'][name]=changed
+                with self.assertRaises((AssertionError,ValueError)):launcher.verify_owner_command_failure(mutant)
+
     def test_successful_owner_command_has_no_failure_or_authority_receipt(self):
         with tempfile.TemporaryDirectory() as temp:
             output=Path(temp)

@@ -175,9 +175,17 @@ type receipt struct {
 
 type readyRun func(context.Context, func() (guard.LimitedProviderAuth, error)) (remotework.Completed, error)
 
-func observe(ctx context.Context, run readyRun, current func() bool) (receipt, error) {
+func observe(ctx context.Context, run readyRun, current func() bool) (value receipt, err error) {
 	var count atomic.Int32
 	var admitted atomic.Bool
+	stage := "remote-error"
+	var source error
+	present := false
+	defer func() {
+		if err != nil {
+			err = failedProbe(ctx, stage, source, count.Load(), admitted.Load(), present)
+		}
+	}()
 	result, e := run(ctx, func() (guard.LimitedProviderAuth, error) {
 		n := count.Add(1)
 		if n == 1 && ctx.Err() == nil && current() && ctx.Err() == nil {
@@ -185,47 +193,109 @@ func observe(ctx context.Context, run readyRun, current func() bool) (receipt, e
 		}
 		return guard.LimitedProviderAuth{}, stopBeforeAuth
 	})
+	source = e
+	present = result.Files != nil || len(result.Stdout) != 0 || len(result.Stderr) != 0 || result.ExitCode != 0 || result.Nonce != "" || result.RequestSHA256 != ""
 	var remote *remotework.Refusal
-	if e == nil || !errors.Is(e, remotework.Err) || !errors.As(e, &remote) || !hexString(remote.Nonce, 32) || count.Load() != 1 || !admitted.Load() || ctx.Err() != nil || !current() || ctx.Err() != nil || result.Current() || result.Files != nil || len(result.Stdout) != 0 || len(result.Stderr) != 0 || result.ExitCode != 0 || result.Nonce != "" || result.RequestSHA256 != "" {
+	if e == nil {
+		return receipt{}, refused
+	}
+	stage = "remote-error-class"
+	if !errors.Is(e, remotework.Err) {
+		return receipt{}, refused
+	}
+	stage = "remote-refusal"
+	if !errors.As(e, &remote) {
+		return receipt{}, refused
+	}
+	stage = "remote-nonce"
+	if !hexString(remote.Nonce, 32) {
+		return receipt{}, refused
+	}
+	stage = "callback-count"
+	if count.Load() != 1 {
+		return receipt{}, refused
+	}
+	stage = "callback-admitted"
+	if !admitted.Load() {
+		return receipt{}, refused
+	}
+	stage = "caller-context"
+	if ctx.Err() != nil {
+		return receipt{}, refused
+	}
+	stage = "final-binding"
+	if !current() {
+		return receipt{}, refused
+	}
+	stage = "final-context"
+	if ctx.Err() != nil {
+		return receipt{}, refused
+	}
+	stage = "result-current"
+	if result.Current() {
+		return receipt{}, refused
+	}
+	stage = "result-fields"
+	if result.Files != nil || len(result.Stdout) != 0 || len(result.Stderr) != 0 || result.ExitCode != 0 || result.Nonce != "" || result.RequestSHA256 != "" {
 		return receipt{}, refused
 	}
 	return receipt{Kind: "anv-agent-ready-probe-1", Marker: "ANV_OPENSSH_CAPABILITY_REACHED_ONLY", Classification: "PINNED_SSH_SAME_CONNECTION_CAPABILITY_REACHED_ONLY", ConnectionNonce: remote.Nonce, AuthCallbackCount: 1, SameConnectionCapabilityReached: true, RunAgentRefused: true, CallerContextAlive: true, LocalBindingCurrent: true}, nil
 }
 
-func run(ctx context.Context, args []string, out io.Writer) error {
+func run(ctx context.Context, args []string, out io.Writer) (err error) {
+	stage := "arguments"
+	defer func() {
+		if err != nil {
+			var failure *probeFailure
+			if !errors.As(err, &failure) {
+				err = failedProbe(ctx, stage, nil, 0, false, false)
+			}
+		}
+	}()
 	o, e := parse(args)
 	if e != nil || ctx.Err() != nil {
 		return refused
 	}
+	stage = "policy-file"
 	policyRaw, policyFile, e := readFile(o.policy, 16384, false)
 	if e != nil {
 		return refused
 	}
 	defer clear(policyRaw)
 	var policy guard.OnlinePolicy
+	stage = "policy-binding"
 	if policyFile.digest != o.policySHA || !canonical(policyRaw, &policy) || guard.ValidateOnlinePolicy(policy) != nil {
 		return refused
 	}
+	stage = "profile-file"
 	profileRaw, profileFile, e := readFile(o.profile, 65536, true)
 	if e != nil {
 		return refused
 	}
 	defer clear(profileRaw)
 	var profile remotework.Profile
+	stage = "profile-binding"
 	if profileFile.digest != o.profileSHA || !canonical(profileRaw, &profile) || profile.Kind != "anv-remote-worker-profile-1" || !localPath(profile.KeyPath) || !hexString(profile.KeySHA256, 64) {
 		return refused
 	}
+	stage = "transport-file"
 	keyRaw, keyFile, e := readFile(profile.KeyPath, 1024, true)
 	if e != nil {
 		return refused
 	}
+	stage = "transport-domain"
 	validKey := keyFile.digest == profile.KeySHA256 && transportKey(keyRaw)
 	clear(keyRaw)
 	if !validKey {
 		return refused
 	}
 	current := func() bool { return profileFile.current() && keyFile.current() && policyFile.current() }
-	if ctx.Err() != nil || !current() {
+	stage = "local-context"
+	if ctx.Err() != nil {
+		return refused
+	}
+	stage = "local-binding"
+	if !current() {
 		return refused
 	}
 	// These bytes/argv are valid public request material, but RunAgent must not
@@ -236,16 +306,30 @@ func run(ctx context.Context, args []string, out io.Writer) error {
 		return remotework.RunAgent(call, o.profile, o.profileSHA, o.image, files, []string{"ready-probe.txt"}, argv, policy, readAuth)
 	}, current)
 	if e != nil {
-		return refused
+		return e
 	}
 	value.ProfileSHA256, value.PolicySHA256, value.Image = o.profileSHA, o.policySHA, o.image
+	stage = "receipt-encoding"
 	raw, e := json.Marshal(value)
 	if e != nil {
 		return refused
 	}
 	raw = append(raw, '\n')
+	stage = "receipt-output"
 	n, e := out.Write(raw)
-	if e != nil || n != len(raw) || ctx.Err() != nil || !current() || ctx.Err() != nil {
+	if e != nil || n != len(raw) {
+		return refused
+	}
+	stage = "receipt-context"
+	if ctx.Err() != nil {
+		return refused
+	}
+	stage = "receipt-binding"
+	if !current() {
+		return refused
+	}
+	stage = "receipt-final-context"
+	if ctx.Err() != nil {
 		return refused
 	}
 	return nil
@@ -256,8 +340,8 @@ func main() {
 	defer stop()
 	ctx, cancel := context.WithTimeout(parent, 4*time.Minute)
 	defer cancel()
-	if run(ctx, os.Args[1:], os.Stdout) != nil {
-		io.WriteString(os.Stderr, refused.Error()+"\n")
+	if e := run(ctx, os.Args[1:], os.Stdout); e != nil {
+		renderProbeFailure(os.Stderr, e)
 		os.Exit(1)
 	}
 }

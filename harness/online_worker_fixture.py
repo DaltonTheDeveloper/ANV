@@ -71,6 +71,44 @@ def remove_created_config(directory,expected,identities):
     directory.rmdir()  # Never recursive, and only the exact newly created directory.
 
 
+READY_PROBE_REFUSAL = b'agent readiness probe refused; retain worker state; no credential, agent result or cleanup authority\n'
+READY_PROBE_PREFIX = b'ANV_READY_PROBE_FAILURE '
+READY_PROBE_STAGES = frozenset(('arguments policy-file policy-binding profile-file profile-binding transport-file transport-domain local-context local-binding remote-error remote-error-class remote-refusal remote-nonce callback-count callback-admitted caller-context final-binding final-context result-current result-fields receipt-encoding receipt-output receipt-context receipt-binding receipt-final-context unavailable').split())
+READY_CLIENT_STAGES = frozenset(('public-request profile transport-key tcp-dial handshake-deadline ssh-handshake session-deadline ssh-session stdin-pipe stdout-pipe worker-start hello-write ready-frame ready-kind ready-header ready-context ready-binding auth-callback auth-format auth-public-material auth-context auth-binding public-request-write auth-write input-close result-frame result-kind result-validation result-auth-material result-eof ssh-wait final-context final-binding ssh-extended-stderr unavailable').split())
+
+
+def validate_ready_probe_failure(value):
+    fields={'kind','stage','client_stage','callback_count','callback_admitted','caller_context',
+            'result_fields_present','observation_only','result_authority','cleanup_authority','full_product_completion'}
+    if not isinstance(value,dict) or set(value)!=fields:raise ValueError('Closed probe observation required')
+    if value['kind']!='anv-agent-ready-probe-failure-1':raise ValueError('Probe observation domain refused')
+    if not isinstance(value['stage'],str) or value['stage'] not in READY_PROBE_STAGES:raise ValueError('Probe stage refused')
+    if not isinstance(value['client_stage'],str) or value['client_stage'] not in READY_CLIENT_STAGES:raise ValueError('Client stage refused')
+    if type(value['callback_count']) is not int or not 0<=value['callback_count']<=2:raise ValueError('Probe count refused')
+    for name in ['callback_admitted','result_fields_present']:
+        if type(value[name]) is not bool:raise ValueError('Probe flag refused')
+    if value['callback_admitted'] and value['callback_count']==0:raise ValueError('Probe callback observation refused')
+    if not isinstance(value['caller_context'],str) or value['caller_context'] not in {'active','deadline','cancelled','unavailable'}:raise ValueError('Probe context refused')
+    if value['observation_only'] is not True:raise ValueError('Probe observation scope refused')
+    for name in ['result_authority','cleanup_authority','full_product_completion']:
+        if value[name] is not False:raise ValueError('Probe authority refused')
+
+
+def parse_ready_probe_failure(stderr):
+    # Only the exact acceptance-probe channel is eligible. Raw stderr, duplicate
+    # keys, unknown fields and extra lines stay private and diagnostically unknown.
+    if not isinstance(stderr,bytes) or len(stderr)>4096:return None
+    prefix=READY_PROBE_REFUSAL+READY_PROBE_PREFIX
+    if not stderr.startswith(prefix) or not stderr.endswith(b'\n'):return None
+    raw=stderr[len(prefix):-1]
+    try:
+        value=json.loads(raw)
+        validate_ready_probe_failure(value)
+        if json.dumps(value,separators=(',',':')).encode()!=raw:return None
+    except (ValueError,TypeError,UnicodeError,RecursionError):return None
+    return value
+
+
 def owner_command_failure(output,uid,gid,stage,outcome,code,stdout=None,stderr=None):
     """Retain the first refused command before an independent join can fail.
 
@@ -84,6 +122,9 @@ def owner_command_failure(output,uid,gid,stage,outcome,code,stdout=None,stderr=N
              'stdout_bytes':len(stdout) if bounded else None,'stdout_sha256':hashlib.sha256(stdout).hexdigest() if bounded else None,
              'stderr_bytes':len(stderr) if bounded else None,'stderr_sha256':hashlib.sha256(stderr).hexdigest() if bounded else None,
              'result_authority':False,'cleanup_authority':False,'actual_model_executed':False,'full_product_completion':False}
+    if stage=='owner-capability-probe' and outcome=='exit-refused' and code==1 and bounded and stdout==b'':
+        facts=parse_ready_probe_failure(stderr)
+        if facts is not None:receipt['probe_failure']=facts
     create(output/'public-owner-command-failure.json',(json.dumps(receipt,separators=(',',':'))+'\n').encode(),0o644,owner=(uid,gid))
 
 
