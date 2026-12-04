@@ -81,7 +81,11 @@ def main():
     for test in ['TestRemoteCanonicalFramesAndCaptureBounds', 'TestRemotePinnedSSHAndOrderedFiniteResult',
                  'TestRemoteSSHRefusalsWithholdPayloadAndResult', 'TestRemoteTransportKeyDomainAndSourceFreeCheck',
                  'TestRemoteOwnerClosedGrammarAndSavedPlan', 'TestRemoteOwnerKeygenIgnoresStdinAndRetainsOnOutputFailure',
-                 'TestRemoteFinalBindingBeforePatchPublication']:
+                 'TestRemoteFinalBindingBeforePatchPublication',
+                 'TestRemoteProfileExplicitPrivatePublicationAndRetention',
+                 'TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication',
+                 'TestRemoteProfileRefusesOtherKeyDomainsAndAliases',
+                 'TestRemoteSetupProfileClosedGrammarAndOutputFailureRetention']:
         assert '--- PASS: '+test+' (' in native_tests, 'remote transport component control did not execute: '+test
     for test in ['TestPodmanCapabilityFixedPublicInputsAndResult', 'TestPodmanCapabilityPreflightRejectsBeforeWork',
                  'TestPodmanCapabilityCommandExactDispatchAndOutcome', 'TestPodmanCapabilityClosedOwnerGrammar']:
@@ -247,6 +251,33 @@ if ($LASTEXITCODE -ne 0) { throw 'Private synthetic application owner failed' }
         assert remote_key.read_bytes() == saved_transport
         command([binary, 'remote-check', app_inputs / 'missing-profile.json', '0'*64, 'sha256:'+'0'*64], expected=1)
         assert remote_key.read_bytes() == saved_transport
+        description = {'kind':'anv-public-worker-description-1','machine':'a'*32,
+                       'boot':'11111111-2222-3333-4444-555555555555','architecture':'amd64',
+                       'worker_sha256':'b'*64,'config_sha256':'c'*64,'backend':'docker','image':'sha256:'+'d'*64}
+        descriptor_bytes = json.dumps(description,separators=(',',':')).encode()
+        description_path = app_inputs/'remote-description.json'
+        description_path.write_bytes(descriptor_bytes)
+        if system == 'windows':
+            command(['powershell.exe','-NoProfile','-NonInteractive','-File',protect,'-Target',description_path])
+        else:
+            description_path.chmod(0o600)
+        descriptor_digest = hashlib.sha256(descriptor_bytes).hexdigest()
+        profile_path = app_inputs/'remote-profile.json'
+        setup_args = [binary,'remote-profile',profile_path,remote_key,'127.0.0.1:2222','root',
+                      public_transport.split()[1].decode(),description_path,descriptor_digest]
+        command([*setup_args[:-1],'0'*64],expected=1)
+        assert not profile_path.exists()
+        profile_stdout = command(setup_args)
+        profile_bytes = profile_path.read_bytes()
+        profile_digest = hashlib.sha256(profile_bytes).hexdigest()
+        assert profile_stdout == ('remote profile digest: '+profile_digest+'\n').encode()
+        profile = json.loads(profile_bytes)
+        assert profile['kind'] == 'anv-remote-worker-profile-1' and profile['key_path'] == str(remote_key)
+        assert profile['key_sha256'] == hashlib.sha256(saved_transport).hexdigest()
+        assert profile['machine'] == description['machine'] and profile['worker_sha256'] == description['worker_sha256']
+        assert profile['config_sha256'] == description['config_sha256'] and 'seed' not in profile
+        command(setup_args,expected=1)
+        assert profile_path.read_bytes() == profile_bytes and remote_key.read_bytes() == saved_transport
         app_bundle = root / 'app-bundle'
         staged = command([binary, 'app-stage', app_source, app_bundle])
         manifest_bytes = (app_bundle / 'manifest.json').read_bytes()
@@ -553,6 +584,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Private synthetic application owner failed' }
               'owner_work_plan_preflight_native_cli_verified': True,
               'owner_native_application_bundle_cli_verified': True,
               'remote_worker_transport_and_key_cli_components_verified': True,
+              'remote_worker_explicit_profile_cli_component_verified': True,
               'commands': records}
     (output / 'native-core.json').write_text(json.dumps(result, indent=2))
     print(f'Native {args.target} CLI/core smoke PASS; full completion gates remain pending')

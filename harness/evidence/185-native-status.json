@@ -1,0 +1,43 @@
+{
+  "source_head": "84c95bee07b1360a2c7cb3c5d8fac7b9cf68c4e9",
+  "run_id": 47261724903,
+  "jobs": [
+    {
+      "id": 144802535537,
+      "name": "native-linux-arm64",
+      "conclusion": "success"
+    },
+    {
+      "id": 144802535755,
+      "name": "native-windows-amd64",
+      "conclusion": "success"
+    },
+    {
+      "id": 144802535778,
+      "name": "native-darwin-amd64",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144802535783,
+      "name": "native-darwin-arm64",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144802535829,
+      "name": "native-windows-arm64",
+      "conclusion": "success"
+    },
+    {
+      "id": 144802535845,
+      "name": "native-linux-amd64",
+      "conclusion": "success"
+    },
+    {
+      "id": 144805912014,
+      "name": "assemble-native-candidate",
+      "conclusion": "skipped"
+    }
+  ],
+  "scope": "API job status; two original macOS setup ZIPs separately verified; other full native payloads not replayed",
+  "full_product_completion": false
+}

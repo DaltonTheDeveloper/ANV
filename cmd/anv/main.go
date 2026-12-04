@@ -29,7 +29,7 @@ import (
 var version = "0.1.0-rc.1"
 
 func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error {
-	if len(args) > 0 && (args[0] == "remote-keygen" || args[0] == "remote-check" || args[0] == "remote-work" || args[0] == "remote-worker") {
+	if len(args) > 0 && (args[0] == "remote-keygen" || args[0] == "remote-describe" || args[0] == "remote-profile" || args[0] == "remote-check" || args[0] == "remote-work" || args[0] == "remote-worker") {
 		return runRemoteWork(ctx, args, in, out)
 	}
 	if len(args) > 0 && (args[0] == "work-plan" || args[0] == "work-plan-check" || args[0] == "work-run") {
@@ -138,6 +138,8 @@ Commands:
   app-stage PRIVATE_NATIVE_BINARY NEW_PRIVATE_BUNDLE (copy only; no execution or credentials)
   app-check PRIVATE_BUNDLE EXPECTED_BUNDLE_DIGEST     (check only; no execution or credentials)
   remote-keygen NEW_PRIVATE_TRANSPORT_KEY     (separate SSH transport public key on stdout)
+  remote-describe /etc/anv/remote-worker.json  (administrator public identities; no capability grant)
+  remote-profile NEW_PROFILE KEY ADDRESS USER HOST_KEY DESCRIPTION DESCRIPTION_DIGEST
   remote-check PRIVATE_PROFILE PROFILE_DIGEST IMAGE_SHA256 (source-free trusted Linux worker check)
   remote-work PRIVATE_PROFILE PROFILE_DIGEST project-work-changes [exact existing arguments...]
                                              (experimental finite signed public projection; no owner stdin)

@@ -539,7 +539,7 @@
   "remote_worker_guarded_native_acceptance_verified": false,
   "remote_worker_scope": "Experimental finite signed-projection remote Linux worker via pinned SSH/dedicated transport auth and unchanged guest guard/local manual patch. Original native Linux Docker sourcec836 and Podman source688 two-architecture finite loopback component receipts now verified; full cross-platform native/backend acceptance remains pending. No VM/no-share/WSL2/PTY/online/recovery grant.",
   "remote_worker_acceptance_driver": "harness/remote_worker.py",
-  "current_implementation_work": "184: offline native Homebrew custom-prefix/disabled-login non-admin fixture implemented under unchanged outer policy and controls. Two Medium review findings (masked sudo oracle/staged-source Git association) fixed; final four-path review no scoped blocker. Nine local package/cache,12 completion,4 source checks PASS. Actual native provisioning/install/test/remove pending; no runtime/guard changes; all80 gates pending.",
+  "current_implementation_work": "185: public root worker description and explicit owner-private canonical profiles implemented/reviewed; native evidence flag/Windows DACL findings fixed. Full local race/vet, local compiled CLI setup, inspection10/completion12 PASS; actual six-native/root pending. Both original84Mac clone128 Git ownership failures source/ZIP verified; exact fixture-only Git config correction syntheticPASS/reviewed, native pending. Existing guard/SSH/all80 unchanged.",
   "debian_development_package_builder_implemented": true,
   "debian_native_install_purge_verified": true,
   "debian_native_install_purge_verified_source": "31a74a69221ec4489ac1490ee4c2d455f9f8b770",
@@ -553,5 +553,10 @@
   "homebrew_custom_prefix_fixture_native_acceptance": false,
   "homebrew_custom_prefix_fixture_evidence": "harness/evidence/184-custom-prefix-homebrew.md",
   "homebrew_custom_prefix_fixture_review": "harness/evidence/184-security-review.md",
-  "homebrew_custom_prefix_fixture_merge_review": "harness/evidence/184-security-merge-addendum.md"
+  "homebrew_custom_prefix_fixture_merge_review": "harness/evidence/184-security-merge-addendum.md",
+  "remote_worker_explicit_setup_implemented": true,
+  "remote_worker_explicit_setup_native_acceptance": false,
+  "remote_worker_explicit_setup_evidence": "harness/evidence/185-remote-setup-native-git.md",
+  "remote_worker_explicit_setup_review": "harness/evidence/185-backend-final.md",
+  "homebrew_git_clone_correction_review": "harness/evidence/185-security-review.md"
 }

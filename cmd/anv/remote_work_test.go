@@ -3,6 +3,9 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"io"
 	"os"
@@ -91,6 +94,77 @@ func TestRemoteOwnerKeygenIgnoresStdinAndRetainsOnOutputFailure(t *testing.T) {
 		}
 	}
 }
+
+func TestRemoteSetupProfileClosedGrammarAndOutputFailureRetention(t *testing.T) {
+	for _, mode := range []string{"success", "cancel-output", "short-output"} {
+		t.Run(mode, func(t *testing.T) {
+			base := filepath.Join(t.TempDir(), "owner")
+			if securefs.MkdirPrivate(base) != nil {
+				t.Fatal("private root")
+			}
+			key := filepath.Join(base, "transport.key")
+			public, e := remotework.Keygen(key)
+			if e != nil {
+				t.Fatal(e)
+			}
+			d := remotework.Description{Kind: "anv-public-worker-description-1", Machine: strings.Repeat("a", 32), Boot: "11111111-2222-3333-4444-555555555555", Architecture: "arm64", WorkerSHA256: strings.Repeat("b", 64), ConfigSHA256: strings.Repeat("c", 64), Backend: "podman", Image: "sha256:" + strings.Repeat("d", 64)}
+			raw, e := json.Marshal(d)
+			if e != nil {
+				t.Fatal(e)
+			}
+			description := filepath.Join(base, "description.json")
+			f, e := securefs.OpenFile(description, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+			if e != nil {
+				t.Fatal(e)
+			}
+			n, we := f.Write(raw)
+			ce := f.Close()
+			if n != len(raw) || we != nil || ce != nil {
+				t.Fatal("description fixture")
+			}
+			name := filepath.Join(base, "profile.json")
+			hash := sha256.Sum256(raw)
+			args := []string{"remote-profile", name, key, "127.0.0.1:2222", "root", strings.Fields(public)[1], description, hex.EncodeToString(hash[:])}
+			for _, bad := range [][]string{args[:len(args)-1], append(append([]string{}, args...), "extra"), {"remote-describe", "wrong-config"}} {
+				if run(context.Background(), bad, workPlanNoRead{}, &bytes.Buffer{}) == nil {
+					t.Fatal("open setup grammar")
+				}
+			}
+			if _, e := os.Lstat(name); !os.IsNotExist(e) {
+				t.Fatal("bad grammar wrote a profile")
+			}
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			var output bytes.Buffer
+			var writer io.Writer = &output
+			if mode == "cancel-output" {
+				writer = remoteCancelOutput{cancel}
+			}
+			if mode == "short-output" {
+				writer = remoteSetupShortWriter{}
+			}
+			e = run(ctx, args, workPlanNoRead{}, writer)
+			if mode == "success" && (e != nil || !strings.HasPrefix(output.String(), "remote profile digest: ")) || mode != "success" && e == nil {
+				t.Fatal("setup output outcome", e)
+			}
+			before, e := os.ReadFile(name)
+			if e != nil || len(before) == 0 {
+				t.Fatal("new profile not retained")
+			}
+			if run(context.Background(), args, workPlanNoRead{}, &bytes.Buffer{}) == nil {
+				t.Fatal("profile overwrite")
+			}
+			after, _ := os.ReadFile(name)
+			if !bytes.Equal(before, after) {
+				t.Fatal("profile changed on failed retry")
+			}
+		})
+	}
+}
+
+type remoteSetupShortWriter struct{}
+
+func (remoteSetupShortWriter) Write(b []byte) (int, error) { return len(b) - 1, nil }
 
 func TestRemoteFinalBindingBeforePatchPublication(t *testing.T) {
 	for _, reject := range []bool{false, true} {

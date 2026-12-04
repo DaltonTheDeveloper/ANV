@@ -169,13 +169,19 @@ def main():
     fixed_env = {'PATH':'/usr/bin:/bin:/usr/sbin:/sbin', 'HOME':str(fixture), 'LC_ALL':'C',
                  'GIT_CONFIG_NOSYSTEM':'1', 'GIT_CONFIG_GLOBAL':'/dev/null',
                  'GIT_TERMINAL_PROMPT':'0'}
-    def run(argv, expected=0, combine=False, log_content=True):
-        p = subprocess.run([str(x) for x in argv], cwd=fixture, env=fixed_env,
+    def run(argv, expected=0, combine=False, log_content=True, git_config=None):
+        command_env = fixed_env.copy()
+        if git_config is not None:
+            assert git_config == fixture/'git-clone.config' and not git_config.is_symlink()
+            command_env['GIT_CONFIG_GLOBAL'] = str(git_config)
+        p = subprocess.run([str(x) for x in argv], cwd=fixture, env=command_env,
                            stdin=subprocess.DEVNULL, close_fds=True, capture_output=True, timeout=180)
         assert len(p.stdout) <= 1 << 20 and len(p.stderr) <= 1 << 20
         with setup_log.open('a') as stream:
             row = {'argv':[str(x) for x in argv], 'exit_code':p.returncode,
                    'stderr':p.stderr.decode()}
+            if git_config is not None:
+                row['fixture_git_config_sha256'] = sha(git_config)
             if log_content:
                 row['stdout'] = p.stdout.decode()
             else:
@@ -233,9 +239,15 @@ def main():
     from homebrew_package import PROFILE
     setup_tmp = fixture/'tmp'
     setup_tmp.mkdir(mode=0o700)
+    # file:// upload-pack does not inherit the caller's -c safe.directory.
+    # A fresh root-private fixture config pins only the cached repo and its Git
+    # directory for this command; original global/system configuration stays intact.
+    clone_config = fixture/'git-clone.config'
+    clone_config.write_text('[safe]\n\tdirectory = '+str(cached)+'\n\tdirectory = '+str(cached/'.git')+'\n')
+    clone_config.chmod(0o600)
     run(['/usr/bin/sandbox-exec','-D','ANV_TMP='+str(setup_tmp),'-p',PROFILE,
          '/usr/bin/git','-c','safe.directory='+str(cached),'-c','core.hooksPath=/dev/null','-c','protocol.file.allow=always',
-         'clone','--no-local','--no-hardlinks','--quiet',cached.as_uri(),prefix])
+         'clone','--no-local','--no-hardlinks','--quiet',cached.as_uri(),prefix],git_config=clone_config)
     assert not (prefix/'.git/objects/info/alternates').exists()
     assert run(['/usr/bin/git','-C',prefix,'rev-parse','HEAD']).decode().strip() == brew_source
     assert sha(prefix/'bin/brew') == sha(cached/'bin/brew')

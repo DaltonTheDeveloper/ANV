@@ -6,6 +6,11 @@ MIT-licensed, local-first experimental credential isolation for coding agents.
 Current work, tests, failures and review priorities are in
 [CURRENT_STATUS.md](docs/control/CURRENT_STATUS.md) and the existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 
+The experimental [remote coding worker](docs/REMOTE_WORKER.md) now has explicit
+administrator descriptions and owner-private profile creation. Endpoint and host
+keys remain independently pinned; setup never discovers trust or grants VM,
+backend, PTY or online-agent admission. Fresh native setup acceptance is pending.
+
 The keyless [native application bundle commands](docs/NATIVE_APPLICATIONS.md)
 prepare one owner-private binary for review and check its retained digest.
 Native application execution, approval and credential delivery remain unsupported;

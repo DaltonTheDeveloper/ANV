@@ -95,6 +95,7 @@ def main():
             assert report['owner_work_plan_preflight_native_cli_verified'] is True
             assert report['owner_native_application_bundle_cli_verified'] is True
             assert report['remote_worker_transport_and_key_cli_components_verified'] is True
+            assert report['remote_worker_explicit_profile_cli_component_verified'] is True
             assert any(c['argv'] == ['go', 'test', '-count=1', '-v', './...'] and c['exit_code'] == 0 for c in report['commands']), 'uncached native tests required'
             observed = report['runner_observations']
             assert observed['system'] == system and observed['architecture'] == arch
@@ -141,6 +142,7 @@ def main():
                             'owner_work_plan_native_cli_verified': True,
                             'owner_work_plan_preflight_native_cli_verified': True,
                             'owner_native_application_bundle_cli_verified': True, 'remote_worker_transport_and_key_cli_components_verified': True,
+                            'remote_worker_explicit_profile_cli_component_verified': True,
                             'report_sha256': hashlib.sha256((directory / 'native-core.json').read_bytes()).hexdigest()})
             binaries.append((candidate, name))
     output.mkdir(parents=True)

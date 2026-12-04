@@ -7,10 +7,11 @@ requested program through the existing Docker or explicit Podman guard. Returned
 candidate bytes go through the original local revalidation and manual patch
 writer. No patch is applied automatically.
 
-This implements transport and dispatch. Actual new guarded end-to-end acceptance
-is pending. Dedicated Docker jobs and a Podman remote-signed shard now run the
-synthetic packaged-CLI coding fixture on native Linux AMD64/ARM64; their results
-must pass before claiming that scope. Local SSH fixtures are component tests, not desktop VM evidence.
+Original two-architecture finite native Linux Docker and Podman component
+receipts now pass at their recorded sources; see [Docker evidence](../harness/evidence/180-dpkg-path-remote-result.md)
+and [Podman evidence](../harness/evidence/183-podman-results-macos-blocker.md).
+The new owner setup helpers require fresh native acceptance. Local SSH fixtures
+and finite loopback receipts are component tests, not desktop VM evidence.
 VM provisioning/no-share validation, WSL2, remote interactive PTY, online network
 policy/provider authentication and complete recovery remain unsupported. This
 feature cannot complete their release gates. Use synthetic data while these
@@ -72,7 +73,50 @@ a domain-tagged key file; raw vault/signer/unlock keys are refused by this parse
 Existing files are never overwritten. A failed output may leave the new key;
 retain it for inspection rather than repeating the command at the same path.
 
-Create an owner-private canonical profile, retaining its SHA256 separately from
+The administrator can export a canonical public worker description from the
+actual reviewed Linux worker binary:
+
+```sh
+/usr/local/libexec/anv remote-describe /etc/anv/remote-worker.json
+```
+
+This root-only command ignores stdin and emits JSON without a trailing newline.
+It reads the protected configuration, existing private state parent and held
+running executable/machine/boot identities, then resamples configuration/identity.
+It creates no worker state and runs no engine, capability test or SSH connection.
+It does not read SSH/vault/provider keys. Its output contains only a description
+kind, machine/boot/architecture, worker/config hashes, backend and public image ID.
+
+Transfer those exact bytes and a separately retained SHA256 through a trusted
+administrator channel. Obtain the Ed25519 SSH host public key independently.
+Never approve a description, digest or host key just because a server presents
+it. A description is no VM/no-share or backend-capability attestation.
+
+Save the description as a bounded regular file in the owner's native private
+remote directory, with current-user ownership/private modes or a protected
+Windows owner DACL. ANV can then construct the profile without manual JSON:
+
+```sh
+anv remote-profile /owner/remote/new-profile.json /owner/remote/transport.key \
+  127.0.0.1:2222 root PINNED_ED25519_SSH_WIRE_BASE64 \
+  /owner/remote/worker-description.json DESCRIPTION_DIGEST
+```
+
+Use native absolute paths on each OS. This owner operation ignores stdin, opens
+no network connection and reads no project vault/key/original. It requires exact
+canonical description bytes/digest and the separate domain-tagged private
+transport key, then exclusively writes/reopens/revalidates a private profile.
+Only the profile digest is printed. Keep it outside agent control. It grants no
+capability or agent authentication. The description's image is indirectly bound
+by the existing config hash; use that exact image as the later explicit IMAGE
+argument. No separate image field is added to the profile.
+
+Reboot, worker/config update or key rotation requires a newly reviewed description
+and a new profile/digest. There is no automatic refresh, overwrite or enrollment.
+On publication/output failure retain the newly created file for inspection;
+do not infer a completed profile from partial stdout or retry over it.
+
+For manual setup, create an owner-private canonical profile, retaining its SHA256 separately from
 agents. Use your native absolute key path; Windows requires a plain local drive
 path and actual owner-private DACL. Replace every placeholder:
 
@@ -130,7 +174,7 @@ For root protocol component controls on a dedicated synthetic native Linux host:
 
 ```sh
 ANV_REQUIRE_ROOT_PROTOCOL=1 go test -race ./internal/remotework \
-  -run '^TestRemoteWorker(RootProtocolOrderingAndRefusals|PinsActualRunningImage)$' -count=1 -v
+  -run '^TestRemoteWorker(RootProtocolOrderingAndRefusals|PinsActualRunningImage|RootDescriptionAndRefusals)$' -count=1 -v
 ```
 
 Run as an explicit root fixture administrator. These tests exercise protocol and

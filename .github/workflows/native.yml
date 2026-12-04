@@ -87,9 +87,9 @@ jobs:
         run: |
           sudo -n env ANV_REQUIRE_ROOT_PROTOCOL=1 GOTOOLCHAIN=local GOENV=off GOWORK=off GOFLAGS= \
             GOCACHE="$RUNNER_TEMP/anv-remote-root-cache" "$(command -v go)" test -race \
-            ./internal/remotework -run '^TestRemoteWorker(RootProtocolOrderingAndRefusals|PinsActualRunningImage)$' \
+            ./internal/remotework -run '^TestRemoteWorker(RootProtocolOrderingAndRefusals|PinsActualRunningImage|RootDescriptionAndRefusals)$' \
             -count=1 -v > "$RUNNER_TEMP/anv-remote-root-protocol.txt"
-          python -c "import os; from pathlib import Path; assert 'ANV_REMOTE_ROOT_PROTOCOL_PASS' in (Path(os.environ['RUNNER_TEMP'])/'anv-remote-root-protocol.txt').read_text()"
+          python -c "import os; from pathlib import Path; data=(Path(os.environ['RUNNER_TEMP'])/'anv-remote-root-protocol.txt').read_text(); assert all(marker in data for marker in ['ANV_REMOTE_ROOT_PROTOCOL_PASS','ANV_REMOTE_ROOT_DESCRIPTION_PASS'])"
       - uses: actions/upload-artifact@v4
         if: always() && startsWith(matrix.target, 'linux/')
         with:

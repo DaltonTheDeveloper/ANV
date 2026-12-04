@@ -14,6 +14,39 @@ func runRemoteWork(ctx context.Context, args []string, in io.Reader, out io.Writ
 		return remotework.Err
 	}
 	switch args[0] {
+	case "remote-describe":
+		if len(args) != 2 || args[1] != "/etc/anv/remote-worker.json" {
+			return remotework.Err
+		}
+		data, e := remotework.Describe(ctx, args[1])
+		if e != nil {
+			return e
+		}
+		n, e := out.Write(data)
+		if e == nil && n != len(data) {
+			return io.ErrShortWrite
+		}
+		if e == nil && ctx.Err() != nil {
+			return remotework.Err
+		}
+		return e
+	case "remote-profile":
+		if len(args) != 8 {
+			return remotework.Err
+		}
+		digest, e := remotework.CreateProfile(ctx, args[1], args[2], args[3], args[4], args[5], args[6], args[7])
+		if e != nil {
+			return e
+		}
+		message := "remote profile digest: " + digest + "\n"
+		n, e := io.WriteString(out, message)
+		if e == nil && n != len(message) {
+			return io.ErrShortWrite
+		}
+		if e == nil && ctx.Err() != nil {
+			return remotework.Err
+		}
+		return e
 	case "remote-keygen":
 		if len(args) != 2 {
 			return remotework.Err

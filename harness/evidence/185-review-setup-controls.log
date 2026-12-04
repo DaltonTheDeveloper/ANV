@@ -1,0 +1,28 @@
+=== RUN   TestReviewerSetupRepairedDigestAndNativeIdentity
+=== RUN   TestReviewerSetupRepairedDigestAndNativeIdentity/machine
+=== RUN   TestReviewerSetupRepairedDigestAndNativeIdentity/boot
+=== RUN   TestReviewerSetupRepairedDigestAndNativeIdentity/architecture
+=== RUN   TestReviewerSetupRepairedDigestAndNativeIdentity/worker
+=== RUN   TestReviewerSetupRepairedDigestAndNativeIdentity/config
+=== RUN   TestReviewerSetupRepairedDigestAndNativeIdentity/backend
+=== RUN   TestReviewerSetupRepairedDigestAndNativeIdentity/image
+=== RUN   TestReviewerSetupRepairedDigestAndNativeIdentity/key-hardlink
+=== RUN   TestReviewerSetupRepairedDigestAndNativeIdentity/description-hardlink
+=== RUN   TestReviewerSetupRepairedDigestAndNativeIdentity/key-replacement
+=== RUN   TestReviewerSetupRepairedDigestAndNativeIdentity/description-replacement
+=== RUN   TestReviewerSetupRepairedDigestAndNativeIdentity/podman-positive
+--- PASS: TestReviewerSetupRepairedDigestAndNativeIdentity (0.08s)
+    --- PASS: TestReviewerSetupRepairedDigestAndNativeIdentity/machine (0.01s)
+    --- PASS: TestReviewerSetupRepairedDigestAndNativeIdentity/boot (0.00s)
+    --- PASS: TestReviewerSetupRepairedDigestAndNativeIdentity/architecture (0.01s)
+    --- PASS: TestReviewerSetupRepairedDigestAndNativeIdentity/worker (0.00s)
+    --- PASS: TestReviewerSetupRepairedDigestAndNativeIdentity/config (0.00s)
+    --- PASS: TestReviewerSetupRepairedDigestAndNativeIdentity/backend (0.00s)
+    --- PASS: TestReviewerSetupRepairedDigestAndNativeIdentity/image (0.00s)
+    --- PASS: TestReviewerSetupRepairedDigestAndNativeIdentity/key-hardlink (0.00s)
+    --- PASS: TestReviewerSetupRepairedDigestAndNativeIdentity/description-hardlink (0.00s)
+    --- PASS: TestReviewerSetupRepairedDigestAndNativeIdentity/key-replacement (0.01s)
+    --- PASS: TestReviewerSetupRepairedDigestAndNativeIdentity/description-replacement (0.01s)
+    --- PASS: TestReviewerSetupRepairedDigestAndNativeIdentity/podman-positive (0.01s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/remotework	1.100s

@@ -14,7 +14,29 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
 | Release | MIT source, native candidate builds and component evidence | Actual Homebrew/WinGet and final six-target packages/reproducibility, attack matrix and final independent review |
 
-## Current 184: preserve the outer policy in a fresh Homebrew fixture
+## Current 185: explicit remote setup and a narrow native Git correction
+
+Added administrator-only public worker descriptions and owner-private canonical
+remote profiles with independently pinned administrator digest/host key and a
+separate transport-key domain. Setup creates no worker transaction, connects to
+no server and grants no backend/VM/PTY/online admission. Review integration gaps
+in native evidence flags and Windows fixture DACL protection are fixed.
+Full local race/vet, focused controls and an actual local Linux CLI setup pass;
+fresh six-native owner and Linux-root descriptor acceptance remain pending.
+
+Original84 native Windows/Linux both architectures pass by API; both macOS
+fixtures fail during local Git clone before cache/user/package tests. Original
+small ZIPs/source blobs/full tree verify that failure. A fixture-only two-path
+Git configuration fixes the synthetic reproduction, preserving the outer policy;
+actual macOS repair remains pending. [Evidence and reviews](harness/evidence/185-remote-setup-native-git.md).
+
+Full product BLOCKED/all80 aggregate gates pending; goal active. Existing guard/
+SSH protocol and mandatory scope unchanged. Same branch/draft PR #2; no merge/
+publication. Continue actual native setup/package results, then the common VM/
+WSL2, PTY/recovery, enforced online/separate limited real-agent, trusted-app,
+final package/repro/full attack-matrix/review requirements.
+
+## Historical 184: preserve the outer policy in a fresh Homebrew fixture
 
 Implemented a disposable native macOS fixture with a fresh disabled-login,
 non-admin account and offline custom Homebrew prefix. Every brew command retains

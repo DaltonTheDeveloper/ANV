@@ -1,6 +1,6 @@
 # ANV review brief
 
-Updated 2026-12-04, increment 184. Same `feat/anv-v0.1-verification` and
+Updated 2026-12-04, increment 185. Same `feat/anv-v0.1-verification` and
 [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Full product BLOCKED; goal active; all 80 aggregate completion gates pending.**
 These aggregate gates each require more than the passing component tests.
@@ -34,6 +34,28 @@ There is no defensible date for full completion while the remaining implementati
 and native/online acceptance are unmeasured.
 
 ## Read this before judging progress
+
+### Latest 185: explicit remote setup and a narrow native Git correction
+
+Added administrator-only public worker descriptions and owner-private canonical
+remote profiles with independently pinned administrator digest/host key and a
+separate transport-key domain. Setup creates no worker transaction, connects to
+no server and grants no backend/VM/PTY/online admission. Review integration gaps
+in native evidence flags and Windows fixture DACL protection are fixed.
+Full local race/vet, focused controls and an actual local Linux CLI setup pass;
+fresh six-native owner and Linux-root descriptor acceptance remain pending.
+
+Original84 native Windows/Linux both architectures pass by API; both macOS
+fixtures fail during local Git clone before cache/user/package tests. Original
+small ZIPs/source blobs/full tree verify that failure. A fixture-only two-path
+Git configuration fixes the synthetic reproduction, preserving the outer policy;
+actual macOS repair remains pending. [Evidence and reviews](../../harness/evidence/185-remote-setup-native-git.md).
+
+Full product BLOCKED/all80 aggregate gates pending; goal active. Existing guard/
+SSH protocol and mandatory scope unchanged. Same branch/draft PR #2; no merge/
+publication. Continue actual native setup/package results, then the common VM/
+WSL2, PTY/recovery, enforced online/separate limited real-agent, trusted-app,
+final package/repro/full attack-matrix/review requirements.
 
 ### Latest 184: preserve the outer policy in a fresh Homebrew fixture
 

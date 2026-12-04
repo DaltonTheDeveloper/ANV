@@ -91,6 +91,90 @@ func TestRemoteWorkerRootProtocolOrderingAndRefusals(t *testing.T) {
 	t.Log("ANV_REMOTE_ROOT_PROTOCOL_PASS")
 }
 
+func TestRemoteWorkerRootDescriptionAndRefusals(t *testing.T) {
+	if os.Geteuid() != 0 {
+		if os.Getenv("ANV_REQUIRE_ROOT_PROTOCOL") == "1" {
+			t.Fatal("mandatory root description control did not run as root")
+		}
+		t.Skip("native isolated root descriptor fixture required")
+	}
+	for _, mode := range []string{"actual-self", "changed-config", "replaced-config", "changed-identity", "public-state", "noncanonical", "cancel"} {
+		t.Run(mode, func(t *testing.T) {
+			base, states := privateFixture(t), privateFixture(t)
+			c := WorkerConfig{workerKind, "docker", "sha256:" + strings.Repeat("d", 64), states, ""}
+			raw, _ := json.Marshal(c)
+			name := filepath.Join(base, "config.json")
+			fixtureWrite(t, name, raw)
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			if mode == "public-state" {
+				if e := os.Chmod(states, 0755); e != nil {
+					t.Fatal(e)
+				}
+			}
+			if mode == "noncanonical" {
+				if e := os.WriteFile(name, append(raw, '\n'), 0600); e != nil {
+					t.Fatal(e)
+				}
+			}
+			calls := 0
+			identity := func() (string, string, string, error) {
+				calls++
+				if calls == 1 {
+					if mode == "changed-config" {
+						if e := os.WriteFile(name, bytes.Replace(raw, []byte("sha256:"), []byte("changed:"), 1), 0600); e != nil {
+							t.Fatal(e)
+						}
+					}
+					if mode == "replaced-config" {
+						if e := os.Rename(name, name+".retained"); e != nil {
+							t.Fatal(e)
+						}
+						fixtureWrite(t, name, raw)
+					}
+					if mode == "cancel" {
+						cancel()
+					}
+				}
+				x := strings.Repeat("b", 64)
+				if mode == "changed-identity" && calls > 1 {
+					x = strings.Repeat("c", 64)
+				}
+				return strings.Repeat("a", 32), "11111111-2222-3333-4444-555555555555", x, nil
+			}
+			var data []byte
+			var e error
+			if mode == "actual-self" {
+				data, e = Describe(ctx, name)
+			} else {
+				data, e = describeUsing(ctx, name, identity)
+			}
+			if mode == "actual-self" {
+				var d Description
+				if e != nil || canonical(data, &d) != nil || !d.valid() || d.Image != c.Image || d.ConfigSHA256 != hash(raw) || bytes.Contains(data, []byte(states)) {
+					t.Fatal("actual native description", e)
+				}
+				w, e := openRunningWorker()
+				if e != nil {
+					t.Fatal(e)
+				}
+				m, b, x, e := w.identity()
+				closed := w.file.Close()
+				if e != nil || closed != nil || d.Machine != m || d.Boot != b || d.WorkerSHA256 != x {
+					t.Fatal("held running-image description")
+				}
+			} else if e == nil || len(data) != 0 {
+				t.Fatal("refused descriptor published")
+			}
+			entries, e := os.ReadDir(states)
+			if e != nil || len(entries) != 0 {
+				t.Fatal("describe allocated worker state")
+			}
+		})
+	}
+	t.Log("ANV_REMOTE_ROOT_DESCRIPTION_PASS")
+}
+
 type cancelResultWriter struct {
 	buffer *bytes.Buffer
 	cancel context.CancelFunc
