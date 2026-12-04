@@ -1,0 +1,9 @@
+test_archive_rejects_extra_links_setid_duplicates_and_changed_bytes (test_homebrew_package.HomebrewPackageTests.test_archive_rejects_extra_links_setid_duplicates_and_changed_bytes) ... ok
+test_bad_input_checksum_architecture_source_and_existing_paths (test_homebrew_package.HomebrewPackageTests.test_bad_input_checksum_architecture_source_and_existing_paths) ... ok
+test_deterministic_archive_and_local_recipe (test_homebrew_package.HomebrewPackageTests.test_deterministic_archive_and_local_recipe) ... ok
+test_local_uri_cannot_inject_ruby (test_homebrew_package.HomebrewPackageTests.test_local_uri_cannot_inject_ruby) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.021s
+
+OK

@@ -1,0 +1,80 @@
+{
+  "classification": "ACTUAL_NATIVE_ISOLATED_ROOT_DEBIAN_COMPONENT_ONLY",
+  "source_commit": "91997dcebe91d9c426b9580051ee583edcbc642c",
+  "architecture": "arm64",
+  "candidate_sha256": "b65d5ec12d46d032c43a2ba88afe68591e2792d25828b8154562706afe60985c",
+  "package_sha256": "8ee46768cf328212ba8f3df3ebe033501c603725863f12b0e570c7ddf430ab81",
+  "repeated_packages_identical": true,
+  "closed_payload_no_hooks": true,
+  "native_installed_version": true,
+  "dedicated_root_install_query_purge": true,
+  "synthetic_originals_retained": true,
+  "retained_fixture_root": "/tmp/anv-deb-install-29x33ple",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/sudo",
+        "-n",
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "LC_ALL=C",
+        "/usr/bin/dpkg",
+        "--root=/tmp/anv-deb-install-29x33ple/root",
+        "--admindir=/tmp/anv-deb-install-29x33ple/root/var/lib/dpkg",
+        "--log=/tmp/anv-deb-install-29x33ple/dpkg.log",
+        "--no-triggers",
+        "--install",
+        "/home/runner/work/_temp/anv-debian-evidence/build-a.deb"
+      ],
+      "exit_code": 0,
+      "stdout": "Selecting previously unselected package anv-development.\n(Reading database ... 0 files and directories currently installed.)\nPreparing to unpack .../build-a.deb ...\nUnpacking anv-development (0.1.0~rc.1) ...\nSetting up anv-development (0.1.0~rc.1) ...\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/anv-deb-install-29x33ple/root/usr/bin/anv",
+        "version"
+      ],
+      "exit_code": 0,
+      "stdout": "anv 0.1.0-rc.1 (experimental; see RELEASE_GATE.json)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/dpkg-query",
+        "--admindir=/tmp/anv-deb-install-29x33ple/root/var/lib/dpkg",
+        "--show",
+        "--showformat=${Package} ${Version} ${Architecture} ${Status}\n",
+        "anv-development"
+      ],
+      "exit_code": 0,
+      "stdout": "anv-development 0.1.0~rc.1 arm64 install ok installed\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/sudo",
+        "-n",
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "LC_ALL=C",
+        "/usr/bin/dpkg",
+        "--root=/tmp/anv-deb-install-29x33ple/root",
+        "--admindir=/tmp/anv-deb-install-29x33ple/root/var/lib/dpkg",
+        "--log=/tmp/anv-deb-install-29x33ple/dpkg.log",
+        "--no-triggers",
+        "--purge",
+        "anv-development"
+      ],
+      "exit_code": 0,
+      "stdout": "(Reading database ... 10 files and directories currently installed.)\nRemoving anv-development (0.1.0~rc.1) ...\n",
+      "stderr": ""
+    }
+  ],
+  "builder_sha256": "70d50c45d2c8448125c82e2c6fbd1f344696d7cf3dd7d70c96cd3db7e24e6494",
+  "driver_sha256": "13587549635294a1e246678abf5ab99b9c8655d010e634ed742fb449a40924eb",
+  "full_product_completion": false,
+  "publication_authorized": false
+}

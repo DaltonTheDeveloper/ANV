@@ -1,0 +1,125 @@
+{
+  "scope": "reviewed local Homebrew development tooling/local archive controls; original native2archDebian and PodmanARMcomponent receipts, AMDtimeout retained; actualHomebrew pending",
+  "files": [
+    {
+      "path": "harness/evidence/181-completion-tests.txt",
+      "bytes": 111,
+      "sha256": "f9a33b7e5349196c4cad0096f475f8245ddb08adb3c683ea2d07c9a8b7f72f10"
+    },
+    {
+      "path": "harness/evidence/181-debian-artifact-pins.json",
+      "bytes": 2756,
+      "sha256": "4f1e9a7642faf0106e655fa18f8e85286e5aa5243954d6a75a071a3bacc1a6cb"
+    },
+    {
+      "path": "harness/evidence/181-debian-verification.json",
+      "bytes": 1823,
+      "sha256": "5ffcaa64f03c237aa48021511e002b79c46852e70e7a4f54f0c29af34bb9077f"
+    },
+    {
+      "path": "harness/evidence/181-early-review.md",
+      "bytes": 3873,
+      "sha256": "d75d0fab4e925fea502ddcf3216047f260ccfcab494997da402a446daf6366e6"
+    },
+    {
+      "path": "harness/evidence/181-final-source-manifest.json",
+      "bytes": 610,
+      "sha256": "8221fa8551007256e29b83e659b4edac1da8854206be43d295f2b1903ab40a69"
+    },
+    {
+      "path": "harness/evidence/181-homebrew-debian-podman.md",
+      "bytes": 5998,
+      "sha256": "43a25108cc5ca588f4f0de47816d28cda1e0fd6f4147c400450efc951c958a46"
+    },
+    {
+      "path": "harness/evidence/181-homebrew-tests.txt",
+      "bytes": 724,
+      "sha256": "7e9395ab55c2effb5753efcc51cd22d5110c40d1b4ab0f1b9c2e79bda74aecc7"
+    },
+    {
+      "path": "harness/evidence/181-native-status.json",
+      "bytes": 1208,
+      "sha256": "080445629c048adbdd43a4fdd28da26368d7719fe234282d32a62a5e6087c8c1"
+    },
+    {
+      "path": "harness/evidence/181-original-debian-development-linux-amd64-commands.jsonl",
+      "bytes": 1672,
+      "sha256": "e2bdb73e002de0866d7612c8fc6eac6cda3ea850d6553e880f64a93219b2dbdc"
+    },
+    {
+      "path": "harness/evidence/181-original-debian-development-linux-amd64-debian-package.json",
+      "bytes": 2974,
+      "sha256": "6b4ed0f2dc2aadaac652f50359e48ce973f20bb9a7e989fab4f64e84181da071"
+    },
+    {
+      "path": "harness/evidence/181-original-debian-development-linux-amd64-pending.json",
+      "bytes": 218,
+      "sha256": "f6321a00e6c05f77d8d3b517d82ba8891f2090b712e5e59d8282092af8427a7a"
+    },
+    {
+      "path": "harness/evidence/181-original-debian-development-linux-arm64-commands.jsonl",
+      "bytes": 1672,
+      "sha256": "00b2073a4e9e122ce4a5bd796bb401672aa3159c316e367ae4e2363519118f34"
+    },
+    {
+      "path": "harness/evidence/181-original-debian-development-linux-arm64-debian-package.json",
+      "bytes": 2974,
+      "sha256": "f7fb617265da280bf4c571fa784262abf156706af960e23bbcbaf10538b0a43b"
+    },
+    {
+      "path": "harness/evidence/181-original-debian-development-linux-arm64-pending.json",
+      "bytes": 218,
+      "sha256": "7a2a597202dd6e904c2366745b2e773e6e2f9379a49cadfa1d14e964c74e7050"
+    },
+    {
+      "path": "harness/evidence/181-original-podman-finite-work-amd64-remote-signed.zip",
+      "bytes": 193502,
+      "sha256": "e3574d8b34398bdf354fc70099df1a20b61c88ee7dc68de44591f8cca287df1e"
+    },
+    {
+      "path": "harness/evidence/181-original-podman-finite-work-arm64-remote-signed.zip",
+      "bytes": 229748,
+      "sha256": "8a2080d8a717be9df4ebbc64934432b62ce96b597436e5c0d132d7269467da4b"
+    },
+    {
+      "path": "harness/evidence/181-podman-artifact-pins.json",
+      "bytes": 867,
+      "sha256": "d209a1dd8c0a5dfe66f8541f6bd06f9eec124ac86b94dcc81a86d93f81213549"
+    },
+    {
+      "path": "harness/evidence/181-podman-status.json",
+      "bytes": 503,
+      "sha256": "f027564efae2470d6f3ea7b8bdd2736086ed89f5d67ab7b427cd9ed542dedc63"
+    },
+    {
+      "path": "harness/evidence/181-podman-verification.json",
+      "bytes": 1165,
+      "sha256": "a590f525e0cb46f570b347a24efe0ddf5f217bd110bd481e6d4dfd6e599b0256"
+    },
+    {
+      "path": "harness/evidence/181-review-archive-tests.txt",
+      "bytes": 724,
+      "sha256": "9fa087320d04c93bd9ca5dec59ff63080bbbefac453875174cd7c2c6375e6b3f"
+    },
+    {
+      "path": "harness/evidence/181-security-review.hashes.json",
+      "bytes": 1868,
+      "sha256": "2add6570159be7906096c7692e4e6a9a8eb48eeffe1242469b708e80021a5044"
+    },
+    {
+      "path": "harness/evidence/181-security-review.md",
+      "bytes": 4579,
+      "sha256": "9c1bf04e8c6de7086b05735fee90b4e89c2045075c619c6bb8cce25f98252355"
+    },
+    {
+      "path": "harness/evidence/181-source-manifest.json",
+      "bytes": 610,
+      "sha256": "a5a57c8d579cc43078d2e28a8a9aa579612461816a8730dc51821fd387d6da59"
+    },
+    {
+      "path": "harness/evidence/181-source-tests.txt",
+      "bytes": 102,
+      "sha256": "da9719724e71a545432c970aa794d4a22b4199b138bfc73de1e493f636931821"
+    }
+  ]
+}

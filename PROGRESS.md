@@ -12,9 +12,34 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | CLI and vault | Common literal dotenv, encrypted owner-private storage, inert references, retained originals, migration/rotation/backup/recovery and signed projections; scoped six-native tests recorded | Portable trusted-application injection, exhaustive faults, actual WSL2 and current full-product native acceptance |
 | Coding workflow | Offline edit/test/subprocess/reviewed create/edit/delete patches; Docker and explicit experimental Podman finite/terminal paths on admitted native rootful Linux | Remaining Podman remote qualification, equivalent desktop VM/WSL2 paths, full cancellation and recovery |
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
-| Release | MIT source, native candidate builds and component evidence | Native Debian install verification, Homebrew/WinGet and final six-target packages/reproducibility, attack matrix and final independent review |
+| Release | MIT source, native candidate builds and component evidence | Actual Homebrew/WinGet and final six-target packages/reproducibility, attack matrix and final independent review |
 
-## Current 180: verify both Docker remote architectures; fix dpkg PATH
+## Current 181: Homebrew development tooling and actual package results
+
+Implemented macOS AMD64/ARM64 local archive/formula generation and a native
+install/test/remove fixture. Four local archive/URI/refusal controls pass;
+actual Homebrew/macOS behavior remains pending. Review found missing autoremove
+suppression and an untap-parent assumption; both are fixed. Every brew command
+requires the fixture's deny-network profile and recognized fixed configuration.
+This does not provide ANV macOS agent/backend or native secret-injection admission.
+[Implementation, original review findings and exact limits](harness/evidence/181-homebrew-debian-podman.md).
+
+Source31a74a6 has six native jobs and assembly PASS by API status. Both original
+Debian component receipts verify source/full-tree, repeat package bytes and actual
+isolated install/query/version/purge with retained synthetic metadata. Other full
+native/source/assembly payloads were not reread. Sourcec836 Podman ARM64 remote
+passes original strict five-case receipt checks; AMD64 passes early controls then
+exceeds the full-case300s bound. Cause unknown; original failure/state retained,
+no timeout waiver or whole-backend qualification. Docker2arch proof remains180.
+
+Full release BLOCKED/all80 aggregate gates pending; goal active, same branch/draft
+PR #2, no merge/publication. Next inspect fresh AMD64 Podman/native Homebrew
+results, improve bounded failure diagnostics if needed, and finish common native/
+VM/WSL2 setup/recovery, PTY/cancellation, enforced online/separate limited real
+agents, portable trusted-app injection, WinGet/final packages/repro/attack matrix/
+final review. Runner/account choices remain owner-deferred.
+
+## Historical 180: verify both Docker remote architectures; fix dpkg PATH
 
 Sourcec836ec7 now passes both actual native Linux Docker remote jobs. Both original
 ZIPs verify exact PR merge checkout/full tree, API digest/size, five cases/five

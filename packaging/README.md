@@ -34,7 +34,8 @@ exact transaction rather than deleting directories recursively.
 
 Native CI tests install/version, overwrite refusal, tamper/removal refusal,
 successful uninstall and retained unrelated/original/vault data on each target.
-Homebrew, WinGet and final release packages remain unfinished requirements.
+WinGet and final release packages remain unfinished requirements. Homebrew local
+development artifacts are implemented below; native acceptance is pending.
 The historical Homebrew template is not a published or qualified formula.
 
 ## Offline Debian development candidates
@@ -68,9 +69,54 @@ python3 harness/debian_package.py NATIVE_CORE_OUTPUT /absolute/new-evidence --in
 
 This requires matching completed native-core output and passwordless fixture
 sudo. Local deterministic archive/refusal and actual AMD64 extraction/version
-controls pass; actual native AMD64/ARM64 package-manager install/purge CI remains
-pending. The separate `debian-development-linux-*` Actions artifacts and successful
+controls pass. Source31a74a6 actual native AMD64/ARM64 isolated install/query/version/
+purge receipts pass original archive/source/command verification; this is a package
+component, not a full-product native gate. The separate `debian-development-linux-*`
+Actions artifacts and successful
 producer job are required before claiming that component. The readable JSON alone
 is insufficient. No package has been published; full-product completion, other
 Linux package formats, Homebrew/WinGet and final package reproducibility remain
 unqualified. There is no automatic update, elevation or installation fallback.
+
+## Local Homebrew development artifacts on macOS
+
+Create a deterministic archive and static local-file formula from a matching
+native macOS candidate and independently verified digest:
+
+```sh
+python3 packaging/build_homebrew.py /absolute/anv-darwin-arm64 VERIFIED_SHA256 arm64 SOURCE_COMMIT /absolute/new-output
+```
+
+Use `amd64` for an actual Intel candidate. The builder never executes its input.
+It checks bounded held regular bytes, SHA256 and a thin Mach-O64 architecture
+header, then creates a fixed archive containing the binary, license, notices and
+development metadata. Those labels are not native/source attestation. The generated
+formula refers only to the exact local archive URI/SHA; its URI is host-bound and
+must be regenerated when moving the archive. No published tap, release URL,
+service, credential or account is supplied. Existing outputs refuse; interrupted
+new outputs may remain for inspection.
+
+Actual install/test/remove acceptance requires a dedicated native macOS fixture
+with completed native-core output, cached native Homebrew/Ruby and sandbox-exec:
+
+```sh
+python3 harness/homebrew_package.py NATIVE_CORE_OUTPUT /absolute/new-evidence --install-fixture
+```
+
+It refuses existing ANV targets and creates a unique local tap without fetching
+a remote. All Homebrew commands inherit a mandatory deny-network OS profile,
+with real loopback/startup positives and a specific network-denial control.
+Isolated HOME/cache/temp/logs, disabled update/analytics/cleanup/upgrade/autoremove,
+and recognized fixed configuration prevent ambient setup becoming an install
+fallback. Missing cached prerequisites or unsupported sandboxing refuse. There
+is no online, force or generic cleanup fallback. Installed bytes/version and
+`brew test` must pass; then only the owned new keg/tap are removed, and previous
+formula versions/synthetic original metadata must remain. Failure retains state.
+System Homebrew and the host remain trusted.
+
+Local inert-header archive/URI/refusal controls pass. Homebrew/Ruby and native
+macOS execution were NOT run on this Linux workspace; both native acceptance
+jobs are pending. This fixture's network profile is package-test administration,
+not ANV macOS agent/backend or native secret-injection admission. Final
+distributable formula/bottle, signing/publication and full-product gates remain
+unqualified.

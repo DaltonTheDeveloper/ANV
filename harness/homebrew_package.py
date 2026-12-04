@@ -1,0 +1,244 @@
+"""Dedicated native macOS local-formula fixture; no remote tap or publication.
+
+Requires preinstalled native Homebrew/Ruby and sandbox-exec. Unknown/failing
+installation state is retained, never repaired by force/cleanup/bootstrap.
+"""
+import argparse
+import hashlib
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import json
+import os
+from pathlib import Path
+import platform
+import pwd
+import secrets
+import subprocess
+import sys
+import tempfile
+import threading
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT/'packaging'))
+import build_homebrew
+
+PROFILE = '(version 1) (allow default) (deny network*)'
+VERSION_OUTPUT = b'anv 0.1.0-rc.1 (experimental; see RELEASE_GATE.json)\n'
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def exists(path):
+    return os.path.lexists(path)
+
+
+def identity(path):
+    s = path.lstat()
+    return s.st_dev, s.st_ino
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError('Optimized validation refused')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('native_directory')
+    parser.add_argument('output')
+    parser.add_argument('--install-fixture', action='store_true', required=True)
+    args = parser.parse_args()
+    assert platform.system() == 'Darwin' and os.geteuid() != 0
+    arch = {'x86_64': 'amd64', 'arm64': 'arm64'}[platform.machine().lower()]
+    prefix = Path('/opt/homebrew' if arch == 'arm64' else '/usr/local')
+    brew = prefix/'bin/brew'
+    assert brew.is_file() and Path('/usr/bin/sandbox-exec').is_file(), 'Cached native Homebrew/sandbox prerequisite'
+    expected_repository = prefix if arch == 'arm64' else prefix/'Homebrew'
+    brew_file = brew.resolve(strict=True)
+    assert brew_file == expected_repository/'bin/brew'
+    assert not prefix.is_symlink() and not expected_repository.is_symlink()
+    prefix_identity, repository_identity = identity(prefix), identity(expected_repository)
+    brew_identity, brew_sha = identity(brew_file), sha(brew_file)
+    source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    assert not subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT)
+    native = Path(args.native_directory).resolve()
+    report = json.loads((native/'native-core.json').read_bytes())
+    assert report['source_commit'] == source and report['target'] == 'darwin/'+arch
+    observed = report['runner_observations']
+    assert observed['system'] == 'darwin' and observed['architecture'] == arch
+    assert observed['execution_method'] == 'native' and observed['translated'] is False
+    assert report['two_clean_native_builds_identical'] is True
+    binary = native/f'build-a/anv-darwin-{arch}'
+    binary_sha = sha(binary)
+    assert binary_sha == report['candidate_sha256'] == sha(native/f'build-b/anv-darwin-{arch}') == sha(native/'anv')
+    for build in ('build-a', 'build-b'):
+        assert (native/build/'SOURCE_COMMIT').read_text().strip() == source
+    out = Path(args.output).resolve()
+    assert not out.is_relative_to(ROOT), 'Evidence must stay outside checkout'
+    out.mkdir(mode=0o755, exist_ok=False)
+    fixture = Path(tempfile.mkdtemp(prefix='anv-brew-fixture-')).resolve()
+    for name in ['home', 'cache', 'tmp', 'logs']:
+        (fixture/name).mkdir(mode=0o700)
+    retained = fixture/'home/synthetic-owner'
+    retained.mkdir(mode=0o700)
+    originals = {'.env': b'API_KEY=synthetic-brew-retained-control\n',
+                 'vault.bin': b'synthetic-brew-retained-encrypted-vault\n',
+                 'unrelated.txt': b'synthetic-brew-unrelated\n'}
+    original_metadata = {}
+    for name, data in originals.items():
+        p = retained/name
+        p.write_bytes(data)
+        s = p.stat()
+        original_metadata[name] = (s.st_dev, s.st_ino, s.st_mode, s.st_mtime_ns)
+    user = pwd.getpwuid(os.getuid()).pw_name
+    env = {'PATH': str(prefix/'bin')+':/usr/bin:/bin:/usr/sbin:/sbin',
+           'HOME': str(fixture/'home'), 'TMPDIR': str(fixture/'tmp')+'/',
+           'USER': user, 'LOGNAME': user, 'SHELL': '/bin/bash', 'LC_ALL': 'C',
+           'HOMEBREW_CACHE': str(fixture/'cache'), 'HOMEBREW_TEMP': str(fixture/'tmp'),
+           'HOMEBREW_LOGS': str(fixture/'logs'), 'HOMEBREW_NO_ANALYTICS': '1',
+           'HOMEBREW_NO_AUTO_UPDATE': '1', 'HOMEBREW_NO_INSTALL_FROM_API': '1',
+           'HOMEBREW_NO_INSTALL_CLEANUP': '1', 'HOMEBREW_NO_INSTALL_UPGRADE': '1',
+           'HOMEBREW_NO_AUTOREMOVE': '1',
+           'HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK': '1', 'HOMEBREW_NO_ENV_HINTS': '1'}
+    pending = {'classification': 'PENDING_LOCAL_HOMEBREW_FIXTURE', 'source_commit': source,
+               'retained_fixture': str(fixture), 'full_product_completion': False}
+    build_homebrew.write_new(out/'pending.json', (json.dumps(pending, indent=2)+'\n').encode())
+    build_homebrew.write_new(out/'commands.jsonl', b'')
+    commands = []
+    tap, formula_path, formula_sha, tap_identity = None, None, None, None
+    namespace, namespace_identity = None, None
+    keg, keg_identity = None, None
+    held_archives = {}
+    def command(argv, expected=0, sandboxed=True):
+        assert not prefix.is_symlink() and identity(prefix) == prefix_identity
+        assert not expected_repository.is_symlink() and identity(expected_repository) == repository_identity
+        assert brew.resolve(strict=True) == brew_file and identity(brew_file) == brew_identity and sha(brew_file) == brew_sha
+        assert all(sha(path) == digest for path, digest in held_archives.items())
+        if namespace is not None:
+            assert not namespace.is_symlink() and identity(namespace) == namespace_identity
+        if tap is not None:
+            assert not tap.is_symlink() and identity(tap) == tap_identity
+            assert sha(formula_path) == formula_sha
+        if keg is not None:
+            assert not keg.is_symlink() and identity(keg) == keg_identity
+        actual = (['/usr/bin/sandbox-exec', '-p', PROFILE] if sandboxed else []) + [str(x) for x in argv]
+        run = subprocess.run(actual, cwd=fixture, env=env, capture_output=True, timeout=180)
+        assert len(run.stdout) <= 1 << 20 and len(run.stderr) <= 1 << 20
+        row = {'argv': actual, 'exit_code': run.returncode,
+               'stdout': run.stdout.decode('utf-8', 'strict'), 'stderr': run.stderr.decode('utf-8', 'strict')}
+        commands.append(row)
+        with (out/'commands.jsonl').open('a') as stream:
+            stream.write(json.dumps(row)+'\n')
+            stream.flush()
+            os.fsync(stream.fileno())
+        assert run.returncode == expected, 'Fixture command failed; retain state and do not bootstrap/force cleanup'
+        return run.stdout
+    # A working client outside and a specific EPERM/EACCES inside distinguish
+    # actual network denial from a broken sandbox/interpreter/client.
+    class Handler(BaseHTTPRequestHandler):
+        requests = 0
+        def do_GET(self):
+            Handler.requests += 1
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b'ANV_BREW_NETWORK_POSITIVE\n')
+        def log_message(self, *unused):
+            pass
+    server = HTTPServer(('127.0.0.1', 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, kwargs={'poll_interval': 0.05})
+    thread.start()
+    client = ("import socket,sys\ntry:\n s=socket.create_connection(('127.0.0.1',int(sys.argv[1])),2)\n"
+              " s.sendall(b'GET / HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n')\n data=b''\n"
+              " while True:\n  part=s.recv(4096)\n  if not part:break\n  data+=part\n"
+              " s.close();assert data.endswith(b'ANV_BREW_NETWORK_POSITIVE\\n');print('ANV_NETWORK_REACHED')\n"
+              "except OSError as e:\n print('ANV_NETWORK_ERRNO='+str(e.errno));sys.exit(77 if e.errno in (1,13) else 3)\n")
+    try:
+        assert command([sys.executable, '-c', client, str(server.server_port)], sandboxed=False) == b'ANV_NETWORK_REACHED\n'
+        assert command([sys.executable, '-c', "print('ANV_BREW_SANDBOX_STARTED')"]) == b'ANV_BREW_SANDBOX_STARTED\n'
+        denial = command([sys.executable, '-c', client, str(server.server_port)], expected=77)
+        assert denial in [b'ANV_NETWORK_ERRNO=1\n', b'ANV_NETWORK_ERRNO=13\n'] and Handler.requests == 1
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+        assert not thread.is_alive()
+    brew_version = command([brew, '--version']).decode('utf-8', 'strict')
+    assert brew_version.startswith('Homebrew ')
+    brew_config = command([brew, 'config']).decode('utf-8', 'strict')
+    for name in ['HOMEBREW_NO_AUTOREMOVE', 'HOMEBREW_NO_INSTALL_CLEANUP', 'HOMEBREW_NO_INSTALL_UPGRADE',
+                 'HOMEBREW_NO_AUTO_UPDATE', 'HOMEBREW_NO_INSTALL_FROM_API', 'HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK']:
+        assert name+': set' in brew_config, 'Homebrew must recognize the fixed no-mutation/cache settings'
+    assert command([brew, '--prefix']).decode().strip() == str(prefix)
+    repository = Path(command([brew, '--repository']).decode().strip())
+    assert repository == (prefix if arch == 'arm64' else prefix/'Homebrew')
+    assert repository.is_dir() and not repository.is_symlink()
+    cellar = Path(command([brew, '--cellar']).decode().strip())
+    assert cellar == prefix/'Cellar'
+    before = command([brew, 'list', '--formula', '--versions'])
+    assert not any(line.split()[0].endswith('anv-development') for line in before.decode().splitlines())
+    rack = cellar/'anv-development'
+    assert not exists(rack) and not exists(prefix/'bin/anv') and not exists(prefix/'opt/anv-development')
+    a, b = out/'build-a', out/'build-b'
+    package_sha = build_homebrew.build(binary, binary_sha, arch, source, a)
+    assert package_sha == build_homebrew.build(binary, binary_sha, arch, source, b)
+    archive = a/f'anv-development-darwin-{arch}.tar.gz'
+    assert sha(archive) == package_sha == sha(b/archive.name)
+    held_archives = {archive: package_sha, b/archive.name: package_sha}
+    tap_root = repository/'Library/Taps'
+    assert not tap_root.is_symlink()
+    tap_root.mkdir(mode=0o755, exist_ok=True)
+    namespace = tap_root/('anv-fixture-'+secrets.token_hex(8))
+    namespace.mkdir(mode=0o755)
+    namespace_identity = identity(namespace)
+    created_tap = namespace/'homebrew-development'
+    created_tap.mkdir(mode=0o755)
+    (created_tap/'Formula').mkdir(mode=0o755)
+    formula_path = created_tap/'Formula/anv-development.rb'
+    build_homebrew.write_new(formula_path, (a/'anv-development.rb').read_bytes())
+    formula_sha = sha(formula_path)
+    tap_identity, tap = identity(created_tap), created_tap
+    full_tap = namespace.name+'/development'
+    full_formula = full_tap+'/anv-development'
+    command(['/usr/bin/git', '-C', tap, 'init', '--quiet'])
+    command([brew, 'install', '--formula', '--build-from-source', full_formula])
+    assert sha(archive) == package_sha and sha(b/archive.name) == package_sha
+    assert rack.is_dir() and not rack.is_symlink()
+    versions = list(rack.iterdir())
+    assert len(versions) == 1 and versions[0].name == build_homebrew.VERSION
+    keg, keg_identity = versions[0], identity(versions[0])
+    installed = keg/'bin/anv'
+    assert installed.is_file() and not installed.is_symlink() and sha(installed) == binary_sha
+    assert installed.stat().st_mode & 0o7777 == 0o755
+    assert (prefix/'bin/anv').is_symlink() and (prefix/'bin/anv').resolve() == installed.resolve()
+    assert command([installed, 'version']) == VERSION_OUTPUT
+    command([brew, 'test', full_formula])
+    command([brew, 'uninstall', '--formula', full_formula])
+    keg = None  # The successful owned uninstall must have removed this exact keg.
+    assert not exists(rack) and not exists(prefix/'bin/anv') and not exists(prefix/'opt/anv-development')
+    assert command([brew, 'list', '--formula', '--versions']) == before
+    command([brew, 'untap', full_tap])
+    tap = None  # Reached only after successful removal of our checked local tap.
+    assert not exists(created_tap)
+    if exists(namespace):
+        assert not namespace.is_symlink() and identity(namespace) == namespace_identity and not list(namespace.iterdir())
+        namespace.rmdir()
+    for name, raw in originals.items():
+        p = retained/name
+        s = p.stat()
+        assert p.read_bytes() == raw and (s.st_dev, s.st_ino, s.st_mode, s.st_mtime_ns) == original_metadata[name]
+    result = {'classification': 'ACTUAL_NATIVE_LOCAL_HOMEBREW_COMPONENT_ONLY',
+              'source_commit': source, 'architecture': arch, 'binary_sha256': binary_sha,
+              'native_core_report_sha256': sha(native/'native-core.json'),
+              'native_runner_observations': observed, 'homebrew_version_stdout': brew_version,
+              'homebrew_config_stdout': brew_config,
+              'trusted_homebrew_entrypoint_sha256': brew_sha,
+              'archive_sha256': package_sha, 'formula_sha256': formula_sha,
+              'same_archive_bytes_twice': True, 'network_positive_and_sandbox_denial': True,
+              'all_brew_commands_network_sandboxed': True, 'exact_installed_binary_version_and_brew_test': True,
+              'owned_keg_and_tap_removed': True, 'prior_formulas_unchanged': True, 'synthetic_originals_retained': True,
+              'commands': commands, 'builder_sha256': sha(ROOT/'packaging/build_homebrew.py'),
+              'driver_sha256': sha(Path(__file__)), 'full_product_completion': False, 'publication_authorized': False}
+    build_homebrew.write_new(out/'homebrew-package.json', (json.dumps(result, indent=2)+'\n').encode())
+    print('Native local Homebrew install/test/remove component PASS; full product remains BLOCKED')
+
+
+if __name__ == '__main__':
+    main()

@@ -54,6 +54,16 @@ jobs:
       - name: Run on native OS and architecture
         shell: bash
         run: python harness/native_core.py '${{ matrix.target }}' native-out
+      - name: Offline local Homebrew native install test and removal
+        if: startsWith(matrix.target, 'darwin/')
+        shell: bash
+        run: python harness/homebrew_package.py native-out "$RUNNER_TEMP/anv-homebrew-evidence" --install-fixture
+      - uses: actions/upload-artifact@v4
+        if: always() && startsWith(matrix.target, 'darwin/')
+        with:
+          name: homebrew-development-${{ matrix.artifact }}
+          path: ${{ runner.temp }}/anv-homebrew-evidence/
+          if-no-files-found: error
       - name: Actual Linux cross-filesystem migration and kernel write failure
         if: startsWith(matrix.target, 'linux/')
         shell: bash
