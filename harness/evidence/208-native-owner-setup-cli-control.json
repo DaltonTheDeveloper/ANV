@@ -1,0 +1,31 @@
+{
+  "kind": "anv-owner-setup-local-control-1",
+  "native_cli_sha256": "ac8579045ec82bfb2255d507bb0adfd04686e1d9e08be1f34273be4fd22d0682",
+  "actual_native_transport_key_generation": true,
+  "actual_native_profile_creation": true,
+  "actual_owned_loopback_handshake_refusal": true,
+  "wrong_descriptor_refused_before_check": true,
+  "provider_input_read_or_created": false,
+  "remote_backend_or_model_executed": false,
+  "native_macos_windows_qualification": false,
+  "commands": [
+    {
+      "command": "remote-profile",
+      "exit_code": 0,
+      "stdout_bytes": 88,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "remote-check",
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 193
+    },
+    {
+      "command": "remote-profile",
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 101
+    }
+  ]
+}

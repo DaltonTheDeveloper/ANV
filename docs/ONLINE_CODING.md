@@ -250,6 +250,86 @@ Use `--expected-owner OS/ARCH` with `--prepare-only` or the explicit remote real
 mode to require the actual native target. Windows uses native private DACLs and
 local drive paths; it has no implicit WSL or local backend fallback.
 
+### Native macOS and Windows owner workflow
+
+The existing driver can create the owner profile from explicit administrator
+bindings, then run the complete finite coding and isolated retest workflow.
+Use an existing native-private transport key whose PUBLIC key the administrator
+has already enrolled in the dedicated Linux service. Transfer the exact worker
+description file, its independently retained SHA256, SSH host wire public key,
+address and restricted user through a trusted administrator channel. The driver
+does not enroll keys, discover hosts, accept a server-observed key, elevate, install
+a VM, provision a worker or repair permissions on supplied files.
+
+Install native Python and Git; Windows also requires the reviewed native
+PowerShell7 installation used by the owner installer. The candidate ANV executable
+must match the actual native owner OS/architecture and an independently retained
+checksum. Use real native absolute paths, a fresh output directory below an
+owner-private parent, and native-private transport, description, public-policy
+and separately limited provider-token input files. On Windows use fixed local
+drive paths with protected current-user owner/DACLs, not UNC, WSL, MSYS or shares.
+Do not place credentials in arguments or the public source tree. A reachable
+pinned Linux Docker worker, its already-present immutable reviewed image and
+matching explicit online policy, and a separately limited funded account remain
+external prerequisites.
+
+For a native Apple Silicon owner, from the exact clean source checkout:
+
+```sh
+python3 harness/online_agent_acceptance.py \
+  --binary /Users/alice/Downloads/anv --binary-sha NATIVE_BINARY_SHA256 \
+  --output /Users/alice/private/new-coding-run --expected-owner darwin/arm64 \
+  --worker-transport-key /Users/alice/private/transport.key \
+  --worker-description /Users/alice/private/worker-description.json \
+  --worker-description-sha TRUSTED_DESCRIPTION_SHA256 \
+  --worker-address worker.example:2222 --worker-user anvworker \
+  --worker-host-key TRUSTED_SSH_WIRE_BASE64 \
+  --image sha256:REVIEWED_LINUX_IMAGE_HEX \
+  --policy /Users/alice/private/online-policy.json --policy-sha POLICY_SHA256 \
+  --auth-file /Users/alice/private/limited-provider.key --auth-sha AUTH_SHA256 \
+  --limited-account-attested --real-codex
+```
+
+The equivalent native Windows ARM64 invocation in PowerShell7 is:
+
+```powershell
+python .\harness\online_agent_acceptance.py `
+  --binary 'C:\Users\Alice\Downloads\anv.exe' --binary-sha NATIVE_BINARY_SHA256 `
+  --output 'C:\Users\Alice\private\new-coding-run' --expected-owner windows/arm64 `
+  --worker-transport-key 'C:\Users\Alice\private\transport.key' `
+  --worker-description 'C:\Users\Alice\private\worker-description.json' `
+  --worker-description-sha TRUSTED_DESCRIPTION_SHA256 `
+  --worker-address worker.example:2222 --worker-user anvworker `
+  --worker-host-key TRUSTED_SSH_WIRE_BASE64 `
+  --image sha256:REVIEWED_LINUX_IMAGE_HEX `
+  --policy 'C:\Users\Alice\private\online-policy.json' --policy-sha POLICY_SHA256 `
+  --auth-file 'C:\Users\Alice\private\limited-provider.key' --auth-sha AUTH_SHA256 `
+  --limited-account-attested --real-codex
+```
+
+Use `darwin/amd64` or `windows/amd64` with the matching native candidate on those
+owners. All six `--worker-*` setup inputs are required together; they cannot be
+mixed with the existing `--remote-worker`/`--remote-sha` profile route or a local
+`--runtime-state`. Partial or mixed setup is rejected before file/tool access.
+The existing explicit-profile route and native Linux local route remain usable.
+
+After native installation and synthetic environment import/staging, the setup
+route creates a NEW private `worker-profile.json` through `remote-profile` and
+requires an actual `remote-check`. Only then may it create the agent profile or
+read limited-provider credentials. Actual `agent-work` still performs its own
+same-connection online capability before auth. The same pinned profile is used
+for saved online work intent and the new offline guarded retest; profile identity
+is checked again afterward. Only the approved application-file patch is replayed,
+with original trusted tests restored for retesting. Returned code runs only in
+the Linux guard; it is never imported or executed on the owner host.
+
+Raw streams and failed/unknown state remain private and retained. Preparation,
+profile creation or a source-free check is not a model/native-platform/VM result.
+`--prepare-only` still performs no worker connection or provider operation. Each
+actual owner target and account/worker combination needs its own successful full
+run before that workflow is qualified; no macOS or Windows model success is
+claimed by these commands or local controls.
+
 The Linux guest can test denial of POSIX paths in its own namespace. Windows
 owner paths are canonical data, with an explicit `win32_open_performed=false`;
 they are never translated into host shares. Common share-path absence is only a

@@ -1,0 +1,31 @@
+{
+  "classification": "SCOPED_WORKFLOW_ARCHITECTURE_ROUTING_REVIEW_NO_BLOCKER",
+  "workflow": ".github/workflows/reviewed-workspace.yml",
+  "workflow_sha256": "61bea30725386f470b39a55258edc7ab045ffed9636b5a72a15541592f671fc2",
+  "comparison_head": "8824fc55dd612d6b55ababf932e404b4b3ebe737",
+  "baseline_workflow_sha256": "1edf5c8ef2ce07783e3bac3619be183388fb5dc5d638925531c6336f3477df8b",
+  "only_declared_worker_architecture_delta": true,
+  "all_other_jobs_and_gating_identical": true,
+  "default_amd64_and_explicit_arm64": true,
+  "validation_before_checkout_actions_build": true,
+  "quoted_environment_value_not_shell_source": true,
+  "native_host_go_image_architecture_aligned": true,
+  "same_provider_free_role_driver_and_public_leaf": true,
+  "shell_validation_controls_exit": {
+    "amd64": 0,
+    "arm64": 0,
+    "<empty>": 1,
+    "x86_64": 1,
+    "arm64\namd64": 1,
+    "amd64; exit 0": 1,
+    "$(exit 0)": 1,
+    "--help": 1
+  },
+  "no_native_execution_or_new_artifact_reads": true,
+  "native_arm64_installation_qualification": false,
+  "notes": [
+    "GitHub chooses a hosted runner before steps; unexpected architecture selects the amd64 runner but the first step refuses before checkout/setup/build.",
+    "Manual dispatch default supplies amd64. Empty/non-choice values deliberately refuse rather than silently selecting a supported build.",
+    "Existing successful AMD64 evidence is not an ARM64 native proof; fresh ARM64 dispatch and closed receipt remain required."
+  ]
+}

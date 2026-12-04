@@ -5,6 +5,12 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      worker_architecture:
+        description: Native Linux architecture for the isolated worker-installer acceptance
+        type: choice
+        required: false
+        default: amd64
+        options: [amd64, arm64]
       run_worker_installer_only:
         description: Install the trusted Linux worker and check it from an ordinary owner without provider credentials
         type: boolean
@@ -64,15 +70,24 @@ jobs:
             ${{ runner.temp }}/anv-online-policy-public/public-native-security.json
           if-no-files-found: error
   worker-installer:
-    name: installed-worker-owner-workflow-linux-amd64
+    name: installed-worker-owner-workflow-linux-${{ inputs.worker_architecture }}
     if: github.event_name == 'workflow_dispatch' && inputs.run_worker_installer_only
-    runs-on: ubuntu-24.04
+    runs-on: ${{ inputs.worker_architecture == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     timeout-minutes: 20
+    env:
+      ANV_WORKER_ARCH: ${{ inputs.worker_architecture }}
     steps:
+      - name: Validate explicit supported worker architecture
+        run: |
+          case "$ANV_WORKER_ARCH" in
+            amd64|arm64) ;;
+            *) exit 1 ;;
+          esac
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version: '1.27.4'
+          architecture: ${{ inputs.worker_architecture }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -94,7 +109,7 @@ jobs:
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/anv-installed-worker-build"
           go build -o "$RUNNER_TEMP/anv-installed-worker-build/anv" ./cmd/anv
-          python3 examples/online-agent/build_context.py amd64 "$RUNNER_TEMP/anv-installed-worker-build/context" --fetch
+          python3 examples/online-agent/build_context.py "$ANV_WORKER_ARCH" "$RUNNER_TEMP/anv-installed-worker-build/context" --fetch
           docker build --network=none --iidfile "$RUNNER_TEMP/anv-installed-worker-build/image.id" "$RUNNER_TEMP/anv-installed-worker-build/context"
       - name: Product worker installation and ordinary-owner pinned source-free check
         run: |
@@ -110,7 +125,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: installed-worker-owner-workflow-linux-amd64
+          name: installed-worker-owner-workflow-linux-${{ inputs.worker_architecture }}
           path: /var/lib/anv-worker-installer-acceptance-public/public-installer-acceptance.json
           if-no-files-found: warn
   real-codex:

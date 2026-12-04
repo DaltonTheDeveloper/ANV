@@ -159,7 +159,7 @@ seed, provider authentication, project vault and original dotenv are excluded.
 
 This is a fresh Linux/systemd Docker setup path, not VM/no-share/WSL2 provisioning
 or automatic privilege elevation. Existing resources and uncertain outcomes
-refuse and remain for inspection. Native installation-to-owner-check acceptance
-is pending; no uninstall, guard recovery or full-product claim follows from
-service activation. Normal owners continue using the native binary installers
+refuse and remain for inspection. Actual native Linux AMD64 installation-to-owner-profile/check passes at8824;
+ARM64 remains pending. No uninstall, guard recovery, VM or full-product claim
+follows from service activation. Normal owners continue using the native binary installers
 above and the pinned worker profile described in the guide.

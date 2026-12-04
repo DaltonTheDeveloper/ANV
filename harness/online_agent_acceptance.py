@@ -155,17 +155,64 @@ def committed_project_fixture(source, tools, run):
     return result
 
 
+REMOTE_SETUP_FIELDS=('worker_transport_key','worker_description','worker_description_sha',
+                     'worker_address','worker_user','worker_host_key')
+REMOTE_CHECK_MESSAGE=b'source-free remote Linux worker check passed; VM/WSL2/PTY/online/full-platform acceptance remains separate\n'
+
+
+def remote_setup_selected(args):
+    """Closed route syntax only, before any file, tool, profile or network I/O."""
+    values=[getattr(args,name,None) for name in REMOTE_SETUP_FIELDS]
+    selected=any(value is not None for value in values)
+    if not selected:return False
+    if (not all(type(value) is str and value and not any(c in value for c in '\x00\r\n') for value in values) or
+            args.remote_worker is not None or args.remote_sha is not None or args.runtime_state is not None):
+        raise ValueError('Complete exclusive trusted worker setup inputs required')
+    for name in ['worker_transport_key','worker_description']:
+        value=getattr(args,name)
+        if not Path(value).is_absolute() or str(Path(value))!=value or os.path.normpath(value)!=value:
+            raise ValueError('Absolute canonical native worker input paths required')
+    if not re.fullmatch('[0-9a-f]{64}',args.worker_description_sha):
+        raise ValueError('Trusted administrator description digest required')
+    return True
+
+
+def prepare_remote_worker_profile(binary,args,output,run):
+    """Use native CLI custody checks; never open the transport/provider keys here.
+
+    The supplied transport key must already be enrolled by the administrator.
+    Profile creation is local setup; only the following real source-free check
+    observes a usable pinned worker. Actual online work repeats its own bound
+    same-connection capability before reading/transmitting provider auth.
+    """
+    if not remote_setup_selected(args):raise ValueError('Explicit worker setup required')
+    profile=output/'worker-profile.json'
+    printed=run([binary,'remote-profile',profile,args.worker_transport_key,args.worker_address,
+                 args.worker_user,args.worker_host_key,args.worker_description,args.worker_description_sha])['stdout']
+    match=re.fullmatch(rb'remote profile digest: ([0-9a-f]{64})\n',printed)
+    if not match:raise ValueError('Canonical native remote profile digest required')
+    expected=match[1].decode()
+    saved=regular(profile,65536)
+    if sha(saved[0])!=expected:raise ValueError('Created worker profile differs from native digest')
+    result=run([binary,'remote-check',profile,expected,args.image])
+    if result!={'stdout':REMOTE_CHECK_MESSAGE,'stderr':b''}:
+        raise ValueError('Complete source-free worker check required')
+    if regular(profile,65536)!=saved:raise ValueError('Worker profile changed during source-free check')
+    return profile,expected,saved
+
+
 def execution_requirements(args, observed):
     """Separate explicit backend/account inputs from driver implementation."""
-    remote=bool(args.remote_worker or args.remote_sha)
+    setup=remote_setup_selected(args)
+    remote=setup or bool(args.remote_worker or args.remote_sha)
     if remote and args.runtime_state:raise ValueError('Remote worker and local runtime selectors are mutually exclusive')
     shared_required=not remote and (observed['system']!='linux' or observed.get('effective_uid')!=0)
     needed=['image','policy','policy_sha','auth_file','auth_sha']
-    needed+=['remote_worker','remote_sha'] if remote or shared_required else ['runtime_state']
+    needed+=list(REMOTE_SETUP_FIELDS) if setup else ['remote_worker','remote_sha'] if remote or shared_required else ['runtime_state']
     missing=[name for name in needed if not getattr(args,name)]
     requirements={
         'dedicated_limited_test_account':'explicit-file-and-owner-attestation-supplied; not-yet-validated' if args.auth_file and args.auth_sha and args.limited_account_attested else 'missing-or-not-attested',
-        'shared_linux_worker':'profile-and-digest-supplied; not-yet-validated' if args.remote_worker and args.remote_sha else 'required-explicit-profile-and-digest' if remote or shared_required else 'explicit-native-root-local-mode',
+        'shared_linux_worker':'trusted-description-and-enrolled-key-supplied; not-yet-validated' if setup else 'profile-and-digest-supplied; not-yet-validated' if args.remote_worker and args.remote_sha else 'required-explicit-profile-and-digest' if remote or shared_required else 'explicit-native-root-local-mode',
         'reviewed_image_and_policy':'explicit-pins-supplied; not-yet-validated' if args.image and args.policy and args.policy_sha else 'missing-explicit-image-or-policy-pins'}
     return remote,shared_required,missing,requirements
 
@@ -285,11 +332,18 @@ def main():
     parser.add_argument('--runtime-state')
     parser.add_argument('--remote-worker')
     parser.add_argument('--remote-sha')
+    parser.add_argument('--worker-transport-key',help='Existing enrolled native-private transport key; never enrolled automatically')
+    parser.add_argument('--worker-description',help='Explicit native-private trusted-administrator descriptor file')
+    parser.add_argument('--worker-description-sha',help='Independently retained administrator descriptor SHA256')
+    parser.add_argument('--worker-address',help='Explicit worker HOST:PORT')
+    parser.add_argument('--worker-user',help='Explicit restricted worker SSH account')
+    parser.add_argument('--worker-host-key',help='Trusted administrator Ed25519 SSH wire public key in base64')
     parser.add_argument('--limited-account-attested',action='store_true')
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--prepare-only',action='store_true')
     mode.add_argument('--real-codex',action='store_true')
     args = parser.parse_args()
+    trusted_worker_setup=remote_setup_selected(args)
     tools=native_tools(args.git)
     output = Path(args.output).absolute()
     if os.name!='nt':output=output.resolve(strict=False)
@@ -299,6 +353,8 @@ def main():
     report = {'classification':'ANV_SYNTHETIC_REAL_CODEX_DEVELOPER_WORKFLOW',
               'real_codex_executed':False,'online_agent_qualified':False,
               'online_work_plan_saved':False,'online_saved_work_plan_used':False,
+              'worker_profile_created_from_trusted_description':False,
+              'source_free_worker_check_before_provider_inputs':False,
               'developer_workflow_pass':False,'full_product_completion':False,
               'publication_authorized':False,'commands':[],
               'raw_streams_private_not_for_automatic_upload':True,
@@ -330,7 +386,7 @@ def main():
     forbidden = [canary.encode(),host_canary.encode()]
     def run(argv, expected=0, env=None, timeout=210, save=None):
         operations = {'agent-profile','agent-work','migrate','doctor','project-stage','project-change-plan',
-                      'remote-work','runtime-init','vault-init','keygen','version','work-plan','work-run'}
+                      'remote-work','remote-profile','remote-check','runtime-init','vault-init','keygen','version','work-plan','work-run'}
         if (str(argv[0]) == str(tools.get('bash')) and str(argv[1]) == str(ROOT/'packaging/install.sh')) or (str(argv[0])==str(tools.get('powershell')) and str(ROOT/'packaging/Install-Anv.ps1') in list(map(str,argv))):
             operation = 'install'
         elif str(argv[0]) == str(tools['git']):
@@ -449,11 +505,19 @@ def main():
         if not re.fullmatch('sha256:[0-9a-f]{64}',args.image):
             raise ValueError('Immutable reviewed image ID required')
         report['image_id']=args.image
+        selected_remote,selected_remote_sha=args.remote_worker,args.remote_sha
+        created_remote=None
+        if trusted_worker_setup:
+            selected_remote,selected_remote_sha,created_remote=prepare_remote_worker_profile(binary,args,output,run)
+            report.update(worker_profile_created_from_trusted_description=True,
+                          source_free_worker_check_before_provider_inputs=True,
+                          worker_profile_sha256=selected_remote_sha)
+            checkpoint()
         profile = output/'agent-profile.json'
         profile_sha = run([binary,'agent-profile',profile,'codex',args.auth_file,args.auth_sha,
                            args.policy,args.policy_sha,args.image,TASK,'--separate-limited-account'])['stdout'].decode().strip()
         if remote:
-            execution = [binary,'--remote-worker',args.remote_worker,args.remote_sha]
+            execution = [binary,'--remote-worker',selected_remote,selected_remote_sha]
         else:
             state = Path(args.runtime_state).absolute()
             run([binary,'runtime-init',state])
@@ -498,7 +562,7 @@ def main():
         retest_boundary=retest['boundary']
         retest_patch=output/'offline-retest.patch'
         if remote:
-            verification=[binary,'remote-work',args.remote_worker,args.remote_sha]
+            verification=[binary,'remote-work',selected_remote,selected_remote_sha]
         else:
             retest_state=output/'offline-retest-state'
             run([binary,'runtime-init',retest_state])
@@ -510,6 +574,8 @@ def main():
         if regular(retest_patch)[0] or not all(marker in checked['stdout'] for marker in [b'ANV_OFFLINE_APPLICATION_TESTS_PASSED\n',b'ANV_PROJECT_CREDENTIAL_PATHS_AND_ENV_INACCESSIBLE\n']):
             raise ValueError('Fresh offline original-test retest failed or mutated selected files')
         report['offline_boundary_path_facts']=boundary_path_facts(checked['stdout'],retest_boundary['host_paths'],observed['system'])
+        if created_remote is not None and regular(selected_remote,65536)!=created_remote:
+            raise ValueError('Created worker profile changed during coding or isolated retest')
         if any(regular(Path(name)) != saved for name,saved in original_state.items()):
             raise ValueError('Host originals or private key/vault changed')
         report.update(developer_workflow_pass=True,online_agent_qualified=True,

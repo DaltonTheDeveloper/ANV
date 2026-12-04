@@ -1,0 +1,84 @@
+{
+  "source_head": "8824fc55dd612d6b55ababf932e404b4b3ebe737",
+  "repository": "DaltonTheDeveloper/ANV",
+  "workflow_run": 47354535445,
+  "job": 145116362343,
+  "artifact_id": 15851139100,
+  "artifact_size": 2439,
+  "artifact_zip_sha256": "7eb581f04cc12b6f1834f0189e50fc66e48e7a170c228b1f738a33110f889c08",
+  "artifact_source_pin": "GitHub artifact API workflow_run.head_sha; not a field invented by the producer",
+  "closed_json_members": {
+    "openssh-capability-outcomes.json": {
+      "bytes": 333,
+      "sha256": "95246ea83a3450a80790bd2dd96c2b2c091164a732889ec6b555ef3ca551af2a"
+    },
+    "owner-producer.json": {
+      "bytes": 563,
+      "sha256": "466c183dbf04666148de80e3513526cad253ae695d89b41bd04de84e736ad945"
+    },
+    "public-owner-capability.json": {
+      "bytes": 768,
+      "sha256": "f6330805dbc4844b4316caf9b7a99fb2bf0715dfb52d400a7b2119dad0805994"
+    },
+    "public-owner-driver.json": {
+      "bytes": 518,
+      "sha256": "a3f8f77845aa8b3cbf64d1eb4405f524ef2095c09bf59c7e201a1177dbb0dd46"
+    },
+    "public-peer-stats.json": {
+      "bytes": 522,
+      "sha256": "b706886ddad15dec8e536d75386f5e813b164e2eb7c96bcfd965a573678441a8"
+    }
+  },
+  "source_validators": {
+    "harness/openssh_worker_fixture.py": "97fb1fd5a88678cb3a41c2ecd9ff9078d475cc8d5daa35f2e56080de7087bf6d",
+    "harness/run_online_owner_acceptance.py": "2a8a51fbaa26dccd3c20e47d212456ac922112272d16e770c668c49b36bdc608",
+    "harness/online_worker_fixture.py": "df8b2fade95027a482f7cd2e19af3bd0c199d1508e646f3ad23dec93beeb002a"
+  },
+  "classification": "ACTUAL_OPENSSH_SOURCE_FREE_CAPABILITY_ONLY",
+  "ordinary_owner_uid": 1001,
+  "worker_uid": 0,
+  "binary_sha256": "098e0935dce0e2225338b8dc27f308f02c9bdc47f5c33e45cb7fd5459a0ddb79",
+  "image": "sha256:b6789dbe61a46ff6b20ea2ebb34b0bbd1a509402e3b91896f063f970d95fbd15",
+  "policy_sha256": "36d5996cd071556aac8a0ad686d43c022b457d747e599cc8540ee662987698f2",
+  "profile_sha256": "7b0b4c72937bcca28f7e2874af6b3e562dc66c7b895440eff9d13d0981c50fb1",
+  "source_free_same_connection_ready": true,
+  "local_binding_current": true,
+  "callback_count": 1,
+  "auth_callback_is_credential_free_refusal": true,
+  "public_request_sent": false,
+  "retirement": {
+    "classification": "ACTUAL_OPENSSH_OWNED_LISTENER_AND_SERVICE_CLOSED",
+    "transport": "openssh-forced-command",
+    "active": 0,
+    "binary_sha256": "098e0935dce0e2225338b8dc27f308f02c9bdc47f5c33e45cb7fd5459a0ddb79",
+    "listener_joined": true,
+    "unknown_or_adopted_children": false,
+    "service_account_removed": true,
+    "sudoers_removed": true,
+    "fixture_modified_global_sshd_or_default_keys": false,
+    "full_product_completion": false,
+    "vm_or_no_share_qualification": false,
+    "created_worker_config_removed": true
+  },
+  "ordered_stages": [
+    "inputs",
+    "administrator-config",
+    "owner-transport-key",
+    "openssh-forced-command",
+    "administrator-description",
+    "owner-pinned-profile",
+    "owner-capability-probe",
+    "owned-openssh-join"
+  ],
+  "provider_auth_read_or_sent": false,
+  "actual_model_executed": false,
+  "result_authority": false,
+  "cleanup_authority": false,
+  "full_product_completion": false,
+  "limits": [
+    "Only this fresh SSH artifact was downloaded/read; no UI artifact, raw/private streams or provider material.",
+    "Image/profile/policy hashes are public receipt bindings checked by the pinned producer; private profile and image bytes were not independently reread.",
+    "Owned SSH-fixture retirement is not general cleanup/recovery authority, VM/no-share qualification or authenticated model success.",
+    "The current pass does not establish the exact cause of the earlier 70-byte warning."
+  ]
+}

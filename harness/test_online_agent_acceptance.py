@@ -83,6 +83,81 @@ class OnlineAcceptanceAssetTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             acceptance.save_remote_online_work_plan(binary,arguments,self.root/'wrong-digest.json',wrong_digest)
 
+    def worker_setup_args(self):
+        return SimpleNamespace(remote_worker=None,remote_sha=None,runtime_state=None,
+            worker_transport_key=str(self.root/'existing-private-transport.key'),
+            worker_description=str(self.root/'administrator-description.json'),worker_description_sha='a'*64,
+            worker_address='127.0.0.1:2222',worker_user='anvworker',worker_host_key='trusted-public-wire',
+            image='sha256:'+'b'*64,policy='not-opened-policy',policy_sha='c'*64,
+            auth_file='provider-input-must-not-be-read',auth_sha='d'*64,limited_account_attested=True)
+
+    def test_trusted_worker_setup_rejects_partial_mixed_routes_before_any_io(self):
+        args=self.worker_setup_args()
+        with mock.patch.object(acceptance,'regular',side_effect=AssertionError('input read')), \
+             mock.patch.object(acceptance,'native_tools',side_effect=AssertionError('tool access')):
+            self.assertTrue(acceptance.remote_setup_selected(args))
+            for name in acceptance.REMOTE_SETUP_FIELDS:
+                bad=SimpleNamespace(**vars(args));setattr(bad,name,None)
+                with self.subTest(field=name),self.assertRaises(ValueError):acceptance.remote_setup_selected(bad)
+            for name,value in [('remote_worker','existing-profile'),('remote_sha','e'*64),('runtime_state','local-state'),
+                               ('worker_transport_key','relative.key'),('worker_description','relative.json'),
+                               ('worker_description',str(self.root/'unused'/'..'/'description.json')),
+                               ('worker_description_sha','A'*64),('worker_address','host\nextra'),('worker_user','')]:
+                bad=SimpleNamespace(**vars(args));setattr(bad,name,value)
+                with self.subTest(field=name),self.assertRaises(ValueError):acceptance.remote_setup_selected(bad)
+            with mock.patch.object(sys,'argv',['driver','--binary','not-opened','--output',str(self.root/'fresh'),
+                                               '--real-codex','--worker-address','127.0.0.1:2222']),self.assertRaises(ValueError):
+                acceptance.main()
+        self.assertFalse((self.root/'fresh').exists())
+        remote,needed,missing,_=acceptance.execution_requirements(args,{'system':'windows','elevated':False})
+        self.assertTrue(remote);self.assertFalse(needed);self.assertEqual(missing,[])
+
+    def test_created_profile_requires_check_before_any_provider_inputs(self):
+        args=self.worker_setup_args();calls=[]
+        profile=self.root/'worker-profile.json'
+        profile_raw=b'{"public-test-profile":"canonical-inert-fixture"}'
+        digest=acceptance.sha(profile_raw)
+        def run(argv):
+            argv=list(map(str,argv));calls.append(argv)
+            self.assertNotIn(args.auth_file,argv);self.assertNotIn(args.policy,argv)
+            if argv[1]=='remote-profile':
+                self.assertEqual(argv,['/native/anv','remote-profile',str(profile),args.worker_transport_key,
+                    args.worker_address,args.worker_user,args.worker_host_key,args.worker_description,args.worker_description_sha])
+                acceptance.write_new(profile,profile_raw)
+                return {'stdout':('remote profile digest: '+digest+'\n').encode(),'stderr':b''}
+            self.assertEqual(argv,['/native/anv','remote-check',str(profile),digest,args.image])
+            return {'stdout':acceptance.REMOTE_CHECK_MESSAGE,'stderr':b''}
+        native_read=acceptance.regular
+        def read(path,*limits):
+            self.assertEqual(Path(path),profile)
+            return native_read(path,*limits)
+        with mock.patch.object(acceptance,'regular',side_effect=read):
+            selected,expected,before=acceptance.prepare_remote_worker_profile('/native/anv',args,self.root,run)
+        self.assertEqual((selected,expected),(profile,digest))
+        self.assertEqual(before,native_read(profile,65536));self.assertEqual(len(calls),2)
+        self.assertEqual(set(p.name for p in self.root.iterdir()),{'worker-profile.json'})
+        with self.assertRaises(FileExistsError):acceptance.prepare_remote_worker_profile('/native/anv',args,self.root,run)
+
+    def test_worker_setup_wrong_digest_check_result_or_profile_change_withholds_completion(self):
+        args=self.worker_setup_args()
+        for variant in ['digest','check','stderr','changed','duplicate-footer']:
+            base=self.root/variant;base.mkdir()
+            profile=base/'worker-profile.json';raw=b'public inert profile'
+            calls=[]
+            def run(argv):
+                calls.append(list(map(str,argv)))
+                if argv[1]=='remote-profile':
+                    acceptance.write_new(profile,raw)
+                    digest='0'*64 if variant=='digest' else acceptance.sha(raw)
+                    return {'stdout':('remote profile digest: '+digest+'\n').encode(),'stderr':b''}
+                if variant=='changed':profile.write_bytes(b'changed private profile')
+                return {'stdout':acceptance.REMOTE_CHECK_MESSAGE*(2 if variant=='duplicate-footer' else 1) if variant!='check' else b'',
+                        'stderr':b'error' if variant=='stderr' else b''}
+            with self.subTest(variant=variant),self.assertRaises(ValueError):
+                acceptance.prepare_remote_worker_profile('/native/anv',args,base,run)
+            self.assertEqual(len(calls),1 if variant=='digest' else 2)
+            self.assertTrue(profile.exists())  # Failure never removes/adopts created setup.
+
     def test_verified_archive_context_no_execution_and_fresh_output(self):
         archive,inputs = self.archive()
         with mock.patch.object(context,'HERE',inputs):
