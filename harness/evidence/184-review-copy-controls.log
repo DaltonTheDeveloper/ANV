@@ -1,0 +1,6 @@
+PASS exact copy/internal link/no shared inode
+PASS refusal external symlink
+PASS refusal hardlink
+PASS refusal FIFO
+PASS refusal set-ID
+PASS refusal existing destination

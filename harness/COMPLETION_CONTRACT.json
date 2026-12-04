@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "objective": "Complete cross-platform ANV product; Linux-only subset cannot satisfy this contract",
-  "current_implementation_work": "183: original source688 AMD64+ARM64 Podman finite remote receipts verified; prior timeout causes unknown. Current90 native Windows/Linux both architectures PASS by API, both macOS FAIL and assembly skipped. Original ARM64 Homebrew privateIPC/IPv4/IPv6 controls pass; install fails inner sandbox_apply EPERM. Preserve mandatory outer policy and all80 gates; document exact evidence and next critical-path work.",
+  "current_implementation_work": "184: resolve demonstrated macOS package nested-sandbox failure using supported offline custom-prefix unprivileged Homebrew fixture under unchanged mandatory outer policy; independent early review and actual native controls required. Preserve all80 gates and runtime boundary; no native acceptance or release claim.",
   "required_platforms": [
     "linux/amd64",
     "linux/arm64",

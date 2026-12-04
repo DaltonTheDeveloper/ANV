@@ -539,7 +539,7 @@
   "remote_worker_guarded_native_acceptance_verified": false,
   "remote_worker_scope": "Experimental finite signed-projection remote Linux worker via pinned SSH/dedicated transport auth and unchanged guest guard/local manual patch. Original native Linux Docker sourcec836 and Podman source688 two-architecture finite loopback component receipts now verified; full cross-platform native/backend acceptance remains pending. No VM/no-share/WSL2/PTY/online/recovery grant.",
   "remote_worker_acceptance_driver": "harness/remote_worker.py",
-  "current_implementation_work": "183: original688 AMD64+ARM64 Podman finite remote five-case receipts verified; earlier timeouts unexplained. Current90 Windows/Linux both arches SUCCESS by API, both macOS FAILURE/assembly SKIPPED. Original ARM64 privateIPC+IPv4/IPv6 controls pass then inner Homebrew sandbox_apply EPERM; no successful package install. Mandatory outer policy and all80 gates unchanged; runtime/guard untouched.",
+  "current_implementation_work": "184: offline native Homebrew custom-prefix/disabled-login non-admin fixture implemented under unchanged outer policy and controls. Two Medium review findings (masked sudo oracle/staged-source Git association) fixed; final four-path review no scoped blocker. Nine local package/cache,12 completion,4 source checks PASS. Actual native provisioning/install/test/remove pending; no runtime/guard changes; all80 gates pending.",
   "debian_development_package_builder_implemented": true,
   "debian_native_install_purge_verified": true,
   "debian_native_install_purge_verified_source": "31a74a69221ec4489ac1490ee4c2d455f9f8b770",
@@ -548,5 +548,10 @@
   "homebrew_native_install_test_remove_verified": false,
   "source688_podman_finite_remote_verified_evidence": "harness/evidence/183-podman-verification.json",
   "source90_native_status": "harness/evidence/183-native-status.json",
-  "source90_homebrew_arm64_failure": "harness/evidence/183-homebrew-failure.json"
+  "source90_homebrew_arm64_failure": "harness/evidence/183-homebrew-failure.json",
+  "homebrew_custom_prefix_fixture_implemented": true,
+  "homebrew_custom_prefix_fixture_native_acceptance": false,
+  "homebrew_custom_prefix_fixture_evidence": "harness/evidence/184-custom-prefix-homebrew.md",
+  "homebrew_custom_prefix_fixture_review": "harness/evidence/184-security-review.md",
+  "homebrew_custom_prefix_fixture_merge_review": "harness/evidence/184-security-merge-addendum.md"
 }

@@ -96,15 +96,36 @@ must be regenerated when moving the archive. No published tap, release URL,
 service, credential or account is supplied. Existing outputs refuse; interrupted
 new outputs may remain for inspection.
 
-Actual install/test/remove acceptance requires a dedicated native macOS fixture
-with completed native-core output, cached native Homebrew/Ruby and sandbox-exec:
+Actual install/test/remove acceptance requires a disposable native macOS fixture
+with completed native-core output, cached native Homebrew/Ruby and sandbox-exec.
+The CI launcher explicitly provisions and retains a new disabled-login, non-admin
+local test account and a fresh offline custom prefix. This is privileged fixture
+administration; run it only on a dedicated acceptance runner, using a trusted
+Python and clean matching-source checkout:
 
 ```sh
-python3 harness/homebrew_package.py NATIVE_CORE_OUTPUT /absolute/new-evidence --install-fixture
+sudo -n /usr/bin/env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin \
+  "$(command -v python3)" harness/homebrew_fixture.py NATIVE_CORE_OUTPUT \
+  /absolute/new-evidence --provision-local-user
 ```
 
-It refuses existing ANV targets and creates a unique local tap without fetching
-a remote. All Homebrew commands inherit a mandatory Internet-denial OS profile
+It captures exact Git-matched read-only fixture source/native inputs, clones the
+cached Homebrew commit through a local file transport without shared Git objects,
+and copies pinned cached Ruby/bundle files with internal links only. It modifies
+ownership only on its new prefix/home/evidence. The runner's installed Homebrew
+and caches are retained. A fresh UID/name, disabled login, staff-only groups and
+root sudoers-denial query are required. It drops all supplementary privilege,
+scrubs environment/stdin/descriptors and executes the fixture as that user.
+
+The supported `HOMEBREW_AVOID_NESTED_SANDBOXING` option is used only under the
+mandatory outer sandbox, actual non-admin user and custom prefix. Native probes
+must establish recognition, nested detection and Ruby/prefix/repository resolution
+inside the fresh copy. A harmless actual sudo denial runs separately outside the
+policy so the policy cannot mask sudo entitlement. No Homebrew command runs
+outside it, and no inner-sandbox patch or default-prefix fallback exists.
+
+The fixture refuses existing ANV targets and creates a unique local tap without
+fetching a remote. All Homebrew commands inherit a mandatory Internet-denial OS profile
 with only private temporary-tree Unix IPC allowed. IPv4/IPv6 loopback positives
 and refusals, startup, private IPC exchange, and outside/prefix/alias/parent-path
 bind/connect controls must pass. A short canonical private base avoids Darwin's
@@ -117,10 +138,12 @@ is no online, force or generic cleanup fallback. Installed bytes/version and
 formula versions/synthetic original metadata must remain. Failure retains state.
 System Homebrew and the host remain trusted.
 
-Local inert-header archive/URI/refusal controls pass. First native jobs reached
-installation but refused the old profile's blocked Homebrew IPC bind. The revised
-private-IPC policy is not yet natively qualified. Homebrew/Ruby/macOS execution
-were NOT run on this Linux workspace. This profile is package-test administration,
+Local inert-header archive/URI/refusal and copied-cache refusal controls pass.
+Original source90 ARM64 policy controls pass, then installation fails when
+Homebrew applies a nested sandbox. The new custom-prefix/user implementation
+requires fresh actual AMD64/ARM64 native acceptance; it is not a package pass.
+Homebrew/Ruby/macOS execution and account provisioning were NOT run on this Linux
+workspace. This profile is package-test administration,
 not ANV macOS agent/backend or native secret-injection admission. Final
 distributable formula/bottle, signing/publication and full-product gates remain
 unqualified.

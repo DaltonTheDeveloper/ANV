@@ -8,9 +8,11 @@ import sys
 import tarfile
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent/'packaging'))
 import build_homebrew
+import homebrew_fixture
 
 
 class HomebrewPackageTests(unittest.TestCase):
@@ -111,6 +113,102 @@ class HomebrewPackageTests(unittest.TestCase):
         self.assertIn('depends_on arch: :arm64', recipe)
         self.assertEqual(recipe.count('  def install\n'), 1)
         self.assertEqual(recipe.count('  test do\n'), 1)
+
+
+class HomebrewFixtureCopyTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='anv-brew-cache-controls-')
+        self.addCleanup(self.temporary.cleanup)
+        self.base = Path(self.temporary.name)
+        self.cache = self.base/'cache'
+        self.cache.mkdir()
+
+    def test_internal_links_copy_without_shared_original_inodes(self):
+        version = self.cache/'version'
+        version.mkdir()
+        (version/'ruby').write_bytes(b'synthetic-never-executed-ruby-cache')
+        (self.cache/'current').symlink_to('version',target_is_directory=True)
+        destination = self.base/'copy'
+        first = homebrew_fixture.copy_cache(self.cache,destination)
+        self.assertEqual(len(first),64)
+        self.assertEqual(homebrew_fixture.inventory(self.cache),homebrew_fixture.inventory(destination))
+        self.assertNotEqual((version/'ruby').stat().st_ino,(destination/'version/ruby').stat().st_ino)
+        self.assertEqual((destination/'current').readlink(),Path('version'))
+        (destination/'version/ruby').write_bytes(b'changed-only-copy')
+        self.assertEqual((version/'ruby').read_bytes(),b'synthetic-never-executed-ruby-cache')
+
+    def test_external_absolute_dangling_links_and_special_files_refused_before_copy(self):
+        outside = self.base/'retained'
+        outside.write_bytes(b'original-retained')
+        for target in ['../retained',str(outside),'missing']:
+            link = self.cache/'alias'
+            link.symlink_to(target)
+            with self.subTest(target=target),self.assertRaises((AssertionError,OSError)):
+                homebrew_fixture.copy_cache(self.cache,self.base/'copy')
+            self.assertFalse((self.base/'copy').exists())
+            link.unlink()
+        fifo = self.cache/'fifo'
+        os.mkfifo(fifo)
+        with self.assertRaises(AssertionError):
+            homebrew_fixture.copy_cache(self.cache,self.base/'copy')
+        self.assertFalse((self.base/'copy').exists())
+        self.assertEqual(outside.read_bytes(),b'original-retained')
+
+    def test_hardlinks_setid_budget_and_existing_destination_refused(self):
+        leaf = self.cache/'ruby'
+        leaf.write_bytes(b'public-cache')
+        alias = self.cache/'other'
+        os.link(leaf,alias)
+        with self.assertRaises(AssertionError):
+            homebrew_fixture.inventory(self.cache)
+        alias.unlink()
+        leaf.chmod(0o4755)
+        with self.assertRaises(AssertionError):
+            homebrew_fixture.inventory(self.cache)
+        leaf.chmod(0o755)
+        with mock.patch.object(homebrew_fixture,'CACHE_LIMIT',1),self.assertRaises(AssertionError):
+            homebrew_fixture.copy_cache(self.cache,self.base/'copy')
+        destination = self.base/'copy'
+        destination.mkdir()
+        (destination/'retained').write_bytes(b'keep')
+        with self.assertRaises(AssertionError):
+            homebrew_fixture.copy_cache(self.cache,destination)
+        self.assertEqual((destination/'retained').read_bytes(),b'keep')
+
+    def test_changed_cache_copy_never_accepted(self):
+        leaf = self.cache/'ruby'
+        leaf.write_bytes(b'before')
+        original_copy = homebrew_fixture.shutil.copytree
+        def mutate(source,destination,**kwargs):
+            result = original_copy(source,destination,**kwargs)
+            leaf.write_bytes(b'after')
+            return result
+        with mock.patch.object(homebrew_fixture.shutil,'copytree',side_effect=mutate),self.assertRaises(AssertionError):
+            homebrew_fixture.copy_cache(self.cache,self.base/'copy')
+
+    def test_tracked_bundle_subset_only_accepts_matching_entries_without_overwrite(self):
+        lib = self.cache/'lib'
+        lib.mkdir()
+        (lib/'tracked.rb').write_bytes(b'exact-commit-source')
+        (lib/'cached.rb').write_bytes(b'cached-public-input')
+        destination = self.base/'copy'
+        destination.mkdir()
+        (destination/'lib').mkdir(mode=lib.stat().st_mode & 0o777)
+        tracked = destination/'lib/tracked.rb'
+        tracked.write_bytes((lib/'tracked.rb').read_bytes())
+        stamp = tracked.stat()
+        homebrew_fixture.copy_cache(self.cache,destination,merge_existing=True)
+        self.assertEqual(homebrew_fixture.inventory(self.cache),homebrew_fixture.inventory(destination))
+        self.assertEqual((tracked.stat().st_ino,tracked.stat().st_mtime_ns),(stamp.st_ino,stamp.st_mtime_ns))
+        tracked.write_bytes(b'changed-tracked')
+        with self.assertRaises(AssertionError):
+            homebrew_fixture.copy_cache(self.cache,destination,merge_existing=True)
+        self.assertEqual(tracked.read_bytes(),b'changed-tracked')
+        tracked.write_bytes(b'exact-commit-source')
+        (destination/'unexpected').write_bytes(b'keep')
+        with self.assertRaises(AssertionError):
+            homebrew_fixture.copy_cache(self.cache,destination,merge_existing=True)
+        self.assertEqual((destination/'unexpected').read_bytes(),b'keep')
 
 
 if __name__ == '__main__':

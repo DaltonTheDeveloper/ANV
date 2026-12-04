@@ -1,6 +1,6 @@
 # ANV review brief
 
-Updated 2026-12-04, increment 183. Same `feat/anv-v0.1-verification` and
+Updated 2026-12-04, increment 184. Same `feat/anv-v0.1-verification` and
 [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Full product BLOCKED; goal active; all 80 aggregate completion gates pending.**
 These aggregate gates each require more than the passing component tests.
@@ -16,9 +16,8 @@ scope limits before comparing test counts or increment numbers.
 2. Verify the current evidence below; separate original receipt inspection from
    independent execution. Earlier Podman timeouts remain unexplained.
 3. Check the Homebrew fixture's nested-sandbox failure. Preserve the mandatory
-   outer policy. Installed Homebrew has a supported nested-sandbox opt-in only
-   under a custom prefix and an unprivileged user; neither prerequisite is
-   established for this fixture. Do not fake its inherited-sandbox descriptor,
+   outer policy. The new fixture implements the supported custom-prefix/non-admin
+   path, with actual native acceptance still pending. Do not fake its inherited-sandbox descriptor,
    patch Homebrew, or assume an unsupported NO_SANDBOX variable works.
 4. Concentrate implementation on the common cross-platform sandboxed coding
    workflow and its real acceptance. Avoid repeatedly replaying unchanged
@@ -35,6 +34,22 @@ There is no defensible date for full completion while the remaining implementati
 and native/online acceptance are unmeasured.
 
 ## Read this before judging progress
+
+### Latest 184: preserve the outer policy in a fresh Homebrew fixture
+
+Implemented a disposable native macOS fixture with a fresh disabled-login,
+non-admin account and offline custom Homebrew prefix. Every brew command retains
+the unchanged outer policy and all native network/IPC controls. The supported
+nested-sandbox option requires actual non-admin/prefix/Ruby checks; no fallback.
+Review found and fixed a masked sudo oracle and staged-source/Git association.
+Nine local package/cache controls,12 completion and4 source controls pass;
+actual two-architecture macOS setup/install/test/remove remains pending.
+[Implementation, review findings and exact prerequisites](../../harness/evidence/184-custom-prefix-homebrew.md).
+
+Full product BLOCKED/all80 aggregate gates pending; goal active. Go/runtime/guard
+unchanged. Same branch/draft PR #2; no merge/publication. Next inspect actual
+native results and continue common native/VM/WSL2, PTY/recovery, enforced online/
+limited real agents, trusted-app injection and final package/matrix/review work.
 
 ### Latest 183: verify both Podman remote architectures; record macOS package blocker
 

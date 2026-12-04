@@ -14,7 +14,23 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
 | Release | MIT source, native candidate builds and component evidence | Actual Homebrew/WinGet and final six-target packages/reproducibility, attack matrix and final independent review |
 
-## Current 183: verify both Podman remote architectures; record macOS package blocker
+## Current 184: preserve the outer policy in a fresh Homebrew fixture
+
+Implemented a disposable native macOS fixture with a fresh disabled-login,
+non-admin account and offline custom Homebrew prefix. Every brew command retains
+the unchanged outer policy and all native network/IPC controls. The supported
+nested-sandbox option requires actual non-admin/prefix/Ruby checks; no fallback.
+Review found and fixed a masked sudo oracle and staged-source/Git association.
+Nine local package/cache controls,12 completion and4 source controls pass;
+actual two-architecture macOS setup/install/test/remove remains pending.
+[Implementation, review findings and exact prerequisites](harness/evidence/184-custom-prefix-homebrew.md).
+
+Full product BLOCKED/all80 aggregate gates pending; goal active. Go/runtime/guard
+unchanged. Same branch/draft PR #2; no merge/publication. Next inspect actual
+native results and continue common native/VM/WSL2, PTY/recovery, enforced online/
+limited real agents, trusted-app injection and final package/matrix/review work.
+
+## Historical 183: verify both Podman remote architectures; record macOS package blocker
 
 Both source688 Podman finite remote jobs pass. Original AMD64/ARM64 ZIPs
 verify API digest/size, exact checkout/full tree, five cases/five transactions,

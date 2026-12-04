@@ -1,0 +1,239 @@
+name: native-core
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: native-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    name: native-${{ matrix.artifact }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            target: linux/amd64
+            arch: amd64
+            artifact: linux-amd64
+          - runner: ubuntu-24.04-arm
+            target: linux/arm64
+            arch: arm64
+            artifact: linux-arm64
+          - runner: macos-15-intel
+            target: darwin/amd64
+            arch: amd64
+            artifact: darwin-amd64
+          - runner: macos-15
+            target: darwin/arm64
+            arch: arm64
+            artifact: darwin-arm64
+          - runner: windows-2025
+            target: windows/amd64
+            arch: amd64
+            artifact: windows-amd64
+          - runner: windows-11-arm
+            target: windows/arm64
+            arch: arm64
+            artifact: windows-arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          architecture: ${{ matrix.arch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run on native OS and architecture
+        shell: bash
+        run: python harness/native_core.py '${{ matrix.target }}' native-out
+      - name: Offline local Homebrew native install test and removal
+        if: startsWith(matrix.target, 'darwin/')
+        shell: bash
+        run: |
+          sudo -n /usr/bin/env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin \
+            "$(command -v python)" harness/homebrew_fixture.py native-out \
+            "$RUNNER_TEMP/anv-homebrew-evidence" --provision-local-user
+      - uses: actions/upload-artifact@v4
+        if: always() && startsWith(matrix.target, 'darwin/')
+        with:
+          name: homebrew-development-${{ matrix.artifact }}
+          path: ${{ runner.temp }}/anv-homebrew-evidence/
+          if-no-files-found: error
+      - name: Actual Linux cross-filesystem migration and kernel write failure
+        if: startsWith(matrix.target, 'linux/')
+        shell: bash
+        run: python harness/migration_filesystems.py native-out/anv /dev/shm "$RUNNER_TEMP" native-out/migration-cross-filesystem.json --with-fsize-failure
+      - name: Offline Debian package and isolated native install removal
+        if: startsWith(matrix.target, 'linux/')
+        shell: bash
+        run: python harness/debian_package.py native-out "$RUNNER_TEMP/anv-debian-evidence" --install-fixture
+      - uses: actions/upload-artifact@v4
+        if: always() && startsWith(matrix.target, 'linux/')
+        with:
+          name: debian-development-${{ matrix.artifact }}
+          path: ${{ runner.temp }}/anv-debian-evidence/
+          if-no-files-found: error
+      - name: Root-owned remote worker protocol controls
+        if: startsWith(matrix.target, 'linux/')
+        shell: bash
+        run: |
+          sudo -n env ANV_REQUIRE_ROOT_PROTOCOL=1 GOTOOLCHAIN=local GOENV=off GOWORK=off GOFLAGS= \
+            GOCACHE="$RUNNER_TEMP/anv-remote-root-cache" "$(command -v go)" test -race \
+            ./internal/remotework -run '^TestRemoteWorker(RootProtocolOrderingAndRefusals|PinsActualRunningImage)$' \
+            -count=1 -v > "$RUNNER_TEMP/anv-remote-root-protocol.txt"
+          python -c "import os; from pathlib import Path; assert 'ANV_REMOTE_ROOT_PROTOCOL_PASS' in (Path(os.environ['RUNNER_TEMP'])/'anv-remote-root-protocol.txt').read_text()"
+      - uses: actions/upload-artifact@v4
+        if: always() && startsWith(matrix.target, 'linux/')
+        with:
+          name: remote-root-protocol-${{ matrix.artifact }}
+          path: ${{ runner.temp }}/anv-remote-root-protocol.txt
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: native-core-${{ matrix.artifact }}
+          path: native-out/
+          if-no-files-found: error
+      - name: Preserve original native checksum receipts
+        # Preserve the small original tables/report before supplementary parsing.
+        # Full native uploads above remain unchanged and mandatory.
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-checksums-${{ matrix.artifact }}
+          path: |
+            native-out/build-a/SHA256SUMS
+            native-out/build-b/SHA256SUMS
+            native-out/native-core.json
+          if-no-files-found: error
+      - name: Prepare bounded supplementary inspection artifacts
+        shell: bash
+        run: |
+          if [ '${{ matrix.target }}' = linux/amd64 ]; then
+            python harness/native_inspection.py pack native-out native-inspection-out '${{ matrix.target }}' --source-parts native-source-out
+          else
+            python harness/native_inspection.py pack native-out native-inspection-out '${{ matrix.target }}'
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-inspection-${{ matrix.artifact }}
+          path: native-inspection-out/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/000.bin') != ''
+        with:
+          name: native-source-000
+          path: native-source-out/000.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/001.bin') != ''
+        with:
+          name: native-source-001
+          path: native-source-out/001.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/002.bin') != ''
+        with:
+          name: native-source-002
+          path: native-source-out/002.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/003.bin') != ''
+        with:
+          name: native-source-003
+          path: native-source-out/003.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/004.bin') != ''
+        with:
+          name: native-source-004
+          path: native-source-out/004.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/005.bin') != ''
+        with:
+          name: native-source-005
+          path: native-source-out/005.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/006.bin') != ''
+        with:
+          name: native-source-006
+          path: native-source-out/006.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/007.bin') != ''
+        with:
+          name: native-source-007
+          path: native-source-out/007.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/008.bin') != ''
+        with:
+          name: native-source-008
+          path: native-source-out/008.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/009.bin') != ''
+        with:
+          name: native-source-009
+          path: native-source-out/009.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/010.bin') != ''
+        with:
+          name: native-source-010
+          path: native-source-out/010.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/011.bin') != ''
+        with:
+          name: native-source-011
+          path: native-source-out/011.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/012.bin') != ''
+        with:
+          name: native-source-012
+          path: native-source-out/012.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/013.bin') != ''
+        with:
+          name: native-source-013
+          path: native-source-out/013.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/014.bin') != ''
+        with:
+          name: native-source-014
+          path: native-source-out/014.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/015.bin') != ''
+        with:
+          name: native-source-015
+          path: native-source-out/015.bin
+          if-no-files-found: error
+  assemble-native-candidate:
+    needs: native
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-core-*
+          path: native-input
+      - run: python3 scripts/assemble-candidate.py native-input native-candidate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anv-six-native-development-candidate
+          path: native-candidate/
+          if-no-files-found: error

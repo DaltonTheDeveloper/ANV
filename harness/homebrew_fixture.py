@@ -1,0 +1,317 @@
+"""Provision a synthetic native macOS Homebrew fixture, never a user installation.
+
+Explicitly creates and retains a disabled-login non-admin account and a fresh
+offline custom prefix on a disposable acceptance runner. Does not repair/remove
+existing accounts, installations or failed fixtures. Run only with the opt-in.
+"""
+import argparse
+import grp
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import pwd
+import re
+import secrets
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parent.parent
+CACHE_LIMIT = 2 << 30
+FILE_LIMIT = 64 << 20
+ENTRY_LIMIT = 100000
+PRIVILEGED = {'admin', 'wheel', 'sudo'}
+SOURCE_FILES = ('harness/homebrew_fixture.py', 'harness/homebrew_package.py',
+                'packaging/build_homebrew.py', 'LICENSE', 'THIRD_PARTY_NOTICES.md')
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read_regular(path, limit=FILE_LIMIT):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    try:
+        a = os.fstat(fd)
+        assert stat.S_ISREG(a.st_mode) and a.st_nlink == 1 and a.st_size <= limit
+        data = bytearray()
+        while len(data) <= limit:
+            part = os.read(fd, min(65536, limit+1-len(data)))
+            if not part:
+                break
+            data.extend(part)
+        b = os.fstat(fd)
+        assert (a.st_dev,a.st_ino,a.st_mode,a.st_size,a.st_mtime_ns,a.st_ctime_ns) == (
+                b.st_dev,b.st_ino,b.st_mode,b.st_size,b.st_mtime_ns,b.st_ctime_ns)
+        assert len(data) == a.st_size
+        return bytes(data), stat.S_IMODE(a.st_mode)
+    finally:
+        os.close(fd)
+
+
+def inventory(root):
+    """Closed regular/internal-link cache snapshot; no external links/hardlinks."""
+    assert root.is_dir() and not root.is_symlink()
+    root = root.resolve(strict=True)
+    rows, total = {}, 0
+    for base, dirs, files in os.walk(root, followlinks=False):
+        for name in sorted(dirs+files):
+            path = Path(base)/name
+            relative = str(path.relative_to(root))
+            s = path.lstat()
+            assert len(rows) < ENTRY_LIMIT and not s.st_mode & 0o6000
+            if stat.S_ISLNK(s.st_mode):
+                target = path.readlink()
+                assert not target.is_absolute()
+                assert path.resolve(strict=True).is_relative_to(root)
+                rows[relative] = ['link', str(target)]
+            elif stat.S_ISDIR(s.st_mode):
+                rows[relative] = ['directory', stat.S_IMODE(s.st_mode)]
+            else:
+                raw, mode = read_regular(path)
+                total += len(raw)
+                assert total <= CACHE_LIMIT
+                rows[relative] = ['file', mode, len(raw), hashlib.sha256(raw).hexdigest()]
+    return rows
+
+
+def copy_cache(source, destination, merge_existing=False):
+    before = inventory(source)
+    assert not destination.is_symlink()
+    if destination.exists():
+        assert merge_existing
+        existing = inventory(destination)
+        assert all(name in before and before[name] == row for name,row in existing.items()), 'Tracked cache entries must match exactly'
+        for name,row in sorted(before.items(),key=lambda item:(len(Path(item[0]).parts),item[0])):
+            if name in existing:
+                continue  # Never overwrite any tracked source byte/link/mode.
+            path = destination/name
+            if row[0] == 'directory':
+                path.mkdir(mode=row[1])
+            elif row[0] == 'link':
+                path.symlink_to(row[1])
+            else:
+                raw,mode = read_regular(source/name)
+                assert ['file',mode,len(raw),hashlib.sha256(raw).hexdigest()] == row
+                fd = os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,mode)
+                try:
+                    view = memoryview(raw)
+                    while view:
+                        count = os.write(fd,view)
+                        assert count > 0
+                        view = view[count:]
+                finally:
+                    os.close(fd)
+                path.chmod(mode)
+    else:
+        shutil.copytree(source, destination, symlinks=True)
+    assert inventory(source) == before == inventory(destination)
+    return hashlib.sha256(json.dumps(before, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def require_unprivileged():
+    assert os.getuid() == os.geteuid() != 0
+    assert os.getgid() == os.getegid()
+    groups = set(os.getgroups()) | {os.getgid()}
+    for name in PRIVILEGED:
+        try:
+            group = grp.getgrnam(name)
+        except KeyError:
+            continue
+        assert group.gr_gid not in groups, 'Dedicated non-admin fixture user required'
+    return {'uid': os.getuid(), 'gid': os.getgid(), 'groups': sorted(groups)}
+
+
+def load_context(path):
+    """Root-staged synthetic inputs, never authority for an agent or real vault."""
+    path = Path(path)
+    assert path == ROOT/'FIXTURE_CONTEXT.json'
+    s = path.lstat()
+    assert stat.S_ISREG(s.st_mode) and s.st_uid == 0 and s.st_mode & 0o222 == 0
+    context = json.loads(read_regular(path, 16384)[0])
+    assert set(context) == {'source_commit', 'files', 'account', 'cached_brew_commit', 'cache_hashes'}
+    assert re.fullmatch('[0-9a-f]{40}', context['source_commit'])
+    assert set(context['files']) == set(SOURCE_FILES)
+    for name, expected in context['files'].items():
+        file = ROOT/name
+        s = file.lstat()
+        assert stat.S_ISREG(s.st_mode) and s.st_uid == 0 and s.st_mode & 0o222 == 0
+        assert hashlib.sha256(read_regular(file)[0]).hexdigest() == expected
+    actual = require_unprivileged()
+    assert actual['uid'] == context['account']['uid'] and actual['gid'] == context['account']['gid']
+    assert actual['groups'] == [actual['gid']], 'No inherited supplementary groups'
+    return context
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError('Optimized validation refused')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('native_directory')
+    parser.add_argument('output')
+    parser.add_argument('--provision-local-user', required=True, action='store_true')
+    args = parser.parse_args()
+    assert platform.system() == 'Darwin' and os.getuid() == os.geteuid() == 0
+    os.umask(0o022)  # All staged data is public synthetic acceptance input.
+    arch = {'x86_64':'amd64', 'arm64':'arm64'}[platform.machine().lower()]
+    native = Path(args.native_directory).resolve(strict=True)
+    out = Path(args.output).resolve()
+    assert not out.is_relative_to(ROOT) and not os.path.lexists(out)
+    out.mkdir(mode=0o755)
+    fixture = Path(tempfile.mkdtemp(prefix='anv-brew-native-', dir='/private/tmp')).resolve()
+    os.chmod(fixture, 0o755)  # Root-owned parent, never writable by the test user.
+    setup_log = out/'setup-commands.jsonl'
+    setup_log.touch(mode=0o644, exist_ok=False)
+    fixed_env = {'PATH':'/usr/bin:/bin:/usr/sbin:/sbin', 'HOME':str(fixture), 'LC_ALL':'C',
+                 'GIT_CONFIG_NOSYSTEM':'1', 'GIT_CONFIG_GLOBAL':'/dev/null',
+                 'GIT_TERMINAL_PROMPT':'0'}
+    def run(argv, expected=0, combine=False, log_content=True):
+        p = subprocess.run([str(x) for x in argv], cwd=fixture, env=fixed_env,
+                           stdin=subprocess.DEVNULL, close_fds=True, capture_output=True, timeout=180)
+        assert len(p.stdout) <= 1 << 20 and len(p.stderr) <= 1 << 20
+        with setup_log.open('a') as stream:
+            row = {'argv':[str(x) for x in argv], 'exit_code':p.returncode,
+                   'stderr':p.stderr.decode()}
+            if log_content:
+                row['stdout'] = p.stdout.decode()
+            else:
+                row['stdout_sha256'] = hashlib.sha256(p.stdout).hexdigest()
+                row['stdout_bytes'] = len(p.stdout)
+            stream.write(json.dumps(row)+'\n')
+            stream.flush()
+            os.fsync(stream.fileno())
+        assert p.returncode == expected, 'Fixture provisioning failed; state retained'
+        return p.stdout+p.stderr if combine else p.stdout
+    git = ['/usr/bin/git', '-c', 'safe.directory='+str(ROOT)]
+    source = run([*git, '-C', ROOT, 'rev-parse', 'HEAD']).decode().strip()
+    assert re.fullmatch('[0-9a-f]{40}',source)
+    assert not run([*git, '-C', ROOT, 'status', '--porcelain'])
+    report_raw, _ = read_regular(native/'native-core.json', 1 << 20)
+    report = json.loads(report_raw)
+    assert report['source_commit'] == source and report['target'] == 'darwin/'+arch
+    assert report['two_clean_native_builds_identical'] is True
+    staged = fixture/'source'
+    staged.mkdir(mode=0o755)
+    files = {}
+    for name in SOURCE_FILES:
+        raw, _ = read_regular(ROOT/name)
+        assert raw == run([*git,'-C',ROOT,'show',source+':'+name],log_content=False), 'Exact staged source blob required'
+        path = staged/name
+        path.parent.mkdir(mode=0o755, parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        path.chmod(0o444)
+        files[name] = hashlib.sha256(raw).hexdigest()
+    inputs = fixture/'native'
+    inputs.mkdir(mode=0o755)
+    (inputs/'native-core.json').write_bytes(report_raw)
+    (inputs/'native-core.json').chmod(0o444)
+    expected = report['candidate_sha256']
+    assert re.fullmatch('[0-9a-f]{64}', expected)
+    for name in ['anv', f'build-a/anv-darwin-{arch}', f'build-b/anv-darwin-{arch}',
+                 'build-a/SOURCE_COMMIT', 'build-b/SOURCE_COMMIT']:
+        raw, _ = read_regular(native/name)
+        if name.endswith('SOURCE_COMMIT'):
+            assert raw.decode().strip() == source
+        else:
+            assert hashlib.sha256(raw).hexdigest() == expected
+        path = inputs/name
+        path.parent.mkdir(mode=0o755, parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        path.chmod(0o444 if name.endswith('SOURCE_COMMIT') else 0o555)
+    assert run([*git,'-C',ROOT,'rev-parse','HEAD']).decode().strip() == source
+    assert not run([*git,'-C',ROOT,'status','--porcelain'])
+    cached = Path('/opt/homebrew' if arch == 'arm64' else '/usr/local/Homebrew')
+    assert cached.is_dir() and not cached.is_symlink()
+    brew_source = run(['/usr/bin/git','-c','safe.directory='+str(cached),'-C',cached,'rev-parse','HEAD']).decode().strip()
+    assert re.fullmatch('[0-9a-f]{40}',brew_source)
+    prefix = fixture/'prefix'
+    # file:// plus --no-local copies objects; no shared objects, alternates or hooks.
+    from homebrew_package import PROFILE
+    setup_tmp = fixture/'tmp'
+    setup_tmp.mkdir(mode=0o700)
+    run(['/usr/bin/sandbox-exec','-D','ANV_TMP='+str(setup_tmp),'-p',PROFILE,
+         '/usr/bin/git','-c','safe.directory='+str(cached),'-c','core.hooksPath=/dev/null','-c','protocol.file.allow=always',
+         'clone','--no-local','--no-hardlinks','--quiet',cached.as_uri(),prefix])
+    assert not (prefix/'.git/objects/info/alternates').exists()
+    assert run(['/usr/bin/git','-C',prefix,'rev-parse','HEAD']).decode().strip() == brew_source
+    assert sha(prefix/'bin/brew') == sha(cached/'bin/brew')
+    caches = {}
+    for name in ['portable-ruby', 'bundle']:
+        src = cached/'Library/Homebrew/vendor'/name
+        dest = prefix/'Library/Homebrew/vendor'/name
+        caches[name] = copy_cache(src,dest,merge_existing=(name == 'bundle'))
+    # Keep the original installation/cache completely outside the test account.
+    assert inventory(prefix/'Library/Homebrew/vendor/portable-ruby')
+    assert not run(['/usr/bin/git','-C',prefix,'status','--porcelain'])
+    user = 'anvbrew'+secrets.token_hex(6)
+    try:
+        pwd.getpwnam(user)
+    except KeyError:
+        pass
+    else:
+        raise AssertionError('Fresh account required')
+    uid = secrets.randbelow(30000)+20000
+    try:
+        pwd.getpwuid(uid)
+    except KeyError:
+        pass
+    else:
+        raise AssertionError('Fresh UID required')
+    gid = grp.getgrnam('staff').gr_gid
+    assert gid not in {grp.getgrnam(g).gr_gid for g in ['admin','wheel']}
+    home = fixture/'home'
+    home.mkdir(mode=0o700)
+    account = {'name':user, 'uid':uid, 'gid':gid, 'home':str(home)}
+    pending = {'classification':'PENDING_SYNTHETIC_NATIVE_HOMEBREW_SETUP', 'source_commit':source,
+               'fixture':str(fixture),'account':account,'full_product_completion':False}
+    (out/'setup-pending.json').write_text(json.dumps(pending,indent=2)+'\n')
+    record = '/Users/'+user
+    run(['/usr/bin/dscl','.','-create',record])
+    for key, value in [('UniqueID',str(uid)),('PrimaryGroupID',str(gid)),
+                       ('NFSHomeDirectory',str(home)),('UserShell','/usr/bin/false'),
+                       ('IsHidden','1'),('AuthenticationAuthority',';DisabledUser;')]:
+        run(['/usr/bin/dscl','.','-create',record,key,value])
+    p = pwd.getpwnam(user)
+    assert (p.pw_uid,p.pw_gid,p.pw_dir,p.pw_shell) == (uid,gid,str(home),'/usr/bin/false')
+    groups = os.getgrouplist(user,gid)
+    assert set(groups) == {gid}, 'New account must have no supplementary groups'
+    denied = run(['/usr/bin/sudo','-n','-l','-U',user],expected=1,combine=True).decode()
+    assert re.fullmatch(r'User '+re.escape(user)+r' is not allowed to run sudo on [^\r\n]+\.\n',denied), 'No sudo entitlement required'
+    for directory in [prefix,home]:
+        for base, dirs, leaves in os.walk(directory,followlinks=False):
+            os.chown(base,uid,gid,follow_symlinks=False)
+            for name in dirs+leaves:
+                os.chown(Path(base)/name,uid,gid,follow_symlinks=False)
+    os.chown(out,uid,gid)
+    context = {'source_commit':source,'files':files,'account':account,
+               'cached_brew_commit':brew_source,'cache_hashes':caches}
+    context_path = staged/'FIXTURE_CONTEXT.json'
+    context_path.write_text(json.dumps(context,indent=2)+'\n')
+    context_path.chmod(0o444)
+    child_env = {'PATH':str(prefix/'bin')+':/usr/bin:/bin:/usr/sbin:/sbin', 'HOME':str(home),
+                 'USER':user,'LOGNAME':user,'SHELL':'/usr/bin/false','LC_ALL':'C'}
+    # Irreversible privilege drop before running the unchanged policy controls.
+    os.setgroups([gid])
+    os.setgid(gid)
+    os.setuid(uid)
+    os.umask(0o022)  # Public synthetic receipts; HOME/cache/tmp remain explicit0700.
+    require_unprivileged()
+    os.chdir(home)
+    null = os.open('/dev/null',os.O_RDONLY)
+    try:
+        os.dup2(null,0)
+    finally:
+        if null != 0:
+            os.close(null)
+    os.closerange(3,os.sysconf('SC_OPEN_MAX'))
+    os.execve(sys.executable,[sys.executable,str(staged/'harness/homebrew_package.py'),
+              str(inputs),str(out),'--install-fixture','--custom-prefix',str(prefix),
+              '--fixture-context',str(context_path),'--existing-output'],child_env)
+
+
+if __name__ == '__main__':
+    main()

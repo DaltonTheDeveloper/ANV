@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import platform
 import pwd
+import re
 import secrets
 import socket
 import subprocess
@@ -47,20 +48,37 @@ def main():
     parser.add_argument('native_directory')
     parser.add_argument('output')
     parser.add_argument('--install-fixture', action='store_true', required=True)
+    parser.add_argument('--custom-prefix')
+    parser.add_argument('--fixture-context')
+    parser.add_argument('--existing-output', action='store_true')
     args = parser.parse_args()
     assert platform.system() == 'Darwin' and os.geteuid() != 0
     arch = {'x86_64': 'amd64', 'arm64': 'arm64'}[platform.machine().lower()]
-    prefix = Path('/opt/homebrew' if arch == 'arm64' else '/usr/local')
+    from homebrew_fixture import load_context, require_unprivileged
+    context = None
+    if args.custom_prefix:
+        assert args.fixture_context and args.existing_output
+        context = load_context(args.fixture_context)
+        prefix = Path(args.custom_prefix)
+        assert prefix == ROOT.parent/'prefix' and prefix == prefix.resolve(strict=True)
+        assert prefix.stat().st_uid == os.getuid() and prefix.stat().st_mode & 0o022 == 0
+        assert prefix not in [Path('/opt/homebrew'),Path('/usr/local')]
+        expected_repository = prefix
+    else:
+        assert not args.fixture_context and not args.existing_output
+        prefix = Path('/opt/homebrew' if arch == 'arm64' else '/usr/local')
+        expected_repository = prefix if arch == 'arm64' else prefix/'Homebrew'
     brew = prefix/'bin/brew'
     assert brew.is_file() and Path('/usr/bin/sandbox-exec').is_file(), 'Cached native Homebrew/sandbox prerequisite'
-    expected_repository = prefix if arch == 'arm64' else prefix/'Homebrew'
     brew_file = brew.resolve(strict=True)
     assert brew_file == expected_repository/'bin/brew'
     assert not prefix.is_symlink() and not expected_repository.is_symlink()
     prefix_identity, repository_identity = identity(prefix), identity(expected_repository)
     brew_identity, brew_sha = identity(brew_file), sha(brew_file)
-    source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-    assert not subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT)
+    source = context['source_commit'] if context else subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    assert re.fullmatch('[0-9a-f]{40}',source)
+    if context is None:
+        assert not subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT)
     native = Path(args.native_directory).resolve()
     report = json.loads((native/'native-core.json').read_bytes())
     assert report['source_commit'] == source and report['target'] == 'darwin/'+arch
@@ -75,7 +93,11 @@ def main():
         assert (native/build/'SOURCE_COMMIT').read_text().strip() == source
     out = Path(args.output).resolve()
     assert not out.is_relative_to(ROOT), 'Evidence must stay outside checkout'
-    out.mkdir(mode=0o755, exist_ok=False)
+    if args.existing_output:
+        assert context and out.is_dir() and not out.is_symlink() and out.stat().st_uid == os.getuid()
+        assert set(p.name for p in out.iterdir()) == {'setup-commands.jsonl','setup-pending.json'}
+    else:
+        out.mkdir(mode=0o755, exist_ok=False)
     # Darwin AF_UNIX pathname limits also apply to Homebrew's nested IPC.
     fixture = Path(tempfile.mkdtemp(prefix='anv-brew-', dir='/private/tmp')).resolve()
     for name in ['home', 'cache', 'tmp', 'logs']:
@@ -104,6 +126,8 @@ def main():
            'HOMEBREW_NO_INSTALL_CLEANUP': '1', 'HOMEBREW_NO_INSTALL_UPGRADE': '1',
            'HOMEBREW_NO_AUTOREMOVE': '1',
            'HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK': '1', 'HOMEBREW_NO_ENV_HINTS': '1'}
+    if context:
+        env['HOMEBREW_AVOID_NESTED_SANDBOXING'] = '1'
     pending = {'classification': 'PENDING_LOCAL_HOMEBREW_FIXTURE', 'source_commit': source,
                'retained_fixture': str(fixture), 'full_product_completion': False}
     build_homebrew.write_new(out/'pending.json', (json.dumps(pending, indent=2)+'\n').encode())
@@ -114,6 +138,8 @@ def main():
     keg, keg_identity = None, None
     held_archives = {}
     def command(argv, expected=0, sandboxed=True):
+        if context:
+            assert require_unprivileged()['uid'] == context['account']['uid']
         assert not prefix.is_symlink() and identity(prefix) == prefix_identity
         assert not expected_repository.is_symlink() and identity(expected_repository) == repository_identity
         assert brew.resolve(strict=True) == brew_file and identity(brew_file) == brew_identity and sha(brew_file) == brew_sha
@@ -129,7 +155,8 @@ def main():
             assert not keg.is_symlink() and identity(keg) == keg_identity
         actual = (['/usr/bin/sandbox-exec', '-D', 'ANV_TMP='+str(ipc_root), '-p', PROFILE]
                   if sandboxed else []) + [str(x) for x in argv]
-        run = subprocess.run(actual, cwd=fixture, env=env, capture_output=True, timeout=180)
+        run = subprocess.run(actual, cwd=fixture, env=env, stdin=subprocess.DEVNULL,
+                             close_fds=True, capture_output=True, timeout=180)
         assert len(run.stdout) <= 1 << 20 and len(run.stderr) <= 1 << 20
         row = {'argv': actual, 'exit_code': run.returncode,
                'stdout': run.stdout.decode('utf-8', 'strict'), 'stderr': run.stderr.decode('utf-8', 'strict')}
@@ -243,9 +270,27 @@ def main():
     for name in ['HOMEBREW_NO_AUTOREMOVE', 'HOMEBREW_NO_INSTALL_CLEANUP', 'HOMEBREW_NO_INSTALL_UPGRADE',
                  'HOMEBREW_NO_AUTO_UPDATE', 'HOMEBREW_NO_INSTALL_FROM_API', 'HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK']:
         assert name+': set' in brew_config, 'Homebrew must recognize the fixed no-mutation/cache settings'
+    if context:
+        assert 'HOMEBREW_AVOID_NESTED_SANDBOXING: set' in brew_config
+        # The supported opt-in must really detect our outer sandbox, refuse
+        # privilege/default-prefix prerequisites and select no inner sandbox.
+        ruby_check = ("require 'sandbox'; require 'json'; "
+                      "raise unless Sandbox.nested_sandbox? && Sandbox.avoid_nested_sandboxing?; "
+                      "raise if Homebrew.default_prefix?; "
+                      "puts JSON.generate({ruby: RbConfig.ruby, prefix: HOMEBREW_PREFIX.to_s, "
+                      "repository: HOMEBREW_REPOSITORY.to_s, uid: Process.uid, groups: Process.groups})")
+        fact = json.loads(command([brew,'ruby','-e',ruby_check]))
+        assert fact['prefix'] == fact['repository'] == str(prefix) and fact['uid'] == os.getuid()
+        assert set(fact['groups']) == {os.getgid()}
+        ruby = Path(fact['ruby']).resolve(strict=True)
+        assert ruby.is_relative_to(prefix/'Library/Homebrew/vendor/portable-ruby')
+        assert ruby.is_file() and not ruby.stat().st_mode & 0o022
+        # Root queried sudoers before dropping UID; this harmless actual attempt
+        # must also fail OUTSIDE the policy, so a sandbox refusal cannot pass it.
+        command(['/usr/bin/sudo','-n','/usr/bin/true'],expected=1,sandboxed=False)
     assert command([brew, '--prefix']).decode().strip() == str(prefix)
     repository = Path(command([brew, '--repository']).decode().strip())
-    assert repository == (prefix if arch == 'arm64' else prefix/'Homebrew')
+    assert repository == expected_repository
     assert repository.is_dir() and not repository.is_symlink()
     cellar = Path(command([brew, '--cellar']).decode().strip())
     assert cellar == prefix/'Cellar'
@@ -311,6 +356,7 @@ def main():
               'same_archive_bytes_twice': True, 'network_positive_and_sandbox_denial': True,
               'ipv4_ipv6_positives_and_denials': True, 'private_temp_unix_ipc_only_verified': True,
               'all_brew_commands_network_sandboxed': True, 'exact_installed_binary_version_and_brew_test': True,
+              'custom_prefix_non_admin_context': context,
               'owned_keg_and_tap_removed': True, 'prior_formulas_unchanged': True, 'synthetic_originals_retained': True,
               'commands': commands, 'builder_sha256': sha(ROOT/'packaging/build_homebrew.py'),
               'driver_sha256': sha(Path(__file__)), 'full_product_completion': False, 'publication_authorized': False}

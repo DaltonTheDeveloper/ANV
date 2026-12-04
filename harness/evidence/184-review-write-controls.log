@@ -1,0 +1,2 @@
+PASS repeated partial writes produce exact bytes
+PASS write failure closes descriptor and retained partial refuses retry
