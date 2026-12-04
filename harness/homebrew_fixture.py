@@ -68,15 +68,26 @@ def checked_gem_constraint(version, constraint):
 def formula_test_gem_closure(gemfile, lock):
     """Read the supported declarative lock syntax, never evaluate Ruby as root."""
     assert len(gemfile) <= 16384 and len(lock) <= 1 << 20
+    assert 'HOMEBREW_USE_RUBY_FROM_PATH' not in os.environ, 'Cached Homebrew Ruby selector must be absent'
+    # The current Intel Homebrew pin has this exact Ruby-version-only branch.
+    # Neither its condition nor any Ruby is evaluated by the privileged parser;
+    # the fixed fixture environments never set HOMEBREW_USE_RUBY_FROM_PATH.
+    version_branch=('if ENV.fetch("HOMEBREW_USE_RUBY_FROM_PATH", "").empty?\n'
+                    '  ruby "~> 4.0.0"\nelse\n  ruby ">= 4.0.0"\nend')
+    text=gemfile.decode('utf-8','strict')
+    branch=re.compile(r'(?m)^'+re.escape(version_branch)+r'(?=\n|$)')
+    branch_count=len(branch.findall(text))
+    assert branch_count <= 1
+    text=branch.sub('ruby "~> 4.0.0"',text)
     roots, group, sources, rubies, saw_test = set(), None, 0, 0, False
-    for line in gemfile.decode('utf-8','strict').splitlines():
+    for line in text.splitlines():
         line=line.strip()
         if not line or line.startswith('#'):
             continue
         if line == 'source "https://rubygems.org"':
             assert group is None
             sources += 1
-        elif re.fullmatch(r'ruby ">= [0-9]+\.[0-9]+\.[0-9]+"',line):
+        elif re.fullmatch(r'ruby ">= [0-9]+\.[0-9]+\.[0-9]+"',line) or branch_count==1 and line=='ruby "~> 4.0.0"':
             assert group is None
             rubies += 1
         elif match := re.fullmatch(r'group (:[a-z_]+(?:, :[a-z_]+)*), optional: true do',line):
@@ -218,6 +229,19 @@ def read_staged_gem_archive(context,item):
     raw=read_regular(path,GEM_LIMIT)[0]
     assert hashlib.sha256(raw).hexdigest()==item['sha256']
     return raw
+
+
+def checked_bundle_mapping(mapping,gem_home,gem_cache,archives):
+    assert set(mapping)=={'bundle_path','app_cache','bundler_version','cache_files'}
+    assert mapping['bundle_path']==str(gem_home) and mapping['app_cache']==str(gem_cache)
+    assert gem_cache==gem_home/'cache'
+    assert type(mapping['bundler_version']) is str and re.fullmatch(r'4\.[0-9]+\.[0-9]+',mapping['bundler_version'])
+    files=mapping['cache_files']
+    assert type(files) is list and len(files)<=128
+    assert all(type(name) is str and re.fullmatch(r'[A-Za-z0-9_-]+-[0-9][A-Za-z0-9_.-]*\.gem',name) for name in files)
+    assert files==sorted(set(files))
+    assert {item['name']+'-'+item['version']+'.gem' for item in archives}<=set(files)
+    return mapping
 
 
 def sha(path):
@@ -742,6 +766,7 @@ def main():
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Optimized validation refused')
+    assert 'HOMEBREW_USE_RUBY_FROM_PATH' not in os.environ, 'Cached Homebrew Ruby selector must be absent'
     if sys.argv[1:2]==['--fetch-public-gems']:
         assert __debug__ and platform.system()=='Darwin' and os.getuid()==os.geteuid()==0 and len(sys.argv)==4
         manifest_path=Path(sys.argv[2])

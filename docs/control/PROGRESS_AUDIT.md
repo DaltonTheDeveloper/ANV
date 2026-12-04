@@ -4,7 +4,21 @@ Same `feat/anv-v0.1-verification`, draft [PR #2](https://github.com/DaltonTheDev
 Full MIT cross-platform v0.1 release BLOCKED; goal active. The full80-gate
 [contract](../../harness/COMPLETION_CONTRACT.json) has not been reduced.
 
-## Current 194: native owner preparation and actual SSH pass; account still missing
+## Current 195: exact Homebrew source/cache compatibility fixes
+
+At source935940b, all six native core and owner install/import/staging preparations
+pass; Linux and Windows complete jobs pass on both architectures. Mac package
+verification reveals two exact issues: Intel's cached Homebrew has a different
+Ruby-version declaration; ARM Bundler4 uses a different local cache namespace.
+Both narrow fixes are reviewed and await native execution. Runtime network,
+private groups/no-sudo, checksum and original-cache boundaries are unchanged.
+[Current results](../../harness/evidence/195-current-native-results.json),
+[findings and fixes](../../harness/evidence/195-mac-cache-findings.md),
+[independent review](../../harness/evidence/195-mac-cache-review.md).
+Required interactive-terminal work continues separately; actual Codex TUI
+compatibility and guarded/native/real-provider acceptance remain pending.
+
+## Historical 194: native owner preparation and actual SSH pass; account still missing
 
 At source849879f, all six native core suites and owner installation/import/staging
 preparations pass; both Linux and both Windows jobs pass completely. Actual

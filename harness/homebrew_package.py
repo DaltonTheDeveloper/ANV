@@ -55,7 +55,7 @@ def main():
     args = parser.parse_args()
     assert platform.system() == 'Darwin' and os.geteuid() != 0
     arch = {'x86_64': 'amd64', 'arm64': 'arm64'}[platform.machine().lower()]
-    from homebrew_fixture import load_context, require_unprivileged, read_regular, read_staged_gem_archive, GEM_LIMIT
+    from homebrew_fixture import load_context, require_unprivileged, read_regular, read_staged_gem_archive, checked_bundle_mapping, GEM_LIMIT
     context = None
     if args.custom_prefix:
         assert args.fixture_context and args.existing_output
@@ -146,6 +146,7 @@ def main():
             path=prefix/'Library/Homebrew'/name
             pinned_gem_inputs[path]=(context['formula_test_gem_identities']['inputs'][name],context['formula_test_gems'][key])
     def command(argv, expected=0, sandboxed=True):
+        assert 'HOMEBREW_USE_RUBY_FROM_PATH' not in env
         if context:
             actual = require_unprivileged()
             assert (actual['uid'],actual['gid']) == (context['account']['uid'],context['account']['gid'])
@@ -389,10 +390,17 @@ def main():
         saved_env=env.copy()
         env.update({'PATH':str(ruby.parent)+':'+env['PATH'],'GEM_HOME':str(gem_home),'GEM_PATH':str(gem_home),
                     'BUNDLE_GEMFILE':str(prefix/'Library/Homebrew/Gemfile'),'BUNDLE_WITH':'formula_test',
+                    'BUNDLE_PATH':str(prefix/'Library/Homebrew/vendor/bundle'),
+                    'BUNDLE_CACHE_PATH':str(gem_cache),'BUNDLE_DISABLE_SHARED_GEMS':'true',
                     'BUNDLE_FROZEN':'true','BUNDLE_IGNORE_CONFIG':'1',
                     'BUNDLE_JOBS':'1','BUNDLE_RETRY':'0',
                     'BUNDLE_USER_HOME':str(fixture/'home/.bundle'),'BUNDLE_USER_CACHE':str(fixture/'cache/bundle')})
         try:
+            mapping=json.loads(command([ruby,'-rjson','-rbundler','-e',
+                'puts JSON.generate({bundle_path: Bundler.bundle_path.to_s, app_cache: Bundler.app_cache.to_s, bundler_version: Bundler::VERSION, cache_files: Dir.children(Bundler.app_cache).grep(/\\.gem\\z/).sort})']))
+            pending['formula_test_bundle_paths']=mapping
+            (out/'pending.json').write_text(json.dumps(pending,indent=2)+'\n')
+            checked_bundle_mapping(mapping,gem_home,gem_cache,context['formula_test_gems']['archives'])
             command([ruby,bundle,'install','--local'])
             command([ruby,bundle,'check'])
         finally:

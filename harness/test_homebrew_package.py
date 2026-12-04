@@ -429,6 +429,46 @@ class HomebrewFormulaTestGemTests(unittest.TestCase):
                 self.assertIn(b'RuntimeError: Optimized validation refused',result.stderr)
                 self.assertFalse((self.base/'uncreated').exists())
 
+    def test_only_exact_pinned_ruby_version_conditional_is_recognized_without_evaluation(self):
+        branch=(b'if ENV.fetch("HOMEBREW_USE_RUBY_FROM_PATH", "").empty?\n'
+                b'  ruby "~> 4.0.0"\nelse\n  ruby ">= 4.0.0"\nend')
+        known=self.gemfile.replace(b'ruby ">= 4.0.0"',branch)
+        self.assertEqual(homebrew_fixture.formula_test_gem_closure(known,self.lock),
+                         homebrew_fixture.formula_test_gem_closure(self.gemfile,self.lock))
+        for bad in [known.replace(b'HOMEBREW_USE_RUBY_FROM_PATH',b'OTHER_SELECTOR'),known.replace(b'.empty?',b'== ""'),
+                    known.replace(b'~> 4.0.0',b'~> 3.4.0'),known.replace(b'else\n',b'else\n  gem "extra"\n'),
+                    known.replace(branch,branch+b'\n'+branch),known.replace(branch,b'group :style, optional: true do\n'+branch+b'\nend'),
+                    self.gemfile.replace(b'ruby ">= 4.0.0"',b'ruby "~> 4.0.0"')]:
+            with self.subTest(gemfile=bad),self.assertRaises(AssertionError):
+                homebrew_fixture.formula_test_gem_closure(bad,self.lock)
+        for value in ['', '1']:
+            with mock.patch.dict(os.environ,{'HOMEBREW_USE_RUBY_FROM_PATH':value}),self.assertRaisesRegex(AssertionError,'selector must be absent'):
+                homebrew_fixture.formula_test_gem_closure(known,self.lock)
+
+    def test_bundle_mapping_requires_exact_private_install_and_verified_archive_cache_namespaces(self):
+        gem_home=self.base/'copied-prefix/Library/Homebrew/vendor/bundle/ruby/4.0.0'
+        gem_cache=gem_home/'cache'
+        files=sorted(item['name']+'-'+item['version']+'.gem' for item in self.manifest['archives'])
+        good={'bundle_path':str(gem_home),'app_cache':str(gem_cache),'bundler_version':'4.0.20','cache_files':files}
+        self.assertEqual(homebrew_fixture.checked_bundle_mapping(good,gem_home,gem_cache,self.manifest['archives']),good)
+        for bad in [good|{'bundle_path':'/opt/homebrew/Library/Homebrew/vendor/bundle/ruby/4.0.0'},
+                    good|{'bundle_path':'vendor/bundle/ruby/4.0.0'},good|{'app_cache':str(self.base/'other/cache')},
+                    good|{'app_cache':str(gem_cache/'../cache')},good|{'app_cache':'/usr/local/Homebrew/vendor/cache'},
+                    good|{'app_cache':'vendor/cache'},good|{'cache_files':files[1:]},good|{'cache_files':files+files},
+                    good|{'cache_files':files+['../outside-1.gem']},good|{'cache_files':files*50},
+                    good|{'bundler_version':'5.0.0'},good|{'source':'https://other.invalid/'}]:
+            with self.subTest(mapping=bad),self.assertRaises(AssertionError):
+                homebrew_fixture.checked_bundle_mapping(bad,gem_home,gem_cache,self.manifest['archives'])
+
+    def test_ruby_selector_environment_refuses_fetch_entry_before_paths_or_platform(self):
+        for value in ['', '1']:
+            result=homebrew_fixture.subprocess.run([sys.executable,homebrew_fixture.__file__,'--fetch-public-gems'],
+                stdin=homebrew_fixture.subprocess.DEVNULL,capture_output=True,timeout=5,
+                env={'PATH':os.defpath,'HOMEBREW_USE_RUBY_FROM_PATH':value})
+            self.assertNotEqual(result.returncode,0)
+            self.assertEqual(result.stdout,b'')
+            self.assertIn(b'Cached Homebrew Ruby selector must be absent',result.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()
