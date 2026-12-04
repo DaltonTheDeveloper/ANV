@@ -33,10 +33,15 @@ jobs:
       - name: Prepare dedicated synthetic rootful prerequisite
         run: sudo -n /usr/bin/env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/python3 harness/prepare_podman_ci.py
       - name: Actual integrated finite normal Work and product teardown
-        run: python3 harness/podman_discovery.py '${{ matrix.arch }}' podman-work-out --managed-service --work-flow --work-shard '${{ matrix.shard }}'
+        run: |
+          output=podman-work-out
+          if [ '${{ matrix.shard }}' = remote-signed ]; then
+            output="$RUNNER_TEMP/anv-podman-remote-work-out"
+          fi
+          python3 harness/podman_discovery.py '${{ matrix.arch }}' "$output" --managed-service --work-flow --work-shard '${{ matrix.shard }}'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: podman-finite-work-${{ matrix.arch }}-${{ matrix.shard }}
-          path: podman-work-out/
+          path: ${{ matrix.shard == 'remote-signed' && format('{0}/anv-podman-remote-work-out/', runner.temp) || 'podman-work-out/' }}
           if-no-files-found: error

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "objective": "Complete cross-platform ANV product; Linux-only subset cannot satisfy this contract",
-  "current_implementation_work": "178: restore executable CI routing for177 remote acceptance without merging. Current fafea85 has no automatic PR runs; manual verify/Podman/native dispatch accepted. New remote-worker workflow path returns404; move unchanged dedicated2archDocker jobs into registered reviewed-workspace workflow. Preserve all80 gates, old jobs/budgets and driver/guard/source validation; actual results pending.",
+  "current_implementation_work": "179: actual2arch remote Docker/Podman failures retained. Docker code defect: normal runtime-journal status line is captured as guest stderr, so empty-stderr capability refuses; separate only exact generated canonical metadata while retaining all guest bytes. Podman remote fixture output dirties checkout; move only remote shard output outside without weakening clean-source check. Pending independently reviewed offline Debian development packages and actual native isolated install/purge CI. All80 full-product gates remain pending; fresh actual remote/native results required.",
   "required_platforms": [
     "linux/amd64",
     "linux/arm64",

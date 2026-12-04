@@ -47,16 +47,37 @@ func guardedWork(ctx context.Context, state string, c WorkerConfig, r request) (
 	if e != nil {
 		return Result{}, Err
 	}
-	return Result{r.Nonce, x.Files, out.Bytes(), stderr.Bytes(), x.ExitCode, requestDigest(r)}, nil
+	guestStderr, e := dockerGuestStderr(stderr.Bytes())
+	if e != nil {
+		return Result{}, Err
+	}
+	return Result{r.Nonce, x.Files, out.Bytes(), guestStderr, x.ExitCode, requestDigest(r)}, nil
+}
+
+// The existing journaled Docker API writes one owner control line before guest
+// execution. Separate exactly that generated prefix; preserve every guest byte.
+// It is neither guest output nor SSH diagnostic output, and conveys no cleanup
+// authority. Missing/malformed metadata refuses rather than discarding stderr.
+func dockerGuestStderr(raw []byte) ([]byte, error) {
+	const prefix = "runtime transaction: "
+	end := len(prefix) + 32 + 1
+	if len(raw) < end || !bytes.HasPrefix(raw, []byte(prefix)) || raw[end-1] != '\n' || !digestString(string(raw[len(prefix):end-1]), 32) {
+		return nil, Err
+	}
+	return raw[end:], nil
 }
 
 func guardedCapability(ctx context.Context, state string, c WorkerConfig) error {
 	r := request{Files: map[string][]byte{"capability.txt": []byte("ANV public remote capability control\n")}, Candidates: []string{"capability.txt", "optional.txt"}, Argv: []string{"/bin/sleep", "0"}}
 	x, e := guardedWork(ctx, state, c, r)
-	if e != nil || x.ExitCode != 0 || len(x.Files) != 1 || !bytes.Equal(x.Files["capability.txt"], r.Files["capability.txt"]) || len(x.Stdout) != 0 || len(x.Stderr) != 0 {
+	if e != nil || !validCapabilityResult(x, r.Files["capability.txt"]) {
 		return Err
 	}
 	return nil
+}
+
+func validCapabilityResult(x Result, expected []byte) bool {
+	return x.ExitCode == 0 && len(x.Files) == 1 && bytes.Equal(x.Files["capability.txt"], expected) && len(x.Stdout) == 0 && len(x.Stderr) == 0
 }
 
 type runningWorker struct {

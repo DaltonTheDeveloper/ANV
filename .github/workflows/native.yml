@@ -58,6 +58,16 @@ jobs:
         if: startsWith(matrix.target, 'linux/')
         shell: bash
         run: python harness/migration_filesystems.py native-out/anv /dev/shm "$RUNNER_TEMP" native-out/migration-cross-filesystem.json --with-fsize-failure
+      - name: Offline Debian package and isolated native install removal
+        if: startsWith(matrix.target, 'linux/')
+        shell: bash
+        run: python harness/debian_package.py native-out "$RUNNER_TEMP/anv-debian-evidence" --install-fixture
+      - uses: actions/upload-artifact@v4
+        if: always() && startsWith(matrix.target, 'linux/')
+        with:
+          name: debian-development-${{ matrix.artifact }}
+          path: ${{ runner.temp }}/anv-debian-evidence/
+          if-no-files-found: error
       - name: Root-owned remote worker protocol controls
         if: startsWith(matrix.target, 'linux/')
         shell: bash

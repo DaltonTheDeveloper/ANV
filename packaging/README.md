@@ -34,5 +34,43 @@ exact transaction rather than deleting directories recursively.
 
 Native CI tests install/version, overwrite refusal, tamper/removal refusal,
 successful uninstall and retained unrelated/original/vault data on each target.
-Homebrew, WinGet and Linux package-manager artifacts are separate unfinished
-requirements, not supplied by these scripts or the historical Homebrew template.
+Homebrew, WinGet and final release packages remain unfinished requirements.
+The historical Homebrew template is not a published or qualified formula.
+
+## Offline Debian development candidates
+
+`build_deb.py` builds a local `anv-development` package for Linux AMD64 or ARM64.
+It requires Python3 and `/usr/bin/dpkg-deb`; it downloads and installs nothing.
+Supply a matching native binary, its separately verified SHA256 and source commit:
+
+```sh
+python3 packaging/build_deb.py /absolute/anv-linux-amd64 VERIFIED_SHA256 amd64 SOURCE_COMMIT /absolute/new-candidate.deb
+```
+
+The output contains `/usr/bin/anv`, MIT license, third-party notices and explicit
+development provenance. It contains no maintainer scripts, triggers, services,
+configuration, keys or vault paths. Exact control/data inventory, bytes, modes,
+root ownership labels and zero timestamps are checked before exclusive output
+publication. Existing outputs are refused. A failed write may retain a partial
+new file; never treat it as a successful package. Native execution and source
+attestation are not proved by a checksum or ELF machine header; the package's
+source field is explicitly a producer claim.
+
+The native CI fixture builds twice, then installs, queries, runs the exact native
+version and purges inside a new dedicated dpkg root/database/log outside the
+checkout. Synthetic original/vault/unrelated files must retain bytes and native
+identities. It never installs into the runner's system root. Failed fixture state
+is retained. Run this only on a dedicated synthetic native Linux fixture host:
+
+```sh
+python3 harness/debian_package.py NATIVE_CORE_OUTPUT /absolute/new-evidence --install-fixture
+```
+
+This requires matching completed native-core output and passwordless fixture
+sudo. Local deterministic archive/refusal and actual AMD64 extraction/version
+controls pass; actual native AMD64/ARM64 package-manager install/purge CI remains
+pending. The separate `debian-development-linux-*` Actions artifacts and successful
+producer job are required before claiming that component. The readable JSON alone
+is insufficient. No package has been published; full-product completion, other
+Linux package formats, Homebrew/WinGet and final package reproducibility remain
+unqualified. There is no automatic update, elevation or installation fallback.

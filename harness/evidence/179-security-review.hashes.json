@@ -1,0 +1,21 @@
+{
+  "source_sha256": {
+    "packaging/build_deb.py": "70d50c45d2c8448125c82e2c6fbd1f344696d7cf3dd7d70c96cd3db7e24e6494",
+    "harness/debian_package.py": "398efeaa6b1ed8fcaf8247d91beae0f176c266edac250cab225b388faf8fcc15",
+    "harness/test_debian_package.py": "0464a4d1d63911d1fb9c9e275ff33eb6dd1951bcfceb8d084ce937bd483a51b0",
+    "harness/completion.py": "3ad190529aeb6458abbecc7d780e3e2dcb973ad2584ff7c976fd819f717db8b1",
+    ".github/workflows/native.yml": "e3bbc322d0fc63f349c9f896d309fb13afee58b379999ece56d0779fc640a4a2",
+    ".github/workflows/verify.yml": "b82eb1167c4cd5176efc1b732dfe22e6e1ff0ce90625cdd8e19d885758a2f15c"
+  },
+  "author_manifest_sha256": "11e862701e23fdb01fb693c0dcd9017050479b6e0bc12437b4ac24042f10b4fd",
+  "author_hashes_match": true,
+  "snapshot": "/workspace/scratch/anv-security-179-jov6j0wp",
+  "test_log_sha256": "c4c19d2fc1378eb32c4e021c7a072d268c2d6def1cea34f40d00b8dcad7002d5",
+  "results": {
+    "unprivileged_archive_tests": "PASS5groups0.287s",
+    "install_or_elevation_executed": false,
+    "candidate_executed": false,
+    "actual_native_install_verified": false
+  },
+  "report_sha256": "dbd05d8458bc196f63e6fbd7dc98bcc9f0940a8081e1e28ef1bf2b266a99a9cf"
+}

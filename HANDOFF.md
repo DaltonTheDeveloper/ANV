@@ -1,6 +1,28 @@
 # ANV active handoff
 
-## Current 178: unblock CI and make progress auditable
+## Current 179: repair actual remote failures; prepare Debian candidates
+
+Original Docker AMD64/ARM64 remote tests pass wrong-binding, then refuse the
+source-free check. Code inspection finds the guard's normal journal status line
+was counted as guest stderr; the adapter now separates only that exact canonical
+first line and retains every guest byte. Original Podman remote jobs refuse a
+dirty checkout before setup; only that shard's output now moves to runner temp.
+Guard policies and required tests remain. Fresh actual acceptance is pending.
+[Original failures, fixes, tests and reviews](harness/evidence/179-remote-fixes-debian.md).
+
+While CI ran, added offline deterministic Debian development-package construction
+and native isolated-root install/query/version/purge CI for both Linux arches.
+Local archive/refusal and AMD64 extraction/version controls pass; root installation
+and ARM64 execution were NOT run here. Full race/vet and focused remote/contract/
+source controls pass. These components do not complete a platform or release gate.
+
+Full cross-platform release remains BLOCKED/all80 aggregate gates pending; goal
+active, same branch/draft PR #2, no merge/publication. Next inspect fresh actual
+remote/native package results, fix demonstrated failures, and continue VM/WSL2,
+PTY/recovery, enforced online policy/separate limited real agents and final native
+trusted-app/packages/reproducibility/review. Runner/account choices remain deferred.
+
+## Historical 178: unblock CI and make progress auditable
 
 The remote transport and real-backend acceptance drivers are committed. New
 commits288bd4b/9f77431/fafea85 have no observed automatic PR workflow runs; the
@@ -18,7 +40,7 @@ inspect these exact-source remote results, fix demonstrated failures, then deliv
 VM/WSL2 setup/recovery and limited real online agents. Runner/account choices stay
 deferred. No defensible full-product ETA is available.
 
-## Current 177: wire actual remote finite coding acceptance
+## Historical 177: wire actual remote finite coding acceptance
 
 Added dedicated native Linux Docker jobs and a separate Podman remote-signed
 shard on AMD64/ARM64. The controlled loopback SSH peer starts the exact tested

@@ -21,6 +21,7 @@ jobs:
       - run: python3 -m unittest discover -s harness -p test_source_archive.py
       - run: python3 -m unittest discover -s harness -p test_native_inspection.py
       - run: python3 -m unittest discover -s harness -p test_remote_receipt.py
+      - run: python3 -m unittest discover -s harness -p test_debian_package.py
       - run: python3 -m unittest discover -s harness -p test_dependency_workspace.py
       - run: python3 -m unittest discover -s harness -p test_publication_matrix.py
       - run: python3 -m unittest discover -s harness -p test_reviewed_controls.py
