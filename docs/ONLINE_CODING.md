@@ -6,9 +6,10 @@ to an explicitly administered Linux Docker worker. Local direct execution also
 exists for an explicit root operator with root-owned private inputs; silently
 sudoing a normal user's profile is refused.
 
-Actual Linux native direct-network isolation passes at source `d6fa74c`.
-Authenticated acceptance is pending: the designated Actions secret resolves
-empty in run `47275373320`, before any provider call. The full release remains BLOCKED;
+Actual Linux native direct-network isolation and the actual Codex image's
+source-free tool/bootstrap check pass at source `17cf848`. Authenticated
+acceptance is pending: the designated Actions secret resolves empty in run
+`47275373320`, before any provider call. The full release remains BLOCKED;
 interactive online PTY, online recovery, Claude/generic online agents and the full
 native/VM/WSL2 matrix remain required work. A successful single workflow will not
 complete the cross-platform contract.
@@ -139,8 +140,13 @@ isolation checks, a source-free capability run in the actual Codex image, and
 explicit limited-account inputs. The capability uses fixed public data and its
 public synthetic bootstrap token; it makes no provider/model request. The designated test secret
 is `ANV_TEST_OPENAI_API_KEY`; an empty/missing secret reports BLOCKED without a
-provider call. The CI SSH peer is the existing fixed-command synthetic peer, so
-that run does not certify OpenSSH deployment or VM no-share settings.
+provider call. The current CI route deploys an actual loopback OpenSSH daemon
+with a fresh locked service account and one exact forced root-worker command.
+It validates a source-free owner connection and joined service/account/config
+retirement before staging the key. No forwarding, PTY, user environment, global
+SSH config or default-key change is enabled. Actual native qualification of this
+new route is pending; it provides no VM/no-share qualification. The legacy
+synthetic peer remains an explicitly selected protocol fixture.
 
 The acceptance driver uses the same owner CLI and pinned Linux worker on Linux,
 macOS and Windows. Native preparation is registered for all six existing native

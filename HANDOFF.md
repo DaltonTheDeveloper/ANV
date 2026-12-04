@@ -2,15 +2,23 @@
 
 ## Live native acceptance result
 
-Source f3b2fe2 passes all six native core suites and owner install/import/staging
-on both Linux and both macOS architectures. Windows owner preparation and both
-Mac package fixtures have distinct diagnosed/refused paths. Online isolation
-passes, but actual Codex bootstrap refuses at agent-exec. A pinned-binary startup
-warning is corrected with private sibling temp paths; the exclusive original
-cause and native repair remain unproven. No provider/model call has run.
-[Current actual results](harness/evidence/190-current-functional-results.json).
+Source17cf848 passes actual Codex image bootstrap inside the admitted Linux
+sandbox (2.87s, credential-free) and all six native core suites, including private
+provider-key import. Owner preparation passes on Linux/macOS, both architectures.
+Windows setup and Homebrew still fail later; source corrections await native CI.
+No authenticated model/application run has occurred because the designated test
+secret remains unavailable. [Current actual results](harness/evidence/191-current-functional-results.json).
 
-## Current 190: native credentials and actual bootstrap repair
+## Current 191: real SSH deployment and native setup
+
+The existing owner workflow now has an actual restricted OpenSSH service route
+and a source-free same-connection probe before credential staging. Unknown
+service/account/config cleanup withholds success. Windows setup uses native
+private-directory creation and the tested PowerShell7 family; Homebrew gets a
+fresh bound private group rather than a safety bypass. All require new native
+qualification. [Implementation, reviews and remaining scope](harness/evidence/191-real-ssh-and-native-setup.md).
+
+## Historical 190: native credentials and actual bootstrap repair
 
 Added stdin-only native private auth import, exact Mac sudo-list denial handling,
 a distinct trusted Windows public-tool policy, private Codex temp siblings and

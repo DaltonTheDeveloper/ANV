@@ -20,13 +20,14 @@ import stat
 import subprocess
 import sys
 import tempfile
+import uuid
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE_LIMIT = 2 << 30
 FILE_LIMIT = 64 << 20
 ENTRY_LIMIT = 100000
-PRIVILEGED = {'admin', 'wheel', 'sudo'}
-DARWIN_DIRECTORY_GROUPS = {'staff': 20, 'everyone': 12, 'localaccounts': 61}
+PRIVILEGED = {'admin', 'staff', 'root', 'wheel', 'sudo'}
+DARWIN_DIRECTORY_GROUPS = {'everyone': 12, 'localaccounts': 61}
 # Explicit ordinary native roles observed on the disposable acceptance runners.
 # Print-operator and this exact file-sharing role confer ordinary authority; they
 # are not blanket non-admin/unknown-group exemptions or agent-isolation proof.
@@ -119,7 +120,7 @@ def copy_cache(source, destination, merge_existing=False):
     return hashlib.sha256(json.dumps(before, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
-def directory_group_records(groups):
+def directory_group_records(groups, primary=None, primary_name=None):
     """Record bounded name/GID facts; these observations grant no membership.
 
     Keep this independent of checked_directory_groups so a refused membership
@@ -140,24 +141,29 @@ def directory_group_records(groups):
                 reverse=grp.getgrnam(name)
                 row['roundtrip_gid']=reverse.gr_gid
                 row['status']='matched' if value.gr_gid==gid==reverse.gr_gid and reverse.gr_name==name else 'mismatched'
-                row['in_existing_directory_policy']=(DARWIN_DIRECTORY_GROUPS | DARWIN_OPTIONAL_DIRECTORY_GROUPS).get(name)==gid
+                row['in_existing_directory_policy']=((DARWIN_DIRECTORY_GROUPS | DARWIN_OPTIONAL_DIRECTORY_GROUPS).get(name)==gid or gid==primary and name==primary_name)
         except (KeyError,OSError):
             pass
         records.append(row)
     return records
 
 
-def checked_directory_groups(groups, primary):
+def checked_directory_groups(groups, primary, primary_name):
     """Qualify only the new local account's fixed native group memberships.
 
     These memberships confer ordinary group authority; they are not the kernel
     supplementary list modified by setgroups. Unknown memberships still refuse.
     """
-    assert primary == DARWIN_DIRECTORY_GROUPS['staff']
+    assert type(primary) is int and 20000 <= primary < 50000
+    assert isinstance(primary_name,str) and re.fullmatch(r'anvbrew[0-9a-f]{12}',primary_name)
     assert isinstance(groups, list) and 1 <= len(groups) <= 16
     assert all(type(gid) is int and 0 <= gid <= 0xffffffff for gid in groups)
     assert len(groups) == len(set(groups)) and primary in groups
-    roles = {}
+    by_name=grp.getgrnam(primary_name)
+    by_id=grp.getgrgid(primary)
+    assert by_name.gr_gid==primary and by_id.gr_name==primary_name
+    assert set(by_name.gr_mem)==set(by_id.gr_mem)=={primary_name}, 'Fresh private group must contain only its fixture user'
+    roles = {primary_name:primary}
     for name, expected in DARWIN_DIRECTORY_GROUPS.items():
         by_name = grp.getgrnam(name)
         by_id = grp.getgrgid(expected)
@@ -178,6 +184,34 @@ def checked_directory_groups(groups, primary):
             continue
         assert privileged not in groups, 'Privileged directory group membership refused'
     return {'directory_groups': sorted(groups), 'directory_group_roles': roles}
+
+
+def check_fresh_group_listing(raw, name, gid):
+    """Check the ordinary local-record snapshot; this is not atomic reservation."""
+    assert isinstance(name,str) and re.fullmatch(r'anvbrew[0-9a-f]{12}',name)
+    assert type(gid) is int and 20000 <= gid < 50000
+    for line in raw.decode('utf-8','strict').splitlines():
+        if not line.strip():
+            continue
+        fields=line.split()
+        assert len(fields) in (1,2) and re.fullmatch(r'[A-Za-z0-9_.-]{1,128}',fields[0]), 'Unqualified local group record listing'
+        assert fields[0]!=name, 'Fresh group name required'
+        if len(fields)==2:
+            assert re.fullmatch(r'-?[0-9]+',fields[1])
+            value=int(fields[1])
+            assert -(1<<31) <= value <= 0xffffffff
+            assert value & 0xffffffff != gid, 'Fresh GID required'
+
+
+def check_private_group_record(raw, name, gid, identity):
+    assert isinstance(identity,str) and re.fullmatch(r'[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}',identity)
+    fields={}
+    for line in raw.decode('utf-8','strict').splitlines():
+        key,separator,value=line.partition(': ')
+        assert separator and key not in fields
+        fields[key]=value
+    assert fields=={'GeneratedUID':identity,'GroupMembership':name,'PrimaryGroupID':str(gid)}, 'Fresh private group record changed'
+    return {'name':name,'gid':gid,'generated_uid':identity}
 
 
 def darwin_kernel_groups():
@@ -252,7 +286,11 @@ def load_context(path):
     assert actual['uid'] == context['account']['uid'] and actual['gid'] == context['account']['gid']
     assert actual['groups'] == [actual['gid']], 'No inherited supplementary groups'
     assert actual['kernel_supplementary_groups'] == [actual['gid']], 'Exact kernel group drop required'
-    qualified = checked_directory_groups(context['account']['directory_groups'], actual['gid'])
+    assert set(context['account']['primary_group'])=={'name','gid','generated_uid'}
+    assert re.fullmatch(r'[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}',context['account']['primary_group']['generated_uid'])
+    assert context['account']['primary_group']['name']==context['account']['name']
+    assert context['account']['primary_group']['gid']==actual['gid']
+    qualified = checked_directory_groups(context['account']['directory_groups'], actual['gid'], context['account']['primary_group']['name'])
     assert qualified['directory_group_roles'] == context['account']['directory_group_roles']
     return context
 
@@ -387,14 +425,36 @@ def main():
         pass
     else:
         raise AssertionError('Fresh UID required')
-    gid = grp.getgrnam('staff').gr_gid
-    assert gid not in {grp.getgrnam(g).gr_gid for g in ['admin','wheel']}
+    gid = uid
+    # A distinct group is needed: Homebrew treats the shared staff role as
+    # privileged even when it has no sudo entitlement. Do not bypass that check.
+    try:
+        grp.getgrnam(user)
+    except KeyError:
+        pass
+    else:
+        raise AssertionError('Fresh group name required')
+    try:
+        grp.getgrgid(gid)
+    except KeyError:
+        pass
+    else:
+        raise AssertionError('Fresh GID required')
+    check_fresh_group_listing(run(['/usr/bin/dscl','.','-list','/Groups','PrimaryGroupID'],log_content=False),user,gid)
+    group_identity=str(uuid.uuid4()).upper()
     home = fixture/'home'
     home.mkdir(mode=0o700)
-    account = {'name':user, 'uid':uid, 'gid':gid, 'home':str(home)}
+    account = {'name':user, 'uid':uid, 'gid':gid, 'home':str(home),
+               'primary_group':{'name':user,'gid':gid,'generated_uid':group_identity}}
     pending = {'classification':'PENDING_SYNTHETIC_NATIVE_HOMEBREW_SETUP', 'source_commit':source,
                'fixture':str(fixture),'account':account,'full_product_completion':False}
     (out/'setup-pending.json').write_text(json.dumps(pending,indent=2)+'\n')
+    group_record='/Groups/'+user
+    run(['/usr/bin/dscl','.','-create',group_record])
+    for key,value in [('PrimaryGroupID',str(gid)),('GeneratedUID',group_identity),('GroupMembership',user)]:
+        run(['/usr/bin/dscl','.','-create',group_record,key,value])
+    observed=run(['/usr/bin/dscl','.','-read',group_record,'GeneratedUID','GroupMembership','PrimaryGroupID'])
+    assert check_private_group_record(observed,user,gid,group_identity)==account['primary_group']
     record = '/Users/'+user
     run(['/usr/bin/dscl','.','-create',record])
     for key, value in [('UniqueID',str(uid)),('PrimaryGroupID',str(gid)),
@@ -407,9 +467,9 @@ def main():
     # Preserve the actual directory result even when an unknown membership
     # refuses. It is not an observation of the process's kernel group list.
     account['directory_groups'] = groups
-    account['directory_group_records'] = directory_group_records(groups)
+    account['directory_group_records'] = directory_group_records(groups,gid,user)
     (out/'setup-pending.json').write_text(json.dumps(pending,indent=2)+'\n')
-    account.update(checked_directory_groups(groups,gid))
+    account.update(checked_directory_groups(groups,gid,user))
     (out/'setup-pending.json').write_text(json.dumps(pending,indent=2)+'\n')
     denied = run(['/usr/bin/sudo','-n','-l','-U',user],combine=True,sudo_list_user=user).decode()
     assert re.fullmatch(r'User '+re.escape(user)+r' is not allowed to run sudo on [^\r\n]+\.\n',denied), 'No sudo entitlement required'

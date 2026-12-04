@@ -126,6 +126,72 @@ class OnlineOwnerPlatformTests(unittest.TestCase):
         with self.assertRaises((TimeoutError,subprocess.TimeoutExpired)):
             native.bounded_native_run([sys.executable,'-I','-c',"import time;time.sleep(5)"],env,timeout=.1)
 
+    def test_complete_eof_timeout_records_closed_facts_and_still_refuses_exited_parent(self):
+        env=native.native_env(self.root,native.native_tools())
+        # Finite synthetic descendant deliberately retains both capture ends.
+        # Parent exit is not complete EOF and cannot be relabelled success.
+        child="import time;time.sleep(.5)"
+        program="import subprocess,sys;subprocess.Popen([sys.executable,'-I','-c',"+repr(child)+"]);print('fixed-public-output',flush=True)"
+        start=subprocess.Popen
+        def exited_parent(*args,**kwargs):
+            proc=start(*args,**kwargs)
+            try:proc.wait(timeout=5)
+            except BaseException:
+                proc.kill();proc.wait(timeout=5);raise
+            return proc
+        # Start the deadline after the actual parent exit, so this checks held
+        # descendant EOF rather than Python startup speed on a loaded runner.
+        with mock.patch.object(native.subprocess,'Popen',side_effect=exited_parent),self.assertRaises(native.NativeCommandTimeout) as caught:
+            native.bounded_native_run([sys.executable,'-I','-c',program],env,timeout=.15)
+        facts=caught.exception.facts
+        self.assertEqual(set(facts),{'kind','phase','process_exit_code','stdout_eof','stderr_eof','stdout_bytes','stderr_bytes'})
+        self.assertEqual(facts['kind'],'anv-native-command-timeout-1')
+        self.assertEqual(facts['phase'],'complete-eof')
+        self.assertEqual(facts['process_exit_code'],0)
+        self.assertFalse(facts['stdout_eof']);self.assertFalse(facts['stderr_eof'])
+        self.assertGreater(facts['stdout_bytes'],0)
+        self.assertNotIn('fixed-public-output',str(caught.exception))
+        self.assertNotIn(str(self.root),str(caught.exception))
+
+    def test_native_fresh_directory_is_private_before_files_and_never_adopts_existing(self):
+        tools=native.native_tools()
+        owner=self.root/'owner'
+        native.private_directory(owner,tools)
+        if os.name!='nt':self.assertEqual(owner.stat().st_mode&0o077,0)
+        original=owner/'original';acceptance.write_new(original,b'original public fixture')
+        before=acceptance.regular(original)
+        with self.assertRaises((OSError,ValueError)):
+            native.private_directory(owner,tools)
+        self.assertEqual(acceptance.regular(original),before)
+        self.assertEqual(set(p.name for p in owner.iterdir()),{'original'})
+        # On Windows private_directory itself has already compared the exact
+        # held owner/protected DACL to the native expected descriptor. Actual
+        # ANV private storage and stdin provisioning have separate native tests.
+
+    def test_windows_fresh_directory_uses_atomic_native_creator_without_shell_or_repair(self):
+        owner=self.root/'windows-branch-control'
+        with mock.patch.object(native,'os',SimpleNamespace(name='nt')),mock.patch.object(native,'reject_parent_aliases'),mock.patch.object(native,'_windows_private_directory',side_effect=lambda p:p.mkdir()) as create,mock.patch.object(native,'bounded_native_run',side_effect=AssertionError('ACL shell forbidden')):
+            native.private_directory(owner,{})
+            create.assert_called_once_with(owner)
+        self.assertTrue(owner.is_dir())
+        refused=self.root/'refused-windows-branch'
+        with mock.patch.object(native,'os',SimpleNamespace(name='nt')),mock.patch.object(native,'reject_parent_aliases'),mock.patch.object(native,'_windows_private_directory',side_effect=ValueError('native refusal')),mock.patch.object(native,'bounded_native_run',side_effect=AssertionError('ACL shell forbidden')):
+            with self.assertRaises(ValueError):native.private_directory(refused,{})
+        self.assertFalse(refused.exists())
+
+    def test_windows_fresh_directory_refuses_parent_replacement_and_retains_created_object(self):
+        parent=self.root/'parent';parent.mkdir()
+        owner=parent/'new-owner';retained=self.root/'retained-parent'
+        def create_then_replace(path):
+            path.mkdir()
+            parent.rename(retained)
+            parent.mkdir()
+        with mock.patch.object(native,'os',SimpleNamespace(name='nt')),mock.patch.object(native,'reject_parent_aliases'),mock.patch.object(native,'_windows_private_directory',side_effect=create_then_replace):
+            with self.assertRaisesRegex(ValueError,'parent identity changed'):
+                native.private_directory(owner,{})
+        self.assertFalse(owner.exists())
+        self.assertTrue((retained/'new-owner').is_dir())
+
     def test_native_regular_file_retains_originals_and_refuses_hardlinks(self):
         path=self.root/'public'
         acceptance.write_new(path,b'public native bytes\n')
@@ -167,9 +233,9 @@ class OnlineOwnerPlatformTests(unittest.TestCase):
         with self.assertRaises(ValueError):native.windows_file_admission(1,True,0x80,1<<40,0,public_tool=True)
 
     def test_multilink_public_tool_exception_is_known_path_only_and_read_only(self):
-        for path in [r'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe',r'c:\program files\git\cmd\git.exe']:
+        for path in [r'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe',r'C:\Program Files\PowerShell\7\pwsh.exe',r'c:\program files\git\cmd\git.exe']:
             self.assertTrue(native.known_windows_public_tool(path,r'C:\Windows'))
-        for path in [r'C:\Users\owner\powershell.exe',r'D:\Program Files\Git\cmd\git.exe',r'C:\Program Files\Git\bin\git.exe']:
+        for path in [r'C:\Users\owner\powershell.exe',r'C:\Users\owner\pwsh.exe',r'C:\Program Files\PowerShell\7-preview\pwsh.exe',r'D:\Program Files\Git\cmd\git.exe',r'C:\Program Files\Git\bin\git.exe']:
             self.assertFalse(native.known_windows_public_tool(path,r'C:\Windows'))
         with self.assertRaises(ValueError):native.known_windows_public_tool(r'C:\Windows\System32\..\powershell.exe',r'C:\Windows')
         with mock.patch.object(native,'os',SimpleNamespace(name='nt')),mock.patch.object(native,'windows_directory',return_value=r'C:\Windows'),mock.patch.object(native,'_open_native_file',return_value=42) as opened:

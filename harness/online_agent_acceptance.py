@@ -424,6 +424,8 @@ def main():
     except (OSError,ValueError,AssertionError,subprocess.SubprocessError) as error:
         report['classification']='FAILED_REAL_CODEX_DEVELOPER_WORKFLOW'
         report['failure_type']=type(error).__name__
+        if hasattr(error,'facts'):
+            report['native_command_failure']=error.facts
         report['developer_workflow_pass']=False
         report['online_agent_qualified']=False
         checkpoint()

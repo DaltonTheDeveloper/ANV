@@ -214,50 +214,52 @@ class HomebrewFixtureCopyTests(unittest.TestCase):
 
 class HomebrewFixtureGroupTests(unittest.TestCase):
     def setUp(self):
-        self.roles = {'staff':20,'everyone':12,'localaccounts':61,'admin':80,'wheel':0,'sudo':27}
+        self.user='anvbrew012345abcdef'
+        self.gid=40001
+        self.roles = {self.user:self.gid,'staff':20,'everyone':12,'localaccounts':61,'admin':80,'wheel':0,'sudo':27}
         def by_name(name):
             if name not in self.roles:
                 raise KeyError(name)
-            return SimpleNamespace(gr_name=name,gr_gid=self.roles[name])
+            return SimpleNamespace(gr_name=name,gr_gid=self.roles[name],gr_mem=[self.user] if name==self.user else [])
         def by_id(gid):
             for name,value in self.roles.items():
                 if value==gid:
-                    return SimpleNamespace(gr_name=name,gr_gid=gid)
+                    return SimpleNamespace(gr_name=name,gr_gid=gid,gr_mem=[self.user] if name==self.user else [])
             raise KeyError(gid)
         self.addCleanup(mock.patch.stopall)
         mock.patch.object(homebrew_fixture.grp,'getgrnam',side_effect=by_name).start()
         mock.patch.object(homebrew_fixture.grp,'getgrgid',side_effect=by_id).start()
 
     def test_directory_membership_is_distinct_and_unknown_privileged_or_ambiguous_groups_refuse(self):
-        for values in [[20],[12,20,61]]:
-            qualified = homebrew_fixture.checked_directory_groups(values,20)
+        for values in [[self.gid],[12,self.gid,61]]:
+            qualified = homebrew_fixture.checked_directory_groups(values,self.gid,self.user)
             self.assertEqual(qualified['directory_groups'],sorted(values))
-            self.assertEqual(qualified['directory_group_roles'],homebrew_fixture.DARWIN_DIRECTORY_GROUPS)
-        for values in [[],[12,61],[20,20],[20,80],[20,0],[20,27],[20,62],[20,True],[20,'12'],[20,-1]]:
+            self.assertEqual(qualified['directory_group_roles'],homebrew_fixture.DARWIN_DIRECTORY_GROUPS | {self.user:self.gid})
+        for values in [[],[12,61],[self.gid,self.gid],[self.gid,80],[self.gid,0],[self.gid,27],[self.gid,20],[self.gid,62],[self.gid,True],[self.gid,'12'],[self.gid,-1]]:
             with self.subTest(values=values),self.assertRaises(AssertionError):
-                homebrew_fixture.checked_directory_groups(values,20)
+                homebrew_fixture.checked_directory_groups(values,self.gid,self.user)
         self.roles['everyone']=80
         with self.assertRaises((AssertionError,KeyError)):
-            homebrew_fixture.checked_directory_groups([20,12],20)
+            homebrew_fixture.checked_directory_groups([self.gid,12],self.gid,self.user)
 
     def test_directory_diagnostics_and_exact_optional_role_qualification(self):
         self.roles.update({'_lpoperator':100,'com.apple.sharepoint.group.1':701})
-        groups=[20,12,61,100,701]
-        rows=homebrew_fixture.directory_group_records(groups)
+        groups=[self.gid,12,61,100,701]
+        rows=homebrew_fixture.directory_group_records(groups,self.gid,self.user)
         self.assertEqual([row['gid'] for row in rows],groups)
         self.assertEqual([row['status'] for row in rows],['matched']*5)
         self.assertEqual(rows[-2]['name'],'_lpoperator')
         self.assertTrue(rows[-2]['in_existing_directory_policy'])
         self.assertTrue(rows[-1]['in_existing_directory_policy'])
-        checked=homebrew_fixture.checked_directory_groups(groups,20)
-        self.assertEqual(checked['directory_group_roles'],homebrew_fixture.DARWIN_DIRECTORY_GROUPS | homebrew_fixture.DARWIN_OPTIONAL_DIRECTORY_GROUPS)
+        checked=homebrew_fixture.checked_directory_groups(groups,self.gid,self.user)
+        self.assertEqual(checked['directory_group_roles'],homebrew_fixture.DARWIN_DIRECTORY_GROUPS | homebrew_fixture.DARWIN_OPTIONAL_DIRECTORY_GROUPS | {self.user:self.gid})
         for extra in [702,700,101,80,0]:
             with self.subTest(extra=extra),self.assertRaises(AssertionError):
-                homebrew_fixture.checked_directory_groups([20,12,61,100,701,extra],20)
+                homebrew_fixture.checked_directory_groups([self.gid,12,61,100,701,extra],self.gid,self.user)
         self.roles['com.apple.sharepoint.group.2']=self.roles.pop('com.apple.sharepoint.group.1')
-        self.assertEqual(homebrew_fixture.checked_directory_groups(groups[:-1],20)['directory_group_roles'],homebrew_fixture.DARWIN_DIRECTORY_GROUPS | {'_lpoperator':100})
+        self.assertEqual(homebrew_fixture.checked_directory_groups(groups[:-1],self.gid,self.user)['directory_group_roles'],homebrew_fixture.DARWIN_DIRECTORY_GROUPS | {'_lpoperator':100,self.user:self.gid})
         with self.assertRaises((AssertionError,KeyError)):
-            homebrew_fixture.checked_directory_groups(groups,20)
+            homebrew_fixture.checked_directory_groups(groups,self.gid,self.user)
         self.assertEqual(homebrew_fixture.directory_group_records([999]),[{'gid':999,'status':'unresolved'}])
         with mock.patch.object(homebrew_fixture.grp,'getgrgid',return_value=SimpleNamespace(gr_gid=20,gr_name='admin')):
             self.assertEqual(homebrew_fixture.directory_group_records([20])[0]['status'],'mismatched')
@@ -265,17 +267,32 @@ class HomebrewFixtureGroupTests(unittest.TestCase):
 
     def test_kernel_drop_checks_use_legacy_process_list_not_python_directory_list(self):
         with mock.patch.object(homebrew_fixture.platform,'system',return_value='Darwin'), \
-             mock.patch.object(homebrew_fixture,'darwin_kernel_groups',return_value=[20]), \
+             mock.patch.object(homebrew_fixture,'darwin_kernel_groups',return_value=[self.gid]), \
              mock.patch.object(homebrew_fixture.os,'getgroups',side_effect=AssertionError('directory list is not a kernel oracle')), \
              mock.patch.object(homebrew_fixture.os,'getuid',return_value=40001), \
              mock.patch.object(homebrew_fixture.os,'geteuid',return_value=40001), \
-             mock.patch.object(homebrew_fixture.os,'getgid',return_value=20), \
-             mock.patch.object(homebrew_fixture.os,'getegid',return_value=20):
+             mock.patch.object(homebrew_fixture.os,'getgid',return_value=self.gid), \
+             mock.patch.object(homebrew_fixture.os,'getegid',return_value=self.gid):
             actual=homebrew_fixture.require_unprivileged()
-            self.assertEqual(actual['kernel_supplementary_groups'],[20])
-            self.assertEqual(actual['groups'],[20])
-            with mock.patch.object(homebrew_fixture,'darwin_kernel_groups',return_value=[20,80]),self.assertRaises(AssertionError):
+            self.assertEqual(actual['kernel_supplementary_groups'],[self.gid])
+            self.assertEqual(actual['groups'],[self.gid])
+            with mock.patch.object(homebrew_fixture,'darwin_kernel_groups',return_value=[self.gid,80]),self.assertRaises(AssertionError):
                 homebrew_fixture.require_unprivileged()
+            with mock.patch.object(homebrew_fixture,'darwin_kernel_groups',return_value=[self.gid,20]),self.assertRaises(AssertionError):
+                homebrew_fixture.require_unprivileged()
+
+    def test_fresh_group_record_and_collision_checks_do_not_adopt_existing_roles(self):
+        listing=b'wheel 0\nstaff 20\nnogroup -1\nrole-without-posix-id\n'
+        homebrew_fixture.check_fresh_group_listing(listing,self.user,self.gid)
+        for extra in [(self.user+' 49999\n').encode(),('other '+str(self.gid)+'\n').encode(),b'other 30 40\n',b'other malformed\n']:
+            with self.subTest(extra=extra),self.assertRaises(AssertionError):
+                homebrew_fixture.check_fresh_group_listing(listing+extra,self.user,self.gid)
+        identity='11111111-2222-4333-8444-555555555555'
+        raw=('GeneratedUID: '+identity+'\nGroupMembership: '+self.user+'\nPrimaryGroupID: '+str(self.gid)+'\n').encode()
+        self.assertEqual(homebrew_fixture.check_private_group_record(raw,self.user,self.gid,identity),{'name':self.user,'gid':self.gid,'generated_uid':identity})
+        for bad in [raw.replace(self.user.encode(),b'other-user'),raw.replace(str(self.gid).encode(),b'20'),raw+b'GroupMembership: extra\n',raw.replace(identity.encode(),b'00000000-2222-4333-8444-555555555555')]:
+            with self.subTest(bad=bad),self.assertRaises(AssertionError):
+                homebrew_fixture.check_private_group_record(bad,self.user,self.gid,identity)
 
     def test_legacy_kernel_abi_refuses_failed_changed_oversized_or_duplicate_lists(self):
         class Function:

@@ -82,6 +82,7 @@ def known_windows_public_tool(path, windows):
     candidate=plain_windows_path(str(path))
     windows=plain_windows_path(str(windows))
     known=[windows/'System32/WindowsPowerShell/v1.0/powershell.exe',
+           PureWindowsPath(windows.anchor)/'Program Files/PowerShell/7/pwsh.exe',
            PureWindowsPath(windows.anchor)/'Program Files/Git/cmd/git.exe']
     return str(candidate).casefold() in {str(value).casefold() for value in known}
 
@@ -89,8 +90,8 @@ def known_windows_public_tool(path, windows):
 def open_public_tool(path):
     """Read only a trusted tool, not a provider/worker input or output file.
 
-    Windows' OS PowerShell can be a normal WinSxS hardlink. Multi-link admission
-    is restricted to the exact system PowerShell/default system Git paths on a
+    Windows' installed tools can be normal hardlinks. Multi-link admission
+    is restricted to exact system PowerShell/PowerShell7/default Git paths on a
     fixed local drive, with real no-reparse parent directories. Their installed
     OS/administrator provenance is a deployment assumption, not Authenticode or
     arbitrary executable attestation. A custom --git path keeps single-link.
@@ -157,6 +158,16 @@ def _windows_pipe_ready(stream):
     return available.value
 
 
+class NativeCommandTimeout(TimeoutError):
+    """Closed process/capture state; no argv, paths, environment or stream text."""
+    def __init__(self,phase,proc,buffers,streams):
+        self.facts={'kind':'anv-native-command-timeout-1','phase':phase,
+                    'process_exit_code':proc.poll(),
+                    'stdout_eof':'stdout' not in streams,'stderr_eof':'stderr' not in streams,
+                    'stdout_bytes':len(buffers['stdout']),'stderr_bytes':len(buffers['stderr'])}
+        super().__init__('Host command refused '+json.dumps(self.facts,separators=(',',':')))
+
+
 def bounded_native_run(argv,env,timeout=210,limit=LIMIT):
     """Bounded dual EOF and wait, without selectable Windows-pipe assumptions.
 
@@ -175,7 +186,7 @@ def bounded_native_run(argv,env,timeout=210,limit=LIMIT):
             for name,stream in streams.items():
                 os.set_blocking(stream.fileno(),False);selector.register(stream,selectors.EVENT_READ,name)
         while streams:
-            if time.monotonic()>=deadline:raise TimeoutError('Host command complete-EOF deadline')
+            if time.monotonic()>=deadline:raise NativeCommandTimeout('complete-eof',proc,buffers,streams)
             if os.name=='nt':
                 ready=[]
                 for name,stream in list(streams.items()):
@@ -196,9 +207,11 @@ def bounded_native_run(argv,env,timeout=210,limit=LIMIT):
                 buffers[name].extend(data)
                 if sum(map(len,buffers.values()))>limit:raise ValueError('Host command capture bound')
         remaining=deadline-time.monotonic()
-        if remaining<=0:raise TimeoutError('Host command final-wait deadline')
-        status=proc.wait(timeout=remaining)
-        if time.monotonic()>=deadline:raise TimeoutError('Host command final wait exceeded')
+        if remaining<=0:raise NativeCommandTimeout('final-wait',proc,buffers,streams)
+        try:status=proc.wait(timeout=remaining)
+        except subprocess.TimeoutExpired:
+            raise NativeCommandTimeout('final-wait',proc,buffers,streams) from None
+        if time.monotonic()>=deadline:raise NativeCommandTimeout('final-wait',proc,buffers,streams)
         return status,{name:bytes(raw) for name,raw in buffers.items()}
     finally:
         failed=sys.exc_info()[0] is not None
@@ -223,7 +236,10 @@ def windows_directory():
 def native_tools(git=None):
     if os.name=='nt':
         windows=windows_directory()
-        powershell=windows/'System32/WindowsPowerShell/v1.0/powershell.exe'
+        # Same installed PowerShell7 family exercised by native_core. Require
+        # its exact fixed local path; never fall back to legacy PowerShell5,
+        # PATH search or user modules.
+        powershell=Path(windows.anchor)/'Program Files/PowerShell/7/pwsh.exe'
         candidate=git or str(Path(windows.anchor)/'Program Files/Git/cmd/git.exe')
         tools={'git':Path(candidate).absolute(),'powershell':powershell}
     else:
@@ -244,19 +260,122 @@ def native_env(output,tools):
         return {'PATH':os.pathsep.join([str(tools['git'].parent),str(windows/'System32'),str(tools['powershell'].parent)]),
                 'SystemRoot':str(windows),'WINDIR':str(windows),'COMSPEC':str(windows/'System32/cmd.exe'),
                 'HOME':str(output),'USERPROFILE':str(output),'TEMP':str(output),'TMP':str(output),
+                'PSModulePath':str(tools['powershell'].parent/'Modules'),
                 'GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':os.devnull,'GIT_TERMINAL_PROMPT':'0'}
     return {'PATH':'/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin','HOME':str(output),
             'GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':os.devnull,'GIT_TERMINAL_PROMPT':'0'}
 
 
+def _windows_private_directory(path):
+    """Create a fresh protected directory atomically; never repair an input ACL.
+
+    Use the same owner/SYSTEM/administrator trust boundary as native securefs.
+    Compare the exact held directory's owner+DACL to our expected descriptor,
+    both canonicalized by Windows, rather than translating account names or
+    accepting a successful ACL-setting subprocess as proof.
+    """
+    from ctypes import wintypes
+    kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+    security=ctypes.WinDLL('advapi32',use_last_error=True)
+    pointer=ctypes.c_void_p
+    kernel.GetCurrentProcess.restype=wintypes.HANDLE
+    kernel.CloseHandle.argtypes=[wintypes.HANDLE];kernel.CloseHandle.restype=wintypes.BOOL
+    kernel.LocalFree.argtypes=[pointer];kernel.LocalFree.restype=pointer
+    security.OpenProcessToken.argtypes=[wintypes.HANDLE,wintypes.DWORD,ctypes.POINTER(wintypes.HANDLE)]
+    security.OpenProcessToken.restype=wintypes.BOOL
+    security.GetTokenInformation.argtypes=[wintypes.HANDLE,ctypes.c_int,pointer,wintypes.DWORD,ctypes.POINTER(wintypes.DWORD)]
+    security.GetTokenInformation.restype=wintypes.BOOL
+    security.ConvertSidToStringSidW.argtypes=[pointer,ctypes.POINTER(pointer)]
+    security.ConvertSidToStringSidW.restype=wintypes.BOOL
+    security.ConvertStringSecurityDescriptorToSecurityDescriptorW.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,ctypes.POINTER(pointer),ctypes.POINTER(wintypes.DWORD)]
+    security.ConvertStringSecurityDescriptorToSecurityDescriptorW.restype=wintypes.BOOL
+    security.ConvertSecurityDescriptorToStringSecurityDescriptorW.argtypes=[pointer,wintypes.DWORD,wintypes.DWORD,ctypes.POINTER(pointer),ctypes.POINTER(wintypes.DWORD)]
+    security.ConvertSecurityDescriptorToStringSecurityDescriptorW.restype=wintypes.BOOL
+    security.GetSecurityInfo.argtypes=[wintypes.HANDLE,ctypes.c_int,wintypes.DWORD,ctypes.POINTER(pointer),ctypes.POINTER(pointer),ctypes.POINTER(pointer),ctypes.POINTER(pointer),ctypes.POINTER(pointer)]
+    security.GetSecurityInfo.restype=wintypes.DWORD
+    class Attributes(ctypes.Structure):
+        _fields_=[('length',wintypes.DWORD),('descriptor',pointer),('inherit',wintypes.BOOL)]
+    kernel.CreateDirectoryW.argtypes=[wintypes.LPCWSTR,ctypes.POINTER(Attributes)]
+    kernel.CreateDirectoryW.restype=wintypes.BOOL
+    kernel.CreateFileW.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,wintypes.DWORD,pointer,wintypes.DWORD,wintypes.DWORD,wintypes.HANDLE]
+    kernel.CreateFileW.restype=wintypes.HANDLE
+    class FileInfo(ctypes.Structure):
+        _fields_=[('attributes',wintypes.DWORD),('creation',wintypes.FILETIME),('access',wintypes.FILETIME),('write',wintypes.FILETIME),
+                  ('volume',wintypes.DWORD),('size_hi',wintypes.DWORD),('size_lo',wintypes.DWORD),('links',wintypes.DWORD),('index_hi',wintypes.DWORD),('index_lo',wintypes.DWORD)]
+    kernel.GetFileInformationByHandle.argtypes=[wintypes.HANDLE,ctypes.POINTER(FileInfo)]
+    kernel.GetFileInformationByHandle.restype=wintypes.BOOL
+    def refuse(operation,code=None):
+        facts={'kind':'anv-native-private-directory-refusal-1','operation':operation,
+               'win32_error':ctypes.get_last_error() if code is None else code}
+        raise ValueError('Fresh native private directory refused '+json.dumps(facts,separators=(',',':')))
+    def canonical(descriptor):
+        text=pointer()
+        if not security.ConvertSecurityDescriptorToStringSecurityDescriptorW(descriptor,1,0x1|0x4,ctypes.byref(text),None):
+            refuse('serialize-owner-dacl')
+        try:return ctypes.wstring_at(text)
+        finally:
+            if kernel.LocalFree(text):refuse('free-descriptor-text')
+    token=wintypes.HANDLE()
+    expected=pointer();actual=pointer();sid_text=pointer();directory=None;named=None
+    try:
+        if not security.OpenProcessToken(kernel.GetCurrentProcess(),0x8,ctypes.byref(token)):refuse('open-owner-token')
+        needed=wintypes.DWORD()
+        security.GetTokenInformation(token,1,None,0,ctypes.byref(needed))
+        if not ctypes.sizeof(pointer)<=needed.value<=4096:refuse('owner-token-size')
+        user=ctypes.create_string_buffer(needed.value)
+        if not security.GetTokenInformation(token,1,user,len(user),ctypes.byref(needed)):refuse('read-owner-token')
+        sid=pointer.from_buffer(user).value
+        if not security.ConvertSidToStringSidW(sid,ctypes.byref(sid_text)):refuse('serialize-owner-sid')
+        owner=ctypes.wstring_at(sid_text)
+        sddl='O:'+owner+'D:P(A;OICI;FA;;;'+owner+')(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)'
+        if not security.ConvertStringSecurityDescriptorToSecurityDescriptorW(sddl,1,ctypes.byref(expected),None):refuse('create-owner-descriptor')
+        wanted=canonical(expected)
+        attributes=Attributes(ctypes.sizeof(Attributes),expected,False)
+        if not kernel.CreateDirectoryW(str(path),ctypes.byref(attributes)):refuse('exclusive-create')
+        # Read attributes+READ_CONTROL; pin only this newly created directory,
+        # without following a leaf reparse point or sharing writes/deletions.
+        directory=kernel.CreateFileW(str(path),0x80|0x20000,0x1,None,3,0x02000000|0x00200000,None)
+        if directory==ctypes.c_void_p(-1).value:
+            directory=None;refuse('open-created-directory')
+        info=FileInfo()
+        if not kernel.GetFileInformationByHandle(directory,ctypes.byref(info)):refuse('created-directory-information')
+        if not info.attributes&0x10 or info.attributes&0x400:refuse('created-directory-type',0)
+        code=security.GetSecurityInfo(directory,1,0x1|0x4,None,None,None,None,ctypes.byref(actual))
+        if code:refuse('read-created-owner-dacl',int(code))
+        if canonical(actual)!=wanted:refuse('created-owner-dacl-mismatch',0)
+        named=kernel.CreateFileW(str(path),0x80|0x20000,0x1,None,3,0x02000000|0x00200000,None)
+        if named==ctypes.c_void_p(-1).value:
+            named=None;refuse('reopen-created-directory')
+        current=FileInfo()
+        if not kernel.GetFileInformationByHandle(named,ctypes.byref(current)):refuse('current-directory-information')
+        identity=lambda value:(value.volume,value.index_hi,value.index_lo)
+        if identity(info)!=identity(current) or not current.attributes&0x10 or current.attributes&0x400:
+            refuse('created-directory-identity-changed',0)
+    finally:
+        failed=sys.exc_info()[0] is not None
+        errors=[]
+        if named is not None and not kernel.CloseHandle(named):errors.append('close-reopened-directory')
+        if directory is not None and not kernel.CloseHandle(directory):errors.append('close-created-directory')
+        if token.value and not kernel.CloseHandle(token):errors.append('close-owner-token')
+        for descriptor in [actual,expected,sid_text]:
+            if descriptor.value and kernel.LocalFree(descriptor):errors.append('free-security-allocation')
+        if errors and not failed:refuse(errors[0])
+
+
 def private_directory(path,tools):
     path=Path(path)
     reject_parent_aliases(path)
-    path.mkdir(mode=0o700,exist_ok=False)
     if os.name=='nt':
-        argv=[tools['powershell'],'-NoProfile','-NonInteractive','-File',ROOT/'harness/online_agent_owner_acl.ps1','-Target',path]
-        code,streams=bounded_native_run(argv,native_env(path,tools),timeout=30)
-        if code!=0 or streams['stdout'] or streams['stderr']:raise ValueError('Fresh native private directory refused')
+        def identity(p):
+            info=p.lstat()
+            return info.st_dev,info.st_ino
+        parents=[(p,identity(p)) for p in path.parents]
+        _windows_private_directory(path)
+        reject_parent_aliases(path)
+        if any(identity(p)!=before for p,before in parents):
+            raise ValueError('Fresh native private directory parent identity changed')
+    else:
+        path.mkdir(mode=0o700,exist_ok=False)
     return path
 
 

@@ -1,7 +1,8 @@
-"""Disposable Linux acceptance: ordinary owner CLI + existing fixed SSH peer.
+"""Disposable ordinary-owner workflow with explicit synthetic or real SSH.
 
-Reuses harness/remotefixture, not an OpenSSH deployment/VM acceptance claim.
-Explicit root fixture administration only. Failed config/state is retained.
+--openssh deploys a fresh loopback forced-command OpenSSH service. The legacy
+peer remains a separately labelled protocol fixture. Neither is VM/no-share
+qualification. Explicit root administration only; failed state is retained.
 """
 import argparse
 import base64
@@ -54,12 +55,34 @@ def create(path,data,mode=0o600,owner=None):
     finally:os.close(fd)
 
 
+def config_identity(path):
+    value=path.lstat()
+    return (value.st_dev,value.st_ino,value.st_mode,value.st_uid,value.st_gid,
+            value.st_size,value.st_mtime_ns,value.st_ctime_ns,value.st_nlink)
+
+
+def remove_created_config(directory,expected,identities):
+    assert os.getuid()==os.geteuid()==0
+    assert config_identity(directory)==identities[directory], 'Created configuration directory changed; retained'
+    assert set(os.listdir(directory))=={path.name for path in expected}, 'Unexpected configuration objects; retained'
+    for path,raw in expected.items():
+        assert config_identity(path)==identities[path] and read(path,16384)==raw, 'Created configuration changed; retained'
+    for path in expected:path.unlink()
+    directory.rmdir()  # Never recursive, and only the exact newly created directory.
+
+
 def main():
     if not __debug__:raise RuntimeError('Optimized acceptance refused')
     parser=argparse.ArgumentParser(description=__doc__)
-    for name in ['binary','peer','image','policy','policy-sha','auth-file','auth-sha','owner-uid','owner-gid','output']:
+    for name in ['binary','image','policy','policy-sha','owner-uid','owner-gid','output']:
         parser.add_argument('--'+name,required=True)
-    parser.add_argument('--limited-account-attested',action='store_true',required=True)
+    parser.add_argument('--peer')
+    parser.add_argument('--openssh',action='store_true')
+    parser.add_argument('--capability-probe')
+    parser.add_argument('--capability-only',action='store_true')
+    parser.add_argument('--auth-file')
+    parser.add_argument('--auth-sha')
+    parser.add_argument('--limited-account-attested',action='store_true')
     args=parser.parse_args()
     phase('inputs')
     assert sys.platform=='linux' and os.getuid()==os.geteuid()==0
@@ -67,7 +90,11 @@ def main():
     user=pwd.getpwuid(uid)
     assert uid!=0 and user.pw_gid==gid
     assert re.fullmatch('sha256:[0-9a-f]{64}',args.image)
-    assert all(re.fullmatch('[0-9a-f]{64}',x) for x in [args.policy_sha,args.auth_sha])
+    assert re.fullmatch('[0-9a-f]{64}',args.policy_sha)
+    assert args.openssh or args.peer,'Explicit transport required'
+    assert not (args.openssh and args.peer),'Choose one transport'
+    assert not args.capability_only or args.capability_probe,'Source-free capability probe required'
+    assert args.capability_only or (args.auth_file and args.auth_sha and args.limited_account_attested)
     policy_path=Path(args.policy).resolve(strict=True)
     policy=read(policy_path,16384)
     assert hashlib.sha256(policy).hexdigest()==args.policy_sha
@@ -75,10 +102,13 @@ def main():
     assert value['kind']=='anv-direct-ip-egress-1'
     # Only stat the owner credential here. The ordinary-owner CLI performs the
     # bounded private read after its pinned worker's source-free online check.
-    auth=Path(args.auth_file).absolute()
-    assert auth==auth.resolve(strict=True), 'Credential aliases refused'
-    s=auth.lstat();assert stat.S_ISREG(s.st_mode) and s.st_uid==uid and s.st_mode&0o077==0
-    assert s.st_nlink==1 and 12<=s.st_size<=16384
+    auth=None
+    if not args.capability_only:
+        assert re.fullmatch('[0-9a-f]{64}',args.auth_sha)
+        auth=Path(args.auth_file).absolute()
+        assert auth==auth.resolve(strict=True), 'Credential aliases refused'
+        s=auth.lstat();assert stat.S_ISREG(s.st_mode) and s.st_uid==uid and s.st_mode&0o077==0
+        assert s.st_nlink==1 and 12<=s.st_size<=16384
     output=Path(args.output).absolute()
     assert not os.path.lexists(output)
     output.mkdir(mode=0o700)
@@ -92,9 +122,11 @@ def main():
     candidate=private/'anv'
     raw=read(Path(args.binary).resolve(strict=True),128<<20)
     binary_sha=hashlib.sha256(raw).hexdigest();create(candidate,raw,0o555)
-    peer_binary=Path(args.peer).resolve(strict=True)
-    peer_raw=read(peer_binary,128<<20)
-    peer_copy=private/'fixed-ssh-peer';create(peer_copy,peer_raw,0o555)
+    peer_copy=None
+    if not args.openssh:
+        peer_binary=Path(args.peer).resolve(strict=True)
+        peer_raw=read(peer_binary,128<<20)
+        peer_copy=private/'fixed-ssh-peer';create(peer_copy,peer_raw,0o555)
     config_dir=Path('/etc/anv')
     assert not os.path.lexists(config_dir), 'Existing administrator configuration retained'
     config_dir.mkdir(mode=0o700)
@@ -104,12 +136,15 @@ def main():
     config=json.dumps(worker_config,separators=(',',':')).encode()
     create(config_dir/'remote-worker.json',config)
     create(config_dir/'online-policy.json',policy)
+    created_config={config_dir/'remote-worker.json':config,config_dir/'online-policy.json':policy}
+    config_ids={path:config_identity(path) for path in [config_dir,*created_config]}
     owner_env={'PATH':'/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin','HOME':str(home),
                'USER':user.pw_name,'LOGNAME':user.pw_name,'LC_ALL':'C','PYTHONUNBUFFERED':'1'}
     root_env={'PATH':'/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin','HOME':str(private),'LC_ALL':'C'}
-    def owner_command(argv):
+    def owner_command(argv,timeout=30):
         p=subprocess.run(list(map(str,argv)),cwd=ROOT,env=owner_env,user=uid,group=gid,extra_groups=[],
-                         stdin=subprocess.DEVNULL,capture_output=True,timeout=30,close_fds=True)
+                         stdin=subprocess.DEVNULL,capture_output=True,timeout=timeout,close_fds=True)
+        assert len(p.stdout)+len(p.stderr)<=1<<20,'Owner setup output bound'
         assert p.returncode==0 and not p.stderr,'Owner setup refused; retain fixture'
         return p.stdout
     key=owner/'transport.key'
@@ -120,21 +155,30 @@ def main():
     public_path=private/'transport.pub';create(public_path,public)
     endpoint=private/'endpoint.json';stats=private/'stats.json'
     server=None
+    openssh=None
+    accepted=False
     pending={'classification':'PENDING_REAL_AGENT_OWNER_WORKFLOW','full_product_completion':False,
              'owner_uid':uid,'worker_uid':0,'worker_fixture':str(private),'binary_sha256':binary_sha,
-             'transport':'existing synthetic fixed-command SSH peer; not OpenSSH/VM qualification'}
+             'transport':'actual loopback OpenSSH forced command; not VM/no-share qualification' if args.openssh else 'existing synthetic fixed-command SSH peer; not OpenSSH/VM qualification'}
     create(output/'pending.json',(json.dumps(pending,indent=2)+'\n').encode(),owner=(uid,gid))
     try:
-        phase('fixed-ssh-peer')
-        log=(private/'peer.log').open('xb')
-        server=subprocess.Popen([str(peer_copy),str(candidate),str(public_path),str(endpoint),str(stats)],
-                                env=root_env,stdin=subprocess.DEVNULL,stdout=log,stderr=log,close_fds=True)
-        deadline=time.monotonic()+15
-        while not endpoint.exists():
-            assert server.poll() is None and time.monotonic()<deadline,'Fixed SSH peer failed'
-            time.sleep(0.02)
-        peer=json.loads(read(endpoint,8192))
-        assert peer['pid']==server.pid and peer['binary_sha256']==binary_sha
+        if args.openssh:
+            from openssh_worker_fixture import OpenSSHWorker
+            phase('openssh-forced-command')
+            openssh=OpenSSHWorker(private,candidate,public,binary_sha,root_env)
+            peer=openssh.start()
+            create(endpoint,json.dumps(peer,separators=(',',':')).encode())
+        else:
+            phase('fixed-ssh-peer')
+            log=(private/'peer.log').open('xb')
+            server=subprocess.Popen([str(peer_copy),str(candidate),str(public_path),str(endpoint),str(stats)],
+                                    env=root_env,stdin=subprocess.DEVNULL,stdout=log,stderr=log,close_fds=True)
+            deadline=time.monotonic()+15
+            while not endpoint.exists():
+                assert server.poll() is None and time.monotonic()<deadline,'Fixed SSH peer failed'
+                time.sleep(0.02)
+            peer=json.loads(read(endpoint,8192))
+            assert peer['pid']==server.pid and peer['binary_sha256']==binary_sha
         phase('administrator-description')
         descriptor=subprocess.run([str(candidate),'remote-describe','/etc/anv/remote-worker.json'],
                                   env=root_env,stdin=subprocess.DEVNULL,capture_output=True,timeout=15,close_fds=True)
@@ -142,9 +186,23 @@ def main():
         desc_path=owner/'worker-description.json';create(desc_path,descriptor.stdout,owner=(uid,gid))
         remote=owner/'remote-profile.json'
         phase('owner-pinned-profile')
-        out=owner_command([args.binary,'remote-profile',remote,key,peer['address'],'anvfixture',peer['host_key'],
+        out=owner_command([args.binary,'remote-profile',remote,key,peer['address'],peer.get('user','anvfixture'),peer['host_key'],
                            desc_path,hashlib.sha256(descriptor.stdout).hexdigest()])
         match=re.fullmatch(rb'remote profile digest: ([0-9a-f]{64})\n',out);assert match
+        if args.capability_probe:
+            from openssh_worker_fixture import validate_ready_receipt
+            phase('owner-capability-probe')
+            checked=owner_command([Path(args.capability_probe).resolve(strict=True),
+                                   '--profile',remote,'--profile-sha',match[1].decode(),'--image',args.image,
+                                   '--policy',policy_path,'--policy-sha',args.policy_sha],timeout=180)
+            validate_ready_receipt(checked,match[1].decode(),args.image,args.policy_sha)
+            create(output/'public-owner-capability.json',checked,0o644,owner=(uid,gid))
+        if args.capability_only:
+            create(output/'public-owner-driver.json',(json.dumps(dict(pending,
+                   classification='SOURCE_FREE_OWNER_CAPABILITY_ONLY',provider_auth_in_root_harness=False,
+                   provider_auth_read_or_sent=False,actual_model_executed=False,ordinary_owner_client=True),indent=2)+'\n').encode(),0o644,owner=(uid,gid))
+            accepted=True
+            return
         driver_out=owner/'acceptance'
         argv=[sys.executable,str(ROOT/'harness/online_agent_acceptance.py'),'--binary',str(Path(args.binary).resolve()),
               '--image',args.image,'--policy',str(policy_path),'--policy-sha',args.policy_sha,
@@ -166,8 +224,16 @@ def main():
                   provider_auth_in_root_harness=False,ordinary_owner_client=True,
                   original_streams_private=True)
         create(output/'public-owner-driver.json',(json.dumps(done,indent=2)+'\n').encode(),0o644,owner=(uid,gid))
+        accepted=True
     finally:
-        if server is not None:
+        if openssh is not None:
+            phase('owned-openssh-join')
+            final=openssh.close()
+            if accepted:
+                remove_created_config(config_dir,created_config,config_ids)
+                final['created_worker_config_removed']=True
+            create(output/'public-peer-stats.json',json.dumps(final,indent=2).encode()+b'\n',0o644,owner=(uid,gid))
+        elif server is not None:
             phase('owned-peer-join')
             if server.poll() is None:server.send_signal(signal.SIGTERM)
             server.wait(timeout=30)  # Join the exact existing peer and its workers.
