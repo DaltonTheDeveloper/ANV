@@ -48,6 +48,7 @@ jobs:
             ${{ runner.temp }}/anv-online-policy-public/image-build.log
             ${{ runner.temp }}/anv-online-policy-public/native-policy.log
             ${{ runner.temp }}/anv-online-policy-public/root-online-protocol.log
+            ${{ runner.temp }}/anv-online-policy-public/nft-kernel-roundtrip.log
             ${{ runner.temp }}/anv-online-policy-public/producer-exit.txt
             ${{ runner.temp }}/anv-online-policy-public/public-native-security.json
           if-no-files-found: error

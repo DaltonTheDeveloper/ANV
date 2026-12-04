@@ -17,6 +17,8 @@ type onlineTool struct {
 
 type onlineSession struct {
 	phase, failurePhase                                     string
+	failureDetail                                           string
+	firewallFacts                                           *OnlineFirewallFacts
 	policy                                                  OnlinePolicy
 	auth                                                    LimitedProviderAuth
 	client                                                  runtimeClient
@@ -41,6 +43,13 @@ type onlineSession struct {
 	active, finished                                        bool
 	revocationAttempted, revoked                            bool
 	finishErr                                               error
+}
+
+func (s *onlineSession) refused(detail string) error {
+	if s.failureDetail == "" && !(s.phase == "cleanup" && s.failurePhase != "" && s.failurePhase != "cleanup") {
+		s.failureDetail = closedOnlineDetail(detail)
+	}
+	return errOnlinePolicy
 }
 
 func (s *onlineSession) noteFailure(phase string) {

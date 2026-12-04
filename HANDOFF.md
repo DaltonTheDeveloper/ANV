@@ -1,5 +1,12 @@
 # ANV active handoff
 
+## Live native acceptance result
+
+Actual Linux root online protocol13 cases and legacy compatibility PASS. Native
+online policy refuses at netns-firewall; real Codex is gated off before credential
+access. The next run diagnoses exact nft kernel readback in an owned isolated
+namespace, preserving strict admission. [Current result and next test](harness/evidence/187-native-online-gate.md).
+
 ## Current 186: implement the developer workflow first
 
 The ordinary-owner online path is implemented: signed public files -> pinned

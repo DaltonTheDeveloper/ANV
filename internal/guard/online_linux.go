@@ -69,6 +69,11 @@ func (t *onlineTool) current() bool {
 func (s *onlineSession) nftCommand(ctx context.Context, namespace bool, input []byte, args ...string) (result []byte, err error) {
 	defer func() {
 		if err != nil {
+			if namespace {
+				s.refused("guest-firewall-command")
+			} else {
+				s.refused("host-firewall-command")
+			}
 			if s.phase == "cleanup" {
 				s.noteFailure("cleanup")
 			} else if namespace {
@@ -102,7 +107,15 @@ func (s *onlineSession) nftCommand(ctx context.Context, namespace bool, input []
 
 func (s *onlineSession) firewallCurrent(ctx context.Context, host, active bool) error {
 	raw, e := s.nftCommand(ctx, !host, nil, "-j", "list", "table", "inet", s.table)
-	if e != nil || validateOnlineNft(raw, s.table, s.bridge, s.policy, host, active) != nil {
+	if e != nil {
+		return errOnlinePolicy
+	}
+	if validateOnlineNft(raw, s.table, s.bridge, s.policy, host, active) != nil {
+		detail := "guest-firewall-schema"
+		if host {
+			detail = "host-firewall-schema"
+		}
+		s.noteFirewallFailure(detail, raw, host, active)
 		return errOnlinePolicy
 	}
 	return nil
@@ -309,17 +322,26 @@ func (s *onlineSession) namespaceCurrent() error {
 
 func (s *onlineSession) install(ctx context.Context, cid string) error {
 	s.phase = "netns-firewall"
-	if s.active || s.native.current(ctx, true) != nil || s.firewallCurrent(ctx, true, false) != nil || s.networkCurrent(ctx, cid) != nil {
+	if s.active {
+		return s.refused("install-already-active")
+	}
+	if s.native.current(ctx, true) != nil {
+		return s.refused("install-native-custody")
+	}
+	if s.firewallCurrent(ctx, true, false) != nil {
 		return errOnlinePolicy
+	}
+	if s.networkCurrent(ctx, cid) != nil {
+		return s.refused("install-network")
 	}
 	var e error
 	s.netns, e = os.Open(fmt.Sprintf("/proc/%d/ns/net", s.native.initPID))
 	if e != nil {
-		return errOnlinePolicy
+		return s.refused("install-netns-open")
 	}
 	s.netnsID = s.native.initNamespaces["net"]
 	if s.namespaceCurrent() != nil {
-		return errOnlinePolicy
+		return s.refused("install-netns-identity")
 	}
 	if s.pinAuthDirectory() != nil || s.authDirectoryCurrent() != nil {
 		return errOnlinePolicy
@@ -335,8 +357,23 @@ func (s *onlineSession) install(ctx context.Context, cid string) error {
 }
 
 func (s *onlineSession) fence(ctx context.Context, paused bool) error {
-	if !s.active || s.native.current(ctx, paused) != nil || s.authDirectoryCurrent() != nil || s.networkCurrent(ctx, s.journal.cid) != nil || s.firewallCurrent(ctx, true, true) != nil || s.firewallCurrent(ctx, false, true) != nil || ctx.Err() != nil {
+	if !s.active {
+		return s.refused("fence-not-active")
+	}
+	if s.native.current(ctx, paused) != nil {
+		return s.refused("fence-native-custody")
+	}
+	if s.authDirectoryCurrent() != nil {
 		return errOnlinePolicy
+	}
+	if s.networkCurrent(ctx, s.journal.cid) != nil {
+		return s.refused("fence-network")
+	}
+	if s.firewallCurrent(ctx, true, true) != nil || s.firewallCurrent(ctx, false, true) != nil {
+		return errOnlinePolicy
+	}
+	if ctx.Err() != nil {
+		return s.refused("fence-context")
 	}
 	return nil
 }
@@ -344,12 +381,12 @@ func (s *onlineSession) fence(ctx context.Context, paused bool) error {
 func (s *onlineSession) openAuthDirectory() (*os.File, error) {
 	fd, e := unix.Open(fmt.Sprintf("/proc/%d/root", s.native.initPID), unix.O_PATH|unix.O_DIRECTORY|unix.O_CLOEXEC, 0)
 	if e != nil {
-		return nil, errOnlinePolicy
+		return nil, s.refused("auth-root-open")
 	}
 	root := os.NewFile(uintptr(fd), "anv-online-init-root")
 	if root == nil {
 		unix.Close(fd)
-		return nil, errOnlinePolicy
+		return nil, s.refused("auth-root-open")
 	}
 	child, e := changeOpen(root, strings.TrimPrefix(onlineAuthMount, "/"), true, false)
 	closed := root.Close()
@@ -357,12 +394,12 @@ func (s *onlineSession) openAuthDirectory() (*os.File, error) {
 		if e == nil {
 			unix.Close(child)
 		}
-		return nil, errOnlinePolicy
+		return nil, s.refused("auth-directory-open")
 	}
 	f := os.NewFile(uintptr(child), "anv-online-private-auth-tmpfs")
 	if f == nil {
 		unix.Close(child)
-		return nil, errOnlinePolicy
+		return nil, s.refused("auth-directory-open")
 	}
 	return f, nil
 }
@@ -375,20 +412,23 @@ func (s *onlineSession) pinAuthDirectory() error {
 	}
 	s.authStamp, e = changesStamp(s.authDirectory)
 	if e != nil || s.authStamp.UID != 65534 || s.authStamp.GID != 65534 || s.authStamp.Mode&unix.S_IFMT != unix.S_IFDIR || s.authStamp.Mode&07777 != 0700 {
-		return errOnlinePolicy
+		return s.refused("auth-directory-stamp")
 	}
 	s.authMountID, e = retirementFSMount(s.authDirectory, unix.TMPFS_MAGIC)
+	if e != nil {
+		s.refused("auth-directory-filesystem")
+	}
 	return e
 }
 
 func (s *onlineSession) authDirectoryCurrent() error {
 	if s.authDirectory == nil || s.authMountID == 0 {
-		return errOnlinePolicy
+		return s.refused("auth-current-handle")
 	}
 	stamp, e := changesStamp(s.authDirectory)
 	mount, me := retirementFSMount(s.authDirectory, unix.TMPFS_MAGIC)
 	if e != nil || me != nil || stamp != s.authStamp || mount != s.authMountID {
-		return errOnlinePolicy
+		return s.refused("auth-current-stamp")
 	}
 	f, e := s.openAuthDirectory()
 	if e != nil {
@@ -398,13 +438,16 @@ func (s *onlineSession) authDirectoryCurrent() error {
 	actual, ae := retirementFSMount(f, unix.TMPFS_MAGIC)
 	ce := f.Close()
 	if se != nil || ae != nil || ce != nil || current != stamp || actual != mount {
-		return errOnlinePolicy
+		return s.refused("auth-current-name")
 	}
 	raw, e := kernelRead(s.native.init, "mountinfo", 1<<20)
 	if e != nil {
-		return errOnlinePolicy
+		return s.refused("auth-mountinfo-read")
 	}
-	return validateOnlineAuthMount(raw, mount, fmt.Sprintf("%d:%d", unix.Major(s.authStamp.Device), unix.Minor(s.authStamp.Device)))
+	if validateOnlineAuthMount(raw, mount, fmt.Sprintf("%d:%d", unix.Major(s.authStamp.Device), unix.Minor(s.authStamp.Device))) != nil {
+		return s.refused("auth-mountinfo-policy")
+	}
+	return nil
 }
 
 func (s *onlineSession) deliverAuth(ctx context.Context, cid string) error {

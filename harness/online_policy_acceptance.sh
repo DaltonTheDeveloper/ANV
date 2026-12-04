@@ -39,6 +39,10 @@ log=Path(sys.argv[1]).read_text()
 assert 'ANV_REMOTE_ROOT_ONLINE_PROTOCOL_PASS' in log
 assert '--- PASS: TestRemoteWorkerLegacyConfigBytesAndDispatchRemainCanonical (' in log
 PY
+sudo -n /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin \
+  ANV_REQUIRE_ONLINE_NATIVE=1 "$task_private/guard.test" -test.v \
+  -test.run '^TestOnlineNFTKernelRoundTrip$' \
+  > "$task_parent/nft-kernel-roundtrip.log" 2>&1
 set +e
 sudo -n /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin \
   ANV_REQUIRE_ONLINE_NATIVE=1 ANV_TEST_ONLINE_IMAGE="$task_image" \

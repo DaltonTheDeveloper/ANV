@@ -1,0 +1,17 @@
+{
+  "baseline_commit": "61513c6227bab68534fa614b218c5c7b81ba5108",
+  "reviewed_source_hashes": {
+    "internal/guard/online.go": "df3bd534be9fa0ee2c379593408387caf7b5afda22bfc7b56218a7613790b35b",
+    "internal/guard/online_session.go": "23185ed6c6052a5b82583aa50a14168fdf65c31e21b364d2bda57d18f697c815",
+    "internal/guard/online_linux.go": "6944613e848c04e8e4d6b847807b6c28987ee942eacb2ff762d5dc306f999328",
+    "internal/guard/online_diagnostics.go": "59fdb3aa345ca026561c90deeaae9a43ce532ae4b38049379c2cd25ca0dbe881",
+    "internal/guard/online_diagnostics_test.go": "480007363c9a8b48fc92f3451e1c1c1cfd29866f0403bfec2295411fa4a93b68",
+    "internal/guard/online_linux_test.go": "ec9c112357a17423bce59061d05323ac47f86334e6a4ae7b92828887b84f47b3",
+    "harness/online_policy_acceptance.sh": "fcbb6fbfee0c2e0020194c03e9fb6bf6aac58194ac344467961d421e0d7ad84a",
+    ".github/workflows/reviewed-workspace.yml": "72f16fc488c6af4848102ba336e2148f5d04f436c82bd3c61e80d3b8eccfe2fd"
+  },
+  "report_sha256": "00e4eb8afde8f72d89184bd9bd3dc0b96770af2d717900d1aa9d5122fbbeedf5",
+  "focused_log_sha256": "7b132701540aeef1c462b7527ed9ba667546a101d1323222588a12416a15549b",
+  "snapshot": "/workspace/scratch/anv-security-online-vj6l6zwd/native-diagnostics",
+  "native_roundtrip_executed": false
+}

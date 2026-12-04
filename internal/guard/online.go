@@ -53,6 +53,8 @@ type OnlineWorkResult struct {
 type OnlineRefusal struct {
 	Transaction string
 	Phase       string
+	Detail      string
+	Firewall    *OnlineFirewallFacts
 }
 
 func closedOnlinePhase(phase string) string {
@@ -65,10 +67,17 @@ func closedOnlinePhase(phase string) string {
 
 func (r *OnlineRefusal) Error() string {
 	phase := closedOnlinePhase(r.Phase)
-	if len(r.Transaction) == 32 && podmanTransaction("org.anv.run", r.Transaction) {
-		return "online workspace refused (" + phase + "); retain transaction " + r.Transaction + "; no result or automatic recovery authority"
+	hint := ""
+	if r.Detail != "" {
+		hint = "; detail=" + closedOnlineDetail(r.Detail)
 	}
-	return "online workspace refused (" + phase + "); retain selected runtime state; no result or automatic recovery authority"
+	if r.Firewall != nil {
+		hint += r.Firewall.closedText()
+	}
+	if len(r.Transaction) == 32 && podmanTransaction("org.anv.run", r.Transaction) {
+		return "online workspace refused (" + phase + "); retain transaction " + r.Transaction + hint + "; no result or automatic recovery authority"
+	}
+	return "online workspace refused (" + phase + "); retain selected runtime state" + hint + "; no result or automatic recovery authority"
 }
 func (r *OnlineRefusal) Unwrap() error { return Err }
 
@@ -223,7 +232,7 @@ func WorkOnlineChangesWithState(ctx context.Context, state, image string, files 
 		if phase == "" {
 			phase = online.phase
 		}
-		return result, &OnlineRefusal{Transaction: online.transaction, Phase: phase}
+		return result, &OnlineRefusal{Transaction: online.transaction, Phase: phase, Detail: online.failureDetail, Firewall: online.firewallFacts}
 	}
 	for _, b := range r.Files {
 		if bytes.Contains(b, owned.Token) {
