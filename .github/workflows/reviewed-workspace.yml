@@ -4,13 +4,93 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      run_real_codex:
+        description: Run the real model/edit/test acceptance with a dedicated limited test account
+        type: boolean
+        required: false
+        default: false
+      limited_account_attested:
+        description: The test key is separate from project/production credentials and has a provider spending limit
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: read
 concurrency:
   group: reviewed-workspace-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  online-policy:
+    name: online-policy-linux-amd64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native firewall fixture prerequisites
+        run: sudo -n apt-get install -y --no-install-recommends nftables util-linux
+      - name: Actual direct-network isolation and credential controls
+        run: bash harness/online_policy_acceptance.sh
+        env:
+          ANV_ONLINE_POLICY_EVIDENCE_DIR: ${{ runner.temp }}/anv-online-policy-public
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: online-policy-linux-amd64
+          path: |
+            ${{ runner.temp }}/anv-online-policy-public/image.json
+            ${{ runner.temp }}/anv-online-policy-public/image-build.log
+            ${{ runner.temp }}/anv-online-policy-public/native-policy.log
+            ${{ runner.temp }}/anv-online-policy-public/root-online-protocol.log
+            ${{ runner.temp }}/anv-online-policy-public/producer-exit.txt
+            ${{ runner.temp }}/anv-online-policy-public/public-native-security.json
+          if-no-files-found: error
+  real-codex:
+    name: real-codex-owner-workflow-linux-amd64
+    needs: online-policy
+    if: github.event_name == 'workflow_dispatch' && inputs.run_real_codex && inputs.limited_account_attested
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native direct-network prerequisites
+        run: sudo -n apt-get install -y --no-install-recommends nftables util-linux
+      - name: Build public-only immutable agent image and ANV
+        run: |
+          mkdir -m 700 "$RUNNER_TEMP/anv-real-codex-build"
+          go build -o "$RUNNER_TEMP/anv-real-codex-build/anv" ./cmd/anv
+          go build -o "$RUNNER_TEMP/anv-real-codex-build/ssh-peer" ./harness/remotefixture
+          python3 examples/online-agent/build_context.py amd64 "$RUNNER_TEMP/anv-real-codex-build/context" --fetch
+          docker build --network=none --iidfile "$RUNNER_TEMP/anv-real-codex-build/image.id" "$RUNNER_TEMP/anv-real-codex-build/context"
+      - name: Stage dedicated test authentication outside the checkout
+        env:
+          ANV_TEST_OPENAI_API_KEY: ${{ secrets.ANV_TEST_OPENAI_API_KEY }}
+        run: python3 harness/prepare_online_test_inputs.py "$RUNNER_TEMP/anv-real-codex-build"
+      - name: Ordinary owner install import real agent edit and isolated retest
+        run: |
+          python3 harness/run_online_owner_acceptance.py "$RUNNER_TEMP/anv-real-codex-build" "$RUNNER_TEMP/anv-real-codex-public"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-codex-owner-workflow-linux-amd64
+          path: |
+            ${{ runner.temp }}/anv-real-codex-public/*.json
+            ${{ runner.temp }}/anv-real-codex-public/*.txt
+          if-no-files-found: warn
   reviewed:
+    if: github.event_name != 'workflow_dispatch' || !inputs.run_real_codex
     name: reviewed-workspace-${{ matrix.arch }}
     timeout-minutes: 30
     strategy:
@@ -39,6 +119,7 @@ jobs:
           path: ${{ runner.temp }}/anv-reviewed-evidence/
           if-no-files-found: error
   remote-docker:
+    if: github.event_name != 'workflow_dispatch' || !inputs.run_real_codex
     name: remote-docker-${{ matrix.arch }}
     timeout-minutes: 30
     strategy:

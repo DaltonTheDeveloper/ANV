@@ -87,6 +87,10 @@ func workWithState(ctx context.Context, stateDir, id string, files map[string][]
 }
 
 func workWithOptions(ctx context.Context, stateDir, id string, files map[string][]byte, candidates []string, argv []string, in io.Reader, out, stderr io.Writer, pty bool) (result WorkResult, err error) {
+	return workWithRuntimeOptions(ctx, stateDir, id, files, candidates, argv, in, out, stderr, pty, nil)
+}
+
+func workWithRuntimeOptions(ctx context.Context, stateDir, id string, files map[string][]byte, candidates []string, argv []string, in io.Reader, out, stderr io.Writer, pty bool, online *onlineSession) (result WorkResult, err error) {
 	if runtime.GOOS != "linux" || len(files) == 0 || len(files) > 128 || len(argv) == 0 || len(argv) > 128 || !strings.HasPrefix(argv[0], "/") {
 		return result, Err
 	}
@@ -162,7 +166,23 @@ func workWithOptions(ctx context.Context, stateDir, id string, files map[string]
 	volume := "anv-work-" + transaction
 	var cid string
 	var journal *workJournal
-	if stateDir != "" {
+	if online != nil {
+		defer func() {
+			online.beginCleanup(err)
+			if online.finish() != nil {
+				online.noteFailure("cleanup")
+				err = workRefused("online workspace exact network cleanup; state retained")
+			}
+			if err != nil {
+				result = WorkResult{}
+			}
+		}()
+		if pty || native == nil || stateDir == "" || online.begin(ctx, client, native, stateDir, transaction, id) != nil {
+			return result, workRefused("online workspace policy setup; state retained")
+		}
+		online.phase = "container-capture"
+	}
+	if stateDir != "" && online == nil {
 		journal, e = newWorkJournal(ctx, stateDir, client, id, transaction)
 		if e != nil {
 			return result, workRefused("private runtime journal")
@@ -186,7 +206,15 @@ func workWithOptions(ctx context.Context, stateDir, id string, files map[string]
 	// This is a newly-created, bounded memory volume, never a host source bind.
 	// Cleanup runs after container cleanup, and only for our exact labelled volume.
 	defer func() {
+		if online != nil {
+			online.beginCleanup(err)
+		}
 		closeNative()
+		if online != nil && online.unresolvedAllocation() {
+			online.noteFailure(online.phase)
+			err = workRefused("online allocation unresolved; state retained")
+			return
+		}
 		cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
 		if _, e := client.volume(cleanup, volume, transaction); e != nil {
@@ -199,6 +227,9 @@ func workWithOptions(ctx context.Context, stateDir, id string, files map[string]
 			err = workRefused("workspace memory cleanup")
 		}
 	}()
+	if online != nil {
+		online.volumeAttempted = true
+	}
 	if client.command(ctx, "volume", "create", "--driver=local", "--label=org.anv.run="+transaction, "--opt=type=tmpfs", "--opt=device=tmpfs", "--opt=o="+workTmpfs, volume).Run() != nil {
 		return result, workRefused("private memory workspace unavailable")
 	}
@@ -209,14 +240,34 @@ func workWithOptions(ctx context.Context, stateDir, id string, files map[string]
 	if journal != nil && journal.volume(mountpoint) != nil {
 		return result, workRefused("workspace memory identity durability")
 	}
+	if online != nil && online.recordVolume(mountpoint) != nil {
+		return result, workRefused("online workspace volume identity durability")
+	}
 	args, e := client.workArgs(id, volume)
 	if e != nil {
 		return result, e
 	}
+	if online != nil {
+		args, e = online.arguments(args)
+		if e != nil {
+			return result, e
+		}
+	}
 	index := len(args) - 2
 	args = append(append(append([]string(nil), args[:index]...), "--name="+name, "--label=org.anv.run="+transaction), args[index:]...)
 	defer func() {
+		if online != nil {
+			online.beginCleanup(err)
+		}
+		if online != nil && online.quarantine() != nil {
+			online.noteFailure("cleanup")
+			err = workRefused("online workspace egress revocation; state retained")
+		}
 		closeNative()
+		if online != nil && online.unresolvedAllocation() {
+			err = workRefused("online allocation unresolved; state retained")
+			return
+		}
 		cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
 		ownedID, e := ownedContainer(cleanup, client, name, transaction, cid)
@@ -244,6 +295,9 @@ func workWithOptions(ctx context.Context, stateDir, id string, files map[string]
 			}
 		}
 	}()
+	if online != nil {
+		online.containerAttempted = true
+	}
 	b, e := client.command(ctx, args...).Output()
 	if e != nil {
 		return result, workRefused("workspace create")
@@ -253,10 +307,13 @@ func workWithOptions(ctx context.Context, stateDir, id string, files map[string]
 		return result, workRefused("workspace create identity")
 	}
 	cid = createdID
+	if online != nil && online.recordContainer(cid) != nil {
+		return result, workRefused("online workspace container identity durability")
+	}
 	if journal != nil && journal.container(cid) != nil {
 		return result, workRefused("workspace identity durability")
 	}
-	if client.inspect(ctx, cid, nil, volume, mountpoint) != nil {
+	if online == nil && client.inspect(ctx, cid, nil, volume, mountpoint) != nil || online != nil && online.inspect(ctx, cid, volume, mountpoint) != nil {
 		return result, workRefused("workspace runtime policy")
 	}
 	if client.command(ctx, "start", cid).Run() != nil {
@@ -271,8 +328,17 @@ func workWithOptions(ctx context.Context, stateDir, id string, files map[string]
 			return WorkResult{}, e
 		}
 	}
+	if online != nil && online.install(ctx, cid) != nil {
+		return result, workRefused("online workspace namespace policy; state retained")
+	}
+	if online != nil {
+		online.phase = "auth-intake"
+	}
 	if client.command(ctx, "unpause", cid).Run() != nil {
 		return result, workRefused("workspace unfreeze")
+	}
+	if online != nil && online.deliverAuth(ctx, cid) != nil {
+		return result, workRefused("online workspace limited authentication; state retained")
 	}
 	// A non-root archive receiver writes only private container tmpfs. Direct
 	// daemon archive writes are refused by read-only root policies; never relax
@@ -286,6 +352,12 @@ func workWithOptions(ctx context.Context, stateDir, id string, files map[string]
 		if e := native.current(ctx, false); e != nil {
 			return WorkResult{}, fmt.Errorf("%w: reviewed workspace running custody", e)
 		}
+	}
+	if online != nil && online.fence(ctx, false) != nil {
+		return result, workRefused("online workspace current policy; state retained")
+	}
+	if online != nil {
+		online.phase = "agent-exec"
 	}
 	execArgs := []string{"exec", "--interactive", "--user=65534:65534", "--workdir=/work"}
 	if pty {
@@ -329,6 +401,9 @@ func workWithOptions(ctx context.Context, stateDir, id string, files map[string]
 	}
 	// Freeze all processes (including detached children) before reading edits.
 	// Unsupported freezing fails closed; no live filesystem race fallback.
+	if online != nil {
+		online.phase = "container-capture"
+	}
 	if client.command(ctx, "pause", cid).Run() != nil {
 		return result, workRefused("workspace freeze")
 	}
@@ -337,6 +412,9 @@ func workWithOptions(ctx context.Context, stateDir, id string, files map[string]
 		return result, workRefused("workspace freeze verification")
 	}
 	if native != nil {
+		if online != nil && online.fence(ctx, true) != nil {
+			return WorkResult{}, workRefused("online workspace frozen policy; state retained")
+		}
 		result.Files, e = native.collect(ctx, candidates)
 		if e != nil {
 			return WorkResult{}, e

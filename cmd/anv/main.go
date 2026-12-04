@@ -29,6 +29,15 @@ import (
 var version = "0.1.0-rc.1"
 
 func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error {
+	if len(args) > 0 && args[0] == "--remote-worker" {
+		if len(args) != 14 || args[3] != "agent-work" {
+			return stage.Err
+		}
+		return runRemoteOnlineAgentWork(ctx, args[3:], out, args[1], args[2])
+	}
+	if len(args) > 0 && args[0] == "agent-profile" {
+		return runOnlineAgentProfile(ctx, args, out)
+	}
 	if len(args) > 0 && (args[0] == "remote-keygen" || args[0] == "remote-describe" || args[0] == "remote-profile" || args[0] == "remote-check" || args[0] == "remote-work" || args[0] == "remote-worker") {
 		return runRemoteWork(ctx, args, in, out)
 	}
@@ -64,6 +73,9 @@ func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error 
 			return runPodmanCleanupRecovery(ctx, args, state, profile, out, guard.RecoverPodmanCleanupWithState)
 		}
 		return runWorkChangesUsing(ctx, args, in, out, state, invokePodmanChangesWork(profile))
+	}
+	if len(args) > 0 && args[0] == "agent-work" {
+		return runOnlineAgentWork(ctx, args, out, state)
 	}
 	if state != "" {
 		if len(args) == 0 || args[0] != "work" && args[0] != "project-work" && args[0] != "work-pty" && args[0] != "project-work-pty" && !isWorkChanges(args[0]) {
@@ -143,6 +155,11 @@ Commands:
   remote-check PRIVATE_PROFILE PROFILE_DIGEST IMAGE_SHA256 (source-free trusted Linux worker check)
   remote-work PRIVATE_PROFILE PROFILE_DIGEST project-work-changes [exact existing arguments...]
                                              (experimental finite signed public projection; no owner stdin)
+  agent-profile NEW_PRIVATE_PROFILE codex AUTH_FILE AUTH_DIGEST POLICY_FILE POLICY_DIGEST IMAGE_SHA256 TASK --separate-limited-account
+  --runtime-state PRIVATE_STATE agent-work PROFILE PROFILE_DIGEST project-work-changes OWNER_PUBLIC SNAPSHOT SNAPSHOT_DIGEST IMAGE_SHA256 CHANGE_PLAN PLAN_DIGEST NEW_PATCH
+                                             (explicit direct-online Codex; separate limited provider auth; no project credentials)
+  --remote-worker REMOTE_PROFILE REMOTE_DIGEST agent-work [exact existing agent-work arguments...]
+                                             (pinned shared Linux worker; provider auth only after explicit online capability)
   backend-recover PRIVATE_RUNTIME_STATE TRANSACTION (offline workspace cleanup)
   podman-service-init NEW_PRIVATE_PROFILE     (explicit rootful Linux operator)
   podman-service PRIVATE_PROFILE              (foreground controlled service only)

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "objective": "Complete cross-platform ANV product; Linux-only subset cannot satisfy this contract",
-  "current_implementation_work": "185: root read-only public worker descriptions and explicit canonical owner-private remote profiles implemented; private dedicated transport keys/explicit admin digest+host pin/no TOFU; fresh native acceptance pending. Reader flag/Windows fixture review gaps fixed; race/vet and local CLI pass. Original84 bothMac clone128 ownership failure verified; narrow per-fixture Git config fix reviewed/local-synthetic PASS, native pending. Existing guard/SSH protocol/all80 gates unchanged.",
+  "current_implementation_work": "186 PRIORITY RESET per owner: deliver install/import/real-online-agent/edit/test/credential-inaccessibility Linux developer workflow first, extend same shared backend to macOS/Windows, then full native install/PTY/recovery and remaining architectures/profiles. Parallel implementation explicitly authorized. Reuse verified components; diagnose actual149Mac supplementary groups without weakening boundary. Track implementation vs hardware/limited-account prerequisites separately. All80 completion gates unchanged; unused privatePTY-only work deferred.",
   "required_platforms": [
     "linux/amd64",
     "linux/arm64",

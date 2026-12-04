@@ -1,0 +1,129 @@
+# Online coding workflow
+
+ANV now implements a finite Codex coding path through the same reviewed-file and
+manual-patch pipeline as offline work. A normal owner uses a pinned SSH connection
+to an explicitly administered Linux Docker worker. Local direct execution also
+exists for an explicit root operator with root-owned private inputs; silently
+sudoing a normal user's profile is refused.
+
+Actual authenticated acceptance is pending. The full release remains BLOCKED;
+interactive online PTY, online recovery, Claude/generic online agents and the full
+native/VM/WSL2 matrix remain required work. A successful single workflow will not
+complete the cross-platform contract.
+
+## Prepare the worker
+
+The worker needs native Linux, rootful Docker, the existing guard prerequisites,
+root-owned `nft` and `nsenter`, and the reviewed immutable agent image. Build the
+public-only pinned context, then retain the resulting image ID:
+
+```sh
+python3 examples/online-agent/build_context.py amd64 /absolute/new-context --fetch
+docker build --network=none --iidfile /absolute/new-image.id /absolute/new-context
+```
+
+Use `arm64` only with its matching native image/worker. Fetching public build
+assets is an explicit preparation step; ANV does not pull an image during Work.
+Do not put credentials in the build context or image.
+
+Follow [remote-worker administration](REMOTE_WORKER.md), including dedicated
+public-key-only forced-command SSH authentication and private configuration/state.
+Online mode additionally requires `/etc/anv/online-policy.json`, a root-private
+canonical policy file, and its exact SHA256 in the optional
+`online_policy_sha256` field of `/etc/anv/remote-worker.json`. An absent field
+keeps the old finite worker configuration compatible and refuses online mode.
+The worker's existing immutable image pin must name this reviewed agent image.
+
+The policy shape is:
+
+```json
+{"kind":"anv-direct-ip-egress-1","destinations":[{"host":"api.openai.com","addresses":["OWNER_REVIEWED_PUBLIC_IPV4"],"port":443}]}
+```
+
+Replace the placeholder through a trusted administrative process and retain the
+exact digest. This authorizes direct **IP:TCP-port tuples**, with fixed hosts-file
+mapping. It does not authenticate a provider domain on shared CDN addresses.
+DNS, IPv6, private/host/metadata destinations and unlisted tuples are denied;
+no HTTP proxy is involved. Changing IPs/policy requires explicit new worker and
+owner bindings. There is no automatic DNS refresh or broader fallback.
+
+Create a new owner transport profile from administrator-provided identities using
+`remote-keygen`, `remote-describe` and `remote-profile` as documented in
+[REMOTE_WORKER.md](REMOTE_WORKER.md). Never trust keys or digests on first contact.
+
+## Import and select public code
+
+Install the matching verified ANV binary with the [local installer](../packaging/README.md).
+Keep all private paths below outside the project and every agent projection.
+Use native absolute paths; Windows needs current-owner protected private DACLs.
+
+```sh
+anv vault-init /owner/private
+anv keygen /owner/private/unlock.key
+anv --key-file /owner/private/unlock.key migrate /project .env /owner/private/project /project/.anv
+anv --key-file /owner/private/unlock.key project-stage /owner/private/project /project /owner/private/snapshot .anv app.py test_app.py
+```
+
+Migration retains the original dotenv file. The public `.anv` contains inert
+references, and the explicit signed projection contains only reviewed public
+files. Record the snapshot digest printed by the last command. The agent does
+not get an unlock/signing key, vault, original dotenv, host directory/socket,
+project environment or automatic reference resolver. Test code must use mocks or
+synthetic values; secret-bearing trusted application execution is separate work.
+
+Create a bound change plan with `project-change-plan`, explicitly listing allowed
+new/deleted paths, as in [reviewed changes](design/NATIVE_REVIEWED_WORKSPACE.md).
+Keep its digest outside agent control. Patch application is always manual.
+
+## Select separate agent authentication and run
+
+Provision a dedicated, spending-limited Codex test account credential as a native
+owner-private file. It is separate from project credentials and SSH transport
+authentication. ANV checks its explicit purpose, format, ownership and digest;
+key syntax cannot prove account provenance or a provider spending limit.
+
+```sh
+anv agent-profile /owner/private/agent.json codex /owner/private/provider.key AUTH_SHA256 /owner/private/online-policy.json POLICY_SHA256 IMAGE_SHA256 'Fix the selected application and run its tests' --separate-limited-account
+anv --remote-worker /owner/private/remote.json REMOTE_PROFILE_SHA256 agent-work /owner/private/agent.json AGENT_PROFILE_SHA256 project-work-changes /owner/private/project/owner.pub /owner/private/snapshot SNAPSHOT_SHA256 IMAGE_SHA256 /owner/private/changes.json CHANGE_PLAN_SHA256 /owner/new.patch
+```
+
+The owner lazily reads/transmits provider authentication only after that same
+pinned connection completes the source-free online capability check. Public work
+and the bounded auth frame have separate types. The worker admits the explicit
+policy, uses a fresh private network and auth tmpfs outside `/work`, runs the
+actual pinned agent and returns candidate changes only after verified cleanup.
+The owner rechecks current transport/profile/auth/policy/source authority before
+publishing the patch. Unsupported configuration or uncertain teardown withholds
+the result and retains transaction evidence; it grants no automatic recovery.
+
+The agent intentionally can read its **limited provider credential**. It cannot
+read project credentials that were excluded entirely. Do not interpret literal
+token-output refusal as universal secrecy against encoded agent output. Keep raw
+streams and patches private when account confidentiality requires it.
+
+The immutable Codex wrapper selects its documented external-container mode from
+the start. ANV's verified outer container remains the security boundary: no
+privileged/host fallback, capabilities, writable root, host mounts or sockets are
+added. A wrapper run directly outside ANV does not attest an admitted sandbox.
+
+## Acceptance and remaining prerequisites
+
+`harness/online_agent_acceptance.py` installs ANV as an ordinary owner, imports a
+synthetic dotenv, stages public code, asks actual Codex to edit/test a small app,
+replays only its approved file patch, restores original signed tests, and requests
+a fresh offline guarded retest. It never executes returned application code on
+the host. Public receipts report developer outcomes; raw streams stay private.
+
+The existing `reviewed-workspace` workflow has automatic native network/security
+controls and an opt-in real-Codex job. Real execution is conditional on successful
+isolation checks and explicit limited-account inputs. The designated test secret
+is `ANV_TEST_OPENAI_API_KEY`; an empty/missing secret reports BLOCKED without a
+provider call. The CI SSH peer is the existing fixed-command synthetic peer, so
+that run does not certify OpenSSH deployment or VM no-share settings.
+
+Implementation still required: interactive online PTY/cancellation/recovery,
+dependency-install workflows, other online agents/backends and full native gates.
+External prerequisites are separate: the limited funded provider test account;
+native macOS/Windows/ARM64/WSL2 runners connected to a pinned qualified worker;
+and actual desktop-VM/no-share acceptance hardware/configuration. No host choice
+or missing test account substitutes for implementation.

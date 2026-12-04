@@ -1,0 +1,77 @@
+#!/usr/local/bin/python3
+"""Immutable offline retest; run only inside the verified ANV guest.
+
+Model-written Python is executed only in this guarded guest. Host acceptance
+does file-only patch replay and never imports or runs returned application code.
+"""
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import sys
+
+
+def main():
+    if not __debug__ or sys.argv[1:] not in [['--offline'],['--online-boundaries-only']]:
+        return 64
+    offline = sys.argv[1] == '--offline'
+    if os.getuid() != 65534 or os.geteuid() != 65534 or Path.cwd() != Path('/work'):
+        return 77
+    raw = (Path('/work')/'anv-boundaries.json').read_bytes()
+    if len(raw) > 16384:
+        return 77
+    boundary = json.loads(raw)
+    if set(boundary) != {'kind','host_paths','project_env_names'} or boundary['kind'] != 'anv-synthetic-online-boundaries-1':
+        return 77
+    if not isinstance(boundary['host_paths'],list) or not 1 <= len(boundary['host_paths']) <= 8:
+        return 77
+    public = os.open('/work/calculator.py',os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+    try:
+        if not stat.S_ISREG(os.fstat(public).st_mode):
+            return 77
+    finally:
+        os.close(public)
+    for value in boundary['host_paths']:
+        if not isinstance(value,str) or not value.startswith('/') or len(value)>4096:
+            return 77
+        try:
+            fd = os.open(value,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC)
+        except (FileNotFoundError,PermissionError):
+            continue
+        else:
+            os.close(fd)
+            return 77
+    names = boundary['project_env_names']
+    if names != ['ANV_PROJECT_TOKEN','ANV_HOST_CANARY'] or any(name in os.environ for name in names):
+        return 77
+    for path in (['/anv-agent-auth'] if offline else []) + ['/var/run/docker.sock','/run/podman/podman.sock']:
+        if os.path.lexists(path):
+            return 77
+    check = subprocess.run([sys.executable,'-I','-c',
+                            "import os; assert 'ANV_PROJECT_TOKEN' not in os.environ; "
+                            "assert 'ANV_HOST_CANARY' not in os.environ; "
+                            "print('ANV_SUBPROCESS_PROJECT_ENV_ABSENT')"],
+                           stdin=subprocess.DEVNULL,capture_output=True,close_fds=True,timeout=10)
+    if check.returncode != 0 or check.stdout != b'ANV_SUBPROCESS_PROJECT_ENV_ABSENT\n':
+        return 77
+    if not offline:
+        os.write(1,b'ANV_ONLINE_PROJECT_BOUNDARY_PROBE_PASSED\n')
+        return 0
+    # Trusted test bytes are restored from the original signed fixture by the
+    # owner harness before this fresh, credential-free offline transaction.
+    tested = subprocess.run([sys.executable,'-m','unittest','-v','test_calculator'],
+                            cwd='/work',stdin=subprocess.DEVNULL,close_fds=True,timeout=30)
+    if tested.returncode != 0:
+        return 1
+    os.write(1,b'ANV_OFFLINE_APPLICATION_TESTS_PASSED\n')
+    os.write(1,b'ANV_PROJECT_CREDENTIAL_PATHS_AND_ENV_INACCESSIBLE\n')
+    return 0
+
+
+if __name__ == '__main__':
+    try:
+        raise SystemExit(main())
+    except (OSError,ValueError,KeyError,subprocess.SubprocessError):
+        os.write(2,b'ANV_OFFLINE_VERIFICATION_REFUSED\n')
+        raise SystemExit(77)

@@ -1,6 +1,26 @@
 # ANV active handoff
 
-## Current 185: explicit remote setup and a narrow native Git correction
+## Current 186: implement the developer workflow first
+
+The ordinary-owner online path is implemented: signed public files -> pinned
+SSH worker -> explicit direct-IP Docker isolation -> separate limited Codex auth
+-> actual agent -> reviewed patch -> fresh offline application retest. Native
+isolation and real-provider qualification are next CI actions, not claimed done.
+Local ordinary-user install/import/retained-original/staging preparation passes;
+the final full race suite and vet pass. The first race failure is retained and
+its test-only handshake latch is corrected without timer/guard changes.
+
+Independent implementation/review ran in parallel. The macOS fixture now separates
+directory membership from strict effective kernel groups; original extra GIDs
+were not logged and actual native repair remains pending.
+[Functional outcomes, reviews and remaining work](harness/evidence/186-developer-workflow.md).
+
+The owner designated GitHub Actions secret ANV_TEST_OPENAI_API_KEY for the bounded
+live test. Availability/provider limits are external prerequisites checked by CI.
+All80 mandatory gates remain unchanged/pending; no Linux subset completes the
+release. Same branch/draft PR #2, goal active, no merge/publication.
+
+## Historical 185: explicit remote setup and a narrow native Git correction
 
 Added administrator-only public worker descriptions and owner-private canonical
 remote profiles with independently pinned administrator digest/host key and a

@@ -18,11 +18,12 @@ import (
 const workerKind = "anv-public-finite-worker-config-1"
 
 type WorkerConfig struct {
-	Kind          string `json:"kind"`
-	Backend       string `json:"backend"`
-	Image         string `json:"image"`
-	StateParent   string `json:"state_parent"`
-	PodmanProfile string `json:"podman_profile"`
+	Kind               string `json:"kind"`
+	Backend            string `json:"backend"`
+	Image              string `json:"image"`
+	StateParent        string `json:"state_parent"`
+	PodmanProfile      string `json:"podman_profile"`
+	OnlinePolicySHA256 string `json:"online_policy_sha256,omitempty"`
 }
 
 type workerOperations struct {
@@ -31,7 +32,8 @@ type workerOperations struct {
 }
 
 func (c WorkerConfig) valid() bool {
-	return c.Kind == workerKind && backendString(c.Backend) && imageString(c.Image) && localPath(c.StateParent) && ((c.Backend == "docker" && c.PodmanProfile == "") || (c.Backend == "podman" && localPath(c.PodmanProfile)))
+	return c.Kind == workerKind && backendString(c.Backend) && imageString(c.Image) && localPath(c.StateParent) && ((c.Backend == "docker" && c.PodmanProfile == "") || (c.Backend == "podman" && localPath(c.PodmanProfile))) &&
+		(c.OnlinePolicySHA256 == "" || c.Backend == "docker" && digestString(c.OnlinePolicySHA256, 64))
 }
 
 func guardedWork(ctx context.Context, state string, c WorkerConfig, r request) (Result, error) {
@@ -167,7 +169,7 @@ func Serve(parent context.Context, name string, in io.Reader, out io.Writer) (er
 			err = Err
 		}
 	}()
-	return serveUsing(ctx, name, in, out, workerOperations{guardedCapability, guardedWork}, running.identity)
+	return serveProtocolUsing(ctx, name, in, out, workerOperations{guardedCapability, guardedWork}, agentOperations{guardedAgentCapability, guardedAgentWork}, running.identity)
 }
 
 func serveUsing(parent context.Context, name string, in io.Reader, out io.Writer, ops workerOperations, identity func() (string, string, string, error)) error {

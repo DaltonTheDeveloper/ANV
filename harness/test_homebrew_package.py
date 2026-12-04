@@ -8,6 +8,7 @@ import sys
 import tarfile
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent/'packaging'))
@@ -209,6 +210,68 @@ class HomebrewFixtureCopyTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             homebrew_fixture.copy_cache(self.cache,destination,merge_existing=True)
         self.assertEqual((destination/'unexpected').read_bytes(),b'keep')
+
+
+class HomebrewFixtureGroupTests(unittest.TestCase):
+    def setUp(self):
+        self.roles = {'staff':20,'everyone':12,'localaccounts':61,'admin':80,'wheel':0,'sudo':27}
+        def by_name(name):
+            if name not in self.roles:
+                raise KeyError(name)
+            return SimpleNamespace(gr_name=name,gr_gid=self.roles[name])
+        def by_id(gid):
+            for name,value in self.roles.items():
+                if value==gid:
+                    return SimpleNamespace(gr_name=name,gr_gid=gid)
+            raise KeyError(gid)
+        self.addCleanup(mock.patch.stopall)
+        mock.patch.object(homebrew_fixture.grp,'getgrnam',side_effect=by_name).start()
+        mock.patch.object(homebrew_fixture.grp,'getgrgid',side_effect=by_id).start()
+
+    def test_directory_membership_is_distinct_and_unknown_privileged_or_ambiguous_groups_refuse(self):
+        for values in [[20],[12,20,61]]:
+            qualified = homebrew_fixture.checked_directory_groups(values,20)
+            self.assertEqual(qualified['directory_groups'],sorted(values))
+            self.assertEqual(qualified['directory_group_roles'],homebrew_fixture.DARWIN_DIRECTORY_GROUPS)
+        for values in [[],[12,61],[20,20],[20,80],[20,0],[20,27],[20,62],[20,True],[20,'12'],[20,-1]]:
+            with self.subTest(values=values),self.assertRaises(AssertionError):
+                homebrew_fixture.checked_directory_groups(values,20)
+        self.roles['everyone']=80
+        with self.assertRaises((AssertionError,KeyError)):
+            homebrew_fixture.checked_directory_groups([20,12],20)
+
+    def test_kernel_drop_checks_use_legacy_process_list_not_python_directory_list(self):
+        with mock.patch.object(homebrew_fixture.platform,'system',return_value='Darwin'), \
+             mock.patch.object(homebrew_fixture,'darwin_kernel_groups',return_value=[20]), \
+             mock.patch.object(homebrew_fixture.os,'getgroups',side_effect=AssertionError('directory list is not a kernel oracle')), \
+             mock.patch.object(homebrew_fixture.os,'getuid',return_value=40001), \
+             mock.patch.object(homebrew_fixture.os,'geteuid',return_value=40001), \
+             mock.patch.object(homebrew_fixture.os,'getgid',return_value=20), \
+             mock.patch.object(homebrew_fixture.os,'getegid',return_value=20):
+            actual=homebrew_fixture.require_unprivileged()
+            self.assertEqual(actual['kernel_supplementary_groups'],[20])
+            self.assertEqual(actual['groups'],[20])
+            with mock.patch.object(homebrew_fixture,'darwin_kernel_groups',return_value=[20,80]),self.assertRaises(AssertionError):
+                homebrew_fixture.require_unprivileged()
+
+    def test_legacy_kernel_abi_refuses_failed_changed_oversized_or_duplicate_lists(self):
+        class Function:
+            def __init__(self,count,result,values):self.count,self.result,self.values=count,result,values
+            def __call__(self,count,storage):
+                if storage is None:return self.count
+                for i,value in enumerate(self.values):storage[i]=value
+                return self.result
+        for count,result,values,passes in [(1,1,[20],True),(0,0,[],True),(-1,-1,[],False),(17,17,[],False),(1,-1,[],False),(1,0,[],False),(2,2,[20,20],False)]:
+            function=Function(count,result,values)
+            with self.subTest(count=count,result=result,values=values), \
+                 mock.patch.object(homebrew_fixture.ctypes,'CDLL',return_value=SimpleNamespace(getgroups=function)) as library:
+                if passes:
+                    self.assertEqual(homebrew_fixture.darwin_kernel_groups(),values)
+                    library.assert_called_once_with('/usr/lib/libSystem.B.dylib',use_errno=True)
+                else:
+                    with self.assertRaises(AssertionError):homebrew_fixture.darwin_kernel_groups()
+        with mock.patch.object(homebrew_fixture.ctypes,'CDLL',return_value=SimpleNamespace()),self.assertRaises(AttributeError):
+            homebrew_fixture.darwin_kernel_groups()
 
 
 if __name__ == '__main__':

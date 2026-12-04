@@ -6,6 +6,12 @@ MIT-licensed, local-first experimental credential isolation for coding agents.
 Current work, tests, failures and review priorities are in
 [CURRENT_STATUS.md](docs/control/CURRENT_STATUS.md) and the existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 
+The [online coding workflow](docs/ONLINE_CODING.md) now connects an ordinary owner
+to the shared Linux worker for actual Codex work with separate limited auth and
+explicit direct-IP policy. Local install/import/staging and integration tests pass;
+authenticated developer acceptance is pending its gated native CI run. This does
+not complete online PTY/recovery or the full platform/backend/agent contract.
+
 The experimental [remote coding worker](docs/REMOTE_WORKER.md) now has explicit
 administrator descriptions and owner-private profile creation. Endpoint and host
 keys remain independently pinned; setup never discovers trust or grants VM,

@@ -5,6 +5,7 @@ offline custom prefix on a disposable acceptance runner. Does not repair/remove
 existing accounts, installations or failed fixtures. Run only with the opt-in.
 """
 import argparse
+import ctypes
 import grp
 import hashlib
 import json
@@ -25,6 +26,7 @@ CACHE_LIMIT = 2 << 30
 FILE_LIMIT = 64 << 20
 ENTRY_LIMIT = 100000
 PRIVILEGED = {'admin', 'wheel', 'sudo'}
+DARWIN_DIRECTORY_GROUPS = {'staff': 20, 'everyone': 12, 'localaccounts': 61}
 SOURCE_FILES = ('harness/homebrew_fixture.py', 'harness/homebrew_package.py',
                 'packaging/build_homebrew.py', 'LICENSE', 'THIRD_PARTY_NOTICES.md')
 
@@ -113,17 +115,67 @@ def copy_cache(source, destination, merge_existing=False):
     return hashlib.sha256(json.dumps(before, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
+def checked_directory_groups(groups, primary):
+    """Qualify only the new local account's fixed native group memberships.
+
+    These memberships confer ordinary group authority; they are not the kernel
+    supplementary list modified by setgroups. Unknown memberships still refuse.
+    """
+    assert primary == DARWIN_DIRECTORY_GROUPS['staff']
+    assert isinstance(groups, list) and 1 <= len(groups) <= 16
+    assert all(type(gid) is int and 0 <= gid <= 0xffffffff for gid in groups)
+    assert len(groups) == len(set(groups)) and primary in groups
+    roles = {}
+    for name, expected in DARWIN_DIRECTORY_GROUPS.items():
+        by_name = grp.getgrnam(name)
+        by_id = grp.getgrgid(expected)
+        assert by_name.gr_gid == expected and by_id.gr_name == name
+        roles[name] = expected
+    assert set(groups) <= set(roles.values()), 'Unqualified native directory group membership'
+    for name in PRIVILEGED:
+        try:
+            privileged = grp.getgrnam(name).gr_gid
+        except KeyError:
+            continue
+        assert privileged not in groups, 'Privileged directory group membership refused'
+    return {'directory_groups': sorted(groups), 'directory_group_roles': roles}
+
+
+def darwin_kernel_groups():
+    """Use the public legacy getgroups symbol, never DARWIN_EXTSN lookup.
+
+    Darwin's extended libc symbol queries directory memberships and is not an
+    oracle for setgroups. The legacy ABI is int(int,gid_t*) with unsigned32 gid_t.
+    Unsupported symbol/ABI/count changes fail closed; there is no fallback.
+    """
+    assert ctypes.sizeof(ctypes.c_uint32) == ctypes.sizeof(ctypes.c_int) == 4
+    library = ctypes.CDLL('/usr/lib/libSystem.B.dylib', use_errno=True)
+    getgroups = library.getgroups
+    getgroups.argtypes = [ctypes.c_int, ctypes.POINTER(ctypes.c_uint32)]
+    getgroups.restype = ctypes.c_int
+    count = getgroups(0, None)
+    assert type(count) is int and 0 <= count <= 16, 'Unqualified native kernel group count'
+    storage = (ctypes.c_uint32 * max(1, count))()
+    actual = getgroups(count, storage)
+    assert actual == count, 'Native kernel group list changed'
+    groups = [int(storage[i]) for i in range(count)]
+    assert len(groups) == len(set(groups)), 'Duplicate native kernel group IDs refused'
+    return groups
+
+
 def require_unprivileged():
     assert os.getuid() == os.geteuid() != 0
     assert os.getgid() == os.getegid()
-    groups = set(os.getgroups()) | {os.getgid()}
+    native = darwin_kernel_groups() if platform.system() == 'Darwin' else os.getgroups()
+    groups = set(native) | {os.getgid()}
     for name in PRIVILEGED:
         try:
             group = grp.getgrnam(name)
         except KeyError:
             continue
         assert group.gr_gid not in groups, 'Dedicated non-admin fixture user required'
-    return {'uid': os.getuid(), 'gid': os.getgid(), 'groups': sorted(groups)}
+    return {'uid': os.getuid(), 'gid': os.getgid(), 'groups': sorted(groups),
+            'kernel_supplementary_groups': sorted(native)}
 
 
 def load_context(path):
@@ -144,6 +196,9 @@ def load_context(path):
     actual = require_unprivileged()
     assert actual['uid'] == context['account']['uid'] and actual['gid'] == context['account']['gid']
     assert actual['groups'] == [actual['gid']], 'No inherited supplementary groups'
+    assert actual['kernel_supplementary_groups'] == [actual['gid']], 'Exact kernel group drop required'
+    qualified = checked_directory_groups(context['account']['directory_groups'], actual['gid'])
+    assert qualified['directory_group_roles'] == context['account']['directory_group_roles']
     return context
 
 
@@ -290,7 +345,12 @@ def main():
     p = pwd.getpwnam(user)
     assert (p.pw_uid,p.pw_gid,p.pw_dir,p.pw_shell) == (uid,gid,str(home),'/usr/bin/false')
     groups = os.getgrouplist(user,gid)
-    assert set(groups) == {gid}, 'New account must have no supplementary groups'
+    # Preserve the actual directory result even when an unknown membership
+    # refuses. It is not an observation of the process's kernel group list.
+    account['directory_groups'] = groups
+    (out/'setup-pending.json').write_text(json.dumps(pending,indent=2)+'\n')
+    account.update(checked_directory_groups(groups,gid))
+    (out/'setup-pending.json').write_text(json.dumps(pending,indent=2)+'\n')
     denied = run(['/usr/bin/sudo','-n','-l','-U',user],expected=1,combine=True).decode()
     assert re.fullmatch(r'User '+re.escape(user)+r' is not allowed to run sudo on [^\r\n]+\.\n',denied), 'No sudo entitlement required'
     for directory in [prefix,home]:
@@ -311,7 +371,8 @@ def main():
     os.setgid(gid)
     os.setuid(uid)
     os.umask(0o022)  # Public synthetic receipts; HOME/cache/tmp remain explicit0700.
-    require_unprivileged()
+    dropped = require_unprivileged()
+    assert dropped['kernel_supplementary_groups'] == [gid], 'Exact kernel group drop required'
     os.chdir(home)
     null = os.open('/dev/null',os.O_RDONLY)
     try:

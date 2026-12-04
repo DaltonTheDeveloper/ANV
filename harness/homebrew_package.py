@@ -130,6 +130,8 @@ def main():
         env['HOMEBREW_AVOID_NESTED_SANDBOXING'] = '1'
     pending = {'classification': 'PENDING_LOCAL_HOMEBREW_FIXTURE', 'source_commit': source,
                'retained_fixture': str(fixture), 'full_product_completion': False}
+    if context:
+        pending['native_process_identity'] = require_unprivileged()
     build_homebrew.write_new(out/'pending.json', (json.dumps(pending, indent=2)+'\n').encode())
     build_homebrew.write_new(out/'commands.jsonl', b'')
     commands = []
@@ -139,7 +141,9 @@ def main():
     held_archives = {}
     def command(argv, expected=0, sandboxed=True):
         if context:
-            assert require_unprivileged()['uid'] == context['account']['uid']
+            actual = require_unprivileged()
+            assert (actual['uid'],actual['gid']) == (context['account']['uid'],context['account']['gid'])
+            assert actual['kernel_supplementary_groups'] == [actual['gid']]
         assert not prefix.is_symlink() and identity(prefix) == prefix_identity
         assert not expected_repository.is_symlink() and identity(expected_repository) == repository_identity
         assert brew.resolve(strict=True) == brew_file and identity(brew_file) == brew_identity and sha(brew_file) == brew_sha
@@ -274,14 +278,24 @@ def main():
         assert 'HOMEBREW_AVOID_NESTED_SANDBOXING: set' in brew_config
         # The supported opt-in must really detect our outer sandbox, refuse
         # privilege/default-prefix prerequisites and select no inner sandbox.
-        ruby_check = ("require 'sandbox'; require 'json'; "
+        ruby_check = ("require 'sandbox'; require 'json'; require 'fiddle'; "
                       "raise unless Sandbox.nested_sandbox? && Sandbox.avoid_nested_sandboxing?; "
                       "raise if Homebrew.default_prefix?; "
+                      "raise unless Fiddle::SIZEOF_INT == 4; "
+                      "g=Fiddle::Function.new(Fiddle.dlopen('/usr/lib/libSystem.B.dylib')['getgroups'], "
+                      "[Fiddle::TYPE_INT,Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT); "
+                      "n=g.call(0,0); raise unless n.between?(0,16); "
+                      "b=\"\\0\"*([n,1].max*4); raise unless g.call(n,b)==n; "
+                      "kernel=b.unpack('I*').take(n); raise unless kernel==[Process.gid]; "
                       "puts JSON.generate({ruby: RbConfig.ruby, prefix: HOMEBREW_PREFIX.to_s, "
-                      "repository: HOMEBREW_REPOSITORY.to_s, uid: Process.uid, groups: Process.groups})")
+                      "repository: HOMEBREW_REPOSITORY.to_s, uid: Process.uid, groups: Process.groups, "
+                      "kernel_supplementary_groups: kernel})")
         fact = json.loads(command([brew,'ruby','-e',ruby_check]))
         assert fact['prefix'] == fact['repository'] == str(prefix) and fact['uid'] == os.getuid()
-        assert set(fact['groups']) == {os.getgid()}
+        assert fact['kernel_supplementary_groups'] == [os.getgid()]
+        assert type(fact['groups']) is list and all(type(g) is int for g in fact['groups'])
+        assert len(fact['groups']) == len(set(fact['groups'])) and os.getgid() in fact['groups']
+        assert set(fact['groups']) <= set(context['account']['directory_groups'])
         ruby = Path(fact['ruby']).resolve(strict=True)
         assert ruby.is_relative_to(prefix/'Library/Homebrew/vendor/portable-ruby')
         assert ruby.is_file() and not ruby.stat().st_mode & 0o022

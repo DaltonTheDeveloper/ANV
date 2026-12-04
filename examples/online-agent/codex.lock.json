@@ -1,0 +1,22 @@
+{
+  "kind": "anv-owner-built-codex-image-inputs-1",
+  "codex_version": "0.174.0",
+  "provider": "openai",
+  "license": "Apache-2.0",
+  "python_base": "python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db",
+  "packages": {
+    "amd64": {
+      "target": "x86_64-unknown-linux-musl",
+      "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.174.0-linux-x64.tgz",
+      "sha512": "QLkH+KleMFfkEZpVojdhbJkjSKpVi01CHu43KM8aeQ/prbp+6q1184cs061kFRdpSVI94xnKG85+iVfXAj0L8Q=="
+    },
+    "arm64": {
+      "target": "aarch64-unknown-linux-musl",
+      "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.174.0-linux-arm64.tgz",
+      "sha512": "CtIXduWiXm0+Nx1W2KAb0dtgs7WFm5acm8Je/eVqLbVqLIqmRCGZh9kMlGo66Uq+55SudhPpwjSTIeFBe/cmzw=="
+    }
+  },
+  "acceptance_scope": "Official native Codex dependency pins only; neither actual agent authentication nor native execution is attested by this file",
+  "full_product_completion": false,
+  "publication_authorized": false
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "Independent seven-root-path CI/probe/ordinary-owner fixture review; excludes reviewer-authored Go acceptance test",
+  "baseline_commit": "1491dee873ca35abff1fba48fb64a3d380288b5a",
+  "snapshot": "/tmp/anv-online-root-review-sxy0io1l",
+  "source_sha256": {
+    "examples/online-policy-control/Dockerfile": "7db07e038b858cfd889057b2c4693f089bd2cbf856e2e0eddf9d2c3cd1c6db4d",
+    "examples/online-policy-control/probe.py": "f527f18cec143aa1c4598b68d7f5cc7c3af2bbe33b99acffd6062f1cd6ba5bc3",
+    "harness/online_policy_acceptance.sh": "8cb1487b3f7c00ad114774826936b3612fdc564ef8c0e6e2d7d812f7b93f3f47",
+    "harness/online_worker_fixture.py": "e00682ffef730b2b96c5d84255aedea82c45c57e2951c83e1e443b564f579047",
+    "harness/prepare_online_test_inputs.py": "ccf282d676f3431f2b03356405d4837eb74086bd2c3d3d1341f7a74f7e02bee8",
+    "harness/run_online_owner_acceptance.py": "00a5ff1a2a04dc1de81286ea60e761972ed002dbc10414666a10c96c6ce2b112",
+    ".github/workflows/reviewed-workspace.yml": "d703ea1877d801bb189a6afd5b6220da626167c49379a235b66490cfef27c144"
+  },
+  "original_source_sha256": {
+    "examples/online-policy-control/Dockerfile": "7db07e038b858cfd889057b2c4693f089bd2cbf856e2e0eddf9d2c3cd1c6db4d",
+    "examples/online-policy-control/probe.py": "7eb50ae3ad8891a8736a9033c11818f2e7d732450be2c30622bbab17e9c3f16f",
+    "harness/online_policy_acceptance.sh": "8cb1487b3f7c00ad114774826936b3612fdc564ef8c0e6e2d7d812f7b93f3f47",
+    "harness/online_worker_fixture.py": "e00682ffef730b2b96c5d84255aedea82c45c57e2951c83e1e443b564f579047",
+    "harness/prepare_online_test_inputs.py": "ccf282d676f3431f2b03356405d4837eb74086bd2c3d3d1341f7a74f7e02bee8",
+    "harness/run_online_owner_acceptance.py": "671c644aa779dad4df58f7c6b54977cac598d2a3b8d8c30f3c2448ddf451ca1f",
+    ".github/workflows/reviewed-workspace.yml": "d703ea1877d801bb189a6afd5b6220da626167c49379a235b66490cfef27c144"
+  },
+  "actual_checks": {
+    "missing_wrong_auth": "PASS unprivileged subprocess: missing/format refused, no credential file or provider call",
+    "original_optimized_probe": "CONFIRMED fabricated TLS positives with TEST-NET endpoints under -O; owned loopback only",
+    "fixed_optimized_probe": "PASS rejects before configuration/network",
+    "original_timeout_gap": "CONFIRMED mocked TimeoutExpired skipped public producer status and default exception included private hash arguments",
+    "fixed_timeout_oserror": "PASS mocked failures produce fixed unknown-outcome metadata, no raw exception/hash/receipt promotion",
+    "static_syntax": "Python py_compile and bash -n PASS"
+  },
+  "control_observations": [
+    "/tmp/anv-online-root-review-controls-04wkrd1n/observations.json",
+    "/tmp/anv-online-root-timeout-review-qbm290xe/observation.json",
+    "/tmp/anv-online-root-final-controls-6n0finag/observations.json"
+  ],
+  "native_or_provider_execution": false,
+  "remaining_concrete_scoped_blocker": false,
+  "report_sha256": "53279690f3784044b39b64e705ce9ac224deee30560b7e992871fd426baf1d53"
+}

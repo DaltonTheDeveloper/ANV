@@ -8,9 +8,13 @@ import (
 )
 
 func dockerChangesPID(raw []byte, cid, transaction, image, volume, mountpoint string, paused bool) (int, error) {
+	return dockerChangesPIDPolicy(raw, cid, transaction, image, volume, mountpoint, paused, nil)
+}
+
+func dockerChangesPIDPolicy(raw []byte, cid, transaction, image, volume, mountpoint string, paused bool, online *onlineInspectionPolicy) (int, error) {
 	if !regexpContainerID(cid) || !imageID.MatchString(image) || !validWorkVolumeName(volume) || volume != "anv-work-"+transaction ||
 		mountpoint != "/var/lib/docker/volumes/"+volume+"/_data" || len(raw) > 131072 ||
-		validateDockerInspection(raw, nil, volume, mountpoint) != nil {
+		validateDockerInspectionPolicy(raw, nil, volume, mountpoint, online) != nil {
 		return 0, Err
 	}
 	var rows []struct {

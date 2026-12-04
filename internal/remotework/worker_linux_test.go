@@ -23,7 +23,7 @@ func TestRemoteWorkerRootProtocolOrderingAndRefusals(t *testing.T) {
 		t.Run(mode, func(t *testing.T) {
 			base := privateFixture(t)
 			states := privateFixture(t)
-			cfg := WorkerConfig{workerKind, "docker", "sha256:" + strings.Repeat("d", 64), states, ""}
+			cfg := WorkerConfig{workerKind, "docker", "sha256:" + strings.Repeat("d", 64), states, "", ""}
 			raw, _ := json.Marshal(cfg)
 			name := filepath.Join(base, "config.json")
 			fixtureWrite(t, name, raw)
@@ -101,7 +101,7 @@ func TestRemoteWorkerRootDescriptionAndRefusals(t *testing.T) {
 	for _, mode := range []string{"actual-self", "changed-config", "replaced-config", "changed-identity", "public-state", "noncanonical", "cancel"} {
 		t.Run(mode, func(t *testing.T) {
 			base, states := privateFixture(t), privateFixture(t)
-			c := WorkerConfig{workerKind, "docker", "sha256:" + strings.Repeat("d", 64), states, ""}
+			c := WorkerConfig{workerKind, "docker", "sha256:" + strings.Repeat("d", 64), states, "", ""}
 			raw, _ := json.Marshal(c)
 			name := filepath.Join(base, "config.json")
 			fixtureWrite(t, name, raw)

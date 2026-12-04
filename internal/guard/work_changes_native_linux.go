@@ -28,6 +28,7 @@ type changesPin struct {
 // This live object cannot be constructed from journal/JSON metadata. Original
 // descriptors and pidfds remain owned here until they close before cleanup.
 type nativeChangesSession struct {
+	online                                   *onlineInspectionPolicy
 	daemonNamespaces, initNamespaces         map[string]string
 	handles                                  changeHandles
 	client                                   runtimeClient
@@ -485,7 +486,7 @@ func (s *nativeChangesSession) capture(ctx context.Context, cid, volume, mountpo
 		return fmt.Errorf("%w: reviewed workspace initial daemon state", e)
 	}
 	raw, e := s.output(ctx, "inspect", cid)
-	pid, pe := dockerChangesPID(raw, cid, transaction, image, volume, mountpoint, true)
+	pid, pe := dockerChangesPIDPolicy(raw, cid, transaction, image, volume, mountpoint, true, s.online)
 	if e != nil || pe != nil {
 		return workRefused("reviewed workspace initial native container state")
 	}
@@ -625,7 +626,7 @@ func (s *nativeChangesSession) current(ctx context.Context, paused bool) error {
 		return workRefused("reviewed workspace original custody")
 	}
 	raw, e := s.output(ctx, "inspect", s.cid)
-	pid, pe := dockerChangesPID(raw, s.cid, s.transaction, s.image, s.volume, s.mountpoint, paused)
+	pid, pe := dockerChangesPIDPolicy(raw, s.cid, s.transaction, s.image, s.volume, s.mountpoint, paused, s.online)
 	birth, be := kernelBirth(s.init, s.initPID)
 	cg, ce := kernelRead(s.init, "cgroup", 4096)
 	if e != nil || pe != nil || be != nil || ce != nil || pid != s.initPID || birth != s.initBirth || string(cg) != "0::"+s.cgroup+"\n" {

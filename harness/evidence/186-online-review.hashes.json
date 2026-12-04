@@ -1,0 +1,69 @@
+{
+  "baseline_commit": "1491dee873ca35abff1fba48fb64a3d380288b5a",
+  "reviewed_groups": {
+    "guard": {
+      "internal/guard/online.go": "84be1c206930829d9d81e5d4a22caae7a5998273a529e77f413d322ddbf6fc25",
+      "internal/guard/online_firewall.go": "19035f03fed2a83520b596286c40054123e9ead6e32e0e726d7f643b001a2c6b",
+      "internal/guard/online_inspection.go": "49033beb84d36e7cf594c7f40fc92918f71b052fd1713e02d624b6facb69e925",
+      "internal/guard/online_linux.go": "62ac4a3bd4b7830abff580a14d20214cd57715e2eb7eca0f843c837405c9c25c",
+      "internal/guard/online_other.go": "1f4aff5ba2bb49e18e759c61eea4ed89108f3620f9c44be7161c3863dd3974df",
+      "internal/guard/online_session.go": "dcbd619fe794632f79cfc1492c3d73e43464ab558aec8e5b15fd049a9dfe0be5",
+      "internal/guard/online_mount.go": "a47e08d476d870fbc06b8bc900f27ad8e909763f2c11d8d40feeec729f7cf75c",
+      "internal/guard/online_test.go": "65dc4e80ccb8671cec962695714a270961d7134158fdc79f1ec3238a14a5110c",
+      "internal/guard/online_linux_test.go": "39a0f2c50958995c8b4aa82c9dee798f2d2e06bc1fc3ae8a6a3b3da242541be7",
+      "internal/guard/guard.go": "fab05448de99df900efffdd8286ac6b5c0039e9c00a971626224f9c5a05e0f22",
+      "internal/guard/work.go": "0f95d7547ae141fab31679375cec301e83268f40cce28e6e500a3a0dab7c559c",
+      "internal/guard/work_changes_metadata.go": "0333e258267fb864953d22bdfb17f6395553b5e1caa76ed5d92c873e9e6a2739",
+      "internal/guard/work_changes_native_linux.go": "ad1dd376e08ba0d35fad1cde28504073bed77e562543916b00e1ad55f15392a7"
+    },
+    "cli": {
+      "cmd/anv/agent_work.go": "8901b19837d64087bc332c93681670bca56aeddf747e007601e0328037276a10",
+      "cmd/anv/agent_work_test.go": "9df46f9c668b2d852c7d8ddaa21e03d8312ff7c8f219b436d74ea069ba54496a",
+      "cmd/anv/main.go": "5277891b6c11b5704c182e53d48b1222247a97737a08b241a6161f0926438124"
+    },
+    "remote": {
+      "internal/remotework/agent_protocol.go": "dd1c4befbbb0f9c5d2147745a4f3e8ab7b0ce09d3479574c46627fb6a686e1fe",
+      "internal/remotework/agent_client.go": "da4b14b25f5a73c8116fcfd1bad882b3cec28bf537d18f887f6f16ec0bc2cccf",
+      "internal/remotework/agent_worker.go": "aa01a5037767ac35fa4970c5d0ac47d34929281a39449ac0a507e2962d4b9781",
+      "internal/remotework/agent_test.go": "7fd1d77f2ca733cbab99e7e56f0fec5cfe3dfacb4b7a0e3f2355f1691132cb8d",
+      "internal/remotework/agent_linux_test.go": "58372f6e0ebe6588991e4e2e0970a54c31361f03f63de747b7d795394fc4a370",
+      "internal/remotework/worker.go": "4b482d451dddbc70c502dd413e5f0ffa09de9ca96be10ab9e9d66c0ace53702d",
+      "internal/remotework/worker_linux_test.go": "d8c6c45a16b9ec2adfcea8e1ce6aa3d612247e4352a9300117cc15e466772a06"
+    },
+    "native_acceptance_source": {
+      "internal/guard/online_acceptance_linux_test.go": "f34eee46c988a8e87e7fd9017b2f153604936f066706087624a29f4252d7acf0"
+    },
+    "image_and_real_agent_driver": {
+      "examples/online-agent/README.md": "43c8f467ecd9132d08d137119a3c456899178df0e9ef62cf32276ec2d5435ba6",
+      "examples/online-agent/anv-codex-agent": "ac491850540cb37b8bec746b6a6f61c59286ae4533a2e335788764c76071877c",
+      "examples/online-agent/anv-online-verify": "961f01f0e89b26f4d6d2c629efd3e370f56debd7450138e07b11ecb2ba6ee2ea",
+      "examples/online-agent/codex.lock.json": "6c6371985cd6804df6bf44133a03602ff3ccd66ab5e227ba42f2380d1845963e",
+      "examples/online-agent/build_context.py": "80cce6efae51b3c4092caf5bed21444ab496f397cca69aa4cb829783e4a486d5",
+      "examples/online-agent/project/test_calculator.py": "5a0641715d62581f2522edf9fa462980b4071a0bc0fe0a563b67339cd861e14d",
+      "examples/online-agent/project/calculator.py": "8d61a59d53bf80a93f831b358e51dcba9e04fac468d3d59fbb13af1df99af451",
+      "harness/online_agent_acceptance.py": "c2c9ed94c40a36a7dc84919a751a820c91b4589146df9ca2c676f07cfad0a61d",
+      "harness/test_online_agent_acceptance.py": "0f65bf8a90fb7a5bb9cf40e91df5d07ea5f6f480acf06359e68b55b09cd5b4fb"
+    }
+  },
+  "report_sha256": "b00f0aa7b2dc9a3e6363f1f6630753cfcebf5877a660f345c344912b9b4a03c8",
+  "control_hashes": {
+    "repo/internal/remotework/security_online_extra_test.go": "a6ce3bcdc05e8954f85492c503dc6f29e504b797559f100fc3c68398d8b0aff2",
+    "repo/internal/guard/security_online_extra_test.go": "a1282cabbbce45eb531ff93abdbd76c1a1f94dacb24422c997cc8f9702397f35",
+    "nft-before-exclusive-create.go.txt": "698c3cbdee578df39917d1706e6928a68e081fdd3b71b137b6a362e812e7d588"
+  },
+  "log_hashes": {
+    "cli-controls.log": "b4f22f86748478559956c9bbc295b449bc939f2bebff95847b3a65d9c1c47a64",
+    "cli-race-controls.log": "d6aadf4b2adcb1df9914809a57c314d2cee482df18e470fede8fb6ef6ede680a",
+    "remote-controls.log": "47dbb1c55a2d680019846e6ead840d60aca4901a3337fc0cf7ceaf388cfecdf0",
+    "remote-independent-controls.log": "053161e19899e619eeadd915a5f1bd03da821ac6f38561b2dff731b82380fcb4",
+    "guard-controls.log": "c0a01d27450e8ab1c0d9047ba0e801272d5dbd20fdefba3a98733c1169a785d2",
+    "guard-independent-controls.log": "f1320cbb8fbb867b4067deb6856ef51960d287fe948e9ba2c5d739c2063c0d0c",
+    "nft-before-control.log": "34bb4902f19eee1b84842d97c40bc13fe4bf42d61bd1006718f4832ae9e4a5d9",
+    "nft-fixed-control.log": "4423d051f72a88bdf27526ccbc5ead25599614604af51e37134d4c71926f11e4",
+    "native-report-controls.log": "51ad49d2ad4b8c16c3b4d5b1c0c2372066dbe75e128e08003cc0d9f20906a42d",
+    "asset-controls.log": "5728eea4313f76af20d344da5852260d72189751c73d702244cbd2d39ae58d19",
+    "asset-controls-incomplete-copy.log": "f3332d8f2ee116657eec9a3710b15159f3c0065abd150197dbe31deb73368f40"
+  },
+  "snapshot": "/workspace/scratch/anv-security-online-vj6l6zwd",
+  "native_or_provider_qualification": false
+}

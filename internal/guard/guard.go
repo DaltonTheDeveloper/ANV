@@ -230,6 +230,12 @@ func inspectDockerProfile(ctx context.Context, client runtimeClient, id string, 
 }
 
 func validateDockerInspection(b []byte, secrets []string, workspaceVolume, workspacePath string) error {
+	return validateDockerInspectionPolicy(b, secrets, workspaceVolume, workspacePath, nil)
+}
+
+// Offline callers always select nil. An online policy is constructed only by
+// the explicit online transaction and validates a different network/tmpfs shape.
+func validateDockerInspectionPolicy(b []byte, secrets []string, workspaceVolume, workspacePath string, online *onlineInspectionPolicy) error {
 	var v []struct {
 		Config struct {
 			User       string
@@ -277,6 +283,26 @@ func validateDockerInspection(b []byte, secrets []string, workspaceVolume, works
 	}
 	c := v[0]
 	h := c.HostConfig
+	expectedNetwork := "none"
+	if online != nil {
+		if online.validate(b) != nil || workspaceVolume == "" {
+			return Err
+		}
+		expectedNetwork = online.network
+		if len(h.Tmpfs) != 1 || h.Tmpfs[onlineAuthMount] != onlineAuthOptions {
+			return Err
+		}
+		// Engine versions may expose tmpfs only in HostConfig.Tmpfs or also
+		// as a Mounts row. In either schema only this exact extra mount exists.
+		if len(c.Mounts) == 2 {
+			for i, m := range c.Mounts {
+				if m.Type == "tmpfs" && m.Destination == onlineAuthMount && m.Name == "" && m.Source == "" && m.Driver == "" && m.RW {
+					c.Mounts = append(c.Mounts[:i:i], c.Mounts[i+1:]...)
+					break
+				}
+			}
+		}
+	}
 	if h.Privileged == nil || *h.Privileged || h.PublishAllPorts == nil || *h.PublishAllPorts || h.PidMode == nil || *h.PidMode != "" || h.UTSMode == nil || *h.UTSMode != "" || h.Memory == nil || *h.Memory != 268435456 || h.NanoCpus == nil || *h.NanoCpus != 1000000000 || h.PidsLimit == nil || *h.PidsLimit != 64 {
 		return Err
 	}
@@ -285,7 +311,7 @@ func validateDockerInspection(b []byte, secrets []string, workspaceVolume, works
 	if workspaceVolume != "" {
 		expected = append(expected, workHome, workTemp)
 		workdir = "/work"
-		if len(h.Tmpfs) != 0 || len(h.Mounts) != 1 || len(c.Mounts) != 1 {
+		if online == nil && len(h.Tmpfs) != 0 || len(h.Mounts) != 1 || len(c.Mounts) != 1 {
 			return Err
 		}
 		request := h.Mounts[0]
@@ -300,7 +326,7 @@ func validateDockerInspection(b []byte, secrets []string, workspaceVolume, works
 	sort.Strings(c.Config.Env)
 	actualJSON, _ := json.Marshal(c.Config.Env)
 	expectedJSON, _ := json.Marshal(expected)
-	if c.Config.User != "65534:65534" || c.Config.WorkingDir != workdir || !bytes.Equal(actualJSON, expectedJSON) || !h.ReadonlyRootfs || h.NetworkMode != "none" || h.IpcMode != "none" || h.CgroupnsMode != "private" || len(h.CapAdd) != 0 || len(h.CapDrop) != 1 || h.CapDrop[0] != "ALL" || len(h.Binds) != 0 || len(h.Devices) != 0 || len(h.DeviceRequests) != 0 {
+	if c.Config.User != "65534:65534" || c.Config.WorkingDir != workdir || !bytes.Equal(actualJSON, expectedJSON) || !h.ReadonlyRootfs || h.NetworkMode != expectedNetwork || h.IpcMode != "none" || h.CgroupnsMode != "private" || len(h.CapAdd) != 0 || len(h.CapDrop) != 1 || h.CapDrop[0] != "ALL" || len(h.Binds) != 0 || len(h.Devices) != 0 || len(h.DeviceRequests) != 0 {
 		return Err
 	}
 	found := false

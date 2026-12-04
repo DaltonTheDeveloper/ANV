@@ -86,11 +86,14 @@ func podmanTTYWireOwnerControl(t *testing.T, terminal *podmanTerminal) {
 			}
 			// Raw bytes arrive with the upgrade and must not be discarded or
 			// interpreted as the non-TTY eight-byte multiplex frame header.
+			// The complete HTTP request body has already been consumed. Latch
+			// before exposing 101 so the client's first raw write cannot race
+			// into net.Pipe.Write while this peer waits for failedInput.
+			upgraded.Store(true)
 			if _, e := io.WriteString(server, "HTTP/1.1 101 UPGRADED\r\nContent-Type: tcp\r\nUpgrade: application/vnd.docker.raw-stream\r\nConnection: Upgrade\r\n\r\nguest output\n"); e != nil {
 				fail()
 				return
 			}
-			upgraded.Store(true)
 			if detached {
 				received, e := io.ReadAll(io.LimitReader(reader, 17))
 				if e != nil || len(received) != 0 {
