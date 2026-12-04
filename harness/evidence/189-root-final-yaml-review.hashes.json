@@ -1,0 +1,14 @@
+{
+  "scope": "final two-workflow-only input/status deltas",
+  "prior_report_sha256": "17eabdf99dd414789f4826b2a523ced0f7ad54bd568e62dfe7b0c1596fc1f450",
+  "source_sha256": {
+    ".github/workflows/reviewed-workspace.yml": "e9c68e85dfed2d1eba72004c4b97de4129f39ff69827d0d77a0b1e8cf32e995c",
+    ".github/workflows/native.yml": "66961bbf93b7527ea30e2723ba97f25481e9f167d8fcb6b019f40231b0afe763"
+  },
+  "snapshot": "/tmp/anv-root189-integration-review-tscy55an/final-yaml",
+  "report_sha256": "7a2873444d328fb9e5c71dfa993f1a26fdad2088e461231db1682d0d8f27b79b",
+  "other_five_paths_unchanged": true,
+  "local_logic_cases": 96,
+  "native_or_provider_execution": false,
+  "remaining_concrete_scoped_blocker": false
+}

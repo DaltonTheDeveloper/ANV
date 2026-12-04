@@ -13,7 +13,7 @@ Full MIT cross-platform v0.1 release BLOCKED; goal active. The full80-gate
 | Stage signed public files outside private stores | Actual local preparation passes |
 | Launch real Codex through admitted shared isolation | Implemented; gated native/provider run pending |
 | Edit and test the app, then verify returned changes | Driver implemented; fresh offline guarded retest required |
-| Project credentials inaccessible to agent/processes | Boundary implemented; actual native negative/positive controls pending |
+| Project credentials inaccessible to agent/processes | Actual Linux native positive/negative controls pass; full matrix pending |
 | macOS/Windows same owner workflow | Shared pinned-SSH client implemented; actual platform acceptance pending |
 | Complete interactive terminals, installation/recovery, remaining profiles | Required unfinished product work |
 
@@ -25,13 +25,15 @@ acceptance. Model code/tests never execute on the host.
 
 ## Current acceptance blocker
 
-The root online protocol passes all 13 cases and legacy compatibility. The next
-isolated kernel test identified nftables eliding a redundant TCP expression;
-ANV's strict rule comparison refuses that different representation. The compiler
-correction preserves typed IPv4/TCP tuples and unknown-schema denial. Full native
-network controls and the real Codex run remain pending. No provider credential
-step or model call ran in either failed attempt.
-[Original current result and correction](../../harness/evidence/188-online-firewall-correction.md).
+Source d6fa74c passes the actual Linux native online isolation job: root protocol,
+three kernel rule shapes, outside positives, twelve guest network/credential
+facts, retained original and exact cleanup. The actual Codex image builds.
+The designated secret resolves empty in GitHub Actions, so credential staging
+reports BLOCKED_LIMITED_TEST_ACCOUNT_MISSING before any provider call. Account
+availability is an external prerequisite. Portable driver implementation and a
+source-free actual-image preflight continue while provisioning is resolved.
+[Current source/run/artifact pins](../../harness/evidence/189-linux-online-current-result.json).
+
 
 ## Latest implementation and review
 

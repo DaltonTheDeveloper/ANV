@@ -52,10 +52,27 @@ jobs:
         with:
           python-version: '3.12'
       - name: Run on native OS and architecture
+        id: native_core
         shell: bash
         run: python harness/native_core.py '${{ matrix.target }}' native-out
+      - name: Native owner installation and environment import preparation
+        shell: bash
+        env:
+          ANV_OWNER_BINARY: ${{ startsWith(matrix.target, 'windows/') && 'native-out/anv.exe' || 'native-out/anv' }}
+        run: |
+          python harness/online_agent_acceptance.py --binary "$ANV_OWNER_BINARY" \
+            --output "$RUNNER_TEMP/anv-online-owner-prepared" --prepare-only \
+            --expected-owner '${{ matrix.target }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: online-owner-preparation-${{ matrix.artifact }}
+          path: |
+            ${{ runner.temp }}/anv-online-owner-prepared/online-agent.json
+            ${{ runner.temp }}/anv-online-owner-prepared/checkpoint.json
+          if-no-files-found: warn
       - name: Offline local Homebrew native install test and removal
-        if: startsWith(matrix.target, 'darwin/')
+        if: always() && !cancelled() && steps.native_core.outcome == 'success' && startsWith(matrix.target, 'darwin/')
         shell: bash
         run: |
           sudo -n /usr/bin/env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin \

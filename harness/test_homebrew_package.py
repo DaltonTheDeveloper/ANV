@@ -240,16 +240,23 @@ class HomebrewFixtureGroupTests(unittest.TestCase):
         with self.assertRaises((AssertionError,KeyError)):
             homebrew_fixture.checked_directory_groups([20,12],20)
 
-    def test_directory_diagnostics_record_names_without_qualifying_extra_memberships(self):
+    def test_directory_diagnostics_and_exact_optional_role_qualification(self):
         self.roles.update({'_lpoperator':100,'com.apple.sharepoint.group.1':701})
         groups=[20,12,61,100,701]
         rows=homebrew_fixture.directory_group_records(groups)
         self.assertEqual([row['gid'] for row in rows],groups)
         self.assertEqual([row['status'] for row in rows],['matched']*5)
         self.assertEqual(rows[-2]['name'],'_lpoperator')
-        self.assertFalse(rows[-2]['in_existing_directory_policy'])
-        self.assertFalse(rows[-1]['in_existing_directory_policy'])
-        with self.assertRaises(AssertionError):
+        self.assertTrue(rows[-2]['in_existing_directory_policy'])
+        self.assertTrue(rows[-1]['in_existing_directory_policy'])
+        checked=homebrew_fixture.checked_directory_groups(groups,20)
+        self.assertEqual(checked['directory_group_roles'],homebrew_fixture.DARWIN_DIRECTORY_GROUPS | homebrew_fixture.DARWIN_OPTIONAL_DIRECTORY_GROUPS)
+        for extra in [702,700,101,80,0]:
+            with self.subTest(extra=extra),self.assertRaises(AssertionError):
+                homebrew_fixture.checked_directory_groups([20,12,61,100,701,extra],20)
+        self.roles['com.apple.sharepoint.group.2']=self.roles.pop('com.apple.sharepoint.group.1')
+        self.assertEqual(homebrew_fixture.checked_directory_groups(groups[:-1],20)['directory_group_roles'],homebrew_fixture.DARWIN_DIRECTORY_GROUPS | {'_lpoperator':100})
+        with self.assertRaises((AssertionError,KeyError)):
             homebrew_fixture.checked_directory_groups(groups,20)
         self.assertEqual(homebrew_fixture.directory_group_records([999]),[{'gid':999,'status':'unresolved'}])
         with mock.patch.object(homebrew_fixture.grp,'getgrgid',return_value=SimpleNamespace(gr_gid=20,gr_name='admin')):

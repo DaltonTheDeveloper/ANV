@@ -6,7 +6,9 @@ to an explicitly administered Linux Docker worker. Local direct execution also
 exists for an explicit root operator with root-owned private inputs; silently
 sudoing a normal user's profile is refused.
 
-Actual authenticated acceptance is pending. The full release remains BLOCKED;
+Actual Linux native direct-network isolation passes at source `d6fa74c`.
+Authenticated acceptance is pending: the designated Actions secret resolves
+empty in run `47275373320`, before any provider call. The full release remains BLOCKED;
 interactive online PTY, online recovery, Claude/generic online agents and the full
 native/VM/WSL2 matrix remain required work. A successful single workflow will not
 complete the cross-platform contract.
@@ -116,12 +118,29 @@ the host. Public receipts report developer outcomes; raw streams stay private.
 
 The existing `reviewed-workspace` workflow has automatic native network/security
 controls and an opt-in real-Codex job. Real execution is conditional on successful
-isolation checks and explicit limited-account inputs. The designated test secret
+isolation checks, a source-free capability run in the actual Codex image, and
+explicit limited-account inputs. The capability uses fixed public data and its
+public synthetic bootstrap token; it makes no provider/model request. The designated test secret
 is `ANV_TEST_OPENAI_API_KEY`; an empty/missing secret reports BLOCKED without a
 provider call. The CI SSH peer is the existing fixed-command synthetic peer, so
 that run does not certify OpenSSH deployment or VM no-share settings.
 
-Implementation still required: interactive online PTY/cancellation/recovery,
+The acceptance driver uses the same owner CLI and pinned Linux worker on Linux,
+macOS and Windows. Native preparation is registered for all six existing native
+jobs: install, native binary identity, synthetic environment import/retention,
+and signed public staging. A preparation pass does not qualify a remote agent.
+Use `--expected-owner OS/ARCH` with `--prepare-only` or the explicit remote real
+mode to require the actual native target. Windows uses native private DACLs and
+local drive paths; it has no implicit WSL or local backend fallback.
+
+The Linux guest can test denial of POSIX paths in its own namespace. Windows
+owner paths are canonical data, with an explicit `win32_open_performed=false`;
+they are never translated into host shares. Common share-path absence is only a
+supplementary observation. Signed public selection, absent project canaries and
+the actual backend mount/PID controls establish the boundary.
+
+Implementation still required: local VM provisioning/image bootstrap/no-share
+validation and recovery, interactive online PTY/cancellation/recovery,
 dependency-install workflows, other online agents/backends and full native gates.
 External prerequisites are separate: the limited funded provider test account;
 native macOS/Windows/ARM64/WSL2 runners connected to a pinned qualified worker;

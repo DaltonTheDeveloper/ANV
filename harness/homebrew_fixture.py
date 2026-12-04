@@ -27,6 +27,10 @@ FILE_LIMIT = 64 << 20
 ENTRY_LIMIT = 100000
 PRIVILEGED = {'admin', 'wheel', 'sudo'}
 DARWIN_DIRECTORY_GROUPS = {'staff': 20, 'everyone': 12, 'localaccounts': 61}
+# Explicit ordinary native roles observed on the disposable acceptance runners.
+# Print-operator and this exact file-sharing role confer ordinary authority; they
+# are not blanket non-admin/unknown-group exemptions or agent-isolation proof.
+DARWIN_OPTIONAL_DIRECTORY_GROUPS = {'_lpoperator': 100, 'com.apple.sharepoint.group.1': 701}
 SOURCE_FILES = ('harness/homebrew_fixture.py', 'harness/homebrew_package.py',
                 'packaging/build_homebrew.py', 'LICENSE', 'THIRD_PARTY_NOTICES.md')
 
@@ -136,7 +140,7 @@ def directory_group_records(groups):
                 reverse=grp.getgrnam(name)
                 row['roundtrip_gid']=reverse.gr_gid
                 row['status']='matched' if value.gr_gid==gid==reverse.gr_gid and reverse.gr_name==name else 'mismatched'
-                row['in_existing_directory_policy']=DARWIN_DIRECTORY_GROUPS.get(name)==gid
+                row['in_existing_directory_policy']=(DARWIN_DIRECTORY_GROUPS | DARWIN_OPTIONAL_DIRECTORY_GROUPS).get(name)==gid
         except (KeyError,OSError):
             pass
         records.append(row)
@@ -155,6 +159,13 @@ def checked_directory_groups(groups, primary):
     assert len(groups) == len(set(groups)) and primary in groups
     roles = {}
     for name, expected in DARWIN_DIRECTORY_GROUPS.items():
+        by_name = grp.getgrnam(name)
+        by_id = grp.getgrgid(expected)
+        assert by_name.gr_gid == expected and by_id.gr_name == name
+        roles[name] = expected
+    for name, expected in DARWIN_OPTIONAL_DIRECTORY_GROUPS.items():
+        if expected not in groups:
+            continue
         by_name = grp.getgrnam(name)
         by_id = grp.getgrgid(expected)
         assert by_name.gr_gid == expected and by_id.gr_name == name

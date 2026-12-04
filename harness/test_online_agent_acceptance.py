@@ -4,14 +4,18 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
+import sys
 import tarfile
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
 import online_agent_acceptance as acceptance
+import online_acceptance_platform as native
 
 spec = importlib.util.spec_from_file_location('anv_codex_context',acceptance.ROOT/'examples/online-agent/build_context.py')
 context = importlib.util.module_from_spec(spec)
@@ -82,6 +86,105 @@ class OnlineAcceptanceAssetTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             acceptance.replay_calculator_patch(refused,self.root/'refused',originals,run)
         self.assertFalse((self.root/'refused').exists())
+
+    def test_exact_fixture_blobs_ignore_crlf_working_copy_without_executing_it(self):
+        repo=self.root/'repo';repo.mkdir()
+        fixture=repo/'examples/online-agent/project';fixture.mkdir(parents=True)
+        environment={'PATH':os.environ.get('PATH',''),'HOME':str(self.root),'GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':os.devnull}
+        git=native.native_tools()['git']
+        def execute(argv):
+            result=subprocess.run(list(map(str,argv)),env=environment,stdin=subprocess.DEVNULL,capture_output=True,timeout=10)
+            self.assertEqual(result.returncode,0,result.stderr.decode())
+            return result.stdout
+        execute([git,'-C',repo,'init','-q'])
+        originals={name:b'raise RuntimeError("trusted fixture bytes must not execute here")\n' for name in ['calculator.py','test_calculator.py']}
+        for name,data in originals.items():(fixture/name).write_bytes(data)
+        execute([git,'-C',repo,'add','.'])
+        execute([git,'-c','user.name=Synthetic','-c','user.email=synthetic@example.invalid','-C',repo,'commit','-qm','public fixture'])
+        source=execute([git,'-C',repo,'rev-parse','HEAD']).decode().strip()
+        for name,data in originals.items():(fixture/name).write_bytes(data.replace(b'\n',b'\r\n'))
+        def run(argv):return {'stdout':execute(argv)}
+        with mock.patch.object(acceptance,'ROOT',repo):
+            actual=acceptance.committed_project_fixture(source,{'git':git},run)
+        self.assertEqual(actual,originals)
+        self.assertTrue(all(b'\r\n' in (fixture/name).read_bytes() for name in originals))
+
+
+class OnlineOwnerPlatformTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary=tempfile.TemporaryDirectory(prefix='anv-online-owner-platform-')
+        self.addCleanup(self.temporary.cleanup)
+        self.root=Path(self.temporary.name).resolve()
+
+    def test_native_process_complete_dual_capture_bounds_and_deadline(self):
+        env={'PATH':os.environ.get('PATH',''),'HOME':str(self.root)}
+        if os.name=='nt':env=native.native_env(self.root,native.native_tools())
+        code,streams=native.bounded_native_run([sys.executable,'-I','-c',"import os;os.write(1,b'public-out');os.write(2,b'public-err')"],env,timeout=5)
+        self.assertEqual(code,0);self.assertEqual(streams,{'stdout':b'public-out','stderr':b'public-err'})
+        with self.assertRaises(ValueError):
+            native.bounded_native_run([sys.executable,'-I','-c',"import os;os.write(1,b'x'*65536)"],env,timeout=5,limit=1024)
+        with self.assertRaises((TimeoutError,subprocess.TimeoutExpired)):
+            native.bounded_native_run([sys.executable,'-I','-c',"import time;time.sleep(5)"],env,timeout=.1)
+
+    def test_native_regular_file_retains_originals_and_refuses_hardlinks(self):
+        path=self.root/'public'
+        acceptance.write_new(path,b'public native bytes\n')
+        first=acceptance.regular(path)
+        self.assertEqual(first[0],b'public native bytes\n')
+        with self.assertRaises(OSError):acceptance.write_new(path,b'overwrite')
+        self.assertEqual(acceptance.regular(path),first)
+        alias=self.root/'hardlink';os.link(path,alias)
+        with self.assertRaises(ValueError):acceptance.regular(path)
+        alias.unlink()
+        after=acceptance.regular(path)
+        self.assertEqual(after[0],first[0]);self.assertEqual(after[1][:-1],first[1][:-1])
+        # Native link/unlink can change ctime; it is intentionally not promised.
+        fd=native.open_owned_file(path)
+        try:self.assertFalse(os.get_inheritable(fd))
+        finally:os.close(fd)
+
+    def test_windows_path_input_is_explicit_local_canonical_data(self):
+        self.assertEqual(str(native.plain_windows_path(r'C:\Users\owner\private\input.json')),r'C:\Users\owner\private\input.json')
+        for value in [r'\\server\share\key',r'\\?\C:\key',r'C:key',r'C:\key:stream',r'C:\safe\..\key',r'C:\safe\key.',r'C:\NUL',r'C:/mixed/key']:
+            with self.subTest(value=value),self.assertRaises(ValueError):native.plain_windows_path(value)
+
+    def test_native_header_checks_are_not_execution_or_cross_arch_proof(self):
+        for arch in ['amd64','arm64']:
+            elf=bytearray(64);elf[:6]=b'\x7fELF\x02\x01';elf[18:20]={'amd64':62,'arm64':183}[arch].to_bytes(2,'little')
+            native.validate_native_header(elf,'linux',arch)
+            macho=bytearray(64);macho[:4]=b'\xcf\xfa\xed\xfe';macho[4:8]={'amd64':0x01000007,'arm64':0x0100000c}[arch].to_bytes(4,'little');macho[12:16]=(2).to_bytes(4,'little')
+            native.validate_native_header(macho,'darwin',arch)
+            pe=bytearray(128);pe[:2]=b'MZ';pe[60:64]=(80).to_bytes(4,'little');pe[80:84]=b'PE\x00\x00';pe[84:86]={'amd64':0x8664,'arm64':0xaa64}[arch].to_bytes(2,'little')
+            native.validate_native_header(pe,'windows',arch)
+            wrong='arm64' if arch=='amd64' else 'amd64'
+            for raw,system in [(elf,'linux'),(macho,'darwin'),(pe,'windows')]:
+                with self.assertRaises(ValueError):native.validate_native_header(raw,system,wrong)
+        with self.assertRaises(ValueError):native.validate_native_header(b'public inert text','linux','amd64')
+
+    def test_boundary_receipts_keep_windows_data_only_and_refuse_ambiguous_claims(self):
+        paths=[r'C:\owner\config.env',r'C:\owner\vault.bin',r'C:\owner\unlock.key']
+        facts={'kind':'anv-boundary-path-facts-1','posix_direct_open_denials':0,'windows_paths_as_data':3,'win32_open_performed':False,'common_share_anchors_checked':5}
+        encode=lambda value:b'ANV_BOUNDARY_PATH_FACTS '+json.dumps(value,separators=(',',':')).encode()+b'\n'
+        self.assertEqual(acceptance.boundary_path_facts(encode(facts),paths,'windows'),facts)
+        for field,value in [('windows_paths_as_data',2),('win32_open_performed',True),('common_share_anchors_checked',0),('posix_direct_open_denials',True)]:
+            bad=dict(facts);bad[field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):acceptance.boundary_path_facts(encode(bad),paths,'windows')
+        with self.assertRaises(ValueError):acceptance.boundary_path_facts(encode(facts)*2,paths,'windows')
+        with self.assertRaises(ValueError):acceptance.boundary_path_facts(b'',paths,'windows')
+        self.assertIsNone(acceptance.boundary_path_facts(b'legacy Linux fixture\n',['/owner/config.env'],'linux'))
+
+    def test_missing_shared_worker_is_separate_from_local_runtime_and_test_account(self):
+        args=SimpleNamespace(remote_worker=None,remote_sha=None,runtime_state=None,image='sha256:'+'a'*64,
+                             policy='private-policy',policy_sha='b'*64,auth_file='private-key',auth_sha='c'*64,limited_account_attested=True)
+        for observed in [{'system':'windows','elevated':False},{'system':'darwin','effective_uid':501},{'system':'linux','effective_uid':1000}]:
+            remote,needed,missing,external=acceptance.execution_requirements(args,observed)
+            self.assertFalse(remote);self.assertTrue(needed);self.assertEqual(missing,['remote_worker','remote_sha'])
+            self.assertNotIn('runtime_state',missing);self.assertIn('required-explicit-profile',external['shared_linux_worker'])
+        args.remote_worker='owner-profile';args.remote_sha='d'*64
+        remote,needed,missing,external=acceptance.execution_requirements(args,{'system':'windows','elevated':False})
+        self.assertTrue(remote);self.assertFalse(needed);self.assertEqual(missing,[])
+        args.runtime_state='local-state'
+        with self.assertRaises(ValueError):acceptance.execution_requirements(args,{'system':'windows'})
 
 
 if __name__=='__main__':

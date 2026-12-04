@@ -5,6 +5,11 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      run_codex_preflight_only:
+        description: Test the actual Codex image bootstrap without provider credentials or model work
+        type: boolean
+        required: false
+        default: false
       run_real_codex:
         description: Run the real model/edit/test acceptance with a dedicated limited test account
         type: boolean
@@ -55,7 +60,7 @@ jobs:
   real-codex:
     name: real-codex-owner-workflow-linux-amd64
     needs: online-policy
-    if: github.event_name == 'workflow_dispatch' && inputs.run_real_codex && inputs.limited_account_attested
+    if: github.event_name == 'workflow_dispatch' && (inputs.run_codex_preflight_only || (inputs.run_real_codex && inputs.limited_account_attested))
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -75,11 +80,40 @@ jobs:
           go build -o "$RUNNER_TEMP/anv-real-codex-build/ssh-peer" ./harness/remotefixture
           python3 examples/online-agent/build_context.py amd64 "$RUNNER_TEMP/anv-real-codex-build/context" --fetch
           docker build --network=none --iidfile "$RUNNER_TEMP/anv-real-codex-build/image.id" "$RUNNER_TEMP/anv-real-codex-build/context"
+      - name: Source-free actual Codex image capability before provider authentication
+        run: |
+          python3 harness/prepare_online_test_inputs.py "$RUNNER_TEMP/anv-real-codex-build" --public-preflight
+          go test -c -o "$RUNNER_TEMP/anv-real-codex-build/guard.test" ./internal/guard
+          mkdir -m 700 "$RUNNER_TEMP/anv-real-codex-preflight-public"
+          sudo -n /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin \
+            ANV_REQUIRE_ONLINE_NATIVE=1 \
+            ANV_TEST_ONLINE_IMAGE="$(cat "$RUNNER_TEMP/anv-real-codex-build/image.id")" \
+            ANV_TEST_ONLINE_POLICY="$RUNNER_TEMP/anv-real-codex-build/preflight-policy.json" \
+            ANV_TEST_ONLINE_EVIDENCE_DIR="$RUNNER_TEMP/anv-real-codex-preflight-public" \
+            "$RUNNER_TEMP/anv-real-codex-build/guard.test" -test.v \
+            -test.run '^TestOnlineCodexImageNative$' \
+            > "$RUNNER_TEMP/anv-real-codex-preflight-public/codex-image-preflight.log" 2>&1
+          python3 - "$RUNNER_TEMP/anv-real-codex-preflight-public/codex-image-preflight.log" <<'PY'
+          from pathlib import Path
+          import sys
+          log=Path(sys.argv[1]).read_text()
+          assert '--- PASS: TestOnlineCodexImageNative (' in log
+          assert 'ANV_ONLINE_CODEX_IMAGE_PREFLIGHT_PASS' in log
+          assert '--- SKIP:' not in log and '--- FAIL:' not in log
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-codex-image-preflight-linux-amd64
+          path: ${{ runner.temp }}/anv-real-codex-preflight-public/codex-image-preflight.log
+          if-no-files-found: warn
       - name: Stage dedicated test authentication outside the checkout
+        if: '!inputs.run_codex_preflight_only && inputs.run_real_codex && inputs.limited_account_attested'
         env:
           ANV_TEST_OPENAI_API_KEY: ${{ secrets.ANV_TEST_OPENAI_API_KEY }}
         run: python3 harness/prepare_online_test_inputs.py "$RUNNER_TEMP/anv-real-codex-build"
       - name: Ordinary owner install import real agent edit and isolated retest
+        if: '!inputs.run_codex_preflight_only && inputs.run_real_codex && inputs.limited_account_attested'
         run: |
           python3 harness/run_online_owner_acceptance.py "$RUNNER_TEMP/anv-real-codex-build" "$RUNNER_TEMP/anv-real-codex-public"
       - uses: actions/upload-artifact@v4
@@ -91,7 +125,7 @@ jobs:
             ${{ runner.temp }}/anv-real-codex-public/*.txt
           if-no-files-found: warn
   reviewed:
-    if: github.event_name != 'workflow_dispatch' || !inputs.run_real_codex
+    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only)
     name: reviewed-workspace-${{ matrix.arch }}
     timeout-minutes: 30
     strategy:
@@ -120,7 +154,7 @@ jobs:
           path: ${{ runner.temp }}/anv-reviewed-evidence/
           if-no-files-found: error
   remote-docker:
-    if: github.event_name != 'workflow_dispatch' || !inputs.run_real_codex
+    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only)
     name: remote-docker-${{ matrix.arch }}
     timeout-minutes: 30
     strategy:

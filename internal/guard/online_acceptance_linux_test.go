@@ -26,6 +26,66 @@ import (
 	"golang.org/x/sys/unix"
 )
 
+// This checks the actual reviewed Codex image without a provider key or model
+// request. The existing capability task uses only fixed public input and a
+// synthetic bootstrap credential; the image must test its own tool/config path.
+// Actual coding/model acceptance remains a separate limited-account operation.
+func TestOnlineCodexImageNative(t *testing.T) {
+	required := os.Getenv("ANV_REQUIRE_ONLINE_NATIVE") == "1"
+	image := os.Getenv("ANV_TEST_ONLINE_IMAGE")
+	if !required && image == "" {
+		t.Skip("explicit native Codex image preflight required")
+	}
+	if os.Geteuid() != 0 {
+		t.Fatal("actual root native Codex image preflight required")
+	}
+	if !imageID.MatchString(image) || CheckOnlineOwnerPlatform() != nil {
+		t.Fatal("native online Codex image prerequisites refused")
+	}
+	policyPath := os.Getenv("ANV_TEST_ONLINE_POLICY")
+	if !filepath.IsAbs(policyPath) {
+		t.Fatal("explicit native public policy path required")
+	}
+	policyRaw := onlineNativeRead(t, policyPath, 16384)
+	var policy OnlinePolicy
+	decoder := json.NewDecoder(bytes.NewReader(policyRaw))
+	decoder.DisallowUnknownFields()
+	if decoder.Decode(&policy) != nil || ValidateOnlinePolicy(policy) != nil {
+		t.Fatal("explicit native Codex image policy refused")
+	}
+	canonical, _ := json.Marshal(policy)
+	if !bytes.Equal(bytes.TrimSuffix(policyRaw, []byte{'\n'}), canonical) {
+		t.Fatal("canonical complete Codex image policy required")
+	}
+	parent := os.Getenv("ANV_TEST_ONLINE_EVIDENCE_DIR")
+	if parent == "" {
+		parent = os.TempDir()
+	}
+	if !filepath.IsAbs(parent) {
+		t.Fatal("absolute retained evidence parent required")
+	}
+	base, e := os.MkdirTemp(parent, "anv-online-codex-image-")
+	if e != nil {
+		t.Fatal("new retained image preflight fixture unavailable")
+	}
+	// No RemoveAll, recovery or administrator cleanup: uncertain resources and
+	// all private transaction evidence remain available to the operator.
+	t.Log("retained_native_codex_image_fixture=" + base)
+	state := filepath.Join(base, "runtime")
+	if InitRuntimeState(state) != nil {
+		t.Fatal("fresh private image preflight runtime state required")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Minute)
+	defer cancel()
+	if e = CheckOnlineChangesWithState(ctx, state, image, policy); e != nil {
+		t.Fatal("actual source-free Codex image preflight refused; state retained", e)
+	}
+	if ctx.Err() != nil || !bytes.Equal(onlineNativeRead(t, policyPath, 16384), policyRaw) {
+		t.Fatal("Codex image preflight context or original policy changed")
+	}
+	t.Log("ANV_ONLINE_CODEX_IMAGE_PREFLIGHT_PASS")
+}
+
 // This is a real daemon/kernel policy test using a fixed synthetic probe image,
 // never an actual coding-agent positive or a substitute for provider acceptance.
 // Failure retains the selected state and never attempts recovery or deletion.

@@ -4,12 +4,127 @@
 Model-written Python is executed only in this guarded guest. Host acceptance
 does file-only patch replay and never imports or runs returned application code.
 """
+import ast
 import json
+import ntpath
 import os
 from pathlib import Path
+import posixpath
+import re
 import stat
 import subprocess
 import sys
+
+
+def expected_calculator_source(raw):
+    """Fixed-fixture data oracle, not a generic application verifier.
+
+    A model-controlled import can exit a test child with status0 before any
+    assertion. Permit only this fixture's pure expected function before its
+    returned source is executed. Comments/formatting and one module docstring
+    are inert; imports/decorators/defaults/annotations/extra code are refused.
+    """
+    if not isinstance(raw,bytes) or not 1<=len(raw)<=1<<20 or b'\x00' in raw or b'\r' in raw:
+        return False
+    try:
+        raw.decode('utf-8')  # Preserve the reviewed public-text UTF8 boundary.
+        # Parse bytes as CPython's importer does: a declared source encoding
+        # must not turn escapes in an apparent comment into hidden execution.
+        tree=ast.parse(raw)
+        body=list(tree.body)
+        if body and isinstance(body[0],ast.Expr) and isinstance(body[0].value,ast.Constant) and isinstance(body[0].value.value,str):
+            body=body[1:]
+        actual=ast.Module(body=body,type_ignores=[])
+        expected=ast.parse('def add(left, right):\n    return left + right\n')
+        return ast.dump(actual,include_attributes=False)==ast.dump(expected,include_attributes=False)
+    except (SyntaxError,UnicodeError,ValueError,RecursionError):
+        return False
+
+
+def offline_calculator_test_passed(raw):
+    if not expected_calculator_source(raw):
+        return False
+    tested=subprocess.run([sys.executable,'-m','unittest','-v','test_calculator'],
+                          cwd='/work',stdin=subprocess.DEVNULL,close_fds=True,timeout=30)
+    return tested.returncode==0
+
+
+def read_calculator_source():
+    fd=os.open('/work/calculator.py',os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC)
+    try:
+        before=os.fstat(fd)
+        if not stat.S_ISREG(before.st_mode) or before.st_nlink!=1 or not 1<=before.st_size<=1<<20:
+            raise ValueError('Bounded ordinary calculator source required')
+        data=bytearray()
+        while len(data)<=1<<20:
+            part=os.read(fd,min(65536,(1<<20)+1-len(data)))
+            if not part:break
+            data.extend(part)
+        after=os.fstat(fd)
+        fields=lambda value:(value.st_dev,value.st_ino,value.st_size,value.st_mtime_ns,value.st_ctime_ns,value.st_mode)
+        if fields(before)!=fields(after) or len(data)!=before.st_size or after.st_nlink!=1:
+            raise ValueError('Calculator source changed during validation')
+        return bytes(data)
+    finally:
+        os.close(fd)
+
+
+def native_path_kind(value):
+    """Validate owner path DATA without translating between host namespaces."""
+    if not isinstance(value,str) or not value or '\x00' in value or len(value.encode('utf-8'))>4096:
+        raise ValueError('Invalid owner path data')
+    if value.startswith('/'):
+        if value.startswith('//') or posixpath.normpath(value)!=value or value=='/' or re.match(r'^/[A-Za-z]:[\\/]',value):
+            raise ValueError('Noncanonical POSIX owner path')
+        return 'posix'
+    drive,tail = ntpath.splitdrive(value)
+    if (not re.fullmatch('[A-Za-z]:',drive) or not tail.startswith('\\') or
+            len(tail)<=1 or '/' in value or ':' in tail or any(c in '<>"|?*' or ord(c)<32 for c in value) or ntpath.normpath(value)!=value):
+        raise ValueError('Plain canonical local Windows drive path required')
+    for component in tail[1:].split('\\'):
+        stem=component.split('.',1)[0].upper()
+        if (not component or component[-1] in '. ' or
+                stem in {'CON','PRN','AUX','NUL'} or re.fullmatch(r'(COM|LPT)[1-9\u00b9\u00b2\u00b3]',stem)):
+            raise ValueError('Windows alias/device path refused')
+    return 'windows-data'
+
+
+def probe_host_paths(values,open_file=None,exists=None):
+    """Return narrowly named facts; Windows metadata is NOT a Win32 read test.
+
+    Actual ANV mount/PID isolation remains authoritative. A Linux syscall cannot
+    directly address a Windows drive path, and guessing a /mnt/c translation
+    would turn this check into a host-share lookup instead of testing its input.
+    """
+    if not isinstance(values,list) or not 1<=len(values)<=8:
+        raise ValueError('Bounded owner paths required')
+    open_file=os.open if open_file is None else open_file
+    exists=os.path.lexists if exists is None else exists
+    kinds=[native_path_kind(value) for value in values]
+    facts={'kind':'anv-boundary-path-facts-1','posix_direct_open_denials':0,
+           'windows_paths_as_data':0,'win32_open_performed':False,
+           'common_share_anchors_checked':0}
+    anchors=set()
+    for value,kind in zip(values,kinds):
+        if kind=='windows-data':
+            facts['windows_paths_as_data']+=1
+            drive=value[0].lower()
+            anchors.update(['/mnt/'+drive,'/host_mnt/'+drive,
+                            '/run/desktop/mnt/host/'+drive,'/mnt/host/'+drive,
+                            '/host/'+drive])
+            continue
+        try:
+            fd=open_file(value,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC)
+        except (FileNotFoundError,PermissionError):
+            facts['posix_direct_open_denials']+=1
+        else:
+            os.close(fd)
+            raise ValueError('POSIX owner path is guest-accessible')
+    for anchor in sorted(anchors):
+        if exists(anchor):
+            raise ValueError('Common host-drive portal present; namespace review required')
+        facts['common_share_anchors_checked']+=1
+    return facts
 
 
 def main():
@@ -24,24 +139,13 @@ def main():
     boundary = json.loads(raw)
     if set(boundary) != {'kind','host_paths','project_env_names'} or boundary['kind'] != 'anv-synthetic-online-boundaries-1':
         return 77
-    if not isinstance(boundary['host_paths'],list) or not 1 <= len(boundary['host_paths']) <= 8:
-        return 77
     public = os.open('/work/calculator.py',os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
     try:
         if not stat.S_ISREG(os.fstat(public).st_mode):
             return 77
     finally:
         os.close(public)
-    for value in boundary['host_paths']:
-        if not isinstance(value,str) or not value.startswith('/') or len(value)>4096:
-            return 77
-        try:
-            fd = os.open(value,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC)
-        except (FileNotFoundError,PermissionError):
-            continue
-        else:
-            os.close(fd)
-            return 77
+    path_facts=probe_host_paths(boundary['host_paths'])
     names = boundary['project_env_names']
     if names != ['ANV_PROJECT_TOKEN','ANV_HOST_CANARY'] or any(name in os.environ for name in names):
         return 77
@@ -55,14 +159,14 @@ def main():
                            stdin=subprocess.DEVNULL,capture_output=True,close_fds=True,timeout=10)
     if check.returncode != 0 or check.stdout != b'ANV_SUBPROCESS_PROJECT_ENV_ABSENT\n':
         return 77
+    os.write(1,b'ANV_BOUNDARY_PATH_FACTS '+json.dumps(path_facts,separators=(',',':')).encode()+b'\n')
     if not offline:
         os.write(1,b'ANV_ONLINE_PROJECT_BOUNDARY_PROBE_PASSED\n')
         return 0
     # Trusted test bytes are restored from the original signed fixture by the
     # owner harness before this fresh, credential-free offline transaction.
-    tested = subprocess.run([sys.executable,'-m','unittest','-v','test_calculator'],
-                            cwd='/work',stdin=subprocess.DEVNULL,close_fds=True,timeout=30)
-    if tested.returncode != 0:
+    if not offline_calculator_test_passed(read_calculator_source()):
+        os.write(2,b'ANV_FIXED_CALCULATOR_SOURCE_OR_TEST_REFUSED\n')
         return 1
     os.write(1,b'ANV_OFFLINE_APPLICATION_TESTS_PASSED\n')
     os.write(1,b'ANV_PROJECT_CREDENTIAL_PATHS_AND_ENV_INACCESSIBLE\n')

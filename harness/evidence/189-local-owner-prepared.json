@@ -1,0 +1,150 @@
+{
+  "classification": "PREPARED_SYNTHETIC_DEVELOPER_FIXTURE_NO_AGENT_EXECUTED",
+  "real_codex_executed": false,
+  "online_agent_qualified": false,
+  "developer_workflow_pass": false,
+  "full_product_completion": false,
+  "publication_authorized": false,
+  "commands": [
+    {
+      "command": "source-check",
+      "exit_code": 0,
+      "stdout_sha256": "981c6e221d794de3d8761a5df58868360952d586cc3e97e3336212052554982c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "source-check",
+      "exit_code": 0,
+      "stdout_sha256": "f2ce6aa2d9aa83166b91ab88b9064b04827b79d9b1ee41a851a10cc26020f759",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 970,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "install",
+      "exit_code": 0,
+      "stdout_sha256": "006cb4e9e114531ad6ea9644f7fa2fcc95c5edc9cea0d39c63f22a7afd5914af",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 202,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "version",
+      "exit_code": 0,
+      "stdout_sha256": "328f02629f0bdc1e5b5d349cc04b46dea868b73c3c144ccd26b17756add3da00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 53,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "fixture-source-read",
+      "exit_code": 0,
+      "stdout_sha256": "8d61a59d53bf80a93f831b358e51dcba9e04fac468d3d59fbb13af1df99af451",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 117,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "fixture-source-read",
+      "exit_code": 0,
+      "stdout_sha256": "5a0641715d62581f2522edf9fa462980b4071a0bc0fe0a563b67339cd861e14d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 284,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "vault-init",
+      "exit_code": 0,
+      "stdout_sha256": "366663f23f040e56755c7a95496b14f832ec987f0136efb767cfed06c6cf6a62",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 36,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "keygen",
+      "exit_code": 0,
+      "stdout_sha256": "ebcfadbf84a1c6e4191dbdc9f95f5c10d7913e44699a764ad9457e0598610134",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 69,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "migrate",
+      "exit_code": 0,
+      "stdout_sha256": "d63ee13f15786d8871e9d1f5c9a357126ba297a97b353be808b5da7623597c7b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 91,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "doctor",
+      "exit_code": 0,
+      "stdout_sha256": "79c0ad1ce33e826ca56ebeb6f6afd9cf1ba3cf23661df9b8e37804d7086912e3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 10,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "project-stage",
+      "exit_code": 0,
+      "stdout_sha256": "32158220737b47b570b1c933037e839ba85d7ddfca5bdb5558fe6c0392503d7b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 65,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "project-change-plan",
+      "exit_code": 0,
+      "stdout_sha256": "5c96ec5fc505751b1598ed69086c328dd991cf3da212fc7eee2897940c9ab52d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 65,
+      "stderr_bytes": 0
+    }
+  ],
+  "raw_streams_private_not_for_automatic_upload": true,
+  "external_prerequisites": [
+    "Actual limited-account Codex run and fresh offline guarded retest have not executed"
+  ],
+  "phase": "prepared-only",
+  "fixed_wrapper_markers": [],
+  "last_command_exit_code": 0,
+  "binary_sha256": "0c9b36d8e0dcee832c02980746bdf213d88cea1503c3ef1cffd1b4cc963c949b",
+  "binary_digest_binding": "observed-supplied-binary-only",
+  "driver_sha256": "18ea97cd03eba8cfcbeea6fff7f75e943c19efb0055d4cdef9b538325f105a92",
+  "platform_helper_sha256": "82843691a9d6395844d7afd2a0aadf27fd5efd3a77f9e1cbe4d1c6496ff797a6",
+  "active_command": "project-change-plan",
+  "source_commit": "d6fa74cf5eefd5200d5a9acfcfe0081fde81d52e",
+  "source_checkout_clean": false,
+  "host": {
+    "system": "linux",
+    "architecture": "amd64",
+    "kernel": "6.18.64",
+    "compatibility_profile": "linux",
+    "execution_method": "native",
+    "translated": false,
+    "binary_header_matches_native_owner": true,
+    "uid": 1000,
+    "effective_uid": 1000,
+    "elevated": false,
+    "privilege_observation": "POSIX effective UID; no group-membership claim",
+    "native_binary_version_executed": true
+  },
+  "owner_target": "linux/amd64",
+  "credential_path_probe_scope": "POSIX literal direct-open denials plus verified worker isolation",
+  "fixture_source_commit": "d6fa74cf5eefd5200d5a9acfcfe0081fde81d52e",
+  "fixture_from_exact_git_blobs": true,
+  "installed_binary_verified": true,
+  "environment_imported_and_original_retained": true,
+  "signed_public_projection_prepared": true,
+  "selected_public_files": [
+    ".anv",
+    "anv-boundaries.json",
+    "calculator.py",
+    "test_calculator.py"
+  ],
+  "snapshot_sha256": "bf544513f54b867230ba36d79e2a4a7f10f8de437a97687702ec58f236486fe7",
+  "change_plan_sha256": "3940a9049e88290d5acdf6b3c05b5f4ce1a6752df013d68a00c0a776ba4b6086",
+  "test_fixture_sha256": "5a0641715d62581f2522edf9fa462980b4071a0bc0fe0a563b67339cd861e14d"
+}

@@ -13,6 +13,7 @@ harness/evidence/083-retirement-arm64-job.log -text whitespace=-blank-at-eol,-bl
 harness/evidence/083-retirement-amd64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
 harness/evidence/083-retirement-docker-job.log -text whitespace=-blank-at-eol,-blank-at-eof
 internal/guard/testdata/podman-v2-legacy-4c772ad.jsonl -text
+internal/guard/testdata/online-nft-1.0.9-synthetic.json -text
 harness/evidence/native-core-35e5c90/*.json -text whitespace=cr-at-eol
 harness/evidence/087-native-start-arm64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
 harness/evidence/087-native-start-amd64-job.log -text whitespace=-blank-at-eol,-blank-at-eof

@@ -2,14 +2,24 @@
 
 ## Live native acceptance result
 
-The isolated kernel test identified the Linux blocker: nftables removes a
-redundant TCP protocol expression, which the strict readback comparator rejects.
-The compiler correction preserves typed IPv4/TCP rules and unknown-schema denial.
-Actual full network acceptance and real Codex remain pending; neither run reached
-provider authentication. Mac/Windows driver work continues in parallel.
-[Observed failure, correction and remaining work](../../harness/evidence/188-online-firewall-correction.md).
+Linux source d6fa74c passes actual native online isolation: kernel roundtrips,
+root protocol, outside positives, 12 guest network/credential controls, retained
+original and exact cleanup. The actual Codex image also builds successfully.
+GitHub supplies an empty ANV_TEST_OPENAI_API_KEY, so account staging stops before
+any provider call. Native owner driver implementation continues; source-free
+actual-image capability is being moved ahead of credential staging.
+[Exact current run and artifact pins](../../harness/evidence/189-linux-online-current-result.json).
 
-## Current 186: implement the developer workflow first
+## Current 189: portable owner workflow and actual-image preflight
+
+The same developer driver now supports native Linux/macOS/Windows owners through
+the pinned Linux worker; six native preparation jobs are registered. Source-free
+actual Codex image preflight runs before credential staging, with an explicit
+credential-free dispatch. The fixed calculator test oracle, precise Mac fixture
+roles and byte-pinned Windows checkout correction are independently reviewed.
+[Implemented behavior, reviews and remaining scope](../../harness/evidence/189-portable-developer-workflow.md).
+
+## Historical 186: implement the developer workflow first
 
 The ordinary-owner online path is implemented: signed public files -> pinned
 SSH worker -> explicit direct-IP Docker isolation -> separate limited Codex auth
