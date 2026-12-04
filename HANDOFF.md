@@ -15,10 +15,10 @@ Read [AGENTS.md](AGENTS.md), [current report](docs/control/FINAL_REPORT.md), [re
 
 ## Next implementation work
 
-1. Run ONLY the new native ARM64 installer lane; reuse the8824 AMD64 installer/readiness/retirement and detailed059 UI proof. Do not repeat old archives.
-2. Complete the ordinary-owner interactive real-agent acceptance path; native shared-worker setup is implemented and the corrected SSH readiness/retirement pass at8824. Saved interactive intent is already implemented/reviewed; actual authenticated owner use remains required. VM/no-share deployment is still implementation/qualification work.
-3. Once Actions supplies the designated dedicated, spending-limited account, run one actual normal-owner install/import/Codex-edit/test/manual-patch/fresh-isolated-retest scenario. Never use internal or project credentials. Do not repeat empty-binding checks without a provisioning change.
-4. Complete shared VM/WSL2 deployment, full cancellation/recovery, dependencies, Claude/generic and remaining backend/profile matrix, trusted-application injection/faults, final packages/reproducibility and final review. Do not relabel these as hardware-only prerequisites.
+1. Once the designated spending-limited Actions binding changes, execute the first actual finite Linux coding loop: install/import/real agent edit/test/manual patch/fresh isolated retest. Do not repeat empty-binding checks or use alternate credentials.
+2. Qualify the implemented ordinary-owner interactive mode with the explicit attested [CI option](docs/INTERACTIVE_ACCEPTANCE.md). A marker is only an exit trigger; real application and boundary proofs remain mandatory. Native Mac/Windows actual coding remains required.
+3. Finish safe active/crash recovery using original nonreusable object witnesses and a qualified provider late-operation retirement barrier. Never reconstruct Work custody from JSON, adopt unknown objects or replay unacknowledged operations. No destructive recovery adapter is approved yet.
+4. Complete shared VM/no-share/WSL2 deployment, dependencies, other agents/backends/profiles, trusted-application injection/faults and final packages/reproducibility/matrix/review. Both native Linux installer architectures pass; reuse those proofs.
 
 External prerequisites are the usable dedicated test-account binding and suitable actual native VM/WSL2 hardware/configuration. The owner deferred runner/account setup choices until needed; do not repeatedly ask the same question or infer absent runners from denied inventory.
 
@@ -28,4 +28,4 @@ Use synthetic project data only. Preserve project-secret exclusion, separate int
 
 Reuse applicable evidence and components. Inspect each new failure once, make a targeted functional correction, and run affected checks. Do not replay unchanged historical archives or manufacture aggregate completion from unrelated component passes. Keep GitHub progress and user updates current. Independent implementation may run in parallel with separate owned files; root coordinates commits.
 
-[Latest actual worker/native-owner results](harness/evidence/208-installed-worker-and-native-owner-setup.md) · [current review brief](docs/control/PROGRESS_AUDIT.md) · [online instructions](docs/ONLINE_CODING.md). Historical handoff text is preserved in [HANDOFF_HISTORY_THROUGH_202.md](HANDOFF_HISTORY_THROUGH_202.md); historical claims are not current qualification.
+[Latest actual ARM64 and interactive implementation](harness/evidence/209-ordinary-owner-interactive-implementation.md) · [current review brief](docs/control/PROGRESS_AUDIT.md) · [online instructions](docs/ONLINE_CODING.md). Historical handoff text is preserved in [HANDOFF_HISTORY_THROUGH_202.md](HANDOFF_HISTORY_THROUGH_202.md); historical claims are not current qualification.

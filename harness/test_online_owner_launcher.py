@@ -1,4 +1,5 @@
 import json
+import io
 import hashlib
 import os
 from pathlib import Path
@@ -6,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 
 import run_online_owner_acceptance as launcher
@@ -267,6 +269,87 @@ class OwnerLauncherTests(unittest.TestCase):
             self.assertEqual(report['exit_code'],1)
             self.assertFalse((public/'openssh-capability-outcomes.json').exists())
             self.assertFalse((public/'developer-outcomes.json').exists())
+
+    def test_interactive_modes_reject_capability_mix_before_any_input_or_launch(self):
+        self.assertEqual(launcher.launch_modes([]),(False,False))
+        self.assertEqual(launcher.launch_modes(['--capability-only']),(True,False))
+        self.assertEqual(launcher.launch_modes(['--interactive']),(False,True))
+        for flags in [['--capability-only','--interactive'],['--interactive','--capability-only'],
+                      ['--interactive','--interactive'],['--unknown']]:
+            with self.subTest(flags=flags),mock.patch.object(sys,'argv',['launcher','not-opened-base','not-created-public',*flags]), \
+                 mock.patch.object(launcher,'bounded_file',side_effect=AssertionError('input read')), \
+                 mock.patch.object(launcher.Path,'resolve',side_effect=AssertionError('path accessed')), \
+                 mock.patch.object(launcher.subprocess,'run',side_effect=AssertionError('child launched')),self.assertRaises(ValueError):
+                launcher.main()
+        args=['worker','--binary','not-opened','--image','sha256:'+'a'*64,'--policy','not-opened',
+              '--policy-sha','b'*64,'--owner-uid','1001','--owner-gid','1001','--output','not-created',
+              '--capability-only','--interactive','--auth-file','sk-synthetic-private-must-not-echo']
+        errors=io.StringIO()
+        with mock.patch.object(sys,'argv',args),mock.patch.object(sys,'stderr',errors), \
+             mock.patch.object(worker,'phase',side_effect=AssertionError('entered fixture')), \
+             mock.patch.object(worker,'read',side_effect=AssertionError('input read')), \
+             mock.patch.object(worker.pwd,'getpwuid',side_effect=AssertionError('identity lookup')),self.assertRaises(SystemExit) as caught:
+            worker.main()
+        self.assertEqual(caught.exception.code,2)
+        self.assertNotIn('sk-synthetic-private',errors.getvalue())
+
+    def test_owner_driver_argv_preserves_finite_exactly_and_changes_only_explicit_mode(self):
+        args=SimpleNamespace(binary='/fixed/anv',image='sha256:'+'a'*64,policy_sha='b'*64,auth_sha='c'*64,
+                             capability_only=False,interactive=False)
+        with mock.patch.object(worker.Path,'resolve',return_value=Path('/fixed/anv')):
+            finite=worker.owner_driver_argv(args,'/owner/policy','/owner/auth','/owner/output','/owner/remote','d'*64)
+            expected=[sys.executable,str(worker.ROOT/'harness/online_agent_acceptance.py'),'--binary','/fixed/anv',
+                '--image',args.image,'--policy','/owner/policy','--policy-sha',args.policy_sha,
+                '--auth-file','/owner/auth','--auth-sha',args.auth_sha,'--output','/owner/output',
+                '--remote-worker','/owner/remote','--remote-sha','d'*64,'--real-codex','--limited-account-attested']
+            self.assertEqual(finite,expected)
+            args.interactive=True
+            interactive=worker.owner_driver_argv(args,'/owner/policy','/owner/auth','/owner/output','/owner/remote','d'*64)
+            self.assertEqual(interactive,[value if value!='--real-codex' else '--real-codex-pty' for value in finite])
+        args.capability_only=True
+        with mock.patch.object(worker.Path,'resolve',side_effect=AssertionError('path accessed')),self.assertRaises(AssertionError):
+            worker.owner_driver_argv(args,'unused','unused','unused','unused','d'*64)
+
+    def test_interactive_parent_propagates_flag_and_zero_is_not_application_proof(self):
+        for variant in ['exit-refused','producer-only','finite-report','invented-status','interactive-report']:
+            with self.subTest(variant=variant),tempfile.TemporaryDirectory() as temporary:
+                base=Path(temporary)/'base';base.mkdir();public=Path(temporary)/'public';public.mkdir()
+                (base/'anv').write_bytes(b'inert-public-binary-not-executed')
+                (base/'private-inputs.json').write_text(json.dumps({'image':'sha256:'+'a'*64,'policy_sha256':'b'*64,'auth_sha256':'c'*64}))
+                seen=[]
+                def run(argv,**kwargs):
+                    seen.append(list(map(str,argv)))
+                    self.assertEqual(argv.count('--interactive'),1);self.assertNotIn('--capability-only',argv)
+                    self.assertIn('--auth-file',argv);self.assertIn('--limited-account-attested',argv)
+                    kwargs['stderr'].write(b'ANV_OWNER_FIXTURE_STAGE=owner-real-agent-workflow\n')
+                    output=base/'worker-acceptance';output.mkdir()
+                    value=joined();value['binary_sha256']=hashlib.sha256((base/'anv').read_bytes()).hexdigest()
+                    (output/'public-peer-stats.json').write_text(json.dumps(value))
+                    if variant not in ['exit-refused','producer-only']:
+                        dest=output/'owner/acceptance';dest.mkdir(parents=True)
+                        facts=dict.fromkeys(['installed_binary_verified','environment_imported_and_original_retained',
+                            'signed_public_projection_prepared','real_codex_executed','developer_workflow_pass',
+                            'original_host_credentials_retained_and_unavailable','original_signed_tests_restored_for_fresh_offline_retest',
+                            'no_model_code_executed_on_host'],True)
+                        facts.update(interactive_codex_requested=variant!='finite-report',interactive_agent_qualified=variant!='finite-report',
+                                     interactive_guest_exit_status_verified=variant=='invented-status')
+                        (dest/'online-agent.json').write_text(json.dumps(facts))
+                    return subprocess.CompletedProcess(argv,1 if variant=='exit-refused' else 0)
+                with mock.patch.object(sys,'argv',['launcher',str(base),str(public),'--interactive']), \
+                     mock.patch.object(sys,'platform','linux'),mock.patch.object(launcher.os,'getuid',return_value=1000), \
+                     mock.patch.object(launcher.os,'getgid',return_value=1000),mock.patch.object(launcher.subprocess,'run',side_effect=run):
+                    if variant=='interactive-report':launcher.main()
+                    else:
+                        with self.assertRaises(SystemExit if variant=='exit-refused' else AssertionError):launcher.main()
+                self.assertEqual(len(seen),1)
+                producer=json.loads((public/'owner-producer.json').read_bytes())
+                self.assertEqual(producer['mode'],'real-interactive-agent-workflow');self.assertFalse(producer['full_product_completion'])
+                outcomes=public/'developer-outcomes.json'
+                if variant in ['exit-refused','producer-only','invented-status']:self.assertFalse(outcomes.exists())
+                else:
+                    value=json.loads(outcomes.read_bytes())
+                    self.assertIs(value['interactive_agent_qualified'],variant=='interactive-report')
+                    self.assertFalse(value['interactive_guest_exit_status_verified']);self.assertFalse(value['full_product_completion'])
 
     def test_zero_subordinate_exit_without_join_cannot_qualify(self):
         with tempfile.TemporaryDirectory() as temp:

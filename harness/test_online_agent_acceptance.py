@@ -158,6 +158,86 @@ class OnlineAcceptanceAssetTests(unittest.TestCase):
             self.assertEqual(len(calls),1 if variant=='digest' else 2)
             self.assertTrue(profile.exists())  # Failure never removes/adopts created setup.
 
+    def test_interactive_mode_requires_ordinary_linux_and_complete_remote_route_before_io(self):
+        args=self.worker_setup_args();args.real_codex_pty=True
+        with mock.patch.object(acceptance.sys,'platform','linux'),mock.patch.object(acceptance.os,'getuid',return_value=1000,create=True), \
+             mock.patch.object(acceptance.os,'geteuid',return_value=1000,create=True),mock.patch.object(acceptance.os,'getgid',return_value=1000,create=True), \
+             mock.patch.object(acceptance.os,'getegid',return_value=1000,create=True):
+            self.assertTrue(acceptance.interactive_route_selected(args))
+        for system,uid,euid,gid,egid,state in [('darwin',501,501,20,20,None),('win32',1000,1000,1000,1000,None),
+                ('linux',0,0,0,0,None),('linux',1000,0,1000,1000,None),('linux',1000,1000,1000,0,None),
+                ('linux',1000,1000,1000,1000,'local')]:
+            bad=SimpleNamespace(**vars(args));bad.runtime_state=state
+            with self.subTest(system=system,uid=uid,euid=euid),mock.patch.object(acceptance.sys,'platform',system), \
+                 mock.patch.object(acceptance.os,'getuid',return_value=uid,create=True),mock.patch.object(acceptance.os,'geteuid',return_value=euid,create=True), \
+                 mock.patch.object(acceptance.os,'getgid',return_value=gid,create=True),mock.patch.object(acceptance.os,'getegid',return_value=egid,create=True),self.assertRaises(ValueError):
+                acceptance.interactive_route_selected(bad)
+        bad=SimpleNamespace(remote_worker=None,remote_sha=None,runtime_state=None,real_codex_pty=True)
+        with mock.patch.object(acceptance.sys,'platform','linux'),mock.patch.object(acceptance.os,'getuid',return_value=1000,create=True), \
+             mock.patch.object(acceptance.os,'geteuid',return_value=1000,create=True),mock.patch.object(acceptance.os,'getgid',return_value=1000,create=True), \
+             mock.patch.object(acceptance.os,'getegid',return_value=1000,create=True),self.assertRaises(ValueError):
+            acceptance.interactive_route_selected(bad)
+        with mock.patch.object(sys,'argv',['driver','--binary','not-opened','--output',str(self.root/'fresh-pty'),
+                                           '--real-codex-pty','--runtime-state','local']), \
+             mock.patch.object(acceptance,'native_tools',side_effect=AssertionError('tool accessed')),self.assertRaises(ValueError):
+            acceptance.main()
+        self.assertFalse((self.root/'fresh-pty').exists())
+
+    def test_interactive_completion_requires_all_joins_and_capture_binding_never_marker_alone(self):
+        streams={'stdout':b'public terminal bytes\r\n','stderr':b'protected owner status'}
+        facts={'kind':'anv-owner-interactive-session-1','outcome':'joined-restored','failure_stage':'none',
+               'exit_controls_sent':1,'terminal_bytes':len(streams['stdout']),'stderr_bytes':len(streams['stderr']),
+               'command_exit_code':0}
+        flags=['controlling_tty_created','raw_mode_observed','child_waited','terminal_eof','stderr_eof',
+               'termios_restored','stdio_flags_restored','owned_handles_closed','completion_marker_observed','original_intent_current']
+        never=['guest_exit_status_verified','result_authority','cleanup_authority','real_model_qualified','full_product_completion']
+        facts.update({n:True for n in flags});facts.update({n:False for n in never})
+        acceptance.require_interactive_completion(facts,streams)
+        mutants=[dict(facts,**{n:False}) for n in flags]+[dict(facts,**{n:True}) for n in never]
+        mutants += [dict(facts,command_exit_code=True),dict(facts,exit_controls_sent=True),dict(facts,exit_controls_sent=0),
+                    dict(facts,terminal_bytes=facts['terminal_bytes']+1),dict(facts,stderr_bytes=False),
+                    dict(facts,outcome='refused'),dict(facts,failure_stage='owned-close'),dict(facts,extra='unknown')]
+        for value in mutants:
+            with self.subTest(field=[k for k in value if value.get(k)!=facts.get(k)]),self.assertRaises(ValueError):
+                acceptance.require_interactive_completion(value,streams)
+        with self.assertRaises(ValueError):acceptance.require_interactive_completion({'completion_marker_observed':True},streams)
+        with self.assertRaises(ValueError):acceptance.require_interactive_completion(facts,{'stdout':b''})
+
+    def test_interactive_boundary_receipts_require_framed_typed_facts_preserving_finite_legacy(self):
+        paths=['/owner/config.env','/owner/vault.bin','/owner/key']
+        facts={'kind':'anv-boundary-path-facts-1','posix_direct_open_denials':3,'windows_paths_as_data':0,
+               'win32_open_performed':False,'common_share_anchors_checked':0}
+        line=b'ANV_BOUNDARY_PATH_FACTS '+json.dumps(facts,separators=(',',':')).encode()+b'\n'
+        for data in [line,b'\x1b%G\n'+line,line.replace(b'\n',b'\r\n')]:
+            self.assertEqual(acceptance.boundary_path_facts(data,paths,'linux',required=True),facts)
+        for data in [b'ANV_ONLINE_PROJECT_BOUNDARY_PROBE_PASSED\n',b'',b'\x1b%G'+line]:
+            with self.subTest(data=type(data).__name__),self.assertRaises(ValueError):
+                acceptance.boundary_path_facts(data,paths,'linux',required=True)
+        self.assertIsNone(acceptance.boundary_path_facts(b'legacy Linux output\n',paths,'linux'))
+        for name,value in [('posix_direct_open_denials',True),('posix_direct_open_denials',2),
+                           ('windows_paths_as_data',1),('win32_open_performed',True)]:
+            changed=dict(facts);changed[name]=value
+            with self.subTest(field=name),self.assertRaises(ValueError):
+                acceptance.boundary_path_facts(b'ANV_BOUNDARY_PATH_FACTS '+json.dumps(changed,separators=(',',':')).encode()+b'\n',paths,'linux',required=True)
+
+    def test_interactive_plan_has_distinct_kind_and_cannot_cross_finite_mode(self):
+        arguments=['--remote-worker',str(self.root/'absent-remote.json'),'a'*64,'agent-work-pty',
+                   str(self.root/'absent-agent-profile.json'),'b'*64,'project-work-changes-pty',
+                   str(self.root/'absent-owner.pub'),str(self.root/'absent-snapshot'),'c'*64,
+                   'sha256:'+'d'*64,str(self.root/'absent-changes.json'),'e'*64,str(self.root/'new.patch')]
+        expected={'version':1,'kind':'anv-online-interactive-reviewed-work-1','args':arguments}
+        calls=[]
+        def save(argv):
+            calls.append(list(map(str,argv)))
+            acceptance.write_new(Path(argv[2]),json.dumps(expected,separators=(',',':')).encode())
+            return {'stdout':acceptance.sha(Path(argv[2]).read_bytes()).encode()+b'\n'}
+        digest,saved=acceptance.save_remote_online_work_plan('/not-executed',arguments,self.root/'interactive.json',save,interactive=True)
+        self.assertEqual(acceptance.sha(saved[0]),digest);self.assertEqual(len(calls),1)
+        with self.assertRaises(ValueError):acceptance.save_remote_online_work_plan('/not-executed',arguments,self.root/'finite.json',save)
+        expected['kind']='anv-online-reviewed-work-1'
+        with self.assertRaises(ValueError):acceptance.save_remote_online_work_plan('/not-executed',arguments,self.root/'wrong-kind.json',save,interactive=True)
+        with self.assertRaises(ValueError):acceptance.save_remote_online_work_plan('/not-executed',arguments,self.root/'bool.json',save,interactive=1)
+
     def test_verified_archive_context_no_execution_and_fresh_output(self):
         archive,inputs = self.archive()
         with mock.patch.object(context,'HERE',inputs):

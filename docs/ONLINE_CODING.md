@@ -36,7 +36,7 @@ Use `arm64` only with its matching native image/worker. Fetching public build
 assets is an explicit preparation step; ANV does not pull an image during Work.
 Do not put credentials in the build context or image.
 
-Use the [trusted Linux worker installer](WORKER_INSTALL.md) to prepare a dedicated service from reviewed local inputs. Its actual native acceptance is pending; it does not provision/qualify a VM. Manual setup remains in [remote-worker administration](REMOTE_WORKER.md), including dedicated
+Use the [trusted Linux worker installer](WORKER_INSTALL.md) to prepare a dedicated service from reviewed local inputs. Native Linux AMD64 installation through an ordinary-owner pinned source-free check passed at source8824fc55, and ARM64 passed at sourceef2668c9. These source-free results do not qualify model work, recovery or a VM. Manual setup remains in [remote-worker administration](REMOTE_WORKER.md), including dedicated
 public-key-only forced-command SSH authentication and private configuration/state.
 Online mode additionally requires `/etc/anv/online-policy.json`, a root-private
 canonical policy file, and its exact SHA256 in the optional
@@ -329,6 +329,20 @@ profile creation or a source-free check is not a model/native-platform/VM result
 actual owner target and account/worker combination needs its own successful full
 run before that workflow is qualified; no macOS or Windows model success is
 claimed by these commands or local controls.
+
+For the explicit interactive acceptance path on a native ordinary Linux owner,
+use the same driver and remote bindings with `--real-codex-pty` instead of
+`--real-codex`, and require `--expected-owner linux/amd64` or `linux/arm64`.
+This mode rejects a local runtime, absent remote route, root/changed credentials,
+or a non-Linux owner before tool/input access. The regular finite macOS/Windows
+route above remains separate. The Linux interactive actuator owns a fresh
+controlling terminal for the actual saved interactive CLI command. Its public
+completion text can trigger at most two Ctrl-C input bytes; it cannot qualify
+work. Success also requires exact CLI0, real terminal/protected-stderr EOF,
+restoration and descriptor closure, current intent, a valid approved-file patch,
+and the unchanged fresh offline guarded original-test run. It does not verify a
+Docker guest exit status or grant unknown/cancel cleanup or recovery. The limited
+account and fresh actual interactive/model/native acceptance remain prerequisites.
 
 The Linux guest can test denial of POSIX paths in its own namespace. Windows
 owner paths are canonical data, with an explicit `win32_open_performed=false`;

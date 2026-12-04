@@ -1,0 +1,14 @@
+{
+  "kind": "anv208-interactive-launcher-independent-review-1",
+  "author_manifest_sha256": "2f4d33499d21ecf36b9f7f361db308dab47b19b4f7063d0bd40c9afb3501cedd",
+  "files": {
+    "harness/run_online_owner_acceptance.py": "0b4147a5d308ba2ffc342e2dd4092c146d845c9835444265de0883c6199ade46",
+    "harness/online_worker_fixture.py": "1a1a462ef9b76eec99229f7ae93a9e9ee98861ce62bb4ede98ba1e59f077eca7",
+    "harness/test_online_owner_launcher.py": "3f2634acee2ba5113ab74cb7cc1944ac54bc3a936d7a859a8273a19c6c9e87e6"
+  },
+  "existing_helper_source_parity": true,
+  "finite_argv_exact_control": true,
+  "verdict": "no-scoped-blocker",
+  "source_edits": false,
+  "native_provider_or_model_qualification": false
+}

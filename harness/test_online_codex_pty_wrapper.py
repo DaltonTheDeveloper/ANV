@@ -46,6 +46,7 @@ class ControlledPTYWrapperTests(unittest.TestCase):
         owner=self
         class SyntheticOS:
             opened=[]
+            writes=[]
             def __getattr__(self,name):return getattr(os,name)
             def getuid(self):return 65534
             def geteuid(self):return 65534
@@ -53,6 +54,8 @@ class ControlledPTYWrapperTests(unittest.TestCase):
             def open(self,path,flags):
                 owner.assertTrue(key_allowed,'Capability branch read provider auth')
                 fd=os.open(path,flags);self.opened.append(fd);return fd
+            def write(self,fd,data):
+                self.writes.append((fd,data));return len(data)
             def fstat(self,fd):
                 info=os.fstat(fd)
                 return SimpleNamespace(st_mode=info.st_mode,st_uid=65534,st_nlink=info.st_nlink,st_size=info.st_size)
@@ -97,6 +100,59 @@ class ControlledPTYWrapperTests(unittest.TestCase):
             raise RelayRecorded()
         with mock.patch.dict(os.environ,{'CODEX_TUI_DISABLE_KEYBOARD_ENHANCEMENT':'0'}),mock.patch.object(wrapper,'AUTH',self.owned),mock.patch.object(wrapper,'KEY',key),mock.patch.object(wrapper,'os',system),mock.patch.object(wrapper.Path,'cwd',return_value=Path('/work')),mock.patch.object(wrapper.sys,'argv',['wrapper','--task','--cloud']),mock.patch.object(wrapper.subprocess,'run',side_effect=login),mock.patch.object(wrapper,'run_terminal',side_effect=execute):
             with self.assertRaises(RelayRecorded):wrapper.main()
+
+    @unittest.skipUnless(os.name=='posix','Image entrypoint POSIX-only control')
+    def test_signed_fixture_boundary_probe_precedes_auth_open_and_login(self):
+        key=self.auth/'provider-key';key.write_bytes(b'sk-synthetic-pty-control');key.chmod(0o600)
+        system=self.fake_os(key_allowed=True);seen=[]
+        def controlled(argv,**options):
+            if argv[0]=='/usr/local/libexec/anv-online-verify':
+                self.assertEqual(argv,['/usr/local/libexec/anv-online-verify','--online-boundaries-only'])
+                self.assertEqual(system.opened,[],'Provider key was opened before fixture probe')
+                self.assertEqual(system.writes,[(1,b'\n')],'Receipt must begin on a new owner-output line')
+                self.assertEqual(options['stdin'],subprocess.DEVNULL)
+                self.assertEqual(options['timeout'],15);self.assertTrue(options['close_fds'])
+                self.environment_is_closed_and_sibling(options['env']);seen.append('boundary')
+            else:
+                self.assertEqual(argv,[wrapper.CODEX,'login','--with-api-key'])
+                self.assertEqual(seen,['boundary']);seen.append('login')
+            return SimpleNamespace(returncode=0)
+        def relay(argv,env):
+            self.assertEqual(seen,['boundary','login'])
+            self.assertEqual(argv[-2:],['--','Repair only the public calculator.'])
+            self.assertNotIn(wrapper.ACCEPTANCE_PREFIX,str(argv))
+            self.environment_is_closed_and_sibling(env)
+            with self.assertRaises(OSError):os.fstat(system.opened[0])
+            return 0
+        with mock.patch.object(wrapper,'AUTH',self.owned),mock.patch.object(wrapper,'KEY',key),mock.patch.object(wrapper,'os',system),mock.patch.object(wrapper.Path,'cwd',return_value=Path('/work')),mock.patch.object(wrapper.sys,'argv',['wrapper','--task',wrapper.ACCEPTANCE_PREFIX+'Repair only the public calculator.']),mock.patch.object(wrapper.subprocess,'run',side_effect=controlled),mock.patch.object(wrapper,'run_terminal',side_effect=relay):
+            self.assertEqual(wrapper.main(),0)
+
+    @unittest.skipUnless(os.name=='posix','Image entrypoint POSIX-only control')
+    def test_failed_boundary_probe_never_opens_key_or_starts_login_or_agent(self):
+        system=self.fake_os(key_allowed=False)
+        with mock.patch.object(wrapper,'AUTH',self.owned),mock.patch.object(wrapper,'os',system),mock.patch.object(wrapper.Path,'cwd',return_value=Path('/work')),mock.patch.object(wrapper.sys,'argv',['wrapper','--task',wrapper.ACCEPTANCE_PREFIX+'Repair only the public calculator.']),mock.patch.object(wrapper.subprocess,'run',return_value=SimpleNamespace(returncode=1)) as probe,mock.patch.object(wrapper,'run_terminal') as relay:
+            self.assertEqual(wrapper.main(),77)
+            self.assertEqual(probe.call_count,1);relay.assert_not_called()
+        self.assertEqual(system.opened,[])
+
+    @unittest.skipUnless(os.name=='posix','Image entrypoint POSIX-only control')
+    def test_first_boundary_receipt_is_framed_after_owner_utf8_enrollment(self):
+        import json
+        from online_agent_acceptance import boundary_path_facts
+        system=self.fake_os(key_allowed=False)
+        captured=bytearray(b'\x1b%G')
+        facts={'kind':'anv-boundary-path-facts-1','posix_direct_open_denials':3,
+               'windows_paths_as_data':0,'win32_open_performed':False,'common_share_anchors_checked':0}
+        def output(fd,data):
+            self.assertEqual((fd,data),(1,b'\n'));captured.extend(data);return len(data)
+        def probe(argv,**options):
+            self.assertEqual(captured,b'\x1b%G\n')
+            captured.extend(b'ANV_BOUNDARY_PATH_FACTS '+json.dumps(facts,separators=(',',':')).encode()+b'\n')
+            return SimpleNamespace(returncode=1)  # Stop before any account/SDK handling.
+        with mock.patch.object(wrapper,'AUTH',self.owned),mock.patch.object(wrapper,'os',system),mock.patch.object(system,'write',side_effect=output),mock.patch.object(wrapper.Path,'cwd',return_value=Path('/work')),mock.patch.object(wrapper.sys,'argv',['wrapper','--task',wrapper.ACCEPTANCE_PREFIX+'Repair public calculator.']),mock.patch.object(wrapper.subprocess,'run',side_effect=probe):
+            self.assertEqual(wrapper.main(),77)
+        self.assertEqual(boundary_path_facts(bytes(captured),['/synthetic/config.env','/synthetic/vault.bin','/synthetic/unlock.key'],'linux'),facts)
+        self.assertEqual(system.opened,[])
 
     @unittest.skipUnless(os.name=='posix','Authored isolated PTY program control')
     def test_authored_capability_program_real_pty_input_geometry_and_restore(self):

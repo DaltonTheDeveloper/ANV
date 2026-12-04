@@ -172,6 +172,16 @@ def run_owner_command(argv,*,stage,output,uid,gid,environment,timeout=30):
     return p.stdout
 
 
+def owner_driver_argv(args,policy_path,auth,driver_out,remote,remote_sha):
+    # The caller's capability-only branch must return before any real workflow.
+    assert not args.capability_only
+    return [sys.executable,str(ROOT/'harness/online_agent_acceptance.py'),'--binary',str(Path(args.binary).resolve()),
+            '--image',args.image,'--policy',str(policy_path),'--policy-sha',args.policy_sha,
+            '--auth-file',str(auth),'--auth-sha',args.auth_sha,'--output',str(driver_out),
+            '--remote-worker',str(remote),'--remote-sha',remote_sha,
+            '--real-codex-pty' if args.interactive else '--real-codex','--limited-account-attested']
+
+
 def main():
     if not __debug__:raise RuntimeError('Optimized acceptance refused')
     parser=argparse.ArgumentParser(description=__doc__)
@@ -181,10 +191,13 @@ def main():
     parser.add_argument('--openssh',action='store_true')
     parser.add_argument('--capability-probe')
     parser.add_argument('--capability-only',action='store_true')
+    parser.add_argument('--interactive',action='store_true')
     parser.add_argument('--auth-file')
     parser.add_argument('--auth-sha')
     parser.add_argument('--limited-account-attested',action='store_true')
     args=parser.parse_args()
+    if args.interactive and args.capability_only:
+        parser.error('Interactive work cannot be combined with capability-only mode')
     phase('inputs')
     assert sys.platform=='linux' and os.getuid()==os.geteuid()==0
     uid,gid=int(args.owner_uid),int(args.owner_gid)
@@ -257,6 +270,7 @@ def main():
     pending={'classification':'PENDING_REAL_AGENT_OWNER_WORKFLOW','full_product_completion':False,
              'owner_uid':uid,'worker_uid':0,'worker_fixture':str(private),'binary_sha256':binary_sha,
              'transport':'actual loopback OpenSSH forced command; not VM/no-share qualification' if args.openssh else 'existing synthetic fixed-command SSH peer; not OpenSSH/VM qualification'}
+    if args.interactive:pending['mode']='real-interactive-agent-workflow'
     create(output/'pending.json',(json.dumps(pending,indent=2)+'\n').encode(),owner=(uid,gid))
     try:
         if args.openssh:
@@ -301,11 +315,7 @@ def main():
             accepted=True
             return
         driver_out=owner/'acceptance'
-        argv=[sys.executable,str(ROOT/'harness/online_agent_acceptance.py'),'--binary',str(Path(args.binary).resolve()),
-              '--image',args.image,'--policy',str(policy_path),'--policy-sha',args.policy_sha,
-              '--auth-file',str(auth),'--auth-sha',args.auth_sha,'--output',str(driver_out),
-              '--remote-worker',str(remote),'--remote-sha',match[1].decode(),
-              '--real-codex','--limited-account-attested']
+        argv=owner_driver_argv(args,policy_path,auth,driver_out,remote,match[1].decode())
         phase('owner-real-agent-workflow')
         # Model/guest streams remain private. This root harness never executes
         # returned application code; the driver requests a fresh guarded retest.
@@ -317,7 +327,7 @@ def main():
         assert p.returncode==0,'Real owner workflow refused; private logs/state retained'
         # Full report is still private pending review. This small public receipt
         # cannot manufacture actual-agent success independently of that driver.
-        done=dict(pending,classification='OWNER_DRIVER_PRODUCER_ZERO',driver_exit=0,
+        done=dict(pending,classification='OWNER_INTERACTIVE_DRIVER_PRODUCER_ZERO' if args.interactive else 'OWNER_DRIVER_PRODUCER_ZERO',driver_exit=0,
                   provider_auth_in_root_harness=False,ordinary_owner_client=True,
                   original_streams_private=True)
         create(output/'public-owner-driver.json',(json.dumps(done,indent=2)+'\n').encode(),0o644,owner=(uid,gid))

@@ -21,6 +21,11 @@ on:
         type: boolean
         required: false
         default: false
+      run_interactive_codex:
+        description: Use the ordinary-owner PTY driver for an attested real Codex run; worker-only mode overrides this
+        type: boolean
+        required: false
+        default: false
       run_real_codex:
         description: Run the real model/edit/test acceptance with a dedicated limited test account
         type: boolean
@@ -43,6 +48,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
+      - name: Validate explicit interactive real-account selection
+        if: inputs.run_interactive_codex
+        env:
+          ANV_REQUEST_REAL: ${{ inputs.run_real_codex }}
+          ANV_LIMIT_ATTESTED: ${{ inputs.limited_account_attested }}
+          ANV_PREFLIGHT_ONLY: ${{ inputs.run_codex_preflight_only }}
+        run: |
+          test "$ANV_REQUEST_REAL" = true
+          test "$ANV_LIMIT_ATTESTED" = true
+          test "$ANV_PREFLIGHT_ONLY" = false
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
@@ -129,7 +144,7 @@ jobs:
           path: /var/lib/anv-worker-installer-acceptance-public/public-installer-acceptance.json
           if-no-files-found: warn
   real-codex:
-    name: ${{ inputs.run_codex_preflight_only && 'codex-image-preflight-linux-amd64' || 'real-codex-owner-workflow-linux-amd64' }}
+    name: ${{ inputs.run_codex_preflight_only && 'codex-image-preflight-linux-amd64' || inputs.run_interactive_codex && 'real-codex-interactive-owner-workflow-linux-amd64' || 'real-codex-owner-workflow-linux-amd64' }}
     needs: online-policy
     if: github.event_name == 'workflow_dispatch' && !inputs.run_worker_installer_only && (inputs.run_codex_preflight_only || (inputs.run_real_codex && inputs.limited_account_attested))
     runs-on: ubuntu-24.04
@@ -212,8 +227,14 @@ jobs:
         run: python3 harness/prepare_online_test_inputs.py "$RUNNER_TEMP/anv-real-codex-build"
       - name: Ordinary owner install import real agent edit and isolated retest
         if: '!inputs.run_codex_preflight_only && inputs.run_real_codex && inputs.limited_account_attested'
+        env:
+          ANV_REAL_CODEX_INTERACTIVE: ${{ inputs.run_interactive_codex }}
         run: |
-          python3 harness/run_online_owner_acceptance.py "$RUNNER_TEMP/anv-real-codex-build" "$RUNNER_TEMP/anv-real-codex-public"
+          case "$ANV_REAL_CODEX_INTERACTIVE" in
+            true) python3 harness/run_online_owner_acceptance.py "$RUNNER_TEMP/anv-real-codex-build" "$RUNNER_TEMP/anv-real-codex-public" --interactive ;;
+            false) python3 harness/run_online_owner_acceptance.py "$RUNNER_TEMP/anv-real-codex-build" "$RUNNER_TEMP/anv-real-codex-public" ;;
+            *) exit 1 ;;
+          esac
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -295,7 +316,7 @@ jobs:
           path: ${{ runner.temp }}/anv-codex-ui-public/*.json
           if-no-files-found: warn
   reviewed:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only && !inputs.run_worker_installer_only)
+    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only && !inputs.run_worker_installer_only && !inputs.run_interactive_codex)
     name: reviewed-workspace-${{ matrix.arch }}
     timeout-minutes: 30
     strategy:
@@ -324,7 +345,7 @@ jobs:
           path: ${{ runner.temp }}/anv-reviewed-evidence/
           if-no-files-found: error
   remote-docker:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only && !inputs.run_worker_installer_only)
+    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only && !inputs.run_worker_installer_only && !inputs.run_interactive_codex)
     name: remote-docker-${{ matrix.arch }}
     timeout-minutes: 30
     strategy:

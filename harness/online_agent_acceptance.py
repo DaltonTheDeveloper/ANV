@@ -115,7 +115,7 @@ def write_new(path, data):
         os.close(fd)
 
 
-def boundary_path_facts(stdout, expected_paths, owner_system):
+def boundary_path_facts(stdout, expected_paths, owner_system, *, required=False):
     """Record trusted fixture path checks; Windows strings are never Win32 I/O.
 
     This receipt alone proves no credential boundary. The actual admitted worker
@@ -125,6 +125,7 @@ def boundary_path_facts(stdout, expected_paths, owner_system):
     rows=[line[len(prefix):] for line in stdout.splitlines() if line.startswith(prefix)]
     if not rows:
         if owner_system=='windows':raise ValueError('Reviewed worker image lacks Windows boundary receipt support')
+        if required:raise ValueError('Required reviewed worker boundary receipt missing')
         return None  # Older reviewed Linux images retain their existing scope.
     if len(rows)!=1 or len(rows[0])>4096:raise ValueError('Ambiguous boundary path receipt')
     facts=json.loads(rows[0])
@@ -201,6 +202,36 @@ def prepare_remote_worker_profile(binary,args,output,run):
     return profile,expected,saved
 
 
+def interactive_route_selected(args):
+    if not getattr(args,'real_codex_pty',False):return False
+    remote=remote_setup_selected(args) or bool(args.remote_worker and args.remote_sha)
+    if (sys.platform!='linux' or os.getuid()==0 or os.getuid()!=os.geteuid() or
+            os.getgid()!=os.getegid() or args.runtime_state is not None or not remote):
+        raise ValueError('Interactive acceptance requires an ordinary native Linux owner and explicit remote worker')
+    return True
+
+
+def require_interactive_completion(facts,streams):
+    if (not isinstance(streams,dict) or set(streams)!={'stdout','stderr'} or
+            not all(isinstance(raw,bytes) for raw in streams.values())):
+        raise ValueError('Complete interactive capture shape required')
+    lifecycle={'controlling_tty_created','raw_mode_observed','child_waited','terminal_eof','stderr_eof',
+               'termios_restored','stdio_flags_restored','owned_handles_closed',
+               'completion_marker_observed','original_intent_current'}
+    no_authority={'guest_exit_status_verified','result_authority','cleanup_authority','real_model_qualified','full_product_completion'}
+    fields={'kind','outcome','failure_stage','exit_controls_sent','terminal_bytes','stderr_bytes','command_exit_code'}|lifecycle|no_authority
+    if (not isinstance(facts,dict) or set(facts)!=fields or facts['kind']!='anv-owner-interactive-session-1' or
+            facts['outcome']!='joined-restored' or facts['failure_stage']!='none' or
+            type(facts['command_exit_code']) is not int or facts['command_exit_code']!=0 or
+            not all(facts[name] is True for name in lifecycle) or not all(facts[name] is False for name in no_authority) or
+            type(facts['exit_controls_sent']) is not int or not 1<=facts['exit_controls_sent']<=2):
+        raise ValueError('Complete joined and restored interactive owner session required')
+    for field,channel in [('terminal_bytes','stdout'),('stderr_bytes','stderr')]:
+        if type(facts[field]) is not int or not 0<=facts[field]<=LIMIT or facts[field]!=len(streams[channel]):
+            raise ValueError('Interactive capture counts differ')
+    if sum(len(raw) for raw in streams.values())>LIMIT:raise ValueError('Interactive capture exceeds bound')
+
+
 def execution_requirements(args, observed):
     """Separate explicit backend/account inputs from driver implementation."""
     setup=remote_setup_selected(args)
@@ -217,11 +248,15 @@ def execution_requirements(args, observed):
     return remote,shared_required,missing,requirements
 
 
-def save_remote_online_work_plan(binary,arguments,destination,run):
+def save_remote_online_work_plan(binary,arguments,destination,run,*,interactive=False):
     """Save public intent only; never open its referenced account/project files."""
     arguments=list(map(str,arguments))
-    if (len(arguments)!=14 or arguments[0]!='--remote-worker' or arguments[3]!='agent-work' or
-            arguments[6]!='project-work-changes'):
+    command='agent-work-pty' if interactive else 'agent-work'
+    changes='project-work-changes-pty' if interactive else 'project-work-changes'
+    kind='anv-online-interactive-reviewed-work-1' if interactive else 'anv-online-reviewed-work-1'
+    if type(interactive) is not bool:raise ValueError('Explicit work-plan mode required')
+    if (len(arguments)!=14 or arguments[0]!='--remote-worker' or arguments[3]!=command or
+            arguments[6]!=changes):
         raise ValueError('Exact remote online work intent required')
     printed=run([binary,'work-plan',destination,*arguments])['stdout']
     match=re.fullmatch(rb'([0-9a-f]{64})\n',printed)
@@ -237,7 +272,7 @@ def save_remote_online_work_plan(binary,arguments,destination,run):
     value=json.loads(saved[0],object_pairs_hook=unique_object)
     if (sha(saved[0])!=digest or not isinstance(value,dict) or set(value)!={'version','kind','args'} or
             type(value['version']) is not int or value['version']!=1 or
-            value['kind']!='anv-online-reviewed-work-1' or value['args']!=arguments):
+            value['kind']!=kind or value['args']!=arguments):
         raise ValueError('Saved online work intent differs from the requested public intent')
     return digest,saved
 
@@ -342,8 +377,10 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--prepare-only',action='store_true')
     mode.add_argument('--real-codex',action='store_true')
+    mode.add_argument('--real-codex-pty',action='store_true',help='Ordinary Linux owner, explicit remote worker, actual interactive Codex')
     args = parser.parse_args()
     trusted_worker_setup=remote_setup_selected(args)
+    interactive_requested=interactive_route_selected(args)
     tools=native_tools(args.git)
     output = Path(args.output).absolute()
     if os.name!='nt':output=output.resolve(strict=False)
@@ -355,6 +392,7 @@ def main():
               'online_work_plan_saved':False,'online_saved_work_plan_used':False,
               'worker_profile_created_from_trusted_description':False,
               'source_free_worker_check_before_provider_inputs':False,
+              'interactive_codex_requested':interactive_requested,'interactive_agent_qualified':False,
               'developer_workflow_pass':False,'full_product_completion':False,
               'publication_authorized':False,'commands':[],
               'raw_streams_private_not_for_automatic_upload':True,
@@ -384,8 +422,8 @@ def main():
     canary = 'anv-synthetic-project-'+secrets.token_hex(16)
     host_canary = 'anv-synthetic-host-'+secrets.token_hex(16)
     forbidden = [canary.encode(),host_canary.encode()]
-    def run(argv, expected=0, env=None, timeout=210, save=None):
-        operations = {'agent-profile','agent-work','migrate','doctor','project-stage','project-change-plan',
+    def run(argv, expected=0, env=None, timeout=210, save=None,terminal_runner=None):
+        operations = {'agent-profile','agent-work','agent-profile-pty','agent-work-pty','migrate','doctor','project-stage','project-change-plan',
                       'remote-work','remote-profile','remote-check','runtime-init','vault-init','keygen','version','work-plan','work-run'}
         if (str(argv[0]) == str(tools.get('bash')) and str(argv[1]) == str(ROOT/'packaging/install.sh')) or (str(argv[0])==str(tools.get('powershell')) and str(ROOT/'packaging/Install-Anv.ps1') in list(map(str,argv))):
             operation = 'install'
@@ -399,10 +437,18 @@ def main():
         report['phase'] = operation
         report['last_command_exit_code'] = None
         checkpoint()
-        code,streams = bounded_native_run(argv,host_env if env is None else env,timeout)
+        if terminal_runner is not None and (not interactive_requested or len(argv)!=4 or str(argv[1])!='work-run'):
+            raise ValueError('Interactive executor is reserved for the saved interactive invocation')
+        executor=bounded_native_run if terminal_runner is None else terminal_runner
+        code,streams = executor(argv,host_env if env is None else env,timeout)
+        if terminal_runner is not None and (type(code) is not int or not isinstance(streams,dict) or
+                set(streams)!={'stdout','stderr'} or not all(isinstance(raw,bytes) for raw in streams.values()) or
+                sum(map(len,streams.values()))>LIMIT):
+            raise ValueError('Bounded complete interactive capture required')
         report['last_command_exit_code'] = code
         report['fixed_wrapper_markers'] = sorted(set(report['fixed_wrapper_markers'])|{
-            marker for marker in MARKERS if any((marker+'\n').encode() in data for data in streams.values())})
+            marker for marker in MARKERS if any((marker+'\n').encode() in data if terminal_runner is None else
+                                                marker.encode() in data.splitlines() for data in streams.values())})
         if any(token in data for token in forbidden for data in streams.values()):
             raise ValueError('Synthetic project/host credential reached output')
         record = {'command':operation,'exit_code':code,
@@ -513,9 +559,17 @@ def main():
                           source_free_worker_check_before_provider_inputs=True,
                           worker_profile_sha256=selected_remote_sha)
             checkpoint()
+        interactive=None
+        profile_command,agent_command_name,changes_command='agent-profile','agent-work','project-work-changes'
+        plan_kind,task='anv-online-reviewed-work-1',TASK
+        if interactive_requested:
+            from online_agent_interactive import InteractiveCodexAcceptance
+            interactive=InteractiveCodexAcceptance(output,TASK)
+            profile_command,agent_command_name,changes_command='agent-profile-pty','agent-work-pty','project-work-changes-pty'
+            plan_kind,task='anv-online-interactive-reviewed-work-1',interactive.task
         profile = output/'agent-profile.json'
-        profile_sha = run([binary,'agent-profile',profile,'codex',args.auth_file,args.auth_sha,
-                           args.policy,args.policy_sha,args.image,TASK,'--separate-limited-account'])['stdout'].decode().strip()
+        profile_sha = run([binary,profile_command,profile,'codex',args.auth_file,args.auth_sha,
+                           args.policy,args.policy_sha,args.image,task,'--separate-limited-account'])['stdout'].decode().strip()
         if remote:
             execution = [binary,'--remote-worker',selected_remote,selected_remote_sha]
         else:
@@ -523,8 +577,8 @@ def main():
             run([binary,'runtime-init',state])
             execution = [binary,'--runtime-state',state]
         patch = output/'agent.patch'
-        agent_arguments=[*execution[1:],'agent-work',profile,profile_sha,
-                         'project-work-changes',owner/'owner.pub',snapshot,digest,args.image,plan,plan_sha,patch]
+        agent_arguments=[*execution[1:],agent_command_name,profile,profile_sha,
+                         changes_command,owner/'owner.pub',snapshot,digest,args.image,plan,plan_sha,patch]
         agent_command=[binary,*agent_arguments]
         saved_intent=None
         if remote:
@@ -533,20 +587,27 @@ def main():
             intents=output/'public-work-plans'
             private_directory(intents,tools)
             online_intent=intents/'online-agent.json'
-            intent_sha,saved_intent=save_remote_online_work_plan(binary,agent_arguments,online_intent,run)
+            intent_sha,saved_intent=save_remote_online_work_plan(binary,agent_arguments,online_intent,run,interactive=interactive_requested)
             report.update(online_work_plan_saved=True,online_work_plan_sha256=intent_sha,
-                          online_work_plan_kind='anv-online-reviewed-work-1')
+                          online_work_plan_kind=plan_kind)
             checkpoint()
             agent_command=[binary,'work-run',online_intent,intent_sha]
         streams = run(agent_command,env=host_env|{'ANV_PROJECT_TOKEN':canary,'ANV_HOST_CANARY':host_canary},
-                      timeout=1200,save='private-agent')
+                      timeout=1200,save='private-agent',terminal_runner=None if interactive is None else interactive.run)
         if remote:
             if regular(online_intent,65536)!=saved_intent:
                 raise ValueError('Saved online work intent changed during execution')
             report['online_saved_work_plan_used']=True
-        if b'ANV_ONLINE_PROJECT_BOUNDARY_PROBE_PASSED\n' not in streams['stdout'] or b'ANV_ACTUAL_CODEX_PROCESS_EXITED_ZERO\n' not in streams['stdout']:
-            raise ValueError('Actual Codex wrapper/boundary evidence missing')
-        report['online_boundary_path_facts']=boundary_path_facts(streams['stdout'],boundary['host_paths'],observed['system'])
+        if interactive is None:
+            if b'ANV_ONLINE_PROJECT_BOUNDARY_PROBE_PASSED\n' not in streams['stdout'] or b'ANV_ACTUAL_CODEX_PROCESS_EXITED_ZERO\n' not in streams['stdout']:
+                raise ValueError('Actual Codex wrapper/boundary evidence missing')
+        else:
+            require_interactive_completion(interactive.last_session,streams)
+            if b'ANV_ONLINE_PROJECT_BOUNDARY_PROBE_PASSED' not in streams['stdout'].splitlines():
+                raise ValueError('Actual interactive boundary evidence missing')
+            report['interactive_session']=interactive.last_session
+            report['interactive_guest_exit_status_verified']=False
+        report['online_boundary_path_facts']=boundary_path_facts(streams['stdout'],boundary['host_paths'],observed['system'],required=interactive is not None)
         report['windows_path_strings_are_data_only']=observed['system']=='windows'
         report['win32_credential_open_from_linux_worker_performed']=False
         report['real_codex_executed']=True
@@ -573,7 +634,7 @@ def main():
                     env=host_env|{'ANV_PROJECT_TOKEN':canary,'ANV_HOST_CANARY':host_canary},save='private-offline-retest')
         if regular(retest_patch)[0] or not all(marker in checked['stdout'] for marker in [b'ANV_OFFLINE_APPLICATION_TESTS_PASSED\n',b'ANV_PROJECT_CREDENTIAL_PATHS_AND_ENV_INACCESSIBLE\n']):
             raise ValueError('Fresh offline original-test retest failed or mutated selected files')
-        report['offline_boundary_path_facts']=boundary_path_facts(checked['stdout'],retest_boundary['host_paths'],observed['system'])
+        report['offline_boundary_path_facts']=boundary_path_facts(checked['stdout'],retest_boundary['host_paths'],observed['system'],required=interactive is not None)
         if created_remote is not None and regular(selected_remote,65536)!=created_remote:
             raise ValueError('Created worker profile changed during coding or isolated retest')
         if any(regular(Path(name)) != saved for name,saved in original_state.items()):
@@ -587,6 +648,9 @@ def main():
                       shared_linux_worker_used_for_online_and_offline_retest=remote,
                       qualified_scope='one actual native owner target and its explicit Linux backend; not a full platform/VM/aggregate release gate',
                       remaining_scope=['Other native owners/architectures/profiles need their own actual runs; PTY/recovery and full product contract remain'])
+        if interactive is not None:
+            report['interactive_agent_qualified']=True
+            report['remaining_scope']=['Other native owners/profiles and actual terminal/model runs require separate qualification; recovery and full product contract remain']
         report['phase']='complete'
         return 0
     except (OSError,ValueError,AssertionError,subprocess.SubprocessError) as error:

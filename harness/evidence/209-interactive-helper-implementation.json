@@ -1,0 +1,44 @@
+{
+  "kind": "anv-ordinary-owner-interactive-framing-review-208-1",
+  "files": {
+    "harness/online_agent_interactive.py": "bcc16352cd17560198060ae7d703373cbc89e01705bc53f9aee9c2c11fe9f7c3",
+    "harness/test_online_agent_interactive.py": "ad79a96b02258efb787e16c9b826383a749a931cae65ddc6db451aa0be6e8f3a",
+    "examples/online-agent/anv-codex-agent-pty": "0a7e39bc25ff837e6811e8cff0496da6f858e6a9de1af25cbdfff2054426420a",
+    "harness/test_online_codex_pty_wrapper.py": "eac843e5b389751e6231d4654b0209f139fff90833133c74b491bd95cf78f0e4"
+  },
+  "integration_owner": "backend_review owns online_agent_acceptance.py explicit remote-only --real-codex-pty branch; no edits by this author",
+  "control_path": [
+    "ordinary Linux owner installs/imports/stages existing signed synthetic fixture",
+    "native profile command agent-profile-pty binds dedicated limited provider auth path/digest, policy and immutable image",
+    "static work-plan saves kind anv-online-interactive-reviewed-work-1; new helper runs ONLY saved work-run under fresh owned Linux controlling PTY",
+    "same-source fixture boundary probe before provider-key open/login; real SDK thereafter gets own guest-private PTY",
+    "untrusted splitnonce marker schedules at most two CtrlC bytes only while canonical/echo/signals disabled",
+    "actual owner CLI wait/PTYEOF/stderrEOF/checked kernel termios and shared stdio flags restored; no helper model/result/cleanup authority",
+    "existing calculator-only file replay and original-file checks; fresh signed immutable-test offline guard establishes application behavior and credential negative; no returned app code runs on host"
+  ],
+  "helper_interface": {
+    "constructor": "InteractiveCodexAcceptance(output, base_task)",
+    "method": "run(argv, env, timeout) -> (code, {stdout:privatePTYbytes,stderr:privateCLIbytes})",
+    "facts": "last_session closed schema as agreed with driver owner; no paths/argv/raw/token bodies",
+    "task": "literal full nonce trigger absent from prompt; displayed occurrence is an input actuator only, not semantic completion"
+  },
+  "tests": {
+    "ordinary_uid1000_authored_cli_pty_controls_8": "PASS0.835s",
+    "wrapper_probe_and_credential_stdin_controls_5": "Prior source PASS0.031s; see final framing control producer.",
+    "integrated_driver_existing_plus_new_25": "PASS0.467s",
+    "py_compile_and_diff_check": "PASS",
+    "final_wrapper_framing_6": "PASS0.048s"
+  },
+  "synthetic_control_limits": "Authored CLI programs prove helper lifecycle/refusal only; no ANV backend/SDK/model operation was executed here.",
+  "actual_native_interactive_model_acceptance": "BLOCKED_PENDING_DEDICATED_LIMITED_ACCOUNT_AND_PINNED_REACHABLE_WORKER",
+  "raw_streams_private_not_automatically_uploaded": true,
+  "provider_auth_read_by_helper": false,
+  "returned_app_code_executed_on_host": false,
+  "full_product_completion": false,
+  "publication_authorized": false,
+  "prior_frozen_handoff": {
+    "path": "/workspace/scratch/anv208-interactive-helper-handoff.json",
+    "sha256": "ec28778d2fd08fa3ec747ebe7d64c613851e07d2ccb8189a3718599ab58cef2f"
+  },
+  "framing_change": "One fixed LF only before the synthetic immutable precheck; no ANSI stripping, generic/capability/finite paths unchanged."
+}

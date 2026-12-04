@@ -14,7 +14,8 @@ import completion
 
 class CompletionIntegrity(unittest.TestCase):
     def test_imported_verifiers_and_controls_are_fingerprinted(self):
-        pending=['podman_discovery','native_core','test_podman_capability_receipt','test_publication_matrix','test_completion']
+        pending=['podman_discovery','native_core','test_podman_capability_receipt','test_publication_matrix','test_completion',
+                 'online_agent_acceptance','test_online_agent_interactive','worker_installer_acceptance','test_worker_installer_acceptance']
         visited=set()
         while pending:
             name=pending.pop()

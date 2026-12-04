@@ -80,11 +80,19 @@ def verify_owner_command_failure(value):
         assert value['stderr_bytes']==len(raw) and value['stderr_sha256']==hashlib.sha256(raw).hexdigest()
 
 
+def launch_modes(flags):
+    """Explicit real interactive selection; never combine it with pre-auth mode."""
+    if flags==[]:return False,False
+    if flags==['--capability-only']:return True,False
+    if flags==['--interactive']:return False,True
+    raise ValueError('Choose one explicit owner acceptance mode')
+
+
 def main():
     if not __debug__:raise RuntimeError('Optimized fixture refused')
-    assert len(sys.argv)==3 or len(sys.argv)==4 and sys.argv[3]=='--capability-only'
+    assert len(sys.argv)>=3
+    capability_only,interactive=launch_modes(sys.argv[3:])
     assert sys.platform=='linux' and os.getuid()!=0
-    capability_only=len(sys.argv)==4
     base=Path(sys.argv[1]).resolve(strict=True)
     public=Path(sys.argv[2]).absolute()
     if capability_only:
@@ -105,11 +113,12 @@ def main():
           '--owner-uid',str(os.getuid()),'--owner-gid',str(os.getgid()),
           '--output',str(worker_output)]
     if capability_only:argv+=['--capability-only']
-    else:argv+=['--auth-file',str(base/'limited-provider.key'),'--auth-sha',inputs['auth_sha256'],
+    elif interactive:argv+=['--interactive']
+    if not capability_only:argv+=['--auth-file',str(base/'limited-provider.key'),'--auth-sha',inputs['auth_sha256'],
                 '--limited-account-attested']
     log=base/('root-capability-launcher-private.log' if capability_only else 'root-launcher-private.log')
     result=None
-    outcome='SOURCE_FREE_CAPABILITY_PRODUCER_EXIT' if capability_only else 'REAL_AGENT_ACCEPTANCE_PRODUCER_EXIT'
+    outcome='SOURCE_FREE_CAPABILITY_PRODUCER_EXIT' if capability_only else 'INTERACTIVE_AGENT_ACCEPTANCE_PRODUCER_EXIT' if interactive else 'REAL_AGENT_ACCEPTANCE_PRODUCER_EXIT'
     with log.open('xb') as stream:
         os.fchmod(stream.fileno(),0o600)
         try:
@@ -132,7 +141,7 @@ def main():
     code=result.returncode if result is not None else None
     receipt={'classification':outcome,'exit_code':code,
              'stages':stages,'ordinary_owner_uid':os.getuid(),'full_product_completion':False,
-             'raw_streams_private':True,'mode':'source-free-openssh-capability' if capability_only else 'real-agent-workflow',
+             'raw_streams_private':True,'mode':'source-free-openssh-capability' if capability_only else 'real-interactive-agent-workflow' if interactive else 'real-agent-workflow',
              'diagnostic_available':diagnostic_available,
              'test_account_limit_scope':'no provider input in capability-only mode' if capability_only else 'owner provider-limit attestation'}
     (public/'owner-producer.json').write_text(json.dumps(receipt,indent=2)+'\n')
@@ -179,8 +188,14 @@ def main():
                 'signed_public_projection_prepared','real_codex_executed','developer_workflow_pass',
                 'original_host_credentials_retained_and_unavailable',
                 'original_signed_tests_restored_for_fresh_offline_retest','no_model_code_executed_on_host']
+        if interactive:
+            fields+=['interactive_codex_requested','interactive_agent_qualified']
+            assert report.get('interactive_guest_exit_status_verified') is False, 'Interactive guest status must stay unverified'
         outcomes={'kind':'anv-developer-workflow-outcomes-1','producer_exit':result.returncode,
                   'full_product_completion':False}
+        if interactive:
+            outcomes['mode']='real-interactive-agent-workflow'
+            outcomes['interactive_guest_exit_status_verified']=False
         for name in fields:
             value=report.get(name,False);assert type(value) is bool;outcomes[name]=value
         for name in ['binary_sha256','driver_sha256','image_id','source_commit']:
