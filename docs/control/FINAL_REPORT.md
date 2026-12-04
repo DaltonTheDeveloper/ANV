@@ -1,6 +1,29 @@
 # Full product completion is BLOCKED
 
-## Current 181: Homebrew development tooling and actual package results
+## Current 182: collect failure stages; correct Homebrew private IPC
+
+Podman AMD64 repeats the300s full-case timeout at31a after its early controls.
+The cause is still unknown; no timeout/guard/cleanup criterion is waived. Added
+bounded read-only original-ID journal metadata and peer counter hints on failures
+only, before/after owned shutdown. Hints always remain unqualified and grant no
+liveness/absence/recovery authority. Review-found FD leakage and uncharged refused
+reads are fixed and reproduced in six passing local filesystem controls.
+[Original failures, reviews and exact scope](../../harness/evidence/182-failure-diagnostics-private-ipc.md).
+
+Both first688 Homebrew jobs reach installation but the old fixture profile blocks
+Homebrew's own Unix bind. The revised mandatory Internet-denial policy permits
+only private temporary-tree IPC, with IPv4/IPv6 and separate outside bind/connect/
+prefix/alias/parent-path controls. Short Darwin socket paths and original identity
+checks remain. Actual macOS policy/install results are pending; no macOS agent/
+backend or native secret-injection admission follows. Go/guard/modules unchanged.
+
+Full release BLOCKED/all80 aggregate gates pending; goal active, same branch/draft
+PR #2, no merge/publication. Inspect fresh diagnostics/native Homebrew results,
+then continue all remaining common native/VM/WSL2, PTY/recovery, enforced online/
+separate limited real-agent, trusted-app, final packages/repro/attack-matrix/review
+requirements. Runner/account choices remain owner-deferred.
+
+## Historical 181: Homebrew development tooling and actual package results
 
 Implemented macOS AMD64/ARM64 local archive/formula generation and a native
 install/test/remove fixture. Four local archive/URI/refusal controls pass;

@@ -12,6 +12,7 @@ from pathlib import Path
 import platform
 import pwd
 import secrets
+import socket
 import subprocess
 import sys
 import tempfile
@@ -21,7 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT/'packaging'))
 import build_homebrew
 
-PROFILE = '(version 1) (allow default) (deny network*)'
+PROFILE = ('(version 1) (allow default) (deny network*) '
+           '(allow network* network-outbound (subpath (param "ANV_TMP")))')
 VERSION_OUTPUT = b'anv 0.1.0-rc.1 (experimental; see RELEASE_GATE.json)\n'
 
 
@@ -74,9 +76,13 @@ def main():
     out = Path(args.output).resolve()
     assert not out.is_relative_to(ROOT), 'Evidence must stay outside checkout'
     out.mkdir(mode=0o755, exist_ok=False)
-    fixture = Path(tempfile.mkdtemp(prefix='anv-brew-fixture-')).resolve()
+    # Darwin AF_UNIX pathname limits also apply to Homebrew's nested IPC.
+    fixture = Path(tempfile.mkdtemp(prefix='anv-brew-', dir='/private/tmp')).resolve()
     for name in ['home', 'cache', 'tmp', 'logs']:
         (fixture/name).mkdir(mode=0o700)
+    ipc_root = (fixture/'tmp').resolve(strict=True)
+    assert ipc_root == fixture/'tmp' and not ipc_root.is_symlink()
+    ipc_identity = identity(ipc_root)
     retained = fixture/'home/synthetic-owner'
     retained.mkdir(mode=0o700)
     originals = {'.env': b'API_KEY=synthetic-brew-retained-control\n',
@@ -111,6 +117,8 @@ def main():
         assert not prefix.is_symlink() and identity(prefix) == prefix_identity
         assert not expected_repository.is_symlink() and identity(expected_repository) == repository_identity
         assert brew.resolve(strict=True) == brew_file and identity(brew_file) == brew_identity and sha(brew_file) == brew_sha
+        assert not ipc_root.is_symlink() and identity(ipc_root) == ipc_identity
+        assert ipc_root.stat().st_uid == os.geteuid() and ipc_root.stat().st_mode & 0o077 == 0
         assert all(sha(path) == digest for path, digest in held_archives.items())
         if namespace is not None:
             assert not namespace.is_symlink() and identity(namespace) == namespace_identity
@@ -119,7 +127,8 @@ def main():
             assert sha(formula_path) == formula_sha
         if keg is not None:
             assert not keg.is_symlink() and identity(keg) == keg_identity
-        actual = (['/usr/bin/sandbox-exec', '-p', PROFILE] if sandboxed else []) + [str(x) for x in argv]
+        actual = (['/usr/bin/sandbox-exec', '-D', 'ANV_TMP='+str(ipc_root), '-p', PROFILE]
+                  if sandboxed else []) + [str(x) for x in argv]
         run = subprocess.run(actual, cwd=fixture, env=env, capture_output=True, timeout=180)
         assert len(run.stdout) <= 1 << 20 and len(run.stderr) <= 1 << 20
         row = {'argv': actual, 'exit_code': run.returncode,
@@ -142,24 +151,92 @@ def main():
             self.wfile.write(b'ANV_BREW_NETWORK_POSITIVE\n')
         def log_message(self, *unused):
             pass
-    server = HTTPServer(('127.0.0.1', 0), Handler)
-    thread = threading.Thread(target=server.serve_forever, kwargs={'poll_interval': 0.05})
-    thread.start()
-    client = ("import socket,sys\ntry:\n s=socket.create_connection(('127.0.0.1',int(sys.argv[1])),2)\n"
+    class IPv6HTTPServer(HTTPServer):
+        address_family = socket.AF_INET6
+    servers = []
+    client = ("import socket,sys\ntry:\n s=socket.create_connection((sys.argv[1],int(sys.argv[2])),2)\n"
               " s.sendall(b'GET / HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n')\n data=b''\n"
               " while True:\n  part=s.recv(4096)\n  if not part:break\n  data+=part\n"
               " s.close();assert data.endswith(b'ANV_BREW_NETWORK_POSITIVE\\n');print('ANV_NETWORK_REACHED')\n"
               "except OSError as e:\n print('ANV_NETWORK_ERRNO='+str(e.errno));sys.exit(77 if e.errno in (1,13) else 3)\n")
     try:
-        assert command([sys.executable, '-c', client, str(server.server_port)], sandboxed=False) == b'ANV_NETWORK_REACHED\n'
+        for host, factory in [('127.0.0.1', HTTPServer), ('::1', IPv6HTTPServer)]:
+            server = factory((host, 0), Handler)
+            thread = threading.Thread(target=server.serve_forever, kwargs={'poll_interval': 0.05})
+            try:
+                thread.start()
+            except BaseException:
+                server.server_close()
+                raise
+            servers.append((host, server, thread))
+            assert command([sys.executable, '-c', client, host, str(server.server_port)], sandboxed=False) == b'ANV_NETWORK_REACHED\n'
         assert command([sys.executable, '-c', "print('ANV_BREW_SANDBOX_STARTED')"]) == b'ANV_BREW_SANDBOX_STARTED\n'
-        denial = command([sys.executable, '-c', client, str(server.server_port)], expected=77)
-        assert denial in [b'ANV_NETWORK_ERRNO=1\n', b'ANV_NETWORK_ERRNO=13\n'] and Handler.requests == 1
+        for host, server, _ in servers:
+            denial = command([sys.executable, '-c', client, host, str(server.server_port)], expected=77)
+            assert denial in [b'ANV_NETWORK_ERRNO=1\n', b'ANV_NETWORK_ERRNO=13\n'] and Handler.requests == 2
     finally:
-        server.shutdown()
-        server.server_close()
-        thread.join(timeout=5)
-        assert not thread.is_alive()
+        for _, server, thread in servers:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=5)
+            assert not thread.is_alive()
+    # Only the fixture's private temporary tree may carry Homebrew's own IPC.
+    # Outside-path refusal uses our own fresh socket, never an operator socket.
+    ipc = ("import socket,sys,os\ncreated=False\nlistener=socket.socket(socket.AF_UNIX)\n"
+           "try:\n listener.settimeout(2);listener.bind(sys.argv[1]);created=True;listener.listen(1)\n"
+           " client=socket.socket(socket.AF_UNIX);client.settimeout(2);client.connect(sys.argv[1])\n"
+           " peer,_=listener.accept();client.sendall(b'ANV_PRIVATE_IPC');assert peer.recv(64)==b'ANV_PRIVATE_IPC'\n"
+           " peer.close();client.close();print('ANV_PRIVATE_IPC_REACHED')\n"
+           "except OSError as e:\n print('ANV_IPC_ERRNO='+str(e.errno));sys.exit(77 if e.errno in (1,13) else 3)\n"
+           "finally:\n listener.close()\n if created:os.unlink(sys.argv[1])\n")
+    connect_ipc = ("import socket,sys\ns=socket.socket(socket.AF_UNIX);s.settimeout(2)\n"
+                   "try:\n s.connect(sys.argv[1]);s.sendall(b'ANV_CONNECT_CONTROL');print('ANV_IPC_CONNECTED')\n"
+                   "except OSError as e:\n print('ANV_IPC_ERRNO='+str(e.errno));sys.exit(77 if e.errno in (1,13) else 3)\n"
+                   "finally:s.close()\n")
+    outside_ipc = fixture/'outside-control.sock'
+    inside_ipc = ipc_root/'inside-control.sock'
+    assert not exists(outside_ipc) and not exists(inside_ipc)
+    assert command([sys.executable, '-c', ipc, inside_ipc]) == b'ANV_PRIVATE_IPC_REACHED\n'
+    sibling = fixture/'tmp-sibling'
+    sibling.mkdir(mode=0o700)
+    alias = ipc_root/'outside-alias'
+    alias.symlink_to(sibling, target_is_directory=True)
+    alias_identity = identity(alias)
+    outside_paths = [outside_ipc, sibling/'sibling.sock', ipc_root/'..'/'dotdot.sock', alias/'alias.sock']
+    assert all(len(os.fsencode(path)) <= 100 for path in [inside_ipc, *outside_paths]), 'Darwin IPC path bound'
+    for path in outside_paths:
+        assert not exists(path)
+        assert command([sys.executable, '-c', ipc, path], sandboxed=False) == b'ANV_PRIVATE_IPC_REACHED\n'
+        denied_ipc = command([sys.executable, '-c', ipc, path], expected=77)
+        assert denied_ipc in [b'ANV_IPC_ERRNO=1\n', b'ANV_IPC_ERRNO=13\n'] and not exists(path)
+        listener = socket.socket(socket.AF_UNIX)
+        listener.settimeout(0.2)
+        socket_identity = None
+        try:
+            listener.bind(str(path))
+            socket_identity = identity(path)
+            listener.listen(1)
+            assert command([sys.executable, '-c', connect_ipc, path], sandboxed=False) == b'ANV_IPC_CONNECTED\n'
+            connection, _ = listener.accept()
+            with connection:
+                assert connection.recv(64) == b'ANV_CONNECT_CONTROL'
+            denied_connect = command([sys.executable, '-c', connect_ipc, path], expected=77)
+            assert denied_connect in [b'ANV_IPC_ERRNO=1\n', b'ANV_IPC_ERRNO=13\n']
+            try:
+                unexpected, _ = listener.accept()
+            except socket.timeout:
+                pass
+            else:
+                unexpected.close()
+                raise AssertionError('Outside-path connection reached listener')
+        finally:
+            listener.close()
+            if socket_identity is not None:
+                assert not path.is_symlink() and identity(path) == socket_identity
+                path.unlink()
+    assert alias.is_symlink() and identity(alias) == alias_identity and alias.readlink() == sibling
+    alias.unlink()
+    assert not exists(outside_ipc) and not exists(inside_ipc)
     brew_version = command([brew, '--version']).decode('utf-8', 'strict')
     assert brew_version.startswith('Homebrew ')
     brew_config = command([brew, 'config']).decode('utf-8', 'strict')
@@ -232,6 +309,7 @@ def main():
               'trusted_homebrew_entrypoint_sha256': brew_sha,
               'archive_sha256': package_sha, 'formula_sha256': formula_sha,
               'same_archive_bytes_twice': True, 'network_positive_and_sandbox_denial': True,
+              'ipv4_ipv6_positives_and_denials': True, 'private_temp_unix_ipc_only_verified': True,
               'all_brew_commands_network_sandboxed': True, 'exact_installed_binary_version_and_brew_test': True,
               'owned_keg_and_tap_removed': True, 'prior_formulas_unchanged': True, 'synthetic_originals_retained': True,
               'commands': commands, 'builder_sha256': sha(ROOT/'packaging/build_homebrew.py'),

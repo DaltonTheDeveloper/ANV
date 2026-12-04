@@ -104,8 +104,11 @@ python3 harness/homebrew_package.py NATIVE_CORE_OUTPUT /absolute/new-evidence --
 ```
 
 It refuses existing ANV targets and creates a unique local tap without fetching
-a remote. All Homebrew commands inherit a mandatory deny-network OS profile,
-with real loopback/startup positives and a specific network-denial control.
+a remote. All Homebrew commands inherit a mandatory Internet-denial OS profile
+with only private temporary-tree Unix IPC allowed. IPv4/IPv6 loopback positives
+and refusals, startup, private IPC exchange, and outside/prefix/alias/parent-path
+bind/connect controls must pass. A short canonical private base avoids Darwin's
+Unix socket path limit; the fixed profile receives it as a separate parameter.
 Isolated HOME/cache/temp/logs, disabled update/analytics/cleanup/upgrade/autoremove,
 and recognized fixed configuration prevent ambient setup becoming an install
 fallback. Missing cached prerequisites or unsupported sandboxing refuse. There
@@ -114,9 +117,10 @@ is no online, force or generic cleanup fallback. Installed bytes/version and
 formula versions/synthetic original metadata must remain. Failure retains state.
 System Homebrew and the host remain trusted.
 
-Local inert-header archive/URI/refusal controls pass. Homebrew/Ruby and native
-macOS execution were NOT run on this Linux workspace; both native acceptance
-jobs are pending. This fixture's network profile is package-test administration,
+Local inert-header archive/URI/refusal controls pass. First native jobs reached
+installation but refused the old profile's blocked Homebrew IPC bind. The revised
+private-IPC policy is not yet natively qualified. Homebrew/Ruby/macOS execution
+were NOT run on this Linux workspace. This profile is package-test administration,
 not ANV macOS agent/backend or native secret-injection admission. Final
 distributable formula/bottle, signing/publication and full-product gates remain
 unqualified.

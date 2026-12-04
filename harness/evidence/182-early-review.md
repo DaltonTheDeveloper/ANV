@@ -1,0 +1,11 @@
+# Phase182 early failure-observer review
+
+Plan-only review of the supplied proposal and amended256-entry/2MiB/8-directory/20KiB-file bounds. No source implementation, root/backend/provider execution, tests or historical replay assessed in this early report. Verdict: a narrowly scoped FD-based failure observer is appropriate; it cannot identify the timeout cause or establish cleanup/quiescence.
+
+Required boundaries: use original fixture-owned root/private directory identities, no-follow directory-relative opens and fstat ownership/private-mode/type checks, rather than rediscovering/adopting a replacement path. Enumerate lazily under a global bound including unknown entries; avoid unbounded listdir/sort before the cap. Read only fixed recognized journal names and the fixed stats file, with no-follow/nonblocking single-link regular-file checks, cap+1 reads, real EOF and stable opened-file metadata. Unknown names/content must never be rendered or opened as generic fallback.
+
+Emit only canonical public IDs, bounded size/hash and a closed kind enum; a recorded done kind is merely text/filename evidence, not a completion, retirement, deletion or recovery grant. Stats require the exact helper classification/binary digest and closed typed bounded counters/outcomes; reject unknown/private fields rather than serializing them. Private transport/profile/config/vault/project files, process/engine scans and raw JSON/errors remain outside scope.
+
+Both before/after snapshots must remain qualification=false, quiescence=false and explicitly best effort. After peer shutdown does not join daemon handlers or prove no guest remains. Concurrent/partial publications may be excluded or marked unavailable, never promoted into a complete prefix. Observer failures and close faults should add only fixed counters and preserve the original error; they must not alter timers, shutdown, retry, teardown or the success receipt schema. Actual temporary-file controls should cover alias/FIFO/hardlink/oversize/partial/mutation/budget failures, private-value non-rendering and unchanged file bytes/ownership/modes.
+
+No inherent new blocker in the proposed scope, subject to implementation verification. The existing repeated AMD timeout and successful ARM attempts remain distinct observations; no cause or native/full-product qualification is inferred.

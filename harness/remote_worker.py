@@ -21,6 +21,7 @@ import traceback
 from reviewed_candidate import replay_patch
 from remote_receipt import validate_report
 from reviewed_controls import publish_evidence
+from remote_diagnostics import snapshot as failure_snapshot
 
 if not __debug__:
     raise RuntimeError('optimized remote acceptance refused')
@@ -101,6 +102,8 @@ def main():
     base = Path(tempfile.mkdtemp(prefix='anv-remote-acceptance-'))
     state = base/'state'; state.mkdir(mode=0o700)
     private = base/'private'; private.mkdir(mode=0o700)
+    state_identity = (state.lstat().st_dev, state.lstat().st_ino)
+    private_identity = (private.lstat().st_dev, private.lstat().st_ino)
     engine_home = base/'engine-home'; engine_home.mkdir(mode=0o700)
     new_file(engine_home/'auth.json', b'{"auths":{}}')
     resource_env = dict(ENV, HOME=str(engine_home), CONTAINERS_CONF=os.devnull,
@@ -261,12 +264,15 @@ def main():
         config.unlink(); config_dir.rmdir(); success = True
     except BaseException as e:
         report['qualification_pass'] = False; report['failure'] = {'type': type(e).__name__, 'message': str(e), 'traceback': traceback.format_exc()}
+        report['failure_state_before_peer_shutdown'] = failure_snapshot(state, private/'stats.json', binary_sha, state_identity, private_identity)
         raise
     finally:
         if server is not None and server.poll() is None:
             server.send_signal(signal.SIGTERM)
             try: server.wait(timeout=15)
             except subprocess.TimeoutExpired: server.kill(); server.wait(timeout=5)
+        if not success:
+            report['failure_state_after_peer_shutdown'] = failure_snapshot(state, private/'stats.json', binary_sha, state_identity, private_identity)
         report['fixture_config_removed_after_join'] = success
         if report['qualification_pass']:
             validate_report(report, source, binary_sha, a.backend)

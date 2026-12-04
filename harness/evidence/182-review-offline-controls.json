@@ -1,0 +1,14 @@
+{
+  "fdopen_failure": {
+    "opened": 1,
+    "raw_fds_left_open": 1
+  },
+  "failed_validation_budget": {
+    "actual_bytes_read": 2662400,
+    "reported_bytes_read": 0,
+    "claimed_global_limit": 2097152,
+    "global_limit_exceeded": true,
+    "qualification_pass": false,
+    "action_authority": false
+  }
+}
