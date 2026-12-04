@@ -255,7 +255,15 @@ func runOwnedConsoleChild(t *testing.T, mode string) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	startup := windows.StartupInfoEx{StartupInfo: windows.StartupInfo{Cb: uint32(unsafe.Sizeof(windows.StartupInfoEx{}))}, ProcThreadAttributeList: attributes.List()}
+	// The test controller has redirected stdio under native_core. Explicit NULL
+	// child std handles prevent inheriting that redirected table into the ConPTY;
+	// Windows supplies original console endpoints before the child starts. No
+	// host/global handle replacement or production admission fallback occurs.
+	// https://github.com/microsoft/terminal/issues/11276
+	startup := windows.StartupInfoEx{StartupInfo: windows.StartupInfo{
+		Cb: uint32(unsafe.Sizeof(windows.StartupInfoEx{})), Flags: windows.STARTF_USESTDHANDLES,
+		StdInput: 0, StdOutput: 0, StdErr: 0,
+	}, ProcThreadAttributeList: attributes.List()}
 	if e = windows.CreateProcess(application, command, nil, nil, false, windows.EXTENDED_STARTUPINFO_PRESENT|windows.CREATE_UNICODE_ENVIRONMENT, &environment[0], nil, &startup.StartupInfo, &process); e != nil {
 		t.Fatal("exact owned console child", e)
 	}

@@ -1,0 +1,7 @@
+# Phase 197 Windows ConPTY startup fixture: narrow independent review
+
+No scoped blocker. Static diff inspection confirms the only change replaces the owned child's STARTUPINFO literal with `STARTF_USESTDHANDLES` and explicit NULL standard input/output/error fields. The existing pseudoconsole attribute, exact child application/argv, private environment, `bInheritHandles=false`, process flags and native endpoint checks remain unchanged. No host/global standard handle is replaced, and no production admission or console fallback is added.
+
+The intended change lets Windows initialize the owned pseudoconsole child's original console endpoints instead of preserving the test controller's redirected standard handles. Whether this fixes the observed input-endpoint refusal remains an actual Windows CI question: this source review does not establish the precise historical failing subcall or corrected native behavior. All three mandatory native IO/mode/cancellation cases and their existing restoration/join/cleanup conditions remain intact; invalid endpoints still fail rather than acquiring result authority.
+
+Reviewed source: `internal/ownerterminal/terminal_conpty_windows_test.go`, SHA256 `742e442dc384c6f57c4e3eaf40c0f56cb1ebdc8e0766fab427c27352e048fd12`. Author manifest `/workspace/scratch/anv195-conpty-startup-fix.json` matched. Snapshot retained separately. No tests, cross-compilation, native Windows execution, provider/daemon operation or historical artifact replay was performed by this review. Author compile/vet results are separate evidence.

@@ -152,7 +152,7 @@ jobs:
             ${{ runner.temp }}/anv-real-codex-public/*.txt
           if-no-files-found: warn
       - name: Actual guarded interactive Codex tool capability
-        if: always() && !cancelled() && steps.finite_image_capability.outcome == 'success' && steps.ssh_owner_capability.outcome == 'success'
+        if: always() && !cancelled() && steps.finite_image_capability.outcome == 'success'
         run: |
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/anv-native-pty-private" "$RUNNER_TEMP/anv-native-pty-public"
@@ -189,7 +189,7 @@ jobs:
           path: ${{ runner.temp }}/anv-native-pty-public/*.json
           if-no-files-found: warn
       - name: Actual network-none empty-auth Codex UI startup
-        if: always() && !cancelled() && steps.finite_image_capability.outcome == 'success' && steps.ssh_owner_capability.outcome == 'success'
+        if: always() && !cancelled() && steps.finite_image_capability.outcome == 'success'
         run: |
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/anv-codex-ui-private" "$RUNNER_TEMP/anv-codex-ui-public"

@@ -1,6 +1,18 @@
 # ANV current status
 
-## Current 196: interactive coding path under native/UI verification
+## Current 197: first native terminal failures isolated
+
+Source854 passes Linux native terminal/core/owner workflows. Windows ConPTY child
+startup inherits redirected handles; its minimal startup correction is reviewed
+and awaits native execution. Darwin's new fixture hits an unbounded child-Wait
+error path; its correction is in progress. The old finite SSH capability probe
+also rejects while owned service cleanup passes; closed failure-stage diagnosis
+is in progress. Direct guarded PTY/UI controls now use their actual policy/image
+prerequisite independently of SSH, preserving the finite authentication gate.
+[Exact outcomes, corrections and reviews](../../harness/evidence/197-first-native-terminal-failures.md).
+All80 requirements remain unchanged; actual UI/model/native qualification pending.
+
+## Historical 196: interactive coding path under native/UI verification
 
 Explicit interactive profile, pinned remote PTY protocol, owned Linux worker
 terminal and Linux/macOS/Windows owner adapters are implemented and source-reviewed.
