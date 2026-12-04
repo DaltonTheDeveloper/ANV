@@ -6,8 +6,8 @@ Source6e04 passes policy/image, pinned same-connection SSH preflight and actual
 isolated terminal input/resize/tool execution with checked restoration/cleanup.
 The actual empty-auth Codex UI starts/exits safely but its display compatibility
 fails; local query handling is in progress. Windows admission/cancel/restore now
-pass, while Unicode/key input still fails. Darwin bounded fixture diagnosis and
-Homebrew official-core offline cache preparation continue separately.
+pass, while Unicode/key input still fails. The reviewed bounded Darwin fixture
+correction awaits native diagnosis; Homebrew official-core cache work continues.
 Closed finite SSH failure diagnostics preserve the earlier unexplained refusal.
 [Current results, reviews and remaining work](../../harness/evidence/198-linux-interactive-groundtruth.md).
 No authenticated model run/full product gate is complete; all80 requirements unchanged.

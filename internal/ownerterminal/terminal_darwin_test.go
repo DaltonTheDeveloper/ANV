@@ -21,14 +21,263 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-func darwinTestPTY(t *testing.T, rows, cols uint16) (*os.File, *os.File) {
+// A timed-out native child can still own a terminal or a copy of a pipe. Keep
+// that exact cohort, including its waiter, instead of closing/reusing its FDs.
+type darwinTestCohort struct {
+	files    []*os.File
+	cmd      *exec.Cmd
+	waited   chan error
+	readers  []<-chan struct{}
+	joined   bool
+	retained bool
+}
+
+var retainedDarwinTests struct {
+	sync.Mutex
+	cohorts []*darwinTestCohort
+}
+
+func (c *darwinTestCohort) own(t *testing.T, f *os.File) {
+	c.files = append(c.files, f)
+	t.Cleanup(func() {
+		if !c.retained {
+			if e := f.Close(); e != nil && !errors.Is(e, os.ErrClosed) {
+				t.Error("owned native fixture descriptor close refused")
+			}
+		}
+	})
+}
+
+func (c *darwinTestCohort) retain() {
+	if !c.retained {
+		c.retained = true
+		retainedDarwinTests.Lock()
+		retainedDarwinTests.cohorts = append(retainedDarwinTests.cohorts, c)
+		retainedDarwinTests.Unlock()
+	}
+}
+
+func darwinTestWait(waited <-chan error, deadline time.Time) (error, bool) {
+	select {
+	case e := <-waited:
+		return e, true
+	default:
+	}
+	remaining := time.Until(deadline)
+	if remaining <= 0 {
+		return nil, false
+	}
+	timer := time.NewTimer(remaining)
+	defer timer.Stop()
+	select {
+	case e := <-waited:
+		return e, true
+	case <-timer.C:
+		return nil, false
+	}
+}
+
+func (c *darwinTestCohort) start(t *testing.T, ctx context.Context, cmd *exec.Cmd) {
+	t.Helper()
+	if e := cmd.Start(); e != nil {
+		t.Fatal("owned native fixture child start refused")
+	}
+	c.cmd, c.waited = cmd, make(chan error, 1)
+	go func() { c.waited <- cmd.Wait() }() // Exactly one waiter for this child.
+	t.Cleanup(func() {
+		deadline, ok := ctx.Deadline()
+		if !ok {
+			c.retain()
+			t.Error("native fixture join has no deadline; exact cohort retained")
+			return
+		}
+		// This never targets a guessed PID or a replacement process. Cleanup
+		// remains within the original test deadline, even on failed assertions.
+		if !c.joined {
+			if e := cmd.Process.Kill(); e != nil && !errors.Is(e, os.ErrProcessDone) {
+				t.Error("exact native fixture child termination refused")
+			}
+			_, c.joined = darwinTestWait(c.waited, deadline)
+			if !c.joined {
+				c.retain()
+				t.Error("native fixture child join unknown; exact cohort retained")
+				return
+			}
+		}
+		for _, done := range c.readers {
+			if !darwinTestJoined(done, deadline) {
+				c.retain()
+				t.Error("native fixture reader join unknown; exact cohort retained")
+				return
+			}
+		}
+	})
+}
+
+func darwinTestJoined(done <-chan struct{}, deadline time.Time) bool {
+	select {
+	case <-done:
+		return true
+	default:
+	}
+	remaining := time.Until(deadline)
+	if remaining <= 0 {
+		return false
+	}
+	timer := time.NewTimer(remaining)
+	defer timer.Stop()
+	select {
+	case <-done:
+		return true
+	case <-timer.C:
+		return false
+	}
+}
+
+func darwinTestStage(value string) bool {
+	for _, known := range []string{"before-open", "before-raw", "before-output", "ready", "before-read", "before-resize", "before-read-cancel", "before-write-cancel", "write-cancelled", "before-finish", "before-restore-check", "finished"} {
+		if value == known {
+			return true
+		}
+	}
+	parts := strings.Split(value, ":")
+	if len(parts) != 2 || (parts[0] != "refused-open" && parts[0] != "refused-raw" && parts[0] != "refused-output") {
+		return false
+	}
+	for _, known := range []string{"raw-mode-mismatch", "attributes-before-raw", "descriptor-flags", "attribute-alias-mismatch", "foreground", "errno-not-terminal", "errno-bad-fd", "errno-io", "errno-permission", "errno-argument", "short-output", "other-native-refusal"} {
+		if parts[1] == known {
+			return true
+		}
+	}
+	return false
+}
+
+func darwinTestRefusal(phase string, e error) string {
+	class := "other-native-refusal"
+	if e == nil {
+		class = "short-output"
+	} else {
+		for _, entry := range []struct{ message, class string }{
+			{"raw mode did not match", "raw-mode-mismatch"},
+			{"attributes changed before raw mode", "attributes-before-raw"},
+			{"descriptor flags did not match", "descriptor-flags"},
+			{"attributes do not match its standard handles", "attribute-alias-mismatch"},
+			{"foreground", "foreground"},
+		} {
+			if strings.Contains(e.Error(), entry.message) {
+				class = entry.class
+				break
+			}
+		}
+		if class == "other-native-refusal" {
+			for _, entry := range []struct {
+				err   error
+				class string
+			}{{syscall.ENOTTY, "errno-not-terminal"}, {syscall.EBADF, "errno-bad-fd"}, {syscall.EIO, "errno-io"}, {syscall.EPERM, "errno-permission"}, {syscall.EINVAL, "errno-argument"}} {
+				if errors.Is(e, entry.err) {
+					class = entry.class
+					break
+				}
+			}
+		}
+	}
+	return "refused-" + phase + ":" + class
+}
+
+type darwinTestStageResult struct {
+	value string
+	valid bool
+}
+
+func darwinTestStages(ctx context.Context, input *os.File) (<-chan darwinTestStageResult, <-chan struct{}) {
+	stages, done := make(chan darwinTestStageResult, 1), make(chan struct{})
+	go func() {
+		defer close(done)
+		defer close(stages)
+		reader := bufio.NewReaderSize(input, 128)
+		for {
+			line, e := reader.ReadSlice('\n')
+			value := strings.TrimSuffix(string(line), "\n")
+			valid := e == nil && darwinTestStage(value)
+			select {
+			case stages <- darwinTestStageResult{value, valid}:
+			case <-ctx.Done():
+				return
+			}
+			if !valid {
+				return
+			}
+		}
+	}()
+	return stages, done
+}
+
+func TestDarwinFixtureJoinBudgetAndClosedStageProtocol(t *testing.T) {
+	// Pure deadline/protocol controls, not a substitute for native PTY work.
+	unknown := make(chan error)
+	if _, joined := darwinTestWait(unknown, time.Now().Add(10*time.Millisecond)); joined {
+		t.Fatal("unjoined child acquired a known outcome")
+	}
+	known := make(chan error, 1)
+	sentinel := errors.New("synthetic joined child refusal")
+	known <- sentinel
+	if e, joined := darwinTestWait(known, time.Now().Add(-time.Second)); !joined || !errors.Is(e, sentinel) {
+		t.Fatal("known joined refusal was lost")
+	}
+	unfinished := make(chan struct{})
+	if darwinTestJoined(unfinished, time.Now().Add(-time.Second)) {
+		t.Fatal("unfinished reader acquired a close grant")
+	}
+	close(unfinished)
+	if !darwinTestJoined(unfinished, time.Now().Add(-time.Second)) {
+		t.Fatal("known reader join was lost")
+	}
+	for _, unknown := range []string{"", "before-open\nsecret", "refused-private/path", "sk-synthetic-must-not-be-logged"} {
+		if darwinTestStage(unknown) {
+			t.Fatal("unreviewed stage accepted")
+		}
+	}
+	r, w, e := os.Pipe()
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer r.Close()
+	defer w.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	stages, done := darwinTestStages(ctx, r)
+	refusal := darwinTestRefusal("raw", errors.New("owner terminal raw mode did not match"))
+	private := "synthetic-private-path-or-error-not-for-log"
+	if got := darwinTestRefusal("open", fmt.Errorf("%s: %w", private, syscall.ENOTTY)); got != "refused-open:errno-not-terminal" || strings.Contains(got, private) || !darwinTestStage(got) {
+		t.Fatal("native refusal classification was not closed")
+	}
+	if _, e = io.WriteString(w, "before-open\n"+refusal+"\n"); e != nil || w.Close() != nil {
+		t.Fatal("synthetic stage writer")
+	}
+	for _, want := range []string{"before-open", "refused-raw:raw-mode-mismatch"} {
+		select {
+		case got := <-stages:
+			if !got.valid || got.value != want {
+				t.Fatal("closed first-failure stage lost")
+			}
+		case <-ctx.Done():
+			t.Fatal("closed stage deadline")
+		}
+	}
+	deadline, _ := ctx.Deadline()
+	if !darwinTestJoined(done, deadline) {
+		t.Fatal("owned stage reader not joined")
+	}
+}
+
+func darwinTestPTY(t *testing.T, cohort *darwinTestCohort, rows, cols uint16) (*os.File, *os.File) {
 	t.Helper()
 	fd, err := unix.Open("/dev/ptmx", unix.O_RDWR|unix.O_NOCTTY|unix.O_CLOEXEC|unix.O_NONBLOCK, 0)
 	if err != nil {
 		t.Fatal(err)
 	}
 	master := os.NewFile(uintptr(fd), "owned-darwin-test-master")
-	t.Cleanup(func() { _ = master.Close() })
+	cohort.own(t, master)
 	for _, request := range []uint{unix.TIOCPTYGRANT, unix.TIOCPTYUNLK} {
 		if err = unix.IoctlSetInt(fd, request, 0); err != nil {
 			t.Fatal(err)
@@ -48,7 +297,7 @@ func darwinTestPTY(t *testing.T, rows, cols uint16) (*os.File, *os.File) {
 		t.Fatal(err)
 	}
 	slave := os.NewFile(uintptr(slaveFD), "owned-darwin-test-slave")
-	t.Cleanup(func() { _ = slave.Close() })
+	cohort.own(t, slave)
 	if err = unix.IoctlSetWinsize(fd, unix.TIOCSWINSZ, &unix.Winsize{Row: rows, Col: cols}); err != nil {
 		t.Fatal(err)
 	}
@@ -59,6 +308,26 @@ func darwinTestCommand(ctx context.Context, mode string) *exec.Cmd {
 	cmd := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestDarwinOwnerTerminalProcess$")
 	cmd.Env = append(os.Environ(), "ANV_DARWIN_TERMINAL_TEST="+mode)
 	return cmd
+}
+
+func darwinTestMasterFD(t *testing.T, master *os.File) int {
+	t.Helper()
+	// File.Fd can change a pollable file's status flags. The cohort owns this
+	// exact File until all users join, so obtain its descriptor without that
+	// conversion and require nonblocking native test I/O throughout.
+	raw, e := master.SyscallConn()
+	if e != nil {
+		t.Fatal("owned native master reference refused")
+	}
+	fd := -1
+	if raw.Control(func(value uintptr) { fd = int(value) }) != nil || fd < 3 {
+		t.Fatal("owned native master descriptor refused")
+	}
+	flags, e := unix.FcntlInt(uintptr(fd), unix.F_GETFL, 0)
+	if e != nil || flags&unix.O_NONBLOCK == 0 {
+		t.Fatal("owned native master must remain nonblocking")
+	}
+	return fd
 }
 
 func darwinTestReadMaster(ctx context.Context, fd int, want []byte) error {
@@ -99,77 +368,103 @@ func darwinTestReadMaster(ctx context.Context, fd int, want []byte) error {
 // This uses a newly allocated native PTY and a fresh session/process. It never
 // replaces the test runner's standard descriptors or controlling terminal.
 func TestDarwinOwnedTerminalRoundTripResizeCancelAndRestore(t *testing.T) {
-	master, slave := darwinTestPTY(t, 31, 97)
+	cohort := &darwinTestCohort{}
+	master, slave := darwinTestPTY(t, cohort, 31, 97)
+	masterFD := darwinTestMasterFD(t, master)
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
 	controlRead, controlWrite, err := os.Pipe()
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer controlRead.Close()
-	defer controlWrite.Close()
+	cohort.own(t, controlRead)
+	cohort.own(t, controlWrite)
 	cmd := darwinTestCommand(ctx, "roundtrip")
 	cmd.Stdin, cmd.Stdout, cmd.ExtraFiles = slave, slave, []*os.File{controlWrite}
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true, Setctty: true, Ctty: 0}
-	if err = cmd.Start(); err != nil {
-		t.Fatal(err)
+	cohort.start(t, ctx, cmd)
+	if e := controlWrite.Close(); e != nil {
+		t.Fatal("owned native stage writer close refused")
 	}
-	_ = controlWrite.Close()
-	reader := bufio.NewReader(controlRead)
+	stages, stagesDone := darwinTestStages(ctx, controlRead)
+	cohort.readers = append(cohort.readers, stagesDone)
+	lastStage := "none"
 	expect := func(want string) {
 		t.Helper()
-		line, e := reader.ReadString('\n')
-		if e != nil || line != want+"\n" {
-			cancel()
-			_ = cmd.Wait()
-			t.Fatalf("native helper stage %q: %q / %v / %s", want, line, e, stderr.String())
+		for {
+			select {
+			case observed, ok := <-stages:
+				if !ok || !observed.valid {
+					t.Fatalf("native helper stage refused before cleanup; required=%s last_closed_stage=%s", want, lastStage)
+				}
+				lastStage = observed.value
+				if strings.HasPrefix(lastStage, "refused-") {
+					t.Fatalf("native helper predicate refused before cleanup; required=%s last_closed_stage=%s", want, lastStage)
+				}
+				if lastStage == want {
+					return
+				}
+			case <-ctx.Done():
+				cohort.retain() // The stage reader can still own its exact pipe.
+				t.Fatalf("native helper stage deadline before cleanup; required=%s last_closed_stage=%s", want, lastStage)
+			}
 		}
 	}
 	expect("ready")
-	if err = darwinTestReadMaster(ctx, int(master.Fd()), []byte("anv-native-owner-output")); err != nil {
-		cancel()
-		_ = cmd.Wait()
+	if err = darwinTestReadMaster(ctx, masterFD, []byte("anv-native-owner-output")); err != nil {
+		t.Fatal("owned native output refused before cleanup")
+	}
+	if err = unix.IoctlSetWinsize(masterFD, unix.TIOCSWINSZ, &unix.Winsize{Row: 41, Col: 123}); err != nil {
 		t.Fatal(err)
 	}
-	if err = unix.IoctlSetWinsize(int(master.Fd()), unix.TIOCSWINSZ, &unix.Winsize{Row: 41, Col: 123}); err != nil {
-		cancel()
-		_ = cmd.Wait()
-		t.Fatal(err)
-	}
-	if n, e := unix.Write(int(master.Fd()), []byte{'x', '\r', 0x1b}); e != nil || n != 3 {
-		cancel()
-		_ = cmd.Wait()
+	if n, e := unix.Write(masterFD, []byte{'x', '\r', 0x1b}); e != nil || n != 3 {
 		t.Fatalf("owned PTY input: %d / %v", n, e)
 	}
 	// Do not drain output until the child has proved cancellation against a full
 	// native PTY output queue. The separate pipe carries only test stage names.
 	expect("write-cancelled")
 	drainCtx, drainCancel := context.WithCancel(ctx)
-	var drain sync.WaitGroup
-	drain.Add(1)
+	drained := make(chan struct{})
+	cohort.readers = append(cohort.readers, drained)
 	go func() {
-		defer drain.Done()
+		defer close(drained)
 		b := make([]byte, 32768)
 		for drainCtx.Err() == nil {
-			p := []unix.PollFd{{Fd: int32(master.Fd()), Events: unix.POLLIN}}
+			p := []unix.PollFd{{Fd: int32(masterFD), Events: unix.POLLIN}}
 			if _, e := unix.Poll(p, 50); e != nil && e != unix.EINTR {
 				return
 			}
 			if p[0].Revents&unix.POLLIN != 0 {
-				_, _ = unix.Read(int(master.Fd()), b)
+				_, _ = unix.Read(masterFD, b)
 			} else if p[0].Revents&(unix.POLLHUP|unix.POLLERR|unix.POLLNVAL) != 0 {
 				return
 			}
 		}
 	}()
 	expect("finished")
-	err = cmd.Wait()
+	deadline, _ := ctx.Deadline()
+	err, cohort.joined = darwinTestWait(cohort.waited, deadline)
 	drainCancel()
-	drain.Wait()
+	if !cohort.joined {
+		cohort.retain()
+		t.Fatal("native owner helper join unknown; exact cohort retained")
+	}
+	select {
+	case <-drained:
+	case <-ctx.Done():
+		cohort.retain()
+		t.Fatal("native fixture drain join unknown; exact cohort retained")
+	}
+	select {
+	case <-stagesDone:
+	case <-ctx.Done():
+		cohort.retain()
+		t.Fatal("native fixture stage reader join unknown; exact cohort retained")
+	}
 	if err != nil {
-		t.Fatalf("native owner helper: %v / %s", err, stderr.String())
+		t.Fatal("native owner helper exit refused after checked join")
 	}
 }
 
@@ -182,7 +477,8 @@ func TestDarwinOwnerTerminalRefusesRedirectedAndInvalidGeometry(t *testing.T) {
 			} else if mode == "oversized" {
 				rows = 4097
 			}
-			master, slave := darwinTestPTY(t, rows, 97)
+			cohort := &darwinTestCohort{}
+			master, slave := darwinTestPTY(t, cohort, rows, 97)
 			_ = master
 			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 			defer cancel()
@@ -194,8 +490,16 @@ func TestDarwinOwnerTerminalRefusesRedirectedAndInvalidGeometry(t *testing.T) {
 			if mode == "redirected" {
 				cmd.Stdout = io.Discard
 			}
-			if err := cmd.Run(); err != nil {
-				t.Fatalf("refusal helper: %v / %s", err, stderr.String())
+			cohort.start(t, ctx, cmd)
+			deadline, _ := ctx.Deadline()
+			waitError, joined := darwinTestWait(cohort.waited, deadline)
+			cohort.joined = joined
+			if !cohort.joined {
+				cohort.retain()
+				t.Fatal("native refusal helper join unknown; exact cohort retained")
+			}
+			if waitError != nil {
+				t.Fatal("native refusal helper exit refused after checked join")
 			}
 		})
 	}
@@ -275,6 +579,7 @@ func TestDarwinOwnerTerminalProcess(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	stage("before-open")
 	before, err := unix.IoctlGetTermios(0, unix.TIOCGETA)
 	if err != nil {
 		t.Fatal(err)
@@ -285,6 +590,7 @@ func TestDarwinOwnerTerminalProcess(t *testing.T) {
 	}
 	native, err := openNative()
 	if err != nil {
+		stage(darwinTestRefusal("open", err))
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = native.finish() })
@@ -296,13 +602,18 @@ func TestDarwinOwnerTerminalProcess(t *testing.T) {
 	if rows, cols, e := native.size(); e != nil || rows != 31 || cols != 97 {
 		t.Fatalf("initial geometry: %d x %d / %v", rows, cols, e)
 	}
+	stage("before-raw")
 	if err = native.enterRaw(); err != nil {
+		stage(darwinTestRefusal("raw", err))
 		t.Fatal(err)
 	}
+	stage("before-output")
 	if n, e := native.write(context.Background(), []byte("anv-native-owner-output")); e != nil || n != len("anv-native-owner-output") {
+		stage(darwinTestRefusal("output", e))
 		t.Fatalf("owned output: %d / %v", n, e)
 	}
 	stage("ready")
+	stage("before-read")
 	input := make([]byte, 3)
 	for at := 0; at < len(input); {
 		n, e := native.read(context.Background(), input[at:])
@@ -314,15 +625,18 @@ func TestDarwinOwnerTerminalProcess(t *testing.T) {
 	if !bytes.Equal(input, []byte{'x', '\r', 0x1b}) {
 		t.Fatal("raw owner input changed")
 	}
+	stage("before-resize")
 	if rows, cols, e := native.size(); e != nil || rows != 41 || cols != 123 {
 		t.Fatalf("resized geometry: %d x %d / %v", rows, cols, e)
 	}
+	stage("before-read-cancel")
 	readCtx, cancelRead := context.WithTimeout(context.Background(), 100*time.Millisecond)
 	if _, e := native.read(readCtx, make([]byte, 1)); !errors.Is(e, context.DeadlineExceeded) {
 		cancelRead()
 		t.Fatalf("native read cancellation: %v", e)
 	}
 	cancelRead()
+	stage("before-write-cancel")
 	writeCtx, cancelWrite := context.WithTimeout(context.Background(), 100*time.Millisecond)
 	if n, e := native.write(writeCtx, bytes.Repeat([]byte{'x'}, 4<<20)); !errors.Is(e, context.DeadlineExceeded) || n >= 4<<20 {
 		cancelWrite()
@@ -330,6 +644,7 @@ func TestDarwinOwnerTerminalProcess(t *testing.T) {
 	}
 	cancelWrite()
 	stage("write-cancelled")
+	stage("before-finish")
 	readDone := make(chan error, 1)
 	go func() { _, e := native.read(context.Background(), make([]byte, 1)); readDone <- e }()
 	if err = native.finish(); err != nil {
@@ -346,6 +661,7 @@ func TestDarwinOwnerTerminalProcess(t *testing.T) {
 	if err = native.finish(); err != nil {
 		t.Fatal(err)
 	}
+	stage("before-restore-check")
 	after, err := unix.IoctlGetTermios(0, unix.TIOCGETA)
 	if err != nil || *after != *before {
 		t.Fatal("native termios was not exactly restored")

@@ -4,7 +4,19 @@ Same `feat/anv-v0.1-verification`, draft [PR #2](https://github.com/DaltonTheDev
 Full MIT cross-platform v0.1 release BLOCKED; goal active. The full80-gate
 [contract](../../harness/COMPLETION_CONTRACT.json) has not been reduced.
 
-## Current 197: first native terminal failures isolated
+## Current 198: actual guarded Linux terminal tool passes
+
+Source6e04 passes policy/image, pinned same-connection SSH preflight and actual
+isolated terminal input/resize/tool execution with checked restoration/cleanup.
+The actual empty-auth Codex UI starts/exits safely but its display compatibility
+fails; local query handling is in progress. Windows admission/cancel/restore now
+pass, while Unicode/key input still fails. The reviewed bounded Darwin fixture
+correction awaits native diagnosis; Homebrew official-core cache work continues.
+Closed finite SSH failure diagnostics preserve the earlier unexplained refusal.
+[Current results, reviews and remaining work](../../harness/evidence/198-linux-interactive-groundtruth.md).
+No authenticated model run/full product gate is complete; all80 requirements unchanged.
+
+## Historical 197: first native terminal failures isolated
 
 Source854 passes Linux native terminal/core/owner workflows. Windows ConPTY child
 startup inherits redirected handles; its minimal startup correction is reviewed

@@ -6,13 +6,16 @@ to an explicitly administered Linux Docker worker. Local direct execution also
 exists for an explicit root operator with root-owned private inputs; silently
 sudoing a normal user's profile is refused.
 
-Actual Linux native direct-network isolation and the actual Codex image's
-source-free tool/bootstrap check pass at source `b4d9297`. Authenticated
-acceptance is pending: the designated Actions secret resolves empty in run
-`47275373320`, before any provider call. The full release remains BLOCKED;
-interactive online PTY, online recovery, Claude/generic online agents and the full
-native/VM/WSL2 matrix remain required work. A successful single workflow will not
-complete the cross-platform contract.
+At source `6e04ce9`, actual Linux policy/image checks, pinned same-connection
+SSH preflight and guarded interactive tool input/resize pass. The actual offline
+empty-auth Codex UI starts and exits with checked restoration/cleanup, but its
+display compatibility still fails. The interactive path is implemented and under
+repair/verification. The last real-mode attempt (`47301297743`) received an empty
+`ANV_TEST_OPENAI_API_KEY` binding before any provider call; the credential-free
+checks do not establish whether provisioning has changed. Authenticated coding
+acceptance, online recovery, Claude/generic agents and the full native/VM/WSL2
+matrix remain required. The full release is BLOCKED; a successful single workflow
+does not complete the cross-platform contract.
 
 ## Prepare the worker
 
@@ -145,9 +148,10 @@ added. A wrapper run directly outside ANV does not attest an admitted sandbox.
 ## Interactive terminal path under verification
 
 The explicit interactive profile and pinned remote command are implemented.
-Actual Codex TUI startup, native guarded interaction and authenticated app
-acceptance are still required. Those compatibility checks are remaining work
-separate from the unavailable Actions account. Use the finite workflow above
+Actual Linux guarded tool interaction passes, and empty-auth Codex TUI startup
+and controlled exit work; the production display filter rejects startup query
+compatibility. That repair and authenticated app acceptance remain required,
+separate from the test account binding. Use the finite workflow above
 for its existing independently scoped behavior; a successful terminal component
 test does not qualify a real coding session.
 
