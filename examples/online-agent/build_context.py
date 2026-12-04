@@ -6,6 +6,7 @@ official package. Docker builds use the generated context with --network=none.
 import argparse
 import base64
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -54,13 +55,15 @@ def verified_snapshot(source, destination, expected):
         os.close(fd)
 
 
-def prepare(architecture, output, archive=None, fetch=False):
+def prepare(architecture, output, archive=None, fetch=False, node_cache=None, npm_archives=None):
     if not __debug__:
         raise ValueError('Optimized input validation refused')
     lock_raw = (HERE/'codex.lock.json').read_bytes()
     lock = json.loads(lock_raw)
     if architecture not in lock['packages'] or (archive is None) == (not fetch):
         raise ValueError('Choose one explicit archive or --fetch')
+    if npm_archives is not None and node_cache is None:
+        raise ValueError('Npm archives require an explicit approved node cache')
     output = Path(output).absolute()
     if os.path.lexists(output) or output.parent.is_symlink() or not output.parent.is_dir():
         raise ValueError('Fresh context under an existing trusted parent required')
@@ -113,6 +116,18 @@ def prepare(architecture, output, archive=None, fetch=False):
             shutil.copyfile(HERE/name, target)
             target.chmod(0o555)
             manifest[name] = {'bytes': target.stat().st_size, 'sha256': digest_file(target).hex()}
+        node_record=None
+        if node_cache is not None:
+            spec=importlib.util.spec_from_file_location('anv_build_node_cache',Path(__file__).with_name('build_node_cache.py'))
+            cache_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(cache_module)
+            node_record=cache_module.prepare_cache(node_cache,output/'npm-archives',archives=npm_archives,fetch=fetch and npm_archives is None)
+            node_base=node_record['node_base']
+            (output/'npm-cache.json').write_text(json.dumps(node_record,separators=(',',':'))+'\n')
+            (output/'npm-cache.json').chmod(0o444)
+            shutil.copyfile(HERE/'anv-npm-ci',output/'anv-npm-ci')
+            (output/'anv-npm-ci').chmod(0o555)
+            for target in [output/'npm-cache.json',output/'anv-npm-ci',*(output/'npm-archives').iterdir()]:
+                manifest[str(target.relative_to(output))]={'bytes':target.stat().st_size,'sha256':digest_file(target).hex()}
         codex = '/opt/codex/vendor/'+pin['target']+'/bin/codex'
         rg = '/opt/codex/vendor/'+pin['target']+'/codex-path/rg'
         dockerfile = f'''# Public owner-built dependency image; no auth or application source.
@@ -133,6 +148,12 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 USER 65534:65534
 WORKDIR /work
 '''
+        if node_record is not None:
+            dockerfile=dockerfile.replace('FROM '+lock['python_base']+' AS runtime\n',
+                'FROM '+node_base+' AS node_tooling\nFROM '+lock['python_base']+' AS runtime\n',1)
+            dockerfile=dockerfile.replace('FROM scratch\n','FROM scratch\nCOPY --from=node_tooling / /\n',1)
+            dockerfile=dockerfile.replace('COPY vendor /opt/codex/vendor\n',
+                'COPY npm-archives /opt/anv/npm-archives\nCOPY npm-cache.json /opt/anv/npm-cache.json\nCOPY anv-npm-ci /usr/local/bin/anv-npm-ci\nCOPY vendor /opt/codex/vendor\n',1)
         (output/'Dockerfile').write_text(dockerfile)
         record = {'kind': 'anv-owner-built-codex-context-1', 'architecture': architecture,
                   'codex_version': lock['codex_version'], 'upstream_package_sha256': digest_file(package).hex(),
@@ -142,6 +163,9 @@ WORKDIR /work
                   'verified_anv_outer_sandbox_required': True,
                   'contains_auth_or_project_source': False, 'native_execution_verified': False,
                   'full_product_completion': False, 'publication_authorized': False}
+        if node_record is not None:
+            record['node_base']=node_base
+            record['public_npm_cache']=node_record
         (output/'context.json').write_text(json.dumps(record, indent=2)+'\n')
         return record
 
@@ -153,8 +177,10 @@ def main():
     acquisition = parser.add_mutually_exclusive_group(required=True)
     acquisition.add_argument('--archive')
     acquisition.add_argument('--fetch', action='store_true')
+    parser.add_argument('--node-cache',metavar='APPROVED_LOCK',help='Explicit bounded approved public npm cache lock; enables Node/npm tooling')
+    parser.add_argument('--npm-archives',metavar='DIRECTORY',help='Already acquired SHA512-hex .tgz files; requires --node-cache')
     args = parser.parse_args()
-    record = prepare(args.architecture, args.output, args.archive, args.fetch)
+    record = prepare(args.architecture, args.output, args.archive, args.fetch,args.node_cache,args.npm_archives)
     print('Prepared pinned official Codex '+record['codex_version']+' public image context; build and acceptance remain separate')
 
 

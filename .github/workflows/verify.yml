@@ -26,6 +26,7 @@ jobs:
       - run: python3 -m unittest discover -s harness -p test_homebrew_package.py
       - run: python3 -m unittest discover -s harness -p test_online_agent_acceptance.py
       - run: python3 -m unittest discover -s harness -p test_online_agent_interactive.py
+      - run: python3 -m unittest discover -s harness -p test_online_npm_cache.py
       - run: python3 -m unittest discover -s harness -p test_online_boundary_paths.py
       - run: python3 -m unittest discover -s harness -p test_online_test_inputs.py
       - run: python3 -m unittest discover -s harness -p test_online_codex_wrapper.py

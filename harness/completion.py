@@ -37,6 +37,7 @@ SOURCE_PATHS = ['.gitignore', '.gitattributes', 'cmd', 'internal', 'go.mod', 'go
                 'harness/homebrew_package.py', 'harness/homebrew_fixture.py', 'harness/test_homebrew_package.py',
                 'harness/online_agent_acceptance.py', 'harness/test_online_agent_acceptance.py',
                 'harness/online_agent_interactive.py', 'harness/test_online_agent_interactive.py',
+                'harness/online_dependency_acceptance.py', 'harness/test_online_npm_cache.py',
                 'harness/worker_installer_acceptance.py', 'harness/test_worker_installer_acceptance.py',
                 'harness/online_acceptance_platform.py', 'harness/online_agent_owner_acl.ps1',
                 'harness/test_online_boundary_paths.py',

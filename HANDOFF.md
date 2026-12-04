@@ -6,17 +6,20 @@ Read [AGENTS.md](AGENTS.md), [current report](docs/control/FINAL_REPORT.md), [re
 
 ## Current developer outcome
 
-- Source `c46e122` passes all six native Linux/macOS/Windows AMD64/ARM64 component jobs and assembly, including original terminal input/resize/cancellation/restoration and ordinary-owner install/import preparation.
+- Source `a734844` passes all six native Linux/macOS/Windows AMD64/ARM64 component jobs and assembly. This reuses the existing terminal and owner preparation controls; it does not qualify the full product.
 - Both Mac development Homebrew packages pass install, test, normal uninstall and untap with private-group/no-sudo/network/IPC/retention/cleanup predicates. This is development-package proof, not final product release proof.
 - Latest real-mode attempt at `4f3906a`, [run 47342246717](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47342246717), passes policy, immutable Codex image, pinned SSH capability and guarded interactive tool controls. Credential staging receives an empty `ANV_TEST_OPENAI_API_KEY` binding. No provider/model request occurs.
 - Actual Codex offline UI now PASSES at `059818e`, run47348296262: SDK start, whole-stream production filter, one Ctrl-C exit, EOF/join, owner restoration and guard cleanup. Network none, no auth/model. [Closed component result](harness/evidence/206-actual-codex-ui-success.json).
 - The same run's separate SSH fixture fails before auth with a rejected70-byte shell-warning prefix, callback0. Exact text/cause are unproven; a stricter protected varlib execution route is implemented/reviewed, with new actual8824 SSH readiness and exact retirement now PASS. The earlier059 run remains failed; its old warning cause is unproven.
 - Reusable trusted Linux worker installer, ordinary-owner installation/profile/check driver and isolated provider-free CI route are implemented and reviewed. Actual8824 native product installation→ordinary-owner pinned profile/remote-check now PASSES, with the service intentionally active/retained. VM/no-share/WSL2 and full recovery remain unfinished.
+- Native ARM64 installation/profile/check also passes at `ef2668c`. Saved ordinary-owner interactive Codex execution is implemented at `a734844`; authenticated application edit/test remains unqualified.
+- Optional approved public npm cache/tooling is implemented for the same immutable agent image. Its new native install/test, script opt-in and empty-cache controls are pending. Default image context remains unchanged. No package code executes on the owner during cache preparation.
+- Current `a734844` Podman finite run has two discovery Work failures with intentional retention (AMD64 legacy and ARM64 remote signed); 22 other jobs pass. These failures remain open and retained, with diagnosis separate from the Node workflow.
 
 ## Next implementation work
 
 1. Once the designated spending-limited Actions binding changes, execute the first actual finite Linux coding loop: install/import/real agent edit/test/manual patch/fresh isolated retest. Do not repeat empty-binding checks or use alternate credentials.
-2. Qualify the implemented ordinary-owner interactive mode with the explicit attested [CI option](docs/INTERACTIVE_ACCEPTANCE.md). A marker is only an exit trigger; real application and boundary proofs remain mandatory. Native Mac/Windows actual coding remains required.
+2. Execute the provider-free native Node dependency workflow on AMD64 and ARM64; fix concrete failures. Qualify the implemented ordinary-owner interactive mode once account provisioning changes. A marker is only an exit trigger; real application and boundary proofs remain mandatory. Native Mac/Windows actual coding remains required.
 3. Finish safe active/crash recovery using original nonreusable object witnesses and a qualified provider late-operation retirement barrier. Never reconstruct Work custody from JSON, adopt unknown objects or replay unacknowledged operations. No destructive recovery adapter is approved yet.
 4. Complete shared VM/no-share/WSL2 deployment, dependencies, other agents/backends/profiles, trusted-application injection/faults and final packages/reproducibility/matrix/review. Both native Linux installer architectures pass; reuse those proofs.
 
