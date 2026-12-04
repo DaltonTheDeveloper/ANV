@@ -1,11 +1,61 @@
 # ANV review brief
 
-Updated 2026-12-04, increment 182. Same `feat/anv-v0.1-verification` and
+Updated 2026-12-04, increment 183. Same `feat/anv-v0.1-verification` and
 [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Full product BLOCKED; goal active; all 80 aggregate completion gates pending.**
 These aggregate gates each require more than the passing component tests.
 
+## Review priorities and ways to speed up
+
+The full product is unfinished. Passing component checks do not satisfy any
+aggregate gate by themselves. Audit the current evidence, source commits and
+scope limits before comparing test counts or increment numbers.
+
+1. Read [PROGRESS.md](../../PROGRESS.md), this brief, [HANDOFF.md](../../HANDOFF.md),
+   [the contract](../../harness/COMPLETION_CONTRACT.json) and [release gate](../../RELEASE_GATE.json).
+2. Verify the current evidence below; separate original receipt inspection from
+   independent execution. Earlier Podman timeouts remain unexplained.
+3. Check the Homebrew fixture's nested-sandbox failure. Preserve the mandatory
+   outer policy. Installed Homebrew has a supported nested-sandbox opt-in only
+   under a custom prefix and an unprivileged user; neither prerequisite is
+   established for this fixture. Do not fake its inherited-sandbox descriptor,
+   patch Homebrew, or assume an unsupported NO_SANDBOX variable works.
+4. Concentrate implementation on the common cross-platform sandboxed coding
+   workflow and its real acceptance. Avoid repeatedly replaying unchanged
+   green receipts, writing more status history, or increasing timeouts without
+   a demonstrated cause. Use existing CI runs rather than duplicate dispatches.
+5. Review VM/no-share/WSL2 admission, PTY cancellation/recovery, enforced network
+   policy and separate limited real-agent auth as product requirements. Keep
+   project secrets outside agent code/mounts. Runner/account choices remain
+   owner-deferred; there is still independent implementation work to do.
+
+Historical usage-policy notices have no available diagnostic reason. No automatic
+approval rejection was observed in this increment, and no cause is invented.
+There is no defensible date for full completion while the remaining implementation
+and native/online acceptance are unmeasured.
+
 ## Read this before judging progress
+
+### Latest 183: verify both Podman remote architectures; record macOS package blocker
+
+Both source688 Podman finite remote jobs pass. Original AMD64/ARM64 ZIPs
+verify API digest/size, exact checkout/full tree, five cases/five transactions,
+streams, manual patches, native journals and actual process/I/O outcomes. This
+is finite native Linux loopback component proof. Earlier AMD64 timeout causes
+remain unknown; desktop VM/WSL2/PTY/online/recovery qualification remains open.
+[Original evidence and reproduction](../../harness/evidence/183-podman-results-macos-blocker.md).
+
+At source90, Windows/Linux jobs pass on both architectures by API status; both
+macOS jobs fail and assembly is skipped. The original ARM64 Homebrew receipt
+passes IPv4/IPv6 denial and private/outside Unix IPC controls, then installation
+fails applying Homebrew's inner sandbox. No successful install/test/remove or
+complete native candidate is claimed. The mandatory outer policy remains.
+
+Full product BLOCKED; all80 aggregate gates pending; goal active. Next resolve
+the package fixture using supported Homebrew behavior, then prioritize the common
+native/VM/WSL2 coding path, PTY/recovery and enforced online policy with separate
+limited real-agent auth. Trusted-app injection, packages/repro/full attack matrix
+and final review remain. Same branch/draft PR #2; no merge/publication.
 
 ### Latest 182: collect failure stages; correct Homebrew private IPC
 

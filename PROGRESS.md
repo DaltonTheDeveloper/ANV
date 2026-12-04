@@ -10,11 +10,32 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Area | Implemented progress | Remaining requirement |
 | --- | --- | --- |
 | CLI and vault | Common literal dotenv, encrypted owner-private storage, inert references, retained originals, migration/rotation/backup/recovery and signed projections; scoped six-native tests recorded | Portable trusted-application injection, exhaustive faults, actual WSL2 and current full-product native acceptance |
-| Coding workflow | Offline edit/test/subprocess/reviewed create/edit/delete patches; Docker and explicit experimental Podman finite/terminal paths on admitted native rootful Linux | Remaining Podman remote qualification, equivalent desktop VM/WSL2 paths, full cancellation and recovery |
+| Coding workflow | Offline edit/test/subprocess/reviewed create/edit/delete patches; Docker and explicit experimental Podman finite/terminal paths on admitted native rootful Linux | Broader Podman qualification, equivalent desktop VM/WSL2 paths, full cancellation and recovery |
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
 | Release | MIT source, native candidate builds and component evidence | Actual Homebrew/WinGet and final six-target packages/reproducibility, attack matrix and final independent review |
 
-## Current 182: collect failure stages; correct Homebrew private IPC
+## Current 183: verify both Podman remote architectures; record macOS package blocker
+
+Both source688 Podman finite remote jobs pass. Original AMD64/ARM64 ZIPs
+verify API digest/size, exact checkout/full tree, five cases/five transactions,
+streams, manual patches, native journals and actual process/I/O outcomes. This
+is finite native Linux loopback component proof. Earlier AMD64 timeout causes
+remain unknown; desktop VM/WSL2/PTY/online/recovery qualification remains open.
+[Original evidence and reproduction](harness/evidence/183-podman-results-macos-blocker.md).
+
+At source90, Windows/Linux jobs pass on both architectures by API status; both
+macOS jobs fail and assembly is skipped. The original ARM64 Homebrew receipt
+passes IPv4/IPv6 denial and private/outside Unix IPC controls, then installation
+fails applying Homebrew's inner sandbox. No successful install/test/remove or
+complete native candidate is claimed. The mandatory outer policy remains.
+
+Full product BLOCKED; all80 aggregate gates pending; goal active. Next resolve
+the package fixture using supported Homebrew behavior, then prioritize the common
+native/VM/WSL2 coding path, PTY/recovery and enforced online policy with separate
+limited real-agent auth. Trusted-app injection, packages/repro/full attack matrix
+and final review remain. Same branch/draft PR #2; no merge/publication.
+
+## Historical 182: collect failure stages; correct Homebrew private IPC
 
 Podman AMD64 repeats the300s full-case timeout at31a after its early controls.
 The cause is still unknown; no timeout/guard/cleanup criterion is waived. Added

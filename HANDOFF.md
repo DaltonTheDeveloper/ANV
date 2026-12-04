@@ -1,6 +1,27 @@
 # ANV active handoff
 
-## Current 182: collect failure stages; correct Homebrew private IPC
+## Current 183: verify both Podman remote architectures; record macOS package blocker
+
+Both source688 Podman finite remote jobs pass. Original AMD64/ARM64 ZIPs
+verify API digest/size, exact checkout/full tree, five cases/five transactions,
+streams, manual patches, native journals and actual process/I/O outcomes. This
+is finite native Linux loopback component proof. Earlier AMD64 timeout causes
+remain unknown; desktop VM/WSL2/PTY/online/recovery qualification remains open.
+[Original evidence and reproduction](harness/evidence/183-podman-results-macos-blocker.md).
+
+At source90, Windows/Linux jobs pass on both architectures by API status; both
+macOS jobs fail and assembly is skipped. The original ARM64 Homebrew receipt
+passes IPv4/IPv6 denial and private/outside Unix IPC controls, then installation
+fails applying Homebrew's inner sandbox. No successful install/test/remove or
+complete native candidate is claimed. The mandatory outer policy remains.
+
+Full product BLOCKED; all80 aggregate gates pending; goal active. Next resolve
+the package fixture using supported Homebrew behavior, then prioritize the common
+native/VM/WSL2 coding path, PTY/recovery and enforced online policy with separate
+limited real-agent auth. Trusted-app injection, packages/repro/full attack matrix
+and final review remain. Same branch/draft PR #2; no merge/publication.
+
+## Historical 182: collect failure stages; correct Homebrew private IPC
 
 Podman AMD64 repeats the300s full-case timeout at31a after its early controls.
 The cause is still unknown; no timeout/guard/cleanup criterion is waived. Added
