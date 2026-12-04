@@ -1,0 +1,123 @@
+"""Synthetic query/owned-PTY controls; never execute Codex or a provider call."""
+import errno
+import fcntl
+import os
+from pathlib import Path
+import pty
+import selectors
+import struct
+import subprocess
+import sys
+import termios
+import time
+import unittest
+
+SOURCE=Path(__file__).resolve().parent.parent/'examples/online-agent'
+sys.path.insert(0,str(SOURCE))
+from anv_codex_terminal import BASELINE,QueryAdapter
+
+
+class GuestTerminalAdapterTests(unittest.TestCase):
+    def test_exact_startup_queries_all_chunk_splits_are_guest_local(self):
+        queries=[(b'\x1b[6n',b'\x1b[1;1R'),(b'\x1b[?u',b''),(b'\x1b[c',b'\x1b[?1;0c'),
+                 (b'\x1b]10;?\x07',b'\x1b]10;rgb:dddd/dddd/dddd\x1b\\'),
+                 (b'\x1b]11;?\x1b\\',b'\x1b]11;rgb:0000/0000/0000\x1b\\'),
+                 (b'\x1b[?1004h',b''),(b'\x1b[?1004l',b'')]
+        for query,expected in queries:
+            for split in range(len(query)+1):
+                adapter=QueryAdapter();visible=b'';reply=b''
+                for part in (query[:split],query[split:]):
+                    output,answer=adapter.feed(part);visible+=output;reply+=answer
+                adapter.finish();self.assertEqual(visible,b'');self.assertEqual(reply,expected)
+                self.assertEqual(sum(adapter.counts.values()),1)
+        adapter=QueryAdapter();visible,reply=adapter.feed(b'\x1b[?u\x1b[c')
+        self.assertEqual(visible,b'');self.assertEqual(reply,b'\x1b[?1;0c')
+        self.assertNotIn(b'u',reply,'Do not advertise Kitty enhanced input support')
+
+    def test_unsafe_controls_and_incomplete_utf8_never_become_owner_output(self):
+        for bad in [b'\x1b]52;c;?\x07',b'\x1b]52;c;YWJj\x1b\\',b'\x1bPtmux;\x1b\x1b]52;c;?\x07\x1b\\',
+                    b'\x1b^payload\x1b\\',b'\x1b]12;?\x07',b'\x9b6n','\u009b6n'.encode()]:
+            for split in range(len(bad)+1):
+                adapter=QueryAdapter();seen=b''
+                with self.assertRaises((ValueError,UnicodeError)):
+                    for part in (bad[:split],bad[split:]):
+                        output,_=adapter.feed(part);seen+=output
+                    adapter.finish()
+                self.assertEqual(seen,b'')
+                with self.assertRaises(ValueError):adapter.feed(b'fallback refused')
+        for bad in [b'\x1b[',b'\xf0\x9f',b'\x1b]10;?\x1b']:
+            adapter=QueryAdapter();self.assertEqual(adapter.feed(bad),(b'',b''))
+            with self.assertRaises((ValueError,UnicodeError)):adapter.finish()
+        # A different query is preserved for refusal by the unchanged owner
+        # filter, never consumed or answered under this narrow compatibility.
+        adapter=QueryAdapter();self.assertEqual(adapter.feed(b'\x1b[18t'),(b'\x1b[18t',b''))
+
+    def test_cursor_origin_and_query_budgets_are_fail_closed(self):
+        for prefix in [b'visible',b'\n',b'\x1b[3C']:
+            adapter=QueryAdapter();adapter.feed(prefix)
+            with self.assertRaises(ValueError):adapter.feed(b'\x1b[6n')
+        adapter=QueryAdapter();adapter.feed(b'\x1b[6n')
+        with self.assertRaises(ValueError):adapter.feed(b'\x1b[6n')
+        adapter=QueryAdapter()
+        with self.assertRaises(ValueError):adapter.feed(b'\x1b[c'*17)
+        adapter=QueryAdapter()
+        with self.assertRaises(ValueError):adapter.feed(b'\x1b['+b'0'*128)
+        # Valid Unicode whose continuation byte is 0x9b remains printable;
+        # the production POSIX session enrolls UTF-8 before displaying it.
+        value='\u061b'.encode();adapter=QueryAdapter()
+        self.assertEqual(adapter.feed(value[:1]),(b'',b''))
+        self.assertEqual(adapter.feed(value[1:]),(value,b''));adapter.finish()
+
+    @unittest.skipUnless(sys.platform.startswith('linux'),'Image relay Linux PTY control')
+    def test_actual_authored_child_gets_private_replies_resize_and_checked_eof(self):
+        # This is authored synthetic code, never the actual SDK or model code.
+        synthetic=r'''import os,termios,time,tty
+assert all(os.isatty(fd) for fd in (0,1,2))
+tty.setraw(0)
+queries=b'\x1b[6n\x1b[?u\x1b[c\x1b]10;?\x07\x1b]11;?\x1b\\\x1b[?1004h'
+answer=b'\x1b[1;1R\x1b[?1;0c\x1b]10;rgb:dddd/dddd/dddd\x1b\\\x1b]11;rgb:0000/0000/0000\x1b\\'
+os.write(1,queries)
+received=b''
+while len(received)<len(answer):received+=os.read(0,len(answer)-len(received))
+assert received==answer
+os.write(1,b'SYNTHETIC_PRIVATE_REPLIES_OK\n')
+assert os.read(0,1)==b'x'
+deadline=time.monotonic()+2
+while os.get_terminal_size(0)!=(100,40):
+    assert time.monotonic()<deadline
+    time.sleep(.025)
+os.write(1,b'SYNTHETIC_RESIZE_OK\n')
+'''
+        runner='import sys;sys.path.insert(0,sys.argv[1]);from anv_codex_terminal import run_terminal;raise SystemExit(run_terminal([sys.executable,"-I","-c",sys.argv[2]],{"PATH":"/usr/bin:/bin","LANG":"C.UTF-8"}))'
+        master,slave=pty.openpty();child=None
+        original=termios.tcgetattr(slave)
+        try:
+            fcntl.ioctl(slave,termios.TIOCSWINSZ,struct.pack('HHHH',24,80,0,0));os.set_blocking(master,False)
+            child=subprocess.Popen([sys.executable,'-I','-c',runner,str(SOURCE),synthetic],stdin=slave,stdout=slave,stderr=slave,
+                                   close_fds=True,start_new_session=True,env={'PATH':os.defpath,'LANG':'C.UTF-8'})
+            result=bytearray();sent=False;deadline=time.monotonic()+7
+            with selectors.DefaultSelector() as watch:
+                watch.register(master,selectors.EVENT_READ)
+                while child.poll() is None or b'SYNTHETIC_RESIZE_OK' not in result:
+                    self.assertLess(time.monotonic(),deadline,'Exact authored child/relay join bound')
+                    for _ in watch.select(.025):
+                        try:data=os.read(master,8192)
+                        except BlockingIOError:continue
+                        except OSError as error:
+                            if error.errno==errno.EIO:continue
+                            raise
+                        result.extend(data);self.assertLessEqual(len(result),8192)
+                    if not sent and b'SYNTHETIC_PRIVATE_REPLIES_OK' in result:
+                        fcntl.ioctl(slave,termios.TIOCSWINSZ,struct.pack('HHHH',40,100,0,0))
+                        self.assertEqual(os.write(master,b'x'),1);sent=True
+            self.assertEqual(child.wait(timeout=2),0)
+            self.assertTrue(bytes(result).startswith(BASELINE))
+            for forbidden in [b'\x1b[6n',b'\x1b]10;',b'\x1b[?1004h',b'\x1b[1;1R']:
+                self.assertNotIn(forbidden,result)
+            self.assertEqual(termios.tcgetattr(slave),original)
+        finally:
+            if child is not None and child.poll() is None:child.kill();child.wait(timeout=2)
+            os.close(master);os.close(slave)
+
+
+if __name__=='__main__':unittest.main()

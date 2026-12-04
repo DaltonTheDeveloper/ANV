@@ -14,6 +14,7 @@ import unittest
 from unittest import mock
 
 SOURCE=Path(__file__).resolve().parent.parent/'examples/online-agent/anv-codex-agent-pty'
+sys.path.insert(0,str(SOURCE.parent))
 loader=importlib.machinery.SourceFileLoader('anv_codex_pty_wrapper',str(SOURCE))
 spec=importlib.util.spec_from_loader(loader.name,loader)
 wrapper=importlib.util.module_from_spec(spec);loader.exec_module(wrapper)
@@ -73,10 +74,10 @@ class ControlledPTYWrapperTests(unittest.TestCase):
         self.assertEqual(system.opened,[])
 
     @unittest.skipUnless(os.name=='posix','Image entrypoint POSIX-only control')
-    def test_login_owns_only_credential_file_stdin_and_exec_gets_tty_after_key_fd_closed(self):
+    def test_login_owns_only_credential_file_stdin_and_relay_starts_after_key_fd_closed(self):
         key=self.auth/'provider-key';key.write_bytes(b'sk-synthetic-pty-control');key.chmod(0o600)
         system=self.fake_os(key_allowed=True);seen=[]
-        class ExecRecorded(Exception):pass
+        class RelayRecorded(Exception):pass
         def login(argv,**options):
             self.assertEqual(argv,[wrapper.CODEX,'login','--with-api-key'])
             self.assertNotIn(options['stdin'].fileno(),(0,1,2))
@@ -84,17 +85,17 @@ class ControlledPTYWrapperTests(unittest.TestCase):
             self.assertEqual(options['stdout'],subprocess.DEVNULL);self.assertEqual(options['stderr'],subprocess.DEVNULL)
             self.assertTrue(options['close_fds']);self.environment_is_closed_and_sibling(options['env'])
             seen.append('login');return SimpleNamespace(returncode=0)
-        def execute(binary,argv,env):
-            self.assertEqual(seen,['login']);self.assertEqual(binary,wrapper.CODEX)
+        def execute(argv,env):
+            self.assertEqual(seen,['login']);self.assertEqual(argv[0],wrapper.CODEX)
             self.assertIn('--no-alt-screen',argv);self.assertIn('--no-daemon',argv);self.assertIn('--strict-config',argv)
             self.assertEqual(argv[-2:],['--','--cloud'])
             self.assertNotIn('exec',argv);self.assertNotIn('--ephemeral',argv);self.assertNotIn('--ignore-rules',argv)
             self.assertNotIn('sk-synthetic',str(argv)+str(env));self.environment_is_closed_and_sibling(env)
             self.assertEqual(len(system.opened),1)
             with self.assertRaises(OSError):os.fstat(system.opened[0])
-            raise ExecRecorded()
-        with mock.patch.object(wrapper,'AUTH',self.owned),mock.patch.object(wrapper,'KEY',key),mock.patch.object(wrapper,'os',system),mock.patch.object(wrapper.Path,'cwd',return_value=Path('/work')),mock.patch.object(wrapper.sys,'argv',['wrapper','--task','--cloud']),mock.patch.object(wrapper.subprocess,'run',side_effect=login),mock.patch.object(system,'execve',side_effect=execute,create=True):
-            with self.assertRaises(ExecRecorded):wrapper.main()
+            raise RelayRecorded()
+        with mock.patch.object(wrapper,'AUTH',self.owned),mock.patch.object(wrapper,'KEY',key),mock.patch.object(wrapper,'os',system),mock.patch.object(wrapper.Path,'cwd',return_value=Path('/work')),mock.patch.object(wrapper.sys,'argv',['wrapper','--task','--cloud']),mock.patch.object(wrapper.subprocess,'run',side_effect=login),mock.patch.object(wrapper,'run_terminal',side_effect=execute):
+            with self.assertRaises(RelayRecorded):wrapper.main()
 
     @unittest.skipUnless(os.name=='posix','Authored isolated PTY program control')
     def test_authored_capability_program_real_pty_input_geometry_and_restore(self):

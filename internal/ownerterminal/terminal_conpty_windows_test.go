@@ -439,13 +439,15 @@ func TestOwnerTerminalWindowsConPTYChild(t *testing.T) {
 		fail()
 	}
 	publish("ready")
-	readExact := func(expected string) {
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		defer cancel()
+	readWithin := func(ctx context.Context, expected string) {
 		var got []byte
 		for len(got) < len(expected) {
 			var part [32]byte
-			n, e := s.Read(ctx, part[:])
+			limit := len(expected) - len(got)
+			if limit > len(part) {
+				limit = len(part)
+			}
+			n, e := s.Read(ctx, part[:limit])
 			if e != nil {
 				fail()
 			}
@@ -455,11 +457,24 @@ func TestOwnerTerminalWindowsConPTYChild(t *testing.T) {
 			fail()
 		}
 	}
+	readExact := func(expected string) {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		readWithin(ctx, expected)
+	}
 	expectFailure := false
 	switch mode {
 	case "io-restore":
-		stage = "unicode-and-key-input"
-		readExact("A😀\x1b[A")
+		// Fixed stage labels share the original combined five-second budget;
+		// they diagnose missing text without accepting slower/weaker input.
+		keysContext, cancelKeys := context.WithTimeout(context.Background(), 5*time.Second)
+		stage = "ascii-input"
+		readWithin(keysContext, "A")
+		stage = "unicode-input"
+		readWithin(keysContext, "😀")
+		stage = "arrow-input"
+		readWithin(keysContext, "\x1b[A")
+		cancelKeys()
 		publish("resize-ready")
 		readExact("r")
 		stage = "resized-viewport"

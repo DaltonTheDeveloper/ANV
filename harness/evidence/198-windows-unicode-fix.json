@@ -1,0 +1,42 @@
+{
+  "actual_before_edits": {
+    "amd64_job": 144998417815,
+    "io_restore": "FAIL5.17s at combined unicode-and-key-input; before resize-ready",
+    "native_foreign_mode_restore": "PASS 0.10s",
+    "native_write_cancel_and_join": "PASS 0.38s",
+    "run": 47320488262,
+    "source": "6e04ce97faa5c4d2eb97e18eaa0c05e7240524cf",
+    "specific_record_values": "not captured; do not claim observed raw event sequence"
+  },
+  "current_log_slice_sha256": "6686e5304d78f6542dc66a4902e00470bde1a134d1f5b14b37bda8922a7f7ff7",
+  "identified_decoder_defect": "discarding every key-up drops Windows composed/IME/pasted Unicode delivered as text-bearing VK_MENU release; inbox ConPTY uses this path for characters without a matching layout key",
+  "implementation": [
+    "accept only nonzero-character VK_MENU key releases as composed text; ordinary other releases remain ignored",
+    "suppress Alt+numpad numeric and non-enhanced NumLock-off keypad intermediates; preserve genuine enhanced Alt-arrow and AltGr/Alt-letter shortcuts",
+    "preserve UTF16 surrogate pairs across modifier/intermediate records, repeat and malformed-pair bounds",
+    "same exact native input bytes with separate ASCII/Unicode/arrow closed stages; all3 share ORIGINAL5s input budget; whole fixture15s unchanged"
+  ],
+  "kind": "anv-windows-composed-unicode-input-fix-1",
+  "primary_references": [
+    "https://raw.githubusercontent.com/dotnet/runtime/main/src/libraries/System.Console/src/System/ConsolePal.Windows.cs",
+    "https://github.com/microsoft/terminal/blob/main/src/terminal/adapter/InteractDispatch.cpp",
+    "https://github.com/microsoft/terminal/blob/main/src/features.xml"
+  ],
+  "source_sha256": {
+    "internal/ownerterminal/terminal_conpty_windows_test.go": "ec756f1b6edb05eb5be2afa14be08c1a125287730fe0c9d75f3f90eea061e5eb",
+    "internal/ownerterminal/terminal_keys_windows.go": "38ea2f8e56fcd2e6234a59542eb3279e1465093b62958753282a5f818e3433ec",
+    "internal/ownerterminal/terminal_windows_test.go": "eb61caa7a726940b94b78c14e58c786cee8315c0400ba4b576997a8ac0d56339"
+  },
+  "unchanged": [
+    "native endpoint/namespace/mode predicates",
+    "read/write cancellation and thread join",
+    "checked restoration and failure withholding",
+    "no host/global stdio replacement, key/env/provider lookup or arbitrary key-up input"
+  ],
+  "validation": {
+    "amd64_compile_vet": "PASS",
+    "arm64_compile_vet": "PASS",
+    "corrected_native_composed_input": "pending next actual Windows run",
+    "inert_extracted_key_logic": "17 cases + existing malformed/viewport controls PASS under race, no native API or Windows qualification"
+  }
+}

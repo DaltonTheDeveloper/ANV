@@ -41,7 +41,7 @@ SOURCE_PATHS = ['.gitignore', '.gitattributes', 'cmd', 'internal', 'go.mod', 'go
                 'harness/online_policy_acceptance.sh', 'harness/online_worker_fixture.py',
                 'harness/prepare_online_test_inputs.py', 'harness/run_online_owner_acceptance.py',
                 'harness/test_online_test_inputs.py',
-                'harness/test_online_codex_wrapper.py', 'harness/test_online_codex_pty_wrapper.py', 'harness/test_codex_tui_bootstrap.py',
+                'harness/test_online_codex_wrapper.py', 'harness/test_online_codex_pty_wrapper.py', 'harness/test_codex_tui_bootstrap.py', 'harness/test_codex_terminal_adapter.py',
                 'harness/openssh_worker_fixture.py', 'harness/test_openssh_worker_fixture.py',
                 'harness/test_online_owner_launcher.py', 'harness/agentreadyprobe',
                 'examples/online-agent', 'examples/online-policy-control',

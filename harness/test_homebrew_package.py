@@ -2,9 +2,11 @@
 import gzip
 import hashlib
 import io
+import json
 import os
 from pathlib import Path
 import sys
+import shlex
 import tarfile
 import tempfile
 import unittest
@@ -420,7 +422,8 @@ class HomebrewFormulaTestGemTests(unittest.TestCase):
                 homebrew_fixture.checked_gem_manifest(self.manifest|change)
 
     def test_optimized_entrypoints_refuse_before_arguments_paths_or_network(self):
-        for arguments in [[],['--fetch-public-gems'],['--fetch-public-gems',str(self.base/'missing'),str(self.base/'uncreated')]]:
+        for arguments in [[],['--fetch-public-gems'],['--fetch-public-gems',str(self.base/'missing'),str(self.base/'uncreated')],
+                          ['--prepare-core-source'],['--prepare-core-source',str(self.base/'missing'),str(self.base/'uncreated')]]:
             with self.subTest(arguments=arguments):
                 result=homebrew_fixture.subprocess.run([sys.executable,'-O',homebrew_fixture.__file__,*arguments],
                     stdin=homebrew_fixture.subprocess.DEVNULL,capture_output=True,timeout=5,env={'PATH':os.defpath})
@@ -468,6 +471,242 @@ class HomebrewFormulaTestGemTests(unittest.TestCase):
             self.assertNotEqual(result.returncode,0)
             self.assertEqual(result.stdout,b'')
             self.assertIn(b'Cached Homebrew Ruby selector must be absent',result.stderr)
+
+
+class HomebrewCoreSourceTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary=tempfile.TemporaryDirectory(prefix='anv-core-source-controls-')
+        self.addCleanup(self.temporary.cleanup)
+        self.base=Path(self.temporary.name)
+        self.prefix='homebrew-core-'+homebrew_fixture.CORE_COMMIT
+        self.data=b'raise "source stays opaque data"\n'
+        self.rows={'Aliases':['directory',0o555],'Aliases/foo':['link','../Formula/foo.rb'],
+                   'Formula':['directory',0o555],
+                   'Formula/foo.rb':['file',0o444,len(self.data),hashlib.sha256(self.data).hexdigest()]}
+        self.digest=lambda value:hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+    def members(self):
+        rows=[]
+        for name in ['', 'Aliases', 'Formula']:
+            item=tarfile.TarInfo(self.prefix+('/'+name if name else ''))
+            item.type,item.mode=tarfile.DIRTYPE,0o755
+            rows.append(item)
+        regular=tarfile.TarInfo(self.prefix+'/Formula/foo.rb')
+        regular.mode,regular.size=0o644,len(self.data)
+        rows.append(regular)
+        link=tarfile.TarInfo(self.prefix+'/Aliases/foo')
+        link.type,link.mode,link.linkname=tarfile.SYMTYPE,0o777,'../Formula/foo.rb'
+        rows.append(link)
+        return rows
+
+    def fixture_archive(self):
+        stream=io.BytesIO()
+        with tarfile.open(fileobj=stream,mode='w',format=tarfile.USTAR_FORMAT) as archive:
+            for member in self.members():
+                archive.addfile(member,io.BytesIO(self.data) if member.isreg() else None)
+        return gzip.compress(stream.getvalue(),mtime=0)
+
+    def pin(self,archive):
+        return {'commit':homebrew_fixture.CORE_COMMIT,'archive_sha256':hashlib.sha256(archive).hexdigest(),
+                'tree_sha256':self.digest(self.rows),'formula_names_sha256':self.digest(['foo']),
+                'formula_count':1,'entries':4}
+
+    def test_real_entry_graph_extracts_only_opaque_immutable_source_and_internal_links(self):
+        raw=self.fixture_archive()
+        path=self.base/'source.tar.gz'
+        path.write_bytes(raw)
+        expected=self.pin(raw)
+        target=self.base/'core-source'
+        with mock.patch.object(homebrew_fixture,'CORE_ARCHIVE_SHA256',expected['archive_sha256']), \
+             mock.patch.object(homebrew_fixture,'CORE_PIN',expected):
+            self.assertEqual(homebrew_fixture.extract_core_source(path,target),expected)
+        self.assertEqual(homebrew_fixture.inventory(target),self.rows)
+        self.assertEqual((target/'Formula/foo.rb').read_bytes(),self.data)
+        self.assertEqual((target/'Aliases/foo').readlink(),Path('../Formula/foo.rb'))
+        self.assertEqual(target.stat().st_mode & 0o777,0o555)
+
+    def test_archive_graph_rejects_escaping_aliases_special_duplicate_case_and_unbounded_entries(self):
+        for case in ['escape','absolute','case','duplicate','hardlink','fifo','sparse','link-ancestor','link-chain','external-link','directory-link','oversized','total','count']:
+            with self.subTest(case=case):
+                rows=self.members()
+                member=tarfile.TarInfo(self.prefix+'/Formula/bad.rb')
+                member.mode=0o644
+                if case=='escape':member.name=self.prefix+'/../outside'
+                elif case=='absolute':member.name='/absolute'
+                elif case=='case':member.name=self.prefix+'/Formula/FOO.rb'
+                elif case=='duplicate':member.name=rows[-2].name
+                elif case=='hardlink':member.type,member.linkname=tarfile.LNKTYPE,rows[-2].name
+                elif case=='fifo':member.type=tarfile.FIFOTYPE
+                elif case=='sparse':member.sparse=[]
+                elif case=='link-ancestor':member.name=self.prefix+'/Aliases/foo/child'
+                elif case in ['link-chain','external-link','directory-link']:
+                    member.type=tarfile.SYMTYPE
+                    member.linkname={'link-chain':'../Aliases/foo','external-link':'../../outside','directory-link':'../Formula'}[case]
+                elif case=='oversized':member.size=homebrew_fixture.CORE_FILE_LIMIT+1
+                rows.append(member)
+                with mock.patch.object(homebrew_fixture,'CORE_TOTAL_LIMIT',1 if case=='total' else 64<<20), \
+                     mock.patch.object(homebrew_fixture,'CORE_ENTRY_LIMIT',2 if case=='count' else 16000), \
+                     self.assertRaises(AssertionError):
+                    homebrew_fixture.checked_core_archive_entries(rows)
+
+    def test_cached_source_requires_exact_git_blob_bytes_and_no_symlink_ancestor(self):
+        source=self.base/'cached'
+        (source/'Formula').mkdir(parents=True)
+        (source/'Aliases').mkdir()
+        (source/'Formula/foo.rb').write_bytes(self.data)
+        (source/'Aliases/foo').symlink_to('../Formula/foo.rb')
+        blob=lambda data:hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+        listing=('100644 blob '+blob(self.data)+'\tFormula/foo.rb\0'+
+                 '120000 blob '+blob(b'../Formula/foo.rb')+'\tAliases/foo\0').encode()
+        expected=self.pin(self.fixture_archive())
+        with mock.patch.object(homebrew_fixture,'CORE_ARCHIVE_SHA256',expected['archive_sha256']), \
+             mock.patch.object(homebrew_fixture,'CORE_PIN',expected):
+            self.assertEqual(homebrew_fixture.copy_pinned_cached_core(source,listing,self.base/'copied'),expected)
+        for bad in [listing.replace(blob(self.data).encode(),b'0'*40),listing.replace(b'Formula/foo.rb',b'../outside')]:
+            with self.assertRaises(AssertionError):
+                homebrew_fixture.copy_pinned_cached_core(source,bad,self.base/'uncreated')
+            self.assertFalse((self.base/'uncreated').exists())
+        (source/'Formula').rename(source/'real-formula')
+        (source/'Formula').symlink_to(source/'real-formula',target_is_directory=True)
+        with self.assertRaises(AssertionError):
+            homebrew_fixture.copy_pinned_cached_core(source,listing,self.base/'uncreated')
+        self.assertFalse((self.base/'uncreated').exists())
+
+    def test_core_fetch_has_fixed_origin_checksum_bounds_and_no_collision_adoption(self):
+        raw=self.fixture_archive()
+        expected=self.pin(raw)
+        requests=[]
+        class Connection:
+            def __init__(self,host,port,timeout,context):
+                requests.append((host,port,timeout,context is not None))
+            def request(self,method,path,headers):
+                requests.append((method,path))
+            def getresponse(self):
+                return SimpleNamespace(status=200,getheader=lambda name:None,read=io.BytesIO(raw).read)
+            def close(self):
+                pass
+        with mock.patch.object(homebrew_fixture.http.client,'HTTPSConnection',Connection), \
+             mock.patch.object(homebrew_fixture,'CORE_ARCHIVE_SHA256',expected['archive_sha256']), \
+             mock.patch.object(homebrew_fixture,'CORE_PIN',expected):
+            self.assertEqual(homebrew_fixture.fetch_pinned_core_source(self.base/'public.tar.gz',self.base/'core-source'),expected)
+        self.assertEqual(requests,[('codeload.github.com',443,15,True),('GET','/Homebrew/homebrew-core/tar.gz/'+homebrew_fixture.CORE_COMMIT)])
+        for case in ['redirect','checksum','size','collision']:
+            with self.subTest(case=case):
+                archive=self.base/(case+'.tar.gz')
+                target=self.base/case
+                if case=='collision':target.mkdir()
+                response=SimpleNamespace(status=302 if case=='redirect' else 200,getheader=lambda name:None,read=io.BytesIO(raw).read)
+                connection=SimpleNamespace(request=mock.Mock(),getresponse=lambda:response,close=mock.Mock())
+                with mock.patch.object(homebrew_fixture.http.client,'HTTPSConnection',return_value=connection), \
+                     mock.patch.object(homebrew_fixture,'CORE_ARCHIVE_LIMIT',1 if case=='size' else 16<<20), \
+                     self.assertRaises(AssertionError):
+                    homebrew_fixture.fetch_pinned_core_source(archive,target)
+                if case!='collision':self.assertFalse(target.exists())
+
+    def test_core_registration_requires_exact_readonly_source_and_locator_identities(self):
+        frame=self.base/'source'
+        frame.mkdir()
+        source=self.base/'core-source'
+        source.mkdir(mode=0o555)
+        prefix=self.base/'prefix'
+        parent=prefix/'Library/Taps/homebrew'
+        parent.mkdir(parents=True)
+        link=parent/'homebrew-core'
+        link.symlink_to(source)
+        parent.chmod(0o555)
+        identity=lambda path:[path.lstat().st_dev,path.lstat().st_ino]
+        value={'pin':homebrew_fixture.CORE_PIN,'source_identity':identity(source),'parent_identity':identity(parent),
+               'link_identity':identity(link),'method':'FETCHED_PINNED_OFFICIAL_CORE_ARCHIVE',
+               'cached_observation':{'present':False,'layout_qualified':False,'revision':None,'tracked_bytes_verified':False,'reused':False}}
+        context={'core_source':value}
+        original=Path.lstat
+        def root_stat(path,*args,**kwargs):
+            s=original(path,*args,**kwargs)
+            return SimpleNamespace(st_mode=s.st_mode,st_uid=0,st_dev=s.st_dev,st_ino=s.st_ino)
+        with mock.patch.object(homebrew_fixture,'ROOT',frame),mock.patch.object(Path,'lstat',root_stat):
+            self.assertEqual(homebrew_fixture.check_core_registration(context,prefix),value)
+            for key in ['source_identity','parent_identity','link_identity']:
+                with self.subTest(key=key),self.assertRaises(AssertionError):
+                    homebrew_fixture.check_core_registration({'core_source':value|{key:[0,0]}},prefix)
+            parent.chmod(0o777)
+            with self.assertRaises(AssertionError):
+                homebrew_fixture.check_core_registration(context,prefix)
+            parent.chmod(0o755)
+            link.unlink()
+            link.symlink_to(self.base/'outside')
+            parent.chmod(0o555)
+            changed=value|{'link_identity':identity(link)}
+            with self.assertRaises(AssertionError):
+                homebrew_fixture.check_core_registration({'core_source':changed},prefix)
+
+    def test_complete_expanded_tar_bound_precedes_metadata_parsing_and_framing_is_closed(self):
+        stream=io.BytesIO()
+        with tarfile.open(fileobj=stream,mode='w',format=tarfile.PAX_FORMAT) as archive:
+            item=tarfile.TarInfo(self.prefix+'/Formula/foo.rb')
+            item.size=1
+            item.pax_headers={'comment':'x'*16000}
+            archive.addfile(item,io.BytesIO(b'x'))
+        raw=gzip.compress(stream.getvalue(),mtime=0)
+        path=self.base/'metadata.tar.gz'
+        path.write_bytes(raw)
+        with mock.patch.object(homebrew_fixture,'CORE_ARCHIVE_SHA256',hashlib.sha256(raw).hexdigest()), \
+             mock.patch.object(homebrew_fixture,'CORE_TOTAL_LIMIT',1024), \
+             mock.patch.object(homebrew_fixture.tarfile,'open') as parser, \
+             self.assertRaisesRegex(AssertionError,'Expanded core tar exceeds bound'):
+            homebrew_fixture.extract_core_source(path,self.base/'uncreated')
+        parser.assert_not_called()
+        self.assertFalse((self.base/'uncreated').exists())
+        good=gzip.decompress(self.fixture_archive())
+        with tarfile.open(fileobj=io.BytesIO(good),mode='r:') as archive:
+            homebrew_fixture.checked_core_archive_entries(archive)
+            end=archive.offset
+        for bad in [good+b'nonzero trailing bytes',good[:end]+b'\0'*512]:
+            raw=gzip.compress(bad,mtime=0)
+            path=self.base/('bad-'+hashlib.sha256(raw).hexdigest()+'.tar.gz')
+            path.write_bytes(raw)
+            with mock.patch.object(homebrew_fixture,'CORE_ARCHIVE_SHA256',hashlib.sha256(raw).hexdigest()),self.assertRaisesRegex(AssertionError,'Invalid core tar end framing'):
+                homebrew_fixture.extract_core_source(path,self.base/'uncreated')
+            self.assertFalse((self.base/'uncreated').exists())
+
+    def test_same_size_cached_mutation_rejects_without_executing_git_clean_filter(self):
+        source=self.base/'filter-cache'
+        source.mkdir()
+        (source/'Formula').mkdir()
+        (source/'Formula/foo.rb').write_bytes(self.data)
+        env={'PATH':os.defpath,'HOME':str(self.base),'GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':'/dev/null'}
+        def git(*args):
+            return homebrew_fixture.subprocess.run(['/usr/bin/git','-c','core.hooksPath=/dev/null','-c','core.fsmonitor=false','-C',str(source),*args],
+                env=env,stdin=homebrew_fixture.subprocess.DEVNULL,capture_output=True,check=True,timeout=5).stdout
+        git('init','--quiet')
+        git('config','user.email','synthetic@invalid')
+        git('config','user.name','ANV synthetic fixture')
+        git('add','Formula/foo.rb')
+        git('commit','--quiet','-m','synthetic source fixture')
+        revision=git('rev-parse','HEAD').decode().strip()
+        marker=self.base/'filter-executed'
+        program=self.base/'filter.py'
+        program.write_text('import pathlib,sys\npathlib.Path(sys.argv[1]).write_text("unexpected")\nsys.stdout.buffer.write(sys.stdin.buffer.read())\n')
+        command=' '.join(map(shlex.quote,[sys.executable,str(program),str(marker)]))
+        git('config','filter.anv-core-test.clean',command)
+        (source/'.git/info/attributes').write_text('Formula/foo.rb filter=anv-core-test\n')
+        changed=self.data.replace(b'opaque',b'mutant')
+        self.assertEqual(len(changed),len(self.data))
+        (source/'Formula/foo.rb').write_bytes(changed)
+        calls=[]
+        def run(args,**unused):
+            calls.append([str(value) for value in args])
+            return homebrew_fixture.subprocess.run([str(value) for value in args],env=env,
+                stdin=homebrew_fixture.subprocess.DEVNULL,capture_output=True,check=True,timeout=5).stdout
+        with mock.patch.object(homebrew_fixture,'CORE_COMMIT',revision):
+            observed,listing=homebrew_fixture.pinned_core_cache_listing(source,run)
+            self.assertEqual(observed,revision)
+            with self.assertRaises(AssertionError):
+                homebrew_fixture.copy_pinned_cached_core(source,listing,self.base/'uncreated')
+        self.assertEqual(len(calls),2)
+        self.assertEqual(calls[0][-2:],['rev-parse','HEAD'])
+        self.assertEqual(calls[1][-5:],['ls-tree','-r','-z','--full-tree',revision])
+        self.assertFalse(marker.exists())
+        self.assertFalse((self.base/'uncreated').exists())
 
 
 if __name__ == '__main__':

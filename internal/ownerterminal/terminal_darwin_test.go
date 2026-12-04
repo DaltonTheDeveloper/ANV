@@ -144,7 +144,7 @@ func darwinTestStage(value string) bool {
 	if len(parts) != 2 || (parts[0] != "refused-open" && parts[0] != "refused-raw" && parts[0] != "refused-output") {
 		return false
 	}
-	for _, known := range []string{"raw-mode-mismatch", "attributes-before-raw", "descriptor-flags", "attribute-alias-mismatch", "foreground", "errno-not-terminal", "errno-bad-fd", "errno-io", "errno-permission", "errno-argument", "short-output", "other-native-refusal"} {
+	for _, known := range []string{"raw-mode-mismatch", "attributes-before-raw", "descriptor-flags", "attribute-alias-mismatch", "foreground", "session-changed", "standard-handle-changed", "errno-not-terminal", "errno-bad-fd", "errno-io", "errno-permission", "errno-argument", "errno-no-device-address", "errno-no-device", "errno-unsupported", "errno-no-system-call", "io-closed-pipe", "io-eof", "io-no-progress", "descriptor-closed", "context-cancelled", "context-deadline", "short-output", "other-native-refusal"} {
 		if parts[1] == known {
 			return true
 		}
@@ -163,6 +163,8 @@ func darwinTestRefusal(phase string, e error) string {
 			{"descriptor flags did not match", "descriptor-flags"},
 			{"attributes do not match its standard handles", "attribute-alias-mismatch"},
 			{"foreground", "foreground"},
+			{"owner terminal process or session changed", "session-changed"},
+			{"owner terminal standard handle changed", "standard-handle-changed"},
 		} {
 			if strings.Contains(e.Error(), entry.message) {
 				class = entry.class
@@ -173,7 +175,11 @@ func darwinTestRefusal(phase string, e error) string {
 			for _, entry := range []struct {
 				err   error
 				class string
-			}{{syscall.ENOTTY, "errno-not-terminal"}, {syscall.EBADF, "errno-bad-fd"}, {syscall.EIO, "errno-io"}, {syscall.EPERM, "errno-permission"}, {syscall.EINVAL, "errno-argument"}} {
+			}{{syscall.ENOTTY, "errno-not-terminal"}, {syscall.EBADF, "errno-bad-fd"}, {syscall.EIO, "errno-io"}, {syscall.EPERM, "errno-permission"}, {syscall.EINVAL, "errno-argument"},
+				{syscall.ENXIO, "errno-no-device-address"}, {syscall.ENODEV, "errno-no-device"},
+				{syscall.ENOTSUP, "errno-unsupported"}, {syscall.EOPNOTSUPP, "errno-unsupported"}, {syscall.ENOSYS, "errno-no-system-call"},
+				{io.ErrClosedPipe, "io-closed-pipe"}, {io.EOF, "io-eof"}, {io.ErrNoProgress, "io-no-progress"}, {os.ErrClosed, "descriptor-closed"},
+				{context.Canceled, "context-cancelled"}, {context.DeadlineExceeded, "context-deadline"}} {
 				if errors.Is(e, entry.err) {
 					class = entry.class
 					break
@@ -235,6 +241,26 @@ func TestDarwinFixtureJoinBudgetAndClosedStageProtocol(t *testing.T) {
 	for _, unknown := range []string{"", "before-open\nsecret", "refused-private/path", "sk-synthetic-must-not-be-logged"} {
 		if darwinTestStage(unknown) {
 			t.Fatal("unreviewed stage accepted")
+		}
+	}
+	// These are synthetic error-chain controls, not observations of Darwin
+	// readiness or an admission/cleanup exception. The actual helper supplies
+	// its unchanged error; only this finite classification enters the stage pipe.
+	for _, entry := range []struct {
+		err   error
+		class string
+	}{
+		{syscall.ENXIO, "errno-no-device-address"}, {syscall.ENODEV, "errno-no-device"},
+		{syscall.ENOTSUP, "errno-unsupported"}, {syscall.EOPNOTSUPP, "errno-unsupported"}, {syscall.ENOSYS, "errno-no-system-call"},
+		{io.ErrClosedPipe, "io-closed-pipe"}, {io.EOF, "io-eof"}, {io.ErrNoProgress, "io-no-progress"}, {os.ErrClosed, "descriptor-closed"},
+		{context.Canceled, "context-cancelled"}, {context.DeadlineExceeded, "context-deadline"},
+		{errors.New("owner terminal standard handle changed"), "standard-handle-changed"},
+		{errors.New("owner terminal process or session changed"), "session-changed"},
+		{errors.New("private synthetic unclassified error"), "other-native-refusal"},
+	} {
+		got := darwinTestRefusal("output", fmt.Errorf("private synthetic prefix: %w", entry.err))
+		if got != "refused-output:"+entry.class || !darwinTestStage(got) || strings.Contains(got, "private") {
+			t.Fatal("closed native error-chain classification changed")
 		}
 	}
 	r, w, e := os.Pipe()

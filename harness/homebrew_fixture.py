@@ -1,19 +1,22 @@
 """Provision a synthetic native macOS Homebrew fixture, never a user installation.
 
-Explicitly fetches checksum-locked public test-gem archives without executing
-them, then creates and retains a disabled-login non-admin account and a fresh
+Explicitly stages checksum-locked public test-gem archives and an official core
+source snapshot without executing fetched code, then creates and retains a disabled-login non-admin account and a fresh
 offline custom prefix on a disposable acceptance runner. Does not repair/remove
 existing accounts, installations or failed fixtures. Run only with the opt-in.
 """
 import argparse
 import ctypes
+import gzip
 import grp
 import hashlib
 import http.client
+import io
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import platform
+import posixpath
 import pwd
 import re
 import secrets
@@ -22,6 +25,7 @@ import stat
 import ssl
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import uuid
@@ -40,6 +44,240 @@ SOURCE_FILES = ('harness/homebrew_fixture.py', 'harness/homebrew_package.py',
                 'packaging/build_homebrew.py', 'LICENSE', 'THIRD_PARTY_NOTICES.md')
 GEM_LIMIT = 16 << 20
 GEM_TOTAL_LIMIT = 64 << 20
+CORE_COMMIT = 'f2d9d6244ec2dd8a321ceafb794f1a0c8ed2a246'
+CORE_ARCHIVE_SHA256 = 'e3c0054aa74bfa36f442b38eba7c0ed3da2b6155b885cb4952dfc38a7e3926df'
+CORE_ARCHIVE_LIMIT = 16 << 20
+CORE_TOTAL_LIMIT = 64 << 20
+CORE_FILE_LIMIT = 4 << 20
+CORE_ENTRY_LIMIT = 16000
+CORE_PIN = {'commit':CORE_COMMIT,'archive_sha256':CORE_ARCHIVE_SHA256,
+            'tree_sha256':'4b91463ff2034d956bc6c2608dab93b21e000b4e1e60b74da95543d5a5f2c6f5',
+            'formula_names_sha256':'271bded5df636005c5a1e7b309c56829097d6b82058a5c4b90bb15ee7ba7e28f',
+            'formula_count':8757,'entries':9508}
+
+
+def checked_core_archive_entries(archive):
+    prefix='homebrew-core-'+CORE_COMMIT
+    entries,folded,total={},set(),0
+    root_seen=False
+    for member in archive:
+        assert len(entries) < CORE_ENTRY_LIMIT and member.sparse is None
+        name=member.name
+        path=PurePosixPath(name)
+        assert len(name)<=1024 and len(path.parts)<=16 and name.isascii() and not path.is_absolute() and str(path)==name
+        assert all(re.fullmatch(r'[A-Za-z0-9_.@+-]{1,200}',part) and part not in ('.','..') for part in path.parts)
+        assert path.parts[0]==prefix and member.mode & 0o7000==0
+        if len(path.parts)==1:
+            assert member.isdir() and not root_seen
+            root_seen=True
+            continue
+        relative='/'.join(path.parts[1:])
+        assert relative.casefold() not in folded, 'Duplicate/case-colliding official core path'
+        folded.add(relative.casefold())
+        assert member.isdir() or member.isreg() or member.issym(), 'Unsupported core source entry'
+        assert 0 <= member.size <= CORE_FILE_LIMIT
+        total+=member.size
+        assert total <= CORE_TOTAL_LIMIT
+        if not member.isreg():
+            assert member.size==0
+        entries[relative]=member
+    assert root_seen and entries
+    for relative,member in entries.items():
+        for parent in PurePosixPath(relative).parents:
+            if str(parent)!='.':
+                assert str(parent) in entries and entries[str(parent)].isdir(), 'Core path has non-directory or missing ancestor'
+        if member.issym():
+            target=member.linkname
+            assert target.isascii() and not PurePosixPath(target).is_absolute()
+            normalized=posixpath.normpath(posixpath.join(posixpath.dirname(relative),target))
+            assert normalized in entries and entries[normalized].isreg(), 'Core links require an inventoried internal regular-file target'
+    return entries
+
+
+def extract_core_source(archive_path,destination):
+    raw,_=read_regular(archive_path,CORE_ARCHIVE_LIMIT)
+    assert hashlib.sha256(raw).hexdigest()==CORE_ARCHIVE_SHA256, 'Pinned official core archive mismatch'
+    # Bound all expanded bytes BEFORE tarfile can parse PAX/GNU metadata or
+    # padding. Member payload sums alone do not bound a compressed tar stream.
+    with gzip.GzipFile(fileobj=io.BytesIO(raw),mode='rb') as compressed:
+        expanded=compressed.read(CORE_TOTAL_LIMIT+1)
+    assert len(expanded)<=CORE_TOTAL_LIMIT, 'Expanded core tar exceeds bound'
+    # Validate the complete bounded member graph and zero end framing before
+    # writing. Never call tar.extract/all or execute source as root.
+    with tarfile.open(fileobj=io.BytesIO(expanded),mode='r:') as archive:
+        entries=checked_core_archive_entries(archive)
+        assert len(expanded)%512==0 and len(expanded)-archive.offset>=1024 and not any(expanded[archive.offset:]), 'Invalid core tar end framing'
+        def read_file(member):
+            with archive.extractfile(member) as source:
+                return source.read(CORE_FILE_LIMIT+1)
+        return materialize_core_source(entries,read_file,destination)
+
+
+def materialize_core_source(entries,read_file,destination):
+    destination.mkdir(mode=0o755,exist_ok=False)
+    for relative,member in sorted(entries.items(),key=lambda row:(len(PurePosixPath(row[0]).parts),row[0])):
+        path=destination/relative
+        if member.isdir():
+            path.mkdir(mode=0o755,exist_ok=False)
+        elif member.isreg():
+            data=read_file(member)
+            assert len(data)==member.size
+            fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)
+            with os.fdopen(fd,'wb') as output:
+                output.write(data)
+                output.flush()
+                os.fsync(output.fileno())
+                os.fchmod(output.fileno(),0o555 if member.mode & 0o111 else 0o444)
+    for relative,member in entries.items():
+        if member.issym():
+            (destination/relative).symlink_to(member.linkname)
+    for base,dirs,files in os.walk(destination,followlinks=False):
+        os.chmod(base,0o555)
+    metadata=core_source_metadata(destination)
+    assert metadata==CORE_PIN, 'Official core source tree differs from immutable pin'
+    return metadata
+
+
+def copy_pinned_cached_core(source,listing,destination):
+    prefix='homebrew-core-'+CORE_COMMIT
+    members,contents,total=[],{},0
+    root=tarfile.TarInfo(prefix)
+    root.type,root.mode=tarfile.DIRTYPE,0o755
+    members.append(root)
+    directories={prefix}
+    for record in listing.rstrip(b'\0').split(b'\0'):
+        header,separator,raw_name=record.partition(b'\t')
+        assert separator
+        mode,kind,digest=header.decode('ascii','strict').split(' ')
+        assert kind=='blob' and mode in ['100644','100755','120000'] and re.fullmatch(r'[0-9a-f]{40}',digest)
+        name=raw_name.decode('ascii','strict')
+        path=PurePosixPath(name)
+        assert len(name)<=1024 and len(path.parts)<=16 and name==str(path) and not path.is_absolute()
+        assert all(re.fullmatch(r'[A-Za-z0-9_.@+-]{1,200}',part) and part not in ('.','..') for part in path.parts)
+        for parent in reversed(path.parents):
+            assert stat.S_ISDIR((source/parent).lstat().st_mode), 'Cached core has a symlink/non-directory ancestor'
+            relative=prefix if str(parent)=='.' else prefix+'/'+str(parent)
+            if relative not in directories:
+                member=tarfile.TarInfo(relative)
+                member.type,member.mode=tarfile.DIRTYPE,0o755
+                members.append(member)
+                directories.add(relative)
+        member=tarfile.TarInfo(prefix+'/'+name)
+        if mode=='120000':
+            assert (source/name).is_symlink()
+            data=os.fsencode((source/name).readlink())
+            member.type,member.mode,member.linkname=tarfile.SYMTYPE,0o777,os.fsdecode(data)
+        else:
+            data=read_regular(source/name,CORE_FILE_LIMIT)[0]
+            member.mode,member.size=(0o755 if mode=='100755' else 0o644),len(data)
+            contents[member.name]=data
+            total+=len(data)
+        assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==digest
+        members.append(member)
+        assert len(members)<=CORE_ENTRY_LIMIT
+        assert total<=CORE_TOTAL_LIMIT
+    return materialize_core_source(checked_core_archive_entries(members),lambda member:contents[member.name],destination)
+
+
+def fetch_pinned_core_source(archive_path,destination):
+    assert not os.path.lexists(archive_path) and not os.path.lexists(destination)
+    connection=http.client.HTTPSConnection('codeload.github.com',443,timeout=15,context=ssl.create_default_context())
+    deadline=time.monotonic()+120
+    try:
+        connection.request('GET','/Homebrew/homebrew-core/tar.gz/'+CORE_COMMIT,headers={'User-Agent':'ANV-native-fixture/1'})
+        response=connection.getresponse()
+        assert response.status==200 and response.getheader('Content-Encoding') in (None,'identity')
+        length=response.getheader('Content-Length')
+        assert length is None or re.fullmatch(r'[0-9]{1,10}',length) and 0 < int(length)<=CORE_ARCHIVE_LIMIT
+        fd=os.open(archive_path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)
+        digest,count=hashlib.sha256(),0
+        with os.fdopen(fd,'wb') as output:
+            while True:
+                assert time.monotonic()<deadline
+                data=response.read(min(65536,CORE_ARCHIVE_LIMIT+1-count))
+                if not data:
+                    break
+                count+=len(data)
+                assert count<=CORE_ARCHIVE_LIMIT
+                digest.update(data)
+                output.write(data)
+            assert count>0 and (length is None or count==int(length)) and digest.hexdigest()==CORE_ARCHIVE_SHA256
+            output.flush()
+            os.fsync(output.fileno())
+            os.fchmod(output.fileno(),0o444)
+    finally:
+        connection.close()
+    return extract_core_source(archive_path,destination)
+
+
+def core_source_metadata(source):
+    rows=inventory(source)
+    assert 1 <= len(rows) < CORE_ENTRY_LIMIT
+    names=sorted(PurePosixPath(name).stem for name,row in rows.items()
+                 if name.startswith('Formula/') and name.endswith('.rb') and row[0] in ('file','link'))
+    assert names and len(names)==len(set(names))
+    assert sum(row[2] for row in rows.values() if row[0]=='file') <= CORE_TOTAL_LIMIT
+    digest=lambda value:hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    return {'commit':CORE_COMMIT,'archive_sha256':CORE_ARCHIVE_SHA256,
+            'tree_sha256':digest(rows),'formula_names_sha256':digest(names),
+            'formula_count':len(names),'entries':len(rows)}
+
+
+def verify_core_source(source):
+    assert source.name=='core-source' and source==source.resolve(strict=True)
+    parent=source.parent.lstat()
+    assert stat.S_ISDIR(parent.st_mode) and parent.st_uid==0 and parent.st_mode & 0o022==0
+    for base,dirs,files in os.walk(source,followlinks=False):
+        for path in [Path(base),*(Path(base)/name for name in dirs+files)]:
+            s=path.lstat()
+            assert s.st_uid==0
+            assert stat.S_ISLNK(s.st_mode) or s.st_mode & 0o222==0
+    assert core_source_metadata(source)==CORE_PIN
+
+
+def check_core_registration(context,prefix):
+    value=context['core_source']
+    assert set(value)=={'pin','source_identity','parent_identity','link_identity','method','cached_observation'}
+    assert value['pin']==CORE_PIN and prefix==ROOT.parent/'prefix'
+    assert value['method'] in ['COPIED_PINNED_CACHED_CORE_TREE','FETCHED_PINNED_OFFICIAL_CORE_ARCHIVE']
+    observation=value['cached_observation']
+    assert set(observation)=={'present','layout_qualified','revision','tracked_bytes_verified','reused'}
+    assert all(type(observation[key]) is bool for key in ['present','layout_qualified','tracked_bytes_verified','reused'])
+    assert observation['revision'] is None or re.fullmatch(r'[0-9a-f]{40}',observation['revision'])
+    assert observation['reused']==(value['method']=='COPIED_PINNED_CACHED_CORE_TREE')
+    if observation['reused']:
+        assert observation['present'] and observation['layout_qualified'] and observation['tracked_bytes_verified'] and observation['revision']==CORE_COMMIT
+    source=ROOT.parent/'core-source'
+    s=source.lstat()
+    assert stat.S_ISDIR(s.st_mode) and s.st_uid==0 and s.st_mode & 0o222==0
+    assert [s.st_dev,s.st_ino]==value['source_identity']
+    # This is a checked locator, not an immutable namespace or a continuous
+    # race barrier against the fixture UID. Never use it for privileged writes.
+    parent=prefix/'Library/Taps/homebrew'
+    p=parent.lstat()
+    assert stat.S_ISDIR(p.st_mode) and p.st_uid==0 and p.st_mode & 0o222==0
+    assert [p.st_dev,p.st_ino]==value['parent_identity']
+    link=parent/'homebrew-core'
+    l=link.lstat()
+    assert stat.S_ISLNK(l.st_mode) and l.st_uid==0 and [l.st_dev,l.st_ino]==value['link_identity']
+    assert link.readlink()==source
+    return value
+
+
+def core_git_args(source):
+    return ['/usr/bin/git','--no-optional-locks','--no-replace-objects','-c','safe.directory='+str(source),
+            '-c','core.hooksPath=/dev/null','-c','core.fsmonitor=false','-C',source]
+
+
+def pinned_core_cache_listing(source,run):
+    git=core_git_args(source)
+    revision=run([*git,'rev-parse','HEAD']).decode().strip()
+    assert re.fullmatch(r'[0-9a-f]{40}',revision)
+    if revision!=CORE_COMMIT:
+        return revision,None
+    # Never use git status/diff here: worktree comparisons can execute local
+    # clean filters before root has verified raw cached bytes.
+    return revision,run([*git,'ls-tree','-r','-z','--full-tree',CORE_COMMIT],log_content=False)
 
 
 def checked_gem_constraint(version, constraint):
@@ -482,7 +720,7 @@ def load_context(path):
     s = path.lstat()
     assert stat.S_ISREG(s.st_mode) and s.st_uid == 0 and s.st_mode & 0o222 == 0
     context = json.loads(read_regular(path, 16384)[0])
-    assert set(context) == {'source_commit', 'files', 'account', 'cached_brew_commit', 'cache_hashes','formula_test_gems','formula_test_gem_identities'}
+    assert set(context) == {'source_commit', 'files', 'account', 'cached_brew_commit', 'cache_hashes','formula_test_gems','formula_test_gem_identities','core_source'}
     assert re.fullmatch('[0-9a-f]{40}', context['source_commit'])
     assert set(context['files']) == set(SOURCE_FILES)
     for name, expected in context['files'].items():
@@ -520,6 +758,8 @@ def load_context(path):
     assert set(identities['archives'])=={p.name for p in archive_root.iterdir()}
     for item in archives:
         read_staged_gem_archive(context,item)
+    verify_core_source(ROOT.parent/'core-source')
+    check_core_registration(context,ROOT.parent/'prefix')
     return context
 
 
@@ -667,6 +907,38 @@ def main():
         assert hashlib.sha256(read_regular(path,GEM_LIMIT)[0]).hexdigest()==item['sha256']
         s=path.lstat()
         gem_identities['archives'][filename]=[s.st_dev,s.st_ino,s.st_size]
+    # Formula.names is also used by normal uninstall diagnostics in no-API
+    # mode. Inspect the original cache first without optional Git index writes;
+    # only the exact pinned, blob-verified source is eligible for reuse. No Git
+    # worktree cleanliness command may execute cache-controlled filters as root.
+    cached_core=cached/'Library/Taps/homebrew/homebrew-core'
+    observation={'present':os.path.lexists(cached_core),'revision':None,'tracked_bytes_verified':False,'reused':False}
+    core_root=fixture/'core-source'
+    eligible=(cached_core.is_dir() and not cached_core.is_symlink() and
+              cached_core==cached_core.resolve(strict=True) and os.path.lexists(cached_core/'.git'))
+    observation['layout_qualified']=eligible
+    if eligible:
+        observation['revision'],listing=pinned_core_cache_listing(cached_core,run)
+        if listing is not None:
+            copy_pinned_cached_core(cached_core,listing,core_root)
+            assert run([*core_git_args(cached_core),'rev-parse','HEAD']).decode().strip()==CORE_COMMIT
+            observation['tracked_bytes_verified']=True
+            observation['reused']=True
+    if not observation['reused']:
+        run([sys.executable,'-I',staged/'harness/homebrew_fixture.py','--prepare-core-source',fixture/'official-core.tar.gz',core_root])
+    verify_core_source(core_root)
+    tap_root=prefix/'Library/Taps'
+    tap_root.mkdir(mode=0o755,exist_ok=True)
+    assert not tap_root.is_symlink()
+    core_parent=tap_root/'homebrew'
+    core_parent.mkdir(mode=0o755,exist_ok=False)
+    core_link=core_parent/'homebrew-core'
+    core_link.symlink_to(core_root)
+    core_parent.chmod(0o555)
+    native_id=lambda path:[path.lstat().st_dev,path.lstat().st_ino]
+    core_context={'pin':CORE_PIN,'source_identity':native_id(core_root),'parent_identity':native_id(core_parent),
+                  'link_identity':native_id(core_link),'cached_observation':observation,
+                  'method':'COPIED_PINNED_CACHED_CORE_TREE' if observation['reused'] else 'FETCHED_PINNED_OFFICIAL_CORE_ARCHIVE'}
     user = 'anvbrew'+secrets.token_hex(6)
     try:
         pwd.getpwnam(user)
@@ -731,13 +1003,20 @@ def main():
     assert re.fullmatch(r'User '+re.escape(user)+r' is not allowed to run sudo on [^\r\n]+\.\n',denied), 'No sudo entitlement required'
     for directory in [prefix,home]:
         for base, dirs, leaves in os.walk(directory,followlinks=False):
+            # Never traverse or perform privileged writes through the locator.
+            # It remains a checked root-owned namespace, not user-owned input.
+            for name in list(dirs):
+                path=Path(base)/name
+                if path==core_parent:
+                    assert native_id(path)==core_context['parent_identity'] and path.lstat().st_uid==0
+                    dirs.remove(name)
             os.chown(base,uid,gid,follow_symlinks=False)
             for name in dirs+leaves:
                 os.chown(Path(base)/name,uid,gid,follow_symlinks=False)
     os.chown(out,uid,gid)
     context = {'source_commit':source,'files':files,'account':account,
                'cached_brew_commit':brew_source,'cache_hashes':caches,'formula_test_gems':gem_manifest,
-               'formula_test_gem_identities':gem_identities}
+               'formula_test_gem_identities':gem_identities,'core_source':core_context}
     context_path = staged/'FIXTURE_CONTEXT.json'
     context_path.write_text(json.dumps(context,indent=2)+'\n')
     context_path.chmod(0o444)
@@ -767,7 +1046,14 @@ if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Optimized validation refused')
     assert 'HOMEBREW_USE_RUBY_FROM_PATH' not in os.environ, 'Cached Homebrew Ruby selector must be absent'
-    if sys.argv[1:2]==['--fetch-public-gems']:
+    if sys.argv[1:2]==['--prepare-core-source']:
+        assert platform.system()=='Darwin' and os.getuid()==os.geteuid()==0 and len(sys.argv)==4
+        archive_path,destination=Path(sys.argv[2]),Path(sys.argv[3])
+        assert archive_path==ROOT.parent/'official-core.tar.gz' and destination==ROOT.parent/'core-source'
+        s=ROOT.parent.lstat()
+        assert stat.S_ISDIR(s.st_mode) and s.st_uid==0 and s.st_mode & 0o022==0
+        print(json.dumps(fetch_pinned_core_source(archive_path,destination),sort_keys=True))
+    elif sys.argv[1:2]==['--fetch-public-gems']:
         assert __debug__ and platform.system()=='Darwin' and os.getuid()==os.geteuid()==0 and len(sys.argv)==4
         manifest_path=Path(sys.argv[2])
         destination=Path(sys.argv[3])

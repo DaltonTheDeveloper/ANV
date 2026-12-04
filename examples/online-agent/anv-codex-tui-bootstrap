@@ -22,9 +22,11 @@ import sys
 import termios
 import time
 import tty
+from anv_codex_terminal import BASELINE,QueryAdapter
 
 CODEX='/usr/local/bin/codex'
 RESULT=Path('/work/tui-bootstrap-result.json')
+SDK_CAPTURE=Path('/work/tui-bootstrap-sdk.bin')
 # UI frames/queries need not end in LF. Force a separate control-marker line so
 # an actual first query cannot hide READY and deadlock scripted cancellation.
 READY=b'\nANV_CODEX_TUI_BOOTSTRAP_READY\n'
@@ -77,6 +79,19 @@ def write_result(value):
     finally:os.close(fd)
 
 
+def private_sdk_capture():
+    # The guard supplies this exact empty public fixture candidate. Do not
+    # truncate a linked/foreign file before verifying the opened descriptor.
+    fd=os.open(SDK_CAPTURE,os.O_WRONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC)
+    try:
+        info=os.fstat(fd)
+        if (not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_size!=0 or
+                info.st_uid!=os.geteuid()):raise ValueError('Empty owned SDK capture required')
+        return fd
+    except BaseException:
+        os.close(fd);raise
+
+
 def main():
     if (not __debug__ or len(sys.argv)!=1 or os.getuid()!=65534 or os.geteuid()!=65534 or
             Path.cwd()!=Path('/work') or not all(os.isatty(fd) for fd in (0,1,2))):return 77
@@ -88,16 +103,20 @@ def main():
     before=termios.tcgetattr(0)
     original_flags={fd:fcntl.fcntl(fd,fcntl.F_GETFL) for fd in (0,1)}
     child=None
+    raw_fd=-1
     raw_hash=hashlib.sha256();raw_bytes=0;input_bytes=0;input_received=0
-    raw_mode=False;ready=False;inner_eof=False;limit_hit=False
+    raw_mode=False;ready=False;inner_eof=False;limit_hit=False;adapter_refused=False
     exit_method='natural';term_sent=None;kill_sent=None
     geometry=os.get_terminal_size(0)
     size=struct.pack('HHHH',geometry.lines,geometry.columns,0,0)
     fcntl.ioctl(slave,termios.TIOCSWINSZ,size)
     inner_original=termios.tcgetattr(observer)
-    pending=bytearray()
+    adapter=QueryAdapter()
+    pending=bytearray(BASELINE)
+    replies=bytearray()
     started=time.monotonic()
     try:
+        raw_fd=private_sdk_capture()
         tty.setraw(0,termios.TCSANOW)
         for fd in (0,1):fcntl.fcntl(fd,fcntl.F_SETFL,original_flags[fd]|os.O_NONBLOCK)
         os.set_blocking(master,False)
@@ -133,13 +152,25 @@ def main():
                             if error.errno!=errno.EIO:raise
                             data=b''
                         if not data:
+                            if not adapter_refused:
+                                try:adapter.finish()
+                                except ValueError:adapter_refused=True
                             inner_eof=True;watch.unregister(master);continue
                         raw_bytes+=len(data)
                         if raw_bytes>OUTPUT_LIMIT:
                             limit_hit=True
                             if child.poll() is None:child.kill();exit_method='output-bound'
                             raise ValueError('Private UI capture bound')
-                        raw_hash.update(data);pending.extend(data)
+                        raw_hash.update(data)
+                        remaining=memoryview(data)
+                        while remaining:
+                            count=os.write(raw_fd,remaining)
+                            if count<=0:raise OSError('Private SDK capture short write')
+                            remaining=remaining[count:]
+                        if not adapter_refused:
+                            try:visible,response=adapter.feed(data)
+                            except ValueError:adapter_refused=True
+                            else:pending.extend(visible);replies.extend(response)
                     else:
                         try:data=os.read(0,16)
                         except BlockingIOError:continue
@@ -156,7 +187,12 @@ def main():
                             if written not in (0,len(data)):raise OSError('Exit control short write')
                             input_bytes+=written
                             if written and exit_method=='natural':exit_method='owner-control'
-                if len(pending)>65536:raise ValueError('Private UI output queue bound')
+                if len(pending)>65536 or len(replies)>4096:raise ValueError('Private UI queue bound')
+                if replies:
+                    try:count=os.write(master,replies)
+                    except BlockingIOError:count=0
+                    if count<0:raise OSError('Guest query reply short write')
+                    del replies[:count]
                 if pending:
                     try:count=os.write(1,pending[:8192])
                     except BlockingIOError:continue
@@ -168,12 +204,16 @@ def main():
                     break
         code=child.wait(timeout=2)
         if not ready:raise ValueError('Collector ready marker absent')
+        os.fsync(raw_fd);os.close(raw_fd);raw_fd=-1
         result={'kind':'anv-codex-empty-auth-ui-bootstrap-1','official_process_started':True,
                 'child_waited':True,'exit_code':code,'exit_method':exit_method,
                 'raw_mode_observed':raw_mode,'output_observed':raw_bytes>0,
                 'output_bytes':raw_bytes,'output_sha256':raw_hash.hexdigest(),'input_bytes':input_bytes,
                 'input_received_bytes':input_received,
                 'terminal_eof':inner_eof,'output_limit_hit':limit_hit,
+                'guest_local_query_profile':'anv-codex-legacy-local-1',
+                'guest_local_adapter_refused':adapter_refused,
+                'guest_local_queries':dict(sorted(adapter.counts.items())),'guest_local_reply_bytes':adapter.reply_bytes,
                 'auth_file_created':(Path(environment['CODEX_HOME'])/'auth.json').exists(),
                 'provider_auth_supplied':False,'model_prompt_supplied':False,'full_product_completion':False}
         write_result(result)
@@ -195,6 +235,7 @@ def main():
         if observer>=0:os.close(observer)
         if slave>=0:os.close(slave)
         os.close(master)
+        if raw_fd>=0:os.close(raw_fd)
         termios.tcsetattr(0,termios.TCSANOW,before)
         for fd,flags in original_flags.items():fcntl.fcntl(fd,fcntl.F_SETFL,flags)
         if termios.tcgetattr(0)!=before:raise ValueError('Collector terminal restoration refused')

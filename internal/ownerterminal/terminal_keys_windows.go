@@ -9,7 +9,9 @@ import (
 )
 
 // Bounded key state preserves repeat counts and UTF16 pairs without allocating
-// a repeat-sized buffer. Only native key-down events become owner stdin bytes.
+// a repeat-sized buffer. Ordinary key releases are ignored; Windows' specific
+// text-bearing VK_MENU release completes Alt+numpad/ConPTY Unicode composition.
+// See dotnet/runtime's System.Console ConsolePal.Windows.cs IsReadKeyEvent.
 type windowsKeys struct {
 	sequence         [16]byte
 	length, offset   int
@@ -32,14 +34,37 @@ func (k *windowsKeys) take(dst []byte) int {
 }
 
 func (k *windowsKeys) feed(event windowsInputRecord) error {
-	if event.kind != 1 || event.down == 0 {
+	if event.kind != 1 {
+		return nil
+	}
+	composed := event.down == 0 && event.virtual == windows.VK_MENU && event.char != 0
+	if event.down == 0 && !composed {
 		return nil
 	}
 	if k.repeat != 0 {
 		return Err
 	}
-	if event.down != 1 || event.repeat == 0 {
+	if event.down != 0 && event.down != 1 || event.repeat == 0 {
 		return Err
+	}
+	control := event.control&(0x4|0x8) != 0
+	altPressed := event.control&(0x1|0x2) != 0
+	shift := event.control&0x10 != 0
+	// Inbox ConPTY CharToKeyEvents can synthesize an Alt+numpad sequence for
+	// unmappable text. Its digit/modifier intermediates aren't typed text. They
+	// may occur between the two UTF16 text-release records of a surrogate pair.
+	numpad := event.virtual >= windows.VK_NUMPAD0 && event.virtual <= windows.VK_NUMPAD9
+	if event.control&0x100 == 0 { // non-enhanced navigation keys are the NumLock-off keypad
+		numpad = numpad || event.virtual == windows.VK_CLEAR || event.virtual == windows.VK_INSERT || event.virtual >= windows.VK_PRIOR && event.virtual <= windows.VK_DOWN
+	}
+	if !composed && altPressed && !control && !shift && numpad {
+		return nil
+	}
+	if event.char == 0 {
+		switch event.virtual {
+		case windows.VK_SHIFT, windows.VK_CONTROL, windows.VK_MENU, windows.VK_LSHIFT, windows.VK_RSHIFT, windows.VK_LCONTROL, windows.VK_RCONTROL, windows.VK_LMENU, windows.VK_RMENU:
+			return nil
+		}
 	}
 	ch := event.char
 	if 0xd800 <= ch && ch <= 0xdbff {
@@ -62,9 +87,9 @@ func (k *windowsKeys) feed(event windowsInputRecord) error {
 		}
 		runeValue = rune(ch)
 	}
-	control := event.control&(0x4|0x8) != 0
-	alt := event.control&(0x1|0x2) != 0 && !(event.control&0x1 != 0 && control) // AltGr is text, not Meta.
-	shift := event.control&0x10 != 0
+	// Completed composition is text even if the key-state snapshot still has
+	// Alt set. Real Alt shortcuts and AltGr retain their existing semantics.
+	alt := !composed && altPressed && !(event.control&0x1 != 0 && control)
 	sequence := ""
 	if runeValue != 0 {
 		if event.virtual == windows.VK_BACK && runeValue == '\b' && !control {

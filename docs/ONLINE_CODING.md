@@ -168,8 +168,12 @@ input/output and unsupported consoles refuse. Your keystrokes go to the agent;
 authentication uses its separate private credential-file stdin before the
 interactive process starts. Project credentials and owner stores are excluded.
 
-The display accepts a bounded ANSI subset and refuses terminal queries,
-clipboard controls and unknown modes. POSIX display starts in UTF-8 mode and
+The display accepts a bounded ANSI subset. The guest adapter consumes only the
+pinned Codex startup queries and supplies fixed replies inside its private PTY;
+no query reaches the owner terminal. Clipboard controls and unknown host modes
+remain refused. This conservative virtual profile does not advertise Kitty or
+focus events, and has bounded queues and16MiB input/output streams per session.
+Actual SDK compatibility with this adapter is still under native verification. POSIX display starts in UTF-8 mode and
 finishes in a documented neutral cursor/paste/synchronized-output baseline.
 Native kernel terminal modes and owned handles are checked and restored;
 unknown prior emulator state or encoding is not snapshotted or reconstructed.

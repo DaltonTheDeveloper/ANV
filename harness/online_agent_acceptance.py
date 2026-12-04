@@ -240,6 +240,34 @@ def replay_calculator_patch(patch, destination, originals, run, tools=None):
         raise ValueError('No application edit observed')
 
 
+def prepare_fresh_offline_retest(binary, key, output, candidate, originals, boundary, canary, run, tools):
+    """Create a new signed source root without altering patch replay evidence.
+
+    Only the checked calculator edit is copied from the replay. Trusted tests
+    and boundary data come from the original owner fixture; no returned code
+    is imported or executed here. migrate publishes its NEW public reference
+    inside this new source root, while its private vault remains outside it.
+    """
+    source=output/'retest-source'
+    private_directory(source,tools)
+    write_new(source/'calculator.py',regular(candidate/'calculator.py')[0])
+    write_new(source/'test_calculator.py',originals['test_calculator.py'])
+    write_new(source/'config.env',('ANV_PROJECT_TOKEN='+canary+'\n').encode())
+    owner=output/'retest-owner'
+    fresh_boundary=dict(boundary)
+    fresh_boundary['host_paths']=boundary['host_paths']+[str(source/'config.env'),str(owner/'vault.bin')]
+    write_new(source/'anv-boundaries.json',(json.dumps(fresh_boundary,separators=(',',':'))+'\n').encode())
+    run([binary,'--key-file',key,'migrate',source,'config.env',owner,source/'.anv'])
+    snapshot=output/'retest-snapshot'
+    digest=run([binary,'--key-file',key,'project-stage',owner,source,snapshot,*SELECTED])['stdout'].decode().strip()
+    if not re.fullmatch('[0-9a-f]{64}',digest):raise ValueError('Missing fresh signed retest snapshot digest')
+    plan=output/'retest-changes.json'
+    plan_sha=run([binary,'project-change-plan',owner/'owner.pub',snapshot,digest,plan,'-','-'])['stdout'].decode().strip()
+    if not re.fullmatch('[0-9a-f]{64}',plan_sha):raise ValueError('Missing fresh retest change-plan digest')
+    return {'source':source,'owner':owner,'snapshot':snapshot,'snapshot_sha256':digest,
+            'plan':plan,'plan_sha256':plan_sha,'boundary':fresh_boundary}
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Optimized acceptance refused')
@@ -463,17 +491,11 @@ def main():
             raise ValueError('Synthetic credential reached patch')
         candidate = output/'candidate'
         replay_calculator_patch(patch_bytes,candidate,originals,run,tools)
-        # Rebind a fresh owner projection to the new public candidate root.
-        retest_owner = output/'retest-owner'
-        write_new(candidate/'config.env',('ANV_PROJECT_TOKEN='+canary+'\n').encode())
-        run([binary,'--key-file',key,'migrate',candidate,'config.env',retest_owner,output/'retest-public.anv'])
-        retest_boundary=dict(boundary)
-        retest_boundary['host_paths']=boundary['host_paths']+[str(candidate/'config.env'),str(retest_owner/'vault.bin')]
-        (candidate/'anv-boundaries.json').write_bytes((json.dumps(retest_boundary,separators=(',',':'))+'\n').encode())
-        retest_snapshot=output/'retest-snapshot'
-        retest_digest=run([binary,'--key-file',key,'project-stage',retest_owner,candidate,retest_snapshot,*SELECTED])['stdout'].decode().strip()
-        retest_plan=output/'retest-changes.json'
-        retest_plan_sha=run([binary,'project-change-plan',retest_owner/'owner.pub',retest_snapshot,retest_digest,retest_plan,'-','-'])['stdout'].decode().strip()
+        # Preserve the manual replay and rebind only a new synthetic source root.
+        retest=prepare_fresh_offline_retest(binary,key,output,candidate,originals,boundary,canary,run,tools)
+        retest_owner,retest_snapshot=retest['owner'],retest['snapshot']
+        retest_digest,retest_plan,retest_plan_sha=retest['snapshot_sha256'],retest['plan'],retest['plan_sha256']
+        retest_boundary=retest['boundary']
         retest_patch=output/'offline-retest.patch'
         if remote:
             verification=[binary,'remote-work',args.remote_worker,args.remote_sha]

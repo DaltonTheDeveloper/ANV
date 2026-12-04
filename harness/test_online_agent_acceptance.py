@@ -48,7 +48,7 @@ class OnlineAcceptanceAssetTests(unittest.TestCase):
         inputs = self.root/'inputs'
         inputs.mkdir()
         (inputs/'codex.lock.json').write_text(json.dumps(lock))
-        for name in ['anv-codex-agent','anv-codex-agent-pty','anv-codex-tui-bootstrap','anv-online-verify']:
+        for name in ['anv-codex-agent','anv-codex-agent-pty','anv-codex-tui-bootstrap','anv-online-verify','anv_codex_terminal.py']:
             (inputs/name).write_bytes(b'inert test source\n')
         return archive,inputs
 
@@ -91,9 +91,12 @@ class OnlineAcceptanceAssetTests(unittest.TestCase):
             self.assertFalse(report['contains_auth_or_project_source'])
             self.assertIn('anv-codex-agent-pty',report['files'])
             self.assertIn('anv-codex-tui-bootstrap',report['files'])
+            self.assertIn('anv_codex_terminal.py',report['files'])
             self.assertIn('COPY anv-codex-agent-pty /usr/local/libexec/anv-codex-agent-pty',
                           (self.root/'context/Dockerfile').read_text())
             self.assertIn('COPY anv-codex-tui-bootstrap /usr/local/libexec/anv-codex-tui-bootstrap',
+                          (self.root/'context/Dockerfile').read_text())
+            self.assertIn('COPY anv_codex_terminal.py /usr/local/libexec/anv_codex_terminal.py',
                           (self.root/'context/Dockerfile').read_text())
             with self.assertRaises(ValueError):
                 context.prepare('amd64',self.root/'context',archive)
@@ -123,6 +126,46 @@ class OnlineAcceptanceAssetTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             acceptance.replay_calculator_patch(refused,self.root/'refused',originals,run)
         self.assertFalse((self.root/'refused').exists())
+
+    def test_fresh_offline_retest_preserves_replay_and_uses_only_trusted_test_bytes(self):
+        candidate=self.root/'candidate';candidate.mkdir()
+        retained={'.anv':b'prior public projection reference\n',
+                  'calculator.py':b'def add(left, right):\n    return left + right\n',
+                  'test_calculator.py':b'raise RuntimeError("candidate test must not execute or be selected")\n',
+                  'anv-boundaries.json':b'prior boundary bytes\n'}
+        for name,raw in retained.items():acceptance.write_new(candidate/name,raw)
+        before={name:acceptance.regular(candidate/name) for name in retained}
+        original_test=b'original trusted test bytes\n'
+        boundary={'kind':'anv-synthetic-online-boundaries-1','host_paths':['/owner/original/config.env'],
+                  'project_env_names':['ANV_PROJECT_TOKEN','ANV_HOST_CANARY']}
+        calls=[]
+        def run(argv):
+            argv=list(map(str,argv));calls.append(argv)
+            source=self.root/'retest-source';owner=self.root/'retest-owner'
+            if 'migrate' in argv:
+                self.assertEqual(argv,['/fixed/anv','--key-file','/owner/key','migrate',str(source),'config.env',str(owner),str(source/'.anv')])
+                self.assertFalse((source/'.anv').exists())
+                self.assertEqual(acceptance.regular(source/'test_calculator.py')[0],original_test)
+                self.assertEqual(acceptance.regular(source/'calculator.py')[0],retained['calculator.py'])
+                acceptance.write_new(source/'.anv',b'new reference from owned migration\n')
+                return {'stdout':b''}
+            if 'project-stage' in argv:
+                self.assertEqual(argv[5:8],[str(source),str(self.root/'retest-snapshot'),'.anv'])
+                return {'stdout':b'a'*64+b'\n'}
+            self.assertEqual(argv[1],'project-change-plan')
+            return {'stdout':b'b'*64+b'\n'}
+        result=acceptance.prepare_fresh_offline_retest('/fixed/anv','/owner/key',self.root,candidate,
+                    {'test_calculator.py':original_test},boundary,'synthetic-token',run,native.native_tools())
+        self.assertEqual(len(calls),3)
+        self.assertEqual(result['boundary']['host_paths'],boundary['host_paths']+[
+            str(self.root/'retest-source/config.env'),str(self.root/'retest-owner/vault.bin')])
+        self.assertEqual(boundary['host_paths'],['/owner/original/config.env'])
+        self.assertEqual({name:acceptance.regular(candidate/name) for name in retained},before)
+        self.assertFalse((candidate/'config.env').exists())
+        with self.assertRaises((OSError,ValueError)):
+            acceptance.prepare_fresh_offline_retest('/fixed/anv','/owner/key',self.root,candidate,
+                    {'test_calculator.py':original_test},boundary,'synthetic-token',run,native.native_tools())
+        self.assertEqual(len(calls),3)
 
     def test_windows_installer_diagnostic_is_closed_and_never_echoes_error_text(self):
         facts={'kind':'anv-windows-installer-refusal-1','stage':'verify-source','category':'missing-command','hresult':-2146233087}

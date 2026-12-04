@@ -23,23 +23,27 @@ import (
 )
 
 type codexBootstrapStatus struct {
-	Kind          string `json:"kind"`
-	Started       bool   `json:"official_process_started"`
-	Waited        bool   `json:"child_waited"`
-	ExitCode      int    `json:"exit_code"`
-	ExitMethod    string `json:"exit_method"`
-	RawMode       bool   `json:"raw_mode_observed"`
-	Output        bool   `json:"output_observed"`
-	OutputBytes   int    `json:"output_bytes"`
-	OutputSHA     string `json:"output_sha256"`
-	InputBytes    int    `json:"input_bytes"`
-	InputReceived int    `json:"input_received_bytes"`
-	TerminalEOF   bool   `json:"terminal_eof"`
-	OutputLimit   bool   `json:"output_limit_hit"`
-	AuthCreated   bool   `json:"auth_file_created"`
-	ProviderAuth  bool   `json:"provider_auth_supplied"`
-	ModelPrompt   bool   `json:"model_prompt_supplied"`
-	FullProduct   bool   `json:"full_product_completion"`
+	Kind            string         `json:"kind"`
+	Started         bool           `json:"official_process_started"`
+	Waited          bool           `json:"child_waited"`
+	ExitCode        int            `json:"exit_code"`
+	ExitMethod      string         `json:"exit_method"`
+	RawMode         bool           `json:"raw_mode_observed"`
+	Output          bool           `json:"output_observed"`
+	OutputBytes     int            `json:"output_bytes"`
+	OutputSHA       string         `json:"output_sha256"`
+	InputBytes      int            `json:"input_bytes"`
+	InputReceived   int            `json:"input_received_bytes"`
+	TerminalEOF     bool           `json:"terminal_eof"`
+	OutputLimit     bool           `json:"output_limit_hit"`
+	LocalProfile    string         `json:"guest_local_query_profile"`
+	LocalRefused    bool           `json:"guest_local_adapter_refused"`
+	LocalQueries    map[string]int `json:"guest_local_queries"`
+	LocalReplyBytes int            `json:"guest_local_reply_bytes"`
+	AuthCreated     bool           `json:"auth_file_created"`
+	ProviderAuth    bool           `json:"provider_auth_supplied"`
+	ModelPrompt     bool           `json:"model_prompt_supplied"`
+	FullProduct     bool           `json:"full_product_completion"`
 }
 
 type codexBootstrapProof struct {
@@ -140,6 +144,9 @@ func TestCodexTUIOfflineNative(t *testing.T) {
 			metadata["transcript_sha256"] = hex.EncodeToString(h[:])
 			metadata["observed_query_patterns"] = bootstrapQueries(raw)
 		}
+		if raw, e := os.ReadFile(filepath.Join(base, "sdk-transcript.bin")); e == nil && len(raw) <= 1<<20 {
+			metadata["sdk_query_patterns"] = bootstrapQueries(raw)
+		}
 		raw, e := json.MarshalIndent(metadata, "", "  ")
 		if e != nil {
 			t.Error("closed UI metadata encoding")
@@ -211,9 +218,14 @@ func TestCodexTUIOfflineNative(t *testing.T) {
 	metadata["sdk_output_bytes"] = s.OutputBytes
 	metadata["exit_control_forwarded_bytes"] = s.InputBytes
 	metadata["auth_file_created"] = s.AuthCreated
+	metadata["guest_local_query_profile"] = s.LocalProfile
+	metadata["guest_local_adapter_refused"] = s.LocalRefused
+	metadata["guest_local_queries"] = s.LocalQueries
+	metadata["guest_local_reply_bytes"] = s.LocalReplyBytes
 	compatible := s.Kind == "anv-codex-empty-auth-ui-bootstrap-1" && s.Started && s.Waited && s.RawMode && s.Output && s.TerminalEOF &&
 		s.InputBytes == 1 && s.InputReceived == 1 && s.ExitMethod == "owner-control" && (s.ExitCode == 0 || s.ExitCode == 130 || s.ExitCode == -2) &&
-		!s.OutputLimit && !s.AuthCreated && !s.ProviderAuth && !s.ModelPrompt && !s.FullProduct && !observed.FilterRefused && !observed.FilterFinishErr
+		!s.OutputLimit && !s.AuthCreated && !s.ProviderAuth && !s.ModelPrompt && !s.FullProduct &&
+		s.LocalProfile == "anv-codex-legacy-local-1" && !s.LocalRefused && !observed.FilterRefused && !observed.FilterFinishErr
 	if !compatible {
 		metadata["classification"] = "ACTUAL_OFFLINE_CODEX_UI_STARTUP_OR_FILTER_REFUSED"
 		t.Error("actual empty-auth Codex UI compatibility refused; closed metadata and private transcript retained")
@@ -248,13 +260,13 @@ func codexTUIOfflineChild(t *testing.T, image string) {
 		t.Fatal("owned UI terminal snapshot")
 	}
 	retained := []byte("ANV fixed public empty-auth UI fixture; no model prompt or project credentials\n")
-	files := map[string][]byte{"retained.txt": retained, "tui-bootstrap-result.json": []byte("{}\n")}
-	r, e := WorkChangesPTYWithState(ctx, state, image, files, []string{"retained.txt", "tui-bootstrap-result.json"}, []string{"/usr/local/libexec/anv-codex-tui-bootstrap"}, os.Stdin, os.Stdout, os.Stderr)
+	files := map[string][]byte{"retained.txt": retained, "tui-bootstrap-result.json": []byte("{}\n"), "tui-bootstrap-sdk.bin": {}}
+	r, e := WorkChangesPTYWithState(ctx, state, image, files, []string{"retained.txt", "tui-bootstrap-result.json", "tui-bootstrap-sdk.bin"}, []string{"/usr/local/libexec/anv-codex-tui-bootstrap"}, os.Stdin, os.Stdout, os.Stderr)
 	if e != nil {
 		t.Fatal("actual offline guarded UI collector refused; private state retained", e)
 	}
 	after, e := unix.IoctlGetTermios(0, unix.TCGETS)
-	if e != nil || !reflect.DeepEqual(before, after) || r.GuestExitStatus != nil || len(r.Files) != 2 || !bytes.Equal(r.Files["retained.txt"], retained) || ctx.Err() != nil {
+	if e != nil || !reflect.DeepEqual(before, after) || r.GuestExitStatus != nil || len(r.Files) != 3 || !bytes.Equal(r.Files["retained.txt"], retained) || ctx.Err() != nil {
 		t.Fatal("offline UI terminal/public result shape refused")
 	}
 	var status codexBootstrapStatus
@@ -269,6 +281,25 @@ func codexTUIOfflineChild(t *testing.T, image string) {
 	validExit := map[string]bool{"natural": true, "owner-control": true, "term-signal": true, "kill-signal": true, "output-bound": true}
 	if !validExit[status.ExitMethod] {
 		t.Fatal("closed UI exit class required")
+	}
+	if !validBootstrapLocalQueries(status) {
+		t.Fatal("closed guest-local query facts required")
+	}
+	sdkRaw := r.Files["tui-bootstrap-sdk.bin"]
+	sdkSHA := sha256.Sum256(sdkRaw)
+	if len(sdkRaw) != status.OutputBytes || hex.EncodeToString(sdkSHA[:]) != status.OutputSHA {
+		t.Fatal("private SDK capture digest/count binding required")
+	}
+	// Raw SDK bytes are kept ONLY in the already private native base. Neither
+	// the proof pipe nor public metadata includes their contents.
+	f, e := os.OpenFile(filepath.Join(base, "sdk-transcript.bin"), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+	if e != nil {
+		t.Fatal("fresh private SDK transcript required")
+	}
+	n, we := f.Write(sdkRaw)
+	se, ce := f.Sync(), f.Close()
+	if we != nil || se != nil || ce != nil || n != len(sdkRaw) {
+		t.Fatal("private SDK transcript persistence refused")
 	}
 	tx := bootstrapTransaction(t, state)
 	j, e := loadWorkJournal(state, tx)
@@ -296,6 +327,36 @@ func canonicalBootstrapSHA(value string) bool {
 	}
 	_, e := hex.DecodeString(value)
 	return e == nil
+}
+
+func validBootstrapLocalQueries(s codexBootstrapStatus) bool {
+	if s.LocalProfile != "anv-codex-legacy-local-1" || s.LocalQueries == nil || s.LocalReplyBytes < 0 || s.LocalReplyBytes > 4096 {
+		return false
+	}
+	allowed := map[string]bool{"cursor-position-dsr": true, "keyboard-protocol-query": true,
+		"primary-device-attributes": true, "focus-events-local-only": true,
+		"foreground-color-query": true, "background-color-query": true}
+	total := 0
+	for name, n := range s.LocalQueries {
+		if !allowed[name] || n < 1 || n > 16 {
+			return false
+		}
+		total += n
+	}
+	return total <= 64
+}
+
+func TestBootstrapLocalQueryFactsAreClosed(t *testing.T) {
+	s := codexBootstrapStatus{LocalProfile: "anv-codex-legacy-local-1", LocalQueries: map[string]int{"cursor-position-dsr": 1}, LocalReplyBytes: 6}
+	if !validBootstrapLocalQueries(s) {
+		t.Fatal("fixed guest-local facts refused")
+	}
+	for _, key := range []string{"PRIVATE_PAYLOAD", "\x1b]52;c;?"} {
+		s.LocalQueries = map[string]int{key: 1}
+		if validBootstrapLocalQueries(s) {
+			t.Fatal("unknown query metadata accepted")
+		}
+	}
 }
 
 func TestBootstrapQueryClassificationNeverCopiesPayload(t *testing.T) {

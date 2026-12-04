@@ -1,7 +1,9 @@
-"""Dedicated native macOS local-formula fixture; no remote tap or publication.
+"""Dedicated native macOS local-formula fixture; no tap publication.
 
 Requires preinstalled native Homebrew/Ruby and sandbox-exec. Unknown/failing
 installation state is retained, never repaired by force/cleanup/bootstrap.
+Its root-staged public dependency data is consumed only inside the unchanged
+unprivileged offline policy; the official core snapshot is not a Git checkout.
 """
 import argparse
 import hashlib
@@ -55,7 +57,7 @@ def main():
     args = parser.parse_args()
     assert platform.system() == 'Darwin' and os.geteuid() != 0
     arch = {'x86_64': 'amd64', 'arm64': 'arm64'}[platform.machine().lower()]
-    from homebrew_fixture import load_context, require_unprivileged, read_regular, read_staged_gem_archive, checked_bundle_mapping, GEM_LIMIT
+    from homebrew_fixture import load_context, require_unprivileged, read_regular, read_staged_gem_archive, checked_bundle_mapping, check_core_registration, CORE_PIN, GEM_LIMIT
     context = None
     if args.custom_prefix:
         assert args.fixture_context and args.existing_output
@@ -151,6 +153,7 @@ def main():
             actual = require_unprivileged()
             assert (actual['uid'],actual['gid']) == (context['account']['uid'],context['account']['gid'])
             assert actual['kernel_supplementary_groups'] == [actual['gid']]
+            check_core_registration(context,prefix)
         assert not prefix.is_symlink() and identity(prefix) == prefix_identity
         assert not expected_repository.is_symlink() and identity(expected_repository) == repository_identity
         assert brew.resolve(strict=True) == brew_file and identity(brew_file) == brew_identity and sha(brew_file) == brew_sha
@@ -412,6 +415,17 @@ def main():
                     'lock_sha256':context['formula_test_gems']['lock_sha256']}
         (out/'pending.json').write_text(json.dumps(pending,indent=2)+'\n')
     command([brew, 'test', full_formula])
+    if context:
+        core_fact=json.loads(command([brew,'ruby','-e',
+            "require 'formula'; require 'json'; require 'digest'; core=CoreTap.instance; names=core.formula_names.sort; "
+            "puts JSON.generate({path:core.path.to_s, real_path:core.path.realpath.to_s, uid:Process.uid, "
+            "count:names.length, names_sha256:Digest::SHA256.hexdigest(JSON.generate(names))})"]))
+        pending['core_name_lookup']=core_fact
+        (out/'pending.json').write_text(json.dumps(pending,indent=2)+'\n')
+        assert set(core_fact)=={'path','real_path','uid','count','names_sha256'}
+        assert core_fact['path']==str(prefix/'Library/Taps/homebrew/homebrew-core')
+        assert core_fact['real_path']==str(ROOT.parent/'core-source') and core_fact['uid']==os.getuid()
+        assert core_fact['count']==CORE_PIN['formula_count'] and core_fact['names_sha256']==CORE_PIN['formula_names_sha256']
     command([brew, 'uninstall', '--formula', full_formula])
     keg = None  # The successful owned uninstall must have removed this exact keg.
     assert not exists(rack) and not exists(prefix/'bin/anv') and not exists(prefix/'opt/anv-development')

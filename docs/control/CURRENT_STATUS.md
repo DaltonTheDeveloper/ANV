@@ -9,7 +9,11 @@ fails; local query handling is in progress. Windows admission/cancel/restore now
 pass, while Unicode/key input still fails. The reviewed bounded Darwin fixture
 correction awaits native diagnosis; Homebrew official-core cache work continues.
 Closed finite SSH failure diagnostics preserve the earlier unexplained refusal.
+The final offline-retest migration geometry bug is fixed and locally CLI-verified;
+its actual authenticated end-to-end acceptance is still required.
 [Current results, reviews and remaining work](../../harness/evidence/198-linux-interactive-groundtruth.md).
+Reviewed guest-local UI, composed Windows input and official Mac core-source
+fixes are implemented for the next native run; the host security boundary remains.
 No authenticated model run/full product gate is complete; all80 requirements unchanged.
 
 ## Historical 197: first native terminal failures isolated

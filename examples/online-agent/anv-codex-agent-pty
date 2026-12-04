@@ -2,7 +2,8 @@
 """Fixed interactive Codex entrypoint inside ANV's admitted outer sandbox.
 
 Separate limited provider auth reaches only login's dedicated credential-file
-stdin. Coding inherits the admitted guest PTY after login, never auth stdin.
+stdin. Coding gets a private guest PTY after login, never auth stdin. A bounded
+guest relay answers only fixed startup queries; host terminal queries stay blocked.
 This wrapper alone does not attest where an owner deliberately executes it.
 """
 import os
@@ -10,6 +11,7 @@ from pathlib import Path
 import stat
 import subprocess
 import sys
+from anv_codex_terminal import run_terminal
 
 AUTH=Path('/anv-agent-auth')
 KEY=AUTH/'provider-key'
@@ -104,8 +106,7 @@ def main():
     # no inner-policy retry, daemon/backend fallback or host execution path.
     argv=[CODEX,'--strict-config','--no-daemon','--no-alt-screen',
           '--sandbox','danger-full-access','--ask-for-approval','never','--cd','/work','--',task]
-    os.execve(CODEX,argv,env)
-    return 79
+    return run_terminal(argv,env)
 
 
 if __name__=='__main__':
