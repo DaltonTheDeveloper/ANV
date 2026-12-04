@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "objective": "Complete cross-platform ANV product; Linux-only subset cannot satisfy this contract",
-  "current_implementation_work": "176: actual491a7ae LinuxAMD64/ARM64 core CLI and root protocol steps pass but supplementary native packaging refuses dirty checkout because new root log is written inside repository. Move only fixture log to runner temp, preserve clean-checkout/source proof and mandatory root step. Continue actual packaged-CLI guarded remote acceptance; all80fullproductgates pending, no VM/WSL2/online/rootcode waiver.",
+  "current_implementation_work": "177: actualnativeLinux2arch Docker/PodmanloopbackSSH\u2192samepackagedCLI\u2192existingfiniteguardcodingacceptancedrivers+strictreceiptswired innewjobs/shard; oldcases/budgetsremain. Check+normal0/7 fiveguardtxns, wrongbinding/localplannegatives, original/stdin/resource/manualpatch/processIO/journalchecks. Reviewfoundfalseexit/publication/control/custody/checkpoint/schemaissuesfixed. Local77Python/race/vetPASS; rootexecutionpending. Rejected125/VM/WSL2/online/fullmatrixunqualified; source176sixnative+assemblyPASSstatusonly/all80pending.",
   "required_platforms": [
     "linux/amd64",
     "linux/arm64",

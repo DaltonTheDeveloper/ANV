@@ -1,13 +1,24 @@
 # ANV review brief
 
-Updated 2026-12-03, phase 176. Same `feat/anv-v0.1-verification` and
+Updated 2026-12-04, phase 177. Same `feat/anv-v0.1-verification` and
 [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Full product BLOCKED; goal active; all 80 aggregate completion gates pending.**
 These aggregate gates each require more than the passing component tests.
 
 ## Read this before judging progress
 
-Current176 corrects a demonstrated CI output-placement defect: source175's
+Current177 implements actual remote guard acceptance drivers, with dedicated
+Linux Docker jobs and a Podman remote-signed shard instead of extending old
+batches. Expected125 is deliberately unqualified: owner exit1 alone cannot prove
+that terminal outcome. The current slice requires source-free control, normal
+edit/create/delete/test/exit7/manual patches and stage-bracketed refusals.
+Root execution is pending; local77 tests/child controls do not qualify it.
+[Findings/fixes/limits](../../harness/evidence/177-remote-guard-acceptance.md).
+
+Source176ddbe459 has six native+assembly PASS statuses. No payload replay here or
+new177/native backend/VM/online qualification follows.
+
+Earlier176 corrects a demonstrated CI output-placement defect: source175's
 Linux CLI/core and required root controls pass, but the root log is untracked in
 the checkout and packaging correctly refuses it. The fix moves only that log to
 runner temp; source validation stays strict. [Receipts/fix](../../harness/evidence/176-ci-clean-checkout.md).
@@ -96,9 +107,9 @@ comes from unfinished product requirements; no policy cause is invented.
 
 ## Remaining work in priority order
 
-1. Inspect fresh175 six-native transport/CLI and Linux root protocol results.
-   Then run actual guarded remote edit/create/delete/test/exit/refusal cases on
-   Docker and Podman with exact packaged CLI bytes and retained originals.
+1. Inspect fresh177 actual remote Docker/Podman source-bound receipts and failed
+   prerequisites. Keep transport mocks, author receipts, actual root execution
+   and VM/online/full-platform qualification separate.
    Preserve original source-bound reports; fix demonstrated defects, retain
    unknown outcomes and reproduce the intended positive/negative case.
 2. Deliver a complete common Docker/Podman owner workflow through native and

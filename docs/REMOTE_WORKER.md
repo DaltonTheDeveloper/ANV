@@ -8,7 +8,9 @@ candidate bytes go through the original local revalidation and manual patch
 writer. No patch is applied automatically.
 
 This implements transport and dispatch. Actual new guarded end-to-end acceptance
-is pending. Local SSH fixtures are component tests, not desktop VM evidence.
+is pending. Dedicated Docker jobs and a Podman remote-signed shard now run the
+synthetic packaged-CLI coding fixture on native Linux AMD64/ARM64; their results
+must pass before claiming that scope. Local SSH fixtures are component tests, not desktop VM evidence.
 VM provisioning/no-share validation, WSL2, remote interactive PTY, online network
 policy/provider authentication and complete recovery remain unsupported. This
 feature cannot complete their release gates. Use synthetic data while these

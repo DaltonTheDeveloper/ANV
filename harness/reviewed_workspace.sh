@@ -14,6 +14,9 @@ case "$fixture_arch" in amd64|arm64) ;; *) exit 2 ;; esac
 CGO_ENABLED=0 GOOS=linux GOARCH="$fixture_arch" GOFLAGS='' GOENV=off GOWORK=off GOTOOLCHAIN=local "$GO" build -trimpath -buildvcs=false -ldflags='-s -w -buildid=' -o "$fixture_tmp/anv" ./cmd/anv
 CGO_ENABLED=0 GOOS=linux GOARCH="$fixture_arch" GOFLAGS='' GOENV=off GOWORK=off GOTOOLCHAIN=local "$GO" build -trimpath -buildvcs=false -o "$fixture_tmp/context/probe" ./harness/probe
 CGO_ENABLED=0 GOOS=linux GOARCH="$fixture_arch" GOFLAGS='' GOENV=off GOWORK=off GOTOOLCHAIN=local "$GO" test -c -trimpath -buildvcs=false -o "$fixture_tmp/guard.test" ./internal/guard
+if [ "${ANV_REMOTE_ONLY:-}" = 1 ]; then
+  CGO_ENABLED=0 GOOS=linux GOARCH="$fixture_arch" GOFLAGS='' GOENV=off GOWORK=off GOTOOLCHAIN=local "$GO" build -trimpath -buildvcs=false -o "$fixture_tmp/remote-peer" ./harness/remotefixture
+fi
 cp -a "$("$GO" env GOROOT)" "$fixture_tmp/context/go"
 python3 - "$fixture_tmp/context/runtime" <<'PY'
 import pathlib,shutil,subprocess,sys
@@ -44,4 +47,23 @@ from reviewed_controls import verify_native_prelude
 path=pathlib.Path(sys.argv[1])
 verify_native_prelude(path.read_bytes(),path.with_name('guest-mountinfo.raw').read_bytes())
 PY
-sudo -n env -i PATH=/usr/local/bin:/usr/bin:/bin python3 harness/reviewed_workspace.py "$fixture_tmp/anv" "$fixture_tmp/context/probe" "$fixture_image" "$fixture_tmp/config" "$fixture_output" "$(id -u)" "$(id -g)"
+if [ "${ANV_REMOTE_ONLY:-}" = 1 ]; then
+  sudo -n env -i PATH=/usr/local/bin:/usr/bin:/bin python3 harness/remote_worker.py \
+    --binary "$fixture_tmp/anv" --fixture "$fixture_tmp/remote-peer" --backend docker \
+    --image "$fixture_image" --probe /probe --output "$fixture_output" \
+    --docker-config "$fixture_tmp/config" --prelude "$fixture_output/native-primitive.log"
+  python3 - "$fixture_output" "$fixture_tmp/anv" <<'PY'
+import hashlib,json,pathlib,subprocess,sys
+sys.path.insert(0,'harness')
+from remote_receipt import verify_files
+directory=pathlib.Path(sys.argv[1]);binary=pathlib.Path(sys.argv[2])
+source=subprocess.check_output(['git','rev-parse','HEAD']).decode().strip()
+tree=subprocess.check_output(['git','rev-parse','HEAD^{tree}']).decode().strip()
+report=json.loads((directory/'remote-work.json').read_bytes())
+# Reached only after set-e observed the actual producer's successful exit.
+verify_files(report,directory,source,hashlib.sha256(binary.read_bytes()).hexdigest(),'docker',
+             lambda revision,name:subprocess.check_output(['git','show',revision+':'+name]),0,tree)
+PY
+else
+  sudo -n env -i PATH=/usr/local/bin:/usr/bin:/bin python3 harness/reviewed_workspace.py "$fixture_tmp/anv" "$fixture_tmp/context/probe" "$fixture_image" "$fixture_tmp/config" "$fixture_output" "$(id -u)" "$(id -g)"
+fi

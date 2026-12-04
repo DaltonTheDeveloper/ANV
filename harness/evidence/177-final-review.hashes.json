@@ -1,0 +1,40 @@
+{
+  "scope": "phase177 final frozen12-file harness review",
+  "author_manifest": {
+    "path": "/workspace/scratch/anv177-final-source-manifest.json",
+    "sha256": "8fd965f87898593b016006d6d2212a505c4e0eba4593e16f5437dc364f5b7bca"
+  },
+  "reviewed_source_sha256": {
+    "harness/remotefixture/main.go": "cbe7afdb95e4b93cd769ba891677d439f182ba5f23e4caa708983c519feb6eda",
+    "harness/remotefixture/main_linux_test.go": "4df2e95f0cafee1da1bbd093e00e3e69f6aee144d71f1ca5c725bd0a4c024b5f",
+    "harness/remote_worker.py": "41d6e9d6c409e151f25b6937d556c4e38a66c41a3aae88607dbcd5637c2f2518",
+    "harness/remote_receipt.py": "74ecad0c869467eb571b98ffa793d0844edfce91a898072372a21c038eaf96f0",
+    "harness/test_remote_receipt.py": "39a774d1041cc38b0525417b7ae5bc155af78a0da5d85b3cbbad5ad1ddd9c058",
+    "harness/reviewed_controls.py": "1cba3fa02c2e10bb3b52c528d5be1dc175b6e2e86fc92896538dfbc9cedb313a",
+    "harness/reviewed_workspace.sh": "1abbe9a1811066f3931e2d5e8790dfbc0df01ff184643f3c9788f0187e32dc6d",
+    "harness/podman_discovery.py": "ed9898ebba82a64ab344ba34d90b3400642a79f3a0309daf16cd3fd41c340a2a",
+    "harness/completion.py": "71b87a9c38747c5e61b2aef0f6bf4d23dd059dea1fae11840a41c602ba593002",
+    ".github/workflows/remote-worker.yml": "e62fcb2972643df6a0f2116be0b389064d0f4c48933e83e5e6e49103db051c40",
+    ".github/workflows/podman-work.yml": "123f3ee935477c450d1165610b1a9e4e6a8c8e547e4144d7839fc843ee7998f8",
+    ".github/workflows/verify.yml": "57efd70b3a1f30b94246224f6809ac9772637bcf9f9b98a6f0b58914afa48294"
+  },
+  "snapshot": "/workspace/scratch/anv-177-implementation-3ur5ylq8/final",
+  "report": {
+    "path": "/workspace/scratch/anv-177-implementation-final.md",
+    "sha256": "ff718f496c40db162e4ff8abbb9afc76af648527333c963e855edb1b42aa7b0a"
+  },
+  "preserved_original_review": {
+    "path": "/workspace/scratch/anv-177-implementation-original.md",
+    "sha256": "5b0cea0be82f4b83cabc378d92224b65b290f18dbcab114029a3de274ecdab39",
+    "manifest": "/workspace/scratch/anv-177-implementation-original.hashes.json",
+    "manifest_sha256": "ef8b1b538e66452d80584f922b2b9c2825df3514d47a34b153e0f63aad43ef80"
+  },
+  "offline_control_sha256": {
+    "/workspace/scratch/anv-177-implementation-3ur5ylq8/offline-controls.py": "47234d1101f694ca8fadb5f4d4e5079a6422be7a4171350ddc0e410a39154c49",
+    "/workspace/scratch/anv-177-implementation-3ur5ylq8/offline-controls.json": "d12617c0367fb78acba6c08035892edde8044d6ba83aa55a3a4c4ce5a087b9ac",
+    "/workspace/scratch/anv-177-implementation-3ur5ylq8/original-patterns.txt": "c392c0a05f80c9b258fdfa4a88cc72ee71f61d1f043230e0022c8eec0707e15c",
+    "/workspace/scratch/anv-177-implementation-3ur5ylq8/initial-hashes.json": "15ee32181b19890939533f48aec472adefe0e90949caf2a0b682cd5a24c5dc31"
+  },
+  "verdict": "no remaining concrete blocker established in frozen critical paths",
+  "limits": "final static review; no actual root/backend/SSH/native/provider/history replay; actual CI/new-scope qualification pending"
+}

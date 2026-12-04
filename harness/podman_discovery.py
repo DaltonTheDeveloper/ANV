@@ -263,7 +263,7 @@ def main():
     parser.add_argument('output')
     parser.add_argument('--managed-service', action='store_true')
     parser.add_argument('--work-flow', action='store_true')
-    parser.add_argument('--work-shard', choices=['legacy','signed','recovery','cli-legacy','cli-signed','cli-legacy-rejected','cli-signed-rejected','cli-legacy-authority','cli-signed-authority','finite-legacy-cancel','finite-signed-cancel','pty-legacy','pty-signed','pty-legacy-rejected','pty-signed-rejected','pty-legacy-authority','pty-signed-authority','pty-legacy-cancel','pty-signed-cancel','pty-legacy-detach','pty-signed-detach','pty-legacy-hangup','pty-signed-hangup'])
+    parser.add_argument('--work-shard', choices=['legacy','signed','recovery','cli-legacy','cli-signed','cli-legacy-rejected','cli-signed-rejected','cli-legacy-authority','cli-signed-authority','finite-legacy-cancel','finite-signed-cancel','pty-legacy','pty-signed','pty-legacy-rejected','pty-signed-rejected','pty-legacy-authority','pty-signed-authority','pty-legacy-cancel','pty-signed-cancel','pty-legacy-detach','pty-signed-detach','pty-legacy-hangup','pty-signed-hangup','remote-signed'])
     parser.add_argument('--publication-shard', choices=['exec','phase'])
     args = parser.parse_args()
     if args.publication_shard and not args.managed_service:
@@ -432,6 +432,8 @@ os.close(procfd);os.close(pidfd)
             call(['go', 'build', '-trimpath', '-o', temporary / 'context/work-probe', './harness/probe'], custom_env=build_env)
             goroot = call(['go', 'env', 'GOROOT'], custom_env=build_env).stdout.decode().strip()
             shutil.copytree(goroot, temporary / 'context/go')
+            if args.work_shard == 'remote-signed':
+                call(['go', 'build', '-trimpath', '-buildvcs=false', '-o', temporary / 'remote-peer', './harness/remotefixture'], custom_env=build_env)
         # Compile before starting the15s-idle fixture service. A cold compiler
         # must not outlive that deadline while owned resources await cleanup.
         profile_test = temporary / 'podman-profile.test'
@@ -748,7 +750,29 @@ os.close(procfd);os.close(pidfd)
                                                 'cases':completed,'full_fault_matrix_qualified':False,
                                                 'action_barrier':False,'provider_recovery':False,'workspace_admission':False}
                 caps['managed_publication_'+args.publication_shard+'_eight_cases_only'] = True
-        if args.work_flow:
+        if args.work_flow and args.work_shard == 'remote-signed':
+            # Dedicated new shard: old four-case CLI budgets/cases stay intact.
+            work_pending = True
+            remote_dir = output/'remote'; remote_dir.mkdir(mode=0o755)
+            remote_prelude = output/'remote-native-prelude.log'
+            with remote_prelude.open('xb') as native_log:
+                native_log.write(operation_test.stdout)
+            remote_test = call(['/usr/bin/sudo', '-n', '/usr/bin/env', '-i', 'PATH='+PATH,
+                                '/usr/bin/python3', pathlib.Path('harness/remote_worker.py').resolve(),
+                                '--binary', managed_binary, '--fixture', temporary/'remote-peer',
+                                '--backend', 'podman', '--image', 'sha256:'+work_image,
+                                '--probe', '/work-probe', '--output', remote_dir,
+                                '--podman-profile', profile, '--podman-url', client[-1].split('--url=',1)[1],
+                                '--prelude', remote_prelude], expected=None, timeout=1000)
+            assert remote_test.returncode == 0, 'actual remote finite worker failed; dedicated state retained'
+            from remote_receipt import verify_files
+            remote_report = json.loads((remote_dir/'remote-work.json').read_bytes())
+            verify_files(remote_report,remote_dir,report['source_commit'],hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest(),'podman',
+                         lambda revision,name:subprocess.check_output(['git','show',revision+':'+name]),remote_test.returncode,subprocess.check_output(['git','rev-parse',report['source_commit']+'^{tree}']).decode().strip())
+            report['remote_finite_worker'] = remote_report
+            caps['managed_actual_loopback_remote_finite_component_only'] = True
+            work_pending = False
+        if args.work_flow and args.work_shard != 'remote-signed':
             # This invokes the integrated product normal path and its teardown,
             # not fixture administrator deletion or a new public backend gate.
             work_pending = True

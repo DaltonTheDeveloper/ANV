@@ -102,7 +102,7 @@ def split_runtime_status(data, expected):
     return match[1].decode(), data[match.end():]
 
 
-def publish_evidence(directory, uid, gid, report):
+def publish_evidence(directory, uid, gid, report, report_name="reviewed.json", allowed_names=None):
     """Publish a finite flat FD-checked set; failed finalization never qualifies.
 
     Failed storage cannot promise a durable error tombstone. A failed rewrite
@@ -113,6 +113,10 @@ def publish_evidence(directory, uid, gid, report):
     report['finite_evidence_publication_verified']=False
     allowed={'image-build.log', 'native-primitive.log', 'guest-mountinfo.raw'}
     allowed.update(name+'.'+suffix for name, _, _ in CASES for suffix in ('patch', 'stdout', 'stderr'))
+    assert report_name in {'reviewed.json','remote-work.json'}
+    if allowed_names is not None:
+        assert type(allowed_names) is set and all(type(n) is str and '/' not in n and '\\' not in n and n not in ['', '.', '..', report_name] for n in allowed_names)
+        allowed=allowed_names
     handles=[];result=None;root=None;root_identity=None;result_identity=None;failure=None
     def identity(fd):
         info=os.fstat(fd)
@@ -130,7 +134,7 @@ def publish_evidence(directory, uid, gid, report):
         root=os.open(directory, os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
         handles.append(root);root_identity=identity(root)
         names=set(os.listdir(root))
-        result=os.open('reviewed.json', os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC, 0o600, dir_fd=root)
+        result=os.open(report_name, os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC, 0o600, dir_fd=root)
         handles.append(result);result_identity=identity(result)
         assert names <= allowed, 'unexpected evidence name'
         for name in sorted(names):
@@ -164,7 +168,7 @@ def publish_evidence(directory, uid, gid, report):
         assert root_identity is not None and result_identity is not None
         recovery_root=os.open(directory, os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
         assert identity(recovery_root)==root_identity
-        recovery_result=os.open('reviewed.json', os.O_RDWR|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC, dir_fd=recovery_root)
+        recovery_result=os.open(report_name, os.O_RDWR|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC, dir_fd=recovery_root)
         info=os.fstat(recovery_result)
         assert identity(recovery_result)==result_identity and stat.S_ISREG(info.st_mode) and info.st_nlink==1
         write_report(recovery_result)

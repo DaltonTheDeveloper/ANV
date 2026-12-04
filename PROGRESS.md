@@ -1,6 +1,6 @@
 # ANV progress — start here
 
-Updated 2026-12-03. Branch `feat/anv-v0.1-verification`, existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
+Updated 2026-12-04. Branch `feat/anv-v0.1-verification`, existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Goal active; full cross-platform v0.1 release BLOCKED.** No merge or publication is authorized.
 
 For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_AUDIT.md),
@@ -14,7 +14,23 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
 | Release | MIT source, native candidate builds and component evidence | Final six-target packages/installers, reproducibility, attack matrix and final independent review |
 
-Latest increment **176** fixes root CI log placement. Source491a7ae passes both
+Latest increment **177** prepares actual loopback SSH → packaged worker CLI →
+Docker/Podman coding acceptance on both native Linux architectures. Dedicated
+jobs/shard preserve previous cases and bounds. They require public-code changes,
+Go tests, verified exit7/manual patches, retained originals, exact resource sets,
+real worker/I/O completion and bracketed refusals. [Drivers/reviews/limits](harness/evidence/177-remote-guard-acceptance.md).
+
+Local77 Python tests/race/vet and five synthetic child controls pass. Privileged
+backend execution remains pending in CI. Review-found exit/publication/retention
+false-proof risks are fixed and preserved for inspection. Transport/helper/prelude
+producer claims, original journal/stream/patch checks and actual native execution
+remain separate. This is not VM/WSL2/online or full-product qualification.
+
+Source **ddbe459** separately has all six native jobs and assembly PASS by API
+status; no original payload replay here. It confirms the root-log packaging fix
+at that source, without qualifying the new177 acceptance drivers.
+
+Earlier increment **176** fixes root CI log placement. Source491a7ae passes both
 Linux CLI/core and root protocol steps, but the log dirties the checkout and
 supplementary packaging correctly refuses it. The log now lives in runner temp;
 source checks and required controls stay intact. [Original results/fix](harness/evidence/176-ci-clean-checkout.md).

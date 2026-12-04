@@ -1,7 +1,16 @@
 # ANV current status
 
-Updated2026-12-03, phase176. Goal ACTIVE; full cross-platform v0.1 BLOCKED.
+Updated2026-12-04, phase177. Goal ACTIVE; full cross-platform v0.1 BLOCKED.
 All80 aggregate gates pending. Same branch/draft PR #2; no merge/publication.
+
+New177 adds dedicated actual loopback SSH/packaged CLI/guard coding acceptance
+on native Linux AMD64/ARM64 Docker and Podman. Drivers are implemented; actual
+privileged results are pending. Local77 Python/race/vet/synthetic process controls
+pass; bounded review fixes are recorded. [Evidence](../../harness/evidence/177-remote-guard-acceptance.md).
+
+Source176ddbe459's six native jobs and assembly all PASS by API status. Its
+payloads were not replayed here. Current177/real remote/backend/VM acceptance
+cannot be inferred from those prior statuses.
 
 Source491a7ae Linux CLI/core and root protocol steps pass; both jobs then fail
 supplementary packaging because the new root log dirties the source checkout.

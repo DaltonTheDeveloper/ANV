@@ -1,6 +1,31 @@
 # Full product completion is BLOCKED
 
-## Current 176: correct root CI log placement
+## Current 177: wire actual remote finite coding acceptance
+
+Added dedicated native Linux Docker jobs and a separate Podman remote-signed
+shard on AMD64/ARM64. The controlled loopback SSH peer starts the exact tested
+CLI as worker; public signed projection edits/create/delete/Go tests and verified
+exit7 return through the original guard/manual-patch path. Source-free and
+wrong-binding/local-plan controls bracket worker state allocation; owner stdin,
+originals, resource sets, native journals, process/I/O outcomes and original
+outputs/patches are checked. Existing cases/deadlines remain.
+
+These are implemented acceptance drivers, not acceptance results. Local77 Python
+controls, race/vet and five synthetic child outcome controls pass; no privileged
+backend/worker execution ran here. Early review narrowed terminal125 scope and
+separated budgets; implementation review found and fixed false exit/publication
+proofs, stdin/control/teardown/checkpoint/schema gaps. Original findings and
+bounded final review are retained. [Evidence](../../harness/evidence/177-remote-guard-acceptance.md).
+
+Source176ddbe459 separately has all six native jobs and assembly PASS by API
+status. Its payloads were not replayed here. That does not qualify new177 remote
+backend/VM/online work. Full product BLOCKED/all80 pending; goal ACTIVE. Same
+branch/draft PR #2; no merge/publication. Next: original source-matched actual
+remote Docker/Podman results and any failed prerequisite, then complete native/
+VM/WSL2 setup/recovery, PTY/cancellation and limited real online-agent workflows.
+Runner/account choices remain deferred; no full-product ETA.
+
+## Historical 176: correct root CI log placement
 
 Actual source491a7ae Linux AMD64/ARM64 native CLI/core and mandatory root protocol
 steps pass. Original root ZIP/API/source/full-tree checks verify all six protocol
