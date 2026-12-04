@@ -20,6 +20,7 @@ import (
 )
 
 const workPlanKind = "anv-offline-reviewed-work-1"
+const onlineWorkPlanKind = "anv-online-reviewed-work-1"
 const workPlanLimit = 65536
 
 // This public file records owner intent, never cached execution authority. The
@@ -115,11 +116,39 @@ func validOwnerWorkArgs(args []string) bool {
 	return total <= 16384
 }
 
-func encodeOwnerWorkPlan(args []string) ([]byte, error) {
-	if !validOwnerWorkArgs(args) {
-		return nil, stage.Err
+// Online plans name only the existing pinned remote agent command. Saving this
+// public intent opens no profile, credential, project or network connection.
+func validOnlineOwnerWorkArgs(args []string) bool {
+	if len(args) != 14 || args[0] != "--remote-worker" || args[3] != "agent-work" || args[6] != "project-work-changes" {
+		return false
 	}
-	plan := ownerWorkPlan{1, workPlanKind, append([]string(nil), args...)}
+	for _, arg := range args {
+		if !utf8.ValidString(arg) || strings.ContainsRune(arg, 0) {
+			return false
+		}
+	}
+	for _, index := range []int{1, 4, 7, 8, 11, 13} {
+		if !ownerWorkPath(args[index]) || filepath.Clean(args[index]) != args[index] {
+			return false
+		}
+	}
+	for _, index := range []int{2, 5, 9, 12} {
+		if !canonicalWorkDigest(args[index]) {
+			return false
+		}
+	}
+	return strings.HasPrefix(args[10], "sha256:") && canonicalWorkDigest(strings.TrimPrefix(args[10], "sha256:"))
+}
+
+func encodeOwnerWorkPlan(args []string) ([]byte, error) {
+	kind := workPlanKind
+	if !validOwnerWorkArgs(args) {
+		kind = onlineWorkPlanKind
+		if !validOnlineOwnerWorkArgs(args) {
+			return nil, stage.Err
+		}
+	}
+	plan := ownerWorkPlan{1, kind, append([]string(nil), args...)}
 	raw, e := json.Marshal(plan)
 	if e != nil || len(raw) > workPlanLimit {
 		return nil, stage.Err
@@ -138,7 +167,10 @@ func decodeOwnerWorkPlan(raw []byte, expected string) (ownerWorkPlan, error) {
 	}
 	decoder := json.NewDecoder(bytes.NewReader(raw))
 	decoder.DisallowUnknownFields()
-	if decoder.Decode(&plan) != nil || plan.Version != 1 || plan.Kind != workPlanKind || !validOwnerWorkArgs(plan.Args) {
+	if decoder.Decode(&plan) != nil || plan.Version != 1 {
+		return ownerWorkPlan{}, stage.Err
+	}
+	if (plan.Kind != workPlanKind || !validOwnerWorkArgs(plan.Args)) && (plan.Kind != onlineWorkPlanKind || !validOnlineOwnerWorkArgs(plan.Args)) {
 		return ownerWorkPlan{}, stage.Err
 	}
 	canonical, e := json.Marshal(plan)
@@ -212,6 +244,9 @@ const ownerWorkPlanCheckMessage = "initial public work inputs verified; runtime,
 // return a workspace result or reach patch publication. Success is not cached
 // authority and does not certify a backend or the saved runtime/profile paths.
 func checkOwnerWorkPlan(ctx context.Context, plan ownerWorkPlan, out io.Writer) error {
+	if plan.Kind != workPlanKind {
+		return stage.Err // Online checking is not an authentication or capability grant.
+	}
 	args := plan.Args
 	if len(args) > 0 && args[0] == "remote-work" {
 		args = args[3:]

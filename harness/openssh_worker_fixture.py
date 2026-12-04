@@ -25,7 +25,7 @@ from online_acceptance_platform import bounded_native_run
 
 WORKER_COMMAND='/usr/local/libexec/anv remote-worker /etc/anv/remote-worker.json'
 CONFIG='/etc/anv/remote-worker.json'
-JOIN_STAGES={'initial-state','listener-liveness','quiesce-fixture-children','quiesce-listener-children',
+JOIN_STAGES={'initial-state','listener-liveness','quiesce-fixture-children','join-terminal-fixture-children','quiesce-listener-children',
              'quiesce-service-processes','listener-signal','listener-wait','listener-exit-status',
              'postjoin-fixture-children','postjoin-service-processes','service-identity','owned-file-identities',
              'sudoers-retirement','service-user-retirement','service-user-absence','service-group-identity',
@@ -268,7 +268,8 @@ def account_has_process(uid):
 class OpenSSHWorker:
     def __init__(self,private,binary,public_key,binary_sha256,root_env):
         if os.getuid()!=0 or os.geteuid()!=0:raise ValueError('Explicit root fixture administrator required')
-        if not hasattr(os,'pidfd_open') or not hasattr(signal,'pidfd_send_signal'):
+        if (not hasattr(os,'pidfd_open') or not hasattr(signal,'pidfd_send_signal') or
+                any(not hasattr(os,name) for name in ['waitid','P_PIDFD','WEXITED','WNOHANG','WNOWAIT'])):
             raise ValueError('Native Linux pidfd supervision required')
         self.private=Path(private);self.binary=Path(binary)
         protected_directory(self.private,0o700)
@@ -283,6 +284,7 @@ class OpenSSHWorker:
         self.public=Path('/run')/('anv-ssh-'+self.user[6:])
         self.sudoers=Path('/etc/sudoers.d')/('anv-online-'+self.user)
         self.server=None;self.pidfd=None;self.log=None;self.entry=None;self.subreaper=None
+        self._supervisor_pid=None
         self.started=False;self.closed=False;self.owned={}
         self.close_stage='initial-state'
 
@@ -301,6 +303,30 @@ class OpenSSHWorker:
         if library.prctl(37,ctypes.addressof(previous),0,0,0)!=0 or library.prctl(36,1,0,0,0)!=0:
             raise OSError(ctypes.get_errno(),'Fixture child-subreaper setup refused')
         self.subreaper=(library,previous.value)
+        self._supervisor_pid=os.getpid()
+
+    def _join_terminal_children(self,observed):
+        # The disposable, initially child-free supervisor owns every subsequent
+        # spawn/adoption. Close runs synchronously after its Popen callers join;
+        # no other spawn or waiter runs concurrently with this exact-child join.
+        if (getattr(self,'subreaper',None) is None or getattr(self,'_supervisor_pid',None)!=os.getpid() or
+                self.server.pid not in observed):
+            raise RuntimeError('Original SSH supervision scope unknown; resources retained')
+        joined=0
+        for pid in sorted(observed-{self.server.pid}):
+            fd=os.pidfd_open(pid,0)
+            try:
+                terminal=os.waitid(os.P_PIDFD,fd,os.WEXITED|os.WNOHANG|os.WNOWAIT)
+                if terminal is None:continue  # Live child: no signal or consume.
+                if (terminal.si_pid!=pid or terminal.si_signo!=signal.SIGCHLD or
+                        terminal.si_code not in (os.CLD_EXITED,os.CLD_KILLED,os.CLD_DUMPED)):
+                    raise RuntimeError('Terminal SSH child identity unknown; resources retained')
+                consumed=os.waitid(os.P_PIDFD,fd,os.WEXITED|os.WNOHANG)
+                if consumed!=terminal:
+                    raise RuntimeError('Terminal SSH child join unknown; resources retained')
+                joined+=1
+            finally:os.close(fd)
+        return joined
 
     def start(self):
         if self.server is not None or self.started:raise ValueError('New SSH fixture only')
@@ -366,6 +392,8 @@ class OpenSSHWorker:
     def close(self):
         self.close_stage='initial-state'
         if self.closed:raise ValueError('SSH fixture already closed')
+        if getattr(self,'subreaper',None) is None or getattr(self,'_supervisor_pid',None)!=os.getpid():
+            raise RuntimeError('Original SSH supervision scope unknown; resources retained')
         if not self.started or self.server is None or self.server.poll() is not None:
             raise RuntimeError('OpenSSH setup/listener outcome unknown; resources retained')
         deadline=time.monotonic()+15
@@ -374,6 +402,11 @@ class OpenSSHWorker:
             if self.server.poll() is not None:raise RuntimeError('Unexpected listener exit; resources retained')
             self.close_stage='quiesce-fixture-children'
             observed=children(os.getpid())
+            if self.server.pid in observed and observed!={self.server.pid}:
+                self.close_stage='join-terminal-fixture-children'
+                self._join_terminal_children(observed)
+                self.close_stage='quiesce-fixture-children'
+                observed=children(os.getpid())
             quiescent=observed=={self.server.pid}
             if quiescent:
                 self.close_stage='quiesce-listener-children'

@@ -3,6 +3,7 @@ import base64
 import json
 import os
 from pathlib import Path
+import select
 import signal
 import tempfile
 from types import SimpleNamespace
@@ -76,10 +77,11 @@ class OpenSSHDeploymentControls(unittest.TestCase):
     def test_unknown_or_active_children_retain_account_and_files_without_signals(self):
         owned=fixture.OpenSSHWorker.__new__(fixture.OpenSSHWorker)
         owned.started=True;owned.closed=False;owned.server=mock.Mock(pid=123,returncode=None)
+        owned.subreaper=(object(),0);owned._supervisor_pid=os.getpid()
         owned.server.poll.return_value=None
         owned.entry=SimpleNamespace(pw_uid=23456)
         owned.admin=mock.Mock()
-        with mock.patch.object(fixture,'children',return_value={123,456}),mock.patch.object(fixture.time,'monotonic',side_effect=[0,20]),mock.patch.object(fixture.signal,'pidfd_send_signal') as send:
+        with mock.patch.object(fixture,'children',return_value={123,456}),mock.patch.object(fixture.time,'monotonic',side_effect=[0,20]),mock.patch.object(fixture.signal,'pidfd_send_signal') as send,mock.patch.object(owned,'_join_terminal_children',return_value=0):
             with self.assertRaisesRegex(RuntimeError,'Active/unknown'):
                 owned.close()
         send.assert_not_called();owned.admin.assert_not_called();owned.server.wait.assert_not_called()
@@ -89,6 +91,7 @@ class OpenSSHDeploymentControls(unittest.TestCase):
     def test_changed_account_identity_after_known_listener_join_cannot_delete_account(self):
         owned=fixture.OpenSSHWorker.__new__(fixture.OpenSSHWorker)
         owned.started=True;owned.closed=False;owned.pidfd=42;owned.user='anvssh0123456789abcdef'
+        owned.subreaper=(object(),0);owned._supervisor_pid=os.getpid()
         owned.server=mock.Mock(pid=123,returncode=0);owned.server.poll.return_value=None
         owned.entry=SimpleNamespace(pw_uid=23456,pw_gid=23456)
         owned.admin=mock.Mock()
@@ -98,6 +101,106 @@ class OpenSSHDeploymentControls(unittest.TestCase):
         send.assert_called_once_with(42,signal.SIGTERM)
         owned.admin.assert_not_called();self.assertFalse(owned.closed)
         self.assertEqual(owned.close_stage,'service-identity')
+
+    def test_close_requires_original_supervisor_even_without_extra_children(self):
+        for scope,supervisor in [(None,os.getpid()),((object(),0),os.getpid()+1)]:
+            owned=fixture.OpenSSHWorker.__new__(fixture.OpenSSHWorker)
+            owned.started=True;owned.closed=False;owned.subreaper=scope;owned._supervisor_pid=supervisor
+            owned.server=mock.Mock(pid=123,returncode=None);owned.admin=mock.Mock()
+            with mock.patch.object(fixture,'children',return_value={123}) as observed,mock.patch.object(fixture.signal,'pidfd_send_signal') as send,self.assertRaisesRegex(RuntimeError,'supervision scope unknown'):
+                owned.close()
+            owned.server.poll.assert_not_called();owned.server.wait.assert_not_called()
+            observed.assert_not_called();send.assert_not_called();owned.admin.assert_not_called()
+            self.assertFalse(owned.closed)
+
+    def test_terminal_child_join_is_exact_pidfd_only_and_never_signals_live_children(self):
+        owned=fixture.OpenSSHWorker.__new__(fixture.OpenSSHWorker)
+        owned.server=SimpleNamespace(pid=123);owned.subreaper=(object(),0)
+        owned._supervisor_pid=os.getpid()
+        event=lambda **changes:SimpleNamespace(**(dict(si_pid=456,si_signo=signal.SIGCHLD,
+            si_code=os.CLD_EXITED,si_status=7,si_uid=os.getuid())|changes))
+        modes={'terminal':[event(),event()], 'live':[None], 'nonchild':ChildProcessError(),
+               'wrong-pid':[event(si_pid=457)], 'stopped':[event(si_code=os.CLD_STOPPED)],
+               'wrong-signal':[event(si_signo=signal.SIGUSR1)],
+               'changed-status':[event(),event(si_status=8)], 'lost-event':[event(),None]}
+        for mode,events in modes.items():
+            with self.subTest(mode=mode),mock.patch.object(fixture.os,'pidfd_open',return_value=42) as opened,mock.patch.object(fixture.os,'waitid',side_effect=events) as wait,mock.patch.object(fixture.os,'close') as closed,mock.patch.object(fixture.signal,'pidfd_send_signal') as send,mock.patch.object(fixture.os,'waitpid') as broad_wait:
+                if mode in {'terminal','live'}:
+                    self.assertEqual(owned._join_terminal_children({123,456}),int(mode=='terminal'))
+                else:
+                    with self.assertRaises((RuntimeError,ChildProcessError)):
+                        owned._join_terminal_children({123,456})
+                opened.assert_called_once_with(456,0);closed.assert_called_once_with(42)
+                self.assertEqual(wait.call_args_list[0],mock.call(os.P_PIDFD,42,os.WEXITED|os.WNOHANG|os.WNOWAIT))
+                self.assertLessEqual(wait.call_count,2)
+                if wait.call_count==2:
+                    self.assertEqual(wait.call_args_list[1],mock.call(os.P_PIDFD,42,os.WEXITED|os.WNOHANG))
+                broad_wait.assert_not_called();send.assert_not_called()
+        for supervisor,observed,scope in [(os.getpid()+1,{123,456},(object(),0)),
+                                          (os.getpid(),{456},(object(),0)),(os.getpid(),{123,456},None)]:
+            owned._supervisor_pid=supervisor;owned.subreaper=scope
+            with mock.patch.object(fixture.os,'pidfd_open') as opened,self.assertRaises(RuntimeError):
+                owned._join_terminal_children(observed)
+            opened.assert_not_called()
+        owned._supervisor_pid=os.getpid();owned.subreaper=(object(),0)
+        with mock.patch.object(fixture.os,'pidfd_open',return_value=42),mock.patch.object(fixture.os,'waitid',return_value=None),mock.patch.object(fixture.os,'close',side_effect=OSError('synthetic close fault')),self.assertRaises(OSError):
+            owned._join_terminal_children({123,456})
+
+    @unittest.skipUnless(hasattr(os,'fork') and hasattr(os,'P_PIDFD'),'native own-child pidfd wait required')
+    def test_actual_owned_child_live_then_terminal_pidfd_join(self):
+        # This tests only an original own child's kernel wait boundary, not SSH,
+        # subreaper ancestry, account cleanup or backend retirement authority.
+        read_fd,write_fd=os.pipe()
+        pid=os.fork()
+        if pid==0:
+            os.close(write_fd)
+            try:os.read(read_fd,1)
+            finally:os._exit(7)
+        os.close(read_fd)
+        fd=None;reaped=False
+        owned=fixture.OpenSSHWorker.__new__(fixture.OpenSSHWorker)
+        owned.server=SimpleNamespace(pid=os.getpid());owned.subreaper=(object(),0)
+        owned._supervisor_pid=os.getpid()
+        try:
+            fd=os.pidfd_open(pid,0)
+            self.assertEqual(owned._join_terminal_children({owned.server.pid,pid}),0)
+            os.write(write_fd,b'x');os.close(write_fd);write_fd=None
+            poll=select.poll();poll.register(fd,select.POLLIN)
+            self.assertEqual(poll.poll(2000),[(fd,select.POLLIN)])
+            self.assertEqual(owned._join_terminal_children({owned.server.pid,pid}),1)
+            reaped=True
+            with self.assertRaises(ChildProcessError):os.waitid(os.P_PIDFD,fd,os.WEXITED|os.WNOHANG)
+        finally:
+            if write_fd is not None:os.close(write_fd)
+            if not reaped:os.waitpid(pid,0)  # Only this test's exact original child.
+            if fd is not None:os.close(fd)
+
+    @unittest.skipUnless(hasattr(os,'P_PIDFD'),'native pidfd wait required')
+    def test_actual_nonchild_pidfd_refuses_without_consuming_or_signaling(self):
+        owned=fixture.OpenSSHWorker.__new__(fixture.OpenSSHWorker)
+        owned.server=SimpleNamespace(pid=os.getppid());owned.subreaper=(object(),0)
+        owned._supervisor_pid=os.getpid()
+        with mock.patch.object(fixture.os,'waitid',wraps=os.waitid) as wait,mock.patch.object(fixture.os,'close',wraps=os.close) as close,mock.patch.object(fixture.signal,'pidfd_send_signal') as send:
+            with self.assertRaises(ChildProcessError):
+                owned._join_terminal_children({owned.server.pid,os.getpid()})
+        self.assertEqual(wait.call_count,1);self.assertEqual(close.call_count,1)
+        send.assert_not_called()
+
+    def test_terminal_join_refreshes_original_quiescence_before_any_listener_signal(self):
+        owned=fixture.OpenSSHWorker.__new__(fixture.OpenSSHWorker)
+        owned.started=True;owned.closed=False;owned.pidfd=42;owned.subreaper=(object(),0)
+        owned._supervisor_pid=os.getpid();owned.server=mock.Mock(pid=123,returncode=None)
+        owned.server.poll.return_value=None;owned.entry=SimpleNamespace(pw_uid=23456)
+        owned.admin=mock.Mock()
+        terminal=SimpleNamespace(si_pid=456,si_signo=signal.SIGCHLD,si_code=os.CLD_EXITED,si_status=1,si_uid=0)
+        # Even a successfully joined terminal child is not permission to signal
+        # the listener: the fresh child set now contains another live child.
+        with mock.patch.object(fixture,'children',side_effect=[{123,456},{123,789}]) as observed,mock.patch.object(fixture.os,'pidfd_open',return_value=43),mock.patch.object(fixture.os,'waitid',return_value=terminal) as wait,mock.patch.object(fixture.os,'close'),mock.patch.object(fixture.time,'monotonic',side_effect=[0,20]),mock.patch.object(fixture.signal,'pidfd_send_signal') as send:
+            with self.assertRaisesRegex(RuntimeError,'Active/unknown'):
+                owned.close()
+        self.assertEqual(observed.call_count,2);self.assertEqual(wait.call_count,2)
+        send.assert_not_called();owned.admin.assert_not_called();owned.server.wait.assert_not_called()
+        self.assertFalse(owned.closed)
 
     def test_join_diagnostics_count_states_and_roles_without_pids_or_private_text(self):
         parent,listener,zombie,worker,outside,unreadable=range(876543210,876543216)

@@ -71,6 +71,43 @@ def remove_created_config(directory,expected,identities):
     directory.rmdir()  # Never recursive, and only the exact newly created directory.
 
 
+def owner_command_failure(output,uid,gid,stage,outcome,code,stdout=None,stderr=None):
+    """Retain the first refused command before an independent join can fail.
+
+    Hash only bounded captured bytes. Timeout captures are partial observations,
+    not complete EOF or any result/cleanup permission. Never serialize argv,
+    exception text, paths, raw streams or account/provider inputs.
+    """
+    bounded=isinstance(stdout,bytes) and isinstance(stderr,bytes) and len(stdout)+len(stderr)<=1<<20
+    receipt={'kind':'anv-owner-command-failure-1','stage':stage,'outcome':outcome,'exit_code':code,
+             'capture_within_bound':bounded,
+             'stdout_bytes':len(stdout) if bounded else None,'stdout_sha256':hashlib.sha256(stdout).hexdigest() if bounded else None,
+             'stderr_bytes':len(stderr) if bounded else None,'stderr_sha256':hashlib.sha256(stderr).hexdigest() if bounded else None,
+             'result_authority':False,'cleanup_authority':False,'actual_model_executed':False,'full_product_completion':False}
+    create(output/'public-owner-command-failure.json',(json.dumps(receipt,separators=(',',':'))+'\n').encode(),0o644,owner=(uid,gid))
+
+
+def run_owner_command(argv,*,stage,output,uid,gid,environment,timeout=30):
+    assert stage in {'owner-transport-key','owner-pinned-profile','owner-capability-probe'}
+    try:
+        p=subprocess.run(list(map(str,argv)),cwd=ROOT,env=environment,user=uid,group=gid,extra_groups=[],
+                         stdin=subprocess.DEVNULL,capture_output=True,timeout=timeout,close_fds=True)
+    except subprocess.TimeoutExpired as error:
+        owner_command_failure(output,uid,gid,stage,'timed-out-outcome-unknown',None,
+                              b'' if error.stdout is None else error.stdout,b'' if error.stderr is None else error.stderr)
+        raise
+    except (OSError,subprocess.SubprocessError):
+        owner_command_failure(output,uid,gid,stage,'launch-or-join-failed-unknown',None)
+        raise
+    if len(p.stdout)+len(p.stderr)>1<<20:
+        owner_command_failure(output,uid,gid,stage,'capture-bound-exceeded',p.returncode,p.stdout,p.stderr)
+    elif p.returncode!=0 or p.stderr:
+        owner_command_failure(output,uid,gid,stage,'exit-refused' if p.returncode!=0 else 'stderr-refused',p.returncode,p.stdout,p.stderr)
+    assert len(p.stdout)+len(p.stderr)<=1<<20,'Owner setup output bound'
+    assert p.returncode==0 and not p.stderr,'Owner setup refused; retain fixture'
+    return p.stdout
+
+
 def main():
     if not __debug__:raise RuntimeError('Optimized acceptance refused')
     parser=argparse.ArgumentParser(description=__doc__)
@@ -141,15 +178,11 @@ def main():
     owner_env={'PATH':'/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin','HOME':str(home),
                'USER':user.pw_name,'LOGNAME':user.pw_name,'LC_ALL':'C','PYTHONUNBUFFERED':'1'}
     root_env={'PATH':'/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin','HOME':str(private),'LC_ALL':'C'}
-    def owner_command(argv,timeout=30):
-        p=subprocess.run(list(map(str,argv)),cwd=ROOT,env=owner_env,user=uid,group=gid,extra_groups=[],
-                         stdin=subprocess.DEVNULL,capture_output=True,timeout=timeout,close_fds=True)
-        assert len(p.stdout)+len(p.stderr)<=1<<20,'Owner setup output bound'
-        assert p.returncode==0 and not p.stderr,'Owner setup refused; retain fixture'
-        return p.stdout
+    def owner_command(argv,stage,timeout=30):
+        return run_owner_command(argv,stage=stage,output=output,uid=uid,gid=gid,environment=owner_env,timeout=timeout)
     key=owner/'transport.key'
     phase('owner-transport-key')
-    public=owner_command([args.binary,'remote-keygen',key])
+    public=owner_command([args.binary,'remote-keygen',key],'owner-transport-key')
     fields=public.split();assert len(fields)==2 and fields[0]==b'ssh-ed25519'
     assert base64.b64encode(base64.b64decode(fields[1],validate=True))==fields[1]
     public_path=private/'transport.pub';create(public_path,public)
@@ -187,14 +220,14 @@ def main():
         remote=owner/'remote-profile.json'
         phase('owner-pinned-profile')
         out=owner_command([args.binary,'remote-profile',remote,key,peer['address'],peer.get('user','anvfixture'),peer['host_key'],
-                           desc_path,hashlib.sha256(descriptor.stdout).hexdigest()])
+                           desc_path,hashlib.sha256(descriptor.stdout).hexdigest()],'owner-pinned-profile')
         match=re.fullmatch(rb'remote profile digest: ([0-9a-f]{64})\n',out);assert match
         if args.capability_probe:
             from openssh_worker_fixture import validate_ready_receipt
             phase('owner-capability-probe')
             checked=owner_command([Path(args.capability_probe).resolve(strict=True),
                                    '--profile',remote,'--profile-sha',match[1].decode(),'--image',args.image,
-                                   '--policy',policy_path,'--policy-sha',args.policy_sha],timeout=180)
+                                   '--policy',policy_path,'--policy-sha',args.policy_sha],'owner-capability-probe',timeout=180)
             validate_ready_receipt(checked,match[1].decode(),args.image,args.policy_sha)
             create(output/'public-owner-capability.json',checked,0o644,owner=(uid,gid))
         if args.capability_only:

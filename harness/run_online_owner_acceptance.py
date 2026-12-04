@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import stat
+import re
 
 ROOT=Path(__file__).resolve().parent.parent
 STAGES={'inputs','administrator-config','owner-transport-key','fixed-ssh-peer',
@@ -43,6 +44,31 @@ def verify_openssh_join(value,binary_sha):
     for name in ['unknown_or_adopted_children','fixture_modified_global_sshd_or_default_keys',
                  'full_product_completion','vm_or_no_share_qualification']:
         assert value[name] is False
+
+
+def verify_owner_command_failure(value):
+    fields={'kind','stage','outcome','exit_code','capture_within_bound','stdout_bytes','stdout_sha256',
+            'stderr_bytes','stderr_sha256','result_authority','cleanup_authority','actual_model_executed','full_product_completion'}
+    assert isinstance(value,dict) and set(value)==fields
+    assert value['kind']=='anv-owner-command-failure-1'
+    assert value['stage'] in {'owner-transport-key','owner-pinned-profile','owner-capability-probe'}
+    assert value['outcome'] in {'exit-refused','stderr-refused','capture-bound-exceeded','timed-out-outcome-unknown','launch-or-join-failed-unknown'}
+    for name in ['result_authority','cleanup_authority','actual_model_executed','full_product_completion']:
+        assert value[name] is False
+    code=value['exit_code']
+    assert code is None or type(code) is int and -255<=code<=255
+    assert (code is None)==(value['outcome'] in {'timed-out-outcome-unknown','launch-or-join-failed-unknown'})
+    assert type(value['capture_within_bound']) is bool
+    for name in ['stdout','stderr']:
+        count,digest=value[name+'_bytes'],value[name+'_sha256']
+        if value['capture_within_bound']:
+            assert type(count) is int and 0<=count<=1<<20
+            assert isinstance(digest,str) and re.fullmatch('[0-9a-f]{64}',digest)
+        else:assert count is None and digest is None
+    if value['capture_within_bound']:assert value['stdout_bytes']+value['stderr_bytes']<=1<<20
+    if value['outcome']=='capture-bound-exceeded':assert value['capture_within_bound'] is False
+    if value['outcome']=='exit-refused':assert code!=0 and value['capture_within_bound'] is True
+    if value['outcome']=='stderr-refused':assert code==0 and value['capture_within_bound'] is True and value['stderr_bytes']>0
 
 
 def main():
@@ -101,6 +127,15 @@ def main():
              'diagnostic_available':diagnostic_available,
              'test_account_limit_scope':'no provider input in capability-only mode' if capability_only else 'owner provider-limit attestation'}
     (public/'owner-producer.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    failure=worker_output/'public-owner-command-failure.json'
+    if failure.exists():
+        raw=bounded_file(failure)
+        value=json.loads(raw)
+        verify_owner_command_failure(value)
+        assert raw==(json.dumps(value,separators=(',',':'))+'\n').encode(), 'Noncanonical owner-command failure receipt refused'
+        with (public/failure.name).open('xb') as stream:stream.write(raw)
+        if result is not None and result.returncode==0:
+            raise SystemExit('Owner-command failure forbids qualification; private fixture retained')
     if not diagnostic_available:
         raise SystemExit('Root diagnostic unavailable; private fixture retained; no qualification or cleanup authority')
     if result is None:

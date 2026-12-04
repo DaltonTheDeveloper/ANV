@@ -170,6 +170,31 @@ def execution_requirements(args, observed):
     return remote,shared_required,missing,requirements
 
 
+def save_remote_online_work_plan(binary,arguments,destination,run):
+    """Save public intent only; never open its referenced account/project files."""
+    arguments=list(map(str,arguments))
+    if (len(arguments)!=14 or arguments[0]!='--remote-worker' or arguments[3]!='agent-work' or
+            arguments[6]!='project-work-changes'):
+        raise ValueError('Exact remote online work intent required')
+    printed=run([binary,'work-plan',destination,*arguments])['stdout']
+    match=re.fullmatch(rb'([0-9a-f]{64})\n',printed)
+    if not match:raise ValueError('Missing canonical online work-plan digest')
+    digest=match[1].decode()
+    saved=regular(destination,65536)
+    def unique_object(rows):
+        result={}
+        for key,value in rows:
+            if key in result:raise ValueError('Duplicate online work intent field')
+            result[key]=value
+        return result
+    value=json.loads(saved[0],object_pairs_hook=unique_object)
+    if (sha(saved[0])!=digest or not isinstance(value,dict) or set(value)!={'version','kind','args'} or
+            type(value['version']) is not int or value['version']!=1 or
+            value['kind']!='anv-online-reviewed-work-1' or value['args']!=arguments):
+        raise ValueError('Saved online work intent differs from the requested public intent')
+    return digest,saved
+
+
 def replay_calculator_patch(patch, destination, originals, run, tools=None):
     """File-only replay of exactly one ordinary text edit; never execute it."""
     if not patch or len(patch)>LIMIT or b'\x00' in patch or b'\r' in patch or not patch.endswith(b'\n'):
@@ -245,6 +270,7 @@ def main():
     private_directory(output,tools)
     report = {'classification':'ANV_SYNTHETIC_REAL_CODEX_DEVELOPER_WORKFLOW',
               'real_codex_executed':False,'online_agent_qualified':False,
+              'online_work_plan_saved':False,'online_saved_work_plan_used':False,
               'developer_workflow_pass':False,'full_product_completion':False,
               'publication_authorized':False,'commands':[],
               'raw_streams_private_not_for_automatic_upload':True,
@@ -276,7 +302,7 @@ def main():
     forbidden = [canary.encode(),host_canary.encode()]
     def run(argv, expected=0, env=None, timeout=210, save=None):
         operations = {'agent-profile','agent-work','migrate','doctor','project-stage','project-change-plan',
-                      'remote-work','runtime-init','vault-init','keygen','version'}
+                      'remote-work','runtime-init','vault-init','keygen','version','work-plan','work-run'}
         if (str(argv[0]) == str(tools.get('bash')) and str(argv[1]) == str(ROOT/'packaging/install.sh')) or (str(argv[0])==str(tools.get('powershell')) and str(ROOT/'packaging/Install-Anv.ps1') in list(map(str,argv))):
             operation = 'install'
         elif str(argv[0]) == str(tools['git']):
@@ -405,10 +431,27 @@ def main():
             run([binary,'runtime-init',state])
             execution = [binary,'--runtime-state',state]
         patch = output/'agent.patch'
-        streams = run([*execution,'agent-work',profile,profile_sha,
-                       'project-work-changes',owner/'owner.pub',snapshot,digest,args.image,
-                       plan,plan_sha,patch],env=host_env|{'ANV_PROJECT_TOKEN':canary,'ANV_HOST_CANARY':host_canary},
+        agent_arguments=[*execution[1:],'agent-work',profile,profile_sha,
+                         'project-work-changes',owner/'owner.pub',snapshot,digest,args.image,plan,plan_sha,patch]
+        agent_command=[binary,*agent_arguments]
+        saved_intent=None
+        if remote:
+            # A distinct public-intent directory stays outside project
+            # projections, owner vaults, keys and private agent profiles.
+            intents=output/'public-work-plans'
+            private_directory(intents,tools)
+            online_intent=intents/'online-agent.json'
+            intent_sha,saved_intent=save_remote_online_work_plan(binary,agent_arguments,online_intent,run)
+            report.update(online_work_plan_saved=True,online_work_plan_sha256=intent_sha,
+                          online_work_plan_kind='anv-online-reviewed-work-1')
+            checkpoint()
+            agent_command=[binary,'work-run',online_intent,intent_sha]
+        streams = run(agent_command,env=host_env|{'ANV_PROJECT_TOKEN':canary,'ANV_HOST_CANARY':host_canary},
                       timeout=1200,save='private-agent')
+        if remote:
+            if regular(online_intent,65536)!=saved_intent:
+                raise ValueError('Saved online work intent changed during execution')
+            report['online_saved_work_plan_used']=True
         if b'ANV_ONLINE_PROJECT_BOUNDARY_PROBE_PASSED\n' not in streams['stdout'] or b'ANV_ACTUAL_CODEX_PROCESS_EXITED_ZERO\n' not in streams['stdout']:
             raise ValueError('Actual Codex wrapper/boundary evidence missing')
         report['online_boundary_path_facts']=boundary_path_facts(streams['stdout'],boundary['host_paths'],observed['system'])

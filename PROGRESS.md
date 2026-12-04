@@ -1,6 +1,6 @@
 # ANV progress — start here
 
-Latest implementation:192. Branch `feat/anv-v0.1-verification`, existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
+Latest implementation:193. Branch `feat/anv-v0.1-verification`, existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Goal active; full cross-platform v0.1 release BLOCKED.** No merge or publication is authorized.
 
 For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_AUDIT.md),
@@ -14,7 +14,18 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
 | Release | MIT source, native candidate builds and component evidence | Actual Homebrew/WinGet and final six-target packages/reproducibility, attack matrix and final independent review |
 
-## Current 192: actual SSH capability reached; cleanup and native setup still block
+## Current 193: reusable online intent and first actual failure repairs
+
+The exact pinned remote coding invocation can now be saved with `work-plan` and
+run with `work-run PLAN SHA`, repeating the existing current checks. Driver and
+command reviews plus local full Go race/vet pass; no new model run is claimed.
+Source392 actual diagnostics identify a terminal child blocking SSH join and a
+Windows private-staging failure. Mac ARM now completes brew install, then fails
+an exact installed-mode oracle; the pinned cleaner requires0555. Targeted SSH
+join and exact Mac mode corrections await native qualification. The independent
+pre-join SSH failure still needs diagnosis. [Current changes and exact outcomes](harness/evidence/193-usable-intent-and-workflow-repairs.md).
+
+## Historical 192: actual SSH capability reached; cleanup and native setup still block
 
 At b4d9297, actual Codex image and network-policy checks pass. The real pinned
 SSH connection reaches forced-worker capability, then owned join fails; no

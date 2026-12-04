@@ -14,6 +14,7 @@ import pwd
 import re
 import secrets
 import socket
+import stat
 import subprocess
 import sys
 import tempfile
@@ -342,7 +343,18 @@ def main():
     keg, keg_identity = versions[0], identity(versions[0])
     installed = keg/'bin/anv'
     assert installed.is_file() and not installed.is_symlink() and sha(installed) == binary_sha
-    assert installed.stat().st_mode & 0o7777 == 0o755
+    installed_stat = installed.lstat()
+    installed_mode = stat.S_IMODE(installed_stat.st_mode)
+    # Keep the actual native facts even if the pinned Homebrew cleaner's exact
+    # executable normalization refuses. Archive mode remains independently 0755.
+    pending['installed_binary_metadata'] = {'mode': installed_mode,
+            'uid': installed_stat.st_uid, 'gid': installed_stat.st_gid,
+            'links': installed_stat.st_nlink, 'expected_mode': 0o555}
+    (out/'pending.json').write_text(json.dumps(pending, indent=2)+'\n')
+    assert stat.S_ISREG(installed_stat.st_mode) and installed_stat.st_nlink == 1
+    assert (installed_stat.st_uid,installed_stat.st_gid) == (os.getuid(),os.getgid())
+    # Homebrew Cleaner sets executable keg files to 0555, removing owner-write.
+    assert installed_mode == 0o555
     assert (prefix/'bin/anv').is_symlink() and (prefix/'bin/anv').resolve() == installed.resolve()
     assert command([installed, 'version']) == VERSION_OUTPUT
     command([brew, 'test', full_formula])

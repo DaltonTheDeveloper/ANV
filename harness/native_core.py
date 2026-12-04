@@ -75,7 +75,10 @@ def main():
                  'TestOwnerWorkPlanNoOuterKeyOrRuntimeOverrides',
                  'TestOwnerWorkPlanCurrentInputPreflight',
                  'TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache',
-                 'TestOwnerWorkPlanPreflightClosedCommandAndOutput']:
+                 'TestOwnerWorkPlanPreflightClosedCommandAndOutput',
+                 'TestOwnerOnlineWorkPlanStaticExactReentry',
+                 'TestOwnerOnlineWorkPlanClosedGrammarAndDomains',
+                 'TestOwnerOnlineWorkPlanCheckAndDispatcherRefuseWithoutResult']:
         assert '--- PASS: '+test+' (' in native_tests, 'owner work-plan control did not execute: '+test
     print('Native public owner work-plan canonical/dispatch/current-authority controls executed=true')
     for test in ['TestRemoteCanonicalFramesAndCaptureBounds', 'TestRemotePinnedSSHAndOrderedFiniteResult',

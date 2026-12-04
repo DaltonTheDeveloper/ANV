@@ -1,0 +1,9 @@
+# Phase193 Windows installer private staging: narrow security review
+
+No confirmed scoped blocker in the one frozen source, `packaging/Install-Anv.ps1` SHA256 `ce35ed6dafe6e083d3f9eae1d22515b1f46660717eb74b6c8b173941c6916cc7`. Source snapshot: `/workspace/scratch/anv-security-windows-staging-fc_cgkwe`.
+
+The external icacls child is replaced by a protected current-owner/SYSTEM/administrator OICI FullControl descriptor supplied during native directory creation. Before payload writes, both supported PowerShell branches require the resulting real directory, no reparse flag, protected access rules, exact owner SID and exact owner/access SDDL through the same .NET security API. Unsupported editions or API/verification failures stay in the existing refusal path. No existing ACL repair, elevation or candidate execution is added.
+
+The random GUID name's absence check is not an atomic namespace reservation; the code correctly retains its explicit owner-controlled prefix/namespace prerequisite rather than claiming protection from hostile same-owner replacement. Known existing names refuse. The payload copy/checksum/CreateNew/exclusive moves/owned cleanup/status/diagnostic tail was independently compared byte-for-byte to prior HEAD and is unchanged.
+
+This is static one-file review only. No old artifact reread, PowerShell, Windows ACL, installer, root, provider or real credential execution occurred. Author-run official temporary PowerShell-on-Linux syntax/catch controls and reflected API signatures are separate evidence, not native protected-directory proof. The previous private-staging/runtime HResult does not identify which old substep failed; this review does not infer an icacls-specific cause or certify repair. Exact owner/DACL canonical behavior and functional install still require the next native Windows runs; all full-product gates remain pending. Shared source was not edited.

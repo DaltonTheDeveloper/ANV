@@ -4,6 +4,17 @@ Same `feat/anv-v0.1-verification`, draft [PR #2](https://github.com/DaltonTheDev
 Full MIT cross-platform v0.1 release BLOCKED; goal active. The full80-gate
 [contract](../../harness/COMPLETION_CONTRACT.json) has not been reduced.
 
+## Current 193: reusable online intent and first actual failure repairs
+
+The exact pinned remote coding invocation can now be saved with `work-plan` and
+run with `work-run PLAN SHA`, repeating the existing current checks. Driver and
+command reviews plus local full Go race/vet pass; no new model run is claimed.
+Source392 actual diagnostics identify a terminal child blocking SSH join and a
+Windows private-staging failure. Mac ARM now completes brew install, then fails
+an exact installed-mode oracle; the pinned cleaner requires0555. Targeted SSH
+join and exact Mac mode corrections await native qualification. The independent
+pre-join SSH failure still needs diagnosis. [Current changes and exact outcomes](../../harness/evidence/193-usable-intent-and-workflow-repairs.md).
+
 ## Judge these outcomes
 
 | Developer outcome | Current result |
@@ -25,24 +36,13 @@ deployment remains unfinished. Model code/tests never execute on the host.
 
 ## Current acceptance blockers
 
-Source b4d9297 passes the actual Codex image and native online policy. Actual
-OpenSSH authentication/forced root-worker capability is reached with callback1,
-then owned service join fails. The callback grants no cleanup/result authority;
-next source adds closed failure-stage/process-count diagnostics. No provider or
-model request is sent in credential-free mode.
-
-All six native core suites pass; Linux native jobs pass completely. Windows
-protected-directory creation passes, then PowerShell7 installer exits1 quickly;
-new closed installer-stage diagnostics await native qualification. Mac ARM fresh
-private-group/no-sudo checks pass; its next PermissionError concerns evidence-path
-traversal. Matching output/upload paths now use unique /private/tmp output.
-Both Mac package steps fail; only ARM payload is inspected here.
-
-The actual model/application workflow has not run. The last real-mode check found
-the designated Actions test secret unavailable. Account availability is separate
-from remaining implementation; diagnostics and a corrected fixture are not
-completed product gates. [Exact results](../../harness/evidence/192-current-functional-results.json)
-and [repairs/remaining work](../../harness/evidence/192-workflow-failures-and-repairs.md).
+[Exact source392 results](../../harness/evidence/193-current-functional-results.json):
+all six native core suites pass; both Linux complete jobs pass. Windows owner
+installation and Mac package steps still fail on both architectures. ARM Mac
+install now exits0 before the exact mode oracle. Actual SSH join observes a
+terminal child; the current attempt has no capability receipt. Source193 fixes
+await native execution. The actual model/application scenario remains unrun;
+the last real-mode check found the designated test secret unavailable.
 
 ## Latest implementation and review
 

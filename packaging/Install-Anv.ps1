@@ -29,10 +29,34 @@ $receipt = Join-Path $data 'install-receipt.json'
 if ((Test-Path -LiteralPath $binary) -or (Test-Path -LiteralPath $receipt)) { throw 'Existing installation refused; uninstall it first' }
 $stage = Join-Path $Prefix ('.anv-install.'+[Guid]::NewGuid().ToString('N'))
 $anvInstallStage = 'private-staging'
-[IO.Directory]::CreateDirectory($stage) | Out-Null
-$ownerSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-& (Join-Path ([Environment]::SystemDirectory) 'icacls.exe') $stage '/inheritance:r' '/grant:r' "*$($ownerSid):(OI)(CI)F" '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' | Out-Null
-if ($LASTEXITCODE -ne 0) { throw 'Private installation staging failed' }
+# The prefix and its namespace are owner-controlled prerequisites. Refuse a
+# known existing staging name; never repair/adopt an existing directory ACL.
+if (Test-Path -LiteralPath $stage) { throw 'Existing private installation staging refused' }
+$ownerSid = [Security.Principal.WindowsIdentity]::GetCurrent().User
+$stageSecurity = [Security.AccessControl.DirectorySecurity]::new()
+$stageSecurity.SetOwner($ownerSid)
+$stageSecurity.SetAccessRuleProtection($true,$false)
+foreach ($identity in @($ownerSid,[Security.Principal.SecurityIdentifier]::new('S-1-5-18'),[Security.Principal.SecurityIdentifier]::new('S-1-5-32-544'))) {
+ $rule = [Security.AccessControl.FileSystemAccessRule]::new($identity,'FullControl','ContainerInherit,ObjectInherit','None','Allow')
+ $stageSecurity.AddAccessRule($rule)
+}
+$sections = [Security.AccessControl.AccessControlSections]::Owner -bor [Security.AccessControl.AccessControlSections]::Access
+$expectedSecurity = $stageSecurity.GetSecurityDescriptorSddlForm($sections)
+$stageInfo = [IO.DirectoryInfo]::new($stage)
+# Both native APIs supply the protected descriptor during creation. No staging
+# file is written before the owner/DACL and real-directory checks complete.
+if ($PSVersionTable.PSEdition -eq 'Desktop') {
+ $stageInfo.Create($stageSecurity)
+ $actualSecurity = $stageInfo.GetAccessControl($sections)
+} elseif ($PSVersionTable.PSEdition -eq 'Core') {
+ [IO.FileSystemAclExtensions]::Create($stageInfo,$stageSecurity)
+ $actualSecurity = [IO.FileSystemAclExtensions]::GetAccessControl($stageInfo,$sections)
+} else { throw 'Supported native PowerShell edition required' }
+$stageInfo.Refresh()
+if (-not $stageInfo.Exists -or ($stageInfo.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+    -not $actualSecurity.AreAccessRulesProtected -or
+    $actualSecurity.GetOwner([Security.Principal.SecurityIdentifier]).Value -cne $ownerSid.Value -or
+    $actualSecurity.GetSecurityDescriptorSddlForm($sections) -cne $expectedSecurity) { throw 'Private installation staging verification failed' }
 $stagedBinary = Join-Path $stage 'payload.tmp'
 $stagedReceipt = Join-Path $stage 'receipt.tmp'
 try {

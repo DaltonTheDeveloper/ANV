@@ -1,6 +1,17 @@
 # ANV current status
 
-## Current 192: actual SSH capability reached; cleanup and native setup still block
+## Current 193: reusable online intent and first actual failure repairs
+
+The exact pinned remote coding invocation can now be saved with `work-plan` and
+run with `work-run PLAN SHA`, repeating the existing current checks. Driver and
+command reviews plus local full Go race/vet pass; no new model run is claimed.
+Source392 actual diagnostics identify a terminal child blocking SSH join and a
+Windows private-staging failure. Mac ARM now completes brew install, then fails
+an exact installed-mode oracle; the pinned cleaner requires0555. Targeted SSH
+join and exact Mac mode corrections await native qualification. The independent
+pre-join SSH failure still needs diagnosis. [Current changes and exact outcomes](../../harness/evidence/193-usable-intent-and-workflow-repairs.md).
+
+## Historical 192: actual SSH capability reached; cleanup and native setup still block
 
 At b4d9297, actual Codex image and network-policy checks pass. The real pinned
 SSH connection reaches forced-worker capability, then owned join fails; no

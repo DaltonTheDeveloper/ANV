@@ -107,6 +107,22 @@ anv agent-profile /owner/private/agent.json codex /owner/private/provider.key AU
 anv --remote-worker /owner/private/remote.json REMOTE_PROFILE_SHA256 agent-work /owner/private/agent.json AGENT_PROFILE_SHA256 project-work-changes /owner/private/project/owner.pub /owner/private/snapshot SNAPSHOT_SHA256 IMAGE_SHA256 /owner/private/changes.json CHANGE_PLAN_SHA256 /owner/new.patch
 ```
 
+You can save that exact pinned remote invocation as a reusable owner intent:
+
+```sh
+anv work-plan /owner/private/coding-plan.json --remote-worker /owner/private/remote.json REMOTE_PROFILE_SHA256 agent-work /owner/private/agent.json AGENT_PROFILE_SHA256 project-work-changes /owner/private/project/owner.pub /owner/private/snapshot SNAPSHOT_SHA256 IMAGE_SHA256 /owner/private/changes.json CHANGE_PLAN_SHA256 /owner/new.patch
+anv work-run /owner/private/coding-plan.json CODING_PLAN_SHA256
+```
+
+Use the digest printed by `work-plan` as `CODING_PLAN_SHA256` and retain it outside
+agent control. The plan stores the literal public arguments and digests; saving
+it does not read authentication/profile files or connect to the worker. Each
+`work-run` repeats the current original invocation's profile, signed-file,
+authentication, transport and sandbox checks. It is reusable intent, not cached
+approval or recovery authority. The patch destination must still be new on each
+successful invocation. The current `work-plan-check` command supports offline
+plans only and refuses online plans without reading their execution inputs.
+
 The owner lazily reads/transmits provider authentication only after that same
 pinned connection completes the source-free online capability check. Public work
 and the bounded auth frame have separate types. The worker admits the explicit

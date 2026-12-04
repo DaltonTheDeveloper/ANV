@@ -52,6 +52,37 @@ class OnlineAcceptanceAssetTests(unittest.TestCase):
             (inputs/name).write_bytes(b'inert test source\n')
         return archive,inputs
 
+    def test_online_work_plan_saves_only_public_intent_and_refuses_changed_kind_or_digest(self):
+        # All referenced files are deliberately absent: saving must not inspect
+        # provider/profile/project bytes or launch any work/model transaction.
+        binary=self.root/'not-executed-anv'
+        arguments=['--remote-worker',str(self.root/'absent-remote.json'),'a'*64,'agent-work',
+                   str(self.root/'absent-agent-profile.json'),'b'*64,'project-work-changes',
+                   str(self.root/'absent-owner.pub'),str(self.root/'absent-snapshot'),'c'*64,
+                   'sha256:'+'d'*64,str(self.root/'absent-changes.json'),'e'*64,str(self.root/'new.patch')]
+        expected={'version':1,'kind':'anv-online-reviewed-work-1','args':arguments}
+        calls=[]
+        def saving(argv):
+            calls.append(list(map(str,argv)))
+            self.assertEqual(argv[1],'work-plan')
+            acceptance.write_new(Path(argv[2]),json.dumps(expected,separators=(',',':')).encode())
+            return {'stdout':hashlib.sha256(Path(argv[2]).read_bytes()).hexdigest().encode()+b'\n'}
+        path=self.root/'public-online-plan.json'
+        digest,saved=acceptance.save_remote_online_work_plan(binary,arguments,path,saving)
+        self.assertEqual(digest,hashlib.sha256(saved[0]).hexdigest())
+        self.assertEqual(json.loads(saved[0]),expected)
+        self.assertEqual(calls,[[str(binary),'work-plan',str(path),*arguments]])
+        self.assertEqual(set(p.name for p in self.root.iterdir()),{'public-online-plan.json'})
+        expected['kind']='anv-offline-reviewed-work-1'
+        with self.assertRaises(ValueError):
+            acceptance.save_remote_online_work_plan(binary,arguments,self.root/'wrong-kind.json',saving)
+        expected['kind']='anv-online-reviewed-work-1'
+        def wrong_digest(argv):
+            saving(argv)
+            return {'stdout':b'0'*64+b'\n'}
+        with self.assertRaises(ValueError):
+            acceptance.save_remote_online_work_plan(binary,arguments,self.root/'wrong-digest.json',wrong_digest)
+
     def test_verified_archive_context_no_execution_and_fresh_output(self):
         archive,inputs = self.archive()
         with mock.patch.object(context,'HERE',inputs):

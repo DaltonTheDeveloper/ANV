@@ -199,8 +199,10 @@ Commands:
   project-work-changes OWNER_PUBLIC SNAPSHOT DIGEST IMAGE_SHA256 PLAN PLAN_DIGEST NEW_PATCH /program [args...]
   project-work-changes-pty OWNER_PUBLIC SNAPSHOT DIGEST IMAGE_SHA256 PLAN PLAN_DIGEST NEW_PATCH /program [args...]
   work-plan NEW_OWNER_PLAN [runtime options] WORK_CHANGES_COMMAND [exact existing arguments...]
-  work-plan-check OWNER_PLAN EXPECTED_PLAN_DIGEST (check current public inputs without execution)
-  work-run OWNER_PLAN EXPECTED_PLAN_DIGEST   (revalidate and run the saved offline command)
+  work-plan NEW_OWNER_PLAN --remote-worker PROFILE DIGEST agent-work [exact existing arguments...]
+                                             (public online intent only; no auth/profile reads or connection while saving)
+  work-plan-check OWNER_PLAN EXPECTED_PLAN_DIGEST (offline public-input check only; online plans refuse)
+  work-run OWNER_PLAN EXPECTED_PLAN_DIGEST   (revalidate and run the saved offline or pinned remote online command)
   --runtime-state STATE --podman-profile PROFILE work-changes-pty ...
                                              (experimental native rootful Linux; retained cancellation, no automatic recovery)
   --runtime-state STATE --podman-profile PROFILE work-changes ...
