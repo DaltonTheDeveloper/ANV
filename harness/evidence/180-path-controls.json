@@ -1,0 +1,45 @@
+{
+  "classification": "UNPRIVILEGED_DPKG_NO_ACT_PATH_CONTROL_ONLY",
+  "uid": 1000,
+  "root_fixture_install_performed": false,
+  "host_install_performed": false,
+  "full_product_completion": false,
+  "cases": [
+    {
+      "case": "old",
+      "argv": [
+        "/usr/bin/dpkg",
+        "--root=/tmp/anv180-dpkg-dry-mt37lq5p/root",
+        "--admindir=/tmp/anv180-dpkg-dry-mt37lq5p/root/var/lib/dpkg",
+        "--log=/tmp/anv180-dpkg-dry-mt37lq5p/dpkg.log",
+        "--no-triggers",
+        "--no-act",
+        "--install",
+        "/workspace/scratch/anv180-originals/debian-development-linux-amd64/build-a.deb"
+      ],
+      "path": "/usr/bin:/bin",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "dpkg: warning: 'ldconfig' not found in PATH or not executable\ndpkg: warning: 'start-stop-daemon' not found in PATH or not executable\ndpkg: error: 2 expected programs not found in PATH or not executable\nNote: root's PATH should usually contain /usr/local/sbin, /usr/sbin and /sbin\n"
+    },
+    {
+      "case": "fixed",
+      "argv": [
+        "/usr/bin/dpkg",
+        "--root=/tmp/anv180-dpkg-dry-mt37lq5p/root",
+        "--admindir=/tmp/anv180-dpkg-dry-mt37lq5p/root/var/lib/dpkg",
+        "--log=/tmp/anv180-dpkg-dry-mt37lq5p/dpkg.log",
+        "--no-triggers",
+        "--no-act",
+        "--install",
+        "/workspace/scratch/anv180-originals/debian-development-linux-amd64/build-a.deb"
+      ],
+      "path": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "exit_code": 0,
+      "stdout": "Selecting previously unselected package anv-development.\n(Reading database ... 0 files and directories currently installed.)\nPreparing to unpack .../build-a.deb ...\n",
+      "stderr": ""
+    }
+  ],
+  "fixed_driver_sha256": "13587549635294a1e246678abf5ab99b9c8655d010e634ed742fb449a40924eb",
+  "local_dpkg_version": "Debian 'dpkg' package management program version 1.22.22 (amd64)."
+}

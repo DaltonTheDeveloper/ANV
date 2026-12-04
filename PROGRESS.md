@@ -10,11 +10,33 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Area | Implemented progress | Remaining requirement |
 | --- | --- | --- |
 | CLI and vault | Common literal dotenv, encrypted owner-private storage, inert references, retained originals, migration/rotation/backup/recovery and signed projections; scoped six-native tests recorded | Portable trusted-application injection, exhaustive faults, actual WSL2 and current full-product native acceptance |
-| Coding workflow | Offline edit/test/subprocess/reviewed create/edit/delete patches; Docker and explicit experimental Podman finite/terminal paths on admitted native rootful Linux | Actual remote guard acceptance, equivalent desktop VM/WSL2 paths, full cancellation and recovery |
+| Coding workflow | Offline edit/test/subprocess/reviewed create/edit/delete patches; Docker and explicit experimental Podman finite/terminal paths on admitted native rootful Linux | Remaining Podman remote qualification, equivalent desktop VM/WSL2 paths, full cancellation and recovery |
 | Dependencies and agents | Reviewed offline npm dependency example and saved owner work plans | Explicit online network enforcement, separate limited authentication, actual online Codex/Claude/generic agent tests |
 | Release | MIT source, native candidate builds and component evidence | Native Debian install verification, Homebrew/WinGet and final six-target packages/reproducibility, attack matrix and final independent review |
 
-## Current 179: repair actual remote failures; prepare Debian candidates
+## Current 180: verify both Docker remote architectures; fix dpkg PATH
+
+Sourcec836ec7 now passes both actual native Linux Docker remote jobs. Both original
+ZIPs verify exact PR merge checkout/full tree, API digest/size, five cases/five
+guarded transactions, original streams/journals/manual patches, actual process/I/O
+completion and native preludes. Both binary hashes equal the corresponding native
+Debian payloads. This is bounded finite loopback component proof; Podman, VM/no-share,
+WSL2, PTY, online and full recovery remain unqualified.
+[Original results and exact scope](harness/evidence/180-dpkg-path-remote-result.md).
+
+Both native Debian jobs refuse their first install because the fixed scrubbed
+PATH omitted administrative directories. Added only those fixed directories;
+no install/preflight/source check is waived. An unprivileged no-act control
+reproduces old exit2 and fixed exit0 without installing files. Actual native
+install/query/version/purge and later root protocol steps require fresh CI.
+
+Full release remains BLOCKED/all80 aggregate gates pending; goal active. Same
+branch/draft PR #2; no merge/publication. Continue source-matched native/package
+and Podman acceptance, then the full common native/VM/WSL2, PTY/recovery, enforced
+online/separate limited real-agent and final native application/package/repro/
+review requirements. Owner runner/account choices remain deferred.
+
+## Historical 179: repair actual remote failures; prepare Debian candidates
 
 Original Docker AMD64/ARM64 remote tests pass wrong-binding, then refuse the
 source-free check. Code inspection finds the guard's normal journal status line

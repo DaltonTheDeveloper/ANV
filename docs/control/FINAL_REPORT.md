@@ -1,6 +1,28 @@
 # Full product completion is BLOCKED
 
-## Current 179: repair actual remote failures; prepare Debian candidates
+## Current 180: verify both Docker remote architectures; fix dpkg PATH
+
+Sourcec836ec7 now passes both actual native Linux Docker remote jobs. Both original
+ZIPs verify exact PR merge checkout/full tree, API digest/size, five cases/five
+guarded transactions, original streams/journals/manual patches, actual process/I/O
+completion and native preludes. Both binary hashes equal the corresponding native
+Debian payloads. This is bounded finite loopback component proof; Podman, VM/no-share,
+WSL2, PTY, online and full recovery remain unqualified.
+[Original results and exact scope](../../harness/evidence/180-dpkg-path-remote-result.md).
+
+Both native Debian jobs refuse their first install because the fixed scrubbed
+PATH omitted administrative directories. Added only those fixed directories;
+no install/preflight/source check is waived. An unprivileged no-act control
+reproduces old exit2 and fixed exit0 without installing files. Actual native
+install/query/version/purge and later root protocol steps require fresh CI.
+
+Full release remains BLOCKED/all80 aggregate gates pending; goal active. Same
+branch/draft PR #2; no merge/publication. Continue source-matched native/package
+and Podman acceptance, then the full common native/VM/WSL2, PTY/recovery, enforced
+online/separate limited real-agent and final native application/package/repro/
+review requirements. Owner runner/account choices remain deferred.
+
+## Historical 179: repair actual remote failures; prepare Debian candidates
 
 Original Docker AMD64/ARM64 remote tests pass wrong-binding, then refuse the
 source-free check. Code inspection finds the guard's normal journal status line

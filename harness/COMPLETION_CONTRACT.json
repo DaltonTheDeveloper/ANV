@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "objective": "Complete cross-platform ANV product; Linux-only subset cannot satisfy this contract",
-  "current_implementation_work": "179: actual2arch remote Docker/Podman failures retained. Docker code defect: normal runtime-journal status line is captured as guest stderr, so empty-stderr capability refuses; separate only exact generated canonical metadata while retaining all guest bytes. Podman remote fixture output dirties checkout; move only remote shard output outside without weakening clean-source check. Pending independently reviewed offline Debian development packages and actual native isolated install/purge CI. All80 full-product gates remain pending; fresh actual remote/native results required.",
+  "current_implementation_work": "180: c836actualnativeDockerAMD64+ARM64remote5case/5transaction originalZIP/source/tree/API/streams/journals/manualpatch/processIO/prelude verificationPASS; correspondingnativeDebpayloadbytesmatch. BothDebianinstallpreflightsexit2 fromscrubbedPATHmissingsbin. FixedonlyprivilegedPATH; uid1000no-actold2/fixed0/noinstallPASS. Freshactualnativeinstall/rootprotocol/Podmanpending; all80fullgatesunchanged.",
   "required_platforms": [
     "linux/amd64",
     "linux/arm64",

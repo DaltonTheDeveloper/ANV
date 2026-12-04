@@ -14,6 +14,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
+DPKG_PATH = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
 sys.path.insert(0, str(ROOT / 'packaging'))
 import build_deb
 
@@ -81,7 +82,7 @@ def main():
         assert (installation.stat().st_dev, installation.stat().st_ino) == root_identity
         assert installation != Path('/') and installation.parent == fixture
         assert a == sha(first) == sha(second), 'Package changed before operation'
-        actual = (['/usr/bin/sudo', '-n', '/usr/bin/env', '-i', 'PATH=/usr/bin:/bin',
+        actual = (['/usr/bin/sudo', '-n', '/usr/bin/env', '-i', 'PATH='+DPKG_PATH,
                    'LC_ALL=C'] if privileged else []) + [str(x) for x in argv]
         run = subprocess.run(actual, cwd=fixture, env=build_deb.ENV,
                              capture_output=True, timeout=120)
