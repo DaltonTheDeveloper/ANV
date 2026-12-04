@@ -1,16 +1,53 @@
 package guard
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 )
 
 func closedOnlineDetail(s string) string {
 	switch s {
-	case "install-already-active", "install-native-custody", "install-network", "install-netns-open", "install-netns-identity", "auth-root-open", "auth-directory-open", "auth-directory-stamp", "auth-directory-filesystem", "auth-current-handle", "auth-current-stamp", "auth-current-name", "auth-mountinfo-read", "auth-mountinfo-policy", "guest-firewall-command", "host-firewall-command", "guest-firewall-schema", "host-firewall-schema", "fence-not-active", "fence-native-custody", "fence-network", "fence-context":
+	case "install-already-active", "install-native-custody", "install-network", "install-netns-open", "install-netns-identity", "auth-root-open", "auth-directory-open", "auth-directory-stamp", "auth-directory-filesystem", "auth-current-handle", "auth-current-stamp", "auth-current-name", "auth-mountinfo-read", "auth-mountinfo-policy", "guest-firewall-command", "host-firewall-command", "guest-firewall-schema", "host-firewall-schema", "fence-not-active", "fence-native-custody", "fence-network", "fence-context", "capability-exit", "capability-files", "capability-stdout", "capability-stderr":
 		return s
 	}
 	return "unavailable"
+}
+
+// OnlineCapabilityFacts describes only the generated public/synthetic bootstrap
+// after WorkOnline has returned checked cleanup. It is failure diagnostic data,
+// never a coding-agent result or new acceptance/recovery authority.
+type OnlineCapabilityFacts struct {
+	BootstrapExit, FileCount, StdoutBytes, StderrBytes int
+	FilesMatch, SuccessMarker, ToolFailureMarker       bool
+}
+
+func (f *OnlineCapabilityFacts) closedText() string {
+	if f == nil {
+		return ""
+	}
+	if f.BootstrapExit < 0 || f.BootstrapExit > 124 || f.FileCount < 0 || f.FileCount > 128 || f.StdoutBytes < 0 || f.StdoutBytes > 16<<20 || f.StderrBytes < 0 || f.StderrBytes > 16<<20 {
+		return "; capability-shape=unavailable"
+	}
+	return fmt.Sprintf("; capability-shape=exit:%d,files:%d,files-match:%t,stdout:%d,stderr:%d,pass-marker:%t,codex-tool-failed-marker:%t", f.BootstrapExit, f.FileCount, f.FilesMatch, f.StdoutBytes, f.StderrBytes, f.SuccessMarker, f.ToolFailureMarker)
+}
+
+func onlineCapabilityOutcome(result OnlineWorkResult, capability, policy []byte) error {
+	detail := ""
+	if result.ExitCode != 0 {
+		detail = "capability-exit"
+	} else if len(result.Files) != 2 || !bytes.Equal(result.Files["capability.txt"], capability) || !bytes.Equal(result.Files["online-policy.json"], policy) {
+		detail = "capability-files"
+	} else if string(result.Stdout) != "ANV_ONLINE_CAPABILITY_PASS\n" {
+		detail = "capability-stdout"
+	} else if len(result.Stderr) != 0 {
+		detail = "capability-stderr"
+	}
+	if detail == "" {
+		return nil
+	}
+	facts := &OnlineCapabilityFacts{BootstrapExit: result.ExitCode, FileCount: len(result.Files), StdoutBytes: len(result.Stdout), StderrBytes: len(result.Stderr), FilesMatch: len(result.Files) == 2 && bytes.Equal(result.Files["capability.txt"], capability) && bytes.Equal(result.Files["online-policy.json"], policy), SuccessMarker: string(result.Stdout) == "ANV_ONLINE_CAPABILITY_PASS\n", ToolFailureMarker: string(result.Stderr) == "ANV_CODEX_TOOL_CAPABILITY_FAILED\n"}
+	return &OnlineRefusal{Transaction: result.Transaction, Phase: "agent-exec", Detail: detail, Capability: facts}
 }
 
 // OnlineFirewallFacts is error-only bounded shape information from the same

@@ -16,15 +16,24 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 
 ## Live native acceptance result
 
-Linux source d6fa74c passes actual native online isolation: kernel roundtrips,
-root protocol, outside positives, 12 guest network/credential controls, retained
-original and exact cleanup. The actual Codex image also builds successfully.
-GitHub supplies an empty ANV_TEST_OPENAI_API_KEY, so account staging stops before
-any provider call. Native owner driver implementation continues; source-free
-actual-image capability is being moved ahead of credential staging.
-[Exact current run and artifact pins](harness/evidence/189-linux-online-current-result.json).
+Source f3b2fe2 passes all six native core suites and owner install/import/staging
+on both Linux and both macOS architectures. Windows owner preparation and both
+Mac package fixtures have distinct diagnosed/refused paths. Online isolation
+passes, but actual Codex bootstrap refuses at agent-exec. A pinned-binary startup
+warning is corrected with private sibling temp paths; the exclusive original
+cause and native repair remain unproven. No provider/model call has run.
+[Current actual results](harness/evidence/190-current-functional-results.json).
 
-## Current 189: portable owner workflow and actual-image preflight
+## Current 190: native credentials and actual bootstrap repair
+
+Added stdin-only native private auth import, exact Mac sudo-list denial handling,
+a distinct trusted Windows public-tool policy, private Codex temp siblings and
+closed post-cleanup capability diagnostics. Import has actual Linux process and
+cancellation proof; Mac/Windows runtime and the rebuilt image need native CI.
+The separate test-account secret still resolves empty in Actions.
+[Changes, scoped reviews and next outcomes](harness/evidence/190-native-credential-and-bootstrap.md).
+
+## Historical 189: portable owner workflow and actual-image preflight
 
 The same developer driver now supports native Linux/macOS/Windows owners through
 the pinned Linux worker; six native preparation jobs are registered. Source-free

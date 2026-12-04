@@ -1,0 +1,38 @@
+{
+  "implemented_command": "agent-auth-import NEW_PRIVATE_AUTH_FILE --stdin --separate-limited-account",
+  "kind": "anv-agent-auth-import-review-inputs-1",
+  "local_validation": {
+    "cross_compile": [
+      "darwin/amd64",
+      "darwin/arm64",
+      "windows/amd64",
+      "windows/arm64"
+    ],
+    "focused_race": "PASS 1.277s",
+    "full_cmd_anv": "PASS 4.665s",
+    "linux_native_process_smoke": "PASS ordinary UID1000: pipe/private/digest-only/SIGINT-held-writer/no-file"
+  },
+  "scope": [
+    "Linux ordinary-owner native pipe process and SIGINT smoke",
+    "macOS/Windows compilation only until native CI",
+    "separate limited account is an explicit owner assertion, no account-provenance verification",
+    "dedicated single-consumer pipe, optional one LF/CRLF, real EOF and max30s",
+    "Darwin temporary shared OFD flags restored on normal exit; SIGKILL cannot guarantee restoration",
+    "native securefs Windows DACL creation reuses existing documented durability boundary",
+    "no project credential read or provider API call",
+    "Windows exact owned-handle kernel class51 locality + byte-type/read-mode queries fail closed before Peek; native positive/cancel checks still pending"
+  ],
+  "source_sha256": {
+    "cmd/anv/agent_auth_import.go": "530b10d1ea05bc91b2e2633971eaf0c6ddf8614b9465c6e846f76d667ce7fe14",
+    "cmd/anv/agent_auth_import_darwin.go": "090db16bc3d4596c896b102e2ab2fa2cc4f04e264472ed13d54fb6bc94e913e7",
+    "cmd/anv/agent_auth_import_linux.go": "07130b8c80185c0e2e605f59b77f3fc37ba1b26e68a3005b16b53e0c809af0f8",
+    "cmd/anv/agent_auth_import_linux_test.go": "0dbeff4ed835fa9a06a94c13b5cd498e811fedf3b184807b5f53a15f09cb89d0",
+    "cmd/anv/agent_auth_import_other.go": "2b869c3a5ff3dd60cad7e090f5708254c210e15d16977f351f4a6465c7512f6d",
+    "cmd/anv/agent_auth_import_test.go": "f21d4207a735dfd57362eec6c41eddbbf2e0840f4ee1a1ad4b9a5eba2296e270",
+    "cmd/anv/agent_auth_import_unix.go": "68e4892f15ee5a129056865ef585e2bf10cba0ad7638b4280d3ca7a87f4591ba",
+    "cmd/anv/agent_auth_import_unix_test.go": "4b96cccfe325b1f9ba35b99b9527cbe36a836f0df70faf77f3d086fd1c870cb2",
+    "cmd/anv/agent_auth_import_windows.go": "84f2024960464d001d8d7d8dcf0e83b084962139bc8e6244f05ad26aea9a5056",
+    "cmd/anv/agent_auth_import_windows_test.go": "550b8a2c6de626a895abe8a20a98876532173243c9321ef2e393f34e82d5d0fe",
+    "cmd/anv/main.go": "4a3477602666ad119dc960603f56d4dddefad14105a7ac8752458a52291ec91d"
+  }
+}

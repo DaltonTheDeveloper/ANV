@@ -55,6 +55,7 @@ type OnlineRefusal struct {
 	Phase       string
 	Detail      string
 	Firewall    *OnlineFirewallFacts
+	Capability  *OnlineCapabilityFacts
 }
 
 func closedOnlinePhase(phase string) string {
@@ -73,6 +74,9 @@ func (r *OnlineRefusal) Error() string {
 	}
 	if r.Firewall != nil {
 		hint += r.Firewall.closedText()
+	}
+	if r.Capability != nil {
+		hint += r.Capability.closedText()
 	}
 	if len(r.Transaction) == 32 && podmanTransaction("org.anv.run", r.Transaction) {
 		return "online workspace refused (" + phase + "); retain transaction " + r.Transaction + hint + "; no result or automatic recovery authority"
@@ -249,7 +253,7 @@ var errOnlinePolicy = errors.New("online network or credential custody refused")
 
 // CheckOnlineChangesWithState verifies the same actual network/work/cleanup
 // policy with fixed public data and a synthetic credential. The reviewed image
-// wrapper must implement this reserved TLS-only mode before reading auth.
+// wrapper must implement this reserved TLS/public-tool mode before reading auth.
 // It does not invoke a provider API or attest that a real agent account works.
 func CheckOnlineChangesWithState(ctx context.Context, state, image string, policy OnlinePolicy) error {
 	raw, e := json.Marshal(policy)
@@ -262,8 +266,5 @@ func CheckOnlineChangesWithState(ctx context.Context, state, image string, polic
 	if e != nil {
 		return e
 	}
-	if result.ExitCode != 0 || len(result.Files) != 2 || !bytes.Equal(result.Files["capability.txt"], files["capability.txt"]) || !bytes.Equal(result.Files["online-policy.json"], raw) || string(result.Stdout) != "ANV_ONLINE_CAPABILITY_PASS\n" || len(result.Stderr) != 0 {
-		return &OnlineRefusal{Transaction: result.Transaction, Phase: "agent-exec"}
-	}
-	return nil
+	return onlineCapabilityOutcome(result, files["capability.txt"], raw)
 }

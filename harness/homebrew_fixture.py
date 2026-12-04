@@ -217,6 +217,22 @@ def require_unprivileged():
             'kernel_supplementary_groups': sorted(native)}
 
 
+def sudo_listing_denied(code, stdout, stderr, user):
+    """Recognize only a root listing's explicit no-entitlement receipt.
+
+    Native sudo versions can report a successful listing (0) even when that
+    listing says the selected user has no permission. This is separate from the
+    dropped user's actual privileged command attempt, which must still fail.
+    """
+    if type(code) is not int or code not in (0,1) or stderr != b'' or not re.fullmatch(r'anvbrew[0-9a-f]{12}',user):
+        return False
+    try:
+        text=stdout.decode('utf-8','strict')
+    except (AttributeError,UnicodeDecodeError):
+        return False
+    return re.fullmatch(r'User '+re.escape(user)+r' is not allowed to run sudo on [^\r\n]+\.\n',text) is not None
+
+
 def load_context(path):
     """Root-staged synthetic inputs, never authority for an agent or real vault."""
     path = Path(path)
@@ -263,7 +279,7 @@ def main():
     fixed_env = {'PATH':'/usr/bin:/bin:/usr/sbin:/sbin', 'HOME':str(fixture), 'LC_ALL':'C',
                  'GIT_CONFIG_NOSYSTEM':'1', 'GIT_CONFIG_GLOBAL':'/dev/null',
                  'GIT_TERMINAL_PROMPT':'0'}
-    def run(argv, expected=0, combine=False, log_content=True, git_config=None):
+    def run(argv, expected=0, combine=False, log_content=True, git_config=None, sudo_list_user=None):
         command_env = fixed_env.copy()
         if git_config is not None:
             assert git_config == fixture/'git-clone.config' and not git_config.is_symlink()
@@ -284,7 +300,11 @@ def main():
             stream.write(json.dumps(row)+'\n')
             stream.flush()
             os.fsync(stream.fileno())
-        assert p.returncode == expected, 'Fixture provisioning failed; state retained'
+        if sudo_list_user is not None:
+            assert [str(x) for x in argv] == ['/usr/bin/sudo','-n','-l','-U',sudo_list_user]
+            assert sudo_listing_denied(p.returncode,p.stdout,p.stderr,sudo_list_user), 'No sudo entitlement required'
+        else:
+            assert p.returncode == expected, 'Fixture provisioning failed; state retained'
         return p.stdout+p.stderr if combine else p.stdout
     git = ['/usr/bin/git', '-c', 'safe.directory='+str(ROOT)]
     source = run([*git, '-C', ROOT, 'rev-parse', 'HEAD']).decode().strip()
@@ -391,7 +411,7 @@ def main():
     (out/'setup-pending.json').write_text(json.dumps(pending,indent=2)+'\n')
     account.update(checked_directory_groups(groups,gid))
     (out/'setup-pending.json').write_text(json.dumps(pending,indent=2)+'\n')
-    denied = run(['/usr/bin/sudo','-n','-l','-U',user],expected=1,combine=True).decode()
+    denied = run(['/usr/bin/sudo','-n','-l','-U',user],combine=True,sudo_list_user=user).decode()
     assert re.fullmatch(r'User '+re.escape(user)+r' is not allowed to run sudo on [^\r\n]+\.\n',denied), 'No sudo entitlement required'
     for directory in [prefix,home]:
         for base, dirs, leaves in os.walk(directory,followlinks=False):

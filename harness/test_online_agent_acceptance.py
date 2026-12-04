@@ -143,6 +143,40 @@ class OnlineOwnerPlatformTests(unittest.TestCase):
         try:self.assertFalse(os.get_inheritable(fd))
         finally:os.close(fd)
 
+    def test_public_windows_tool_link_policy_keeps_private_and_nondisk_refusals(self):
+        # Numeric observations are inert cross-platform controls; actual Windows
+        # API/path provenance still needs the native producer, not this fixture.
+        native.windows_file_admission(1,True,0x80,2,0,public_tool=True)
+        native.windows_file_admission(1,True,0x80,1,0)
+        for values,role,reason in [
+                ((1,True,0x80,2,0),False,'multiple-private-links'),
+                ((1,True,0x80,0,0),True,'no-links'),
+                ((3,True,0x80,2,0),True,'not-disk'),
+                ((1,True,0x480,2,0),True,'reparse-point'),
+                ((1,True,0x90,2,0),True,'directory'),
+                ((1,False,0,0,5),True,'information-unavailable')]:
+            with self.subTest(reason=reason),self.assertRaises(ValueError) as caught:
+                native.windows_file_admission(*values,public_tool=role)
+            prefix='Native file refused '
+            self.assertTrue(str(caught.exception).startswith(prefix))
+            facts=json.loads(str(caught.exception)[len(prefix):])
+            self.assertEqual(facts['reason'],reason)
+            self.assertEqual(facts['role'],'public-system-tool' if role else 'private-single-link')
+            self.assertEqual(set(facts),{'kind','role','reason','file_type','information_ok','attributes','links','win32_error'})
+            self.assertNotIn(str(self.root),str(caught.exception))
+        with self.assertRaises(ValueError):native.windows_file_admission(1,True,0x80,1<<40,0,public_tool=True)
+
+    def test_multilink_public_tool_exception_is_known_path_only_and_read_only(self):
+        for path in [r'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe',r'c:\program files\git\cmd\git.exe']:
+            self.assertTrue(native.known_windows_public_tool(path,r'C:\Windows'))
+        for path in [r'C:\Users\owner\powershell.exe',r'D:\Program Files\Git\cmd\git.exe',r'C:\Program Files\Git\bin\git.exe']:
+            self.assertFalse(native.known_windows_public_tool(path,r'C:\Windows'))
+        with self.assertRaises(ValueError):native.known_windows_public_tool(r'C:\Windows\System32\..\powershell.exe',r'C:\Windows')
+        with mock.patch.object(native,'os',SimpleNamespace(name='nt')),mock.patch.object(native,'windows_directory',return_value=r'C:\Windows'),mock.patch.object(native,'_open_native_file',return_value=42) as opened:
+            self.assertEqual(native.open_public_tool(r'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'),42)
+            opened.assert_called_once_with(r'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe',public_tool=True)
+        with self.assertRaises(ValueError):native._open_native_file(self.root/'unused',write=True,public_tool=True)
+
     def test_windows_path_input_is_explicit_local_canonical_data(self):
         self.assertEqual(str(native.plain_windows_path(r'C:\Users\owner\private\input.json')),r'C:\Users\owner\private\input.json')
         for value in [r'\\server\share\key',r'\\?\C:\key',r'C:key',r'C:\key:stream',r'C:\safe\..\key',r'C:\safe\key.',r'C:\NUL',r'C:/mixed/key']:

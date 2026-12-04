@@ -5,6 +5,7 @@ Only fresh synthetic output objects receive private ACLs. Supplied provider and
 worker inputs are left unchanged and remain subject to ANV's native checks.
 """
 import ctypes
+import json
 import os
 from pathlib import Path, PureWindowsPath
 import platform
@@ -52,8 +53,58 @@ def reject_parent_aliases(path):
             raise ValueError('Native real parent directories required')
 
 
+def windows_file_admission(file_type, information_ok, attributes, links, error, *, public_tool=False):
+    """Closed diagnostic facts; never include input paths or file contents.
+
+    Only exact administrator-installed public tool paths may have multiple
+    links. Private inputs/outputs retain their distinct single-link policy.
+    """
+    numbers=[file_type,error]+([attributes,links] if information_ok else [])
+    if (type(information_ok) is not bool or type(public_tool) is not bool or
+            any(type(value) is not int or not 0<=value<=0xffffffff for value in numbers)):
+        raise ValueError('Native file observation refused')
+    reason=('not-disk' if file_type!=1 else 'information-unavailable' if not information_ok else
+            'reparse-point' if attributes&0x400 else 'directory' if attributes&0x10 else
+            'no-links' if links<1 else 'multiple-private-links' if links!=1 and not public_tool else None)
+    if reason:
+        facts={'kind':'anv-native-file-refusal-1','role':'public-system-tool' if public_tool else 'private-single-link',
+               'reason':reason,'file_type':file_type,'information_ok':information_ok,
+               'attributes':attributes if information_ok else None,'links':links if information_ok else None,
+               'win32_error':error}
+        raise ValueError('Native file refused '+json.dumps(facts,separators=(',',':')))
+
+
 def open_owned_file(path, *, write=False, exclusive=False):
+    return _open_native_file(path,write=write,exclusive=exclusive)
+
+
+def known_windows_public_tool(path, windows):
+    candidate=plain_windows_path(str(path))
+    windows=plain_windows_path(str(windows))
+    known=[windows/'System32/WindowsPowerShell/v1.0/powershell.exe',
+           PureWindowsPath(windows.anchor)/'Program Files/Git/cmd/git.exe']
+    return str(candidate).casefold() in {str(value).casefold() for value in known}
+
+
+def open_public_tool(path):
+    """Read only a trusted tool, not a provider/worker input or output file.
+
+    Windows' OS PowerShell can be a normal WinSxS hardlink. Multi-link admission
+    is restricted to the exact system PowerShell/default system Git paths on a
+    fixed local drive, with real no-reparse parent directories. Their installed
+    OS/administrator provenance is a deployment assumption, not Authenticode or
+    arbitrary executable attestation. A custom --git path keeps single-link.
+    """
+    public_tool=False
+    if os.name=='nt':
+        public_tool=known_windows_public_tool(path,windows_directory())
+    return _open_native_file(path,public_tool=public_tool)
+
+
+def _open_native_file(path, *, write=False, exclusive=False, public_tool=False):
     path=Path(path)
+    if public_tool and (write or exclusive):
+        raise ValueError('Public tool opening is read-only')
     if not path.is_absolute():
         raise ValueError('Absolute native file path required')
     reject_parent_aliases(path)
@@ -80,8 +131,10 @@ def open_owned_file(path, *, write=False, exclusive=False):
     transferred=False
     try:
         info=FileInfo()
-        if kernel.GetFileType(handle)!=1 or not kernel.GetFileInformationByHandle(handle,ctypes.byref(info)) or info.attributes&(0x400|0x10) or info.links!=1:
-            raise ValueError('Single-link no-reparse disk file required')
+        file_type=int(kernel.GetFileType(handle))
+        information_ok=bool(kernel.GetFileInformationByHandle(handle,ctypes.byref(info)))
+        error=0 if information_ok else ctypes.get_last_error()
+        windows_file_admission(file_type,information_ok,int(info.attributes),int(info.links),error,public_tool=public_tool)
         fd=msvcrt.open_osfhandle(int(handle),(os.O_RDWR if write else os.O_RDONLY)|os.O_BINARY|os.O_NOINHERIT)
         transferred=True
         return fd
@@ -178,7 +231,7 @@ def native_tools(git=None):
         # before applying the no-alias checks to their actual executable files.
         tools={'git':Path(git or '/usr/bin/git').resolve(strict=True),'bash':Path('/bin/bash').resolve(strict=True)}
     for path in tools.values():
-        fd=open_owned_file(path)
+        fd=open_public_tool(path)
         try:
             if not stat.S_ISREG(os.fstat(fd).st_mode):raise ValueError('Native regular tool required')
         finally:os.close(fd)

@@ -1,0 +1,22 @@
+{
+  "kind": "anv-windows-public-tool-opening-fix-1",
+  "scope": [
+    "harness/online_acceptance_platform.py",
+    "harness/test_online_agent_acceptance.py"
+  ],
+  "sha256": {
+    "harness/online_acceptance_platform.py": "b5f95915ae96a4bc32c04a1c075ed56a7a043eeaea14990ac3876e13db824b77",
+    "harness/test_online_agent_acceptance.py": "40ac35b4c34206fd1a820bf68b7c06c4779ba25eeb30aaa71537a1cb67605ac8"
+  },
+  "observed_native_failure": "Windows owner preparation failed combined disk/info/no-reparse/single-link predicate before checkpoint; exact condition not yet observed",
+  "change": "Distinct read-only known-system-public-tool opening admits positive hardlink counts only at native Windows PowerShell/default Git paths. Private inputs and outputs retain strict single-link admission. All roles retain disk, metadata, non-reparse and real local parent checks. Closed failure JSON reveals enum reason/role and bounded numeric observations only.",
+  "deployment_assumption": "Known system tools have trusted OS/administrator-installed provenance; no Authenticode or general DACL attestation claim.",
+  "validation": {
+    "command": "PYTHONPATH=harness python3 -m unittest harness/test_online_agent_acceptance.py -v",
+    "result": "12 groups PASS in 0.183s, local Linux; native API observation not performed",
+    "additional": "Scoped py_compile and git diff --check PASS"
+  },
+  "native_retest_required": true,
+  "security_review_pending": true,
+  "credential_bytes_read": false
+}

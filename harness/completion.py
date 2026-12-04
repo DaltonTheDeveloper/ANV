@@ -41,6 +41,7 @@ SOURCE_PATHS = ['.gitignore', '.gitattributes', 'cmd', 'internal', 'go.mod', 'go
                 'harness/online_policy_acceptance.sh', 'harness/online_worker_fixture.py',
                 'harness/prepare_online_test_inputs.py', 'harness/run_online_owner_acceptance.py',
                 'harness/test_online_test_inputs.py',
+                'harness/test_online_codex_wrapper.py',
                 'examples/online-agent', 'examples/online-policy-control',
                 'harness/podman_capability_receipt.py', 'harness/test_podman_capability_receipt.py',
                 'harness/publication_matrix.py', 'harness/test_publication_matrix.py', 'harness/test_completion.py',

@@ -8,13 +8,13 @@ Full MIT cross-platform v0.1 release BLOCKED; goal active. The full80-gate
 
 | Developer outcome | Current result |
 | --- | --- |
-| Install ANV as an ordinary owner | Actual local CLI preparation passes |
-| Import dotenv and retain its original | Actual local migration/retention passes |
-| Stage signed public files outside private stores | Actual local preparation passes |
-| Launch real Codex through admitted shared isolation | Implemented; gated native/provider run pending |
+| Install ANV as an ordinary owner | Actual workflow preparation passes on Linux/macOS, both architectures; Windows tool check refuses |
+| Import dotenv and retain its original | Actual workflow migration/retention passes on Linux/macOS, both architectures |
+| Stage signed public files outside private stores | Actual workflow preparation passes on Linux/macOS, both architectures |
+| Launch real Codex through admitted shared isolation | Actual isolation passes; image bootstrap refuses, native repair pending; account secret empty |
 | Edit and test the app, then verify returned changes | Driver implemented; fresh offline guarded retest required |
 | Project credentials inaccessible to agent/processes | Actual Linux native positive/negative controls pass; full matrix pending |
-| macOS/Windows same owner workflow | Shared pinned-SSH client implemented; actual platform acceptance pending |
+| macOS/Windows same owner workflow | Mac owner preparation passes both architectures; Windows public-tool refusal fixed in source, acceptance pending |
 | Complete interactive terminals, installation/recovery, remaining profiles | Required unfinished product work |
 
 Do not call a mock, prepared fixture, readable receipt or root-only local
@@ -25,14 +25,19 @@ acceptance. Model code/tests never execute on the host.
 
 ## Current acceptance blocker
 
-Source d6fa74c passes the actual Linux native online isolation job: root protocol,
-three kernel rule shapes, outside positives, twelve guest network/credential
-facts, retained original and exact cleanup. The actual Codex image builds.
-The designated secret resolves empty in GitHub Actions, so credential staging
-reports BLOCKED_LIMITED_TEST_ACCOUNT_MISSING before any provider call. Account
-availability is an external prerequisite. Portable driver implementation and a
-source-free actual-image preflight continue while provisioning is resolved.
-[Current source/run/artifact pins](../../harness/evidence/189-linux-online-current-result.json).
+Source f3b2fe2 passes all six native core suites and Linux/macOS owner preparation
+on both architectures. Windows preparation refuses its combined tool predicate;
+Mac package fixtures fail an exact root sudo-list exit-code classifier. Narrow
+fixes preserve private-file and real privileged-execution denials.
+
+Current actual online isolation passes, while the credential-free Codex image
+bootstrap refuses at agent-exec. Pinned help establishes a TMPDIR/CODEX_HOME
+startup warning; private siblings fix that source issue without ignoring stderr.
+The original native failure's exclusive cause remains unproved until rerun.
+Native credential import now has Linux process/cancellation proof; other native
+runtime proof is pending. The Actions test secret still resolves empty, with no
+provider/model call. [Actual result pins](../../harness/evidence/190-current-functional-results.json)
+and [current implementation/reviews](../../harness/evidence/190-native-credential-and-bootstrap.md).
 
 
 ## Latest implementation and review

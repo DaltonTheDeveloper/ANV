@@ -296,6 +296,20 @@ class HomebrewFixtureGroupTests(unittest.TestCase):
         with mock.patch.object(homebrew_fixture.ctypes,'CDLL',return_value=SimpleNamespace()),self.assertRaises(AttributeError):
             homebrew_fixture.darwin_kernel_groups()
 
+    def test_sudo_list_receipt_requires_exact_denial_not_one_exit_code(self):
+        user='anvbrew012345abcdef'
+        denied=('User '+user+' is not allowed to run sudo on synthetic-host.\n').encode()
+        for code in [0,1]:
+            self.assertTrue(homebrew_fixture.sudo_listing_denied(code,denied,b'',user))
+        for code,stdout,stderr,name in [
+            (2,denied,b'',user),(-1,denied,b'',user),(False,denied,b'',user),
+            (0,b'',b'',user),(0,b'(ALL) NOPASSWD: ALL\n',b'',user),
+            (0,denied+b'(ALL) NOPASSWD: ALL\n',b'',user),(1,denied,b'warning',user),
+            (0,denied.replace(user.encode(),b'anvbrewffffffffffff'),b'',user),
+            (0,denied,b'',user+'\n'),(0,b'\xff',b'',user)]:
+            with self.subTest(code=code,stdout=stdout,stderr=stderr,name=name):
+                self.assertFalse(homebrew_fixture.sudo_listing_denied(code,stdout,stderr,name))
+
 
 if __name__ == '__main__':
     unittest.main()

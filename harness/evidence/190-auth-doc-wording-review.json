@@ -1,0 +1,8 @@
+{
+  "scope": "docs-only one-phrase clarification",
+  "file": "docs/ONLINE_CODING.md",
+  "sha256": "069e6da709189dcd6b54f0b916884acfee15bb56671e9abec5596799faa95cb8",
+  "prior_review_report_sha256": "22d791e2465c24855cee31ab1f4eee7248d04db399861f4ee01e31421adeb361",
+  "verdict": "No scoped blocker: local byte-stream narrows the existing dedicated-pipe instruction and aligns with independently reviewed Windows gate; no runtime claim added",
+  "tests_replayed": false
+}

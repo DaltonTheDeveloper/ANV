@@ -84,6 +84,23 @@ owner-private file. It is separate from project credentials and SSH transport
 authentication. ANV checks its explicit purpose, format, ownership and digest;
 key syntax cannot prove account provenance or a provider spending limit.
 
+Pipe your password manager's output to the native import command, using an
+existing private parent directory outside the project:
+
+```sh
+anv agent-auth-import /owner/private/provider.key --stdin --separate-limited-account
+```
+
+This command accepts a dedicated local byte-stream stdin pipe, refuses interactive input and
+existing destinations, and prints only the new file's SHA256 for `AUTH_SHA256`.
+Use native absolute drive paths on Windows. It accepts one final LF or CRLF;
+other whitespace and extra input refuse. Cancellation while reading creates
+no destination; a later failure can retain a private partial destination for
+owner inspection. It never retrieves a project vault value or verifies a provider
+spending limit. An already protected owner file remains valid input to the
+existing profile command. The pipe must have one consumer; on macOS, force-kill
+cannot guarantee restoration of its shared native pipe flags.
+
 ```sh
 anv agent-profile /owner/private/agent.json codex /owner/private/provider.key AUTH_SHA256 /owner/private/online-policy.json POLICY_SHA256 IMAGE_SHA256 'Fix the selected application and run its tests' --separate-limited-account
 anv --remote-worker /owner/private/remote.json REMOTE_PROFILE_SHA256 agent-work /owner/private/agent.json AGENT_PROFILE_SHA256 project-work-changes /owner/private/project/owner.pub /owner/private/snapshot SNAPSHOT_SHA256 IMAGE_SHA256 /owner/private/changes.json CHANGE_PLAN_SHA256 /owner/new.patch

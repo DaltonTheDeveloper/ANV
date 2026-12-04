@@ -29,6 +29,9 @@ import (
 var version = "0.1.0-rc.1"
 
 func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error {
+	if len(args) > 0 && args[0] == "agent-auth-import" {
+		return runAgentAuthImport(ctx, args, in, out)
+	}
 	if len(args) > 0 && args[0] == "--remote-worker" {
 		if len(args) != 14 || args[3] != "agent-work" {
 			return stage.Err
@@ -156,6 +159,10 @@ Commands:
   remote-work PRIVATE_PROFILE PROFILE_DIGEST project-work-changes [exact existing arguments...]
                                              (experimental finite signed public projection; no owner stdin)
   agent-profile NEW_PRIVATE_PROFILE codex AUTH_FILE AUTH_DIGEST POLICY_FILE POLICY_DIGEST IMAGE_SHA256 TASK --separate-limited-account
+  agent-auth-import NEW_PRIVATE_AUTH_FILE --stdin --separate-limited-account
+                                             (dedicated single-consumer pipe only; 30s EOF deadline; one optional LF/CRLF; prints only SHA256)
+                                             (owner asserts a separate limited Codex account; no account-provenance check; no overwrite)
+                                             (macOS restores dedicated pipe flags on normal exit; abrupt termination may retain nonblocking mode)
   --runtime-state PRIVATE_STATE agent-work PROFILE PROFILE_DIGEST project-work-changes OWNER_PUBLIC SNAPSHOT SNAPSHOT_DIGEST IMAGE_SHA256 CHANGE_PLAN PLAN_DIGEST NEW_PATCH
                                              (explicit direct-online Codex; separate limited provider auth; no project credentials)
   --remote-worker REMOTE_PROFILE REMOTE_DIGEST agent-work [exact existing agent-work arguments...]

@@ -2,9 +2,60 @@ package guard
 
 import (
 	"encoding/json"
+	"errors"
 	"strings"
 	"testing"
 )
+
+func TestOnlineCapabilityFailureShapePreservesStrictOracle(t *testing.T) {
+	capability, policy := []byte("fixed public capability\n"), []byte("fixed public policy\n")
+	for _, mode := range []string{"positive", "exit", "files", "stdout", "stderr", "tool-marker"} {
+		t.Run(mode, func(t *testing.T) {
+			result := OnlineWorkResult{Transaction: strings.Repeat("a", 32), Files: map[string][]byte{"capability.txt": capability, "online-policy.json": policy}, Stdout: []byte("ANV_ONLINE_CAPABILITY_PASS\n")}
+			detail := ""
+			switch mode {
+			case "exit":
+				result.ExitCode = 77
+				detail = "capability-exit"
+			case "files":
+				result.Files["capability.txt"] = []byte("synthetic-private-file-value")
+				detail = "capability-files"
+			case "stdout":
+				result.Stdout = []byte("synthetic-private-stdout-value")
+				detail = "capability-stdout"
+			case "stderr":
+				result.Stderr = []byte("synthetic-private-stderr-value")
+				detail = "capability-stderr"
+			case "tool-marker":
+				result.ExitCode = 77
+				result.Stdout = nil
+				result.Stderr = []byte("ANV_CODEX_TOOL_CAPABILITY_FAILED\n")
+				detail = "capability-exit"
+			}
+			err := onlineCapabilityOutcome(result, capability, policy)
+			if mode == "positive" {
+				if err != nil {
+					t.Fatal("unchanged exact capability positive refused")
+				}
+				return
+			}
+			var refusal *OnlineRefusal
+			if !errors.Is(err, Err) || !errors.As(err, &refusal) || refusal.Detail != detail || refusal.Capability == nil {
+				t.Fatal("closed capability refusal missing", err)
+			}
+			if strings.Contains(err.Error(), "synthetic-private") || strings.Contains(err.Error(), "fixed public") {
+				t.Fatal("raw capability bytes exposed")
+			}
+			if mode == "tool-marker" && (!refusal.Capability.ToolFailureMarker || refusal.Capability.BootstrapExit != 77) {
+				t.Fatal("fixed tool marker/exit not distinguished")
+			}
+		})
+	}
+	err := &OnlineRefusal{Capability: &OnlineCapabilityFacts{BootstrapExit: 255}}
+	if !strings.Contains(err.Error(), "capability-shape=unavailable") {
+		t.Fatal("unbounded bootstrap diagnostic rendered")
+	}
+}
 
 func TestOnlineFailureHintsAreClosedAndDoNotAdmitSchema(t *testing.T) {
 	policy := onlineTestPolicy()

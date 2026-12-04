@@ -1,0 +1,22 @@
+{
+  "report_sha256": "2477f56fe3683c5f49e9e1b5511ca78b2ad01e726afcd8c14cddacba39448ebd",
+  "source_sha256": {
+    "internal/guard/online.go": "070ace96e435e58dadc84cce135a57d0700b41e82ede00568bff8239db5d5ea0",
+    "internal/guard/online_diagnostics.go": "b0e96d5c75f751dd5da1cc243ba7ecbeb0c7b90e0846c4efe58785cc754c17ea",
+    "internal/guard/online_diagnostics_test.go": "76474ba88739a00e2b0cc480112b4cb4794e371dbe4764e375807a5ecf914c85"
+  },
+  "evidence_sha256": {
+    "/workspace/scratch/anv186-online-findings/codex-bootstrap-diagnostic-source-hashes.json": "49837a9f8aafa51b30c9ec2dfed7009c6e42901476db9ecc79cadb40ea3c2884",
+    "/workspace/scratch/anv186-online-findings/codex-public-help-proof.json": "ce91ad9b2170afec9efa7d75c01c833e674518e1cb523ad0d1a202981490e057",
+    "/workspace/scratch/anv186-online-findings/codex-public-main-help.txt": "3dd82f7f668f7e10c89d9f42eaf679273bba69aeb9d82288e2529c6c26606fbd",
+    "/workspace/scratch/anv186-online-findings/codex-public-sandbox-help.txt": "f3f78c067f3686ec390db918c463ca2d6d46bc9da36141f5b3390cb8116b7f7e",
+    "/workspace/scratch/anv186-online-findings/codex-public-sibling-help-proof.json": "8e624c004e59e5b75187027904bb4e9e1f9ba715ca60638e3d84942dbadffd38",
+    "/workspace/scratch/anv186-online-findings/codex-public-ancestor-help-proof.json": "67a238417922cb65af2bb6657895c244db7488bd0cd956b150e51f2d10d549b9",
+    "/workspace/scratch/anv186-online-findings/codex-public-ancestor-help-warning.txt": "95b33f2161c939153b7bca9d77903dddd38866cef9d26b6f1265b9d11556e55c"
+  },
+  "actual_failure_zip_sha256": "f44345be69d1bb0403f4069259985091d6454233d3ff59e8df972dfedeb7c322",
+  "local_controls": "public pinned help only; race3groupsPASS1.028s",
+  "no_model_or_tool_command_executed_on_host": true,
+  "actual_native_fix_qualified": false,
+  "limited_account_read_or_supplied": false
+}
