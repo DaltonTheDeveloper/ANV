@@ -1,0 +1,52 @@
+{
+  "observed_at_utc": "2026-12-04T01:19:15.250284+00:00",
+  "source_commit": "fafea859863817871b2e1e7c591ec5f98645b84f",
+  "classification": "API_STATUS_ONLY_NOT_ACCEPTANCE",
+  "automatic_pull_request_runs_observed": false,
+  "cause_of_absent_automatic_runs": "unknown",
+  "dispatches": [
+    {
+      "id": 47242341154,
+      "name": "native-core",
+      "event": "workflow_dispatch",
+      "head_sha": "fafea859863817871b2e1e7c591ec5f98645b84f",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/47242341154",
+      "created_at": "2026-12-04T01:18:41Z"
+    },
+    {
+      "id": 47242282803,
+      "name": "verify",
+      "event": "workflow_dispatch",
+      "head_sha": "fafea859863817871b2e1e7c591ec5f98645b84f",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/47242282803",
+      "created_at": "2026-12-04T01:18:19Z"
+    },
+    {
+      "id": 47242275453,
+      "name": "podman-work",
+      "event": "workflow_dispatch",
+      "head_sha": "fafea859863817871b2e1e7c591ec5f98645b84f",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/47242275453",
+      "created_at": "2026-12-04T01:18:16Z"
+    }
+  ],
+  "dispatch_errors": [
+    {
+      "workflow": "remote-worker.yml",
+      "http_status": 404,
+      "meaning": "Workflow path unavailable via dispatch at time of request; default-branch workflow inventory omits it"
+    },
+    {
+      "workflow": "native-core.yml",
+      "http_status": 404,
+      "meaning": "Wrong filename used once; actual file native.yml subsequently dispatched"
+    }
+  ],
+  "full_product_completion": false
+}

@@ -1,11 +1,38 @@
 # ANV review brief
 
-Updated 2026-12-04, phase 177. Same `feat/anv-v0.1-verification` and
+Updated 2026-12-04, increment 178. Same `feat/anv-v0.1-verification` and
 [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Full product BLOCKED; goal active; all 80 aggregate completion gates pending.**
 These aggregate gates each require more than the passing component tests.
 
 ## Read this before judging progress
+
+### Latest status
+
+The remote transport and real-backend acceptance drivers are committed. New
+commits288bd4b/9f77431/fafea85 have no observed automatic PR workflow runs; the
+cause remains unknown. Manual dispatch now has source-fafea85 native, verify
+and Podman jobs actually in progress. The new Docker workflow path returns404.
+Its unchanged dedicated two-architecture jobs now live in the existing registered
+reviewed-workspace workflow, so they can be dispatched without merging. Existing
+jobs, cases, permissions and deadlines remain. [CI diagnosis/results](../../harness/evidence/178-ci-routing.md).
+
+77 local Python controls plus race/vet pass at177; actual new guarded remote
+results are still pending. Do not read queued/running jobs or prior component
+passes as product completion. Full cross-platform release remains BLOCKED, all80
+aggregate gates pending; same branch/draft PR #2, no merge/publication. Next:
+inspect these exact-source remote results, fix demonstrated failures, then deliver
+VM/WSL2 setup/recovery and limited real online agents. Runner/account choices stay
+deferred. No defensible full-product ETA is available.
+
+### Where to speed up
+
+The current bottleneck is getting the implemented end-to-end path through actual
+backend jobs, then fixing their first demonstrated failure. Repeated broad local
+proof replays, more transport scaffolding, and historical artifact reinspection
+do not close missing VM/online features. Prefer focused defect reproductions and
+source-matched acceptance results. Passing component counts and increment numbers
+are not a completion percentage. Retain the full80-gate contract and boundary.
 
 Current177 implements actual remote guard acceptance drivers, with dedicated
 Linux Docker jobs and a Podman remote-signed shard instead of extending old

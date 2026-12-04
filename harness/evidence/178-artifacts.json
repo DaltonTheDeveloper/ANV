@@ -1,0 +1,30 @@
+{
+  "scope": "CI routing/static review/API status only; no new actual remote/backend acceptance",
+  "files": [
+    {
+      "path": "harness/evidence/178-ci-review.hashes.json",
+      "bytes": 1174,
+      "sha256": "f8286ede0d42a6cefd0b19a22ec327f7c01272d00f8476d8aaba361c19018974"
+    },
+    {
+      "path": "harness/evidence/178-ci-review.md",
+      "bytes": 1629,
+      "sha256": "0d62a861e56db8c5ecc142c7eb7bb16ab5aa28f98083fc611628a3087d3651b5"
+    },
+    {
+      "path": "harness/evidence/178-ci-routing.md",
+      "bytes": 3559,
+      "sha256": "3e8cbb4442cb070d27346e2ccf02c6dcd617a6030c32ac8baf250a798d73a54b"
+    },
+    {
+      "path": "harness/evidence/178-ci-status.json",
+      "bytes": 1779,
+      "sha256": "e6751664b782f3e426f4ac04b4563b9df9437dd9ec2d763d0fe8d1e5420ef4cb"
+    },
+    {
+      "path": "harness/evidence/178-routing-checks.txt",
+      "bytes": 326,
+      "sha256": "e5ecb996ca81f2e4ea284cbe01d6a6f0a77dc50ac1336b3c7305005255a65d5f"
+    }
+  ]
+}
