@@ -1,0 +1,90 @@
+{
+  "scope": "175 experimental transport/dispatch with bounded static review/local component checks; actual native/root/guarded remote/VM/online/full product acceptance pending",
+  "artifacts": [
+    {
+      "path": "harness/evidence/175-174-native-bundle-results.json",
+      "bytes": 2905,
+      "sha256": "10542845ea5791110f6f3627c4b028bea3983daa2c1ca22b756e70e3a0f6b1bb"
+    },
+    {
+      "path": "harness/evidence/175-authenticated-remote-worker.md",
+      "bytes": 7170,
+      "sha256": "19e9409bdd52cadd65aa07f3294f964cda4bf17d369b9c3652d8c13f0788a29a"
+    },
+    {
+      "path": "harness/evidence/175-capture-bypass.go.txt",
+      "bytes": 700,
+      "sha256": "f8be65acffffa4550069f6c47cf493d2571db0ead960fca7f57549bbb99f2ffe"
+    },
+    {
+      "path": "harness/evidence/175-capture-bypass.log",
+      "bytes": 84,
+      "sha256": "3a7fb4f59caea84a408a69b2881825a215b1abd79b6ae21df7ea46d44ee3b11c"
+    },
+    {
+      "path": "harness/evidence/175-capture-fixed.go.txt",
+      "bytes": 962,
+      "sha256": "234c82e2239397183f3039242d09283bd54986987c3552f5387c0460a312a2b3"
+    },
+    {
+      "path": "harness/evidence/175-capture-fixed.log",
+      "bytes": 210,
+      "sha256": "350349162646a61b02a8cd24df7387f7736ed6a13cbdb5373cd8b8774a630690"
+    },
+    {
+      "path": "harness/evidence/175-final-source-manifest.json",
+      "bytes": 2087,
+      "sha256": "44fab9707bbe4f42abdfde0c6cd284597a4719e3f2b8a4a16a06c5c6ba3a5e7f"
+    },
+    {
+      "path": "harness/evidence/175-govulncheck.txt",
+      "bytes": 267,
+      "sha256": "3b8d07d3892305d7d464194b9dd7ec67997906ebb800db960562fdfc4e20add9"
+    },
+    {
+      "path": "harness/evidence/175-python.txt",
+      "bytes": 697,
+      "sha256": "47103bf96a54e8667b67648ba01a34da1cffde4c50914f37ac2a1c52738b0901"
+    },
+    {
+      "path": "harness/evidence/175-race.txt",
+      "bytes": 717,
+      "sha256": "be31b497f0230d5450089ff7bda103d37da6f217f35e795d377ad991cf337c2d"
+    },
+    {
+      "path": "harness/evidence/175-remote-early-review.hashes.json",
+      "bytes": 1087,
+      "sha256": "67f575ddab9d6cd1c2daf928048923e6f35e80467dc46b9ac55f1483e18499a5"
+    },
+    {
+      "path": "harness/evidence/175-remote-early-review.md",
+      "bytes": 5118,
+      "sha256": "af5dede3a54aec9f3894baf3ed6bfbdc3d11788a2ca07f760fff1f8290781586"
+    },
+    {
+      "path": "harness/evidence/175-remote-final-review.hashes.json",
+      "bytes": 4257,
+      "sha256": "f8ad471e5dc2c6679ce08287d5b085c5f8273415ac6ca349b63a32d577bb967d"
+    },
+    {
+      "path": "harness/evidence/175-remote-final-review.md",
+      "bytes": 2497,
+      "sha256": "d5aff19861c053d8e3e68b68eeb5839ac54a1cfeeb29afbd79154ee93aeb4e94"
+    },
+    {
+      "path": "harness/evidence/175-remote-initial-review.hashes.json",
+      "bytes": 1644,
+      "sha256": "2db0b3ca99c7abfd984086c367a56223a3596940c51502c32efe758e005e0f6e"
+    },
+    {
+      "path": "harness/evidence/175-remote-initial-review.md",
+      "bytes": 3159,
+      "sha256": "fc50a4546711343025fc344cd4af75bc685c60389f0616a23c6e6856909d4c1b"
+    },
+    {
+      "path": "harness/evidence/175-vet.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

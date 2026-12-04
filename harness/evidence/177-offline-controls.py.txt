@@ -1,0 +1,35 @@
+from pathlib import Path
+import ast,copy,json,os,sys,tempfile
+from unittest import mock
+root=Path(__file__).resolve().parent
+sys.path.insert(0,str(root/'initial/harness'))
+from test_remote_receipt import fixture
+import remote_receipt as receipt
+r,s,b=fixture();assert receipt.validate_report(r,s,b,'docker') is r
+results=[]
+for name,mutate in [
+ ('unbound-source-tree',lambda q:q.update(source_tree='0'*40)),
+ ('unbound-helper-digest',lambda q:q.update(fixture_sha256='0'*64)),
+ ('unbound-prelude-digest',lambda q:q.update(native_prelude_sha256='0'*64)),
+ ('unknown-root-scope',lambda q:q.update(unexpected_scope=True)),
+ ('unbound-Docker-intent',lambda q:q['journals'][1]['transactions'][0].update(intent_sha256='0'*64))]:
+ q=copy.deepcopy(r);mutate(q)
+ accepted=True
+ try:receipt.validate_report(q,s,b,'docker')
+ except (ValueError,KeyError,TypeError,AssertionError):accepted=False
+ results.append({'mutation':name,'accepted_by_reviewed_reader':accepted})
+ assert accepted
+# Reproduce the original direct new_file(report=true) publication pattern only;
+# later source copies already call the checked shared publisher instead.
+tree=ast.parse((root/'initial/harness/remote_worker.py').read_text())
+f=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='new_file')
+ns={'os':os};exec(compile(ast.Module(body=[f],type_ignores=[]),'original-new-file','exec'),ns)
+with tempfile.TemporaryDirectory(prefix='anv-177-offline-publication-') as t:
+ p=Path(t)/'report.json';raised=False
+ with mock.patch.object(os,'fsync',side_effect=OSError('synthetic sync failure')):
+  try:ns['new_file'](p,json.dumps(r).encode())
+  except OSError:raised=True
+ persisted=json.loads(p.read_bytes());assert raised and persisted['qualification_pass'] is True
+ results.append({'mutation':'original-direct-publication-fsync-fault','raised':raised,'readable_qualification_pass':persisted['qualification_pass']})
+(root/'offline-controls.json').write_text(json.dumps(results,indent=2)+'\n')
+print(json.dumps(results,indent=2))

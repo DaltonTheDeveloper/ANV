@@ -1,0 +1,101 @@
+{
+  "source": "c836ec7ddf02798abd56fb992648ab74957708f5",
+  "reviewed": {
+    "jobs": [
+      {
+        "id": 144751663516,
+        "name": "reviewed-workspace-amd64",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47246697553,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144751663836,
+        "name": "reviewed-workspace-arm64",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47246697553,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144751663953,
+        "name": "remote-docker-arm64",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47246697553,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144751664192,
+        "name": "remote-docker-amd64",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47246697553,
+        "logs_url": null,
+        "steps": null
+      }
+    ]
+  },
+  "native": {
+    "jobs": [
+      {
+        "id": 144751661718,
+        "name": "native-linux-arm64",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 47246697573,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144751662059,
+        "name": "native-darwin-arm64",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47246697573,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144751662150,
+        "name": "native-windows-arm64",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 47246697573,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144751662250,
+        "name": "native-darwin-amd64",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 47246697573,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144751662278,
+        "name": "native-linux-amd64",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 47246697573,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144751662299,
+        "name": "native-windows-amd64",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 47246697573,
+        "logs_url": null,
+        "steps": null
+      }
+    ]
+  }
+}

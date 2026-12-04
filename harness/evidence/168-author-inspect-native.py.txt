@@ -1,0 +1,29 @@
+import hashlib,json,re,shutil,stat,subprocess,zipfile
+from pathlib import Path
+root=Path('/workspace/ANV');out=root/'harness/evidence';head='49f29530bea4a3575e7bcb5419b982975cf37839';commit='fab6ea26bdd763a383dcb7b3e2869ba56808a307'
+git=lambda *args:subprocess.check_output(['git',*args],cwd=root)
+assert git('rev-parse',head+'^{tree}')==git('rev-parse',commit+'^{tree}')
+rows=[]
+for a in json.loads(Path('/workspace/scratch/anv-168-native-local.json').read_text()):
+ raw=Path(a['local_path']).read_bytes();assert len(raw)==a['size_in_bytes'] and 'sha256:'+hashlib.sha256(raw).hexdigest()==a['digest'] and a['workflow_run']['head_sha']==head
+ with zipfile.ZipFile(a['local_path']) as z:
+  infos=z.infolist();assert len(infos)==3 and {i.filename for i in infos}=={'native-core.json','build-a/SHA256SUMS','build-b/SHA256SUMS'}
+  assert sum(i.file_size for i in infos)<=4<<20 and all(0<i.file_size<=2<<20 and not i.flag_bits&1 and stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG) for i in infos)
+  data={}
+  for i in infos:
+   with z.open(i) as f:b=f.read(i.file_size+1);assert len(b)==i.file_size and not f.read(1)
+   data[i.filename]=b
+  d=json.loads(data['native-core.json']);target=a['name'].removeprefix('native-checksums-').replace('-','/')
+  assert target in ['linux/amd64','linux/arm64'] and d['target']==target and d['source_commit']==commit
+  observed=d['runner_observations'];assert observed['system']=='linux' and observed['architecture']==target.split('/')[1] and observed['execution_method']=='native' and observed['translated'] is False
+  assert all(c['exit_code']==c['expected_exit_code'] for c in d['commands'])
+  tests=[c for c in d['commands'] if c['argv']==['go','test','-count=1','-v','./...']];assert len(tests)==1 and tests[0]['exit_code']==0
+  for group in ['TestPIDFDPollInterruptedMeasurementBounds','TestPIDFDLiveAndTerminatedOwnedProcess']:
+   assert re.search(r'^--- PASS: '+group+r' \([0-9.]+s\)$',tests[0]['stdout'],re.M),group
+  assert data['build-a/SHA256SUMS']==data['build-b/SHA256SUMS'] and b'\r' not in data['build-a/SHA256SUMS']
+  name='168-167-'+a['name']+'.zip';shutil.copyfile(a['local_path'],out/name)
+  rows.append({k:v for k,v in a.items() if k!='local_path'}|{'archive':'harness/evidence/'+name,'target':target,'new_pidfd_controls_verified':True,'candidate_sha256_report_only':d['candidate_sha256']})
+assert len(rows)==2
+result={'source_commit':head,'actual_checkout':commit,'same_full_git_tree':git('rev-parse',head+'^{tree}').decode().strip(),'classification':'TWO_NATIVE_LINUX_PIDFD_REPORT_RECEIPTS_ONLY','artifacts':rows,'source167_pidfd_native_controls_verified':True,'candidate_bytes_reread':False,'full_source_or_assembly_reread':False,'independent_native_execution':False,'current168_capability_qualified':False,'full_product_completion':False}
+(out/'168-167-native-receipts.json').write_text(json.dumps(result,indent=2)+'\n')
+print('PASS2originalnativeLinux/API/source/newPIDFDgroups/A-Breceipts; no candidate/fullarchive/reexecution/new168 qualification')

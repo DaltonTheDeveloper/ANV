@@ -1,0 +1,492 @@
+﻿2026-12-02T09:43:15.7288052Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {11145c2a-bf68-43df-a015-1365f1132653}
+Region: centralus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261122.9.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+Complete job name: isolation
+##[group]Run actions/checkout@v4
+with:
+  repository: DaltonTheDeveloper/ANV
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: DaltonTheDeveloper/ANV
+##[group]Getting Git version info
+Working directory is '/home/runner/work/ANV/ANV'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/238603ea-fbdc-42a3-a5e2-fa7995f074c2' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ANV/ANV
+Deleting the contents of '/home/runner/work/ANV/ANV'
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/ANV/ANV
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/ANV/ANV/.git/
+[command]/usr/bin/git remote add origin https://github.com/DaltonTheDeveloper/ANV
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8d21a28c0b5bd4fbeb89edc547c2174182efc2d3:refs/remotes/pull/2/merge
+From https://github.com/DaltonTheDeveloper/ANV
+ * [new ref]         8d21a28c0b5bd4fbeb89edc547c2174182efc2d3 -> pull/2/merge
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force refs/remotes/pull/2/merge
+Note: switching to 'refs/remotes/pull/2/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 8d21a28 Merge 5a7e45e346e058dae9cb05c3a270033ffa358941 into 2624b63513e00347b057ca0bc84a436bf18513ea
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+8d21a28c0b5bd4fbeb89edc547c2174182efc2d3
+##[group]Run actions/setup-go@v5
+with:
+  go-version: 1.27.4
+  check-latest: false
+  token: ***
+  cache: true
+##[endgroup]
+Setup go version spec 1.27.4
+Found in cache @ /opt/hostedtoolcache/go/1.27.4/x64
+(node:2167) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Added go to the path
+Successfully set up Go version 1.27.4
+[command]/opt/hostedtoolcache/go/1.27.4/x64/bin/go env GOCACHE
+[command]/opt/hostedtoolcache/go/1.27.4/x64/bin/go env GOMODCACHE
+/home/runner/.cache/go-build
+/home/runner/go/pkg/mod
+Cache hit for: setup-go-Linux-x64-ubuntu26-go-1.27.4-ce2d2ae18bf71427c9e0c7c2e4424fcba38c9688bf9d22ba1de03f0d173ca060
+(node:2167) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Received 36017435 of 36017435 (100.0%), 49.9 MBs/sec
+Cache Size: ~34 MB (36017435 B)
+[command]/usr/bin/tar -xf /home/runner/work/_temp/805ac6fb-5176-4caa-8528-570c621e4d74/cache.tzst -P -C /home/runner/work/ANV/ANV --use-compress-program unzstd
+Cache restored successfully
+Cache restored from key: setup-go-Linux-x64-ubuntu26-go-1.27.4-ce2d2ae18bf71427c9e0c7c2e4424fcba38c9688bf9d22ba1de03f0d173ca060
+go version go1.27.4 linux/amd64
+
+##[group]go env
+AR='ar'
+CC='gcc'
+CGO_CFLAGS='-O2 -g'
+CGO_CPPFLAGS=''
+CGO_CXXFLAGS='-O2 -g'
+CGO_ENABLED='1'
+CGO_FFLAGS='-O2 -g'
+CGO_LDFLAGS='-O2 -g'
+CXX='g++'
+GCCGO='gccgo'
+GO111MODULE=''
+GOAMD64='v1'
+GOARCH='amd64'
+GOAUTH='netrc'
+GOBIN='/home/runner/go/bin'
+GOCACHE='/home/runner/.cache/go-build'
+GOCACHEPROG=''
+GODEBUG=''
+GOENV='/home/runner/.config/go/env'
+GOEXE=''
+GOEXPERIMENT=''
+GOFIPS140='off'
+GOFLAGS=''
+GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build2354543480=/tmp/go-build -gno-record-gcc-switches'
+GOHOSTARCH='amd64'
+GOHOSTOS='linux'
+GOINSECURE=''
+GOMOD='/home/runner/work/ANV/ANV/go.mod'
+GOMODCACHE='/home/runner/go/pkg/mod'
+GONOPROXY=''
+GONOSUMDB=''
+GOOS='linux'
+GOPACKAGESDRIVER=''
+GOPATH='/home/runner/go'
+GOPRIVATE=''
+GOPROXY='https://proxy.golang.org,direct'
+GOROOT='/opt/hostedtoolcache/go/1.27.4/x64'
+GOSUMDB='sum.golang.org'
+GOTELEMETRY='local'
+GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+GOTMPDIR=''
+GOTOOLCHAIN='auto'
+GOTOOLDIR='/opt/hostedtoolcache/go/1.27.4/x64/pkg/tool/linux_amd64'
+GOVCS=''
+GOVERSION='go1.27.4'
+GOWORK=''
+PKG_CONFIG='pkg-config'
+
+##[endgroup]
+##[group]Run git fetch --no-tags origin f4542198e886093b43ce01d9cf1a335d07621648
+[36;1mgit fetch --no-tags origin f4542198e886093b43ce01d9cf1a335d07621648[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+From https://github.com/DaltonTheDeveloper/ANV
+ * branch            f4542198e886093b43ce01d9cf1a335d07621648 -> FETCH_HEAD
+##[group]Run make verify-isolation
+[36;1mmake verify-isolation[0m
+shell: /usr/bin/bash -e {0}
+env:
+  ANV_REVIEW_BASELINE_REF: f4542198e886093b43ce01d9cf1a335d07621648
+##[endgroup]
+GO=go bash harness/isolation.sh
+29.4.2
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 90B done
+#1 DONE 0.0s
+
+#2 [internal] load .dockerignore
+#2 transferring context: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 3.67MB 0.0s done
+#3 DONE 0.0s
+
+#4 [1/1] COPY probe /probe
+#4 DONE 0.0s
+
+#5 exporting to image
+#5 exporting layers 0.1s done
+#5 exporting manifest sha256:ec573a7fdfbcea8dbd9a02c5e789cd8bd91eafea5080db761072dc0732d238b5 done
+#5 exporting config sha256:53812e9227976ac2df774c74a71ec2bc1e343ce7cf90069634cd133a80c0ac91 done
+#5 exporting attestation manifest sha256:1fa09c5dc6905790f760c8658eece09c25f02021f4d4790ace109e01c66351d6 done
+#5 exporting manifest list sha256:a7e4c26830538ace7d84a29e5ab5decebb1a5a18b0ad5138f584caee0f90c1a3 done
+#5 naming to docker.io/library/anv-test-tmp.6rd47twwrg-probe:latest done
+#5 unpacking to docker.io/library/anv-test-tmp.6rd47twwrg-probe:latest 0.0s done
+#5 DONE 0.2s
+uid=true
+host-file=true
+project-env=true
+root-write=true
+network=true
+uid=true
+host-file=true
+project-env=true
+root-write=true
+caps=true
+no-new-privileges=true
+absent:/var/run/docker.sock=true
+absent:/run/codex-docker/docker.sock=true
+absent:/root/.ssh=true
+absent:/workspace/.git=true
+network=true
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 129B done
+#1 DONE 0.0s
+
+#2 [internal] load .dockerignore
+#2 transferring context: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 29B done
+#3 DONE 0.0s
+
+#4 [1/1] COPY probe /probe
+#4 CACHED
+
+#5 exporting to image
+#5 exporting layers done
+#5 exporting manifest sha256:5611a99f1c81c200b68ddccd785dcd85e0252c8d5bd6cc447bf226fdc48e14c3 done
+#5 exporting config sha256:07da8265797dd94a8e2070e06d99a52f25e0e304e1bed27deb9ce67b3b613936 done
+#5 exporting attestation manifest sha256:0d95785b8d9f40d6b509ee2691722ad37ad896501f1a444502592e4f85cc560d done
+#5 exporting manifest list sha256:712e50de25d5092c0968e84453decca6a561f04fb870d173ab0cca136265404f done
+#5 naming to docker.io/library/anv-test-tmp.6rd47twwrg-env:latest done
+#5 unpacking to docker.io/library/anv-test-tmp.6rd47twwrg-env:latest done
+#5 DONE 0.0s
+ANV: guard refused
+rejected-image-env=true
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 110B done
+#1 DONE 0.0s
+
+#2 [internal] load .dockerignore
+#2 transferring context: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 29B done
+#3 DONE 0.0s
+
+#4 [1/1] COPY probe /probe
+#4 CACHED
+
+#5 exporting to image
+#5 exporting layers done
+#5 exporting manifest sha256:f509bf8f5c64c3fb41b345fe25d8f1f60e04122c89a5a8b393362f1bf88eccb9 done
+#5 exporting config sha256:af74078b74398e339f3d2f64362ad8e021fa585a1a16aa5789be50ab92817863 done
+#5 exporting attestation manifest sha256:9f2a3dd6d4122b5965c29db5963684388e0d91310f12a7e4ee22e9df63b5a9d4 done
+#5 exporting manifest list sha256:395a0ed07abd8655d74e8ac4f758b300f0ecafaee37dfcfcdce27f1a9dcbacfa done
+#5 naming to docker.io/library/anv-test-tmp.6rd47twwrg-volume:latest done
+#5 unpacking to docker.io/library/anv-test-tmp.6rd47twwrg-volume:latest done
+#5 DONE 0.0s
+ANV: guard refused
+rejected-image-volume=true
+ANV: guard refused
+rejected-mutable-tag=true
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 188B done
+#1 DONE 0.0s
+
+#2 [internal] load .dockerignore
+#2 transferring context: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 29B done
+#3 DONE 0.0s
+
+#4 [1/1] COPY probe /probe
+#4 CACHED
+
+#5 exporting to image
+#5 exporting layers done
+#5 exporting manifest sha256:fc94062153cece5dbc3300c3c090b117146fef766fd600d10c7fd1272a1ceba2 done
+#5 exporting config sha256:cb93a436a4c312a8ffddb6babe61156b540f801b1442a9da4913026ef227cff3 done
+#5 exporting attestation manifest sha256:5485a674f65de81fd9c5631c4f03cbc287af5c938baf5d0b59f8e3da93260c69 done
+#5 exporting manifest list sha256:0147f70d8fdbd207e9339d9fc14b705d3b41013784ced6f997cd6b11b7a1fff1 done
+#5 naming to docker.io/library/anv-test-tmp.6rd47twwrg-trusted:latest done
+#5 unpacking to docker.io/library/anv-test-tmp.6rd47twwrg-trusted:latest done
+#5 DONE 0.0s
+imported
+owner authority initialized
+exact plan approved
+trusted-selected-keys-and-suppressed-output=true
+ANV: operation refused (invalid input, permissions, or incomplete feature)
+trusted-replay-refused=true
+imported
+owner authority initialized
+exact plan approved
+exact plan approved
+ANV: guard refused
+trusted-multiline-env-injection-refused=true
+=== RUN   TestRealDockerInspectionAndOwnershipRefusals
+--- PASS: TestRealDockerInspectionAndOwnershipRefusals (0.71s)
+=== RUN   TestRealCancellation
+--- PASS: TestRealCancellation (2.09s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	2.795s
+docker-real-inspect-field-and-ownership-refusals=true
+ANV: operation refused (invalid input, permissions, or incomplete feature)
+trusted-missing-approval-refused=true
+ANV: operation refused (invalid input, permissions, or incomplete feature)
+trusted-tampered-plan-refused=true
+exact plan approved
+ANV: guard refused
+trusted-wrong-manifest-refused=true
+private-namespace-pid=true
+private-namespace-mnt=true
+private-namespace-net=true
+private-namespace-uts=true
+private-namespace-ipc=true
+private-namespace-cgroup=true
+=== RUN   TestRealTrustedExpiry
+--- PASS: TestRealTrustedExpiry (4.64s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	4.647s
+baseline-sigterm-survives-signed-expiry=true
+trusted-sigint-cleanup=true
+trusted-sigterm-cleanup=true
+trusted-sighup-cleanup=true
+guard-sigterm-cleanup=true
+GO=go bash harness/workspace.sh
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 125B done
+#1 DONE 0.0s
+
+#2 [internal] load .dockerignore
+#2 transferring context: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 267.60MB 1.3s done
+#3 DONE 1.3s
+
+#4 [1/3] COPY probe /probe
+#4 CACHED
+
+#5 [2/3] COPY --chmod=0755 runtime /
+#5 DONE 3.7s
+
+#6 [3/3] COPY --chmod=0755 go /opt/go
+#6 DONE 3.2s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 6.2s done
+#7 exporting manifest sha256:e729e3dab6cbd1dc00bab6c56d615d57277d6fe2fc6b3d47c1e2ad9c6d6c0551 done
+#7 exporting config sha256:664ca376acfc316427e0e8b0a450db8478a45ec92a9469ca2330ee45f540651d done
+#7 exporting attestation manifest sha256:31a478353538a0b61565b7289c81f2516463969f11111fb2c2dae80cc00befe1 done
+#7 exporting manifest list sha256:6253be57214890eeddbf681025d177842c6583a89680d9f2ef4637d5c54e0804 done
+#7 naming to docker.io/library/anv-work-fixture-tmp.evktcdhlia:latest done
+#7 unpacking to docker.io/library/anv-work-fixture-tmp.evktcdhlia:latest
+#7 unpacking to docker.io/library/anv-work-fixture-tmp.evktcdhlia:latest 2.0s done
+#7 DONE 8.2s
+Linux Docker offline workspace check passed; no project data or credentials used
+workspace-synthetic-backend-check=true
+=== RUN   TestRealDockerWorkspaceRecovery
+=== RUN   TestRealDockerWorkspaceRecovery/control
+=== RUN   TestRealDockerWorkspaceRecovery/active
+=== RUN   TestRealDockerWorkspaceRecovery/wrong-engine
+=== RUN   TestRealDockerWorkspaceRecovery/foreign-label
+=== RUN   TestRealDockerWorkspaceRecovery/wrong-image
+=== RUN   TestRealDockerWorkspaceRecovery/wrong-cid
+=== RUN   TestRealDockerWorkspaceRecovery/wrong-volume-path
+=== RUN   TestRealDockerWorkspaceRecovery/lost-create-ack
+=== RUN   TestRealDockerWorkspaceRecovery/unresolved-create
+--- PASS: TestRealDockerWorkspaceRecovery (3.35s)
+    --- PASS: TestRealDockerWorkspaceRecovery/control (1.16s)
+    --- PASS: TestRealDockerWorkspaceRecovery/active (0.16s)
+    --- PASS: TestRealDockerWorkspaceRecovery/wrong-engine (0.21s)
+    --- PASS: TestRealDockerWorkspaceRecovery/foreign-label (0.25s)
+    --- PASS: TestRealDockerWorkspaceRecovery/wrong-image (0.25s)
+    --- PASS: TestRealDockerWorkspaceRecovery/wrong-cid (0.22s)
+    --- PASS: TestRealDockerWorkspaceRecovery/wrong-volume-path (0.25s)
+    --- PASS: TestRealDockerWorkspaceRecovery/lost-create-ack (0.68s)
+    --- PASS: TestRealDockerWorkspaceRecovery/unresolved-create (0.16s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	4.363s
+workspace-real-journal-ownership-engine-and-unresolved-create-controls=true
+owner-private runtime state initialized; keep outside agent inputs
+imported
+runtime transaction: d7bc6afeebc33937e6c4687642fdb04e
+ok  	example.test/greeting	0.002s
+agent edited and tested reviewed source
+patch exported for review (agent exit status 0)
+patching file greeting.go
+workspace-edit-test-patch-original-retention=true
+migration complete; original unchanged; use project-stage/project-work for isolated agents
+ANV: operation refused (invalid input, permissions, or incomplete feature)
+ANV: operation refused (invalid input, permissions, or incomplete feature)
+ANV: operation refused (invalid input, permissions, or incomplete feature)
+runtime transaction: c9e689905ea7c7ca31990effdd134c4e
+ok  	example.test/greeting	0.002s
+agent edited and tested reviewed source
+patch exported for review (agent exit status 0)
+workspace-migrated-signed-projection-edit-test-patch-original-retention=true
+ANV: guard refused: workspace output validation
+workspace-rejected-work-link=true
+ANV: guard refused: workspace output copy
+workspace-rejected-work-oversize=true
+workspace-cli-signal-cleanup-no-patch=true
+workspace-private-journal-active-refusal-sigkill-paused-recovery-no-patch=true
+workspace-private-memory-volume-cleanup=true
+Synthetic coding workspace demo: /tmp/tmp.P4Nu87LNcB
+ok  	example.test/greeting	0.001s
+patch exported for review (agent exit status 0)
+Originals unchanged. Review /tmp/tmp.P4Nu87LNcB/review.patch and apply manually if approved.
+workspace-streamed-shell-demo=true
+Post job cleanup.
+(node:20535) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[command]/opt/hostedtoolcache/go/1.27.4/x64/bin/go env GOMODCACHE
+[command]/opt/hostedtoolcache/go/1.27.4/x64/bin/go env GOCACHE
+/home/runner/go/pkg/mod
+/home/runner/.cache/go-build
+Cache hit occurred on the primary key setup-go-Linux-x64-ubuntu26-go-1.27.4-ce2d2ae18bf71427c9e0c7c2e4424fcba38c9688bf9d22ba1de03f0d173ca060, not saving cache.
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/5bf259d2-dc1c-47e5-b927-4683bfc7a0a2' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ANV/ANV
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

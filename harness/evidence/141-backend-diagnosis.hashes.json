@@ -1,0 +1,20 @@
+{
+  "source": "01a413befb2d6dc5cfc86763ff0bfe893ec3d129",
+  "runtime_identical_to": "8173621",
+  "source_files": {
+    "internal/guard/podman_provider.go": "d0066416b6c9ead3d0a1c17134b171f1eeab55c4f154a98fad78b626000171d5",
+    "internal/guard/podman_operations.go": "23d201043064a2389cf4012204196c666f3c476f3cf81f5c8cd98156a19465cd",
+    "internal/guard/kernel.go": "cc050bbb1eaee043b6d613c806e2c108041e0777fb693459294b42a7687691f1",
+    "internal/guard/kernel_session.go": "72f20efc3620cce80530d7f8ce4304c2e747c90489e580dfaa0f7018a40cf0a5",
+    "internal/guard/retirement.go": "73d2e3456e070e3f79a723e1ab760f36ff16332dffcc58a935eaae8a2f20f465",
+    "internal/guard/podman_work_linux.go": "5d71238f1f888b36964416de10023d7de67ad2726b6dffd24ff19e6016568115",
+    "internal/guard/podman_observation_acceptance_test.go": "c745d3b1b7a61eef1243bc5ef6850d12e7089c3b1949ebe763ee725450f21547",
+    "internal/guard/podman_operations_acceptance_test.go": "2bda61a692b3131174364a7b8a9ca70e5c25057669f8bbda61cd95caab9bfa04",
+    "internal/guard/podman_work_acceptance_linux_test.go": "e79d7f79797c803479917a4be6a252ef59dc91b6f5991bb81e50a4af9a708780"
+  },
+  "index_sha256": "7a8aa8bcd99c73a004bde09dfae2eb38738b43d65f3455ac19b86b2dc8da0d99",
+  "summary": "/workspace/scratch/anv-141-backend-diagnosis/bounded-artifact-summary.json",
+  "summary_sha256": "a64b5ccb97d8cde29bdc358adda032346ac9ad9c7d739a2aadf8b59d979f7020",
+  "zip_digests_verified": 6,
+  "scope": "read-only actual artifact parsing and exact failed-source inspection; no implementation/retry/test/provider actions"
+}

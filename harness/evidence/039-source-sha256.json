@@ -1,0 +1,24 @@
+{
+  "baseline": "2617de670b2156384f836a890a81dac387d0407c",
+  "files": {
+    "internal/guard/journal.go": "0bf4c1959ad1c80f1da6e059c06b641113de5ed15eb57ce224121c5ea87e8920",
+    "internal/guard/journal_lock_unix.go": "7c46ff6a4eff7bc9b7f5c3c5f15c20646b5e91ccc1bae22d37e1c9ddceec496e",
+    "internal/guard/journal_lock_windows.go": "1bf2862b962607f8f0d59eb7ed773d286ab81aab56e7a5bd96b84ca3f3cbcbb4",
+    "internal/guard/journal_test.go": "5f7cb3720611be6676e1e1fdf40ee7ec791ab698b1868743c8116e65bb96faad",
+    "internal/guard/recovery.go": "b9bea85b275661861f65928ef16af5703543cf74b41ffc8fa1652e374d10465d",
+    "internal/guard/recovery_acceptance_test.go": "c6383f3b3ff6a0235f9dd514ff8828d6d4264d2a23dd3c043d59ab9d5fd0e7bc",
+    "internal/guard/work.go": "53ab13df9afffa1065e5f3e5e9b30a3b6d01df440144809fed2649afd3a041ae",
+    "cmd/anv/main.go": "6ee002b869b2f04d6b1d8677d3b7da118eb7cc010102fd80b8917752714ba8bc",
+    "cmd/anv/runtime_state_test.go": "fbb64badf03a1511abf266fd6bcae5af127f45023bde13722142e8f613e4f51d",
+    "harness/workspace_recovery.py": "75e0c4c66ee061a426d107bdd4130cdda16da1ea0778c02789615a0b75a45707",
+    "harness/workspace.sh": "702dc46ce7cc3a9dc6ed2efc5753b08b54af259fe829acad8328e21c40fa95ce",
+    "harness/completion.py": "01ecdda7a24007c12f0a41769e32b67677bdaddc8cea3af6c1fa28f729958aa9",
+    "docs/design/RECOVERY.md": "b1f2f1acf3aa281385e8dbd2b88e397fd179dae049a7a5ad20bf3b5a0bcaf987",
+    "docs/design/BACKENDS.md": "a41553e101b175f70e71512d3e0580f1e7f0ffc91fa0abbabb3504fea9295008",
+    "docs/USER_GUIDE.md": "f17d57fdcff73e137715169cf10b71101a45715547047bc90bdb4fa4cabaa8bd",
+    "harness/test_completion.py": "bc97bc9d2d70bcd1dc35db26ff7f7094d0911d70b7a3af351b7faf587fc6df4f",
+    "harness/native_core.py": "d06117ce492cb21c3b7fde0ec563184be44b6e3547cd71b2f6526cb882052817",
+    "scripts/assemble-candidate.py": "20b65f58f224dfd479fae31f64ddaad72d7f88f68876c71f75589c4e425b9953"
+  },
+  "final_verified_source_commit": "d2938d987afbc0809c3cb7abe8b712036d7e725e"
+}

@@ -1,0 +1,32 @@
+=== RUN   TestReviewOwnerKeyFileInsideDeclaredSourceMustRefuse
+=== RUN   TestReviewOwnerKeyFileInsideDeclaredSourceMustRefuse/migrate
+=== RUN   TestReviewOwnerKeyFileInsideDeclaredSourceMustRefuse/project-stage
+--- PASS: TestReviewOwnerKeyFileInsideDeclaredSourceMustRefuse (0.02s)
+    --- PASS: TestReviewOwnerKeyFileInsideDeclaredSourceMustRefuse/migrate (0.00s)
+    --- PASS: TestReviewOwnerKeyFileInsideDeclaredSourceMustRefuse/project-stage (0.02s)
+=== RUN   TestReviewEmptyDeclaredSourceCannotSkipKeyGeometry
+--- PASS: TestReviewEmptyDeclaredSourceCannotSkipKeyGeometry (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	1.080s
+=== RUN   TestReviewKeyParentNativeGeometry
+=== RUN   TestReviewKeyParentNativeGeometry/same-root
+=== RUN   TestReviewKeyParentNativeGeometry/nested
+=== RUN   TestReviewKeyParentNativeGeometry/lexical-sibling
+=== RUN   TestReviewKeyParentNativeGeometry/source-alias
+=== RUN   TestReviewKeyParentNativeGeometry/key-parent-alias
+=== RUN   TestReviewKeyParentNativeGeometry/empty-source
+--- PASS: TestReviewKeyParentNativeGeometry (0.00s)
+    --- PASS: TestReviewKeyParentNativeGeometry/same-root (0.00s)
+    --- PASS: TestReviewKeyParentNativeGeometry/nested (0.00s)
+    --- PASS: TestReviewKeyParentNativeGeometry/lexical-sibling (0.00s)
+    --- PASS: TestReviewKeyParentNativeGeometry/source-alias (0.00s)
+    --- PASS: TestReviewKeyParentNativeGeometry/key-parent-alias (0.00s)
+    --- PASS: TestReviewKeyParentNativeGeometry/empty-source (0.00s)
+=== RUN   TestReviewExactSecretMaterialCannotBecomeProjectedText
+=== RUN   TestReviewExactSecretMaterialCannotBecomeProjectedText/unlock-key-copy
+=== RUN   TestReviewExactSecretMaterialCannotBecomeProjectedText/signing-seed-copy
+--- PASS: TestReviewExactSecretMaterialCannotBecomeProjectedText (0.03s)
+    --- PASS: TestReviewExactSecretMaterialCannotBecomeProjectedText/unlock-key-copy (0.01s)
+    --- PASS: TestReviewExactSecretMaterialCannotBecomeProjectedText/signing-seed-copy (0.01s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/vault	1.047s

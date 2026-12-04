@@ -1,0 +1,18 @@
+{
+  "reviewed_source_commit": "2d69d6dc22f9d1a424100e4a9ddd6e27afd9e10d",
+  "files": {
+    "internal/guard/kernel.go": "36665c8788719568b16d7eb05d2bdea238211c2fc81319135d1ebe30cddcb272",
+    "internal/guard/kernel_linux.go": "cc91693bcd70acf4071b72a15517ca84f25e3dc38b41b711e3fe12c305edf13a",
+    "internal/guard/kernel_other.go": "81ebe0ea2160f8b5a5d19245d84002c5979b1746680e0d2a2018e2cf8dbc3542",
+    "internal/guard/kernel_test.go": "b5355e3dba77cca581a5ae5d4a6c92eecb25f1b36b9a6ec6a24f5e30c33d94ac",
+    "internal/guard/kernel_linux_test.go": "279f6978d5e4f39f63b409c222c6ea45b311863436c380948d8e42626a5325f8",
+    "internal/guard/kernel_acceptance_test.go": "374f383a0c8f03b516940ff6217076f2cde4382a2ed4158688bf1ccf66133771",
+    "internal/guard/podman_api.go": "acf711e379f6f37fb74d381398180a524625cc8f109cebb2ed42a2581eb03e8b",
+    "internal/guard/podman_api_linux.go": "ce351581741a1d8ae434b04f6e2894308240dbb3a371bf2da0c89122d0e24f30",
+    "internal/guard/podman_profile.go": "722834aece365c7d55c1c91b58d5c0224a7ad3a94675ff24cba5983e0f46f690",
+    "harness/podman_discovery.py": "2be054a374765ced7806eebdd4c1a6de126bbeb0eb66d0fb36b5157d4c6c08c4",
+    "docs/design/PODMAN_WORKSPACE.md": "ef5e44f637812634dc11418e3440e9f862f98f062bef57b932ed17198d167248",
+    "internal/guard/kernel_status_native_test.go": "eeb7743936ed447c583d72c5f5b324d7706d8682ba9513e604bb2ebbfc8f9214"
+  },
+  "scope": "Merged successive exact reviewed snapshots with latest per-file hash; bounded component/remediation/fixture review, actual native final proof separate in055, full product review pending"
+}

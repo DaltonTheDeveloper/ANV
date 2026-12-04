@@ -1,0 +1,79 @@
+[
+  {
+    "id": 15758588346,
+    "name": "podman-finite-work-arm64-recovery",
+    "size_in_bytes": 112474,
+    "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15758588346",
+    "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15758588346/zip",
+    "expired": false,
+    "created_at": "2026-12-03T18:23:52Z",
+    "expires_at": "2027-03-03T18:20:50Z",
+    "updated_at": "2026-12-03T18:23:52Z",
+    "digest": "sha256:4a7df6d05952f4d934ff97b6ddefbb6c164f3b1815988f5c52106fde8c1beff8",
+    "workflow_run": {
+      "id": 47172742625,
+      "repository_id": 1478773009,
+      "head_repository_id": 1478773009,
+      "head_branch": "feat/anv-v0.1-verification",
+      "head_sha": "e00ef22763ea0b1e3a79cc6c3894aeaccf6df90a"
+    },
+    "archive": "harness/evidence/167-166-podman-finite-work-arm64-recovery.zip",
+    "actual_checkout": "c4345d1d3a4decef9209d5ca69402b41e5e7a09d",
+    "observed_stage": "source-free forward finite terminal publication gate",
+    "observed_lines": [
+      "    podman_provider_acceptance_test.go:384: actual journaled finite command 1 guard refused: provider finite execution: finite exec terminal publication gate",
+      "--- FAIL: TestPodmanJournaledForward (49.25s)"
+    ],
+    "cause": "unknown",
+    "qualification_pass": false,
+    "product_cleanup_or_absence_authority": false
+  },
+  {
+    "id": 15759203599,
+    "name": "podman-pty-amd64-pty-legacy-detach",
+    "size_in_bytes": 178638,
+    "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15759203599",
+    "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15759203599/zip",
+    "expired": false,
+    "created_at": "2026-12-03T18:29:34Z",
+    "expires_at": "2027-03-03T18:20:50Z",
+    "updated_at": "2026-12-03T18:29:34Z",
+    "digest": "sha256:f61a94337fe717a984f7be609fd41349b3943e543337fa94dd8c7db5ba3d6479",
+    "workflow_run": {
+      "id": 47172742664,
+      "repository_id": 1478773009,
+      "head_repository_id": 1478773009,
+      "head_branch": "feat/anv-v0.1-verification",
+      "head_sha": "e00ef22763ea0b1e3a79cc6c3894aeaccf6df90a"
+    },
+    "archive": "harness/evidence/167-166-podman-pty-amd64-pty-legacy-detach.zip",
+    "actual_checkout": "c4345d1d3a4decef9209d5ca69402b41e5e7a09d",
+    "observed_stage": "PTY false-owner-detach initial-control",
+    "observed_lines": [
+      "false-owner-detach initial-control AssertionError; no retained-refusal qualification"
+    ],
+    "cause": "unknown",
+    "qualification_pass": false,
+    "product_cleanup_or_absence_authority": false
+  },
+  {
+    "id": 15758588114,
+    "name": "reviewed-workspace-amd64",
+    "size_in_bytes": 6323,
+    "digest": "sha256:b2e458c24257a1853cdda792b8dda1bcb252ddb80094c88511da1250578f9a49",
+    "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15758588114",
+    "workflow_run": {
+      "id": 47172742632,
+      "head_sha": "e00ef22763ea0b1e3a79cc6c3894aeaccf6df90a"
+    },
+    "archive": "harness/evidence/167-166-reviewed-workspace-amd64.zip",
+    "actual_checkout": "c4345d1d3a4decef9209d5ca69402b41e5e7a09d",
+    "observed_stage": "signed-full initial daemon state: daemon process probe",
+    "observed_lines": [
+      "runtime transaction: 1c6a5f7f147309161212ce1fd2dd185b\nANV: guard refused: reviewed workspace daemon lifetime/mapping: daemon process probe: reviewed workspace initial daemon state"
+    ],
+    "cause": "unknown",
+    "qualification_pass": false,
+    "product_cleanup_or_absence_authority": false
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "baseline": "38edb6bd8671a94aef7e741b45bae03536268ef9",
+  "scope": "Three-file fixed container-remove header-budget change and synthetic HTTP/receipt controls",
+  "reviewed_source_sha256": {
+    "internal/guard/podman_operations.go": "de4dd7e8647a77f85a146bb33a12c21d485ef4dbc62a62aea4fdc96fa09faefe",
+    "internal/guard/podman_remove_budget_test.go": "8d2b5396326fb188bdfa37c66dd1251d23dc0a64bb7842e738b4f4d0246ae0bc",
+    "internal/guard/podman_remove_receipt_linux_test.go": "496becf082f80fb0a70d625413544440bc012d73f04dfee494ffcdbde79fea0d"
+  },
+  "snapshot": "/workspace/scratch/anv-148-backend-d9f_wrhx",
+  "evidence_sha256": {
+    "review-manifest.json": "c474ad0d24e4e4d00c218e84389ecf2cfc1b7d5454e2031c749d1253c71a0cb8",
+    "targeted-race.log": "5be6d7a9606a965ee8a7e6e851597c2c9204ed27920646ef3011116464b18024",
+    "targeted-race.json": "38f5e60b56e13ca038845d7d1fe76914035d2db5151feb8104ddd1942bc1d82c",
+    "diff-check.log": "27fee831b3f89570deb4f663d88a4816978f51707046400344ddd81771c7fa71"
+  },
+  "validation": {
+    "targeted_race_exit": 0,
+    "targeted_guard_seconds": 11.052,
+    "git_diff_check_exit": 0,
+    "provider_native_execution": false
+  },
+  "report_sha256": "d8c3d0a201303b6b7f15804496a3e46457dcfcf98efc1773f74aaeaf56812e02"
+}

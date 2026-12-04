@@ -1,0 +1,14 @@
+test_changed_cache_copy_never_accepted (test_homebrew_package.HomebrewFixtureCopyTests.test_changed_cache_copy_never_accepted) ... ok
+test_external_absolute_dangling_links_and_special_files_refused_before_copy (test_homebrew_package.HomebrewFixtureCopyTests.test_external_absolute_dangling_links_and_special_files_refused_before_copy) ... ok
+test_hardlinks_setid_budget_and_existing_destination_refused (test_homebrew_package.HomebrewFixtureCopyTests.test_hardlinks_setid_budget_and_existing_destination_refused) ... ok
+test_internal_links_copy_without_shared_original_inodes (test_homebrew_package.HomebrewFixtureCopyTests.test_internal_links_copy_without_shared_original_inodes) ... ok
+test_tracked_bundle_subset_only_accepts_matching_entries_without_overwrite (test_homebrew_package.HomebrewFixtureCopyTests.test_tracked_bundle_subset_only_accepts_matching_entries_without_overwrite) ... ok
+test_archive_rejects_extra_links_setid_duplicates_and_changed_bytes (test_homebrew_package.HomebrewPackageTests.test_archive_rejects_extra_links_setid_duplicates_and_changed_bytes) ... ok
+test_bad_input_checksum_architecture_source_and_existing_paths (test_homebrew_package.HomebrewPackageTests.test_bad_input_checksum_architecture_source_and_existing_paths) ... ok
+test_deterministic_archive_and_local_recipe (test_homebrew_package.HomebrewPackageTests.test_deterministic_archive_and_local_recipe) ... ok
+test_local_uri_cannot_inject_ruby (test_homebrew_package.HomebrewPackageTests.test_local_uri_cannot_inject_ruby) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.028s
+
+OK

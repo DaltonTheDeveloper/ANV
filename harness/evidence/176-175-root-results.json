@@ -1,0 +1,50 @@
+{
+  "source_commit": "491a7aeabd613e76ddbf0f8c2db4059c4b465ce1",
+  "run_id": 47229669825,
+  "linux_job_ids": [
+    144693114793,
+    144693115395
+  ],
+  "scope": "Actual source175 root protocol/mock-operation/state and running-image component controls on both Linux architectures, followed by supplementary packaging refusal. Not actual remote agent/backend/VM acceptance or release qualification. Original root logs require real root rather than skip.",
+  "packaging_failure": "Root log file written inside checkout makes git status dirty; existing clean-source packaging correctly refuses. Move log only to runner temp; no ignore/clean-check waiver.",
+  "artifacts": [
+    {
+      "id": 15786610348,
+      "name": "remote-root-protocol-linux-arm64",
+      "bytes": 479,
+      "sha256": "54a1c383eef1bdfb354ca5cc882c2330a6ffcb4d40c99575c3c4b77314fe6d83",
+      "archive": "harness/evidence/176-175-remote-root-protocol-linux-arm64.zip",
+      "log_bytes": 1370,
+      "log_sha256": "7ac5a5fda0280919ea4ab543def3dce4eaa644638269fb2fc9bbbb254ab01970",
+      "required_root_protocol_cases": [
+        "positive",
+        "capability-refusal",
+        "changed-identity",
+        "changed-request",
+        "trailing-request",
+        "cancel-result"
+      ],
+      "actual_running_image_control_passed": true
+    },
+    {
+      "id": 15785754296,
+      "name": "remote-root-protocol-linux-amd64",
+      "bytes": 479,
+      "sha256": "665de599799f1c85ce6d48193b8e5293e6257ab0f2205ecc0264a5ec7dfddbc6",
+      "archive": "harness/evidence/176-175-remote-root-protocol-linux-amd64.zip",
+      "log_bytes": 1370,
+      "log_sha256": "6865ad4757061adc31576b6e80d3015026b0e86f38f6de44ff9cb4a7f92f0bb6",
+      "required_root_protocol_cases": [
+        "positive",
+        "capability-refusal",
+        "changed-identity",
+        "changed-request",
+        "trailing-request",
+        "cancel-result"
+      ],
+      "actual_running_image_control_passed": true
+    }
+  ],
+  "actual_checkout": "5488f037083de2ea8c820ead5cfdc501201a3e71",
+  "full_git_tree": "21261e30b9b3f4f08efc8436497590060ed3cfa2"
+}

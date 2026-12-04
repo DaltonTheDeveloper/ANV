@@ -1,0 +1,37 @@
+{
+  "base_commit": "52848bc60d9970a1ada3f6286710c9822b73c557",
+  "classification": "INTERNAL_FORWARD_PROTOTYPE_UNDER_QUALIFICATION",
+  "local_make_verify_exit_code": 0,
+  "local_guard_race_seconds": 29.433,
+  "six_native_execution_current_increment": false,
+  "actual_new_forward_producer_executed": false,
+  "provider_order_qualified": false,
+  "action_barrier": false,
+  "provider_recovery": false,
+  "public_work_admission": false,
+  "goal_status": "active",
+  "mandatory_cells_remaining": 80,
+  "source_hashes": {
+    "internal/guard/podman_provider.go": "c2e99a88a44beb27c28e98097f238f664ffc5d5f29440811f99f2a2d2443247c",
+    "internal/guard/podman_provider_test.go": "1f57fa497e24325b02e332cf356dd594d1889a360f23a353c0ac91cb0ad4b5e8",
+    "internal/guard/podman_provider_model_test.go": "06bcce7ae829064f89ab5d07cd574b072b50ae295c75ed2041d46638461e81f7",
+    "internal/guard/podman_journal_model.go": "bd139f6ba2eb41811df370e340381f6885f4c4dda375b3dc2b48fedc484f96c4",
+    "internal/guard/podman_journal_store.go": "7283643565d2df99946708b32f9c681bacedb5a611355ce60ff002676d661d64",
+    "internal/guard/podman_operations.go": "23d201043064a2389cf4012204196c666f3c476f3cf81f5c8cd98156a19465cd",
+    "internal/guard/podman_exec.go": "3d26111edb8a32135b52cf950236fb306f72c298be07db462ff88d3ec4146dd4",
+    "internal/guard/podman_archive.go": "a649cb165d4f95f3423d6013198d0cc8483f8b4075a685de30aa57326fb4ad71",
+    "harness/native_core.py": "d3fbdd6cc1b55352afe6f2147d9db97e526ec851393537b4a7de7322c334cab7",
+    "internal/guard/podman_provider_acceptance_test.go": "9e328690645dd5dc3ec99c5ae0bdf1a83b6ac7d35f02a1b6ce5bdef14772f166",
+    "internal/guard/podman_operations_acceptance_test.go": "140aa68e782f8e81f1e39632d65738671bf4f02a0205f73da276773773d24148",
+    "internal/guard/podman_observation.go": "e5f1c47ccc9346d0996fc00dd1b5d3582bdd88e8c3d88c2c4cbfc012393b34ac",
+    "harness/podman_discovery.py": "5d30c39dd38c296d837404e6d7f9437deda8a9522ef9ad20f7ee11c4342cb993"
+  },
+  "logs": {
+    "095-local-controller-tests.log": "7ed64bfc6de44f329baa4ed55abc74e8ff1f75768e3230141eb9ebb960de67e7",
+    "095-local-verify.log": "16158336f38cb533ace8c8558985dc5d28f56ac6ae0bb501a268b9b99f87d7b3",
+    "095-local-strict-preflight-tests.log": "c32ff9fb152d46ca489a94594cb05428873c3a0f2d18395beacc873cc571b7b6",
+    "095-local-fixture-unit-tests.log": "34e3dc5bba3fd46367c8cb72475d940dac019790976bb9f4539ca89f06f67ff4"
+  },
+  "basic_native_fixture_implemented_not_executed": true,
+  "complete_crash_lost_reply_fault_matrix_implemented": false
+}

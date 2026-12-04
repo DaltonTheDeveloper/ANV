@@ -1,0 +1,22 @@
+{
+  "commands_sha256": "1542a1a65484d0c4a004b7079f00e9b55fc607b5f02697e4555513f54fa5b8c4",
+  "compatibility_sha256": "8c9bfd262ab95778d8e1af25b24c259a0199829b3cd28b6b9bcf94485f94bf7d",
+  "control_sha256": "b08fa8e4d4c34328846e0814130b62a720a3d79d5507fed73dc3eb03ff5888f2",
+  "kind": "anv194-online-pty-core-security-review-1",
+  "review_sha256": "8da690e886b97f6e23f921911f70962721fb775ebefef5331198705b277e9405",
+  "source_sha256": {
+    "cmd/anv/agent_pty_worker.go": "94ee036bafbe2abea853798b21af832f5eb6e99eeaacb1fc9dabe150f8da66b9",
+    "internal/guard/online_pty.go": "fa3aaa43eb134f0833552de527d5d40e40638a2f43e6e3bd7efe4fb60fa99b15",
+    "internal/guard/online_pty_test.go": "cdd954c58028ec53261db93e4ea9be1c7862dc8cf44edb61496cc2d99ab4c57f",
+    "internal/guard/online_session.go": "87d01c5403ef98435f63b306fee8b035d46491c89c59489a56eac7acba415daa",
+    "internal/guard/work.go": "7d10f7ccbe69395770b0f149f71e7df06dca49c718231c8574209f3d841e9b1c",
+    "internal/remotework/agent_pty_child_linux.go": "f6de1cc509646ad6e009ab16bccd7751f5e3e32180cecb01159b1a637bf87a51",
+    "internal/remotework/agent_pty_client.go": "22aca0136d536a64536ac0a61355075a66e3772aad35bfe970f0ef4ed74c67b1",
+    "internal/remotework/agent_pty_linux_test.go": "a98577b2b9b5a836996754a23499a448c1d1bce9d6931b1311df7d33d3c254ce",
+    "internal/remotework/agent_pty_protocol.go": "4af11a71225cd2079cf56f56a4ef871f7f66c684b0b953da94a959a0c993673a",
+    "internal/remotework/agent_pty_test.go": "cae8fa0d093ea4587e46785713517a9d4d2187ecbd838fad42942bf536dd08ad",
+    "internal/remotework/agent_pty_worker_linux.go": "e6b3fad586e6aa427272832b133c8a7888e261cc16331f6dc1e89c8fe7aa6954",
+    "internal/remotework/agent_pty_worker_other.go": "89c142a9fa0028574c6cf6f036afb72d3151b63d4180531f6ba429013079dd63",
+    "internal/remotework/agent_worker.go": "8f2b4181a7399ebf946c9205f73e9be17eb1b71654c978c328184aa1a9e7b3d2"
+  }
+}

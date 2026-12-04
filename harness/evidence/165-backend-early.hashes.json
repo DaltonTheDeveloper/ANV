@@ -1,0 +1,21 @@
+{
+  "baseline_commit": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8",
+  "scope": "Read-only bounded early design; no implementation/tests/provider/network/CI execution",
+  "reference_sources": {
+    "internal/guard/work_changes_native_linux.go": "c52b19880696e672abc027375b4a8860754b23c61fdb6064899ba7666b2dd380",
+    "internal/guard/kernel_session.go": "72f20efc3620cce80530d7f8ce4304c2e747c90489e580dfaa0f7018a40cf0a5",
+    "internal/guard/kernel_linux.go": "9ca9db023568605c361191c6db27570922e43a9989a18f6bb410d525c5351999",
+    "internal/guard/podman_provider.go": "53b326148528a5c568f27b0bf0a8d6874ffbec6ec8958681f0c056fa8b14b51f",
+    "internal/guard/podman_operations.go": "aac1033aaf8db738ea0c9b9e6fcb674f74e90d13e467f7f85b7659edf24557de",
+    "internal/guard/podman_live_publication_test.go": "1893938398aed784db885619a29e822110c7bf4e6ef9847b2397d466d796d235",
+    "harness/reviewed_controls.py": "1f172ec68dd2a6946f12792153227d3caa741922c4fc1499412cafc25d29ba1a",
+    "harness/reviewed_workspace.sh": "1e00531ca45a103d36290abe457f8807c080d5c9c1902d0f24dde285d9d5a672",
+    "harness/dependency_workspace.sh": "17b3d5f9ae370c613a41fe93b5b6d9820fa9ce9d13abb698080b343abc8e3f0f",
+    "harness/COMPLETION_CONTRACT.json": "02fe46509274096403356b3db3610fdd53ba866cab2dc439b088ab5a3fd5bbfe"
+  },
+  "reference_note": "Baseline Git blobs except current phase-updated COMPLETION_CONTRACT.json",
+  "report": {
+    "path": "/workspace/scratch/anv-165-backend-early.md",
+    "sha256": "4be0986e428f986e4ac332ca3d570e39606aba176bb1ea7f2b5ec701d3e2f526"
+  }
+}

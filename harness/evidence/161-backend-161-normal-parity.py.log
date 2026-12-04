@@ -1,0 +1,11 @@
+{
+  "projection_exact": true,
+  "baseline_function_sha256": "6705533d128e9f4565dfb51fd89ece74e962a232171fe0b93b1949aade1f43a7",
+  "return_tuple_normalizations": 19,
+  "mutations_refused": [
+    "native_gate_removed",
+    "terminal_finish_removed",
+    "ack_changed",
+    "accepted_flag_not_reset"
+  ]
+}

@@ -1,0 +1,30 @@
+package guard
+
+import (
+    "context"
+    "errors"
+    "os"
+    "testing"
+)
+
+// Bounded ownership regression only: no native/provider operation can run.
+// The intentionally foreign handle is another reviewer-owned temporary file.
+func TestReviewerLivePublicationSubstitutedDataCleanup(t *testing.T) {
+    g := livePublicationMetadata(t)
+    original := g.session.data
+    foreign, err := os.CreateTemp(t.TempDir(), "foreign-owned-control-")
+    if err != nil { t.Fatal(err) }
+    defer original.Close()
+    defer foreign.Close()
+    g.session.data = foreign
+    if g.liveMatches() { t.Fatal("substitution accepted") }
+    if g.publishLive(context.Background(), "exec-create-begin", "") == nil || !g.failed || g.live != nil || len(g.j.records) != 8 {
+        t.Fatal("substitution did not fail before publication")
+    }
+    _, originalErr := original.Stat()
+    _, foreignErr := foreign.Stat()
+    if originalErr != nil || !errors.Is(foreignErr, os.ErrClosed) {
+        t.Fatalf("ownership outcome changed: originalOpen=%t foreignClosed=%t", originalErr == nil, errors.Is(foreignErr, os.ErrClosed))
+    }
+    t.Log("confirmed: seal rejects replacement and publishes nothing, but fail leaves original file open and closes substituted file")
+}

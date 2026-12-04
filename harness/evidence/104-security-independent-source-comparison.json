@@ -1,0 +1,10 @@
+{
+  "InitPodmanService": true,
+  "createPodmanProvision": true,
+  "serviceConfig": true,
+  "serviceDigest": true,
+  "loadPodmanProvision": true,
+  "serviceReadiness": true,
+  "ServePodman": true,
+  "validate_only_discarded_bytes_call_changed": true
+}

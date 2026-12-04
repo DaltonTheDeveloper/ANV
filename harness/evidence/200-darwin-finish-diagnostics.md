@@ -1,0 +1,11 @@
+# Phase200 Darwin finish/read-join closed observations
+
+Actual source8cb run47326558252 on Darwin ARM145019087566 and AMD145019087593 passed the earlier initial output block and reached before-finish after input/resize/read-cancel/write-cancel. Both then lost the required finished stage with last_closed_stage=before-finish and retained unknown exact child/cohort joins. The existing protected evidence does not distinguish the first native.finish error, read-join error, second finish error or ending channel loss. No restoration or cleanup qualification is inferred, and no further production change is justified yet.
+
+The single fixture file now records fixed before/after markers around first finish, read join and second finish. Existing finish errors are classified only through the closed IO/errno/literal taxonomy; the exact production literal `owner terminal mode restoration did not match` gets restoration-mismatch. Existing unexpected nil read outcome and existing2s join deadline get fixed missing-error/join-deadline labels. The stage protocol admits only these finite names, and all refused-* stages continue to fail the parent immediately. No raw terminal stream, exception string, descriptor, path or dynamic process data is published.
+
+All original native reads/finishes, errors.Is assertions, restoration/descriptor assertions, 2s read join and15s aggregate limits, cancellation, exact cohort retention and parent join predicates remain unchanged. Production Select/native adapter bytes are untouched. Fixed protected diagnostic writes are the only additional fixture I/O; no extra native/resource observation or cleanup authority was introduced.
+
+Exact copied pure protocol/error-chain test passed Linux race1.075s, including a finish restoration refusal through the real owned pipe parser. Both Darwin ownerterminal test binaries cross-compiled and vetted successfully, without execution. Actual Darwin ending compatibility and root/backend/provider/model calls were not executed locally. Fresh actual native results must supply the first closed ending error before a production repair. Independent review was requested against the frozen source.
+
+Source SHA256 c7d9bb8f70fa194e7b1dceaa32b84c319a023b0cb0b186624ff912f4ef6fa398; manifest/before/final/pure-control copies are adjacent. No commits/pushes or other owners' files were edited.

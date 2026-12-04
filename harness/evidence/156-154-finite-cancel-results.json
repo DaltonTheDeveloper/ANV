@@ -1,0 +1,85 @@
+{
+  "pr_head_commit": "0ee7357b087b78bb16ab18887b2b929f634368c0",
+  "actual_checkout_commit": "5865fb247697e8c3224939279bca9992c0388799",
+  "identical_full_git_tree": "a3038b66862ea6579e90bc38348810c371daa4bd",
+  "scope": "Author bounded original ZIP API size/SHA/source/tree verification and unchanged strict report validation. Four actual finite SIGTERM retained-refusal cases; not independent native replay, packaged-byte proof, normal qualification, active cleanup or full product. No downloaded executable run.",
+  "full_product_completion": false,
+  "artifacts": [
+    {
+      "id": 15707921442,
+      "name": "podman-finite-work-arm64-finite-legacy-cancel",
+      "size_in_bytes": 241036,
+      "digest": "sha256:9d4780dfb6f02df150e0da053100a1a68a35bc139582c042543f71d4bc113894",
+      "archive": "harness/evidence/156-154-podman-finite-work-arm64-finite-legacy-cancel.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "transaction": "34102248eab7c0fd73f462b23fdfcf37",
+      "case": "false-owner-sigterm",
+      "owner_cli_exit_code": 1,
+      "retained_refusal_pass": true,
+      "qualification_pass": false,
+      "active_cancellation_cleanup_qualified": false,
+      "public_work_admitted": false
+    },
+    {
+      "id": 15707167685,
+      "name": "podman-finite-work-arm64-finite-signed-cancel",
+      "size_in_bytes": 240458,
+      "digest": "sha256:a90181ec2cd453cc078d3069c79b7fc70c9c4271890f1220ab10fba4ef740c84",
+      "archive": "harness/evidence/156-154-podman-finite-work-arm64-finite-signed-cancel.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "transaction": "9d0d7d8a036cabec5730719fcb81b1c4",
+      "case": "true-owner-sigterm",
+      "owner_cli_exit_code": 1,
+      "retained_refusal_pass": true,
+      "qualification_pass": false,
+      "active_cancellation_cleanup_qualified": false,
+      "public_work_admitted": false
+    },
+    {
+      "id": 15706963215,
+      "name": "podman-finite-work-amd64-finite-legacy-cancel",
+      "size_in_bytes": 251331,
+      "digest": "sha256:61368aba88b9c22bc23400041d34f74984ef5f2d132880cd792381f6f5327b95",
+      "archive": "harness/evidence/156-154-podman-finite-work-amd64-finite-legacy-cancel.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "transaction": "a2139b4a6bc3ac1a3dcdb7297634bd40",
+      "case": "false-owner-sigterm",
+      "owner_cli_exit_code": 1,
+      "retained_refusal_pass": true,
+      "qualification_pass": false,
+      "active_cancellation_cleanup_qualified": false,
+      "public_work_admitted": false
+    },
+    {
+      "id": 15708160393,
+      "name": "podman-finite-work-amd64-finite-signed-cancel",
+      "size_in_bytes": 258102,
+      "digest": "sha256:058e36ae6d6b6af23b158ccad6b0be2ac9dfc392176baf23a64cd9597cda6940",
+      "archive": "harness/evidence/156-154-podman-finite-work-amd64-finite-signed-cancel.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "transaction": "8f31c2daa40df0d9abb4bdb905566006",
+      "case": "true-owner-sigterm",
+      "owner_cli_exit_code": 1,
+      "retained_refusal_pass": true,
+      "qualification_pass": false,
+      "active_cancellation_cleanup_qualified": false,
+      "public_work_admitted": false
+    }
+  ]
+}

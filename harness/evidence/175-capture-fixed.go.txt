@@ -1,0 +1,20 @@
+package main
+import("bytes";"errors";"fmt";"io")
+const outputLimit=16<<20
+var Err=errors.New("refused")
+type cappedOutput struct{ buffer bytes.Buffer }
+
+func (b *cappedOutput) Len() int      { return b.buffer.Len() }
+func (b *cappedOutput) Bytes() []byte { return b.buffer.Bytes() }
+
+func (b *cappedOutput) Write(p []byte) (int, error) {
+	if len(p) > outputLimit-b.Len() {
+		return 0, Err
+	}
+	return b.buffer.Write(p)
+}
+
+
+type zeros struct{}
+func(zeros)Read(p []byte)(int,error){clear(p);return len(p),nil}
+func main(){for _,size:=range []int64{outputLimit,outputLimit+1}{var b cappedOutput;_,promoted:=any(&b).(io.ReaderFrom);n,e:=io.Copy(&b,io.LimitReader(zeros{},size));fmt.Printf("requested=%d promoted_ReaderFrom=%t copied=%d captured=%d limit=%d err=%v\n",size,promoted,n,b.Len(),outputLimit,e);if promoted || b.Len()>outputLimit || (size==outputLimit && (n!=size||e!=nil)) || (size>outputLimit && !errors.Is(e,Err)){panic("bounded capture regression")}}}

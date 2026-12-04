@@ -1,0 +1,27 @@
+{
+  "source_head": "17cf848097e90b88a7369c19ea1bca7a86a5f308",
+  "credential_free_run_id": 47284293249,
+  "native_online_policy": "PASS",
+  "actual_codex_image_capability": "PASS 2.87s",
+  "image_capability_job_id": 144879635915,
+  "image_capability_artifact_id": 15817866016,
+  "image_capability_zip_bytes": 385,
+  "image_capability_zip_sha256": "a2d2f63295adf0178748b7dc3bf16defc66251f9c8004e3ef9dbeef73822a11a",
+  "mode": "credential-free image preflight, not real agent work",
+  "provider_auth_read_or_sent": false,
+  "actual_model_executed": false,
+  "native_run_id": 47284289764,
+  "native_core_all_six_including_native_agent_auth_import_tests": "PASS",
+  "native_owner_preparation": {
+    "linux/amd64": "PASS",
+    "linux/arm64": "PASS",
+    "darwin/amd64": "PASS",
+    "darwin/arm64": "PASS",
+    "windows/amd64": "FAIL private-directory PowerShell child complete-EOF timeout before checkpoint",
+    "windows/arm64": "FAIL installer phase; public receipt has no raw stderr"
+  },
+  "macos_package_both": "Root-list denial, actual dropped UID/GID/kernel[20] and24controlsPASS; Homebrew refuses privileged staff group; Ruby probe incomplete",
+  "real_agent_workflow": "UNPASSED; designated limited account secret still unavailable",
+  "new_openssh_deployment": "implemented; native root execution pending next source",
+  "full_product_completion": false
+}

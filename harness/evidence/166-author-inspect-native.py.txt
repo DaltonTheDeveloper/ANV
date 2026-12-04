@@ -1,0 +1,23 @@
+import hashlib,importlib.util,json,subprocess,sys,tempfile
+from pathlib import Path
+root=Path('/workspace/ANV');out=root/'harness/evidence'
+head='1da1ec1d7c2290ca5080001fd4013ab17b6ea49d';commit='6c0fc0e41203d2252efcfdce0eb38aa3b0eee3dd'
+git=lambda *args:subprocess.check_output(['git',*args],cwd=root)
+assert git('rev-parse',head+'^{tree}')==git('rev-parse',commit+'^{tree}')
+# Current166 adds a required proof flag. Replay source165 with its exact original reader.
+raw=git('cat-file','blob',commit+':harness/native_inspection.py')
+assert raw==(out/'166-parent165-native-inspection.py.txt').read_bytes()
+with tempfile.TemporaryDirectory(prefix='anv166-reader-') as directory:
+ p=Path(directory)/'native_inspection.py';p.write_bytes(raw)
+ spec=importlib.util.spec_from_file_location('inspection165',p);n=importlib.util.module_from_spec(spec);spec.loader.exec_module(n)
+ indexes={};metadata=[]
+ for a in json.loads(Path('/workspace/scratch/anv-166-local-artifacts.json').read_text()):
+  if not a['name'].startswith('native-inspection-'):continue
+  b=Path(a['local_path']).read_bytes();assert len(b)==a['size_in_bytes'] and 'sha256:'+hashlib.sha256(b).hexdigest()==a['digest']
+  target=a['name'].removeprefix('native-inspection-').replace('-','/')
+  indexes[target]=n.verify_bundle(Path(a['local_path']),target,commit,a['digest'].removeprefix('sha256:'),root)
+  metadata.append({k:v for k,v in a.items() if k!='local_path'})
+ assert set(indexes)=={'linux/amd64','linux/arm64'}
+ result={'source_commit':head,'actual_checkout':commit,'same_full_git_tree':git('rev-parse',commit+'^{tree}').decode().strip(),'classification':'TWO_NATIVE_LINUX_SUPPLEMENTS_ONLY','indexes':indexes,'artifacts':metadata,'API_and_indexed_payload_checked':True,'full_canonical_source_reconstructed':False,'all_six_native_payloads_read':False,'full_assembly_archive_read':False,'candidate_binary_executed_by_author':False,'full_product_completion':False}
+ assert result==json.loads((out/'166-165-linux-native-results.json').read_text())
+ print('PASS two original API-pinned Linux supplement payloads; no all-six/source/assembly/native-execution claim')

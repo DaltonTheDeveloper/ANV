@@ -1,0 +1,208 @@
+﻿2026-12-02T13:14:11.6971126Z Current runner version: '2.338.2'
+2026-12-02T13:14:11.6989311Z ##[group]Runner Image Provisioner
+2026-12-02T13:14:11.6990049Z Hosted Compute Agent
+2026-12-02T13:14:11.6990497Z Version: 20261111.635
+2026-12-02T13:14:11.6991030Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T13:14:11.6991611Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T13:14:11.6992114Z Worker ID: {89de3e62-f181-4a3d-91a5-f2313e2c3363}
+2026-12-02T13:14:11.6992679Z Region: centralus
+2026-12-02T13:14:11.6993104Z Cloud: Azure
+2026-12-02T13:14:11.6993513Z ##[endgroup]
+2026-12-02T13:14:11.6994732Z ##[group]Operating System
+2026-12-02T13:14:11.6995211Z Ubuntu
+2026-12-02T13:14:11.6995674Z 26.04.1
+2026-12-02T13:14:11.6996064Z LTS
+2026-12-02T13:14:11.6996443Z ##[endgroup]
+2026-12-02T13:14:11.6996942Z ##[group]Runner Image
+2026-12-02T13:14:11.6997390Z Image: ubuntu-26.04
+2026-12-02T13:14:11.6997829Z Version: 20261122.9.1
+2026-12-02T13:14:11.6998778Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-02T13:14:11.6999955Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-02T13:14:11.7000685Z ##[endgroup]
+2026-12-02T13:14:11.7001517Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T13:14:11.7003064Z Contents: read
+2026-12-02T13:14:11.7003541Z Metadata: read
+2026-12-02T13:14:11.7004288Z ##[endgroup]
+2026-12-02T13:14:11.7005866Z Secret source: Actions
+2026-12-02T13:14:11.7006666Z Cache mode: write
+2026-12-02T13:14:11.7007180Z Prepare workflow directory
+2026-12-02T13:14:11.7294517Z Prepare all required actions
+2026-12-02T13:14:11.7349709Z Getting action download info
+2026-12-02T13:14:12.0609046Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-02T13:14:12.4468911Z Complete job name: full-product-completion
+2026-12-02T13:14:12.5428810Z ##[group]Run actions/checkout@v4
+2026-12-02T13:14:12.5429470Z with:
+2026-12-02T13:14:12.5429887Z   repository: DaltonTheDeveloper/ANV
+2026-12-02T13:14:12.5433051Z   token: ***
+2026-12-02T13:14:12.5433455Z   ssh-strict: true
+2026-12-02T13:14:12.5433878Z   ssh-user: git
+2026-12-02T13:14:12.5434639Z   persist-credentials: true
+2026-12-02T13:14:12.5435080Z   clean: true
+2026-12-02T13:14:12.5435551Z   sparse-checkout-cone-mode: true
+2026-12-02T13:14:12.5436022Z   fetch-depth: 1
+2026-12-02T13:14:12.5436469Z   fetch-tags: false
+2026-12-02T13:14:12.5436885Z   show-progress: true
+2026-12-02T13:14:12.5437288Z   lfs: false
+2026-12-02T13:14:12.5437719Z   submodules: false
+2026-12-02T13:14:12.5438137Z   set-safe-directory: true
+2026-12-02T13:14:12.5438595Z   allow-unsafe-pr-checkout: false
+2026-12-02T13:14:12.5439241Z ##[endgroup]
+2026-12-02T13:14:12.8400651Z Syncing repository: DaltonTheDeveloper/ANV
+2026-12-02T13:14:12.8402378Z ##[group]Getting Git version info
+2026-12-02T13:14:12.8403258Z Working directory is '/home/runner/work/ANV/ANV'
+2026-12-02T13:14:12.8404748Z [command]/usr/bin/git version
+2026-12-02T13:14:12.8405252Z git version 2.56.1
+2026-12-02T13:14:12.8410627Z ##[endgroup]
+2026-12-02T13:14:12.8420969Z Temporarily overriding HOME='/home/runner/work/_temp/370f4988-0b8a-4e31-b064-42c81bfcf238' before making global git config changes
+2026-12-02T13:14:12.8423279Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T13:14:12.8425235Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ANV/ANV
+2026-12-02T13:14:12.8496074Z Deleting the contents of '/home/runner/work/ANV/ANV'
+2026-12-02T13:14:12.8497424Z ##[group]Initializing the repository
+2026-12-02T13:14:12.8498048Z [command]/usr/bin/git init /home/runner/work/ANV/ANV
+2026-12-02T13:14:12.8756759Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T13:14:12.8757747Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T13:14:12.8758739Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T13:14:12.8759423Z hint: call:
+2026-12-02T13:14:12.8760001Z hint:
+2026-12-02T13:14:12.8760459Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T13:14:12.8761164Z hint:
+2026-12-02T13:14:12.8762238Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T13:14:12.8763631Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T13:14:12.8764759Z hint:
+2026-12-02T13:14:12.8765285Z hint: 	git branch -m <name>
+2026-12-02T13:14:12.8765883Z hint:
+2026-12-02T13:14:12.8766598Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T13:14:12.8777674Z Initialized empty Git repository in /home/runner/work/ANV/ANV/.git/
+2026-12-02T13:14:12.8784874Z [command]/usr/bin/git remote add origin https://github.com/DaltonTheDeveloper/ANV
+2026-12-02T13:14:12.8837299Z ##[endgroup]
+2026-12-02T13:14:12.8838401Z ##[group]Disabling automatic garbage collection
+2026-12-02T13:14:12.8839259Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T13:14:12.8865317Z ##[endgroup]
+2026-12-02T13:14:12.8866691Z ##[group]Setting up auth
+2026-12-02T13:14:12.8869097Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T13:14:12.8892556Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T13:14:12.9266542Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T13:14:12.9288849Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T13:14:12.9477532Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T13:14:12.9502828Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T13:14:12.9682909Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T13:14:12.9713197Z ##[endgroup]
+2026-12-02T13:14:12.9720646Z ##[group]Fetching the repository
+2026-12-02T13:14:12.9722199Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b60adf64f445e7c31ddbd585bbd05c8467049d8a:refs/remotes/origin/feat/anv-v0.1-verification
+2026-12-02T13:14:13.9619762Z From https://github.com/DaltonTheDeveloper/ANV
+2026-12-02T13:14:13.9621962Z  * [new ref]         b60adf64f445e7c31ddbd585bbd05c8467049d8a -> origin/feat/anv-v0.1-verification
+2026-12-02T13:14:13.9625635Z ##[endgroup]
+2026-12-02T13:14:13.9626942Z ##[group]Determining the checkout info
+2026-12-02T13:14:13.9628449Z ##[endgroup]
+2026-12-02T13:14:13.9629959Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T13:14:13.9679620Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T13:14:13.9704569Z ##[group]Checking out the ref
+2026-12-02T13:14:13.9707685Z [command]/usr/bin/git checkout --progress --force -B feat/anv-v0.1-verification refs/remotes/origin/feat/anv-v0.1-verification
+2026-12-02T13:14:14.0471829Z Switched to a new branch 'feat/anv-v0.1-verification'
+2026-12-02T13:14:14.0476067Z branch 'feat/anv-v0.1-verification' set up to track 'origin/feat/anv-v0.1-verification'.
+2026-12-02T13:14:14.0486376Z ##[endgroup]
+2026-12-02T13:14:14.0516722Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T13:14:14.0534781Z b60adf64f445e7c31ddbd585bbd05c8467049d8a
+2026-12-02T13:14:14.0757828Z ##[group]Run python3 harness/completion.py --require-complete
+2026-12-02T13:14:14.0759408Z [36;1mpython3 harness/completion.py --require-complete[0m
+2026-12-02T13:14:14.0782761Z shell: /usr/bin/bash -e {0}
+2026-12-02T13:14:14.0783732Z ##[endgroup]
+2026-12-02T13:14:14.1180834Z Full product incomplete: 80/80 gates remain
+2026-12-02T13:14:14.1182142Z native:linux/amd64
+2026-12-02T13:14:14.1183049Z isolation:linux/amd64:docker
+2026-12-02T13:14:14.1184380Z agent:linux/amd64:docker:codex
+2026-12-02T13:14:14.1185387Z agent:linux/amd64:docker:claude
+2026-12-02T13:14:14.1186351Z agent:linux/amd64:docker:generic
+2026-12-02T13:14:14.1187440Z isolation:linux/amd64:podman
+2026-12-02T13:14:14.1188490Z agent:linux/amd64:podman:codex
+2026-12-02T13:14:14.1189626Z agent:linux/amd64:podman:claude
+2026-12-02T13:14:14.1190739Z agent:linux/amd64:podman:generic
+2026-12-02T13:14:14.1191662Z native:linux/arm64
+2026-12-02T13:14:14.1192552Z isolation:linux/arm64:docker
+2026-12-02T13:14:14.1193743Z agent:linux/arm64:docker:codex
+2026-12-02T13:14:14.1194889Z agent:linux/arm64:docker:claude
+2026-12-02T13:14:14.1195917Z agent:linux/arm64:docker:generic
+2026-12-02T13:14:14.1196826Z isolation:linux/arm64:podman
+2026-12-02T13:14:14.1197761Z agent:linux/arm64:podman:codex
+2026-12-02T13:14:14.1198694Z agent:linux/arm64:podman:claude
+2026-12-02T13:14:14.1199599Z agent:linux/arm64:podman:generic
+2026-12-02T13:14:14.1200521Z native:darwin/amd64
+2026-12-02T13:14:14.1201333Z isolation:darwin/amd64:docker
+2026-12-02T13:14:14.1202215Z agent:darwin/amd64:docker:codex
+2026-12-02T13:14:14.1203139Z agent:darwin/amd64:docker:claude
+2026-12-02T13:14:14.1204197Z agent:darwin/amd64:docker:generic
+2026-12-02T13:14:14.1205172Z isolation:darwin/amd64:podman
+2026-12-02T13:14:14.1206066Z agent:darwin/amd64:podman:codex
+2026-12-02T13:14:14.1206978Z agent:darwin/amd64:podman:claude
+2026-12-02T13:14:14.1207904Z agent:darwin/amd64:podman:generic
+2026-12-02T13:14:14.1208792Z native:darwin/arm64
+2026-12-02T13:14:14.1209585Z isolation:darwin/arm64:docker
+2026-12-02T13:14:14.1210457Z agent:darwin/arm64:docker:codex
+2026-12-02T13:14:14.1211340Z agent:darwin/arm64:docker:claude
+2026-12-02T13:14:14.1212284Z agent:darwin/arm64:docker:generic
+2026-12-02T13:14:14.1213215Z isolation:darwin/arm64:podman
+2026-12-02T13:14:14.1214247Z agent:darwin/arm64:podman:codex
+2026-12-02T13:14:14.1215173Z agent:darwin/arm64:podman:claude
+2026-12-02T13:14:14.1216090Z agent:darwin/arm64:podman:generic
+2026-12-02T13:14:14.1217039Z native:windows/amd64
+2026-12-02T13:14:14.1217835Z isolation:windows/amd64:docker
+2026-12-02T13:14:14.1218740Z agent:windows/amd64:docker:codex
+2026-12-02T13:14:14.1219733Z agent:windows/amd64:docker:claude
+2026-12-02T13:14:14.1220710Z agent:windows/amd64:docker:generic
+2026-12-02T13:14:14.1221658Z isolation:windows/amd64:podman
+2026-12-02T13:14:14.1222586Z agent:windows/amd64:podman:codex
+2026-12-02T13:14:14.1223510Z agent:windows/amd64:podman:claude
+2026-12-02T13:14:14.1224628Z agent:windows/amd64:podman:generic
+2026-12-02T13:14:14.1225565Z native:windows/arm64
+2026-12-02T13:14:14.1226396Z isolation:windows/arm64:docker
+2026-12-02T13:14:14.1227294Z agent:windows/arm64:docker:codex
+2026-12-02T13:14:14.1228173Z agent:windows/arm64:docker:claude
+2026-12-02T13:14:14.1229122Z agent:windows/arm64:docker:generic
+2026-12-02T13:14:14.1230043Z isolation:windows/arm64:podman
+2026-12-02T13:14:14.1230935Z agent:windows/arm64:podman:codex
+2026-12-02T13:14:14.1231894Z agent:windows/arm64:podman:claude
+2026-12-02T13:14:14.1232845Z agent:windows/arm64:podman:generic
+2026-12-02T13:14:14.1233770Z native:wsl2/amd64
+2026-12-02T13:14:14.1234719Z isolation:wsl2/amd64:docker
+2026-12-02T13:14:14.1235583Z agent:wsl2/amd64:docker:codex
+2026-12-02T13:14:14.1236472Z agent:wsl2/amd64:docker:claude
+2026-12-02T13:14:14.1237360Z agent:wsl2/amd64:docker:generic
+2026-12-02T13:14:14.1238443Z isolation:wsl2/amd64:podman
+2026-12-02T13:14:14.1239705Z agent:wsl2/amd64:podman:codex
+2026-12-02T13:14:14.1241826Z agent:wsl2/amd64:podman:claude
+2026-12-02T13:14:14.1243212Z agent:wsl2/amd64:podman:generic
+2026-12-02T13:14:14.1244945Z native:wsl2/arm64
+2026-12-02T13:14:14.1245880Z isolation:wsl2/arm64:docker
+2026-12-02T13:14:14.1247104Z agent:wsl2/arm64:docker:codex
+2026-12-02T13:14:14.1248246Z agent:wsl2/arm64:docker:claude
+2026-12-02T13:14:14.1249358Z agent:wsl2/arm64:docker:generic
+2026-12-02T13:14:14.1250665Z isolation:wsl2/arm64:podman
+2026-12-02T13:14:14.1251990Z agent:wsl2/arm64:podman:codex
+2026-12-02T13:14:14.1253412Z agent:wsl2/arm64:podman:claude
+2026-12-02T13:14:14.1255076Z agent:wsl2/arm64:podman:generic
+2026-12-02T13:14:14.1256055Z artifact:linux/amd64
+2026-12-02T13:14:14.1257001Z artifact:linux/arm64
+2026-12-02T13:14:14.1257886Z artifact:darwin/amd64
+2026-12-02T13:14:14.1258775Z artifact:darwin/arm64
+2026-12-02T13:14:14.1259645Z artifact:windows/amd64
+2026-12-02T13:14:14.1260553Z artifact:windows/arm64
+2026-12-02T13:14:14.1261506Z review:final
+2026-12-02T13:14:14.1262348Z docs:product
+2026-12-02T13:14:14.1272529Z ##[error]Process completed with exit code 1.
+2026-12-02T13:14:14.1499664Z Post job cleanup.
+2026-12-02T13:14:14.2216701Z [command]/usr/bin/git version
+2026-12-02T13:14:14.2251759Z git version 2.56.1
+2026-12-02T13:14:14.2289141Z Temporarily overriding HOME='/home/runner/work/_temp/2296b8d3-7eb4-476e-ac2b-c0e8de64871e' before making global git config changes
+2026-12-02T13:14:14.2292124Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T13:14:14.2294571Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ANV/ANV
+2026-12-02T13:14:14.2324846Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T13:14:14.2353731Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T13:14:14.2585272Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T13:14:14.2606613Z http.https://github.com/.extraheader
+2026-12-02T13:14:14.2613593Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-02T13:14:14.2644418Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T13:14:14.2876105Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T13:14:14.2903216Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T13:14:14.3240788Z Cleaning up orphan processes
+2026-12-02T13:14:14.3694527Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

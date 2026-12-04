@@ -1,0 +1,31 @@
+{
+  "kind": "anv-node-host-builder-independent-review-1",
+  "coherent_manifest_sha256": "9ac683179123c3dade0c2acc63e273cd1360455b7291731cced6514660f02bd3",
+  "files": {
+    "examples/online-agent/README.md": "01522a43b0d737549c1a45b4ad16ae0dab3356db66f3591bfbb13baab1d02804",
+    "examples/online-agent/anv-npm-ci": "840582b77525a615752e4351be7a943c353c830734bf6a7e7146c21d3b8907ed",
+    "examples/online-agent/build_context.py": "eadcb1a8be7d51fbf66a5e1d1a5ba9bde2747e6bd593b669cc5de688e9fd2ce0",
+    "examples/online-agent/build_node_cache.py": "6c8c6c6825ab955f422316ae8e71c924c127d3abb2fadc30d770ad0ffc5eb7e1",
+    "examples/online-agent/npm-cache.lock.json": "c26c6a204a8bf4392b3c41485e7450fa5fbb7ad31fdcb6c936d4e4356e3d5232",
+    "examples/online-agent/project-node/cache-miss.cjs": "a7ee462c4e2bcc01fd3f59f84b8362e360976fb430f63edcfeaa959d1bc7eec5",
+    "examples/online-agent/project-node/main.cjs": "41ebd31302ed46d394c7844d1b7397a4bda469a9be5d96ae8c327bbaba0c79d7",
+    "examples/online-agent/project-node/package-lock.json": "132d5bf147dbbce7fee19b5a417ee5d362697751467fe4b6e8d50acfd7f50032",
+    "examples/online-agent/project-node/package.json": "eb2e687ac1fd07eaceccf5e1a4c9c7ed29f95e930bceff67fe9587a5607ef7e8",
+    "examples/online-agent/project-node/test.cjs": "58c25240a46744b8a86a1605dee31019daf913f1a94894a82d33c10142330199",
+    "harness/online_dependency_acceptance.py": "7b9f055b6a543e401c0183fda1a5af053d07f6fb66e5ad5318f0c450d7409115",
+    "harness/test_online_npm_cache.py": "5693e5f9e0343920e467f37296c4136d5d27879099ffd5eb8d3ec8b829c9ba16"
+  },
+  "owns": [
+    "examples/online-agent/build_context.py",
+    "examples/online-agent/build_node_cache.py",
+    "examples/online-agent/npm-cache.lock.json",
+    "examples/online-agent/README.md",
+    "harness/test_online_npm_cache.py"
+  ],
+  "guest_harness_separate_review": true,
+  "default_parity_sha256": "13c4db8f206bb7840ee874dc2e1df50ec047c99f59dca05e251d0de4f79ad0c4",
+  "default_file_count": 14,
+  "verdict": "no-remaining-scoped-blocker",
+  "source_edits": false,
+  "network_node_package_or_native_execution": false
+}

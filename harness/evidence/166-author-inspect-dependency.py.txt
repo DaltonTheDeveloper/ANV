@@ -1,0 +1,78 @@
+import hashlib,json,os,re,shutil,stat,subprocess,sys,tempfile,zipfile
+from pathlib import Path
+root=Path('/workspace/ANV');out=root/'harness/evidence';sys.path.insert(0,'/workspace/scratch/anv-166-source165-controls')
+from reviewed_controls import verify_native_prelude,split_runtime_status
+def bounded_member(z,name):
+ info=name if isinstance(name,zipfile.ZipInfo) else z.getinfo(name)
+ assert 0<=info.file_size<=16<<20
+ with z.open(info) as stream:
+  data=stream.read(info.file_size+1);assert len(data)==info.file_size and not stream.read(1)
+ return data
+
+sha=lambda b:hashlib.sha256(b).hexdigest();commit='6c0fc0e41203d2252efcfdce0eb38aa3b0eee3dd';head='1da1ec1d7c2290ca5080001fd4013ab17b6ea49d'
+git=lambda *args:subprocess.check_output(['git',*args],cwd=root)
+assert git('rev-parse',commit+'^{tree}')==git('rev-parse',head+'^{tree}')
+assert sha(Path('/workspace/scratch/anv-166-source165-controls/reviewed_controls.py').read_bytes())==sha(git('cat-file','blob',commit+':harness/reviewed_controls.py'))
+prior=json.loads((out/'166-165-linux-native-results.json').read_text())['indexes'];rows=[]
+for item in json.loads(Path('/workspace/scratch/anv-166-dependency-local.json').read_text()):
+ raw=Path(item['local_path']).read_bytes();assert len(raw)==item['size_in_bytes'] and 'sha256:'+sha(raw)==item['digest']
+ arch='arm64' if item['name'].endswith('arm64') else 'amd64'
+ with zipfile.ZipFile(item['local_path']) as z:
+  infos=z.infolist();expected={'dependency.json','image-build.log','native-primitive.log','guest-mountinfo.raw'}|{k+'-'+m+'.'+s for k in ['signed','legacy'] for m in ['install','missing'] for s in ['patch','stdout','stderr']}
+  assert len(infos)==len(expected)==16 and {i.filename for i in infos}==expected
+  assert sum(i.file_size for i in infos)<=8<<20 and all(i.file_size<=1<<20 and not i.flag_bits&1 and stat.S_IFMT(i.external_attr>>16) in [0,stat.S_IFREG] for i in infos)
+  files={i.filename:bounded_member(z,i) for i in infos};d=json.loads(files['dependency.json'])
+  assert d['classification']=='ACTUAL_NATIVE_LINUX_DOCKER_OFFLINE_LOCAL_NPM_COMPONENT_ONLY' and d['source_commit']==commit
+  assert d['qualification_pass'] is d['evidence_publication_verified'] is d['source_checkout_clean'] is True
+  assert all(d[k] is False for k in ['full_product_completion','online_agent_qualified','podman_qualified','vm_wsl2_qualified','publication_authorized'])
+  assert d['host']['system']=='Linux' and d['host']['uid']==0 and d['host']['machine']==('aarch64' if arch=='arm64' else 'x86_64')
+  assert d['driver_sha256']==sha(git('cat-file','blob',commit+':harness/dependency_workspace.py'))
+  fixtures={name:git('cat-file','blob',commit+':examples/dependencies/project/'+name) for name in d['public_fixture_sha256']}
+  assert len(fixtures)==7 and {name:sha(b) for name,b in fixtures.items()}==d['public_fixture_sha256']
+  assert d['node_version']=='v22.23.5' and d['npm_version']=='10.9.9'
+  for side in ['Client','Server']:assert d['docker_version'][side]['Os']=='linux' and d['docker_version'][side]['Arch']==arch
+  image=d['image_inspect'];assert image['Id']==d['image_id'] and image['Os']=='linux' and image['Architecture']==arch
+  assert image['Config']['Env']==['PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'] and not image['Config'].get('Volumes') and not image['Config'].get('OnBuild')
+  native=verify_native_prelude(files['native-primitive.log'],files['guest-mountinfo.raw'])
+  assert native==d['source_free_mount_observation'] and native['native_capture_pass'] is True and native['image']==d['image_id'] and sha(files['native-primitive.log'])==d['native_primitive_sha256']
+  assert d['binary_sha256']==prior['linux/'+arch]['files']['candidate.bin']['sha256']
+  assert all(c['exit_code']==0 for c in d['commands'])
+  positive=[c for c in d['commands'] if '/dependency-network.cjs' in c['argv']]
+  assert len(positive)==5 and all('--network=bridge' in c['argv'] and d['image_id'] in c['argv'] and c['argv'][-1]=='reachable' and c['stdout_sha256']==sha(b'ANV_NETWORK_CANARY_REACHABLE\n') for c in positive)
+  assert d['network_positive']['same_image_id']==d['image_id'] and d['network_positive']['same_node_and_js_bytes'] is d['network_positive']['reachable'] is d['network_positive']['no_project_or_auth_values'] is True
+  assert d['network_positive']['js_sha256']==sha(fixtures['network.cjs'])
+  assert [(c['case'],c['signed'],c['mode']) for c in d['cases']]==[(k+'-'+m,k=='signed',m) for k in ['legacy','signed'] for m in ['install','missing']]
+  for case in d['cases']:
+   name=case['case'];assert case['exit_code']==0
+   assert case['digest_bound_work_plan_used'] is True
+   saves=[c for c in d['commands'] if len(c['argv'])>2 and c['argv'][1]=='work-plan' and c['argv'][2].endswith('/'+name+'-work.json')]
+   assert len(saves)==1
+   saved=saves[0];intent={'version':1,'kind':'anv-offline-reviewed-work-1','args':saved['argv'][3:]}
+   canonical=json.dumps(intent,separators=(',',':'),ensure_ascii=False).encode();assert sha(canonical)==case['work_plan_sha256']
+   assert saved['stdout_sha256']==sha((case['work_plan_sha256']+'\n').encode()) and saved['stdout_bytes']==65
+   loads=[c for c in d['commands'] if c['argv']==[saved['argv'][0],'work-run',saved['argv'][2],case['work_plan_sha256']]]
+   assert len(loads)==1 and loads[0]['exit_code']==0
+   assert all(case[k] is True for k in ['dual_eof_verified','network_canary_denied','original_bytes_identity_mode_mtime_retained','exact_resource_sets_restored','manual_patch_exact_tree_verified'])
+   stdout,stderr,patch=(files[name+'.'+s] for s in ['stdout','stderr','patch'])
+   assert sha(stdout)==case['stdout_sha256'] and sha(stderr)==case['stderr_sha256'] and sha(patch)==case['patch_sha256'] and len(patch)==case['patch_bytes']
+   tx,diagnostic=split_runtime_status(stderr,True);assert tx==case['transaction'] and diagnostic==b''
+   assert b'ANV_NETWORK_CANARY_BLOCKED\n' in stdout and b'agent exit status 0' in stdout
+   marker=b'ANV_OFFLINE_DEPENDENCY_INSTALL_USE_SUBPROCESS_EDIT_CREATE_DELETE_OK\n' if case['mode']=='install' else b'ANV_OFFLINE_DEPENDENCY_CACHE_MISS_REFUSED\n'
+   assert marker in stdout and all(token not in stream for stream in [stdout,stderr,patch] for token in [b'synthetic-project-value',b'synthetic-host-only'])
+   with tempfile.TemporaryDirectory(prefix='anv-164-patch-replay-') as temp:
+    base=Path(temp);applied=base/'applied';applied.mkdir();hooks=base/'hooks';hooks.mkdir()
+    original=dict(fixtures);original['.anv']=b'API_KEY=anv://API_KEY\n'
+    for n,b in original.items():p=applied/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+    expected_tree=dict(original)
+    if case['mode']=='install':
+     assert patch;expected_tree['main.cjs']=expected_tree['main.cjs'].replace(b"greeting('before')",b"greeting('after')");expected_tree['created.txt']=b'offline dependency installed and exercised\n';del expected_tree['obsolete.txt']
+    else:assert patch==b''
+    patchfile=base/'review.patch';patchfile.write_bytes(patch)
+    env={'PATH':'/usr/local/bin:/usr/bin:/bin','GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':os.devnull};cmd=['git','-c','core.hooksPath='+str(hooks),'-C',str(applied)]
+    for options in [['init','--template=','-q']]+([['apply','--check',str(patchfile)],['apply',str(patchfile)]] if patch else []):subprocess.run(cmd+options,env=env,check=True,capture_output=True,timeout=10)
+    actual={p.relative_to(applied).as_posix():p.read_bytes() for p in applied.rglob('*') if p.is_file() and '.git' not in p.relative_to(applied).parts};assert actual==expected_tree
+  save='166-165-'+item['name']+'.zip';shutil.copyfile(item['local_path'],out/save)
+  rows.append({k:v for k,v in item.items() if k!='local_path'}|{'archive':'harness/evidence/'+save,'cases':4,'node':d['node_version'],'npm':d['npm_version'],'image':d['image_id'],'candidate_sha256':d['binary_sha256'],'exact_manual_patch_replay':True,'strict_source165_six_marker_prelude_replayed':True,'saved_work_plan_native_cases_verified':True,'independent_native_execution':False})
+assert len(rows)==2
+result={'source_commit':head,'actual_checkout':commit,'same_full_git_tree':git('rev-parse',commit+'^{tree}').decode().strip(),'scope':'8 actual signed/legacy nativeLinuxAMD64ARM64 offline dependency component cases; author bounded originalZIP/API/source/immutableimage/tool/strictsourcefreeprelude/channel/patch replay','artifacts':rows,'source165_saved_work_plan_component_verified':True,'source165_source_free_diagnostic_root_controls_verified':True,'current166_preflight_native_acceptance':False,'full_product_completion':False,'no_online_or_podman_vm_wsl2_qualification':True,'native_original_resource_retention_scope':'source-bound trusted fixture observations; author did not re-execute original native checks'}
+(out/'166-165-dependency-results.json').write_text(json.dumps(result,indent=2)+'\n');print('Verified2originalnativeZIPs/8cases/API/source/image/nativeprelude/5networkpositivesperarch/channels/actualmanualpatches; source165savedplan+six-markerdiagnosticrootverified;new166preflightacceptancePENDING.')

@@ -1,0 +1,16 @@
+[
+  {
+    "fixed": false,
+    "http_body_completed": true,
+    "raw_fell_through": true,
+    "prompt_injected_failure": false,
+    "before_would_wait_for_fixture_deadline": true
+  },
+  {
+    "fixed": true,
+    "http_body_completed": true,
+    "raw_fell_through": false,
+    "prompt_injected_failure": true,
+    "before_would_wait_for_fixture_deadline": false
+  }
+]

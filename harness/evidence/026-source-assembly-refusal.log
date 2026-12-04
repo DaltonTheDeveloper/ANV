@@ -1,0 +1,12 @@
+assemble-native-candidate	Run python3 scripts/assemble-candidate.py native-input native-candidate	﻿2026-12-01T22:37:06.2786636Z ##[group]Run python3 scripts/assemble-candidate.py native-input native-candidate
+assemble-native-candidate	Run python3 scripts/assemble-candidate.py native-input native-candidate	2026-12-01T22:37:06.2787378Z [36;1mpython3 scripts/assemble-candidate.py native-input native-candidate[0m
+assemble-native-candidate	Run python3 scripts/assemble-candidate.py native-input native-candidate	2026-12-01T22:37:06.2819543Z shell: /usr/bin/bash -e {0}
+assemble-native-candidate	Run python3 scripts/assemble-candidate.py native-input native-candidate	2026-12-01T22:37:06.2819877Z ##[endgroup]
+assemble-native-candidate	Run python3 scripts/assemble-candidate.py native-input native-candidate	2026-12-01T22:37:06.5207674Z Traceback (most recent call last):
+assemble-native-candidate	Run python3 scripts/assemble-candidate.py native-input native-candidate	2026-12-01T22:37:06.5208838Z   File "/home/runner/work/ANV/ANV/scripts/assemble-candidate.py", line 100, in <module>
+assemble-native-candidate	Run python3 scripts/assemble-candidate.py native-input native-candidate	2026-12-01T22:37:06.5209620Z     main()
+assemble-native-candidate	Run python3 scripts/assemble-candidate.py native-input native-candidate	2026-12-01T22:37:06.5210072Z   File "/home/runner/work/ANV/ANV/scripts/assemble-candidate.py", line 59, in main
+assemble-native-candidate	Run python3 scripts/assemble-candidate.py native-input native-candidate	2026-12-01T22:37:06.5211404Z     assert source_tar_digest == tar_digest, 'native source archives contain different trees'
+assemble-native-candidate	Run python3 scripts/assemble-candidate.py native-input native-candidate	2026-12-01T22:37:06.5212197Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+assemble-native-candidate	Run python3 scripts/assemble-candidate.py native-input native-candidate	2026-12-01T22:37:06.5212660Z AssertionError: native source archives contain different trees
+assemble-native-candidate	Run python3 scripts/assemble-candidate.py native-input native-candidate	2026-12-01T22:37:06.5377731Z ##[error]Process completed with exit code 1.

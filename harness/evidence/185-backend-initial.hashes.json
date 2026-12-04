@@ -1,0 +1,32 @@
+{
+  "scope": "phase185 initial bounded eight-source implementation review with read-only integration references",
+  "initial_source_sha256": {
+    "internal/remotework/setup.go": "0707c4fe54c963b0bc326f201891f0ada386f8830a1ff42a5fc02363af9f5383",
+    "internal/remotework/setup_test.go": "bad3a1c1093eda9bb1b93757c06c95f61919be10d51e4edbe4785df89c59d271",
+    "cmd/anv/main.go": "7c62967e5183a91291fdb79061d26d7fe0ec719700cf110bcd031a330f958df9",
+    "cmd/anv/remote_work.go": "f54b8fb2d4c596e23f6d8b96268f5ef79884ed04c3259c4f9c4ad3a0b00a1d74",
+    "cmd/anv/remote_work_test.go": "2ce90bce6b484593846e3ee9453c205a3cd14d273718f07ec21965f662bbbf6b",
+    "internal/remotework/worker_linux_test.go": "6e801e7f1fa256e988af47b32c8ee5c24397c837bacd9ceb07e5970d4615d975",
+    "harness/native_core.py": "6c984ee96da1041b814e7841e873e4b23d34213f987a51b00226f43720918fc0",
+    ".github/workflows/native.yml": "08237895e2dd5acc8d39ea04189b07d61e9227be3ade5859cf7b8e2cf3766d44"
+  },
+  "snapshot": "/workspace/scratch/anv-185-backend-7yelzv1f",
+  "evidence_sha256": {
+    "/workspace/scratch/anv-185-backend-7yelzv1f/initial-source-hashes.json": "0b4257fb0fbc5f5570019b843cdf5a2d825029cfc3ca796f9c6c9efc36bcf245",
+    "/workspace/scratch/anv-185-backend-7yelzv1f/focused-tests.txt": "508003eb1c9a1d1ecb9790a5f120c47ea362d4ed2366315e8697b35c04a81b62",
+    "/workspace/scratch/anv-185-backend-7yelzv1f/focused-command.json": "4e99802ca598a09b79c9b02677b7766191b24d9e9029d81b15c0a22a572deb8a",
+    "/workspace/scratch/anv-185-backend-7yelzv1f/reviewer-controls.txt": "1ba6d4ae20c53b6ae6e5f7c6ad9241dc3f7c2db96f2da76222d072a9faeac021",
+    "/workspace/scratch/anv-185-backend-7yelzv1f/reviewer-command.json": "5f700114907205ee326b02a3d4684e1f6096d6ec49bbc15f13ffc1705a537b1d",
+    "/workspace/scratch/anv-185-backend-7yelzv1f/repo/internal/remotework/reviewer_setup_test.go": "bc448d09541266a1470c4f2687d52a9330929a0909ba731c8acd8bc30f6f1f73"
+  },
+  "initial_reader_reference_sha256": {
+    "harness/native_inspection.py": "8c0647c791dd43ab0e0221706f43fdaa0cb1930903e47b4e68c58dd8bf73a175",
+    "harness/test_native_inspection.py": "da7673d6f86d85728ac5e810fa4f797dc47dea3e7436b9dd2db0cb43f43865c1",
+    "scripts/assemble-candidate.py": "3776fde2c5faf45183082374d99a2c6b33c04c36111dacd005181f0b734ab634"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-185-backend-initial.md",
+    "sha256": "e4f61ffb365298c7c438a70074a341f65773922f33a213f63fec8541737c525a"
+  },
+  "limits": "Local owned synthetic file controls only; root fixture skipped; no provider/backend/native Windows/Darwin execution"
+}

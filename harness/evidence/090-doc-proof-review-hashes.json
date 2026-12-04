@@ -1,0 +1,34 @@
+{
+  "source_commit": "5a7e45e346e058dae9cb05c3a270033ffa358941",
+  "scope": "Static documentation/evidence/proof-script follow-up; no complete producer/replay, provider or native execution",
+  "repo_files": {
+    "docs/design/PODMAN_API_OBSERVATIONS.md": "18bee484b2a8d4345e35dc7b1a18e2947b6204ba959d092af29ccb15682ef5b7",
+    "HANDOFF.md": "2b330db999e27b530073e4f790eeb5ff11d6ffc8b7c9f6b3d0e6435a6cb7d38e",
+    "docs/control/FINAL_REPORT.md": "4c5c1ca4ddf29e70479b21c35c9b276619e81ad5ba06e8425c2042a93c6172ea",
+    "harness/evidence/090-verification.md": "e7a6e15c29f68daf2383e647f176cfe7c26d428679f9728e587c639d29df1bf7",
+    "harness/evidence/090-local-verification.json": "b65d56bb599eaf33df04b24f506a4a3384c70c0e36fa03d26fb1b4d05ec44357",
+    "harness/evidence/090-local-verify.log": "dad324cd47411bd91317eb36dfa1e5b2f2fd935b483c0b92874f72fcf4600370",
+    "harness/evidence/090-api-observation-core-review-manifest.json": "73f9edee396e1b0d17243288f5226305831f0309f9f60468fd9fe419fb1c69be",
+    "harness/evidence/090-api-observation-fixture-review-manifest.json": "ca46f164cb8917fa880c261434a426a70cd27b09a20a94442279c1296cce586b",
+    "harness/evidence/090-preserved-review-hashes.json": "9b352c5fbd13c2990dfc0ed741fd595e39711aef6b42491b858e9d57251e3fa5",
+    "harness/evidence/090-independent-api-observation-review.md": "20962b1c336aab43987f9b38b556c0ed260f4f612040325c736e0cef85460e64",
+    ".gitattributes": "4b79d69b92e98b5543db399ceb59b9afc626a70d8e86c17c2ea03bcd9907dcf9"
+  },
+  "prepared_scripts": {
+    "/workspace/scratch/anv-api-observation-proof.py": {
+      "sha256": "56066d2d0a189d11e3d72b6e65178e031e44631a4e6af6362dbef4779a4a553a",
+      "reviewed_copy": "/workspace/scratch/anv-api-observation-producer-reviewed.py.txt"
+    },
+    "/workspace/scratch/092-verify-artifacts.py": {
+      "sha256": "f0db6a6637f5b26a95ba0f84c042723293480fbecf92e71e1eb21218ebe8a9a7",
+      "reviewed_copy": "/workspace/scratch/anv-api-observation-replay-reviewed.py.txt"
+    }
+  },
+  "checks": {
+    "operative_reviewed_git_blobs": 11,
+    "preserved_review_digests": 12,
+    "local_source_manifest_entries": 148,
+    "raw_pr_commit_no_text_conversion_rule": true
+  },
+  "scope_note": "11 operative source blobs match committed5a7e45e. Reviewer control source archival and evidence-only attributes were added during follow-up; their working-copy hashes are recorded separately without treating them as product changes."
+}

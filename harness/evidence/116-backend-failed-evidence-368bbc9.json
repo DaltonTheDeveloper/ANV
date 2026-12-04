@@ -1,0 +1,36 @@
+[
+  {
+    "artifact_id": 15634520924,
+    "run_id": 46929966975,
+    "name": "pty-workspace-arm64",
+    "zip_digest": "sha256:2c5b0482fb534553137724e327ce6d0f92198381123294484e34b93933494cab",
+    "report_sha256": "5db95631fd80290d499432462adff78c3a0a36ba5b9270262403726cf287f9be",
+    "source_commit": "368bbc980e492435c0c37469d608316c9caacc25",
+    "qualified": false,
+    "completed_cases": [],
+    "failed_case": "legacy-edit",
+    "failure_message": "guest resize never observed",
+    "child_exit_at_observation": null,
+    "old_size_replies": 21959,
+    "new_size_replies": 0,
+    "no_installed_cause_proof": true
+  },
+  {
+    "artifact_id": 15633447342,
+    "run_id": 46929966975,
+    "name": "pty-workspace-amd64",
+    "zip_digest": "sha256:724302185a0cf0562f020e29cef65465540ad69d0659088bfb201de803a0892c",
+    "report_sha256": "7f79727314a3d82e970e878f271113580e55ecf6be65137c91c7a335c4ed33a4",
+    "source_commit": "368bbc980e492435c0c37469d608316c9caacc25",
+    "qualified": false,
+    "completed_cases": [
+      "legacy-edit"
+    ],
+    "failed_case": "signed-edit",
+    "failure_message": "guest resize never observed",
+    "child_exit_at_observation": null,
+    "old_size_replies": 29691,
+    "new_size_replies": 0,
+    "no_installed_cause_proof": true
+  }
+]

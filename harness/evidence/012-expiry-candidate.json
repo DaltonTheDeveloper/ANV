@@ -1,0 +1,32 @@
+{
+  "run_id": 46597405266,
+  "artifact_id": 15462695829,
+  "head_commit": "f523cce5654880f88b6f44b9e6ed5bd64a24803f",
+  "zip_sha256": "d51b9165dcb7a80166dae2dbca32b268ef0e14b6bbd0380e37037659031fe806",
+  "targets": {
+    "anv-linux-amd64": {
+      "sha256": "bb1a33a3927c9199163f0c9278d72ed2ce0549bbcc7e1c9a4b87d4b831ca74d8",
+      "byte_identical": true
+    },
+    "anv-linux-arm64": {
+      "sha256": "876ac936738208c6b526a563a152a1fd7b6315d08dd2ce70671e3a52085fea36",
+      "byte_identical": true
+    },
+    "anv-darwin-amd64": {
+      "sha256": "287eb42e7aad584b90da90ddba5396fd07adb2e290250dce06cc2b80183cebb3",
+      "byte_identical": true
+    },
+    "anv-darwin-arm64": {
+      "sha256": "24e7562da27bbad3bc42a5d77219a77a37404a353fc5d5f669a6212c107c02d6",
+      "byte_identical": true
+    }
+  },
+  "ci_source_commit": "113458ac49359fba1d883863dc6f95a38e147aec",
+  "toolchain": "go version go1.27.4 linux/amd64",
+  "local_source_commit": "f523cce5654880f88b6f44b9e6ed5bd64a24803f",
+  "local_repeated_builds_identical": true,
+  "local_internal_checksums_verified": true,
+  "native_linux_core_smoke": "pass with synthetic data",
+  "binary_vulnerability_checks": "all four targets passed govulncheck v1.10.0",
+  "independent_security_review_complete": false
+}

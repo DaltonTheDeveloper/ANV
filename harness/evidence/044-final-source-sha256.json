@@ -1,0 +1,21 @@
+{
+  "baseline_review_request": "8966d24678fd59077125fd6b67382ae0d04b1078",
+  "reviewed_commit": "dda060dd249df01a264331212ee47d22844e77bd",
+  "files": {
+    "internal/guard/podman_service.go": "6a87d8e684e9a1c8286cf432aa603c264030f193e30e95b1ee702270e816b3b1",
+    "internal/guard/podman_service_linux.go": "839f8edfd211f4ade0c016331fbe9253dc6db7792b34589a6ba21168e7faa023",
+    "internal/guard/podman_service_other.go": "724849b99af7754b4f2909d580e5cb22144308bd752d54960ca955fa1a9cf80b",
+    "internal/guard/podman_service_test.go": "a0d146ff788a4a9ddc2b67713509bab210c26707ad8001e20a2bb6012991f256",
+    "cmd/anv/main.go": "f84f6cc891d8c0a26f654406ba0319d364e3fe37c15e5ddc87dde26184c8378e",
+    "cmd/anv/runtime_state_test.go": "b1fcc50c898113f82c79c05807015c16592531fa3775155795387f6f94c631b6",
+    "harness/podman_discovery.py": "a937aa3c59b9158661d4f7d7832d58e60a8326c0c6976c3ec0985301767bd746",
+    "harness/podman_service_lifecycle.py": "15068c72286ba69a773ba10347351b11925c3ce8f786d81ea063d8a926449873",
+    ".github/workflows/backend-discovery.yml": "4d63c4f37b394058af0ba6d762d09de306e0695857ec1e5bcefa27f68db29237",
+    "harness/completion.py": "0445ae7547d091443f429b52a04502c5d08ca198a1954638c1ec95d607b9a2a4",
+    "harness/test_completion.py": "aed366b116e5f6bc7cf630d57cc34c320ba61b47dfe9a3cf884c065f702b0283",
+    "docs/design/PODMAN_SERVICE.md": "4a10ca3935f805add1e6b0d206f7958ea6b03b98322dcc46b9681db54dd7a1b0",
+    "docs/design/BACKENDS.md": "6d4fd652231722cf6d031b35e62585101fc450451114e17271e017d13785ecba",
+    "harness/prepare_podman_ci.py": "ad853c827414e6c9fd8293d302b95abc193c1e20062d65b920b52377bb140b59"
+  },
+  "final_verified_source_commit": "dfab64135f32254a6b5e2071b6710b45c8ac64c6"
+}

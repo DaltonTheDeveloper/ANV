@@ -1,0 +1,13 @@
+{
+  "scope": "two-file root gating delta only",
+  "prior_report_sha256": "53279690f3784044b39b64e705ce9ac224deee30560b7e992871fd426baf1d53",
+  "source_sha256": {
+    ".github/workflows/reviewed-workspace.yml": "b0258cb83c306f3a780d3217a3f29393118f0441781b24d3458aa163a532dbb4",
+    "harness/online_policy_acceptance.sh": "e5ce52f897ce2ea1f6b8311b8f5b0069fb83e54fd3c4a048020fe35c30bd40f6"
+  },
+  "snapshot": "/tmp/anv-online-root-review-sxy0io1l/gating-final",
+  "report_sha256": "6edab277083505905bc9baf63aa3c07498cea3b4ecb3e13cbc3a5b09acab084c",
+  "other_five_previous_paths_unchanged": true,
+  "native_or_provider_execution": false,
+  "remaining_concrete_scoped_blocker": false
+}

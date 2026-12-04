@@ -1,0 +1,81 @@
+from pathlib import Path
+import ast,copy,base64,hashlib,json
+source=Path('/workspace/scratch/anv-observation-fixture-review-pxgtargv/harness/podman_discovery.py')
+tree=ast.parse(source.read_text(),filename=str(source))
+def find_block(n):
+ for _,v in ast.iter_fields(n):
+  if isinstance(v,list):
+   for i,c in enumerate(v):
+    if isinstance(c,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='api' for t in c.targets):
+     end=next(j for j in range(i+1,len(v)) if isinstance(v[j],ast.Assign) and any(isinstance(t,ast.Name) and t.id=='retirement' for t in v[j].targets))
+     return v[i:end]
+    if isinstance(c,ast.AST):
+     found=find_block(c)
+     if found:return found
+  elif isinstance(v,ast.AST):
+   found=find_block(v)
+   if found:return found
+block=find_block(tree);assert block
+code=compile(ast.fix_missing_locations(ast.Module(body=block,type_ignores=[])),str(source),'exec')
+token='a'*32;cid='c'*64;image='d'*64;volume='anv-work-'+token
+ce='containers/'+cid+'/exists?external=false';ci='containers/'+cid+'/json';ve='volumes/'+volume+'/exists';vi='volumes/'+volume+'/json'
+def request(route,status,success=True):return {'method':'GET','resource':route,'authenticated_request_dials':1,'exchange_succeeded':success,'status':status,'serialized_request_verified':True,'wire_status':status,'json_content_type':status!=204,'content_type_values':int(status!=204),'content_encoding_values':0}
+def row():return {'api_snapshot_only':True,'native_custody_claim':False,'cleanup_authority':False,'presence':'unknown','state':'','requests':[]}
+api={}
+for phase in ['created','running','paused','exited']:
+ r=row();obj={'Id':cid,'Name':'anv-'+token,'Image':image,'State':{'Status':phase}};raw=json.dumps(obj).encode();r.update(presence='present',state=phase,inspect=obj,inspect_bytes=base64.b64encode(raw).decode(),inspect_sha256=hashlib.sha256(raw).hexdigest(),requests=[request(ce,204),request(ci,200),request(ce,204)]);api[phase]=r
+for phase in ['volume_created','volume_after_stop','volume_after_verified_unmount']:
+ r=row();obj={'Name':volume};raw=json.dumps(obj).encode();r.update(presence='present',inspect=obj,inspect_bytes=base64.b64encode(raw).decode(),inspect_sha256=hashlib.sha256(raw).hexdigest(),requests=[request(ve,204),request(vi,200),request(ve,204)]);api[phase]=r
+for phase in ['unallocated_reference_container','derived_volume_before_allocation','container_removed','volume_removed']:
+ r=row();container=phase in ['unallocated_reference_container','container_removed'];r.update(presence='absent',absence_schema={'cause':'no such container' if container else 'no such volume','response':404,'exact_fields':True,'nonblank_message':True,'message_bytes':3,'body_sha256':'e'*64},requests=[request(ce if container else ve,404)]);api[phase]=r
+for phase in ['wrong_label_derived_volume','wrong_image','wrong_transaction','removed_between_reads']:api[phase]=row()
+api['wrong_label_derived_volume'].update(distinct_control_transaction=True,create_only_collision_refused=True,administrator_exact_cleanup=True,observer_submitted_delete=False,requests=[request(ve,204),request(vi,200)])
+for phase in ['wrong_image','wrong_transaction']:api[phase]['requests']=[request(ce,204),request(ci,200)]
+api['removed_between_reads'].update(administrator_acknowledged_delete_between_reads=True,observer_submitted_delete=False,requests=[request(ce,204),request(ci,404,False)])
+api['changed_binding_refusals_without_resource_request']=dict.fromkeys(['service','boot','root','graph'],True)
+api['administrator_stop']={'scope':'fixture-only','method':'POST','resource':'containers/'+cid+'/stop?timeout=0','acknowledged':True,'controller_data_handles_closed':True}
+reference=hashlib.sha256(('ANV-API-UNALLOCATED-REFERENCE-1/'+token).encode()).hexdigest()
+control=hashlib.sha256(('ANV-OBSERVATION-WRONG-LABEL-1/'+token).encode()).hexdigest()[:32]
+api['unallocated_reference_container']['requests'][0]['resource']='containers/'+reference+'/exists?external=false'
+api['wrong_label_derived_volume']['requests'][0]['resource']='volumes/anv-work-'+control+'/exists'
+api['wrong_label_derived_volume']['requests'][1]['resource']='volumes/anv-work-'+control+'/json'
+api['wrong_image']['requests']=None;api['wrong_transaction']['requests']=None
+operation={'container':cid,'api_observations':api}
+def run(op):exec(code,{'operation':op,'token':token,'image':image,'lifecycle_volume':volume,'hashlib':hashlib,'json':json})
+run(operation);print('PASS positive synthetic API assertion block')
+
+cases={
+'empty_present_trace':lambda a:a['created'].__setitem__('requests',[]),
+'null_present_trace':lambda a:a['created'].__setitem__('requests',None),
+'empty_absent_trace':lambda a:a['container_removed'].__setitem__('requests',[]),
+'wrong_request_route':lambda a:a['running']['requests'][1].__setitem__('resource','containers/foreign/json'),
+'wrong_request_status':lambda a:a['running']['requests'][1].__setitem__('status',404),
+'wrong_wire_status':lambda a:a['running']['requests'][1].__setitem__('wire_status',404),
+'wrong_exchange_success':lambda a:a['running']['requests'][1].__setitem__('exchange_succeeded',False),
+'missing_final_exists':lambda a:a['paused']['requests'].pop(),
+'mutating_method':lambda a:a['paused']['requests'][1].__setitem__('method','DELETE'),
+'extra_dial':lambda a:a['exited']['requests'][1].__setitem__('authenticated_request_dials',2),
+'unverified_serialization':lambda a:a['exited']['requests'][1].__setitem__('serialized_request_verified',False),
+'encoding_present':lambda a:a['exited']['requests'][1].__setitem__('content_encoding_values',1),
+'nonjson_inspect':lambda a:a['exited']['requests'][1].__setitem__('json_content_type',False),
+'ambiguous_content_type':lambda a:a['volume_created']['requests'][1].__setitem__('content_type_values',2),
+'mixed_inspect_marked_success':lambda a:a['removed_between_reads']['requests'][1].__setitem__('exchange_succeeded',True),
+'wrong_control_volume':lambda a:a['wrong_label_derived_volume']['requests'][0].__setitem__('resource',ve),
+'wrong_reference_cid':lambda a:a['unallocated_reference_container']['requests'][0].__setitem__('resource',ce),
+'missing_exact_cleanup':lambda a:a['wrong_label_derived_volume'].__setitem__('administrator_exact_cleanup',False),
+'unknown_leaks_inspect':lambda a:a['wrong_image'].__setitem__('inspect',{}),
+'claimed_custody':lambda a:a['created'].__setitem__('native_custody_claim',True),
+'claimed_cleanup_authority':lambda a:a['created'].__setitem__('cleanup_authority',True),
+'corrupt_inspect_base64':lambda a:a['created'].__setitem__('inspect_bytes','not base64!'),
+'wrong_inspect_hash':lambda a:a['created'].__setitem__('inspect_sha256','0'*64),
+'wrong_parsed_inspect':lambda a:a['created']['inspect'].__setitem__('Name','foreign'),
+'unexpected_stop_route':lambda a:a['administrator_stop'].__setitem__('resource','containers/'+cid+'/kill'),
+'stop_before_handles_closed':lambda a:a['administrator_stop'].__setitem__('controller_data_handles_closed',False),
+'changed_binding_not_refused':lambda a:a['changed_binding_refusals_without_resource_request'].__setitem__('boot',False),
+}
+for name,mutate in cases.items():
+ op=copy.deepcopy(operation);mutate(op['api_observations'])
+ try:run(op)
+ except (AssertionError,KeyError,ValueError):print('PASS reject',name)
+ else:raise AssertionError('harness accepted '+name)
+print('PASS final API assertion controls; negatives='+str(len(cases)))

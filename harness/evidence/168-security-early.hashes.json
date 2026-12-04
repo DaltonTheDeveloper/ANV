@@ -1,0 +1,18 @@
+{
+  "baseline": "49f29530bea4a3575e7bcb5419b982975cf37839",
+  "scope": "early design/relevant baseline API portions only; no implementation certification",
+  "baseline_blob_sha256": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "cmd/anv/main.go": "bc1d0a0b7b9add76b0407c7851bc0a7dd1ea4ec376a586327deb780e4d912090",
+    "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f",
+    "internal/guard/podman_owner.go": "b82e1c82dbbde2ff64ca658466c3b3b4447035c738b1750e5277c957ff891766",
+    "internal/guard/podman_owner_linux.go": "6e747e854cad3be2266d85941810b9d1bcc2e972e1d18067bfb4c41464de8f6b",
+    "internal/guard/podman_owner_other.go": "816e764babd38c505d00df69bcbab06d798c869ba97ef55794136319f859fbb9",
+    "internal/guard/work_changes.go": "d90dc3ac796f32efc23df7d08dcaf5ff230c89e1ceb10ab7ec9bc3bcbde489ca",
+    "cmd/anv/podman_recovery.go": "d1cb90bab7c59f1470008eb8fa7ec221e382d67fe8cfe44b2e73a5d613123fa9",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e"
+  },
+  "contract_first_working_copy_sha256": "a6185f39218907c3b33b71309d9590a9e48e101fb29042919e9b96803608b342",
+  "provider_or_tests_executed": false,
+  "report_sha256": "6e872f49fa91d40be04d74127ead8411186944694d2f3b36bde6088de53c2370"
+}

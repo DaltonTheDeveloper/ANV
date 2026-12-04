@@ -1,0 +1,46 @@
+{
+  "baseline_commit": "e00ef22763ea0b1e3a79cc6c3894aeaccf6df90a",
+  "snapshot": "/workspace/scratch/anv-167-backend-final-qxyesybd",
+  "scope": "Three-source bounded read-only final; fake-poll/owned-child local tests only, no privileged/provider/network/CI or managed native acceptance",
+  "sources": {
+    "internal/guard/kernel_linux.go": "09faa35475b36d4a8c3c3b933ae835f3c0aa5c57bfe595f42958997ca7386672",
+    "internal/guard/pidfd_poll_linux_test.go": "f26a4bed3dd760f1da15927d0c2f67827f72f01ce1c993eca48c05309dd21d49",
+    "harness/native_core.py": "edef12c35f1a588df1a9ee48805aa21b1451e2f8aa4124507320806e194ca47a"
+  },
+  "unchanged_callers_and_guard": {
+    "internal/guard/work_changes_native_linux.go": "c3f84b1cc6e3f5e1884eab29698cce6aeef63bf39fcc6f204fb7587753cd50f4",
+    "internal/guard/kernel_session.go": "41429816da280c652eb32a9663517bd1df6d7880cff49fad503393da53b187c1",
+    "internal/guard/podman_provider.go": "e9718eba62496e5c9f79fa63cf69e6243ddad9030101d77ef894bca44bdcb991",
+    "internal/guard/kernel.go": "cc050bbb1eaee043b6d613c806e2c108041e0777fb693459294b42a7687691f1",
+    "internal/guard/podman_live_publication_test.go": "11a9cfede103a0313d064a7ecb94fefb5b459686ecda43616b09e6be65611432"
+  },
+  "evidence": {
+    "invalid-descriptor-dispatched.log": "428daadfd9b2cd6ca50c0bc7e8fc9de6643af5cf1668d854e7dc348a68303831",
+    "baseline-kernel_linux.go.txt": "9ca9db023568605c361191c6db27570922e43a9989a18f6bb410d525c5351999",
+    "all-errors-retried.log": "cf726b4e2dac3d39c659f2f53edf5f5d505457141ed559a7df61d522d1681040",
+    "scope.json": "73fac5c7512b3a5f3819cf7b94388ed8b2a49129e9e31616f03d76a5c9088206",
+    "eighth-attempt-removed.log": "cba064b007fe9eddf98ad644b87975c1bb574bb11eede032c01650bb85283b03",
+    "167-caller-parity.py": "d0bfae541fb0d2cc9ffa821ea4e8ff093830b49bb12798de09c80fa11e0f9bfc",
+    "nonzero-timeout.log": "3ae55cb8bafb2c88411fc100be6553570dfa896881dbe4f8a0e96d6e68a9e6a8",
+    "167-caller-parity.log": "c89f3a8feb90e5b9e9cd1a08d38e00adcb446e5f4cc15741a1a55f26ce43a4c5",
+    "167-mutation-controls.log": "cf217a83abf41350e58d4cef371c73fe3fc95d6dd14a3ff5cfac3f303127ff36",
+    "167-mutation-controls.py": "a7b0029e0ae7cd51a51183e5a62722d3df6f851d6fce5faa3dc180405117d72d",
+    "ninth-attempt-allowed.log": "1ec90aeced6cb21e572b44b125d471a0c7d2a334bbf84d5aa9a4602102548c4d",
+    "error-with-zero-count-accepted.log": "071fd04fc8d7e22c29e01f3004eae5e6f200a724a11f4231738bbd2279f4a638",
+    "reconstructed-old-coupled-oracle.log": "2aca3e3a89a70de99c26d5cef702ad1a6d6145ae6aa081b57d389ff86952d08f",
+    "events-ignored.log": "ed9f5ab3d4827136a4b57ccecf12fa11db77f37ccf4096707aad429d31a2adde",
+    "167-focused-tests.log": "8652868f23d0e41ef3db687660d03b6f4c8da65e25b3c32d21f2ec28911a63ff",
+    "internal/guard/reviewer_pidfd_poll_linux_test.go": "14f55939797e730ba2d7b44bdc2b50bc28e920ed39d0abeb7fd2d75f18a7f372"
+  },
+  "supplied_stress_not_reexecuted": {
+    "/workspace/scratch/anv-167-pidfd-repro.go": "5ba50151b4c1c5c3db5fed0633e148e03e050e8cd20df43a037b721fa7886d1c",
+    "/workspace/scratch/anv-167-pidfd-repro.txt": "b8d6e1eb97533ebf84ddc4b6c082a3a08f58e5e219ba067630546a55689d943d",
+    "/workspace/scratch/anv-167-pidfd-fixed-repro.go": "6e7b34a763e6d816ea06bb9a553fa9b285c13328c1d13be53acb05ab5151e093",
+    "/workspace/scratch/anv-167-pidfd-fixed-repro.txt": "8b6bb2b9026ebf892cb0554bd96389d52ea859ee825235922dfeffd2a63109b3"
+  },
+  "oracle_history": "Reconstructed old constant-coupled exhaustion variant accepts9; final literal8 rejects9. Not an original file capture.",
+  "report": {
+    "path": "/workspace/scratch/anv-167-backend-final.md",
+    "sha256": "ccbdc14f30eccd458afdedf3072326db8e482761d40a03caf311b993891172a6"
+  }
+}

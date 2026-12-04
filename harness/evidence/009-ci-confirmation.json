@@ -1,0 +1,13 @@
+{
+  "source_commit": "67022db66014965fbfdd59ef109baeb88911f6b3",
+  "run_id": 46595223532,
+  "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46595223532",
+  "conclusion": "success",
+  "jobs": {
+    "unit (ubuntu-latest)": "success",
+    "unit (macos-latest)": "success",
+    "isolation": "success",
+    "artifacts": "success"
+  },
+  "scope": "Includes actual kernel namespace comparison, cancellation and signed-plan negative acceptance. Later changes at time of recording are documentation only."
+}

@@ -1,0 +1,61 @@
+{
+  "reviewed_head": "8d9f6d731e4240fd1277055c197652a2fa6609b0",
+  "report": "/workspace/scratch/anv-backend-reviewed-text-design-119.md",
+  "report_sha256": "f3e9afc3d9099ab5b0e354fc80390ec82520ddf25bbd8333a6cf6fd9bcbb0e28",
+  "repo_files": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e",
+    "docs/design/REVIEWED_TEXT_CHANGES.md": "c7367078dfb254200ad889e6cdbbd34a090009cb4fb328376eec3fbb9d3984f4",
+    "internal/guard/work.go": "7c5001bd6979252d12ab00369245d2d48469fc8d3fde79fa5b4a8427ec4b363a",
+    "internal/guard/archive_framing.go": "26a8395c3e3361f805322efb3d49a9616a96681c8605fdb6b6407b7459c14269",
+    "internal/guard/backend.go": "5951733af54b260acbe187b0ddc51ae33b65d505ec97092d66ac90c4db925030",
+    "internal/stage/stage.go": "933f221fed9fc2c7560d946cb7fbdecd40d048f40cd07ec44cfac6124015dbf4",
+    "cmd/anv/main.go": "6bc8af3a9fe46e7f0f3f354eeb9d419c01b5244a62fb06d2e426a2cdb1d8da87",
+    "harness/evidence/119-security-reviewed-text-design.md": "f4c082a370bd565a627eceb4a38d3782778f521277602315cf961f5f372bc6cb"
+  },
+  "source_and_control_files": {
+    "/workspace/scratch/anv-backend-119-docker-source/cli-28.0.4-cli_command_container_cp.go": "b0052b4018a58a21d39e319875f425d4ee412d708790c74f0569ed41cdb5bd6a",
+    "/workspace/scratch/anv-backend-119-docker-source/cli-28.0.4-vendor_github.com_docker_docker_client_container_copy.go": "34f86af63662842611753ab7c5a57238aff6d91c234ee828dc783f0d13d8dedd",
+    "/workspace/scratch/anv-backend-119-docker-source/cli-actual-commit.json": "b3d1e44ffdefdfb74a116e56b96c07f955bd842627c1445aea088809c273fea7",
+    "/workspace/scratch/anv-backend-119-docker-source/cli-cli_command_container_cp.go": "b49a41d4320023089e7d2767afe155340f3603439d0721a5fd9ee7ea87317ea5",
+    "/workspace/scratch/anv-backend-119-docker-source/cli-vendor.mod": "0353aae230143ccf0a3b3f6401f02102873a51cf24372d48130262a1ef5f15a3",
+    "/workspace/scratch/anv-backend-119-docker-source/cli-vendor_github.com_moby_go-archive_archive.go": "a7212543fb6dd66ee5b2a94bbbf15e430b938a3e42bb515244288509e2b1f38a",
+    "/workspace/scratch/anv-backend-119-docker-source/cli-vendor_github.com_moby_moby_client_container_copy.go": "73fdc60a7dea6ea66d09d765651c71a61a6d2e12f5a2e3bd8d75835cb041afc4",
+    "/workspace/scratch/anv-backend-119-docker-source/docker-cli-tag.json": "419de92ce6f89541714aef185bd9ee03c47f9425245c057c5ed26fd1a5c4273d",
+    "/workspace/scratch/anv-backend-119-docker-source/docker-cli-v29.4.2-ref.json": "94cd549d04f233fb9de939e4d4958d6f759c67d762db57fe25dd1e63fb53ac0a",
+    "/workspace/scratch/anv-backend-119-docker-source/moby-28.0.4-api_server_router_container_copy.go": "f1eb22f23e472200244e268c18f1de881f09eb8d23ddc094e1ef9a5bef686348",
+    "/workspace/scratch/anv-backend-119-docker-source/moby-28.0.4-daemon_archive.go": "470a8d984feaf7077d477493fdf0b788636f925e119b79cc08f41e22839a60dc",
+    "/workspace/scratch/anv-backend-119-docker-source/moby-28.0.4-daemon_archive_unix.go": "caef77267000602d01a20ffeeb00de8efbc1a028146badbf3d313ca013d674ee",
+    "/workspace/scratch/anv-backend-119-docker-source/moby-28.0.4-daemon_containerfs_linux.go": "61d7dfe0ce0865360fac4be62039fa5f54239ee6148d6622bf761744aa6ee9ea",
+    "/workspace/scratch/anv-backend-119-docker-source/moby-28.0.4-pkg_archive_archive.go": "d2616e708db307dfef4174feb7eba63c441c21554df31af2b1075185c8ec4182",
+    "/workspace/scratch/anv-backend-119-docker-source/moby-28.0.4-pkg_archive_copy.go": "7afb5002397873cd7bc0bb6383ddf44afb095b46f2e0275b0e3eba51e8be1eed",
+    "/workspace/scratch/anv-backend-119-docker-source/moby-28.0.4-pkg_chrootarchive_archive_unix.go": "9e0cd7139fe9b1be720464abc8a5a8352488f679bf64b91bf627cbf717918110",
+    "/workspace/scratch/anv-backend-119-docker-source/moby-actual-commit.json": "1c56da8b783cd9f8832ac11c655e7e8450bc7052187d3ac52386efe11b4077dc",
+    "/workspace/scratch/anv-backend-119-docker-source/moby-tags.json": "901e07eb3f04afd9b43a3d225ffc698806ab6c18a87f4ba152de0de2419c5976",
+    "/workspace/scratch/anv-backend-119-docker-source/socket-omission-control.go": "06d41da783a77d870cbd06a3d088c7b282c310b8e197dc746c206f285e8ab992",
+    "/workspace/scratch/anv-backend-119-docker-source/socket-omission-control.log": "f8562dba97e98cd1bd33236739c6bddde02ae50e8f89f166883e9f0789217009"
+  },
+  "source_commits": {
+    "docker/cli_actual_28.0.4": "b8034c0ed70494a90c133461d145cd072d920d7c",
+    "moby/moby_actual_28.0.4": "6430e49a55babd9b8f4d08e70ecb2b68900770fe"
+  },
+  "acquisition_scope": "Public immutable upstream Go source only; preliminaryCLI29files retained but not operative for28.0.4 conclusions. APIref404 for Moby29not a reviewedsource. No daemon/nativecopy proof.",
+  "control_command": "PATH=/workspace/scratch/toolchain/go/bin:$PATH GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off /workspace/scratch/toolchain/go/bin/go run /workspace/scratch/anv-backend-119-docker-source/socket-omission-control.go",
+  "control_exit": 0,
+  "control_result": {
+    "bytes": 4608,
+    "candidate_present_in_tar": false,
+    "classification": "LOCAL_STDLIB_SOURCE_SHAPED_NOT_DAEMON",
+    "complete_512_framing": true,
+    "logical_eof": true,
+    "skipped": [
+      "selected.txt: archive/tar: sockets not supported"
+    ],
+    "socket_exists": true,
+    "tar_members": [
+      "./",
+      "./keep.txt"
+    ],
+    "two_zero_footer_blocks": true
+  }
+}

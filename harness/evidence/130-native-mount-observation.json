@@ -1,0 +1,272 @@
+{
+  "source_commit": "097d7ca5c0197c3d0d7fb52268151a10bdd9a56e",
+  "scope": "actual source-free native metadata/freeze/cleanup observations only; Work capability and21-case full workflow fail, no product qualification",
+  "rows": [
+    {
+      "arch": "amd64",
+      "artifact_id": 15661113202,
+      "run_id": 46983991380,
+      "zip": "130-native-amd64.zip",
+      "zip_sha256": "24aef8c856ac5ef31860410617bb9968bac7b673ece031959ef8bfd4fc9fb3fc",
+      "observation": {
+        "guest_mount_id": 359,
+        "guest_root_flags": [
+          "ro,relatime"
+        ],
+        "guest_table_bytes": 3069,
+        "guest_table_sha256": "27efe04c836be0816e0319975a75c67f6a219cf87dc8fb6f30961d63d0022e57",
+        "guest_work_rows": [
+          "359 351 0:52 / /work rw,nosuid,nodev,relatime master:191 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+        ],
+        "host_mount_id": 159,
+        "host_work_rows": [
+          "159 34 0:52 / /var/lib/docker/volumes/anv-work-c24cedd144da3ccb32228d4e01598a7e/_data rw,nosuid,nodev,relatime shared:191 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+        ],
+        "image": "sha256:37e1b5eefbb4e61896869f2339ff518ef0cda6c3d2257d37d34463a0c0e7db4c",
+        "native_capture_error": "guard refused: reviewed workspace guest private propagation: original guest mountinfo",
+        "native_capture_pass": false,
+        "original_cid": "daecb75c6380d430eadff0e2b7279d0fbe9d786919f564c32680bcf80dcb8e87",
+        "original_frozen_brackets_verified": true,
+        "original_handles_closed": true,
+        "original_tmpfs_device": 52,
+        "original_tmpfs_inode": 1,
+        "resources_restored": true,
+        "scope": "source-free metadata observation only",
+        "transaction": "c24cedd144da3ccb32228d4e01598a7e"
+      },
+      "producer_report": {
+        "classification": "ACTUAL_NATIVE_LINUX_DOCKER_REVIEWED_TEXT_COMPONENT_ONLY",
+        "qualification_pass": false,
+        "full_product_completion": false,
+        "online_agent_qualified": false,
+        "generic_agent_qualified": false,
+        "experimental_native_docker_commands_callable": true,
+        "release_qualified": false,
+        "podman_workflow_admitted": false,
+        "source_commit": "097d7ca5c0197c3d0d7fb52268151a10bdd9a56e",
+        "source_tree": "1cf7447e265a24c74b2c2216a2307aaeb94d8061",
+        "source_checkout_clean": true,
+        "driver_sha256": "5a7a4a52165306616d9a64e312fef2e1ff1f9837ba1e7eabe1b76aa384ce9de8",
+        "binary_sha256": "074000f42a656de802d397898719de5e0dfb41858948143af9607af6c4eec729",
+        "host": {
+          "system": "Linux",
+          "machine": "x86_64",
+          "kernel": "7.0.0-1018-aws",
+          "uid": 0
+        },
+        "image_id": "sha256:37e1b5eefbb4e61896869f2339ff518ef0cda6c3d2257d37d34463a0c0e7db4c",
+        "cases": [],
+        "source_free_mount_observation_verified": true,
+        "native_root_primitive_controls_verified": true,
+        "native_primitive_log_sha256": "a0a39115d99e3e86ed34e612080470468badbdd35eba75d98c0dffb630c56efe",
+        "docker_version": {
+          "Client": {
+            "Platform": {
+              "Name": "Docker Engine - Community"
+            },
+            "Version": "28.0.4",
+            "ApiVersion": "1.48",
+            "DefaultAPIVersion": "1.48",
+            "GitCommit": "b8034c0",
+            "GoVersion": "go1.23.7",
+            "Os": "linux",
+            "Arch": "amd64",
+            "BuildTime": "Tue Mar 25 15:07:16 2025",
+            "Context": "default"
+          },
+          "Server": {
+            "Platform": {
+              "Name": "Docker Engine - Community"
+            },
+            "Components": [
+              {
+                "Name": "Engine",
+                "Version": "28.0.4",
+                "Details": {
+                  "ApiVersion": "1.48",
+                  "Arch": "amd64",
+                  "BuildTime": "Tue Mar 25 15:07:16 2025",
+                  "Experimental": "false",
+                  "GitCommit": "6430e49",
+                  "GoVersion": "go1.23.7",
+                  "KernelVersion": "7.0.0-1018-aws",
+                  "MinAPIVersion": "1.24",
+                  "Os": "linux"
+                }
+              },
+              {
+                "Name": "containerd",
+                "Version": "v2.4.2",
+                "Details": {
+                  "GitCommit": "b7a25261e029d68978bbf290df0a62fc819b3c51"
+                }
+              },
+              {
+                "Name": "runc",
+                "Version": "1.5.3",
+                "Details": {
+                  "GitCommit": "v1.5.3-0-g46365c62"
+                }
+              },
+              {
+                "Name": "docker-init",
+                "Version": "0.19.0",
+                "Details": {
+                  "GitCommit": "de40ad0"
+                }
+              }
+            ],
+            "Version": "28.0.4",
+            "ApiVersion": "1.48",
+            "MinAPIVersion": "1.24",
+            "GitCommit": "6430e49",
+            "GoVersion": "go1.23.7",
+            "Os": "linux",
+            "Arch": "amd64",
+            "KernelVersion": "7.0.0-1018-aws",
+            "BuildTime": "2025-03-25T15:07:16.000000000+00:00"
+          }
+        },
+        "failure": {
+          "type": "AssertionError",
+          "message": "(['/tmp/tmp.P5Uq1tvFRQ/anv', 'backend-check-changes', 'sha256:37e1b5eefbb4e61896869f2339ff518ef0cda6c3d2257d37d34463a0c0e7db4c'], 1, b'', b'ANV: guard refused: reviewed workspace guest private propagation: original guest mountinfo\\n')",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/ANV/ANV/harness/reviewed_workspace.py\", line 171, in <module>\n    capability=run([a.binary,'backend-check-changes',a.image])\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/ANV/ANV/harness/reviewed_workspace.py\", line 53, in run\n    assert result.returncode==expected,(list(map(str,argv)),result.returncode,result.stdout[-1200:],result.stderr[-2400:])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (['/tmp/tmp.P5Uq1tvFRQ/anv', 'backend-check-changes', 'sha256:37e1b5eefbb4e61896869f2339ff518ef0cda6c3d2257d37d34463a0c0e7db4c'], 1, b'', b'ANV: guard refused: reviewed workspace guest private propagation: original guest mountinfo\\n')\n"
+        },
+        "finite_evidence_publication_verified": true
+      }
+    },
+    {
+      "arch": "arm64",
+      "artifact_id": 15660414432,
+      "run_id": 46983991380,
+      "zip": "130-native-arm64.zip",
+      "zip_sha256": "17d88d55d9cf40e5df95c67f809c213f9e04d4817e8d735ee6f6b31a0287c310",
+      "observation": {
+        "guest_mount_id": 431,
+        "guest_root_flags": [
+          "ro,relatime"
+        ],
+        "guest_table_bytes": 3030,
+        "guest_table_sha256": "cf5218366ca160f266349f45b421065cb3ea6369627d2f75b35b00c521085fe7",
+        "guest_work_rows": [
+          "431 415 0:54 / /work rw,nosuid,nodev,relatime master:323 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+        ],
+        "host_mount_id": 100,
+        "host_work_rows": [
+          "100 30 0:54 / /var/lib/docker/volumes/anv-work-11c153165808c375235f06dd062ded2b/_data rw,nosuid,nodev,relatime shared:323 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+        ],
+        "image": "sha256:85a03599eaf750ff288442f3784a20a2e81bf356339406db1ba3d729671da55c",
+        "native_capture_error": "guard refused: reviewed workspace guest private propagation: original guest mountinfo",
+        "native_capture_pass": false,
+        "original_cid": "ef1d4b35ad997ea4133bd19ec66095ca9eed4d12fdb42893e0132a9d789d86c0",
+        "original_frozen_brackets_verified": true,
+        "original_handles_closed": true,
+        "original_tmpfs_device": 54,
+        "original_tmpfs_inode": 1,
+        "resources_restored": true,
+        "scope": "source-free metadata observation only",
+        "transaction": "11c153165808c375235f06dd062ded2b"
+      },
+      "producer_report": {
+        "classification": "ACTUAL_NATIVE_LINUX_DOCKER_REVIEWED_TEXT_COMPONENT_ONLY",
+        "qualification_pass": false,
+        "full_product_completion": false,
+        "online_agent_qualified": false,
+        "generic_agent_qualified": false,
+        "experimental_native_docker_commands_callable": true,
+        "release_qualified": false,
+        "podman_workflow_admitted": false,
+        "source_commit": "097d7ca5c0197c3d0d7fb52268151a10bdd9a56e",
+        "source_tree": "1cf7447e265a24c74b2c2216a2307aaeb94d8061",
+        "source_checkout_clean": true,
+        "driver_sha256": "5a7a4a52165306616d9a64e312fef2e1ff1f9837ba1e7eabe1b76aa384ce9de8",
+        "binary_sha256": "aff021997a76afc5d70786efb0182be3c232004a0b1e38530848164f9e0a6d28",
+        "host": {
+          "system": "Linux",
+          "machine": "aarch64",
+          "kernel": "7.0.0-1020-azure",
+          "uid": 0
+        },
+        "image_id": "sha256:85a03599eaf750ff288442f3784a20a2e81bf356339406db1ba3d729671da55c",
+        "cases": [],
+        "source_free_mount_observation_verified": true,
+        "native_root_primitive_controls_verified": true,
+        "native_primitive_log_sha256": "e240ae203b096874a9600ce76563fdb2f3c2d93a9e3935dfb1d9100481c3877c",
+        "docker_version": {
+          "Client": {
+            "Platform": {
+              "Name": "Docker Engine - Community"
+            },
+            "Version": "28.0.4",
+            "ApiVersion": "1.48",
+            "DefaultAPIVersion": "1.48",
+            "GitCommit": "b8034c0",
+            "GoVersion": "go1.23.7",
+            "Os": "linux",
+            "Arch": "arm64",
+            "BuildTime": "Tue Mar 25 15:07:55 2025",
+            "Context": "default"
+          },
+          "Server": {
+            "Platform": {
+              "Name": "Docker Engine - Community"
+            },
+            "Components": [
+              {
+                "Name": "Engine",
+                "Version": "28.0.4",
+                "Details": {
+                  "ApiVersion": "1.48",
+                  "Arch": "arm64",
+                  "BuildTime": "Tue Mar 25 15:07:55 2025",
+                  "Experimental": "false",
+                  "GitCommit": "6430e49",
+                  "GoVersion": "go1.23.7",
+                  "KernelVersion": "7.0.0-1020-azure",
+                  "MinAPIVersion": "1.24",
+                  "Os": "linux"
+                }
+              },
+              {
+                "Name": "containerd",
+                "Version": "v2.4.2",
+                "Details": {
+                  "GitCommit": "b7a25261e029d68978bbf290df0a62fc819b3c51"
+                }
+              },
+              {
+                "Name": "runc",
+                "Version": "1.5.3",
+                "Details": {
+                  "GitCommit": "v1.5.3-0-g46365c62"
+                }
+              },
+              {
+                "Name": "docker-init",
+                "Version": "0.19.0",
+                "Details": {
+                  "GitCommit": "de40ad0"
+                }
+              }
+            ],
+            "Version": "28.0.4",
+            "ApiVersion": "1.48",
+            "MinAPIVersion": "1.24",
+            "GitCommit": "6430e49",
+            "GoVersion": "go1.23.7",
+            "Os": "linux",
+            "Arch": "arm64",
+            "KernelVersion": "7.0.0-1020-azure",
+            "BuildTime": "2025-03-25T15:07:55.000000000+00:00"
+          }
+        },
+        "failure": {
+          "type": "AssertionError",
+          "message": "(['/tmp/tmp.ksmTQyFYdm/anv', 'backend-check-changes', 'sha256:85a03599eaf750ff288442f3784a20a2e81bf356339406db1ba3d729671da55c'], 1, b'', b'ANV: guard refused: reviewed workspace guest private propagation: original guest mountinfo\\n')",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/ANV/ANV/harness/reviewed_workspace.py\", line 171, in <module>\n    capability=run([a.binary,'backend-check-changes',a.image])\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/ANV/ANV/harness/reviewed_workspace.py\", line 53, in run\n    assert result.returncode==expected,(list(map(str,argv)),result.returncode,result.stdout[-1200:],result.stderr[-2400:])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (['/tmp/tmp.ksmTQyFYdm/anv', 'backend-check-changes', 'sha256:85a03599eaf750ff288442f3784a20a2e81bf356339406db1ba3d729671da55c'], 1, b'', b'ANV: guard refused: reviewed workspace guest private propagation: original guest mountinfo\\n')\n"
+        },
+        "finite_evidence_publication_verified": true
+      }
+    }
+  ]
+}

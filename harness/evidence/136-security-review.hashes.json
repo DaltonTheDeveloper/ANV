@@ -1,0 +1,51 @@
+{
+  "baseline": "581307a9d2c5e6a96558108349e5c372db14f7ce",
+  "snapshot": "/workspace/scratch/anv-security-136-gates-_63ox90b",
+  "sha256": {
+    "internal/guard/kernel.go": "cc050bbb1eaee043b6d613c806e2c108041e0777fb693459294b42a7687691f1",
+    "harness/completion.py": "d2eca919a72bfab187d47993341270238731c41554c1291085a3b1388fe8ecbb",
+    "harness/test_completion.py": "fd929baf7040a44b63acc9b0c4356932bb7d3e9a7afb66c0608ba4bb619b1626",
+    "harness/COMPLETION_CONTRACT.json": "aae9d118d90457920cd2bd436279d4fab3e03784050f61ee028bca67e18a3f34",
+    "RELEASE_GATE.json": "f884595a534db5e37c77a8da5259207591c6b096be357bc98cdc91084c6f2e31"
+  },
+  "diagnostic_remainder_byte_identical": true,
+  "control_sha256": {
+    "harness/security_source_invalidation_control.py": "420d8015a3e8e1c426c24d253e60d74e40f18828a2974a0a6ec240253dbd2cbc",
+    "source-invalidation-controls.log": "5ad31f8327a869183eaebc964c7496262aa12bbe5f1c8a949384c4ac45f7a4ec",
+    "source-invalidation-controls.json": "cf7bfea5d0a925e60a0586c9eba397edc7e14e56692076825d2f2042343c5288",
+    "diagnostic-source-control.log": "78c304cf11f26545e4dd433b53bf66e759643cabc2d5f2242b8d174ea9b972c5",
+    "kernel.before.go": "aae3a97ae1bdfb93575c510f179dd7113dc8cdb217acc7f8a8c1d44a5a4533c1"
+  },
+  "results": [
+    {
+      "mode": "fixed",
+      "pass": true
+    },
+    {
+      "mode": "omit-one",
+      "path": "harness/verify_workspace_candidate.py",
+      "expected_failure": true,
+      "failure_at": "new regression assertNotEqual"
+    },
+    {
+      "mode": "omit-one",
+      "path": "harness/reviewed_candidate.py",
+      "expected_failure": true,
+      "failure_at": "new regression assertNotEqual"
+    },
+    {
+      "mode": "omit-one",
+      "path": "harness/test_reviewed_candidate.py",
+      "expected_failure": true,
+      "failure_at": "new regression assertNotEqual"
+    },
+    {
+      "mode": "omit-all-three",
+      "expected_failure": true,
+      "failure_at": "empty source safeguard; fixture contains only these dependencies"
+    }
+  ],
+  "pending_gates": 80,
+  "passed_gates": 0,
+  "report_sha256": "47633374b406bcf8c63a2a7e5b10ace8c066b73e6b5cdf6123818a59454b732c"
+}

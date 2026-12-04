@@ -1,0 +1,11 @@
+{
+  "name": "anv-locked-version-policy",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {"semver": "7.7.3"},
+  "scripts": {
+    "install": "node -e \"require('node:fs').writeFileSync('install-hook-ran.txt','synthetic guarded install hook ran\\n')\"",
+    "pretest": "node -e \"require('node:fs').writeFileSync('pretest-hook-ran.txt','synthetic guarded pretest hook ran\\n')\"",
+    "test": "node test.cjs"
+  }
+}

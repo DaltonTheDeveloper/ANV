@@ -1,0 +1,520 @@
+{
+  "archive": "131-controls.tar.gz",
+  "archive_sha256": "f943d4e5ed882e98c8762fa7cd5213cb1b6d36eef0dcb0bdefb3f2e9a0bca3f7",
+  "archive_bytes": 139469,
+  "index": {
+    "classification": "SCOPED_SOURCE_AND_SYNTHETIC_REVIEW_CONTROLS_ONLY_NOT_NATIVE_QUALIFICATION",
+    "blob_count": 52,
+    "records": [
+      {
+        "original_path": "/workspace/ANV/harness/evidence/131-backend-early-review.hashes.json",
+        "sha256": "af2902d79f3902919b0cab37796f48f9295ab44b3e0cdb99a5a9e8dee27a999c",
+        "blob": "sha256/af2902d79f3902919b0cab37796f48f9295ab44b3e0cdb99a5a9e8dee27a999c",
+        "bytes": 3457
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/anv-at-097d7ca/SECURITY.md",
+        "sha256": "80b5505403334215b48b88d4c8d9611524c10886bd40a3efafcaed83d78c3123",
+        "blob": "sha256/80b5505403334215b48b88d4c8d9611524c10886bd40a3efafcaed83d78c3123",
+        "bytes": 1051
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/anv-at-097d7ca/docs/design/THREAT_MODEL.md",
+        "sha256": "28d7caa2cfd84adf4372f99a65438963c16d409ef9b32afe0577620b3633082a",
+        "blob": "sha256/28d7caa2cfd84adf4372f99a65438963c16d409ef9b32afe0577620b3633082a",
+        "bytes": 964
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/anv-at-097d7ca/internal/guard/work.go",
+        "sha256": "1262200b42be6e12fb49be583cc337c0c8f978d50a7a6bc1566f4bcb024c61e1",
+        "blob": "sha256/1262200b42be6e12fb49be583cc337c0c8f978d50a7a6bc1566f4bcb024c61e1",
+        "bytes": 16560
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/anv-at-097d7ca/internal/guard/work_changes_metadata.go",
+        "sha256": "4e2d0f835953bea953fdee80a9a33d9fb521417653bf4e8822a36cd2228c2a5c",
+        "blob": "sha256/4e2d0f835953bea953fdee80a9a33d9fb521417653bf4e8822a36cd2228c2a5c",
+        "bytes": 7387
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/anv-at-097d7ca/internal/guard/work_changes_native_linux.go",
+        "sha256": "2ab30a3f58c6b6f610b01a3c3504ad8f8eb6ee4927773e46ff29f57653ee884c",
+        "blob": "sha256/2ab30a3f58c6b6f610b01a3c3504ad8f8eb6ee4927773e46ff29f57653ee884c",
+        "bytes": 26758
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/anv-at-097d7ca/internal/guard/work_changes_read_linux.go",
+        "sha256": "78d67f8780ebd2562ea325af4c857291c14e415a602e234f325236f479c04a45",
+        "blob": "sha256/78d67f8780ebd2562ea325af4c857291c14e415a602e234f325236f479c04a45",
+        "bytes": 3574
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/daemon_oci_linux.go",
+        "sha256": "816b53630dca6536a0ea97a2e9156818ec2a855761c887e3b5372c06ca198b3a",
+        "blob": "sha256/816b53630dca6536a0ea97a2e9156818ec2a855761c887e3b5372c06ca198b3a",
+        "bytes": 33896
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/linux-v6.8-proc_namespace.c",
+        "sha256": "2c763d7a7e4c5ecd6f0034f57b1bbed42c99c9989237b039325032811d0032a5",
+        "blob": "sha256/2c763d7a7e4c5ecd6f0034f57b1bbed42c99c9989237b039325032811d0032a5",
+        "bytes": 8091
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/linux-v6.8-sharedsubtree.rst",
+        "sha256": "cec6fa84db8c754ed0b447ae293bb0885ca4bf59960d293cdf96b8bc634c7c69",
+        "blob": "sha256/cec6fa84db8c754ed0b447ae293bb0885ca4bf59960d293cdf96b8bc634c7c69",
+        "bytes": 30319
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/moby28_mounter_linux.go",
+        "sha256": "1e30e28f7f549ce4350b184ce04366c729854fb66e6f11e5f775338e2485f1fe",
+        "blob": "sha256/1e30e28f7f549ce4350b184ce04366c729854fb66e6f11e5f775338e2485f1fe",
+        "bytes": 1884
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/moby28_vendor_github.com_moby_sys_mount_flags_unix.go",
+        "sha256": "64c25d24b55a632c99995385d98c1f144970130f8cf50012391319e88cee1a46",
+        "blob": "sha256/64c25d24b55a632c99995385d98c1f144970130f8cf50012391319e88cee1a46",
+        "bytes": 3690
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/moby28_vendor_github.com_moby_sys_mount_mount_unix.go",
+        "sha256": "db8f92ad287e17e7941bae6e72430957a73c2cb0c768cc866279880767a4f50e",
+        "blob": "sha256/db8f92ad287e17e7941bae6e72430957a73c2cb0c768cc866279880767a4f50e",
+        "bytes": 2682
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/replay-observations.py",
+        "sha256": "29ede97c529554b8d1398cc0b9fa55afde8e68c749733b34cefece53d9a7620e",
+        "blob": "sha256/29ede97c529554b8d1398cc0b9fa55afde8e68c749733b34cefece53d9a7620e",
+        "bytes": 1802
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/replayed-observations.json",
+        "sha256": "393cada4a84d0481b3a718e4a32332060f10e1135d7826957c771965e15c2de1",
+        "blob": "sha256/393cada4a84d0481b3a718e4a32332060f10e1135d7826957c771965e15c2de1",
+        "bytes": 4060
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/reviewed-controls-at-097d7ca.py.txt",
+        "sha256": "b6808d69942364795bee5f0e6a363ca2b730b1cb0f492bec45f50c6b06dddd2d",
+        "blob": "sha256/b6808d69942364795bee5f0e6a363ca2b730b1cb0f492bec45f50c6b06dddd2d",
+        "bytes": 9043
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/runc-v1.2.6_libcontainer_rootfs_linux.go",
+        "sha256": "29bda7def737b0ccfbcc4ffa42b0090d2aa60334fe93fde5d2e382f771a06184",
+        "blob": "sha256/29bda7def737b0ccfbcc4ffa42b0090d2aa60334fe93fde5d2e382f771a06184",
+        "bytes": 43537
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/runc-v1.2.6_libcontainer_specconv_spec_linux.go",
+        "sha256": "2a406b28501f7800b98a84126bd4d0c2eb8d3e4a55da6a1565116fc630427914",
+        "blob": "sha256/2a406b28501f7800b98a84126bd4d0c2eb8d3e4a55da6a1565116fc630427914",
+        "bytes": 38527
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-propagation-design/volume_mounts_linux_parser.go",
+        "sha256": "09359777b76633922e6329abdc2b60a7298f51c45dc26a1c14fc703ed6c02c9f",
+        "blob": "sha256/09359777b76633922e6329abdc2b60a7298f51c45dc26a1c14fc703ed6c02c9f",
+        "bytes": 12993
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/131-backend-final-review.hashes.json",
+        "sha256": "4d2f452a1d7d728b7b5dde4b5afb099ea5e8cc94366fd68ac3ff3542e920d1f4",
+        "blob": "sha256/4d2f452a1d7d728b7b5dde4b5afb099ea5e8cc94366fd68ac3ff3542e920d1f4",
+        "bytes": 5533
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/core-source-continuity.json",
+        "sha256": "b45ad4708d870b3421f705b576609a56922d97da6aee5074dcf538a6172ad725",
+        "blob": "sha256/b45ad4708d870b3421f705b576609a56922d97da6aee5074dcf538a6172ad725",
+        "bytes": 217
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-python-tests.log",
+        "sha256": "77eed4c76fb2ff2ad4d99c3c8db48813a5261e1d022873ad599b093a6cc6b515",
+        "blob": "sha256/77eed4c76fb2ff2ad4d99c3c8db48813a5261e1d022873ad599b093a6cc6b515",
+        "bytes": 964
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-reviewed-source/SECURITY.md",
+        "sha256": "5433a4633d5b208f099982c3503fd5e1ba227fa587fdfc80df1f49396faade63",
+        "blob": "sha256/5433a4633d5b208f099982c3503fd5e1ba227fa587fdfc80df1f49396faade63",
+        "bytes": 1494
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-reviewed-source/docs/USER_GUIDE.md",
+        "sha256": "b7a38d198b8c062230075d8e46b9b4b7be6782b21f1d0bf8183582e988b3a847",
+        "blob": "sha256/b7a38d198b8c062230075d8e46b9b4b7be6782b21f1d0bf8183582e988b3a847",
+        "bytes": 16437
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-reviewed-source/docs/design/NATIVE_REVIEWED_WORKSPACE.md",
+        "sha256": "4969264ac07f2ead95d6a7a8ba70164c362c390161ee09bf1b4fc942af7893e7",
+        "blob": "sha256/4969264ac07f2ead95d6a7a8ba70164c362c390161ee09bf1b4fc942af7893e7",
+        "bytes": 10972
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-reviewed-source/harness/probe/changes_linux.go",
+        "sha256": "305405cf71ecff37950e66d764b52de16249edbd75ed20ca9b0b8753e11fa4cf",
+        "blob": "sha256/305405cf71ecff37950e66d764b52de16249edbd75ed20ca9b0b8753e11fa4cf",
+        "bytes": 6000
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-reviewed-source/harness/probe/main.go",
+        "sha256": "cc714c4efa6a793c216310225c57f3627e11f9c56169e9906584eb061ff0dbd3",
+        "blob": "sha256/cc714c4efa6a793c216310225c57f3627e11f9c56169e9906584eb061ff0dbd3",
+        "bytes": 6382
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-reviewed-source/harness/reviewed_controls.py",
+        "sha256": "1f172ec68dd2a6946f12792153227d3caa741922c4fc1499412cafc25d29ba1a",
+        "blob": "sha256/1f172ec68dd2a6946f12792153227d3caa741922c4fc1499412cafc25d29ba1a",
+        "bytes": 9975
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-reviewed-source/harness/reviewed_workspace.py",
+        "sha256": "7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+        "blob": "sha256/7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+        "bytes": 20054
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-reviewed-source/harness/test_reviewed_controls.py",
+        "sha256": "9566f50779ee3d6f0aac4313537bff19956459a8161ca0eac8deeda09990f07d",
+        "blob": "sha256/9566f50779ee3d6f0aac4313537bff19956459a8161ca0eac8deeda09990f07d",
+        "bytes": 10707
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-reviewed-source/internal/guard/work_changes_metadata.go",
+        "sha256": "24baf3178d9ca7d0055cfb7f3468b0b9220d28fa0f0ed28004faedc2c01ba699",
+        "blob": "sha256/24baf3178d9ca7d0055cfb7f3468b0b9220d28fa0f0ed28004faedc2c01ba699",
+        "bytes": 8187
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-reviewed-source/internal/guard/work_changes_native_linux.go",
+        "sha256": "6f82568200ef852c17a8a545ad3da74aa9922c864ef4988a87945972f2698181",
+        "blob": "sha256/6f82568200ef852c17a8a545ad3da74aa9922c864ef4988a87945972f2698181",
+        "bytes": 27255
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-reviewed-source/internal/guard/work_changes_observer_linux_test.go",
+        "sha256": "423a6a0bee7746fe986a582304572caabe74302f636840ad6395b29864a4786d",
+        "blob": "sha256/423a6a0bee7746fe986a582304572caabe74302f636840ad6395b29864a4786d",
+        "bytes": 10290
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-reviewed-source/internal/guard/work_changes_propagation_linux_test.go",
+        "sha256": "2b5b14b720044c1f56bb3546e52f547f838f61071be8634a813ef4ee1a4e871f",
+        "blob": "sha256/2b5b14b720044c1f56bb3546e52f547f838f61071be8634a813ef4ee1a4e871f",
+        "bytes": 6050
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-reviewed-source/internal/guard/work_changes_test.go",
+        "sha256": "84814ce1613aba33dee26eb4c37c0f034d731fe0e9083c5a8c8c789150b7b243",
+        "blob": "sha256/84814ce1613aba33dee26eb4c37c0f034d731fe0e9083c5a8c8c789150b7b243",
+        "bytes": 9344
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-source-hashes.json",
+        "sha256": "ce986d2c11f9a3847c90380053e50b1fcaeef083a946eab69c2b02604ae8bab9",
+        "blob": "sha256/ce986d2c11f9a3847c90380053e50b1fcaeef083a946eab69c2b02604ae8bab9",
+        "bytes": 1395
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/final-static-checks.json",
+        "sha256": "3383489933d5caf94334c5d5db1bd4d93013b68a004e0b388922133be7a6fd3d",
+        "blob": "sha256/3383489933d5caf94334c5d5db1bd4d93013b68a004e0b388922133be7a6fd3d",
+        "bytes": 210
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/focused-go-race.log",
+        "sha256": "0eeaec557b7cb5e15be267478340be24e22f4b3bced632c68e25fcad1b14db92",
+        "blob": "sha256/0eeaec557b7cb5e15be267478340be24e22f4b3bced632c68e25fcad1b14db92",
+        "bytes": 2278
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/initial-python-tests.log",
+        "sha256": "aefae11312336b46c24e1f96f1b02ad17751e18a7d891d990f12fc9f3b11aa51",
+        "blob": "sha256/aefae11312336b46c24e1f96f1b02ad17751e18a7d891d990f12fc9f3b11aa51",
+        "bytes": 964
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/initial-source/harness/probe/changes_linux.go",
+        "sha256": "305405cf71ecff37950e66d764b52de16249edbd75ed20ca9b0b8753e11fa4cf",
+        "blob": "sha256/305405cf71ecff37950e66d764b52de16249edbd75ed20ca9b0b8753e11fa4cf",
+        "bytes": 6000
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/initial-source/harness/probe/main.go",
+        "sha256": "cc714c4efa6a793c216310225c57f3627e11f9c56169e9906584eb061ff0dbd3",
+        "blob": "sha256/cc714c4efa6a793c216310225c57f3627e11f9c56169e9906584eb061ff0dbd3",
+        "bytes": 6382
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/initial-source/harness/reviewed_controls.py",
+        "sha256": "1f172ec68dd2a6946f12792153227d3caa741922c4fc1499412cafc25d29ba1a",
+        "blob": "sha256/1f172ec68dd2a6946f12792153227d3caa741922c4fc1499412cafc25d29ba1a",
+        "bytes": 9975
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/initial-source/harness/reviewed_workspace.py",
+        "sha256": "7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+        "blob": "sha256/7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+        "bytes": 20054
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/initial-source/harness/test_reviewed_controls.py",
+        "sha256": "9566f50779ee3d6f0aac4313537bff19956459a8161ca0eac8deeda09990f07d",
+        "blob": "sha256/9566f50779ee3d6f0aac4313537bff19956459a8161ca0eac8deeda09990f07d",
+        "bytes": 10707
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/initial-source/internal/guard/work_changes_metadata.go",
+        "sha256": "24baf3178d9ca7d0055cfb7f3468b0b9220d28fa0f0ed28004faedc2c01ba699",
+        "blob": "sha256/24baf3178d9ca7d0055cfb7f3468b0b9220d28fa0f0ed28004faedc2c01ba699",
+        "bytes": 8187
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/initial-source/internal/guard/work_changes_native_linux.go",
+        "sha256": "6f82568200ef852c17a8a545ad3da74aa9922c864ef4988a87945972f2698181",
+        "blob": "sha256/6f82568200ef852c17a8a545ad3da74aa9922c864ef4988a87945972f2698181",
+        "bytes": 27255
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/initial-source/internal/guard/work_changes_observer_linux_test.go",
+        "sha256": "423a6a0bee7746fe986a582304572caabe74302f636840ad6395b29864a4786d",
+        "blob": "sha256/423a6a0bee7746fe986a582304572caabe74302f636840ad6395b29864a4786d",
+        "bytes": 10290
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/initial-source/internal/guard/work_changes_propagation_linux_test.go",
+        "sha256": "2b5b14b720044c1f56bb3546e52f547f838f61071be8634a813ef4ee1a4e871f",
+        "blob": "sha256/2b5b14b720044c1f56bb3546e52f547f838f61071be8634a813ef4ee1a4e871f",
+        "bytes": 6050
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/initial-source/internal/guard/work_changes_test.go",
+        "sha256": "84814ce1613aba33dee26eb4c37c0f034d731fe0e9083c5a8c8c789150b7b243",
+        "blob": "sha256/84814ce1613aba33dee26eb4c37c0f034d731fe0e9083c5a8c8c789150b7b243",
+        "bytes": 9344
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-backend-bound-slave-42xsn0h_/initial-source-hashes.json",
+        "sha256": "80076d85550d8f2314e67e95c9e29f90799292c3802ad95f80248ab6353e7862",
+        "blob": "sha256/80076d85550d8f2314e67e95c9e29f90799292c3802ad95f80248ab6353e7862",
+        "bytes": 1104
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/131-security-final-review.hashes.json",
+        "sha256": "ed56955ef52e1cf551fa3084664b528bec3074dc1482c7c30bd3fc2fdbcf024f",
+        "blob": "sha256/ed56955ef52e1cf551fa3084664b528bec3074dc1482c7c30bd3fc2fdbcf024f",
+        "bytes": 6954
+      },
+      {
+        "original_path": "internal/guard/work_changes_metadata.go",
+        "sha256": "24baf3178d9ca7d0055cfb7f3468b0b9220d28fa0f0ed28004faedc2c01ba699",
+        "blob": "sha256/24baf3178d9ca7d0055cfb7f3468b0b9220d28fa0f0ed28004faedc2c01ba699",
+        "bytes": 8187
+      },
+      {
+        "original_path": "internal/guard/work_changes_native_linux.go",
+        "sha256": "6f82568200ef852c17a8a545ad3da74aa9922c864ef4988a87945972f2698181",
+        "blob": "sha256/6f82568200ef852c17a8a545ad3da74aa9922c864ef4988a87945972f2698181",
+        "bytes": 27255
+      },
+      {
+        "original_path": "internal/guard/work_changes_read_linux.go",
+        "sha256": "78d67f8780ebd2562ea325af4c857291c14e415a602e234f325236f479c04a45",
+        "blob": "sha256/78d67f8780ebd2562ea325af4c857291c14e415a602e234f325236f479c04a45",
+        "bytes": 3574
+      },
+      {
+        "original_path": "internal/guard/work_changes_propagation_linux_test.go",
+        "sha256": "c1b7ab9794769a3c9b3bc8bb36bbef7dd08c2518ed2c62155bf79283bed5decb",
+        "hash_only_reason": "mutable original changed; independently captured source has a separate record"
+      },
+      {
+        "original_path": "internal/guard/work_changes_observer_linux_test.go",
+        "sha256": "423a6a0bee7746fe986a582304572caabe74302f636840ad6395b29864a4786d",
+        "blob": "sha256/423a6a0bee7746fe986a582304572caabe74302f636840ad6395b29864a4786d",
+        "bytes": 10290
+      },
+      {
+        "original_path": "internal/guard/work_changes_test.go",
+        "sha256": "84814ce1613aba33dee26eb4c37c0f034d731fe0e9083c5a8c8c789150b7b243",
+        "blob": "sha256/84814ce1613aba33dee26eb4c37c0f034d731fe0e9083c5a8c8c789150b7b243",
+        "bytes": 9344
+      },
+      {
+        "original_path": "harness/probe/changes_linux.go",
+        "sha256": "dea0363fa6320311e2d49bd8cab9c19924122eee5f00cc09de1907f44bc837bc",
+        "hash_only_reason": "mutable original changed; independently captured source has a separate record"
+      },
+      {
+        "original_path": "harness/probe/main.go",
+        "sha256": "cc714c4efa6a793c216310225c57f3627e11f9c56169e9906584eb061ff0dbd3",
+        "blob": "sha256/cc714c4efa6a793c216310225c57f3627e11f9c56169e9906584eb061ff0dbd3",
+        "bytes": 6382
+      },
+      {
+        "original_path": "harness/reviewed_controls.py",
+        "sha256": "b33ea484ed25885a9c32f9e691a36382348b94088cca89cb31088e346dcd1956",
+        "hash_only_reason": "mutable original changed; independently captured source has a separate record"
+      },
+      {
+        "original_path": "harness/test_reviewed_controls.py",
+        "sha256": "439f669f317dcadff0beb621fff880a78be990864f08038b99d913d1d7333418",
+        "hash_only_reason": "mutable original changed; independently captured source has a separate record"
+      },
+      {
+        "original_path": "harness/reviewed_workspace.py",
+        "sha256": "6a0aee5da0ac59dd26c6e18e4f181a8645de23dc0524ed839027c52454fc9831",
+        "hash_only_reason": "mutable original changed; independently captured source has a separate record"
+      },
+      {
+        "original_path": "harness/reviewed_workspace.sh",
+        "sha256": "1e00531ca45a103d36290abe457f8807c080d5c9c1902d0f24dde285d9d5a672",
+        "blob": "sha256/1e00531ca45a103d36290abe457f8807c080d5c9c1902d0f24dde285d9d5a672",
+        "bytes": 3268
+      },
+      {
+        "original_path": "docs/design/NATIVE_REVIEWED_WORKSPACE.md",
+        "sha256": "06a808fdb42da7d4dc365f7b2ed6e8c3ed5782f7116a5e9ebaa5ac30e0a069ac",
+        "hash_only_reason": "mutable original changed; independently captured source has a separate record"
+      },
+      {
+        "original_path": "SECURITY.md",
+        "sha256": "80b5505403334215b48b88d4c8d9611524c10886bd40a3efafcaed83d78c3123",
+        "hash_only_reason": "mutable original changed; independently captured source has a separate record"
+      },
+      {
+        "original_path": "docs/design/THREAT_MODEL.md",
+        "sha256": "28d7caa2cfd84adf4372f99a65438963c16d409ef9b32afe0577620b3633082a",
+        "blob": "sha256/28d7caa2cfd84adf4372f99a65438963c16d409ef9b32afe0577620b3633082a",
+        "bytes": 964
+      },
+      {
+        "original_path": "harness/reviewed_workspace.py",
+        "sha256": "7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+        "blob": "sha256/7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+        "bytes": 20054
+      },
+      {
+        "original_path": "internal/guard/work_changes_propagation_linux_test.go",
+        "sha256": "2b5b14b720044c1f56bb3546e52f547f838f61071be8634a813ef4ee1a4e871f",
+        "blob": "sha256/2b5b14b720044c1f56bb3546e52f547f838f61071be8634a813ef4ee1a4e871f",
+        "bytes": 6050
+      },
+      {
+        "original_path": "harness/probe/changes_linux.go",
+        "sha256": "305405cf71ecff37950e66d764b52de16249edbd75ed20ca9b0b8753e11fa4cf",
+        "blob": "sha256/305405cf71ecff37950e66d764b52de16249edbd75ed20ca9b0b8753e11fa4cf",
+        "bytes": 6000
+      },
+      {
+        "original_path": "harness/reviewed_controls.py",
+        "sha256": "1f172ec68dd2a6946f12792153227d3caa741922c4fc1499412cafc25d29ba1a",
+        "blob": "sha256/1f172ec68dd2a6946f12792153227d3caa741922c4fc1499412cafc25d29ba1a",
+        "bytes": 9975
+      },
+      {
+        "original_path": "harness/test_reviewed_controls.py",
+        "sha256": "9566f50779ee3d6f0aac4313537bff19956459a8161ca0eac8deeda09990f07d",
+        "blob": "sha256/9566f50779ee3d6f0aac4313537bff19956459a8161ca0eac8deeda09990f07d",
+        "bytes": 10707
+      },
+      {
+        "original_path": "docs/design/NATIVE_REVIEWED_WORKSPACE.md",
+        "sha256": "4969264ac07f2ead95d6a7a8ba70164c362c390161ee09bf1b4fc942af7893e7",
+        "blob": "sha256/4969264ac07f2ead95d6a7a8ba70164c362c390161ee09bf1b4fc942af7893e7",
+        "bytes": 10972
+      },
+      {
+        "original_path": "SECURITY.md",
+        "sha256": "5433a4633d5b208f099982c3503fd5e1ba227fa587fdfc80df1f49396faade63",
+        "blob": "sha256/5433a4633d5b208f099982c3503fd5e1ba227fa587fdfc80df1f49396faade63",
+        "bytes": 1494
+      },
+      {
+        "original_path": "docs/USER_GUIDE.md",
+        "sha256": "b7a38d198b8c062230075d8e46b9b4b7be6782b21f1d0bf8183582e988b3a847",
+        "blob": "sha256/b7a38d198b8c062230075d8e46b9b4b7be6782b21f1d0bf8183582e988b3a847",
+        "bytes": 16437
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/131-security-initial-review.hashes.json",
+        "sha256": "ed56955ef52e1cf551fa3084664b528bec3074dc1482c7c30bd3fc2fdbcf024f",
+        "blob": "sha256/ed56955ef52e1cf551fa3084664b528bec3074dc1482c7c30bd3fc2fdbcf024f",
+        "bytes": 6954
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/131-source-hashes.json",
+        "sha256": "0317aa07a64ca54e3dffe297347fb56cf1303cae2b0a426fab34e96074f89fbf",
+        "blob": "sha256/0317aa07a64ca54e3dffe297347fb56cf1303cae2b0a426fab34e96074f89fbf",
+        "bytes": 1560
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/131-backend-early-review.md",
+        "sha256": "0e15e7d73c51133b06acf2e7fd06c7f8e24b917e18be749b5d3a9e5307627412",
+        "blob": "sha256/0e15e7d73c51133b06acf2e7fd06c7f8e24b917e18be749b5d3a9e5307627412",
+        "bytes": 5048
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/131-backend-final-review.md",
+        "sha256": "dc67d67574e6640e23b3bd31956c09eebfc1aa8d0d046838c2f74e637fedffc5",
+        "blob": "sha256/dc67d67574e6640e23b3bd31956c09eebfc1aa8d0d046838c2f74e637fedffc5",
+        "bytes": 4156
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/131-bound-propagation.md",
+        "sha256": "2a57798277a94dcc5d5667b102194d4fbef093fba89d6468d834b86f07deb202",
+        "blob": "sha256/2a57798277a94dcc5d5667b102194d4fbef093fba89d6468d834b86f07deb202",
+        "bytes": 5702
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/131-security-final-review.md",
+        "sha256": "e3673601a25c076841c9a1eac5e01d72c80affcfe806a0bfbdb72d93b005dbf6",
+        "blob": "sha256/e3673601a25c076841c9a1eac5e01d72c80affcfe806a0bfbdb72d93b005dbf6",
+        "bytes": 8256
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/131-security-initial-review.md",
+        "sha256": "e3673601a25c076841c9a1eac5e01d72c80affcfe806a0bfbdb72d93b005dbf6",
+        "blob": "sha256/e3673601a25c076841c9a1eac5e01d72c80affcfe806a0bfbdb72d93b005dbf6",
+        "bytes": 8256
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/131-local-final-vet-build.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "blob": "sha256/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/131-local-focused.log",
+        "sha256": "c5517ca39df364759334bffbd556671c0e8eea07bf4b7eb6021f7751c6b9e705",
+        "blob": "sha256/c5517ca39df364759334bffbd556671c0e8eea07bf4b7eb6021f7751c6b9e705",
+        "bytes": 184
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/131-local-python.log",
+        "sha256": "c481a472cdf3283f1b568bfef6311a31ee86ce316a9556db947388f457f0c68a",
+        "blob": "sha256/c481a472cdf3283f1b568bfef6311a31ee86ce316a9556db947388f457f0c68a",
+        "bytes": 218
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/131-local-verify.log",
+        "sha256": "a877fe4c9849f0891c43fc3014bdc1a56ff8b11f37f6914aac63d43f9069e683",
+        "blob": "sha256/a877fe4c9849f0891c43fc3014bdc1a56ff8b11f37f6914aac63d43f9069e683",
+        "bytes": 731
+      },
+      {
+        "original_path": "/workspace/scratch/anv-131-bundle.py",
+        "sha256": "94bc7e9cbaeae746f9efdbd86eec83dddc7ca0485f74431b3c845c9ac49c3dc1",
+        "blob": "sha256/94bc7e9cbaeae746f9efdbd86eec83dddc7ca0485f74431b3c845c9ac49c3dc1",
+        "bytes": 3073
+      }
+    ]
+  }
+}

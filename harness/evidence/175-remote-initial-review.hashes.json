@@ -1,0 +1,23 @@
+{
+  "scope": "phase175 initial seven-source historical implementation review",
+  "reviewed_snapshot_sha256": {
+    "internal/remotework/protocol.go": "3b13ac9c38b5586c34b88b207044c28b5b4875d128f1681ee7c6093833764af3",
+    "internal/remotework/profile.go": "b789b959ca91a00d25372bc012b17c8020e528c123b74e9f9500fe3b7f1897b2",
+    "internal/remotework/client.go": "2c733db37b6039bb2d0fc612ab5ee4530145171634ea089cabc48e8a31a1ec48",
+    "internal/remotework/worker.go": "7d10fdcf896485f4a2cc895fe4fbe7ea2d4663390383e40e64df784aae2212a5",
+    "cmd/anv/remote_work.go": "89a468413f49c0e10f72c8c027371adbc734b541fd5f29bfca4e47751befb1af",
+    "cmd/anv/main.go": "61a27565b76e0983ce1e378a117267f7e2b483a0364a88d396e169694ccd2663",
+    "cmd/anv/work_plan.go": "746663f44edd8ab56b5c93b1920f9dd6e27966d88f72424b28384d79fc436f6a"
+  },
+  "snapshot": "/workspace/scratch/anv-175-remote-implementation-t54mt6jh/initial",
+  "reproduction": {
+    "/workspace/scratch/anv-175-remote-implementation-t54mt6jh/capture-bypass.go": "f8be65acffffa4550069f6c47cf493d2571db0ead960fca7f57549bbb99f2ffe",
+    "/workspace/scratch/anv-175-remote-implementation-t54mt6jh/capture-bypass.log": "3a7fb4f59caea84a408a69b2881825a215b1abd79b6ae21df7ea46d44ee3b11c"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-175-remote-implementation-initial.md",
+    "sha256": "fc50a4546711343025fc344cd4af75bc685c60389f0616a23c6e6856909d4c1b"
+  },
+  "result": "original concrete findings preserved; root-reported fixes not certified by this historical report",
+  "limits": "only bounded in-memory Go method-set/capture reproduction; no SSH/backend/native-worker/provider execution"
+}

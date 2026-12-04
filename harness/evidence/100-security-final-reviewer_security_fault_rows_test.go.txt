@@ -1,0 +1,6 @@
+package guard
+import("encoding/json";"os";"encoding/base64";"testing")
+func TestReviewFaultRowsCanonical(t *testing.T){
+ raw,e:=os.ReadFile("/workspace/scratch/anv-security-local-fault-final-7todd_8m/independent-fault-positive-rows.json");if e!=nil{t.Fatal(e)};var rows map[string]struct{Binding v2Binding `json:"binding"`;Published []string `json:"published_records"`;Tail *string `json:"unpromoted_tail"`};if json.Unmarshal(raw,&rows)!=nil{t.Fatal("rows")}
+ for name,row:=range rows{t.Run(name,func(t *testing.T){values:=row.Published;if row.Tail!=nil{values=append(values,*row.Tail)};state:=v2JournalState{};previous,digest:="","";for n,v:=range values{b,e:=base64.StdEncoding.DecodeString(v);if e!=nil{t.Fatal(e)};var shape v2Record;if json.Unmarshal(b,&shape)!=nil{t.Fatal("shape")};r,e:=parseV2Record(b,shape.File,n,previous,digest);if e!=nil{t.Fatal("canonical",n,e)};state,e=applyV2Record(state,r,row.Binding);if e!=nil{t.Fatal("state",n,e)};previous,digest=r.File,serviceDigest(b)};if !state.provider{t.Fatal("provider")}})}
+}

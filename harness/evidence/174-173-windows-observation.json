@@ -1,0 +1,37 @@
+{
+  "source_commit": "76b650310c7192611a3c2cf24f03343fd38adaa0",
+  "actual_checkout": "e3b501263a08c0e46f420622873aa1ea70796554",
+  "source_full_git_tree": "f6c622430ade05dfd9565ecf86e08f208148eee9",
+  "actual_checkout_full_git_tree": "f6c622430ade05dfd9565ecf86e08f208148eee9",
+  "run_id": 47218739663,
+  "jobs": {
+    "windows/amd64": 144655035895,
+    "windows/arm64": 144655036611
+  },
+  "scope": "Original decoded native job logs and extracted Go stdout, not independent execution or candidate binary qualification. Both aligned/default-stream/private/stat/publication/Stage/ADS positives and negatives pass. Revalidation group fails only replacement/root-alias at fixture rename; original fixture does not print that rename errno. Full native driver aborts before packaged CLI cases; no full six-native qualification. Original historical pre-alignment pointer address remains unknown.",
+  "archive": "harness/evidence/174-173-windows-native-logs.zip",
+  "bytes": 83631,
+  "sha256": "1ed7ea46758600756a8e3d7ce4fc8a923d4668c21386a9dc46ef7cc221a6bf92",
+  "members": [
+    {
+      "name": "anv174-job-144655035895.log",
+      "bytes": 198414,
+      "sha256": "95939f2dbf156e14246cca3b1ffb228c4efdf8f76f19cdc2d35ae15348485c52"
+    },
+    {
+      "name": "anv174-amd-native-tests.txt",
+      "bytes": 175175,
+      "sha256": "8425a2c43874eacaab54524965a7845addd75c3609ca63113c201664acb7d89f"
+    },
+    {
+      "name": "anv174-job-144655036611.log",
+      "bytes": 196237,
+      "sha256": "40447c06a6c6f4c3e71c7f879aaf0fccb913710e8892402b551e15f1f3899273"
+    },
+    {
+      "name": "anv174-arm-native-tests.txt",
+      "bytes": 175171,
+      "sha256": "8f3a467bb3a932eb40e7044c220656563caf19743b5fd330b585b7ad0af74bca"
+    }
+  ]
+}

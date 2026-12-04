@@ -1,0 +1,11 @@
+# Phase179 bounded remote failure/fix review
+
+No blocker found in the three reviewed files: internal/remotework/worker.go, worker_output_test.go and .github/workflows/podman-work.yml. Exact hashes/copies accompany this report. No guard policy, request budget, receipt/cleanup authority or old shard criteria change is included.
+
+Docker guardedWork separates metadata only after guard success. dockerGuestStderr requires the exact initial runtime transaction prefix,32 lowercase hex digits and one LF; it returns every remaining byte unchanged. It removes only one prefix, so a guest's identical-looking line remains guest stderr. Missing/malformed/CRLF/noncanonical input refuses. The extracted capability predicate retains status0, one exact public file and empty guest stdout/stderr. Prefix separation conveys no transaction cleanup authority. The two targeted string/result-only race groups independently passed1.026s; no backend, root fixture, SSH/native-worker or provider execution occurred.
+
+Original AMD64/ARM64 sourceb8 reports both have qualification=false,pending=true, only the wrong-binding case complete, then source-free check exit1 with generic nonce refusal; config removal is false. Given the existing nonempty-state guard control-line contract supplied for this review, the former empty-whole-stderr capability check was incompatible with otherwise successful Docker Work. The historical generic errors do not establish that this was the sole failure, nor prove the underlying guard succeeded. Original reports and API artifact-pin index remain retained and hash-linked; no original job/ZIP was replayed or requalified.
+
+The Podman workflow changes only remote-signed's output directory and matching artifact path to RUNNER_TEMP. Every other shard still uses podman-work-out; matrix, steps, environment, native architectures and deadlines are preserved. This removes the reported output-induced dirty-checkout condition without weakening the clean-source assertion. Packaging changes are outside this review.
+
+Fresh actual root Docker/Podman remote positives on both architectures remain mandatory. This static/component fix review is not backend, VM/WSL2/online or full-product qualification.

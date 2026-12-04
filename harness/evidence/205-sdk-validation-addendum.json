@@ -1,0 +1,28 @@
+{
+  "kind": "anv-startup-query-validation-addendum-204-1",
+  "handoff": "/workspace/scratch/anv204-startup-mode-query-handoff.json",
+  "handoff_sha256": "fbf4f29aec78bd2f2630195820755aa8961d6130dd5d8426c4ea7e3a2002c053",
+  "frozen_source_hashes_changed": false,
+  "final_affected_controls": [
+    {
+      "command": "python3 -m unittest harness.test_codex_terminal_adapter -v",
+      "exit_code": 0,
+      "tests": 8,
+      "seconds": 0.095
+    },
+    {
+      "command": "GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off /workspace/scratch/toolchain/go/bin/go test -race ./internal/guard -run '^TestBootstrap' -count=1",
+      "exit_code": 0,
+      "tests": 3,
+      "seconds": 1.023
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "source_of_times": "Already observed final tool producer output (session88322 completed0); no rerun or historical artifact replay.",
+  "native_actual_sdk_after_change": "PENDING_NEW_IMAGE_CI",
+  "provider_model_used": false,
+  "full_product_completion": false
+}

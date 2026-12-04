@@ -1,0 +1,1453 @@
+{
+  "application_and_native_source": "feabfd6f3e312cc8b012120069af6b59b9140082",
+  "classification": "PARTIAL_NATIVE_CORE_ONLY_FULL_PRODUCT_BLOCKED",
+  "full_product_completion": false,
+  "scope": "Six actual native CLI/core/migration/archive lifecycle/signed projection/key-copy/key-location/install tests, two clean native builds per target, Linux actual different-filesystem/kernel write-failure controls and canonical exact-Git source archive verification",
+  "runs": [
+    {
+      "run": {
+        "conclusion": "success",
+        "databaseId": 46765412568,
+        "event": "push",
+        "headBranch": "feat/anv-v0.1-verification",
+        "headSha": "feabfd6f3e312cc8b012120069af6b59b9140082",
+        "jobs": [
+          {
+            "completedAt": "2026-12-01T23:00:52Z",
+            "conclusion": "success",
+            "databaseId": 143064708345,
+            "name": "native-windows-amd64",
+            "startedAt": "2026-12-01T22:59:44Z",
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@v4",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-go@v5",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-python@v5",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run on native OS and architecture",
+                "number": 5,
+                "status": "completed"
+              },
+              {
+                "conclusion": "skipped",
+                "name": "Actual Linux cross-filesystem migration and kernel write failure",
+                "number": 6,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@v4",
+                "number": 7,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-python@v5",
+                "number": 12,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-go@v5",
+                "number": 13,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v4",
+                "number": 14,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 15,
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765412568/job/143064708345"
+          },
+          {
+            "completedAt": "2026-12-01T23:01:21Z",
+            "conclusion": "success",
+            "databaseId": 143064708758,
+            "name": "native-windows-arm64",
+            "startedAt": "2026-12-01T22:59:44Z",
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@v4",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-go@v5",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-python@v5",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run on native OS and architecture",
+                "number": 5,
+                "status": "completed"
+              },
+              {
+                "conclusion": "skipped",
+                "name": "Actual Linux cross-filesystem migration and kernel write failure",
+                "number": 6,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@v4",
+                "number": 7,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-python@v5",
+                "number": 12,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-go@v5",
+                "number": 13,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v4",
+                "number": 14,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 15,
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765412568/job/143064708758"
+          },
+          {
+            "completedAt": "2026-12-01T23:01:47Z",
+            "conclusion": "success",
+            "databaseId": 143064708760,
+            "name": "native-darwin-amd64",
+            "startedAt": "2026-12-01T22:59:45Z",
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@v4",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-go@v5",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-python@v5",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run on native OS and architecture",
+                "number": 5,
+                "status": "completed"
+              },
+              {
+                "conclusion": "skipped",
+                "name": "Actual Linux cross-filesystem migration and kernel write failure",
+                "number": 6,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@v4",
+                "number": 7,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-python@v5",
+                "number": 12,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-go@v5",
+                "number": 13,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v4",
+                "number": 14,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 15,
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765412568/job/143064708760"
+          },
+          {
+            "completedAt": "2026-12-01T23:00:10Z",
+            "conclusion": "success",
+            "databaseId": 143064708812,
+            "name": "native-linux-arm64",
+            "startedAt": "2026-12-01T22:59:47Z",
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@v4",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-go@v5",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-python@v5",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run on native OS and architecture",
+                "number": 5,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Actual Linux cross-filesystem migration and kernel write failure",
+                "number": 6,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@v4",
+                "number": 7,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-python@v5",
+                "number": 12,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-go@v5",
+                "number": 13,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v4",
+                "number": 14,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 15,
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765412568/job/143064708812"
+          },
+          {
+            "completedAt": "2026-12-01T23:00:18Z",
+            "conclusion": "success",
+            "databaseId": 143064708975,
+            "name": "native-linux-amd64",
+            "startedAt": "2026-12-01T22:59:44Z",
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@v4",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-go@v5",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-python@v5",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run on native OS and architecture",
+                "number": 5,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Actual Linux cross-filesystem migration and kernel write failure",
+                "number": 6,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@v4",
+                "number": 7,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-python@v5",
+                "number": 12,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-go@v5",
+                "number": 13,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v4",
+                "number": 14,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 15,
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765412568/job/143064708975"
+          },
+          {
+            "completedAt": "2026-12-01T23:00:34Z",
+            "conclusion": "success",
+            "databaseId": 143064709014,
+            "name": "native-darwin-arm64",
+            "startedAt": "2026-12-01T22:59:45Z",
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@v4",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-go@v5",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-python@v5",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run on native OS and architecture",
+                "number": 5,
+                "status": "completed"
+              },
+              {
+                "conclusion": "skipped",
+                "name": "Actual Linux cross-filesystem migration and kernel write failure",
+                "number": 6,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@v4",
+                "number": 7,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-python@v5",
+                "number": 12,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-go@v5",
+                "number": 13,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v4",
+                "number": 14,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 15,
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765412568/job/143064709014"
+          },
+          {
+            "completedAt": "2026-12-01T23:02:01Z",
+            "conclusion": "success",
+            "databaseId": 143065933216,
+            "name": "assemble-native-candidate",
+            "startedAt": "2026-12-01T23:01:50Z",
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@v4",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/download-artifact@v4",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run python3 scripts/assemble-candidate.py native-input native-candidate",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@v4",
+                "number": 5,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v4",
+                "number": 10,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 11,
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765412568/job/143065933216"
+          }
+        ],
+        "status": "completed",
+        "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765412568"
+      },
+      "downloaded_run_log_sha256": "935b45d0ed2b8936c8f65a4de513f0ef99245548d472dea2c605fffad9fbdf7a",
+      "observed_assembly_binary_sha256": {
+        "anv-darwin-amd64": "7937b546bc5919d0a38d2874c58fef4e5283f2fd65d1c79dc795b9c1c86cb426",
+        "anv-darwin-arm64": "5ae9b1b10835b8fdffc053098f802b7a559a576084ca07b094452df59382d689",
+        "anv-linux-amd64": "cce9b5510d3a613cb13a8ec1c57f918cdc73f2062ed10d93695f6935a8a0a4f2",
+        "anv-linux-arm64": "a7dcaa094501e330f17baf40f8408b155ebc43878f588c312cec21c3d5e7ee9d",
+        "anv-windows-amd64.exe": "65b62d716c9d869cf470025ac3e50ddfb62595aaee2dbfc1e8ef63a6a8e44e35",
+        "anv-windows-arm64.exe": "16ff84e30441d52fa65634cd8073550dbb8b1401551fd7341b4037540c2c65ef"
+      },
+      "combined_artifact_service_metadata": {
+        "id": 15550905105,
+        "name": "anv-six-native-development-candidate",
+        "digest": "sha256:71b80f5cc59ca6d6d37a467ea58d635575632312595afe1cf0857fcfe6d73372",
+        "size_in_bytes": 9681434
+      }
+    },
+    {
+      "run": {
+        "conclusion": "success",
+        "databaseId": 46765423910,
+        "event": "pull_request",
+        "headBranch": "feat/anv-v0.1-verification",
+        "headSha": "feabfd6f3e312cc8b012120069af6b59b9140082",
+        "jobs": [
+          {
+            "completedAt": "2026-12-01T23:01:27Z",
+            "conclusion": "success",
+            "databaseId": 143064749945,
+            "name": "native-windows-arm64",
+            "startedAt": "2026-12-01T22:59:50Z",
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@v4",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-go@v5",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-python@v5",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run on native OS and architecture",
+                "number": 5,
+                "status": "completed"
+              },
+              {
+                "conclusion": "skipped",
+                "name": "Actual Linux cross-filesystem migration and kernel write failure",
+                "number": 6,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@v4",
+                "number": 7,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-python@v5",
+                "number": 12,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-go@v5",
+                "number": 13,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v4",
+                "number": 14,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 15,
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765423910/job/143064749945"
+          },
+          {
+            "completedAt": "2026-12-01T23:01:08Z",
+            "conclusion": "success",
+            "databaseId": 143064750345,
+            "name": "native-darwin-arm64",
+            "startedAt": "2026-12-01T23:00:22Z",
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@v4",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-go@v5",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-python@v5",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run on native OS and architecture",
+                "number": 5,
+                "status": "completed"
+              },
+              {
+                "conclusion": "skipped",
+                "name": "Actual Linux cross-filesystem migration and kernel write failure",
+                "number": 6,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@v4",
+                "number": 7,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-python@v5",
+                "number": 12,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-go@v5",
+                "number": 13,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v4",
+                "number": 14,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 15,
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765423910/job/143064750345"
+          },
+          {
+            "completedAt": "2026-12-01T23:00:23Z",
+            "conclusion": "success",
+            "databaseId": 143064750356,
+            "name": "native-linux-amd64",
+            "startedAt": "2026-12-01T22:59:49Z",
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@v4",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-go@v5",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-python@v5",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run on native OS and architecture",
+                "number": 5,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Actual Linux cross-filesystem migration and kernel write failure",
+                "number": 6,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@v4",
+                "number": 7,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-python@v5",
+                "number": 12,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-go@v5",
+                "number": 13,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v4",
+                "number": 14,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 15,
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765423910/job/143064750356"
+          },
+          {
+            "completedAt": "2026-12-01T23:00:17Z",
+            "conclusion": "success",
+            "databaseId": 143064750478,
+            "name": "native-linux-arm64",
+            "startedAt": "2026-12-01T22:59:52Z",
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@v4",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-go@v5",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-python@v5",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run on native OS and architecture",
+                "number": 5,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Actual Linux cross-filesystem migration and kernel write failure",
+                "number": 6,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@v4",
+                "number": 7,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-python@v5",
+                "number": 12,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-go@v5",
+                "number": 13,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v4",
+                "number": 14,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 15,
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765423910/job/143064750478"
+          },
+          {
+            "completedAt": "2026-12-01T23:01:30Z",
+            "conclusion": "success",
+            "databaseId": 143064750505,
+            "name": "native-windows-amd64",
+            "startedAt": "2026-12-01T22:59:49Z",
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@v4",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-go@v5",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-python@v5",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run on native OS and architecture",
+                "number": 5,
+                "status": "completed"
+              },
+              {
+                "conclusion": "skipped",
+                "name": "Actual Linux cross-filesystem migration and kernel write failure",
+                "number": 6,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@v4",
+                "number": 7,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-python@v5",
+                "number": 12,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-go@v5",
+                "number": 13,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v4",
+                "number": 14,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 15,
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765423910/job/143064750505"
+          },
+          {
+            "completedAt": "2026-12-01T23:02:16Z",
+            "conclusion": "success",
+            "databaseId": 143064750658,
+            "name": "native-darwin-amd64",
+            "startedAt": "2026-12-01T22:59:51Z",
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@v4",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-go@v5",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/setup-python@v5",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run on native OS and architecture",
+                "number": 5,
+                "status": "completed"
+              },
+              {
+                "conclusion": "skipped",
+                "name": "Actual Linux cross-filesystem migration and kernel write failure",
+                "number": 6,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@v4",
+                "number": 7,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-python@v5",
+                "number": 12,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/setup-go@v5",
+                "number": 13,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v4",
+                "number": 14,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 15,
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765423910/job/143064750658"
+          },
+          {
+            "completedAt": "2026-12-01T23:02:29Z",
+            "conclusion": "success",
+            "databaseId": 143066215074,
+            "name": "assemble-native-candidate",
+            "startedAt": "2026-12-01T23:02:19Z",
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@v4",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/download-artifact@v4",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run python3 scripts/assemble-candidate.py native-input native-candidate",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@v4",
+                "number": 5,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v4",
+                "number": 10,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 11,
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765423910/job/143066215074"
+          }
+        ],
+        "status": "completed",
+        "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765423910"
+      },
+      "downloaded_run_log_sha256": "ec0cf7d1835f335220e85e7548aa4b29cabfe7294323b8249b820b66919b3cc8",
+      "observed_assembly_binary_sha256": {
+        "anv-darwin-amd64": "7937b546bc5919d0a38d2874c58fef4e5283f2fd65d1c79dc795b9c1c86cb426",
+        "anv-darwin-arm64": "5ae9b1b10835b8fdffc053098f802b7a559a576084ca07b094452df59382d689",
+        "anv-linux-amd64": "cce9b5510d3a613cb13a8ec1c57f918cdc73f2062ed10d93695f6935a8a0a4f2",
+        "anv-linux-arm64": "a7dcaa094501e330f17baf40f8408b155ebc43878f588c312cec21c3d5e7ee9d",
+        "anv-windows-amd64.exe": "65b62d716c9d869cf470025ac3e50ddfb62595aaee2dbfc1e8ef63a6a8e44e35",
+        "anv-windows-arm64.exe": "16ff84e30441d52fa65634cd8073550dbb8b1401551fd7341b4037540c2c65ef"
+      },
+      "combined_artifact_service_metadata": {
+        "id": 15549593071,
+        "name": "anv-six-native-development-candidate",
+        "digest": "sha256:f7395302063681c5127a999e4fc270c744f96174b54ce1afe021923fa24e532e",
+        "size_in_bytes": 9681424
+      }
+    }
+  ],
+  "native_assembly_binary_hashes_equal_across_independent_runs": true,
+  "local_linux_core_source": "e215f80476f3ad2750967e48bd5cdaebca3fff46",
+  "local_linux_native_candidate_sha256": "cce9b5510d3a613cb13a8ec1c57f918cdc73f2062ed10d93695f6935a8a0a4f2",
+  "local_linux_candidate_matches_hosted_native_sha256": true,
+  "local_current_combined_artifact_zip_verification": false,
+  "artifact_retrieval_limit": "Normal artifact blob redirects return Cloud proxy CONNECT403; recorded service ZIP digests are metadata only; CI assembly verifies its native inputs",
+  "verify_run": {
+    "conclusion": "failure",
+    "databaseId": 46765412605,
+    "event": "push",
+    "headSha": "feabfd6f3e312cc8b012120069af6b59b9140082",
+    "jobs": [
+      {
+        "completedAt": "2026-12-01T22:59:49Z",
+        "conclusion": "success",
+        "databaseId": 143064708183,
+        "name": "completion-contract",
+        "startedAt": "2026-12-01T22:59:44Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python3 harness/completion.py",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python3 -m unittest discover -s harness -p test_completion.py",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python3 -m unittest discover -s harness -p test_source_archive.py",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 11,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765412605/job/143064708183"
+      },
+      {
+        "completedAt": "2026-12-01T22:59:50Z",
+        "conclusion": "failure",
+        "databaseId": 143064708777,
+        "name": "full-product-completion",
+        "startedAt": "2026-12-01T22:59:45Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "name": "Run python3 harness/completion.py --require-complete",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 7,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765412605/job/143064708777"
+      },
+      {
+        "completedAt": "2026-12-01T23:00:11Z",
+        "conclusion": "success",
+        "databaseId": 143064708804,
+        "name": "unit (ubuntu-latest)",
+        "startedAt": "2026-12-01T22:59:45Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-go@v5",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run make verify",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-go@v5",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 11,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765412605/job/143064708804"
+      },
+      {
+        "completedAt": "2026-12-01T23:02:40Z",
+        "conclusion": "success",
+        "databaseId": 143064708819,
+        "name": "isolation",
+        "startedAt": "2026-12-01T22:59:44Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-go@v5",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run git fetch --no-tags origin f4542198e886093b43ce01d9cf1a335d07621648",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run make verify-isolation",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-go@v5",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 11,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765412605/job/143064708819"
+      },
+      {
+        "completedAt": "2026-12-01T23:00:18Z",
+        "conclusion": "success",
+        "databaseId": 143064708927,
+        "name": "unit (macos-latest)",
+        "startedAt": "2026-12-01T22:59:45Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-go@v5",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run make verify",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-go@v5",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 11,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765412605/job/143064708927"
+      },
+      {
+        "completedAt": "2026-12-01T23:02:52Z",
+        "conclusion": "success",
+        "databaseId": 143066448531,
+        "name": "artifacts",
+        "startedAt": "2026-12-01T23:02:43Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-go@v5",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run bash scripts/build-release.sh",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-go@v5",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 11,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765412605/job/143066448531"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46765412605"
+  },
+  "downloaded_verify_log_sha256": "8b2af7c69b60e88a2c63b5031a84cbe96ee7b167bec3d1e35b464dd1f3c79cce",
+  "observed_real_docker_markers": [
+    "workspace-migrated-signed-projection-edit-test-patch-original-retention=true",
+    "workspace-private-memory-volume-cleanup=true",
+    "workspace-cli-signal-cleanup-no-patch=true",
+    "trusted-multiline-env-injection-refused=true"
+  ],
+  "independent_review": [
+    "harness/evidence/026-independent-migration-correctness.md",
+    "harness/evidence/027-independent-key-projection.md"
+  ],
+  "native_test_portability_correction": "harness/evidence/028-windows-test-assumption.json",
+  "remaining": "Full native trusted-app injection, backend/VM/WSL2/full-agent network/PTY/file/dependency/online/package-manager/final review contract remains incomplete"
+}

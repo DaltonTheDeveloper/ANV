@@ -1,17 +1,34 @@
-# Release status: BLOCKED
+# Current ANV product report
 
-MIT foundation, strict dotenv parser, encrypted private vault import, inert
-.anv output, names-only list/doctor, and an initial real Linux offline Docker
-guard matrix are implemented. Synthetic data only was used.
+**Full cross-platform v0.1: BLOCKED. Goal active. All 80 mandatory aggregate gates remain pending.** Continue on `feat/anv-v0.1-verification` and draft [PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2). No merge or publication is authorized.
 
-`make verify` and `make verify-isolation` pass locally with the verified Go
-1.27.4 toolchain. See harness/evidence/003-vault.md and 004-linux-guard.md for
-scope and failures corrected. CI is configured; no hosted CI result claimed.
+## Developer outcomes
 
-Owner-only approval and secret-bearing trusted run,
-independent review, full acceptance matrix and release artifacts remain pending.
-Named online profiles and macOS guard are unverified experiments. The repository
-is not ready for real credentials or release publication. Goal remains active.
+| Outcome | Observed result | Remaining limit |
+| --- | --- | --- |
+| Native CLI, import preparation and terminal controls | All six Linux/macOS/Windows AMD64/ARM64 component jobs and assembly pass at `a734844` | Full native, backend and application workflow requirements are not all covered |
+| Mac development package | Both architectures pass install, formula test, normal uninstall and untap with strict private groups/no-sudo/network/IPC/retention/cleanup checks | Final source-matched release packages remain required |
+| Reusable Linux worker installation | Actual AMD64 `8824fc5` and ARM64 `ef2668c` install → ordinary-owner pinned profile → remote-check pass | Installed service/state intentionally retained; no retirement, recovery, VM or no-share claim |
+| Pinned SSH worker readiness and retirement | Actual `8824fc5` readiness and exact owned listener/account/config retirement pass | Earlier shell-warning cause remains unproven; no authenticated coding result |
+| Actual Codex interactive UI | Actual `059818e` startup, whole-stream production filter, Ctrl-C exit, EOF/join, owner restoration and guard cleanup pass | Network-none and empty-auth control only |
+| Authenticated application edit/test | Finite and saved interactive owner pipelines implemented, including manual patch review and fresh isolated retest | No model request yet; designated Actions test credential empty at latest actual real-mode attempt |
+| Dependency install/test in same image | Optional public integrity-pinned npm cache/Node tooling implemented; scripts disabled by default with explicit guest-only opt-in | New actual native AMD64/ARM64 install/test/cache-miss acceptance pending; narrow flat registry lock profile, not all package ecosystems |
+| Wider Podman workflow | At `a734844`, 22 finite jobs pass; AMD64 legacy and ARM64 remote-signed jobs fail during discovery Work and intentionally retain state | AMD64 final no-op fails at about 900s total, matching the context budget; ARM64 first remote Work refuses, exact predicate under diagnosis; no aggregate qualification |
 
-Reviewed text staging and patch export now pass synthetic acceptance; see
-harness/evidence/005-staging.md. No repository source mounts were added.
+## What blocked progress
+
+Latest real-mode [run 47342246717](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47342246717) at `4f3906a` passes policy, immutable Codex image, pinned SSH capability and guarded interactive-tool controls. Credential staging receives an empty `ANV_TEST_OPENAI_API_KEY` binding and reports `BLOCKED_LIMITED_TEST_ACCOUNT_MISSING`. No provider/model request occurs. Do not repeat that lookup without a provisioning change or use alternate credentials.
+
+Earlier failures were concrete: macOS supplementary-group/package fixture handling, unsupported SDK keyboard setup, SSH entry execution prerequisites, and systemctl no-match inventory handling. Their targeted fixes preserve security predicates; actual scoped results are linked below. A later SSH pass does not establish the cause of the earlier rejected shell-warning prefix. Earlier owner-reported usage-policy notices have no established technical cause in repository evidence.
+
+Node acceptance review caught and fixed misleading exit-status matching, incorrect create/delete plan operands, and an unbounded read in the host cache duplicate-content path before native use. These are implementation corrections, not hardware or permissions blockers.
+
+## Remaining work and external prerequisites
+
+Implementation and qualification remain: authenticated finite/interactive coding; native owner-to-worker workflows; shared VM/no-share/WSL2 deployment; safe active cancellation and crash/daemon recovery; broader dependencies, Claude/generic agents and required backend/profile coverage; separately approved portable trusted-application delivery; final packages, reproducibility, attack matrix and independent review. Read-only recovery identity work is not a destructive recovery adapter or daemon retirement barrier. No scope is waived.
+
+External prerequisites are a usable spending-limited binding for the owner-designated Actions secret and appropriate actual VM/WSL2 runner configurations. The owner deferred runner/account setup choices. Empty binding or denied inventory does not establish where a secret is stored or whether hardware exists. There is no defensible full-product completion date yet.
+
+Prioritize complete developer scenarios. Inspect each new failure once, correct its affected path and reuse unaffected evidence. Do not repeatedly unpack historical artifacts or count component passes as finished aggregate gates.
+
+[Handoff](../../HANDOFF.md) · [review brief](PROGRESS_AUDIT.md) · [80-gate contract](../../harness/COMPLETION_CONTRACT.json) · [release gate](../../RELEASE_GATE.json) · [installation/native-owner results](../../harness/evidence/208-installed-worker-and-native-owner-setup.md) · [interactive implementation and ARM64 result](../../harness/evidence/209-ordinary-owner-interactive-implementation.md). Exact earlier history remains in Git, evidence and [the archived report](FINAL_REPORT_HISTORY_THROUGH_202.md); old subset readiness statements do not describe current full-product readiness.

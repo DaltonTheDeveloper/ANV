@@ -1,0 +1,416 @@
+{
+  "source_commit": "22d9ccccdc7808d51cc998c67669f8675514b3ee",
+  "classification": "FAILED_LITERAL_GROUP_LIST_QUALIFICATION_NOT_A_PASS",
+  "artifact_id": 15566260182,
+  "artifact_zip_digest": "sha256:3d740219c6e59f229bd7c679d0e7051e2eaba59758d7f969c95f2d793036cbbb",
+  "host_fields": {
+    "mounts": [
+      {
+        "target": "/",
+        "root": "<subpath>",
+        "device": "8:1",
+        "filesystem": "ext4",
+        "source": "<path>",
+        "flags": "ro,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "discard": "<present>",
+          "journal_async_commit": "<present>",
+          "nobarrier": "<present>",
+          "errors": "<present>",
+          "commit": "<present>",
+          "data": "<present>"
+        }
+      },
+      {
+        "target": "/proc",
+        "root": "/",
+        "device": "0:53",
+        "filesystem": "proc",
+        "source": "proc",
+        "flags": "rw,nosuid,nodev,noexec,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>"
+        }
+      },
+      {
+        "target": "/dev",
+        "root": "/",
+        "device": "0:54",
+        "filesystem": "tmpfs",
+        "source": "tmpfs",
+        "flags": "ro,nosuid",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "size": "65536k",
+          "mode": "755",
+          "inode64": "<present>"
+        }
+      },
+      {
+        "target": "/sys",
+        "root": "/",
+        "device": "0:55",
+        "filesystem": "sysfs",
+        "source": "sysfs",
+        "flags": "ro,nosuid,nodev,noexec,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>"
+        }
+      },
+      {
+        "target": "/work",
+        "root": "/",
+        "device": "0:50",
+        "filesystem": "tmpfs",
+        "source": "tmpfs",
+        "flags": "rw,nosuid,nodev,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "size": "131072k",
+          "mode": "700",
+          "uid": "65534",
+          "gid": "65534",
+          "inode64": "<present>"
+        }
+      },
+      {
+        "target": "/dev/pts",
+        "root": "/",
+        "device": "0:56",
+        "filesystem": "devpts",
+        "source": "devpts",
+        "flags": "rw,nosuid,noexec,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "gid": "5",
+          "mode": "620",
+          "ptmxmode": "666"
+        }
+      },
+      {
+        "target": "/dev/mqueue",
+        "root": "/",
+        "device": "0:51",
+        "filesystem": "mqueue",
+        "source": "mqueue",
+        "flags": "rw,nosuid,nodev,noexec,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>"
+        }
+      },
+      {
+        "target": "/run/.containerenv",
+        "root": "<subpath>",
+        "device": "8:1",
+        "filesystem": "ext4",
+        "source": "<path>",
+        "flags": "ro,nosuid,nodev,noexec,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "discard": "<present>",
+          "journal_async_commit": "<present>",
+          "nobarrier": "<present>",
+          "errors": "<present>",
+          "commit": "<present>",
+          "data": "<present>"
+        }
+      },
+      {
+        "target": "/etc/hostname",
+        "root": "<subpath>",
+        "device": "8:1",
+        "filesystem": "ext4",
+        "source": "<path>",
+        "flags": "ro,nosuid,nodev,noexec,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "discard": "<present>",
+          "journal_async_commit": "<present>",
+          "nobarrier": "<present>",
+          "errors": "<present>",
+          "commit": "<present>",
+          "data": "<present>"
+        }
+      },
+      {
+        "target": "/etc/hosts",
+        "root": "<subpath>",
+        "device": "8:1",
+        "filesystem": "ext4",
+        "source": "<path>",
+        "flags": "ro,nosuid,nodev,noexec,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "discard": "<present>",
+          "journal_async_commit": "<present>",
+          "nobarrier": "<present>",
+          "errors": "<present>",
+          "commit": "<present>",
+          "data": "<present>"
+        }
+      },
+      {
+        "target": "/etc/passwd",
+        "root": "<subpath>",
+        "device": "8:1",
+        "filesystem": "ext4",
+        "source": "<path>",
+        "flags": "ro,nosuid,nodev,noexec,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "discard": "<present>",
+          "journal_async_commit": "<present>",
+          "nobarrier": "<present>",
+          "errors": "<present>",
+          "commit": "<present>",
+          "data": "<present>"
+        }
+      },
+      {
+        "target": "/etc/group",
+        "root": "<subpath>",
+        "device": "8:1",
+        "filesystem": "ext4",
+        "source": "<path>",
+        "flags": "ro,nosuid,nodev,noexec,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "discard": "<present>",
+          "journal_async_commit": "<present>",
+          "nobarrier": "<present>",
+          "errors": "<present>",
+          "commit": "<present>",
+          "data": "<present>"
+        }
+      },
+      {
+        "target": "/sys/fs/cgroup",
+        "root": "<subpath>",
+        "device": "0:31",
+        "filesystem": "cgroup2",
+        "source": "cgroup2",
+        "flags": "ro,nosuid,nodev,noexec,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "nsdelegate": "<present>",
+          "memory_recursiveprot": "<present>"
+        }
+      },
+      {
+        "target": "/proc/acpi",
+        "root": "/",
+        "device": "0:57",
+        "filesystem": "tmpfs",
+        "source": "tmpfs",
+        "flags": "ro,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "size": "0k",
+          "inode64": "<present>"
+        }
+      },
+      {
+        "target": "/proc/kcore",
+        "root": "/null",
+        "device": "0:7",
+        "filesystem": "devtmpfs",
+        "source": "devtmpfs",
+        "flags": "ro,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "size": "7429220k",
+          "nr_inodes": "<present>",
+          "mode": "755",
+          "inode64": "<present>"
+        }
+      },
+      {
+        "target": "/proc/keys",
+        "root": "/null",
+        "device": "0:7",
+        "filesystem": "devtmpfs",
+        "source": "devtmpfs",
+        "flags": "ro,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "size": "7429220k",
+          "nr_inodes": "<present>",
+          "mode": "755",
+          "inode64": "<present>"
+        }
+      },
+      {
+        "target": "/proc/latency_stats",
+        "root": "/null",
+        "device": "0:7",
+        "filesystem": "devtmpfs",
+        "source": "devtmpfs",
+        "flags": "ro,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "size": "7429220k",
+          "nr_inodes": "<present>",
+          "mode": "755",
+          "inode64": "<present>"
+        }
+      },
+      {
+        "target": "/proc/timer_list",
+        "root": "/null",
+        "device": "0:7",
+        "filesystem": "devtmpfs",
+        "source": "devtmpfs",
+        "flags": "ro,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "size": "7429220k",
+          "nr_inodes": "<present>",
+          "mode": "755",
+          "inode64": "<present>"
+        }
+      },
+      {
+        "target": "/proc/scsi",
+        "root": "/",
+        "device": "0:58",
+        "filesystem": "tmpfs",
+        "source": "tmpfs",
+        "flags": "ro,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "size": "0k",
+          "inode64": "<present>"
+        }
+      },
+      {
+        "target": "/sys/firmware",
+        "root": "/",
+        "device": "0:59",
+        "filesystem": "tmpfs",
+        "source": "tmpfs",
+        "flags": "ro,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "size": "0k",
+          "inode64": "<present>"
+        }
+      },
+      {
+        "target": "/sys/dev/block",
+        "root": "/",
+        "device": "0:60",
+        "filesystem": "tmpfs",
+        "source": "tmpfs",
+        "flags": "ro,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>",
+          "size": "0k",
+          "inode64": "<present>"
+        }
+      },
+      {
+        "target": "/proc/bus",
+        "root": "/bus",
+        "device": "0:53",
+        "filesystem": "proc",
+        "source": "proc",
+        "flags": "ro,nosuid,nodev,noexec,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>"
+        }
+      },
+      {
+        "target": "/proc/fs",
+        "root": "/fs",
+        "device": "0:53",
+        "filesystem": "proc",
+        "source": "proc",
+        "flags": "ro,nosuid,nodev,noexec,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>"
+        }
+      },
+      {
+        "target": "/proc/irq",
+        "root": "/irq",
+        "device": "0:53",
+        "filesystem": "proc",
+        "source": "proc",
+        "flags": "ro,nosuid,nodev,noexec,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>"
+        }
+      },
+      {
+        "target": "/proc/sys",
+        "root": "/sys",
+        "device": "0:53",
+        "filesystem": "proc",
+        "source": "proc",
+        "flags": "ro,nosuid,nodev,noexec,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>"
+        }
+      },
+      {
+        "target": "/proc/sysrq-trigger",
+        "root": "/sysrq-trigger",
+        "device": "0:53",
+        "filesystem": "proc",
+        "source": "proc",
+        "flags": "ro,nosuid,nodev,noexec,relatime",
+        "propagation": [],
+        "super_options": {
+          "rw": "<present>"
+        }
+      }
+    ],
+    "status_fields": {
+      "Name": "probe",
+      "Pid": "5573",
+      "PPid": "5571",
+      "Uid": "65534\t65534\t65534\t65534",
+      "Gid": "65534\t65534\t65534\t65534",
+      "Groups": "65534",
+      "NSpid": "5573\t1",
+      "CapInh": "0000000000000000",
+      "CapPrm": "0000000000000000",
+      "CapEff": "0000000000000000",
+      "CapBnd": "0000000000000000",
+      "CapAmb": "0000000000000000",
+      "NoNewPrivs": "1",
+      "Seccomp": "2"
+    },
+    "cgroup": "0::/libpod_parent/libpod-2cea4ce570542ab8cdc40578650a9b7f812fb6ac60ba263cf7d2600daac8c667"
+  },
+  "error": "Actual host kernel fixture refused: === RUN   TestPodmanNativeKernelMeasurement\n    kernel_acceptance_test.go:51: guard refused: native kernel status Groups\n--- FAIL: TestPodmanNativeKernelMeasurement (0.53s)\nFAIL\n",
+  "kernel_acceptance_pass": false,
+  "podman_workspace_admission": false,
+  "diagnostic_scope": "Only selected kernel fields and curated mount metadata; this historical diagnostic predates final procFD/pidfd/birth bounds hardening. No wrong-target read was observed; not positive kernel acceptance."
+}

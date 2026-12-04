@@ -1,0 +1,18 @@
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals/volume-Name
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals/volume-Driver
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals/volume-Scope
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals/volume-Mountpoint
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals/volume-UID
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals/volume-GID
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals/volume-Labels
+--- PASS: TestReviewPodmanMetadataAdditionalRefusals (0.04s)
+    --- PASS: TestReviewPodmanMetadataAdditionalRefusals/volume-Name (0.00s)
+    --- PASS: TestReviewPodmanMetadataAdditionalRefusals/volume-Driver (0.00s)
+    --- PASS: TestReviewPodmanMetadataAdditionalRefusals/volume-Scope (0.00s)
+    --- PASS: TestReviewPodmanMetadataAdditionalRefusals/volume-Mountpoint (0.00s)
+    --- PASS: TestReviewPodmanMetadataAdditionalRefusals/volume-UID (0.00s)
+    --- PASS: TestReviewPodmanMetadataAdditionalRefusals/volume-GID (0.00s)
+    --- PASS: TestReviewPodmanMetadataAdditionalRefusals/volume-Labels (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.102s

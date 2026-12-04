@@ -1,0 +1,46 @@
+import hashlib,json,subprocess,sys,zipfile,shutil,stat
+from pathlib import Path
+root=Path('/workspace/ANV');out=root/'harness/evidence';sys.path.insert(0,str(root/'harness'));import native_inspection as n
+def bounded_member(z,name):
+ info=name if isinstance(name,zipfile.ZipInfo) else z.getinfo(name)
+ assert 0<=info.file_size<=16<<20
+ with z.open(info) as stream:
+  data=stream.read(info.file_size+1);assert len(data)==info.file_size and not stream.read(1)
+ return data
+sha=lambda b:hashlib.sha256(b).hexdigest();head='2b3b698710ff4868ad5b2b6776c6855e78f19cb8';commit='a1625906210dc1ef3bdda8e92df5da435235f6a9'
+git=lambda *args:subprocess.check_output(['git',*args],cwd=root)
+assert git('rev-parse',head+'^{tree}')==git('rev-parse',commit+'^{tree}')
+items=json.loads(Path('/workspace/scratch/anv-165-local-artifacts.json').read_text());bundles={};parts=[];indexed={};reports={};retained=[]
+for a in sorted(items,key=lambda a:a['name']):
+ raw=Path(a['local_path']).read_bytes();assert len(raw)==a['size_in_bytes'] and 'sha256:'+sha(raw)==a['digest']
+ if a['name'].startswith('native-inspection-'):
+  target=a['name'].removeprefix('native-inspection-').replace('-','/');bundles[target]={'zip':a['local_path'],'api_sha256':a['digest'].removeprefix('sha256:')}
+  indexed[target]=n.verify_bundle(Path(a['local_path']),target,commit,a['digest'].removeprefix('sha256:'),root)
+  with zipfile.ZipFile(a['local_path']) as z:reports[target]=json.loads(bounded_member(z,'native-core.json'))
+ elif a['name'].startswith('native-source-'):
+  parts.append({'zip':a['local_path'],'api_sha256':a['digest'].removeprefix('sha256:')})
+assert len(bundles)==6 and len(parts)==4
+verified=n.verify_six(bundles,commit,root,parts);assert verified==indexed
+with zipfile.ZipFile(out/'165-164-native-report-copies.zip','w',zipfile.ZIP_DEFLATED) as dest:
+ for target in sorted(indexed):
+  a=next(a for a in items if a['name']=='native-inspection-'+target.replace('/','-'))
+  with zipfile.ZipFile(a['local_path']) as z:
+   for i in z.infolist():
+    if i.filename=='candidate.bin':continue
+    data=bounded_member(z,i);name=target+'/'+i.filename;dest.writestr(name,data);retained.append({'entry':name,'bytes':len(data),'sha256':sha(data)})
+  report=reports[target];assert report['owner_work_plan_native_cli_verified'] is True
+  go=[c for c in report['commands'] if c['argv']==['go','test','-count=1','-v','./...']];assert len(go)==1
+  for group in ['StaticSaveExactDispatch','ClosedGrammarAndBounds','CanonicalDigestAndReadRefusals','RevalidatesCurrentChangeAuthority','NoOuterKeyOrRuntimeOverrides']:
+   assert '--- PASS: TestOwnerWorkPlan'+group+' (' in go[0]['stdout']
+  cli=[c for c in report['commands'] if len(c['argv'])>1 and c['argv'][1]=='work-plan'];assert len(cli)==8 and sum(c['exit_code']==0 for c in cli)==4
+  a=next(a for a in items if a['name']=='native-checksums-'+target.replace('/','-'))
+  with zipfile.ZipFile(a['local_path']) as z:
+   infos=z.infolist();assert {i.filename for i in infos}=={'build-a/SHA256SUMS','build-b/SHA256SUMS','native-core.json'} and len(infos)==3
+   assert sum(i.file_size for i in infos)<=10<<20 and all(i.file_size<=8<<20 and stat.S_IFMT(i.external_attr>>16) in [0,stat.S_IFREG] and not i.flag_bits&1 for i in infos)
+   actual=bounded_member(z,'build-a/SHA256SUMS');assert actual==bounded_member(z,'build-b/SHA256SUMS') and b'\r' not in actual
+   assert json.loads(bounded_member(z,'native-core.json'))==report
+   assert sha(actual)==indexed[target]['files']['build-a.SHA256SUMS']['sha256']
+   names=[line.split(b'  ',1)[1].decode('ascii') for line in actual.splitlines()];assert names==sorted(names)
+  shutil.copyfile(a['local_path'],out/('165-164-'+a['name']+'.zip'))
+result={'source_commit':head,'actual_checkout':commit,'same_full_git_tree':git('rev-parse',commit+'^{tree}').decode().strip(),'classification':'SIX_NATIVE_CORE_SAVED_WORK_PLAN_AND_CANONICAL_SOURCE_COMPONENT_ONLY','six_bundles_API_and_payload_verified':True,'all6_native_compiled_saved_plan_forms_verified':True,'all6_original_checksum_receipts_ASCII_order_LF_AB_identity_verified':True,'complete_linux_amd64_source_against_exact_git_verified':True,'six_raw_tar_producer_declarations_agree':True,'primary_assembly_job_status':'success; full72MBassemblyarchiveunread','independent_native_or_candidate_execution':False,'independent_actual_cli_a_b_reread':False,'full_product_completion':False,'current165_diagnostic_root_acceptance':False,'artifacts':[{k:v for k,v in a.items() if k!='local_path'} for a in items if not a['name'].startswith('dependency-')],'indexes':indexed,'derived_report_copy_entries':retained,'retention_scope':'16originalZIPsread/APIpinned;6smalloriginalchecksumZIPsandselectedexactreport/indexcopiesretained;originalcore/sourceZIPslocal/APIreferenced,notrecursivelycommittedtoGit','checker_sha256':sha((root/'harness/native_inspection.py').read_bytes()),'source_verifier_sha256':sha((root/'scripts/assemble-candidate.py').read_bytes())}
+(out/'165-164-native-results.json').write_text(json.dumps(result,indent=2)+'\n');print('All6nativeoriginalbundles +all6originalchecksumreceipts +complete4partcanonicalsource/API/exactGit PASS;48save/overwriteCLIcommands;no new165/fullproductclaim.')

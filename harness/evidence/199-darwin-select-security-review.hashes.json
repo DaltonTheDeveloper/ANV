@@ -1,0 +1,19 @@
+{
+  "base_commit": "5ad6fb79c4aa7723fb7bf3a3849a7af2af63d72f",
+  "reviewed_sources_sha256": {
+    "internal/ownerterminal/terminal_darwin.go": "f86b88569f1582fc6d567d3bc47684a7d55d0d3f3e15f7f62e3bc7c2d3af7da6",
+    "internal/ownerterminal/terminal_darwin_select_test.go": "d2eb247a63d548f0910ae33224b079b7374f967ca95de83c3d7bb92b614bbea1"
+  },
+  "snapshot": "/workspace/scratch/anv-security-darwin-select-ht8mke2t",
+  "report_sha256": "5ff017ad9c8bc28219911a9f14371e182cdfef9596f6449d46fb6ca1b4223f27",
+  "helper_extraction_sha256": "b8c37cae272fb67c83ee770df6b53a24a9b3586537676defe7102db274a9d0ae",
+  "logs_sha256": {
+    "pure.log": "24f83437c36abf7bb6315877942b368e8ee1770401c48229c022643b37fc3c92",
+    "amd64.log": "0da44ed4904b5b7073f2c2289ab9a22ae3e4a2ceefff4aae6cf1c6bf19b15e69",
+    "arm64.log": "0da44ed4904b5b7073f2c2289ab9a22ae3e4a2ceefff4aae6cf1c6bf19b15e69"
+  },
+  "compiled_test_binaries_sha256": {
+    "darwin-amd64.test": "e3dba832b756b37de8bfccc3e51630b4f625bfe210bea493d29d54db14213c4b",
+    "darwin-arm64.test": "edb90fa082223608c8eaa725b39252a047cb648073a0406c4594c398333293c7"
+  }
+}

@@ -1,0 +1,58 @@
+package remotework
+
+import (
+ "bytes"
+ "context"
+ "encoding/json"
+ "os"
+ "path/filepath"
+ "strings"
+ "testing"
+)
+
+type reviewerSetupContext struct { context.Context; calls int; hook func() }
+func (c *reviewerSetupContext) Err() error { c.calls++; if c.calls==3 {c.hook()}; return nil }
+
+func TestReviewerSetupRepairedDigestAndNativeIdentity(t *testing.T) {
+ for _, mode:=range []string{"machine", "boot", "architecture", "worker", "config", "backend", "image", "key-hardlink", "description-hardlink", "key-replacement", "description-replacement", "podman-positive"} {
+  t.Run(mode,func(t *testing.T){
+   base,key,description,hostKey,raw:=setupFixture(t)
+   keyBefore,e:=os.ReadFile(key);if e!=nil {t.Fatal(e)}
+   var d Description;if json.Unmarshal(raw,&d)!=nil {t.Fatal("fixture")}
+   switch mode {
+   case "machine":d.Machine=strings.Repeat("A",32)
+   case "boot":d.Boot="11111111222233334444555555555555"
+   case "architecture":d.Architecture="x86_64"
+   case "worker":d.WorkerSHA256=strings.Repeat("b",63)
+   case "config":d.ConfigSHA256=strings.Repeat("C",64)
+   case "backend":d.Backend="ambient"
+   case "image":d.Image="node:latest"
+   case "podman-positive":d.Backend="podman";d.Architecture="arm64"
+   }
+   raw,e=json.Marshal(d);if e!=nil {t.Fatal(e)}
+   if os.WriteFile(description,raw,0600)!=nil {t.Fatal("description fixture")}
+   if mode=="key-hardlink" {if os.Link(key,filepath.Join(base,"retained-key"))!=nil {t.Fatal("link fixture")}}
+   if mode=="description-hardlink" {if os.Link(description,filepath.Join(base,"retained-description"))!=nil {t.Fatal("link fixture")}}
+   var ctx context.Context=context.Background()
+   if mode=="key-replacement" || mode=="description-replacement" {
+    target,payload:=key,keyBefore
+    if mode=="description-replacement" {target,payload=description,raw}
+    ctx=&reviewerSetupContext{Context:context.Background(),hook:func(){
+     if os.Rename(target,target+".original")!=nil {t.Fatal("replacement rename")}
+     fixtureWrite(t,target,payload)
+    }}
+   }
+   name:=filepath.Join(base,"profile.json")
+   digest,e:=CreateProfile(ctx,name,key,"127.0.0.1:2222","root",hostKey,description,hash(raw))
+   if mode=="podman-positive" {
+    if e!=nil || !digestString(digest,64) {t.Fatal("valid podman description refused",e)}
+    return
+   }
+   if e==nil || digest!="" {t.Fatal("invalid or replaced input returned setup digest")}
+   if mode=="key-replacement" || mode=="description-replacement" {
+    if _,e=os.Stat(name);e!=nil {t.Fatal("late failure did not retain private output")}
+   } else if _,e=os.Lstat(name);!os.IsNotExist(e) {t.Fatal("invalid preflight published output")}
+   after,e:=os.ReadFile(key);if e!=nil || !bytes.Equal(after,keyBefore) {t.Fatal("transport key bytes modified")}
+  })
+ }
+}

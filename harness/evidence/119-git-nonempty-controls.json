@@ -1,0 +1,38 @@
+[
+  {
+    "patch": "mode-only",
+    "content_hex": "6368616e6765640a",
+    "check_rc": 1,
+    "check_error": "error: removal patch leaves file contents\nerror: empty.txt: patch does not apply",
+    "apply_rc": 1,
+    "apply_error": "error: removal patch leaves file contents\nerror: empty.txt: patch does not apply",
+    "exists_after": true
+  },
+  {
+    "patch": "mode-only",
+    "content_hex": "00",
+    "check_rc": 1,
+    "check_error": "error: removal patch leaves file contents\nerror: empty.txt: patch does not apply",
+    "apply_rc": 1,
+    "apply_error": "error: removal patch leaves file contents\nerror: empty.txt: patch does not apply",
+    "exists_after": true
+  },
+  {
+    "patch": "mode-index",
+    "content_hex": "6368616e6765640a",
+    "check_rc": 1,
+    "check_error": "error: removal patch leaves file contents\nerror: empty.txt: patch does not apply",
+    "apply_rc": 1,
+    "apply_error": "error: removal patch leaves file contents\nerror: empty.txt: patch does not apply",
+    "exists_after": true
+  },
+  {
+    "patch": "mode-index",
+    "content_hex": "00",
+    "check_rc": 1,
+    "check_error": "error: removal patch leaves file contents\nerror: empty.txt: patch does not apply",
+    "apply_rc": 1,
+    "apply_error": "error: removal patch leaves file contents\nerror: empty.txt: patch does not apply",
+    "exists_after": true
+  }
+]

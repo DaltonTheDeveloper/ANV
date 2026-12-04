@@ -1,0 +1,56 @@
+import base64,hashlib,json,zipfile,sys
+from pathlib import Path
+root=Path(__file__).resolve().parents[2];sys.path.insert(0,str(root/'harness'))
+from podman_cleanup_receipt import validate_recovery_cases,UNSPENT_REFUSAL
+from podman_work_finite_cancel import validate_report
+rows=[];recovered=cancelled=0
+for mode in ['success','failure']:
+ for a in json.loads((root/'harness/evidence/158-157-native-results.json').read_text())['artifacts']:
+  if a['name'].startswith('podman-pty-') is not (mode=='failure'):continue
+  data=(root/a['archive']).read_bytes();assert len(data)==a['size_in_bytes'] and 'sha256:'+hashlib.sha256(data).hexdigest()==a['digest']
+  dest=root/'harness/evidence'/('158-157-'+a['name']+'.zip');dest.write_bytes(data)
+  with zipfile.ZipFile(dest) as z:
+   assert len(z.infolist())<=12 and sum(i.file_size for i in z.infolist())<8<<20
+   d=json.loads(z.read('discovery.json'));log=z.read('work-normal.log') if 'work-normal.log' in z.namelist() else None
+  assert d['source_commit']=='bb808c27b39e93bdb8895dce3f1b6e12d3130d90' and d['full_product_completion'] is False
+  row={k:a[k] for k in ['id','name','size_in_bytes','digest']};row.update(archive=str(dest.relative_to(root)),host=d['host'],qualification_pass=d['qualification_pass'])
+  if mode=='failure':
+   assert d['qualification_pass'] is False and log is None
+   commands=[c for c in d['commands'] if c.get('exit_code')==1 and any(str(arg).startswith('-test.run=') for arg in c.get('argv',[]))];assert len(commands)==1
+   c=commands[0];text=c['stdout'];assert len(text.encode())==c['stdout_bytes'] and hashlib.sha256(text.encode()).hexdigest()==c['stdout_sha256']
+   row['failed_test']=next(arg for arg in c['argv'] if arg.startswith('-test.run='));row['closed_diagnostics']=[l for l in text.splitlines() if '.go:' in l or l.startswith('--- FAIL')]
+   row['intended_pty_work_not_reached']=True;row['cleanup_errors']=d.get('cleanup_errors');row['fixture_and_service_teardown_skipped']=d.get('fixture_and_service_teardown_skipped')
+   row['precise_cause']='unknown; no timeout/identity/policy cause inferred'
+   for line in text.splitlines():
+    if line.startswith('ANV_') and '=' in line:
+     observation=json.loads(line.split('=',1)[1]);row['observation_classification']=observation['classification']
+     if 'trace' in observation:
+      row['last_trace']=[{k:e[k] for k in ['stage','connection','method','resource','status'] if k in e} for e in observation['trace'][-8:]]
+      row['phase']=observation['phase'];row['pending']=observation['pending'];row['fixture_deadline_exceeded']=observation['fixture_deadline_exceeded']
+     if 'finite_exec' in observation:row['finite_exec']=observation['finite_exec']
+   rows.append(row);continue
+  assert log is not None and len(log)==d['work_normal_log']['size_bytes'] and hashlib.sha256(log).hexdigest()==d['work_normal_log']['sha256']
+  if a['name'].endswith('-recovery'):
+   w=d['integrated_finite_work'];assert d['qualification_pass'] is True and w['qualification_pass'] is True
+   assert w['cleanup_only_owner_cli_sha256']==w['finite_owner_cli_sha256']
+   cases=validate_recovery_cases(w,w['image'],w['finite_owner_cli_sha256']);recovered+=1;row['recovery_cases']=[]
+   assert [json.loads(l.split('=',1)[1]) for l in log.decode().splitlines() if l.startswith('ANV_PODMAN_WORK_NORMAL_OBSERVATION=')]==[w]
+   for case in cases:
+    brief={k:case[k] for k in ['mode','transaction','source_free','success','done_records_resources_unchanged']}
+    if case['mode']=='canonical-owner-cli':
+     brief['active_lease_records_resources_unchanged']=case['active_lease_records_resources_unchanged']
+     brief['cli_results']={}
+     for k in ['active_lease_refusal','owner_cli_success','spent_refusal']:
+      r=case[k];brief['cli_results'][k]={f:r[f] for f in ['owner_cli_exit_code','success','stdout_sha256','stderr_sha256','unused_owner_stdin_writer_held_open','real_output_eof_and_process_join']}
+    row['recovery_cases'].append(brief)
+  else:
+   r=json.loads(log);assert d['retained_finite_work_refusal']==r and d['qualification_pass'] is False and d['retained_refusal_pass'] is True and d['fixture_and_service_teardown_skipped'] is True
+   c=validate_report(r,r['shard'],r['work_observation']['finite_owner_cli_sha256']);cancelled+=1
+   assert base64.b64decode(c['cleanup_only_owner_cli_refusal']['stderr'],validate=True)==UNSPENT_REFUSAL
+   row.update(retained_refusal_pass=True,transaction=c['transaction'],pending_cli_policy_refused=True,pending_records_resources_unchanged=c['cleanup_only_owner_cli_journal_resources_unchanged'])
+  rows.append(row)
+assert len(rows)==9 and recovered==2 and cancelled==4
+jobs=json.loads((root/'harness/evidence/158-157-final-jobs.json').read_text());j=[x for r in jobs['runs'] for x in r['jobs']];assert len(j)==61 and sum(x['conclusion']=='success' for x in j)==57 and sum(x['conclusion']=='failure' for x in j)==4
+report={'head_commit':'4fdca57cbc60e9529f628c1b68d5edbe6f8421b7','actual_checkout_commit':'bb808c27b39e93bdb8895dce3f1b6e12d3130d90','identical_full_git_tree':'1cf599ab875a5e406cee76d49188662d9e07b31f','scope':'Author bounded original9ZIP/API size/SHA/source/fulltree inspection and unchanged157strict recovery/finitecancel validators, rawhash/record/receipt relationships. Two native recovery jobs with oldinternal+canonicalCLI lease-positive-spent cases, four pending CLI retained-refusals; three failures before intended PTY cases preserved. No independent native replay, packagedbyteproof, current158 qualification or earlier rootcause claim; no downloaded executable run.','full_product_completion':False,'artifacts':rows}
+(root/'harness/evidence/158-157-native-results.json').write_text(json.dumps(report,indent=2)+'\n')
+print('9original ZIPs/API/source/SHA checked; bothrecovery/fourpendingpolicy cases pass;3prelude failures exact unknowns retained;61jobs57success4failure')

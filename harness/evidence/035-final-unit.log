@@ -1,0 +1,387 @@
+=== RUN   TestPodmanNativeCapturedProfiles
+=== RUN   TestPodmanNativeCapturedProfiles/amd64
+=== RUN   TestPodmanNativeCapturedProfiles/arm64
+--- PASS: TestPodmanNativeCapturedProfiles (0.04s)
+    --- PASS: TestPodmanNativeCapturedProfiles/amd64 (0.02s)
+    --- PASS: TestPodmanNativeCapturedProfiles/arm64 (0.02s)
+=== RUN   TestPodmanDiscoveryProfile
+    podman_profile_test.go:106: actual Podman discovery capture required
+--- SKIP: TestPodmanDiscoveryProfile (0.00s)
+=== RUN   TestPodmanLiveCaptureRequiresExpectedIdentity
+--- PASS: TestPodmanLiveCaptureRequiresExpectedIdentity (0.08s)
+=== RUN   TestPodmanProfileRefusesMetadataFaults
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Id/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Id/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Id/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Image/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Image/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Image/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Pod/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Pod/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Pod/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/IsInfra/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/IsInfra/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/IsInfra/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/IsService/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/IsService/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/IsService/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/OCIRuntime/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/OCIRuntime/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/OCIRuntime/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/EffectiveCaps/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/EffectiveCaps/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/EffectiveCaps/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/BoundingCaps/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/BoundingCaps/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/BoundingCaps/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Dependencies/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Dependencies/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Dependencies/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Status/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Status/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Status/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Running/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Running/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Running/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Paused/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Paused/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Paused/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Restarting/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Restarting/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Restarting/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Pid/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Pid/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Pid/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.User/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.User/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.User/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.WorkingDir/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.WorkingDir/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.WorkingDir/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Hostname/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Hostname/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Hostname/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Domainname/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Domainname/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Domainname/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Tty/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Tty/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Tty/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Volumes/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Volumes/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Volumes/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Env/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Env/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Env/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Labels.org.anv.discovery/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Labels.org.anv.discovery/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Labels.org.anv.discovery/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Privileged/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Privileged/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Privileged/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PublishAllPorts/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PublishAllPorts/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PublishAllPorts/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ReadonlyRootfs/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ReadonlyRootfs/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ReadonlyRootfs/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.NetworkMode/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.NetworkMode/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.NetworkMode/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PidMode/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PidMode/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PidMode/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.UTSMode/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.UTSMode/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.UTSMode/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.IpcMode/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.IpcMode/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.IpcMode/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupMode/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupMode/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupMode/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupManager/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupManager/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupManager/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.UsernsMode/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.UsernsMode/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.UsernsMode/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Memory/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Memory/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Memory/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.NanoCpus/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.NanoCpus/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.NanoCpus/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuPeriod/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuPeriod/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuPeriod/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuQuota/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuQuota/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuQuota/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PidsLimit/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PidsLimit/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PidsLimit/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.OomKillDisable/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.OomKillDisable/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.OomKillDisable/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.AutoRemove/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.AutoRemove/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.AutoRemove/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ContainerIDFile/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ContainerIDFile/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ContainerIDFile/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.VolumesFrom/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.VolumesFrom/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.VolumesFrom/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Links/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Links/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Links/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Tmpfs/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Tmpfs/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Tmpfs/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PortBindings/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PortBindings/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PortBindings/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Devices/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Devices/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Devices/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CapAdd/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CapAdd/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CapAdd/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CapDrop/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CapDrop/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CapDrop/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.GroupAdd/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.GroupAdd/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.GroupAdd/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Dns/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Dns/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Dns/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsOptions/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsOptions/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsOptions/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsSearch/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsSearch/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsSearch/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ExtraHosts/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ExtraHosts/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ExtraHosts/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupConf/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupConf/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupConf/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.Name/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.Name/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.Name/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.MaximumRetryCount/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.MaximumRetryCount/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.MaximumRetryCount/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.LogConfig.Type/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.LogConfig.Type/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.LogConfig.Type/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.SecurityOpt/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.SecurityOpt/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.SecurityOpt/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Binds/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Binds/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Binds/null
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Mounts/missing
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Mounts/wrong-type
+=== RUN   TestPodmanProfileRefusesMetadataFaults/Mounts/null
+--- PASS: TestPodmanProfileRefusesMetadataFaults (0.65s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Id/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Id/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Id/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Image/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Image/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Image/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Pod/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Pod/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Pod/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/IsInfra/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/IsInfra/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/IsInfra/null (0.01s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/IsService/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/IsService/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/IsService/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/OCIRuntime/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/OCIRuntime/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/OCIRuntime/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/EffectiveCaps/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/EffectiveCaps/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/EffectiveCaps/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/BoundingCaps/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/BoundingCaps/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/BoundingCaps/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Dependencies/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Dependencies/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Dependencies/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Status/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Status/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Status/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Running/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Running/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Running/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Paused/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Paused/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Paused/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Restarting/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Restarting/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Restarting/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Pid/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Pid/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Pid/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.User/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.User/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.User/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.WorkingDir/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.WorkingDir/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.WorkingDir/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Hostname/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Hostname/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Hostname/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Domainname/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Domainname/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Domainname/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Tty/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Tty/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Tty/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Volumes/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Volumes/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Volumes/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Env/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Env/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Env/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Labels.org.anv.discovery/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Labels.org.anv.discovery/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Labels.org.anv.discovery/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Privileged/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Privileged/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Privileged/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PublishAllPorts/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PublishAllPorts/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PublishAllPorts/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ReadonlyRootfs/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ReadonlyRootfs/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ReadonlyRootfs/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.NetworkMode/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.NetworkMode/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.NetworkMode/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PidMode/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PidMode/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PidMode/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.UTSMode/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.UTSMode/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.UTSMode/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.IpcMode/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.IpcMode/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.IpcMode/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupMode/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupMode/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupMode/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupManager/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupManager/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupManager/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.UsernsMode/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.UsernsMode/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.UsernsMode/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Memory/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Memory/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Memory/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.NanoCpus/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.NanoCpus/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.NanoCpus/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuPeriod/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuPeriod/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuPeriod/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuQuota/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuQuota/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuQuota/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PidsLimit/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PidsLimit/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PidsLimit/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.OomKillDisable/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.OomKillDisable/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.OomKillDisable/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.AutoRemove/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.AutoRemove/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.AutoRemove/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ContainerIDFile/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ContainerIDFile/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ContainerIDFile/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.VolumesFrom/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.VolumesFrom/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.VolumesFrom/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Links/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Links/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Links/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Tmpfs/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Tmpfs/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Tmpfs/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PortBindings/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PortBindings/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PortBindings/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Devices/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Devices/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Devices/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CapAdd/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CapAdd/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CapAdd/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CapDrop/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CapDrop/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CapDrop/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.GroupAdd/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.GroupAdd/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.GroupAdd/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Dns/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Dns/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Dns/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsOptions/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsOptions/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsOptions/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsSearch/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsSearch/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsSearch/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ExtraHosts/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ExtraHosts/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ExtraHosts/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupConf/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupConf/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupConf/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.Name/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.Name/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.Name/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.MaximumRetryCount/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.MaximumRetryCount/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.MaximumRetryCount/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.LogConfig.Type/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.LogConfig.Type/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.LogConfig.Type/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.SecurityOpt/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.SecurityOpt/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.SecurityOpt/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Binds/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Binds/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Binds/null (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Mounts/missing (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Mounts/wrong-type (0.00s)
+    --- PASS: TestPodmanProfileRefusesMetadataFaults/Mounts/null (0.00s)
+=== RUN   TestPodmanVolumeRefusesHostOrForeignStorage
+--- PASS: TestPodmanVolumeRefusesHostOrForeignStorage (0.01s)
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals/volume-Name
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals/volume-Driver
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals/volume-Scope
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals/volume-Mountpoint
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals/volume-UID
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals/volume-GID
+=== RUN   TestReviewPodmanMetadataAdditionalRefusals/volume-Labels
+--- PASS: TestReviewPodmanMetadataAdditionalRefusals (0.02s)
+    --- PASS: TestReviewPodmanMetadataAdditionalRefusals/volume-Name (0.00s)
+    --- PASS: TestReviewPodmanMetadataAdditionalRefusals/volume-Driver (0.00s)
+    --- PASS: TestReviewPodmanMetadataAdditionalRefusals/volume-Scope (0.00s)
+    --- PASS: TestReviewPodmanMetadataAdditionalRefusals/volume-Mountpoint (0.00s)
+    --- PASS: TestReviewPodmanMetadataAdditionalRefusals/volume-UID (0.00s)
+    --- PASS: TestReviewPodmanMetadataAdditionalRefusals/volume-GID (0.00s)
+    --- PASS: TestReviewPodmanMetadataAdditionalRefusals/volume-Labels (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.832s

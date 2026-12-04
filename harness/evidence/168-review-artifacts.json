@@ -1,0 +1,579 @@
+[
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final.md",
+    "saved_path": "harness/evidence/168-backend-review.md",
+    "sha256": "01ad6563bceddbce6d0644eb36b7177be041c3f5c5aabd952d401e9c04cf8e47"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final.hashes.json",
+    "saved_path": "harness/evidence/168-backend-review.hashes.json",
+    "sha256": "3c6ba82ef62813b15a9d32081fc57bbc0822192b027258bc15d448e9414f80cc"
+  },
+  {
+    "original_path": "/workspace/ANV/cmd/anv/main.go",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/cmd/anv/main.go.txt",
+    "sha256": "8f3fe7d478cee61f80f2ae72c2d0efc8d52459f8f6dbc11ea34ce52093eef6d5"
+  },
+  {
+    "original_path": "/workspace/ANV/cmd/anv/podman_capability.go",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/cmd/anv/podman_capability.go.txt",
+    "sha256": "3ebb635661cb8d2be6821ef3694ac6fb1835f09c3480646ff4b312e18a849497"
+  },
+  {
+    "original_path": "/workspace/ANV/cmd/anv/podman_capability_test.go",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/cmd/anv/podman_capability_test.go.txt",
+    "sha256": "3939d68d5b9a9092c772fa981ad802cc47d0cba532c418082da74c796c18aa11"
+  },
+  {
+    "original_path": "/workspace/ANV/internal/guard/podman_capability.go",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/internal/guard/podman_capability.go.txt",
+    "sha256": "84d6c02e12d72d42816439d03d8a6e664b374652bab0d44f9f24377a4a955099"
+  },
+  {
+    "original_path": "/workspace/ANV/internal/guard/podman_capability_test.go",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/internal/guard/podman_capability_test.go.txt",
+    "sha256": "e3d02a1849e53c2a15d2a4dcb824218009cc85a2825c2874473d6ba12b6ce2bf"
+  },
+  {
+    "original_path": "/workspace/ANV/internal/guard/podman_capability_acceptance_linux_test.go",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/internal/guard/podman_capability_acceptance_linux_test.go.txt",
+    "sha256": "2e655e311a5ba3f2de882cab1967565f644a3216f5ae08f789f6ad745501fe13"
+  },
+  {
+    "original_path": "/workspace/ANV/internal/guard/podman_work_acceptance_linux_test.go",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/internal/guard/podman_work_acceptance_linux_test.go.txt",
+    "sha256": "87661d9a882cff9eea876e3d023c189f403794a91dd2dc229e2913f0a46fdc15"
+  },
+  {
+    "original_path": "/workspace/ANV/harness/native_core.py",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/harness/native_core.py.txt",
+    "sha256": "d6ff00561d6dc6f57c0316be35e10b41f33e31af855b30756efe5435e699747e"
+  },
+  {
+    "original_path": "/workspace/ANV/harness/podman_discovery.py",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/harness/podman_discovery.py.txt",
+    "sha256": "3cbde297776cbaa31b186cb7aa2683a92e48d3a0acf09ae66cce72234eb7e8a0"
+  },
+  {
+    "original_path": "/workspace/ANV/harness/podman_capability_receipt.py",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/harness/podman_capability_receipt.py.txt",
+    "sha256": "e79402a365ebc78bf110eab230071fc2104c61a033f8c5441dc5da1555d6ee26"
+  },
+  {
+    "original_path": "/workspace/ANV/harness/test_podman_capability_receipt.py",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/harness/test_podman_capability_receipt.py.txt",
+    "sha256": "ae78abbeecd6b0f91092ba8f96d119425c4f55d83459f0aa6a987bde1f83fee2"
+  },
+  {
+    "original_path": "/workspace/ANV/harness/completion.py",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/harness/completion.py.txt",
+    "sha256": "b9aabd1dc81aaf83604184020636c363d09f1ee710fd8b681b0c624f27599bb1"
+  },
+  {
+    "original_path": "/workspace/ANV/harness/test_completion.py",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/harness/test_completion.py.txt",
+    "sha256": "cd68ca89c53cbd04ac0c46582d1a23e69b67f47e7368311ea1cc8d642b5f316c"
+  },
+  {
+    "original_path": "/workspace/ANV/.github/workflows/verify.yml",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/.github/workflows/verify.yml",
+    "sha256": "656448ca99f90410024d9ada4bdd7181158c095b52e1e2cc931320f4fb3c1266"
+  },
+  {
+    "original_path": "/workspace/ANV/docs/BACKEND_CHECKS.md",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/docs/BACKEND_CHECKS.md",
+    "sha256": "bb555ed2dac076d66a372ede41d181bac4c26f62f04180f17ceb1ebdf397d82e"
+  },
+  {
+    "original_path": "/workspace/ANV/README.md",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/README.md",
+    "sha256": "774bbbfc88623269446b217e3821dc217d0afe13fc65c552497f3d5b16267a47"
+  },
+  {
+    "original_path": "/workspace/ANV/docs/design/BACKENDS.md",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "sources/docs/design/BACKENDS.md",
+    "sha256": "c9f104e190255232f5691a6e93e7f542bcbd1651e1ec1684bc6dc6fbf85b299e"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/168-go-controls.log",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/168-go-controls.log",
+    "sha256": "f74b69c8a41873ed65075fb21534113378e89aacae1ccaac1428bb6b5e9cccf7"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/168-nested-binding-controls.py",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/168-nested-binding-controls.py.txt",
+    "sha256": "95bb923f6392cd4c9d9d8720379051be03c94dac92d833ccf88a4a7eaecb67aa"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/168-final-capture-positive.log",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/168-final-capture-positive.log",
+    "sha256": "3a98fd22dd489dde760c6f7465bbaa87d5901d6441f62ad28ab3c12b107206a3"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/scope.json",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/scope.json",
+    "sha256": "40082066dea7bc5a9b3d1fec210327158b7e1b8d5c70d08a68c8b0d7b6086bb0"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/old-capture-test-promoted-readfrom.log",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/old-capture-test-promoted-readfrom.log",
+    "sha256": "3e160d6f5bce8ca4cf74b9e71122f3ee80ea0edbd02794281ad46aca058590f0"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/missing-import-fingerprint.log",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/missing-import-fingerprint.log",
+    "sha256": "88ed6913520b7e67e94d9a037895ebae8ade368d5419625105641d7ab0e98bb3"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/168-source-parity.log",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/168-source-parity.log",
+    "sha256": "e68e0a7f851b1724e976d97faa6abe35fa83fafc6249f2ce66752656ce9ea05b"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/168-nested-before.log",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/168-nested-before.log",
+    "sha256": "c2695926830bd3c258c3bc283b5ed547d0ec1ca07cc970de9831a9c44c32b909"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/168-source-parity.py",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/168-source-parity.py.txt",
+    "sha256": "914d29ac9bdd30c9ffe3c5a33bd0f8dd1c3f9fbcc5bc722bf587bfb6888d5097"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/168-receipt-controls.log",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/168-receipt-controls.log",
+    "sha256": "a4ec61b37bb63ca817cb52ed5deb58a8f1e1d6cfd60cbbbd13872f82cf067392"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/RELEASE_GATE.json",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/RELEASE_GATE.json",
+    "sha256": "cc73d680176df864f1fdca0a02fd605e08fd3b1ed86ad8b60c1c2947a16e5b74"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/final-capture-test-promoted-readfrom.log",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/final-capture-test-promoted-readfrom.log",
+    "sha256": "3b8db86cbbc03d1e2bc50b747a920f8a246f19a3346e3108d4e7b8e91a52d508"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/168-oracle-mutation-controls.py",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/168-oracle-mutation-controls.py.txt",
+    "sha256": "42e3cc8511717ac12804fab082105a6767ae5c2a59cabb261f920110fa346eb0"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/168-initial-nested-float.log",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/168-initial-nested-float.log",
+    "sha256": "ed8d8238cfe0392d7f27d2a3ba405cbe6376622e6408adca50be51e534b7d7b0"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/168-oracle-mutation-controls.log",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/168-oracle-mutation-controls.log",
+    "sha256": "ca0f79b21a03deed58b6c694b2410e7969ee734f1785065a1abe4591712a5599"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/168-nested-final.log",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/168-nested-final.log",
+    "sha256": "9605f65e7c9f7b427c43d379fa44371053295453d5cf52f26a7a9d83a238ff5b"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/168-import-closure-control.log",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "controls/168-import-closure-control.log",
+    "sha256": "b4f5e076fb4b166b87d34e4921eb6fbdc45087ff6439bea980a9122a2b537b1e"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/before-nested-binding-fix/harness/podman_capability_receipt.py",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "intermediate/before-nested-binding-fix/harness/podman_capability_receipt.py.txt",
+    "sha256": "fbcde5dd3b1d7fd090897edf799401f765c7d1a0f88fb414920606002d249b48"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/before-nested-binding-fix/harness/test_podman_capability_receipt.py",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "intermediate/before-nested-binding-fix/harness/test_podman_capability_receipt.py.txt",
+    "sha256": "47e2c82c927acc0a1cf9b1b2425b50b37122c4635500c5b25995992ac6feece1"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-final-3uggairk/before-capture-oracle-fix/internal/guard/podman_capability_acceptance_linux_test.go",
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_entry": "intermediate/before-capture-oracle-fix/internal/guard/podman_capability_acceptance_linux_test.go.txt",
+    "sha256": "25ef637ee6432c35c3c62baf7ee77c1669f8e8f0352bf78ff597ca946b3823e9"
+  },
+  {
+    "saved_path": "harness/evidence/168-backend-review-files.zip",
+    "archive_sha256": "373236e21c1f7f2389d4cc55fbdda0437dacc109e332954704d92f7b7a75d06e"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-security-capability-final.md",
+    "saved_path": "harness/evidence/168-security-review.md",
+    "sha256": "58c2c1d75f51e4dcc3d5923f898e5eab0fb9133f2f54b41a62bd262822692c1e"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-security-capability-final.hashes.json",
+    "saved_path": "harness/evidence/168-security-review.hashes.json",
+    "sha256": "92bd42dfe672a36dbd4b50620ab6158b562322ec0ea86d37e042719f014c5e26"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-security-capture-test-addendum.md",
+    "saved_path": "harness/evidence/168-security-capture-test-addendum.md",
+    "sha256": "c2f2b6486be2f06fd92bf2def1ec12e1a87465e12cc74b61359a6736b5a1204e"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-security-capture-test-addendum.hashes.json",
+    "saved_path": "harness/evidence/168-security-capture-test-addendum.hashes.json",
+    "sha256": "f257aa494817284ca7089912939e6804f4bd0d533a46e5419999386a780d9c24"
+  },
+  {
+    "original_path": "/workspace/ANV/cmd/anv/main.go",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/cmd/anv/main.go.txt",
+    "sha256": "8f3fe7d478cee61f80f2ae72c2d0efc8d52459f8f6dbc11ea34ce52093eef6d5"
+  },
+  {
+    "original_path": "/workspace/ANV/cmd/anv/podman_capability.go",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/cmd/anv/podman_capability.go.txt",
+    "sha256": "3ebb635661cb8d2be6821ef3694ac6fb1835f09c3480646ff4b312e18a849497"
+  },
+  {
+    "original_path": "/workspace/ANV/cmd/anv/podman_capability_test.go",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/cmd/anv/podman_capability_test.go.txt",
+    "sha256": "3939d68d5b9a9092c772fa981ad802cc47d0cba532c418082da74c796c18aa11"
+  },
+  {
+    "original_path": "/workspace/ANV/internal/guard/podman_capability.go",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/internal/guard/podman_capability.go.txt",
+    "sha256": "84d6c02e12d72d42816439d03d8a6e664b374652bab0d44f9f24377a4a955099"
+  },
+  {
+    "original_path": "/workspace/ANV/internal/guard/podman_capability_test.go",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/internal/guard/podman_capability_test.go.txt",
+    "sha256": "e3d02a1849e53c2a15d2a4dcb824218009cc85a2825c2874473d6ba12b6ce2bf"
+  },
+  {
+    "original_path": "/workspace/ANV/internal/guard/podman_capability_acceptance_linux_test.go",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/internal/guard/podman_capability_acceptance_linux_test.go.txt",
+    "sha256": "2e655e311a5ba3f2de882cab1967565f644a3216f5ae08f789f6ad745501fe13"
+  },
+  {
+    "original_path": "/workspace/ANV/internal/guard/podman_work_acceptance_linux_test.go",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/internal/guard/podman_work_acceptance_linux_test.go.txt",
+    "sha256": "87661d9a882cff9eea876e3d023c189f403794a91dd2dc229e2913f0a46fdc15"
+  },
+  {
+    "original_path": "/workspace/ANV/harness/native_core.py",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/harness/native_core.py.txt",
+    "sha256": "d6ff00561d6dc6f57c0316be35e10b41f33e31af855b30756efe5435e699747e"
+  },
+  {
+    "original_path": "/workspace/ANV/harness/podman_discovery.py",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/harness/podman_discovery.py.txt",
+    "sha256": "3cbde297776cbaa31b186cb7aa2683a92e48d3a0acf09ae66cce72234eb7e8a0"
+  },
+  {
+    "original_path": "/workspace/ANV/harness/podman_capability_receipt.py",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/harness/podman_capability_receipt.py.txt",
+    "sha256": "e79402a365ebc78bf110eab230071fc2104c61a033f8c5441dc5da1555d6ee26"
+  },
+  {
+    "original_path": "/workspace/ANV/harness/test_podman_capability_receipt.py",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/harness/test_podman_capability_receipt.py.txt",
+    "sha256": "ae78abbeecd6b0f91092ba8f96d119425c4f55d83459f0aa6a987bde1f83fee2"
+  },
+  {
+    "original_path": "/workspace/ANV/harness/podman_cleanup_receipt.py",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/harness/podman_cleanup_receipt.py.txt",
+    "sha256": "574f7ddc06645e34d84e2f6031e2a3344b9f9565262b59a0b15343a0aaeb9370"
+  },
+  {
+    "original_path": "/workspace/ANV/harness/completion.py",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/harness/completion.py.txt",
+    "sha256": "b9aabd1dc81aaf83604184020636c363d09f1ee710fd8b681b0c624f27599bb1"
+  },
+  {
+    "original_path": "/workspace/ANV/harness/test_completion.py",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/harness/test_completion.py.txt",
+    "sha256": "cd68ca89c53cbd04ac0c46582d1a23e69b67f47e7368311ea1cc8d642b5f316c"
+  },
+  {
+    "original_path": "/workspace/ANV/.github/workflows/verify.yml",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/.github/workflows/verify.yml",
+    "sha256": "656448ca99f90410024d9ada4bdd7181158c095b52e1e2cc931320f4fb3c1266"
+  },
+  {
+    "original_path": "/workspace/ANV/docs/BACKEND_CHECKS.md",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/docs/BACKEND_CHECKS.md",
+    "sha256": "bb555ed2dac076d66a372ede41d181bac4c26f62f04180f17ceb1ebdf397d82e"
+  },
+  {
+    "original_path": "/workspace/ANV/README.md",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/README.md",
+    "sha256": "774bbbfc88623269446b217e3821dc217d0afe13fc65c552497f3d5b16267a47"
+  },
+  {
+    "original_path": "/workspace/ANV/docs/design/BACKENDS.md",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "sources/docs/design/BACKENDS.md",
+    "sha256": "c9f104e190255232f5691a6e93e7f542bcbd1651e1ec1684bc6dc6fbf85b299e"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/cmd/anv/security_capability_status_test.go",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/cmd/anv/security_capability_status_test.go.txt",
+    "sha256": "cfdc15e79334baa6d96d0c30d998b55f123774017f0a375bb61408cf91f881b6"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/harness/security_capability_receipt_controls.py",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/harness/security_capability_receipt_controls.py.txt",
+    "sha256": "ef4f2bc6f0046f4ba4da249d527f28d2e272a9f0988868c2c2e5d6c2f5cc8e4d"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/fixed/harness/security_capability_receipt_fixed_controls.py",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/fixed/harness/security_capability_receipt_fixed_controls.py.txt",
+    "sha256": "7b28c1c12deaa8182bf8becb83d706832916d6e65ce5a02c851bed55f7105b12"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/fixed/harness/security_capability_import_controls.py",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/fixed/harness/security_capability_import_controls.py.txt",
+    "sha256": "dd921523e7171a0a918d41ef06d08d50d500a0a3418a2986de397015ce95c987"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/fixed/harness/security_binding_type_control.py",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/fixed/harness/security_binding_type_control.py.txt",
+    "sha256": "2e64bc0eaea1fda7472e29fb4ae78fc2a4558ed2f452ff8d918badb0fbe01534"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/focused-go-before.log",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/focused-go-before.log",
+    "sha256": "357afe9b63178bec2e228184a8da95fb814632d5722d5d5173a735aa74b87d22"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/focused-go-fixed.log",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/focused-go-fixed.log",
+    "sha256": "619b6de37c831b83538f66fca6248b2c54168efd3f037cb7eeb19497b817fc09"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/status-cancel-before.log",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/status-cancel-before.log",
+    "sha256": "20c069f2e77b236402b1f815e59e967e661bed49491ccc14a6d225ee368cdff1"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/python-before.log",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/python-before.log",
+    "sha256": "d3a04b629aa7b2a80e0cd88c071c55b45027ed0e7fe199e4103a9fb137fb8b9e"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/python-final.log",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/python-final.log",
+    "sha256": "5881331cc57622b2884914c47f46385e1fe99dd2438d03a49e89ce2f4d18d043"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/receipt-controls-before.log",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/receipt-controls-before.log",
+    "sha256": "d1624a14457d4222c6fad3173c0fbda9c2d12c2a9b6ffc036857fadcc42366e1"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/receipt-controls-before.json",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/receipt-controls-before.json",
+    "sha256": "d1624a14457d4222c6fad3173c0fbda9c2d12c2a9b6ffc036857fadcc42366e1"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/receipt-controls-fixed-final.log",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/receipt-controls-fixed-final.log",
+    "sha256": "07e8bb6bbcb22a2d5d1b1f35df399e7b674aefed67c45bab6b03115b76821f1d"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/receipt-controls-fixed.json",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/receipt-controls-fixed.json",
+    "sha256": "f2a56263762e313ef359b06b085f25fb163211bb8bf455d2a95f38f6f3f0fbe7"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/import-controls-fixed.log",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/import-controls-fixed.log",
+    "sha256": "80147f92f0a77bda2f30afd7f46889ae1ebc04bc7f65a92b9c4a667565e8c668"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/binding-types-before.log",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/binding-types-before.log",
+    "sha256": "e0dd7f73d9271aa2c4751a13ec9048380e46ef0cbcd6608f5f9f17211f520bde"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/binding-types-fixed.log",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/binding-types-fixed.log",
+    "sha256": "a07ea888c52bf21b1ce8a9bd0b0971bac21d73646c4d8e1184c88b0975322e25"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/receipt-before-binding-fix.py",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/receipt-before-binding-fix.py.txt",
+    "sha256": "fbcde5dd3b1d7fd090897edf799401f765c7d1a0f88fb414920606002d249b48"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-security-168-xc0jm20u/capture-test-final.go",
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_entry": "controls/capture-test-final.go.txt",
+    "sha256": "2e655e311a5ba3f2de882cab1967565f644a3216f5ae08f789f6ad745501fe13"
+  },
+  {
+    "saved_path": "harness/evidence/168-security-review-files.zip",
+    "archive_sha256": "575daa898c5e10b465c8b18094bb6ed86d0fe9a0417da9817e023f9d934b8cc3"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-early.md",
+    "saved_path": "harness/evidence/168-backend-early.md",
+    "sha256": "d34d08cde7689114fb11fd409e928c5d5e21c9ecb94fe5a59e5bec09d897040a"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-backend-early.hashes.json",
+    "saved_path": "harness/evidence/168-backend-early.hashes.json",
+    "sha256": "066b05d7f430175ad2ee267f6bc45ab3ba1035918d36e5cf99f51f07fe564d6a"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-security-capability-early.md",
+    "saved_path": "harness/evidence/168-security-early.md",
+    "sha256": "6e872f49fa91d40be04d74127ead8411186944694d2f3b36bde6088de53c2370"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-security-capability-early.hashes.json",
+    "saved_path": "harness/evidence/168-security-early.hashes.json",
+    "sha256": "c54016e7674188fb769084bfff119efd348f951f293d6c291290a24e5a6529dd"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-focused-initial.txt",
+    "saved_path": "harness/evidence/168-author-focused-initial.txt",
+    "sha256": "9f0269b4d694a81e3b7f0778fcca1a56c4458b7c67f6bb5f371fbc263f004993"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-focused.txt",
+    "saved_path": "harness/evidence/168-author-focused.txt",
+    "sha256": "845955c1fe3e1429b80dec71451814ae0c1485d10bb91f74c2c9618229e5ce13"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-focused-fixed.txt",
+    "saved_path": "harness/evidence/168-author-focused-fixed.txt",
+    "sha256": "482e6b0196f426ff073360137bb5c2a36c525c7debe17d9ad1e5a4597871aecb"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-focused-capture-fixed.txt",
+    "saved_path": "harness/evidence/168-author-focused-capture-fixed.txt",
+    "sha256": "616d8d1f2c9842d18f2836c663af873e75b17717e9491425cf177dc5ebcacba5"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-receipt.txt",
+    "saved_path": "harness/evidence/168-author-receipt.txt",
+    "sha256": "fa97c80fc3eb7334a7712f41052656d9ec705f0053004a58704211e91a7526ad"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-receipt-fixed.txt",
+    "saved_path": "harness/evidence/168-author-receipt-fixed.txt",
+    "sha256": "9d5822f16af9b5fe0e4ad15771f3fd6c5f0262b26a6ebc83b6ec6bd52bf2d655"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-receipt-typed-fixed.txt",
+    "saved_path": "harness/evidence/168-author-receipt-typed-fixed.txt",
+    "sha256": "6bdff07fdc138a5a5f4194affc0c860a207398c8c95f4ca6da6a15c0bae861b2"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-race.txt",
+    "saved_path": "harness/evidence/168-author-race.txt",
+    "sha256": "4a164c1985633bb3032c25eb643ea2f51c10443330629118b4e537fc6c51d3b4"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-race-final.txt",
+    "saved_path": "harness/evidence/168-author-race-final.txt",
+    "sha256": "e868b67936ef82a855f0a3231d5586bdcddea859dc2f37bf469afa7575446319"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-vet-final.txt",
+    "saved_path": "harness/evidence/168-author-vet-final.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-python-typed-final.txt",
+    "saved_path": "harness/evidence/168-author-python-typed-final.txt",
+    "sha256": "2154ab7673c0333b5305a575c43cc070d42a05695b6e8ad36cbe29b5d559956b"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-completion-tests-final.txt",
+    "saved_path": "harness/evidence/168-author-completion-tests-final.txt",
+    "sha256": "3786a1ff87e24ada4b69043db810e15dcac86fe560f21af760a402e652490479"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-completion.txt",
+    "saved_path": "harness/evidence/168-author-completion.txt",
+    "sha256": "86a6a0626d185eef046e17eb0588bf2c62ae12447a23c8c0ca81ba70ac6b8cf4"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-required-complete.txt",
+    "saved_path": "harness/evidence/168-author-required-complete.txt",
+    "sha256": "fb57e2173821299c3f4393f126f98fddb29331df637b64cd7ed782b4156ffdd1"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-168-inspect-native.py",
+    "saved_path": "harness/evidence/168-author-inspect-native.py.txt",
+    "sha256": "8090d4d280aba1f596eff775d7d0d33d417b576a5ec3f7010b394da06aefd166"
+  }
+]

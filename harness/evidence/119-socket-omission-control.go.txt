@@ -1,0 +1,25 @@
+// Standalone source-shaped control; not linked Moby and not a daemon test.
+// Uses the pinned Moby Tarballer.Do policy: log/ignore addTarFile errors,
+// continue walking, then close tar normally. FileInfoHeader socket rejection
+// is exercised on a real local synthetic Unix socket.
+package main
+import("archive/tar";"bytes";"encoding/json";"io";"net";"os";"path/filepath";"strings")
+func main(){
+ root,err:=os.MkdirTemp("/workspace/scratch","anv-119-socket-");must(err);defer os.RemoveAll(root)
+ must(os.WriteFile(filepath.Join(root,"keep.txt"),[]byte("keep\n"),0600))
+ sock:=filepath.Join(root,"selected.txt");ln,err:=net.Listen("unix",sock);must(err);defer ln.Close()
+ var out bytes.Buffer;tw:=tar.NewWriter(&out);var skipped []string
+ must(filepath.WalkDir(root,func(p string,d os.DirEntry,e error)error{
+  if e!=nil{skipped=append(skipped,"walk");return nil}
+  fi,e:=os.Lstat(p);if e!=nil{skipped=append(skipped,"lstat");return nil}
+  h,e:=tar.FileInfoHeader(fi,"");if e!=nil{skipped=append(skipped,filepath.Base(p)+": "+e.Error());return nil}
+  name,e:=filepath.Rel(root,p);must(e);if name!="."{name="./"+filepath.ToSlash(name)};if fi.IsDir(){name+="/"};h.Name=name;h.Format=tar.FormatPAX
+  must(tw.WriteHeader(h));if fi.Mode().IsRegular(){b,e:=os.ReadFile(p);must(e);_,e=tw.Write(b);must(e)};return nil
+ }));must(tw.Close())
+ tr:=tar.NewReader(bytes.NewReader(out.Bytes()));var names []string
+ for{h,e:=tr.Next();if e==io.EOF{break};must(e);names=append(names,h.Name);_,e=io.Copy(io.Discard,tr);must(e)}
+ fi,err:=os.Lstat(sock);must(err);raw:=out.Bytes();zeros:=len(raw)>=1024&&bytes.Equal(raw[len(raw)-1024:],make([]byte,1024));present:=false;for _,n:=range names{if strings.HasSuffix(n,"selected.txt"){present=true}}
+ r:=map[string]any{"classification":"LOCAL_STDLIB_SOURCE_SHAPED_NOT_DAEMON","socket_exists":fi.Mode()&os.ModeSocket!=0,"skipped":skipped,"tar_members":names,"candidate_present_in_tar":present,"complete_512_framing":len(raw)%512==0,"two_zero_footer_blocks":zeros,"logical_eof":true,"bytes":len(raw)}
+ if !r["socket_exists"].(bool)||present||!zeros||len(skipped)!=1{panic("control failed")};must(json.NewEncoder(os.Stdout).Encode(r))
+}
+func must(e error){if e!=nil{panic(e)}}

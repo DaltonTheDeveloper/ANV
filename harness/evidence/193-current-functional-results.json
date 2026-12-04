@@ -1,0 +1,33 @@
+{
+  "observed_source_head": "392ae317cb1c05e750e56048f32f730195481c7e",
+  "credential_free_run_id": 47297845216,
+  "native_run_id": 47297856490,
+  "native_core_six": "PASS by exact-source job steps; full historical bundles not replayed",
+  "native_linux_both_jobs": "PASS",
+  "native_owner_preparation": {
+    "linux/amd64": "PASS",
+    "linux/arm64": "PASS",
+    "darwin/amd64": "PASS",
+    "darwin/arm64": "PASS",
+    "windows/amd64": "FAIL private-staging runtime HResult-2146233087",
+    "windows/arm64": "FAIL; detailed payload not inspected"
+  },
+  "mac_homebrew_both": "FAIL; ARM install command0 then installed-mode assertion; Intel payload not inspected",
+  "native_assembly": "SKIPPED",
+  "online_policy_and_actual_codex_image_capability": "PASS",
+  "real_openssh": "FAIL quiesce-fixture-children; complete sample: root sleeping1/zombie1, listener descendants0/service-account0; no current capability receipt",
+  "provider_auth_read_or_sent": false,
+  "actual_model_executed": false,
+  "full_product_completion": false,
+  "source193_corrections_native_qualified": false,
+  "verify": "Unit macOS/Linux, isolation, completion-contract and artifacts PASS; full-product-completion FAIL as mandatory scope remains incomplete",
+  "cancelled_unchanged_runs": [
+    47297856605,
+    47297856489,
+    47297856526,
+    47297856471,
+    47297856454
+  ],
+  "cancelled_runs_confer_qualification": false,
+  "implementation_and_reviews": "harness/evidence/193-usable-intent-and-workflow-repairs.md"
+}

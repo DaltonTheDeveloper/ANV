@@ -1,0 +1,28 @@
+{
+  "observed_source_head": "935940bf2351125bfd38ccf2721e08de37c63cae",
+  "native_run_id": 47307644032,
+  "native_core_and_owner_install_import_staging_all_six": "PASS by current exact-source step status",
+  "linux_and_windows_complete_jobs_both_architectures": "PASS",
+  "macos_packages_both": "FAIL; assembly SKIPPED",
+  "arm64": {
+    "job_id": 144954616039,
+    "artifact_id": 15827132546,
+    "zip_bytes": 6471296,
+    "zip_sha256": "9b3630ea370410466c888e6b44e0cee03fcd7f1970f271c4d80e764fae192b98",
+    "observed": "Eleven public archives fetch; native installed0555/owner/group/link/version and RubyABI pass. bundle install --local exits7; Bundler4 uses app_cache rather than staged GEM_HOME/cache.",
+    "new_fix": "Explicit verified private BUNDLE_PATH and BUNDLE_CACHE_PATH with shared gems disabled; exact under-sandbox path/cache preflight before local installation."
+  },
+  "amd64": {
+    "job_id": 144954615997,
+    "artifact_id": 15827172647,
+    "zip_bytes": 1147,
+    "zip_sha256": "431c0f204a34a0c21b4278bf607fe0c9b252964b820397e585e374bbb0ab7270",
+    "observed": "Cached Homebrew5b90 Gemfile contains exact Ruby-version-only conditional absent from ARMf0 source; closed parser refuses it before fetch/account/driver.",
+    "new_fix": "Recognize only the exact known five-line declaration block with its selector absent; no evaluation or general Ruby if/DSL support."
+  },
+  "new_mac_fixes_native_qualified": false,
+  "actual_authenticated_coding_workflow": "UNPASSED; last designated-secret check missing in47301297743",
+  "interactive_implementation": "Separate in-progress unstaged source; actual TUI compatibility/guarded native/provider qualification still pending",
+  "full_product_completion": false,
+  "mandatory_gate_definitions_reduced": false
+}

@@ -1,0 +1,46 @@
+{
+  "source_commit": "01a413befb2d6dc5cfc86763ff0bfe893ec3d129",
+  "run_id": 47017207026,
+  "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/47017207026",
+  "captured_utc": "2026-12-03 02:09:00 UTC",
+  "classification": "EXACT_SIX_NATIVE_SHARDS_STARTED_NOT_QUALIFIED",
+  "qualification_pass": false,
+  "jobs": [
+    {
+      "id": 143949560598,
+      "name": "podman-finite-work-arm64-legacy",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 143949560881,
+      "name": "podman-finite-work-amd64-signed",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 143949560972,
+      "name": "podman-finite-work-arm64-signed",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 143949560981,
+      "name": "podman-finite-work-arm64-recovery",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 143949560993,
+      "name": "podman-finite-work-amd64-recovery",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 143949561061,
+      "name": "podman-finite-work-amd64-legacy",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ]
+}

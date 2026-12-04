@@ -1,0 +1,74 @@
+{
+  "source_commit": "94db03a98f1a2e7ad3f24ce4a39d74ef4136be2f",
+  "native_run": 46996749717,
+  "pty_run": 46996749161,
+  "reviewed_run": 46996749138,
+  "artifacts": [
+    {
+      "id": 15668605777,
+      "name": "native-core-windows-arm64",
+      "run_id": 46996749717,
+      "digest": "sha256:6b4247d8adc7b28734092bd06d7ad50d6a235d49acdd99244e13d481e2bc808d"
+    },
+    {
+      "id": 15668456946,
+      "name": "native-core-darwin-amd64",
+      "run_id": 46996749717,
+      "digest": "sha256:03af658d8a8b387e3f5b1956fd24e428ce31d3df321e8e0f14893e53eb66ab4f"
+    },
+    {
+      "id": 15668165465,
+      "name": "native-core-linux-arm64",
+      "run_id": 46996749717,
+      "digest": "sha256:055d5f9c418d00aede6d2508ed0337d8c9437546e010391c158d799b42dc406d"
+    },
+    {
+      "id": 15667706037,
+      "name": "native-core-linux-amd64",
+      "run_id": 46996749717,
+      "digest": "sha256:50f259f03a3e2f042687d4c978d96f4c49b302c2c64dfc555713281b620e2837"
+    },
+    {
+      "id": 15666014745,
+      "name": "anv-six-native-development-candidate",
+      "run_id": 46996749717,
+      "digest": "sha256:757bf43a870dc13f141ee5f8ce22577b77cc505db624dc7f4b6b40e7cd47510b"
+    },
+    {
+      "id": 15665779362,
+      "name": "native-core-windows-amd64",
+      "run_id": 46996749717,
+      "digest": "sha256:d8d9033343e6a04c78d4d5f0533bac0baf6eb689235000bdd02a2f5b3d798dda"
+    },
+    {
+      "id": 15665349774,
+      "name": "native-core-darwin-arm64",
+      "run_id": 46996749717,
+      "digest": "sha256:9d5725a7bf493ea63acd054baab3de4eff228742a899a4a8b7f5e4a3984edb48"
+    },
+    {
+      "id": 15668416341,
+      "name": "pty-workspace-amd64",
+      "run_id": 46996749161,
+      "digest": "sha256:1684e9b17e1d6431860ea920ace1b3731c2360c4d0c774972aa140a98883c913"
+    },
+    {
+      "id": 15666633850,
+      "name": "pty-workspace-arm64",
+      "run_id": 46996749161,
+      "digest": "sha256:8629bec522b517883ed6bc03a1b5a0db7697d5bf9bd2a9b6e083f47af69a20a3"
+    },
+    {
+      "id": 15667901187,
+      "name": "reviewed-workspace-amd64",
+      "run_id": 46996749138,
+      "digest": "sha256:b45a922d6eb6559cc95f325cff3cf7a4b14215e3687f88caa048cf0bd013a71e"
+    },
+    {
+      "id": 15666164168,
+      "name": "reviewed-workspace-arm64",
+      "run_id": 46996749138,
+      "digest": "sha256:ac85381fb21629c21213067ad0d8cd544365066db261e6d9bb11d79fc8933093"
+    }
+  ]
+}

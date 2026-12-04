@@ -1,0 +1,11 @@
+# Independent review: Windows composed Unicode correction
+
+Verdict: no scoped blocker in the three frozen files from author manifest061a5416. Final hashes matched before/after review; snapshot: `/workspace/scratch/anv198-composed-unicode-review-3p02c7g8`.
+
+The decoder accepts a release only for a nonzero-character VK_MENU event. Ordinary releases remain ignored; malformed key-down values/repeat0 remain refused. Alt+numpad digits and non-enhanced NumLock-off keypad intermediates are suppressed only without Ctrl/Shift. Modifier-only records can occur between surrogate halves without becoming input. Real enhanced Alt-arrow, Alt-letter and AltGr text retain their existing paths. The bounded UTF16 pair/repeat validation and output buffer/take state remain intact; there is no arbitrary key-up forwarding, new input source, auth read or host/global standard-handle replacement.
+
+The fixture keeps the exact A+emoji+arrow bytes while separating closed ASCII/Unicode/arrow failure stages. All three share the original single five-second context; the overall15-second deadline and resize/input/restore/cancellation/cleanup predicates remain unchanged. Reads are limited to each expected segment, preserving later bytes for the next segment. No skip or deadline increase is added.
+
+Independently ran the existing exact-production decoder extraction once:17 key cases plus malformed/viewport controls PASS under -race in1.018s. keys.go byte hash equals production; only numeric Windows constants/layout stand-ins are used. This is inert logic testing, not a native Windows/API/layout qualification. Author cross-build/vet results are separate and were not replayed; no historical/native job or binary bundle was fetched.
+
+The current observed combined-input failure did not capture raw native key records. This review identifies the specific decoder deficiency and narrow correction; it does not claim those exact records caused the native timeout. Next actual native runs must still pass I/O/Unicode/resize/restoration, foreign-mode refusal and matched write-cancel/join. No native Windows, provider/model, guarded workflow or full-product completion is inferred. Production endpoint admission, mode/thread cancellation and restoration APIs are unchanged.

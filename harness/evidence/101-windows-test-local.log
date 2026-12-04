@@ -1,0 +1,24 @@
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/data
+    podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=true stat_error=stat /tmp/TestPodmanLivePublicationOriginalHandleClosuredata3049690656/003/synthetic-data-2548812066: file already closed
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/lifetime
+    podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=true stat_error=stat /tmp/TestPodmanLivePublicationOriginalHandleClosurelifetime2201523420/003/synthetic-data-4111838361: file already closed
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/parent
+    podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=true stat_error=stat /tmp/TestPodmanLivePublicationOriginalHandleClosureparent2491118891/003/synthetic-data-784374842: file already closed
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/session
+    podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=true stat_error=stat /tmp/TestPodmanLivePublicationOriginalHandleClosuresession3227241195/003/synthetic-data-4036878690: file already closed
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/journal
+    podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=true stat_error=stat /tmp/TestPodmanLivePublicationOriginalHandleClosurejournal1218946388/003/synthetic-data-3742900416: file already closed
+=== RUN   TestPodmanLivePublicationOriginalHandleClosure/seal
+    podman_live_publication_test.go:117: synthetic-owned-file closed_read=true stat_closed=true stat_error=stat /tmp/TestPodmanLivePublicationOriginalHandleClosureseal1727759868/003/synthetic-data-2243515159: file already closed
+--- PASS: TestPodmanLivePublicationOriginalHandleClosure (0.30s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/data (0.05s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/lifetime (0.06s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/parent (0.06s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/session (0.04s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/journal (0.04s)
+    --- PASS: TestPodmanLivePublicationOriginalHandleClosure/seal (0.06s)
+=== RUN   TestPodmanLivePublicationFullBoundaryPreservation
+--- PASS: TestPodmanLivePublicationFullBoundaryPreservation (0.01s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.348s

@@ -1,0 +1,5 @@
+CHECKPOINT 400194fef380542bcaab51b6edfdf24c3190063c
+CLONE /workspace/scratch/anv-tool-stream-fresh-replay-9zyq5ebk/repo
+PASS fresh single-branch clone; PR object absent; alternates absent before replay
+Verified12ZIP digests, exact Git archives,6native build pairs/cross-run binaries,4native tool-parity/basic-forward/two-scoped-fault bundles and preserved CPU samples. Full release remains BLOCKED.
+PASS fresh offline replay with no original repository PR-object dependency

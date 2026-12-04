@@ -1,0 +1,11 @@
+{
+  "base_commit": "059818e9eeb5c0ca7e2a992f687adf507dd3260e",
+  "files": {
+    "packaging/install-worker.py": "e25ab294cf5d4878882c5f195f41036299434cefeb1a34d64925838c1a0c2012",
+    "packaging/test_install_worker.py": "37b922f978a421f296f020c1679124cc23ffbcfbb3e99e4e6e35c6790057558d",
+    "docs/WORKER_INSTALL.md": "deaf07869482cc0815cdfc27eb6ff64a0c7ad723fa3d5db86784f33bfd3663ad"
+  },
+  "scope": "fresh native root Linux Docker worker installer; resolved drop-in refusal before activation; no guard/protocol/Go/workflow changes",
+  "actual_native_installer_qualified": false,
+  "supersedes_manifest_sha256": "733218feee625daf7b1396f81aaa73b7108d65d64f9cf6877d52bb18e7ba74a8"
+}

@@ -1,0 +1,51 @@
+{
+  "baseline": "b113b0d4322fd23a0f594703e2b00cdfbe5151a0",
+  "scope": "Six-source SIGTERM retained-refusal native acceptance fixture/harness/workflow; runtime unchanged",
+  "reviewed_source_sha256": {
+    "internal/guard/podman_cancel_acceptance_linux_test.go": "b9447e333da0221da811143a38473b42ca10f7d9551559810da626bd4846f114",
+    "internal/guard/podman_cancel_control_linux_test.go": "1f7580c928bd7823a7f1d64a8741efc82be9326c21de87134369942875bf09b6",
+    "internal/guard/podman_work_acceptance_linux_test.go": "bd2bdec2392015dc8894d9c5c9426122a4a95db057b1c0c7c2b75cf44b7dc7a1",
+    "harness/podman_work_pty.py": "68e406bf9f4f48ce1b2fa1cb1037aa293a5e26300a1b7a5d392815c7c3f64f5a",
+    "harness/podman_discovery.py": "e53ee7184faa3f1ed439c3784193db91a437be6b1c1ec0b8ecd8ef20879f3071",
+    ".github/workflows/podman-pty.yml": "b7c87969d4e2b428c914aa58595edcdafa1642cf70c0d5d75fa370807354d20f"
+  },
+  "initial_source_sha256": {
+    "internal/guard/podman_cancel_acceptance_linux_test.go": "215acec28f2acad451e38d6c20b45e8ad541df242d53237214d463fa0d2f4c1b",
+    "internal/guard/podman_cancel_control_linux_test.go": "927391187591736cf01e1dd204be5935f9a7072142cde0a00f9a6f20426bd0df",
+    "internal/guard/podman_work_acceptance_linux_test.go": "daee92af2adadacfa31d2bc3bbd69455c229ce42571b7f385e716f953f6e6e9f",
+    "harness/podman_work_pty.py": "dd14554b568f7c18d927414c5b39e04a53d60e6cee851c8471ee940344aabde9",
+    "harness/podman_discovery.py": "0a5cbdaf4b431e9d4e760156966104222f468a3970f2626d2d0743c6d9f44476",
+    ".github/workflows/podman-pty.yml": "b7c87969d4e2b428c914aa58595edcdafa1642cf70c0d5d75fa370807354d20f"
+  },
+  "snapshot": "/workspace/scratch/anv-149-backend-gi_wivem",
+  "evidence_sha256": {
+    "initial-manifest.json": "077d2dd16bf7b4181876a7e83a3ab3d009a7884515d718f757136b60f2504c44",
+    "initial-findings.md": "454f36a6362abc3cfe7247e5825d78c9856a8a92293d16caf7c31e7ac4767fa6",
+    "initial-waitdelay-control.log": "9b939ee6e8bb942d86c01183bab01a3d89a696d33b4ab9c9b159ef427ab2e11f",
+    "initial-waitdelay-control.json": "c731c159f79fb36218caf6a576bedc61e792241f46c2041d713a31afdda93475",
+    "initial-type-control.json": "a65fe2b276cfa226ff11ab22d5dc46091360fe6b0a819e74b50df8bd897b8272",
+    "discovery-type-control.py": "d8186c029c04383f175e40164ee0e1193a72c479279bdb6b129870cede8176e7",
+    "final-validation.json": "cf93efd51d2ede2c34b0f01811882d49fefdaf4ccb60262ba95162b452e7f51e",
+    "fixed-waitdelay-control.log": "71cf4212103aa5a300775bd239dc94e487797c182e751570a7712f1767b21027",
+    "final-owned-signal-race.log": "0d9cfe71d8b8daefaae8bea0faa0d2a2f461e98d465de55ea5ed23f0e6213edc",
+    "final-type-control.log": "08b7a28c5c4709aecc61884cc9493a222888768d97c7493b53d8dd859fed157e",
+    "final-diagnostic-fragment.py": "662799f99cebe12a3081855a0bdea19dd9832582b2268169298d77fb3bbb908b",
+    "final-diagnostic-control.json": "28001c1a4deda65ce4671e9998a70adfd4c3faebfc7d3c81bb57d2e1b509fbbf",
+    "final-static-checks.json": "0e420ccefb2112eaacf5db05fa5f744a832fe402b9399a62e54a3df4c70589f1",
+    "waitdelay-control/main.go": "cc1d275b6f0757b16be1f07c62f3a1e11788a7ecd2e3927b6880b4ee831456df",
+    "fixed-waitdelay-control/main.go": "ef07e1ebdd97e1004be7c3c21419f9329993e792918517fc21b04d0e52f2570c"
+  },
+  "validation": {
+    "owned_child_race_exit": 0,
+    "owned_child_subcases": 10,
+    "guard_seconds": 1.949,
+    "type_positive": 2,
+    "type_negative": 10,
+    "diagnostic_positive": 1,
+    "diagnostic_negative": 7,
+    "fixed_waitdelay_counterexample_refused": true,
+    "diff_check_exit": 0,
+    "provider_native_execution": false
+  },
+  "report_sha256": "6218566a01cf96abfe9591210de62b2b2985ab06965ed0b48f00f82381703e68"
+}

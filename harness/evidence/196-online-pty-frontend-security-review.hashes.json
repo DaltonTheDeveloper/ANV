@@ -1,0 +1,12 @@
+{
+  "commands_sha256": "aeb94373cc3964a08ca65ffb4cfba8b29d65f723731c536b5931e47f908e2479",
+  "control_sha256": "26654c27a94dc902429a17b32a31d2ff5679eed76aceb77dc3551eee7cd3160c",
+  "kind": "anv194-online-pty-frontend-security-review-1",
+  "review_sha256": "b9fd441390490d12dc2b00e73228b82dc417631ef192e715d3be61cdb1fd6cb3",
+  "source_sha256": {
+    "cmd/anv/agent_work.go": "f851600205738c922e38f3a8db7e69e45c78edbd9b0a006d442d4c170f15d95b",
+    "cmd/anv/agent_work_pty.go": "f760f2e15011b77864d012d18a1bda11879c1dde8fbf21e8ba12b539a0309860",
+    "cmd/anv/agent_work_pty_test.go": "e430a681b131d91c836e9bb8349d0096b6bc3687c00408240727f51f0f0073c5",
+    "cmd/anv/main.go": "9e0f1be4ceae3a9a5a7772bdac50b3568727556f9524bef940a36b07bc8c38f7"
+  }
+}

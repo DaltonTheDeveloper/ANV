@@ -1,0 +1,18 @@
+{
+  "initial_base_commit": "059818e9eeb5c0ca7e2a992f687adf507dd3260e",
+  "initial_tested_source_sha256": {
+    "packaging/install-worker.py": "9e807381122aecc1346c81a7e2e3a586cfdbc570db3df4151f8982d304aa15f9",
+    "packaging/test_install_worker.py": "c0726d9b5f95136d5db933b29ba62368ab73f1cdfa293beb6c0be46905da2989",
+    "docs/WORKER_INSTALL.md": "951f11975f086b79693eaf043de69e9469ed20624cea549ec88bda739e7a59a3"
+  },
+  "final_refreshed_source_sha256": {
+    "packaging/install-worker.py": "e25ab294cf5d4878882c5f195f41036299434cefeb1a34d64925838c1a0c2012",
+    "packaging/test_install_worker.py": "37b922f978a421f296f020c1679124cc23ffbcfbb3e99e4e6e35c6790057558d",
+    "docs/WORKER_INSTALL.md": "deaf07869482cc0815cdfc27eb6ff64a0c7ad723fa3d5db86784f33bfd3663ad"
+  },
+  "scope": "root preflight/input canonicalization/public policy/exact SSH+sudo/no ambient authority; lifecycle/systemd reviewed separately",
+  "snapshot": "/workspace/scratch/anv-security-worker-install-ss8ewqii",
+  "report_sha256": "8484148ea94b1a3d8396df2da68c10220755a494d349c01570af390c26caf1ab",
+  "initial_11_tests_log_sha256": "f96d2f47c0cf48ecadf285238ee86fd46d8c00eaf161961d617affc7d6c63d7c",
+  "assigned_function_parity_sha256": "9298f2c9011f4c0a35baa0685013e0ef084cd3a9c1ae98ce7b7ed3d8e52f8590"
+}

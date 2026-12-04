@@ -1,0 +1,95 @@
+{
+  "classification": "ACTUAL_LOCAL_LINUX_AMD64_KEYLESS_DEVELOPMENT_CLI_ONLY",
+  "development_binary_sha256": "fc6e549380865b8555106cecd00316267b836f783ae06476cb07bf25ea0f1f99",
+  "build_recipe": "Go1.27.4 CGO0 trimpath/buildvcs=false stripped no buildid; dirty development checkout, not candidate package",
+  "manifest": {
+    "domain": "ANV-NATIVE-APPLICATION-BUNDLE-1",
+    "version": 1,
+    "os": "linux",
+    "architecture": "amd64",
+    "profile": "native-binary-1",
+    "entry": "application",
+    "size": 8622204,
+    "sha256": "fc6e549380865b8555106cecd00316267b836f783ae06476cb07bf25ea0f1f99"
+  },
+  "manifest_sha256": "f66d51233fe6a79e82d21c8d16ca2d8eeabe14599c426643937152d9b4b20f12",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/anv171-development-cli",
+        "app-stage",
+        "/tmp/anv171-owner-flow-1q_2oug6/inputs/input",
+        "/tmp/anv171-owner-flow-1q_2oug6/bundle"
+      ],
+      "exit_code": 0,
+      "stdout": "owner-private application bundle staged: sha256=f66d51233fe6a79e82d21c8d16ca2d8eeabe14599c426643937152d9b4b20f12; execution and credential delivery unsupported\n",
+      "stderr": "",
+      "empty_stdin_writer_retained_until_process_and_output_eof": true
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv171-development-cli",
+        "app-check",
+        "/tmp/anv171-owner-flow-1q_2oug6/bundle",
+        "f66d51233fe6a79e82d21c8d16ca2d8eeabe14599c426643937152d9b4b20f12"
+      ],
+      "exit_code": 0,
+      "stdout": "owner-private application bundle matches reviewed digest; execution and credential delivery unsupported\n",
+      "stderr": "",
+      "empty_stdin_writer_retained_until_process_and_output_eof": true
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv171-development-cli",
+        "app-check",
+        "/tmp/anv171-owner-flow-1q_2oug6/bundle",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n",
+      "empty_stdin_writer_retained_until_process_and_output_eof": true
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv171-development-cli",
+        "app-stage",
+        "/tmp/anv171-owner-flow-1q_2oug6/inputs/input",
+        "/tmp/anv171-owner-flow-1q_2oug6/bundle"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n",
+      "empty_stdin_writer_retained_until_process_and_output_eof": true
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv171-development-cli",
+        "app-check",
+        "/tmp/anv171-owner-flow-1q_2oug6/bundle",
+        "f66d51233fe6a79e82d21c8d16ca2d8eeabe14599c426643937152d9b4b20f12"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n",
+      "empty_stdin_writer_retained_until_process_and_output_eof": true
+    },
+    {
+      "argv": [
+        "/workspace/scratch/anv171-development-cli",
+        "app-check",
+        "/tmp/anv171-owner-flow-1q_2oug6/bundle",
+        "f66d51233fe6a79e82d21c8d16ca2d8eeabe14599c426643937152d9b4b20f12"
+      ],
+      "exit_code": 0,
+      "stdout": "owner-private application bundle matches reviewed digest; execution and credential delivery unsupported\n",
+      "stderr": "",
+      "empty_stdin_writer_retained_until_process_and_output_eof": true
+    }
+  ],
+  "original_unchanged": true,
+  "bundle_application_executed": false,
+  "vault_key_or_authority_created": false,
+  "six_native_acceptance": false,
+  "full_product_completion": false
+}

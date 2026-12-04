@@ -1,0 +1,15 @@
+{
+  "source_head": "61513c6227bab68534fa614b218c5c7b81ba5108",
+  "run_id": 47272052872,
+  "job_id": 144836751650,
+  "artifact_id": 15811802293,
+  "zip_bytes": 2535,
+  "zip_sha256": "fc6cd41c5aa321ac6993cb58ae1eb3c42c0bcd39e09e01eff44ca2d20e516b1e",
+  "root_online_protocol_13_cases": "PASS",
+  "legacy_dispatch_and_config_bytes": "PASS",
+  "native_online_policy": "FAIL netns-firewall 4.47s",
+  "transaction": "a725979f74edb732326019cfd60ac282",
+  "real_codex": "SKIPPED by failed dependency before credential access",
+  "specific_firewall_cause": "unknown",
+  "full_product_completion": false
+}

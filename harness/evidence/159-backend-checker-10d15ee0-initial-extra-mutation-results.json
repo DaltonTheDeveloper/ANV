@@ -1,0 +1,23 @@
+[
+  {
+    "case": "hidden-native-init",
+    "expected_pass": false,
+    "observed_pass": true,
+    "exit_code": 0,
+    "provider_sha256": "6e8e19acdbca0124c41d7543cd5bef8a37041d115c939e64f7086dbd3298d1fa"
+  },
+  {
+    "case": "parameter-replaced-by-global",
+    "expected_pass": false,
+    "observed_pass": true,
+    "exit_code": 0,
+    "provider_sha256": "1414224efa5a9d6219385edc69c9856487aaddb6cb08258c3dfb2e992d4b12be"
+  },
+  {
+    "case": "reordered-ack-native",
+    "expected_pass": false,
+    "observed_pass": false,
+    "exit_code": 1,
+    "provider_sha256": "3e04950405a62bdcfa289e700984e596d743eea426964a32bebec60268c94a28"
+  }
+]

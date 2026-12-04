@@ -1,0 +1,20 @@
+{
+  "kind": "anv197-darwin-bounded-fixture-handoff-1",
+  "source": "internal/ownerterminal/terminal_darwin_test.go",
+  "source_sha256": "25a86fa14569c9be2358bcfd0d7914b9a41e5438cd23feefb3b73476fe3450b1",
+  "production": "internal/ownerterminal/terminal_darwin.go",
+  "production_sha256": "d0ae81b476d178c1f5a85135d13695fd70f40ac9c3d7a8120f3a1796dcbbc401",
+  "production_changed": false,
+  "snapshot": "/workspace/scratch/anv197-darwin-bounded-fixture-shcokrde",
+  "report": "/workspace/scratch/anv197-darwin-bounded-fixture-findings.md",
+  "report_sha256": "655749e5c90b68263145552192393490a8e452639c9fec41ba1cdcb451711a7a",
+  "pure_control_directory": "/workspace/scratch/anv197-darwin-stage-control-q7t5zzaj",
+  "validation": {
+    "darwin_amd64_compile_vet": "PASS",
+    "darwin_arm64_compile_vet": "PASS",
+    "pure_extracted_control_race": "PASS1.028s",
+    "original_child_assertions_preserved": "exact body equality excluding only stage calls",
+    "actual_native_execution": "not run locally; original predicate cause unknown"
+  },
+  "independent_reviewer": "root"
+}

@@ -1,0 +1,88 @@
+{
+  "classification": "FAILED_FIRST_RETIREMENT_IMAGE_BINDING_ATTEMPT",
+  "application_source_commit": "4d22ca946de64b7b42ff672148edb1ad97443f61",
+  "artifacts": [
+    {
+      "run_id": 46832527496,
+      "id": 15580652184,
+      "name": "podman-discovery-amd64",
+      "digest": "sha256:f2ac60710917b490243b6cbfe487425212dc2be4c28bb960c07d15567387a44c",
+      "source_commit": "4d22ca946de64b7b42ff672148edb1ad97443f61",
+      "qualification_pass": false,
+      "managed_report_sha256": "e2e95b4ca32f9e10f7affdfb7851970ac121fda3f15a33e77235463b27583fb0",
+      "stdout_file": "082-first-retirement-amd64-push-stdout.txt",
+      "stdout_sha256": "acb76341e6f2b563393323efe6aa8021f84c2853652e9e9799592a4fcaf3ede0",
+      "failed_exit_code": 1,
+      "cleanup_errors": [
+        "source-free lifecycle unresolved or failed; original mutation completion not established, exact fixture retained",
+        "cannot establish container absence"
+      ],
+      "native_capture_not_reached": true
+    },
+    {
+      "run_id": 46832527496,
+      "id": 15579878136,
+      "name": "podman-discovery-arm64",
+      "digest": "sha256:f7c645fd67d5ec6aee524477ca1b4c268ae18e8233f7019602441bc817d9c137",
+      "source_commit": "4d22ca946de64b7b42ff672148edb1ad97443f61",
+      "qualification_pass": false,
+      "managed_report_sha256": "ec9d7d9e91b02bb9e7ca5d2ca79f5414b402f2c4e57ef569dadf238177c13b1f",
+      "stdout_file": "082-first-retirement-arm64-push-stdout.txt",
+      "stdout_sha256": "9caa11d1d52537312f5b16d240f9bb7646e44a9642f77fc9a4d392a3a0358dc6",
+      "failed_exit_code": 1,
+      "cleanup_errors": [
+        "source-free lifecycle unresolved or failed; original mutation completion not established, exact fixture retained",
+        "cannot establish container absence"
+      ],
+      "native_capture_not_reached": true
+    },
+    {
+      "run_id": 46832537221,
+      "id": 15580813512,
+      "name": "podman-discovery-arm64",
+      "digest": "sha256:ba127f1e5fd2dc54cf3f406b07d54660405546189fdfcd3b2e33adc90c099006",
+      "source_commit": "2263d3ad7d1222ae7826e976c3b3076479bfbe44",
+      "qualification_pass": false,
+      "managed_report_sha256": "20c1c8757d9aacf3893af4f649fbb25f762781b1e11645d0b9aab670db1b97c9",
+      "stdout_file": "082-first-retirement-arm64-pr-stdout.txt",
+      "stdout_sha256": "1b5fff949de2051ec72b295b3cfa2b405ce42d0c3200eb5d0aef7f600e456991",
+      "failed_exit_code": 1,
+      "cleanup_errors": [
+        "source-free lifecycle unresolved or failed; original mutation completion not established, exact fixture retained",
+        "cannot establish container absence"
+      ],
+      "native_capture_not_reached": true
+    },
+    {
+      "run_id": 46832537221,
+      "id": 15579144913,
+      "name": "podman-discovery-amd64",
+      "digest": "sha256:86cd86d5d47fdaa8c0671d752756fd8f47a59871075e2977fb7beb8f65b6258b",
+      "source_commit": "2263d3ad7d1222ae7826e976c3b3076479bfbe44",
+      "qualification_pass": false,
+      "managed_report_sha256": "8b9a7cbe34c69cb0e2747edb2efd7ba4cd87ad8c462f0c722276f919c62b6e18",
+      "stdout_file": "082-first-retirement-amd64-pr-stdout.txt",
+      "stdout_sha256": "14a2cc65fdb3458bee152444ab7fe2e4559e662e02f5b448f984c142b017ace2",
+      "failed_exit_code": 1,
+      "cleanup_errors": [
+        "source-free lifecycle unresolved or failed; original mutation completion not established, exact fixture retained",
+        "cannot establish container absence"
+      ],
+      "native_capture_not_reached": true
+    }
+  ],
+  "observed": "All4actual managed native Linux amd64/arm64 push/PR fixtures fail closed at capture actual live retirement locator with generic guard refusal, after3earlier facts/one strict kernel measurement. No retirement locator, finite exec, retirement proof or lifecycle qualification is accepted. The exact internal failing branch was not retained in the original generic message.",
+  "source_diagnosis": "newPodmanLifecycle stores bare64 image digest. captureRetirement passed w.image directly to makeV2Binding, whose v2Binding.valid requires ^sha256:[0-9a-f]{64}$. This deterministic input-format mismatch prevents binding; validators remain strict. Fix canonicalizes that caller input at both binding brackets and adds actual image equality assertion. Subsequent native qualification must pass independently.",
+  "weakened_boundary": false,
+  "full_product_complete": false,
+  "fix_local_validation": {
+    "command": "PATH=/workspace/scratch/toolchain/go/bin:$PATH make verify",
+    "exit_code": 0,
+    "log": "082-imagefix-local-verify.log",
+    "log_sha256": "c49e0b4c76eb76e87e05bd8c1e37b90af480f280226dcd87bfac1101c66f6d9b",
+    "changed_sources_sha256": {
+      "internal/guard/retirement.go": "73d2e3456e070e3f79a723e1ab760f36ff16332dffcc58a935eaae8a2f20f465",
+      "harness/podman_discovery.py": "a2315884aa2f8cf86c171327201178bcc348290b46e0eb0f20f08b2547c49da8"
+    }
+  }
+}

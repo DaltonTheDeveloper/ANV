@@ -1,0 +1,128 @@
+#!/usr/local/bin/python3
+"""Fixed interactive Codex entrypoint inside ANV's admitted outer sandbox.
+
+Separate limited provider auth reaches only login's dedicated credential-file
+stdin. Coding gets a private guest PTY after login, never auth stdin. A bounded
+guest relay answers only fixed startup queries; host terminal queries stay blocked.
+This wrapper alone does not attest where an owner deliberately executes it.
+"""
+import os
+from pathlib import Path
+import stat
+import subprocess
+import sys
+from anv_codex_terminal import run_terminal
+
+AUTH=Path('/anv-agent-auth')
+KEY=AUTH/'provider-key'
+CODEX='/usr/local/bin/codex'
+ACCEPTANCE_PREFIX='ANV_SYNTHETIC_DEVELOPER_ACCEPTANCE_V1\n'
+CONFIG=('approval_policy = "never"\n'
+        'sandbox_mode = "danger-full-access"\n'
+        'web_search = "disabled"\n'
+        '[analytics]\nenabled = false\n'
+        '[feedback]\nenabled = false\n'
+        '[otel]\nexporter = "none"\n')
+
+# Authored source-free tool/input control, not a Codex TUI/model positive. No
+# provider-key access exists on this branch. Ready remains the separate finite
+# TLS/tool capability; this control is used only by explicit native fixtures.
+TTY_CONTROL="""import os,termios,time
+assert all(os.isatty(fd) for fd in (0,1,2))
+size=os.get_terminal_size(1)
+assert size.lines==24 and size.columns==80
+before=termios.tcgetattr(0)
+raw=termios.tcgetattr(0)
+raw[0] &= ~(termios.BRKINT|termios.ICRNL|termios.INPCK|termios.ISTRIP|termios.IXON)
+raw[1] &= ~termios.OPOST
+raw[2] &= ~(termios.CSIZE|termios.PARENB)
+raw[2] |= termios.CS8
+raw[3] &= ~(termios.ECHO|termios.ICANON|termios.IEXTEN|termios.ISIG)
+raw[6][termios.VMIN]=1
+raw[6][termios.VTIME]=0
+try:
+    termios.tcsetattr(0,termios.TCSANOW,raw)
+    os.write(1,b'ANV_ONLINE_TTY_CAPABILITY_READY\\n')
+    received=b''
+    while len(received)<2:
+        part=os.read(0,2-len(received))
+        assert part
+        received+=part
+    assert received==b'x\\n'
+    deadline=time.monotonic()+5
+    while True:
+        resized=os.get_terminal_size(1)
+        if resized.lines==40 and resized.columns==100:
+            break
+        assert time.monotonic()<deadline
+        time.sleep(.025)
+    os.write(1,b'ANV_ONLINE_TTY_CAPABILITY_PASS\\n')
+finally:
+    termios.tcsetattr(0,termios.TCSANOW,before)
+    assert termios.tcgetattr(0)==before
+"""
+
+
+def environment(capability=False):
+    home=AUTH/('tty-capability-home' if capability else 'tty-home')
+    codex_home=AUTH/('tty-capability-codex' if capability else 'tty-codex')
+    temporary=AUTH/'tmp'
+    for directory in [home,codex_home,temporary]:directory.mkdir(mode=0o700)
+    (codex_home/'config.toml').write_text(CONFIG)
+    return {'PATH':'/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
+            'HOME':str(home),'CODEX_HOME':str(codex_home),'TMPDIR':str(temporary),
+            'TERM':'xterm-256color','LANG':'C.UTF-8','LC_ALL':'C.UTF-8',
+            'CODEX_TUI_DISABLE_KEYBOARD_ENHANCEMENT':'1',
+            'TOKIO_WORKER_THREADS':'2','RAYON_NUM_THREADS':'2'}
+
+
+def main():
+    if not __debug__ or len(sys.argv)!=3 or sys.argv[1]!='--task':return 64
+    task=sys.argv[2]
+    if not task or len(task.encode('utf-8'))>12000 or '\x00' in task:return 64
+    if (os.getuid()!=65534 or os.geteuid()!=65534 or Path.cwd()!=Path('/work') or
+            not all(os.isatty(fd) for fd in (0,1,2))):return 77
+    root=AUTH.lstat()
+    if not stat.S_ISDIR(root.st_mode) or root.st_uid!=65534 or root.st_mode&0o077:return 77
+    if task=='ANV_ONLINE_TTY_CAPABILITY':
+        controlled=subprocess.run([CODEX,'-c','sandbox_mode="danger-full-access"','sandbox','--',
+                                   '/usr/local/bin/python3','-I','-c',TTY_CONTROL],
+                                  env=environment(True),close_fds=True,timeout=30)
+        return 0 if controlled.returncode==0 else 77
+    env=environment()
+    if task.startswith(ACCEPTANCE_PREFIX):
+        # Same explicit signed synthetic-fixture grammar as the finite image
+        # wrapper. No key descriptor is opened, read or inherited by this probe.
+        # Owner UTF-8 enrollment need not end in LF. Frame the first immutable
+        # receipt line without stripping or accepting arbitrary terminal bytes.
+        if os.write(1,b'\n')!=1:raise OSError('Fixture receipt framing refused')
+        boundary=subprocess.run(['/usr/local/libexec/anv-online-verify','--online-boundaries-only'],
+                                stdin=subprocess.DEVNULL,env=env,close_fds=True,timeout=15)
+        if boundary.returncode!=0:return 77
+        task=task[len(ACCEPTANCE_PREFIX):]
+    fd=os.open(KEY,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC)
+    try:
+        info=os.fstat(fd)
+        if (not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_uid!=65534 or
+                info.st_mode&0o077 or not 8<=info.st_size<=16384):return 77
+        with os.fdopen(os.dup(fd),'rb') as credential:
+            login=subprocess.run([CODEX,'login','--with-api-key'],stdin=credential,
+                                 stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
+                                 env=env,close_fds=True,timeout=30)
+        if login.returncode!=0:
+            os.write(2,b'ANV_CODEX_TTY_DEDICATED_LOGIN_FAILED\n')
+            return 78
+    finally:
+        os.close(fd)
+    # Fixed documented external-container deployment mode from process start;
+    # no inner-policy retry, daemon/backend fallback or host execution path.
+    argv=[CODEX,'--strict-config','--no-daemon','--no-alt-screen',
+          '--sandbox','danger-full-access','--ask-for-approval','never','--cd','/work','--',task]
+    return run_terminal(argv,env)
+
+
+if __name__=='__main__':
+    try:raise SystemExit(main())
+    except (OSError,ValueError,subprocess.SubprocessError):
+        os.write(2,b'ANV_CODEX_TTY_WRAPPER_REFUSED\n')
+        raise SystemExit(77)

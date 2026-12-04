@@ -1,0 +1,27 @@
+File: podman-profile.test
+Build ID: bfe5d0207d1e5ff5384ba23ac4333fd23f1ffffe
+Type: cpu
+Time: 2026-12-03 03:21:17 UTC
+Duration: 51.56s, Total samples = 50.84s (98.61%)
+Showing nodes accounting for 41.56s, 81.75% of 50.84s total
+Dropped 434 nodes (cum <= 0.25s)
+Showing top 18 nodes out of 77
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     50.07s 98.49%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).current
+         0     0%     0%     49.72s 97.80%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanServiceRoot).validate
+         0     0%     0%     48.72s 95.83%  github.com/DaltonTheDeveloper/ANV/internal/guard.currentServiceToolFingerprint
+         0     0%     0%     48.60s 95.59%  github.com/DaltonTheDeveloper/ANV/internal/guard.streamServiceToolDigest
+         0     0%     0%     48.53s 95.46%  io.CopyBuffer
+         0     0%     0%     48.53s 95.46%  io.copyBuffer
+         0     0%     0%     41.56s 81.75%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0%     0%     41.56s 81.75%  crypto/internal/fips140/sha256.block
+    41.56s 81.75% 81.75%     41.56s 81.75%  crypto/internal/fips140/sha256.blockSHANI
+         0     0% 81.75%     31.66s 62.27%  github.com/DaltonTheDeveloper/ANV/internal/guard.TestPodmanJournaledForward
+         0     0% 81.75%     31.66s 62.27%  testing.tRunner
+         0     0% 81.75%     31.62s 62.20%  github.com/DaltonTheDeveloper/ANV/internal/guard.fixtureJournaledForward
+         0     0% 81.75%     23.92s 47.05%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).current
+         0     0% 81.75%     21.30s 41.90%  github.com/DaltonTheDeveloper/ANV/internal/guard.podmanObserver.resource
+         0     0% 81.75%     20.91s 41.13%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).execFinite
+         0     0% 81.75%     19.89s 39.12%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*journaledPodman).native
+         0     0% 81.75%     18.72s 36.82%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*podmanAPI).dial
+         0     0% 81.75%     18.64s 36.66%  net/http.(*Transport).dialConn

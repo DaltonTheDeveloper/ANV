@@ -1,0 +1,62 @@
+import base64,hashlib,json,re,shutil,sys,zipfile
+from pathlib import Path
+root=Path('/workspace/ANV');out=root/'harness/evidence';sys.path.insert(0,str(root/'harness'))
+from podman_pty_rejected_receipt import validate_pty_rejected_row,CLASSIFICATION
+source='0100041be5d9eb40dcc8cea5e0330ffba7edcf3c';checkout='391c2883bf6b22cee63335aa646d1f29884422cc'
+driver_sha=hashlib.sha256((root/'harness/podman_work_pty.py').read_bytes()).hexdigest()
+items=json.loads(Path('/workspace/scratch/anv-162-161-artifacts.json').read_text());rows=[]
+for item in items:
+ path=Path(item['local_path']);raw=path.read_bytes();sha=hashlib.sha256(raw).hexdigest()
+ assert len(raw)==item['size_in_bytes'] and 'sha256:'+sha==item['digest']
+ with zipfile.ZipFile(path) as z:
+  infos=z.infolist();assert len(infos)<100 and len({i.filename for i in infos})==len(infos)
+  assert sum(i.file_size for i in infos)<8_000_000 and all(i.file_size<4_000_000 and not i.filename.startswith('/') and '..' not in Path(i.filename).parts for i in infos)
+  d=json.loads(z.read('discovery.json'));assert d['source_commit']==checkout
+  row=dict(name=item['name'],artifact_id=item['id'],run_id=item['workflow_run']['id'],bytes=len(raw),sha256=sha)
+  row['entries']=[dict(name=i.filename,bytes=i.file_size,sha256=hashlib.sha256(z.read(i)).hexdigest()) for i in infos]
+  if item['name'].endswith('-rejected'):
+   work,terminal=d['integrated_finite_work'],d['interactive_work_terminal']
+   assert d['qualification_pass'] is True and work['classification']==terminal['classification']==CLASSIFICATION
+   assert work['qualification_pass'] is True and terminal['qualification_pass'] is True
+   assert work['rejected_result_cleanup_only'] is terminal['rejected_result_cleanup_only'] is True
+   assert work['interactive_normal_only'] is False and work['postrun_authority_refusal_only'] is False
+   assert work['expected_case_count']==len(work['cases'])==len(terminal['case_reports'])==len(terminal['interactions'])==3
+   arch='arm64' if 'arm64' in item['name'] else 'amd64';projected='pty-signed' in item['name']
+   assert d['host']['system']=='Linux' and d['host']['machine']==('aarch64' if arch=='arm64' else 'x86_64')
+   assert work['uid']==terminal['uid']==0 and work['image']=='sha256:'+d['work_image']['Id']
+   assert work['owner_cli_used'] is True and re.fullmatch('[0-9a-f]{64}',work['owner_cli_sha256'])
+   assert all(work[k] is False for k in ['public_work_admitted','pty_qualified','active_cancellation_cleanup_qualified','full_product_completion'])
+   assert all(terminal[k] is False for k in ['public_work_admitted','active_cancellation_cleanup_qualified','full_product_completion'])
+   assert terminal['independent_owner_cases'] is True and terminal['original_termios_restored_before_fixture_cleanup'] is True
+   assert terminal['driver_sha256']==driver_sha
+   assert [(r['projected'],r['mode']) for r in work['cases']]==[(projected,m) for m in ['rejected-125','rejected-130','rejected-255']]
+   log=z.read('work-normal.log');assert len(log)==d['work_normal_log']['size_bytes'] and hashlib.sha256(log).hexdigest()==d['work_normal_log']['sha256'] and json.loads(log)==terminal
+   captured={k:base64.b64decode(terminal[k+'_base64'],validate=True) for k in ['terminal','owner_stderr']}
+   assert sum(map(len,captured.values()))<=1<<20
+   assert all(hashlib.sha256(v).hexdigest()==terminal[k+'_sha256'] for k,v in captured.items())
+   assert b''.join(base64.b64decode(c['owner_stderr_base64'],validate=True) for c in terminal['case_reports'])==captured['owner_stderr']
+   for case,row_case,mode in zip(terminal['case_reports'],work['cases'],['rejected-125','rejected-130','rejected-255']):
+    validate_pty_rejected_row(row_case,work['image'])
+    assert all(case[k] is True for k in ['qualification_pass','terminal_eof','owner_stderr_eof','owner_result_text_withheld','rejected_result_cleanup_only','original_termios_restored_before_fixture_cleanup'])
+    assert not case.get('fixture_forced_kill',False) and 'error_type' not in case and 'owner_verified_status_footer_observed' not in case
+    assert case['driver_sha256']==driver_sha and len(case['interactions'])==1 and case['interactions'][0]['restored_before_fixture_cleanup'] is True
+    assert case['work_observation']['cases']==[row_case] and case['work_observation']['expected_case_count']==1
+    owner=base64.b64decode(case['owner_stderr_base64'],validate=True);term=base64.b64decode(case['terminal_base64'],validate=True)
+    protected=[json.loads(line.split(b'=',1)[1]) for line in owner.splitlines() if line.startswith(b'ANV_PODMAN_WORK_NORMAL_OBSERVATION=')]
+    assert protected==[case['work_observation']] and case['exit_code']==0 and b'--- SKIP:' not in owner and b'--- FAIL:' not in owner
+    expected_label=('true' if projected else 'false')+'-'+mode
+    assert b'ANV_PODMAN_PTY_CASE_BEGIN='+expected_label.encode() in owner and b'ANV_PODMAN_PTY_CASE_END='+expected_label.encode() in owner
+    for marker in [b'PTY session completed;',b'PTY session ended;',b'reviewed patch exported',b'verified agent exit status',b'agent exit status',b'ANV_PODMAN_WORK_NORMAL_OBSERVATION=',b'synthetic-project-value',b'synthetic-host-only']:assert marker not in term
+    lines=term.replace(b'\r\n',b'\n').splitlines();assert b'ANV_REVIEWED_DONE' in lines and b'ANV_REVIEWED_TTY_SUBPROCESS' in lines
+   row.update(component_pass=True,cases=3,native_arch=arch,image=work['image'],owner_cli_sha256=work['owner_cli_sha256'],driver_sha256=driver_sha,strict_unchanged_receipt_checks=True,independently_verified_numeric_guest_status=False)
+  else:
+   assert d['qualification_pass'] is False
+   lines=[line[:800] for command in d.get('commands',[]) for field in ['stdout','stderr'] for line in command.get(field,'').splitlines() if 'test.go:' in line or line.startswith('--- FAIL:')]
+   closed_error=str(d.get('error',''));closed_error=closed_error if closed_error.startswith('product service readiness failed:') else ''
+   row.update(component_pass=False,observed_lines=lines,closed_readiness_error=closed_error,cause='unknown',cleanup_or_resource_absence_claim=False)
+  saved='162-161-'+item['name']+'.zip';shutil.copyfile(path,out/saved);row['archive_path']='harness/evidence/'+saved;rows.append(row)
+assert len(rows)==8 and sum(r.get('cases',0) for r in rows)==12 and sum(r['component_pass'] for r in rows)==4
+result=dict(source_commit=source,actual_checkout=checkout,both_full_git_trees='38a6c56e560a3caf9af5a9baebc893cc93f63542',scope='12 canonical PTY rejected-range cleanup/no-result component cases; configured125/130/255 are not numeric-status receipts or real process-signal termination tests',inspection='author bounded original ZIP/API size/SHA/source/full-tree/log/protected observation/unchanged receipt replay; no independent native execution or packaged-byte proof',artifacts=rows,whole_cohort_pass=False,full_product_complete=False,cohort=dict(total=69,success=64,failure=5),fifth_failure='required full-product gate')
+(out/'162-161-native-results.json').write_text(json.dumps(result,indent=2)+'\n')
+shutil.copyfile('/workspace/scratch/anv-162-161-final-jobs.json',out/'162-161-final-jobs.json')
+print('Verified4originalPTYpositiveZIPs/12cases andretained4failureZIPs; all8 APIbytes/SHA/source/tree/logbounds checked.')

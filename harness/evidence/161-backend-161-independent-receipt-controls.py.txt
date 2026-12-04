@@ -1,0 +1,31 @@
+import base64,copy,json,sys
+from pathlib import Path
+s=Path(__file__).parent
+sys.path.insert(0,str(s/'harness'))
+from test_podman_pty_rejected_receipt import receipt,encode_records,IMAGE
+from podman_pty_rejected_receipt import validate_pty_rejected_row
+from podman_cleanup_receipt import _record_chain
+cases=['before-agent-start','after-terminal','wrong-control-id','missing-ack','too-many-controls','unknown-control-kind','nonadjacent-pair','missing-start','different-image','different-transaction','invented-verified-status']
+validate_pty_rejected_row(receipt(),IMAGE)
+for name in cases:
+ row=copy.deepcopy(receipt()); records=[json.loads(base64.b64decode(r)) for r in row['records']]
+ if name=='before-agent-start': records.insert(4,records.pop(5))
+ elif name=='after-terminal':
+  controls=records[5:9]; del records[5:9]; records[6:6]=controls
+ elif name=='wrong-control-id':
+  for r in records:
+   if r['kind'].startswith('exec-resize-'):r['execution_id']='d'*64
+ elif name=='missing-ack': del records[6]
+ elif name=='too-many-controls': records[5:5]=[copy.deepcopy(r) for _ in range(16) for r in records[5:7]]
+ elif name=='unknown-control-kind': records[5]['kind']='exec-resize-unknown'
+ elif name=='nonadjacent-pair': records.insert(6,{'kind':'inert-gap'})
+ elif name=='missing-start': records[4]['kind']='inert-no-start'
+ elif name=='different-image':records[0]['intent']['binding']['image']='sha256:'+'e'*64
+ elif name=='different-transaction':records[0]['intent']['binding']['transaction']='e'*32
+ elif name=='invented-verified-status':row['verified_guest_exit_code']=130
+ row['records']=encode_records(records)
+ _record_chain(row['records']) # each negative has a coherent complete raw-byte chain
+ try: validate_pty_rejected_row(row,IMAGE)
+ except (AssertionError,StopIteration):pass
+ else:raise RuntimeError(name+' accepted')
+print(json.dumps({'positive':1,'coherently_relinked_negatives_refused':cases,'native_execution':False},indent=2))

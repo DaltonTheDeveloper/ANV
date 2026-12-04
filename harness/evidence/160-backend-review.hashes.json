@@ -1,0 +1,45 @@
+{
+  "review_base": "f2c8c8fde261d4e4084c400d07e8c18c59c25de9",
+  "report": {
+    "path": "/workspace/scratch/anv-160-backend-final.md",
+    "sha256": "d17f3733808ff13ac7e31d2b87a364d25c164987de1f0b340b083fef7d450a89"
+  },
+  "reviewed_sources": {
+    "cmd/anv/main.go": "7c87a512108be0468eaf97031fa0b080c249fe85c5f9a117c665097bcd0debb9",
+    "cmd/anv/migration_many_test.go": "f50e1ebe9a6f0a414a36f49c0f7fedfef010185807ea87206d9b59b6bb218b7c",
+    "harness/native_core.py": "a8f046b1f7d7f32be5e21f84da8b2e68c1e5e3fdb8e3175b939066c3b24c9bce",
+    "internal/vault/migration.go": "cc0750530fb099df83c3d63f04f13ea7664c10260e9c9c257344806662b1f24e",
+    "internal/vault/originals.go": "2065fb98fc7aec8419d49c025622c05627097c87bdb9902fbbe0a7349e404894",
+    "internal/vault/lifecycle.go": "8111087345832c28bba52a18233b80742d8a2d1990d3d4d2f32a40f1712cc2e6",
+    "internal/vault/projection.go": "7f54bcfe16c697660eabf591ab43e123988adee99fe971d4373fe47a6242d5de",
+    "internal/vault/vault.go": "f1c350052a6cd01bba0c3db168faf256ff65f9d13e73149ef62ed14db0d92103",
+    "internal/vault/migration_many_test.go": "65dbc7a07d576bee5ad0f93d03cc25d380c291cb1ec3a0861f595adc09cb3a64",
+    "scripts/assemble-candidate.py": "79c5daf475c5db4f41f634494aac4aa94a6cbb850c768c7f66959c83062a3a35"
+  },
+  "controls": {
+    "/workspace/scratch/anv-160-backend-final-j9b_9nml/initial-source-hashes.json": "4fcdb16032e9af6a0e181d70d8b196d896e967a0b94d8adef13a4f817f10ce05",
+    "/workspace/scratch/anv-160-backend-final-j9b_9nml/final-source-hashes.json": "d126aca7adf2d2426a1ee9d6b5160f34087f131498c89e3bfeeb5a9642b16ff0",
+    "/workspace/scratch/anv-160-backend-final-j9b_9nml/initial.diff": "f7acbd81b3950fe5ec2f9d532eba24f4c2ce4e5c9d67b3365eaa9b7c6fed1adc",
+    "/workspace/scratch/anv-160-backend-final-j9b_9nml/internal/vault/reviewer_migrate_many_test.go": "761c7d9a5b3c39d4b1946d83845ebda560bd83c288c30fc9c08746cca6a7773e",
+    "/workspace/scratch/anv-160-backend-final-j9b_9nml/reviewer-focused-race.log": "9999308c217726c5d66aa3bb2badbdd2b75b7144b8467fd175f71c3d19851e8a",
+    "/workspace/scratch/anv-160-backend-final-j9b_9nml/reviewer-native-proof-controls.py": "cb7f418e06928c1fe3582a5e372145540e00f97cbb91526bd059ef1e010252a5",
+    "/workspace/scratch/anv-160-backend-final-j9b_9nml/reviewer-native-proof-controls.log": "60dd7c02a3c37f13df2c894330373c35091dfba52cfa8a333e354503b6952d09"
+  },
+  "findings": [
+    {
+      "status": "fixed",
+      "summary": "Windows held-source comment incorrectly claimed write/delete denial"
+    },
+    {
+      "status": "fixed",
+      "summary": "new native markers and aggregate proof flag were not originally mandatory in native driver/assembler"
+    }
+  ],
+  "results": {
+    "focused_race": "PASS vault2.432s CLI1.043s; twelve selected groups including independent compatibility/boundary controls",
+    "extracted_proof_checks": "PASS true/complete positives and all14 dynamic assertion/marker cases plus output-field check"
+  },
+  "native_candidate_execution": false,
+  "provider_execution": false,
+  "full_product_qualified": false
+}

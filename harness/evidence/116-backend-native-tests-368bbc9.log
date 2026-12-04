@@ -1,0 +1,25 @@
+go test -race -count=1 -v ./internal/guard -run ^Test(WorkPTYNativeTerminalCustody|ReviewerResizeStopOwnedChild)$
+=== RUN   TestReviewerResizeStopOwnedChild
+    reviewer_resize_test.go:63: owned_signal_positive=true stop_join_quiet=true repeated_stop=8 caller_unsignalled=true count=2
+--- PASS: TestReviewerResizeStopOwnedChild (2.74s)
+=== RUN   TestWorkPTYNativeTerminalCustody
+=== RUN   TestWorkPTYNativeTerminalCustody/normal
+=== RUN   TestWorkPTYNativeTerminalCustody/nested
+=== RUN   TestWorkPTYNativeTerminalCustody/borrowed-close
+=== RUN   TestWorkPTYNativeTerminalCustody/owned-close
+=== RUN   TestWorkPTYNativeTerminalCustody/no-control
+=== RUN   TestWorkPTYNativeTerminalCustody/other-output
+=== RUN   TestWorkPTYNativeTerminalCustody/nonblocking
+=== RUN   TestWorkPTYNativeTerminalCustody/resize-refresh
+--- PASS: TestWorkPTYNativeTerminalCustody (10.23s)
+    --- PASS: TestWorkPTYNativeTerminalCustody/normal (1.04s)
+    --- PASS: TestWorkPTYNativeTerminalCustody/nested (2.04s)
+    --- PASS: TestWorkPTYNativeTerminalCustody/borrowed-close (1.02s)
+    --- PASS: TestWorkPTYNativeTerminalCustody/owned-close (1.02s)
+    --- PASS: TestWorkPTYNativeTerminalCustody/no-control (1.02s)
+    --- PASS: TestWorkPTYNativeTerminalCustody/other-output (1.02s)
+    --- PASS: TestWorkPTYNativeTerminalCustody/nonblocking (1.02s)
+    --- PASS: TestWorkPTYNativeTerminalCustody/resize-refresh (2.03s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	13.981s
+exit=0

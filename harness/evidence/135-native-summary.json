@@ -1,0 +1,91 @@
+{
+  "scope": "actual two-architecture native LinuxDocker reviewed text component; original reports/transcripts in serviceZIPs; canonical packagedbyte links in135-artifact-proof",
+  "rows": [
+    {
+      "arch": "amd64",
+      "source_commit": "94db03a98f1a2e7ad3f24ce4a39d74ef4136be2f",
+      "run_id": 46996749138,
+      "artifact_id": 15667901187,
+      "zip": "135-amd64-complete.zip",
+      "zip_sha256": "b45a922d6eb6559cc95f325cff3cf7a4b14215e3687f88caa048cf0bd013a71e",
+      "report_sha256": "420fc486e620893739acbb6b7a697cbf44d398e2f08c9cd05e55479da0dd3845",
+      "binary_sha256": "0831c8aa9f4cc37e64fe3f9921a65f314f2e723fc0ab76d4131c785b303f7277",
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1018-aws",
+        "uid": 0
+      },
+      "image_id": "sha256:d8f677d4ba85279616973589120095e77af92e51aea1c6c0de1a79a6f0ce6f70",
+      "cases": [
+        "legacy-full",
+        "signed-full",
+        "signed-background",
+        "legacy-pty",
+        "signed-pty",
+        "all-deleted",
+        "noop",
+        "stream-failure",
+        "socket-delete",
+        "socket-create",
+        "fifo",
+        "symlink",
+        "hardlink",
+        "parent-link",
+        "oversize",
+        "binary",
+        "literal-refs",
+        "unapproved-delete",
+        "pty-socket",
+        "cancel",
+        "pty-cancel"
+      ],
+      "qualification_pass": true,
+      "source_free_controls_verified": true,
+      "full_product_completion": false
+    },
+    {
+      "arch": "arm64",
+      "source_commit": "94db03a98f1a2e7ad3f24ce4a39d74ef4136be2f",
+      "run_id": 46996749138,
+      "artifact_id": 15666164168,
+      "zip": "135-arm64-complete.zip",
+      "zip_sha256": "ac85381fb21629c21213067ad0d8cd544365066db261e6d9bb11d79fc8933093",
+      "report_sha256": "ba93bfc8728f387f4ec776a36023c988e28d894eafb442997412b8545d49d0a2",
+      "binary_sha256": "8a7d4b4014f634236502eac72687a305909cef9eaa151e2bca09df625418a898",
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure",
+        "uid": 0
+      },
+      "image_id": "sha256:59b4170d4f8f366d17be2e2fba9ae17d351ff98c70e342da4493890b1867c72d",
+      "cases": [
+        "legacy-full",
+        "signed-full",
+        "signed-background",
+        "legacy-pty",
+        "signed-pty",
+        "all-deleted",
+        "noop",
+        "stream-failure",
+        "socket-delete",
+        "socket-create",
+        "fifo",
+        "symlink",
+        "hardlink",
+        "parent-link",
+        "oversize",
+        "binary",
+        "literal-refs",
+        "unapproved-delete",
+        "pty-socket",
+        "cancel",
+        "pty-cancel"
+      ],
+      "qualification_pass": true,
+      "source_free_controls_verified": true,
+      "full_product_completion": false
+    }
+  ]
+}

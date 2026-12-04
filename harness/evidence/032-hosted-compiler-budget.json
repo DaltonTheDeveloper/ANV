@@ -1,0 +1,15 @@
+{
+  "source_commit": "3aeee15c38a3c44d7346d47e93d78cdee362cee5",
+  "run_id": 46773057775,
+  "job_id": 143091318362,
+  "downloaded_log_sha256": "0fbb83bbf3663f002716680bf42e2993f0fbe659bd6b53a932692a5ddfb35668",
+  "observed_markers": [
+    "--- PASS: TestRealDockerInspectionAndOwnershipRefusals",
+    "docker-real-inspect-field-and-ownership-refusals=true",
+    "workspace-synthetic-backend-check=true",
+    "runtime: /opt/go/pkg/tool/linux_amd64/compile: signal: killed",
+    "FAIL: workspace control never reached the selected test"
+  ],
+  "result": "New guard/check controls pass; real Go workspace control fails during compilation; no completion claim",
+  "remediation": "Explicit GOMEMLIMIT=96MiB and GOGC=25 inside public Go fixture/demo; sandbox 256MiB RAM,128MiB scratch,64pids,1CPU unchanged; rerun pending"
+}

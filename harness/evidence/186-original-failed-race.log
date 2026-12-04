@@ -1,0 +1,23 @@
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	3.755s
+?   	github.com/DaltonTheDeveloper/ANV/harness/backendprobe	[no test files]
+?   	github.com/DaltonTheDeveloper/ANV/harness/probe	[no test files]
+ok  	github.com/DaltonTheDeveloper/ANV/harness/remotefixture	1.054s
+ok  	github.com/DaltonTheDeveloper/ANV/internal/approval	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/dotenv	(cached)
+ANV_PODMAN_PTY_CONTROL_ACK=owner-sigterm
+ANV_PODMAN_PTY_CONTROL_ACK=owner-sigterm
+ANV_PODMAN_PTY_CONTROL_ACK=owner-sigterm
+ANV_PODMAN_PTY_CONTROL_ACK=owner-sigterm
+ANV_PODMAN_PTY_CONTROL_ACK=owner-sigterm
+ANV_PODMAN_PTY_CONTROL_ACK=owner-detach
+--- FAIL: TestPodmanOwnedTerminalNative (14.71s)
+    --- FAIL: TestPodmanOwnedTerminalNative/wire-input-error (4.02s)
+        podman_terminal_linux_test.go:250: blocked IO cancellation and joined restore  EOF
+FAIL
+FAIL	github.com/DaltonTheDeveloper/ANV/internal/guard	81.967s
+ok  	github.com/DaltonTheDeveloper/ANV/internal/nativeapp	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/remotework	3.231s
+ok  	github.com/DaltonTheDeveloper/ANV/internal/securefs	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/stage	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/vault	(cached)
+FAIL

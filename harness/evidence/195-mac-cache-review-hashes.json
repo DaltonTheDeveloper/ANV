@@ -1,0 +1,10 @@
+{
+  "kind": "anv195-mac-bundler-path-security-review-1",
+  "review_sha256": "fc43b1d4cd71387f9b2516daec8b7997c90454c086360a3364db849da08b54ad",
+  "source_sha256": {
+    "harness/homebrew_fixture.py": "8a35f95ce3c42d3bc17acc87c366e4be15e8332f1e13e1fa319247e7320d2b3d",
+    "harness/homebrew_package.py": "e4453c8b50e8db4e862aaecc982118ed192ae9e2fd8469ef239469230380c056",
+    "harness/test_homebrew_package.py": "176e9da0615e7994149d2d6e33ac12cc1fec8388b9b585f810c5d8dac273cd5a"
+  },
+  "validation": "3 new inert tests PASS0.264s; static metadata command only; no Ruby/native execution"
+}

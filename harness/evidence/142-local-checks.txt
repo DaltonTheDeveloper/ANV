@@ -1,0 +1,23 @@
+FullGo race (native provider skip locally):
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	1.372s
+?   	github.com/DaltonTheDeveloper/ANV/harness/backendprobe	[no test files]
+?   	github.com/DaltonTheDeveloper/ANV/harness/probe	[no test files]
+ok  	github.com/DaltonTheDeveloper/ANV/internal/approval	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/dotenv	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	58.472s
+ok  	github.com/DaltonTheDeveloper/ANV/internal/securefs	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/stage	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/vault	(cached)
+
+Actualownedterminal+syntheticpeer fatalIOcontrols:
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	8.560s
+
+Python31controls:
+............................ANV acceptance evidence unpublishable: failure report storage did not complete; workflow failed
+...
+----------------------------------------------------------------------
+Ran 31 tests in 4.603s
+
+OK
+
+Vetexit0; Python syntaxexit0. Later fixture receipt edits are statically reviewed, not local native provider qualification.

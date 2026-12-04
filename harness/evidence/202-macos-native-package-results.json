@@ -1,0 +1,255 @@
+{
+  "classification": "ACTUAL_NATIVE_HOMEBREW_TWO_ARCH_COMPONENT_ONLY",
+  "run_id": 47336337984,
+  "head_sha": "c46e12261cb9177bb97c1969928b2237ca8a5cc8",
+  "native_merge_source": "5842bd21d9633913fea08c8f2290a46f0a1368ef",
+  "helper_sha256": "3c2245cf1846cbc06268db6563c39f96f9fe3a95d460006f9b76e83f6051e1cb",
+  "driver_sha256": "8da3f45d5d80be1a736499ffe46c6966f48d5f524def6b03d484f6112374fb0d",
+  "architectures": {
+    "arm64": {
+      "artifact_id": 15840759756,
+      "zip_size": 6587041,
+      "zip_sha256": "d545b5b57a8e47833b56ab59d9bbe440bc68da846fe134409b08ff6671e2693a",
+      "source_commit": "5842bd21d9633913fea08c8f2290a46f0a1368ef",
+      "classification": "ACTUAL_NATIVE_LOCAL_HOMEBREW_COMPONENT_ONLY",
+      "native_observations": {
+        "system": "darwin",
+        "architecture": "arm64",
+        "kernel": "24.6.0",
+        "execution_method": "native",
+        "translated": false
+      },
+      "cached_brew_commit": "f0d978b35cf8803c7f3ac877e051949767470cd1",
+      "identity": {
+        "uid": 31240,
+        "gid": 31240,
+        "groups": [
+          31240
+        ],
+        "kernel_supplementary_groups": [
+          31240
+        ]
+      },
+      "installed_metadata": {
+        "mode": 365,
+        "uid": 31240,
+        "gid": 31240,
+        "links": 1,
+        "expected_mode": 365
+      },
+      "bundler_version": "4.0.20",
+      "dependency_preparation": {
+        "classification": "ACTUAL_UNPRIVILEGED_SANDBOXED_LOCAL_BUNDLE",
+        "archive_count": 11,
+        "ruby_api": "4.0.0",
+        "gemfile_sha256": "72207768cec8d47181b17ae51108889d7ff03fc3224806b3d89ecc999b2c938d",
+        "lock_sha256": "609caba18d7a91a327d5a3537297dbadf4b86a53498e16e2bddedaccb09ec798"
+      },
+      "core_source": {
+        "pin": {
+          "commit": "f2d9d6244ec2dd8a321ceafb794f1a0c8ed2a246",
+          "archive_sha256": "e3c0054aa74bfa36f442b38eba7c0ed3da2b6155b885cb4952dfc38a7e3926df",
+          "tree_sha256": "4b91463ff2034d956bc6c2608dab93b21e000b4e1e60b74da95543d5a5f2c6f5",
+          "formula_names_sha256": "271bded5df636005c5a1e7b309c56829097d6b82058a5c4b90bb15ee7ba7e28f",
+          "formula_count": 8757,
+          "entries": 9508
+        },
+        "source_identity": [
+          16777227,
+          3621507
+        ],
+        "parent_identity": [
+          16777227,
+          3631030
+        ],
+        "link_identity": [
+          16777227,
+          3631031
+        ],
+        "cached_observation": {
+          "present": false,
+          "revision": null,
+          "tracked_bytes_verified": false,
+          "reused": false,
+          "layout_qualified": false
+        },
+        "method": "FETCHED_PINNED_OFFICIAL_CORE_ARCHIVE"
+      },
+      "core_lookup": {
+        "path": "/private/tmp/anv-brew-native-u9sr6u5z/prefix/Library/Taps/homebrew/homebrew-core",
+        "real_path": "/private/tmp/anv-brew-native-u9sr6u5z/core-source",
+        "uid": 31240,
+        "count": 8757,
+        "names_sha256": "271bded5df636005c5a1e7b309c56829097d6b82058a5c4b90bb15ee7ba7e28f"
+      },
+      "command_count": 42,
+      "actions": [
+        {
+          "command": 32,
+          "argv": [
+            "install",
+            "--formula",
+            "--build-from-source",
+            "anv-fixture-68291b389d7d1aed/development/anv-development"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": 38,
+          "argv": [
+            "test",
+            "anv-fixture-68291b389d7d1aed/development/anv-development"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": 40,
+          "argv": [
+            "uninstall",
+            "--formula",
+            "anv-fixture-68291b389d7d1aed/development/anv-development"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": 42,
+          "argv": [
+            "untap",
+            "anv-fixture-68291b389d7d1aed/development"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "owned_keg_and_tap_removed": true,
+      "prior_formulas_unchanged": true,
+      "synthetic_originals_retained": true,
+      "outside_sudo_exit": 1,
+      "full_product_completion": false,
+      "publication_authorized": false
+    },
+    "amd64": {
+      "artifact_id": 15843180025,
+      "zip_size": 7178626,
+      "zip_sha256": "da75b513d5b30cfea948a3029ac472121af49e45c365c284e1d56352cb809bc6",
+      "source_commit": "5842bd21d9633913fea08c8f2290a46f0a1368ef",
+      "classification": "ACTUAL_NATIVE_LOCAL_HOMEBREW_COMPONENT_ONLY",
+      "native_observations": {
+        "system": "darwin",
+        "architecture": "amd64",
+        "kernel": "24.6.0",
+        "execution_method": "native",
+        "translated": false
+      },
+      "cached_brew_commit": "5b90e281d4e0c8fbd6ca4d8358276fb305b8d0bd",
+      "identity": {
+        "uid": 36348,
+        "gid": 36348,
+        "groups": [
+          36348
+        ],
+        "kernel_supplementary_groups": [
+          36348
+        ]
+      },
+      "installed_metadata": {
+        "mode": 365,
+        "uid": 36348,
+        "gid": 36348,
+        "links": 1,
+        "expected_mode": 365
+      },
+      "bundler_version": "4.0.16",
+      "dependency_preparation": {
+        "classification": "ACTUAL_UNPRIVILEGED_SANDBOXED_LOCAL_BUNDLE",
+        "archive_count": 11,
+        "ruby_api": "4.0.0",
+        "gemfile_sha256": "4ab8f9eaa60fb7b3f47e65358242ea267ab46e1cdb9754052fe8e0a5443ec8a5",
+        "lock_sha256": "6445139ee31fdf89c1935dfdd9e83a5a70d7deff42b665202aadfe94507d9e53"
+      },
+      "core_source": {
+        "pin": {
+          "commit": "f2d9d6244ec2dd8a321ceafb794f1a0c8ed2a246",
+          "archive_sha256": "e3c0054aa74bfa36f442b38eba7c0ed3da2b6155b885cb4952dfc38a7e3926df",
+          "tree_sha256": "4b91463ff2034d956bc6c2608dab93b21e000b4e1e60b74da95543d5a5f2c6f5",
+          "formula_names_sha256": "271bded5df636005c5a1e7b309c56829097d6b82058a5c4b90bb15ee7ba7e28f",
+          "formula_count": 8757,
+          "entries": 9508
+        },
+        "source_identity": [
+          16777220,
+          12888440626
+        ],
+        "parent_identity": [
+          16777220,
+          12888450139
+        ],
+        "link_identity": [
+          16777220,
+          12888450140
+        ],
+        "cached_observation": {
+          "present": true,
+          "revision": "a18de1aa60a07cc0b90be90c00ffffa6a7a787bb",
+          "tracked_bytes_verified": false,
+          "reused": false,
+          "layout_qualified": true
+        },
+        "method": "FETCHED_PINNED_OFFICIAL_CORE_ARCHIVE"
+      },
+      "core_lookup": {
+        "path": "/private/tmp/anv-brew-native-kkn7r2pq/prefix/Library/Taps/homebrew/homebrew-core",
+        "real_path": "/private/tmp/anv-brew-native-kkn7r2pq/core-source",
+        "uid": 36348,
+        "count": 8757,
+        "names_sha256": "271bded5df636005c5a1e7b309c56829097d6b82058a5c4b90bb15ee7ba7e28f"
+      },
+      "command_count": 42,
+      "actions": [
+        {
+          "command": 32,
+          "argv": [
+            "install",
+            "--formula",
+            "--build-from-source",
+            "anv-fixture-6a774a85375675a5/development/anv-development"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": 38,
+          "argv": [
+            "test",
+            "anv-fixture-6a774a85375675a5/development/anv-development"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": 40,
+          "argv": [
+            "uninstall",
+            "--formula",
+            "anv-fixture-6a774a85375675a5/development/anv-development"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": 42,
+          "argv": [
+            "untap",
+            "anv-fixture-6a774a85375675a5/development"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "owned_keg_and_tap_removed": true,
+      "prior_formulas_unchanged": true,
+      "synthetic_originals_retained": true,
+      "outside_sudo_exit": 1,
+      "full_product_completion": false,
+      "publication_authorized": false
+    }
+  },
+  "native_cache_reuse_exercised": false,
+  "full_product_completion": false,
+  "publication_authorized": false
+}

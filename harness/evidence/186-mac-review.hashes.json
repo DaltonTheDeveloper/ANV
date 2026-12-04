@@ -1,0 +1,11 @@
+{
+  "reviewed_source_hashes": {
+    "harness/homebrew_fixture.py": "d0e54bdc30a11c525b01bd21f18d784f89447bf97de8f4ba59484635195413f2",
+    "harness/homebrew_package.py": "e560a4e38350b906a7e1414531f49c2b8fce03834f7836ec26426b3a3acf53de",
+    "harness/test_homebrew_package.py": "6c0cb68649db15a354d9e2d4b0d9958c690b690094d4494e8b553878427dcbfb"
+  },
+  "snapshot": "/workspace/scratch/anv-security-186-mac-jc41xv9o",
+  "report_sha256": "30c22a2d546088953445b588d325f726fd4a31fd06a41818945065440c260dd9",
+  "log_sha256": "b1dfef789c387918e0207756158053d97f047828e28017b2e31815d419fdccc3",
+  "review_mode": "static delta plus isolated mocked Linux tests; no native qualification"
+}

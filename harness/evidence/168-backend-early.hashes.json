@@ -1,0 +1,20 @@
+{
+  "baseline_commit": "49f29530bea4a3575e7bcb5419b982975cf37839",
+  "scope": "Read-only early architecture; no implementation/tests/provider/root/network/CI/native acceptance",
+  "reference_sources": {
+    "cmd/anv/main.go": "bc1d0a0b7b9add76b0407c7851bc0a7dd1ea4ec376a586327deb780e4d912090",
+    "internal/guard/work_changes.go": "d90dc3ac796f32efc23df7d08dcaf5ff230c89e1ceb10ab7ec9bc3bcbde489ca",
+    "internal/guard/podman_owner.go": "b82e1c82dbbde2ff64ca658466c3b3b4447035c738b1750e5277c957ff891766",
+    "internal/guard/podman_owner_linux.go": "6e747e854cad3be2266d85941810b9d1bcc2e972e1d18067bfb4c41464de8f6b",
+    "internal/guard/podman_owner_other.go": "816e764babd38c505d00df69bcbab06d798c869ba97ef55794136319f859fbb9",
+    "internal/guard/podman_work_linux.go": "3f98e6e912f5718bdc0fdaaffe0ebd6e27bf08181cb1158a6688dc298d4a1e67",
+    "internal/guard/podman_work_acceptance_linux_test.go": "cc635f595adf4ad6a4172a847fc69da8d22d2e472b7d10e4aca5571ba784f162",
+    "harness/podman_discovery.py": "3f635d29349fd6a399546208942c398351b64d6c81b6a52d8edb0b1d316fe165",
+    "harness/COMPLETION_CONTRACT.json": "a6185f39218907c3b33b71309d9590a9e48e101fb29042919e9b96803608b342"
+  },
+  "reference_note": "Baseline Git blobs except current phase-updated contract",
+  "report": {
+    "path": "/workspace/scratch/anv-168-backend-early.md",
+    "sha256": "d34d08cde7689114fb11fd409e928c5d5e21c9ecb94fe5a59e5bec09d897040a"
+  }
+}

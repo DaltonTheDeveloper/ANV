@@ -1,0 +1,11 @@
+# Phase 182 narrow final security addendum
+
+Read-only static follow-up of `harness/homebrew_package.py`, SHA256 `b9aadfa1f2b7830aff5d1bfd5aa9c5c2143a6c99667476dd46b6a445f700e62d`. Original review `/workspace/scratch/anv182-brew-review.md` remains unchanged (SHA256 `b894c26894f16bfb5d22bc96655641af36a6c535e2799af008cbe4d4fda75d51`). No tests, native sandbox, Homebrew, networking, installation or privileged operation were performed by this reviewer.
+
+**Verdict:** both original notes are addressed in the reviewed source; no concrete unresolved security blocker in this one-file delta. Actual macOS qualification remains pending.
+
+The fixture now creates its fresh private directory below canonical `/private/tmp` using the shorter `anv-brew-` prefix. It retains owner/private-mode and native directory identity checks and explicitly bounds all control pathname encodings to 100 bytes. This addresses the long-default-temp-path portability concern without broadening the sandbox exception.
+
+Each of the four outside path forms now additionally receives an independent connect control: the parent binds a fresh own socket; the same unsandboxed client must connect and send the fixed payload, which the parent actually accepts and reads. The sandboxed client must return only EPERM/EACCES exit 77, and a subsequent parent accept must time out. Cleanup closes that listener and checks the original socket inode identity before unlinking. Existing separate bind-negative controls and inside-private-tree functional positive remain. The symlink alias is still checked and removed as its original owned object. This closes the earlier bind-versus-connect evidence gap in the fixture design.
+
+The fixed path-parameter SBPL rule, mandatory IPv4/IPv6 controls and all Homebrew environment/source/custody/install/uninstall requirements remain as reviewed. There is no global Unix allowance, operator socket selection or credential path. This is package-fixture administration, not ANV macOS agent isolation. Static review does not demonstrate Darwin SBPL syntax/enforcement, cached Homebrew behavior or successful native installation/uninstallation; both native architectures must still execute the controls and retain truthful failures.

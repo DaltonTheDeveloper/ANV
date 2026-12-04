@@ -1,0 +1,113 @@
+['/workspace/scratch/toolchain/go/bin/go', 'test', '-race', '-count=1', '-v', './internal/guard', '-run', '^(TestPodmanExec(RequiresBoundTerminalState|FrameBoundsAndClosure|CancellationAndInputScope)|TestPodmanFiniteInputHalfCloseAndBlockedPumpCancellation|TestPodmanArchive.*|TestFrozen.*|TestWorkFile.*|TestPodmanOperation.*|TestPodmanDelayedCreateRemainsUnresolved|TestPodmanImageAndWorkspaceProfileVariants|TestReviewer.*)$']
+=== RUN   TestWorkFileRequiresCompletePhysicalFraming
+--- PASS: TestWorkFileRequiresCompletePhysicalFraming (0.00s)
+=== RUN   TestWorkFilePOSIXMetadataAndExtensionRefusals
+--- PASS: TestWorkFilePOSIXMetadataAndExtensionRefusals (0.00s)
+=== RUN   TestWorkFilePhysicalPAXPaddingAndRecords
+--- PASS: TestWorkFilePhysicalPAXPaddingAndRecords (0.00s)
+=== RUN   TestFrozenNativePathMetadataAndAliasRefusals
+--- PASS: TestFrozenNativePathMetadataAndAliasRefusals (0.00s)
+=== RUN   TestPodmanArchiveClosedPathAndBoundedResponse
+--- PASS: TestPodmanArchiveClosedPathAndBoundedResponse (0.06s)
+=== RUN   TestFrozenFileOwnerPolicy
+--- PASS: TestFrozenFileOwnerPolicy (0.00s)
+=== RUN   TestPodmanExecRequiresBoundTerminalState
+--- PASS: TestPodmanExecRequiresBoundTerminalState (0.03s)
+=== RUN   TestPodmanExecFrameBoundsAndClosure
+--- PASS: TestPodmanExecFrameBoundsAndClosure (0.04s)
+=== RUN   TestPodmanExecCancellationAndInputScope
+--- PASS: TestPodmanExecCancellationAndInputScope (0.02s)
+=== RUN   TestPodmanFiniteInputHalfCloseAndBlockedPumpCancellation
+--- PASS: TestPodmanFiniteInputHalfCloseAndBlockedPumpCancellation (0.00s)
+=== RUN   TestPodmanOperationRoutesAndWire
+=== RUN   TestPodmanOperationRoutesAndWire/images/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json
+=== RUN   TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists
+=== RUN   TestPodmanOperationRoutesAndWire/containers/anv-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists
+=== RUN   TestPodmanOperationRoutesAndWire/volumes/create
+=== RUN   TestPodmanOperationRoutesAndWire/containers/create
+=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/start
+=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/pause
+=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/unpause
+=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb?depend=false&force=true&ignore=false&timeout=0&volumes=false
+=== RUN   TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa?force=false
+=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/exec
+=== RUN   TestPodmanOperationRoutesAndWire/exec/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json
+--- PASS: TestPodmanOperationRoutesAndWire (0.01s)
+    --- PASS: TestPodmanOperationRoutesAndWire/images/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/anv-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/volumes/create (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/create (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/start (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/pause (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/unpause (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb?depend=false&force=true&ignore=false&timeout=0&volumes=false (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa?force=false (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/exec (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/exec/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json (0.00s)
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/redirect
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/already-running
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/foreign-success
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/server-error
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/duplicate-json
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/trailing-json
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/oversize
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/truncated
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/oversize-header
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/postidentity
+--- PASS: TestPodmanOperationBoundsStatusesAndIdentity (0.01s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/redirect (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/already-running (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/foreign-success (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/server-error (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/duplicate-json (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/trailing-json (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/oversize (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/truncated (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/oversize-header (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/postidentity (0.00s)
+=== RUN   TestPodmanDelayedCreateRemainsUnresolved
+--- PASS: TestPodmanDelayedCreateRemainsUnresolved (0.00s)
+=== RUN   TestPodmanImageAndWorkspaceProfileVariants
+--- PASS: TestPodmanImageAndWorkspaceProfileVariants (0.07s)
+=== RUN   TestReviewerMemoryOnlyUpgradeComposition
+=== RUN   TestReviewerMemoryOnlyUpgradeComposition/coalesced
+=== RUN   TestReviewerMemoryOnlyUpgradeComposition/wrong-media
+=== RUN   TestReviewerMemoryOnlyUpgradeComposition/duplicate-upgrade
+=== RUN   TestReviewerMemoryOnlyUpgradeComposition/status200
+=== RUN   TestReviewerMemoryOnlyUpgradeComposition/encoding
+=== RUN   TestReviewerMemoryOnlyUpgradeComposition/oversized-header
+=== RUN   TestReviewerMemoryOnlyUpgradeComposition/truncated-frame
+--- PASS: TestReviewerMemoryOnlyUpgradeComposition (0.00s)
+    --- PASS: TestReviewerMemoryOnlyUpgradeComposition/coalesced (0.00s)
+    --- PASS: TestReviewerMemoryOnlyUpgradeComposition/wrong-media (0.00s)
+    --- PASS: TestReviewerMemoryOnlyUpgradeComposition/duplicate-upgrade (0.00s)
+    --- PASS: TestReviewerMemoryOnlyUpgradeComposition/status200 (0.00s)
+    --- PASS: TestReviewerMemoryOnlyUpgradeComposition/encoding (0.00s)
+    --- PASS: TestReviewerMemoryOnlyUpgradeComposition/oversized-header (0.00s)
+    --- PASS: TestReviewerMemoryOnlyUpgradeComposition/truncated-frame (0.00s)
+=== RUN   TestReviewerArchiveTransportFramingComposition
+--- PASS: TestReviewerArchiveTransportFramingComposition (0.00s)
+=== RUN   TestReviewerFrozenParentReplacement
+--- PASS: TestReviewerFrozenParentReplacement (0.00s)
+=== RUN   TestWorkFileRefusesArchiveAttacks
+=== RUN   TestWorkFileRefusesArchiveAttacks/symlink
+=== RUN   TestWorkFileRefusesArchiveAttacks/hardlink
+=== RUN   TestWorkFileRefusesArchiveAttacks/fifo
+=== RUN   TestWorkFileRefusesArchiveAttacks/escape
+=== RUN   TestWorkFileRefusesArchiveAttacks/extra
+=== RUN   TestWorkFileRefusesArchiveAttacks/oversize
+=== RUN   TestWorkFileRefusesArchiveAttacks/trailing
+--- PASS: TestWorkFileRefusesArchiveAttacks (0.01s)
+    --- PASS: TestWorkFileRefusesArchiveAttacks/symlink (0.00s)
+    --- PASS: TestWorkFileRefusesArchiveAttacks/hardlink (0.00s)
+    --- PASS: TestWorkFileRefusesArchiveAttacks/fifo (0.00s)
+    --- PASS: TestWorkFileRefusesArchiveAttacks/escape (0.00s)
+    --- PASS: TestWorkFileRefusesArchiveAttacks/extra (0.00s)
+    --- PASS: TestWorkFileRefusesArchiveAttacks/oversize (0.01s)
+    --- PASS: TestWorkFileRefusesArchiveAttacks/trailing (0.00s)
+=== RUN   TestWorkFileEmptyAndText
+--- PASS: TestWorkFileEmptyAndText (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.279s

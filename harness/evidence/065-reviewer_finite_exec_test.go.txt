@@ -1,0 +1,35 @@
+package guard
+import("bytes";"context";"net";"net/http";"strings";"testing";"time")
+type reviewMemoryExecConn struct{reader *bytes.Reader;sent bytes.Buffer;closed bool;half bool}
+func(c *reviewMemoryExecConn)Read(p []byte)(int,error){return c.reader.Read(p)}
+func(c *reviewMemoryExecConn)Write(p []byte)(int,error){return c.sent.Write(p)}
+func(c *reviewMemoryExecConn)Close()error{c.closed=true;return nil}
+func(c *reviewMemoryExecConn)CloseWrite()error{c.half=true;return nil}
+func(c *reviewMemoryExecConn)LocalAddr()net.Addr{return nil}
+func(c *reviewMemoryExecConn)RemoteAddr()net.Addr{return nil}
+func(c *reviewMemoryExecConn)SetDeadline(time.Time)error{return nil}
+func(c *reviewMemoryExecConn)SetReadDeadline(time.Time)error{return nil}
+func(c *reviewMemoryExecConn)SetWriteDeadline(time.Time)error{return nil}
+func TestReviewerMemoryOnlyUpgradeComposition(t *testing.T){
+ valid:=string(execUpgrade(append(execFrame(1,[]byte("synthetic stdout")),execFrame(2,[]byte("synthetic stderr"))...)))
+ cases:=[]struct{name,response string;fail bool}{{"coalesced",valid,false},{"wrong-media",strings.Replace(valid,"Content-Type: tcp","Content-Type: application/json",1),true},{"duplicate-upgrade",strings.Replace(valid,"Connection: Upgrade","Upgrade: tcp\r\nConnection: Upgrade",1),true},{"status200",strings.Replace(valid,"101 Switching Protocols","200 OK",1),true},{"encoding",strings.Replace(valid,"Connection: Upgrade","Content-Encoding: gzip\r\nConnection: Upgrade",1),true},{"oversized-header",strings.Replace(valid,"Connection: Upgrade","X-Large: "+strings.Repeat("x",20000)+"\r\nConnection: Upgrade",1),true},{"truncated-frame",valid[:len(valid)-1],true}}
+ for _,tc:=range cases{t.Run(tc.name,func(t *testing.T){
+  c:=&reviewMemoryExecConn{reader:bytes.NewReader([]byte(tc.response))};count:=0
+  dial:=func(context.Context,string,string)(net.Conn,error){count++;return c,nil}
+  _,out,errout,e:=podmanExecAttach(context.Background(),strings.Repeat("a",64),nil,dial,func(context.Context)error{return nil})
+  if (e!=nil)!=tc.fail || count!=1 || !c.closed {t.Fatal("response outcome or owned cleanup")}
+  if !tc.fail && (string(out)!="synthetic stdout" || string(errout)!="synthetic stderr"){t.Fatal("prefetched frame lost")}
+ })}
+}
+
+func TestReviewerArchiveTransportFramingComposition(t *testing.T){
+ payload:=[]byte("synthetic\n");full:=framedArchive(t,"file.txt",payload,nil)
+ for _,short:=range []bool{false,true}{
+  body:=full;if short{body=full[:len(full)-1024]}
+  dial,count:=operationWire(t,operationResponse(200,string(body)),func(*http.Request){})
+  raw,e:=podmanArchiveGET(context.Background(),strings.Repeat("a",64),"file.txt",dial,func(context.Context)error{return nil})
+  if e!=nil || count.Load()!=1 {t.Fatal("memory archive GET control")}
+  content,e:=workFile(raw,"file.txt")
+  if short {if e==nil {t.Fatal("HTTP200 clean EOF rescued missing tar footer")}} else if e!=nil || !bytes.Equal(content,payload){t.Fatal("full selected archive refused")}
+ }
+}

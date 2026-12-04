@@ -1,0 +1,27 @@
+"""Static extraction/unchanged-path controls; no provider/native execution."""
+import hashlib,json,pathlib,re,subprocess
+root=pathlib.Path('/workspace/ANV');baseline='2f934a6304ec592d4763663e128305b7cbb5d316'
+def prior(p):return subprocess.check_output(['git','show',baseline+':'+p],cwd=root).decode()
+def function(s,signature):
+    i=s.index(signature);end=s.index('\n}',i)+2
+    return s[i:end]
+results={}
+p='internal/guard/podman_provider.go';old=prior(p);new=(root/p).read_text()
+a=function(old,'func (g *journaledPodman) transition(').split('\tdefer done()\n',1)[1]
+b=function(new,'func (g *journaledPodman) transitionLocked(').split('\n',1)[1]
+assert a==b;results['transition_locked_original_body_exact']=True
+p='internal/guard/podman_work_cleanup_linux.go';old=prior(p);new=(root/p).read_text()
+a=function(old,'func (g *journaledPodman) sealWorkCleanup(').split('\tdefer g.mu.Unlock()\n',1)[1]
+b=function(new,'func (g *journaledPodman) sealWorkCleanupLocked(').split('\n',1)[1]
+assert a==b;results['seal_locked_original_body_exact']=True
+for signature in ['func (c *podmanWorkCleanup) remove(','func (c *podmanWorkCleanup) close(','func (c *podmanWorkCleanup) closeNative(']:assert function(old,signature)==function(new,signature)
+results['capsule_remove_and_checked_close_bodies_exact']=True
+unchanged=['internal/guard/podman_exec_tty_linux.go','internal/guard/podman_work_recovery_linux.go','internal/guard/podman_journal_model.go','internal/guard/podman_operations.go','cmd/anv/main.go','cmd/anv/work_changes.go','internal/guard/work.go','internal/guard/backend.go']
+results['unchanged_file_sha256']={}
+for p in unchanged:
+    raw=(root/p).read_bytes();assert raw==prior(p).encode(),p
+    results['unchanged_file_sha256'][p]=hashlib.sha256(raw).hexdigest()
+p='.github/workflows/podman-work.yml';assert (root/p).read_text().replace(', cli-legacy-rejected, cli-signed-rejected','')==prior(p)
+p='.github/workflows/verify.yml';assert (root/p).read_text().replace('      - run: python3 -m unittest discover -s harness -p test_podman_rejected_receipt.py\n','')==prior(p)
+results['workflows_only_add_two_shards_and_unit_step']=True
+print(json.dumps({'scope':'static source parity only','baseline':baseline,'results':results},indent=2))

@@ -1,0 +1,45 @@
+{
+  "kind": "anv-fixed-startup-mode-query-review-204-1",
+  "files": {
+    "examples/online-agent/anv_codex_terminal.py": "9cdc0e836380cf0f03d7c3cf3ca0a358c24451bb5935443108cbb8848a592f72",
+    "harness/test_codex_terminal_adapter.py": "55142985adfdc8b89d0f6646edf57cc98e18cd9d81be1b339955d80535c6bcd8",
+    "internal/guard/codex_tui_acceptance_linux_test.go": "d712e07c1988a1203be5eab0231db1b6a78dea8cac2bbf0f1e4f86c980420a25"
+  },
+  "reference": {
+    "path": "/workspace/scratch/anv204-upstream-startup-query-reference.md",
+    "sha256": "6d0436563585e0ee5a6d4b73aa593ec949ac22e5f6e9f6ef8cdfb9ed9accd29b"
+  },
+  "public_source": {
+    "terminal_probe.rs": {
+      "path": "/workspace/scratch/anv204-upstream-terminal_probe.rs",
+      "sha256": "25f7034c00241ee25db77e429247f2a3ae16690261be6a51c8ff59383fea866b"
+    },
+    "alternate_screen.rs": {
+      "path": "/workspace/scratch/anv204-upstream-alternate_screen.rs",
+      "sha256": "17995a291c3192cedadbbd102453e459ef4404e0604b88ccb8c2a30ae29b83e4"
+    },
+    "terminal_capabilities.rs": {
+      "path": "/workspace/scratch/anv204-upstream-terminal_capabilities.rs",
+      "sha256": "86e157ae461e25cb1c95702887ecaacc70fc37914ee8e8aa169b274e5642fd43"
+    },
+    "custom_terminal.rs": {
+      "path": "/workspace/scratch/anv204-upstream-custom_terminal.rs",
+      "sha256": "2c3f8231cd2f07ec4de158246d2a81a361e7f24ece232c76daab9d721cd7e17d"
+    }
+  },
+  "first_old_native_token_proven": false,
+  "changes": [
+    "ONLY exact CSI?1007$p gets fixed virtual-disabled reply via SDK-private PTY",
+    "ONLY exact CSI8$p consumed with no reply/physical-ordering claim",
+    "other mode queries and toggles explicitly refused; host filter unchanged"
+  ],
+  "tests": {
+    "adapter_python_8": "PASS0.091s",
+    "bootstrap_race": "PASS1.017s",
+    "final_counter_schema_race": "latest producer0",
+    "final_negative_controls": "all-split combined query plus actual hostfilter leading-zero/combined-toggle negatives PASS (latest producer0)"
+  },
+  "actual_native_sdk_with_changes": "PENDING_NEW_IMAGE_CI",
+  "provider_model_logs_or_material_read": false,
+  "full_product_completion": false
+}

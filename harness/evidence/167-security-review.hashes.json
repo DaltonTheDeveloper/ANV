@@ -1,0 +1,36 @@
+{
+  "review": "phase167 final bounded independent security review",
+  "baseline": "e00ef22763ea0b1e3a79cc6c3894aeaccf6df90a",
+  "files": {
+    "internal/guard/kernel_linux.go": "09faa35475b36d4a8c3c3b933ae835f3c0aa5c57bfe595f42958997ca7386672",
+    "internal/guard/pidfd_poll_linux_test.go": "f26a4bed3dd760f1da15927d0c2f67827f72f01ce1c993eca48c05309dd21d49",
+    "harness/native_core.py": "edef12c35f1a588df1a9ee48805aa21b1451e2f8aa4124507320806e194ca47a"
+  },
+  "context_contract_sha256": "372f00ee047f62cc5baf64d10f997a2b49f78076e56aed22a6b81c053be7be48",
+  "artifacts": {
+    "/workspace/scratch/anv-167-security-controls/initial-three.hashes.json": "f6a1ee09492339906035853818eb12dc96289e87818c44d7eb6709ce6345dcd2",
+    "/workspace/scratch/anv-167-security-controls/initial-test.go.txt": "d60751d2075511b17708a5badbdec9da41b6259ad9065ef26de7bacb178a6084",
+    "/workspace/scratch/anv-167-security-controls/initial-bound-nine-mutation.log": "a251a294bb77c14a90e54c2558a4a0114a87eb589fd1b4c3db922d7ef7f5dc61",
+    "/workspace/scratch/anv-167-security-controls/source/internal/guard/security167_linux_test.go": "e36c1c451aee4c8f0bbe3fe69c77f2b871da00269fb7d06cc927be0452a0ceec",
+    "/workspace/scratch/anv-167-security-controls/final-controls.log": "42ba8b7a737814651ef7566997192b99edca341733e1973328be4ac1ea4acb43",
+    "/workspace/scratch/anv-167-security-controls/mutation_controls.py": "ef739baf5f61540ea3283260a86a51e79574e303d53fed7608b9de9120b23742",
+    "/workspace/scratch/anv-167-security-controls/mutation-results.json": "cf7feef6e1cb03c7010331a1b17c07d484a47f20289409c685e41eb1698e7303",
+    "/workspace/scratch/anv-167-security-controls/fixed-bound-nine.log": "f883bb6dc78c2ed72a614d4f11914f1fb14f464cc15ef89abfeb6345879cb3d2",
+    "/workspace/scratch/anv-167-security-controls/event-check-removed.log": "31d3961c6d4609a925e8db04bcdd1a24f922d459d08d168ce91286e2ca8e47a1",
+    "/workspace/scratch/anv-167-security-controls/wrapped-eintr-retry.log": "6a39f5ea3875e2db5f306d1af521c6e133ca637e78fde8d79622dc34cd460de7",
+    "/workspace/scratch/anv-167-security-controls/reused-result-frame.log": "71fcbfc0cb8376b1f18c7e8ee4ca3085cc277ad3f9768cc2af6528479929300a",
+    "/workspace/scratch/anv-167-security-controls/source-preservation.json": "ed55c1dd13bd59a50545b4c761ed89dd4fcb7ecc95ed647691e2daf6a8bab76e"
+  },
+  "parent_stress_context_not_reexecuted": {
+    "/workspace/scratch/anv-167-pidfd-repro.go": "5ba50151b4c1c5c3db5fed0633e148e03e050e8cd20df43a037b721fa7886d1c",
+    "/workspace/scratch/anv-167-pidfd-repro.txt": "b8d6e1eb97533ebf84ddc4b6c082a3a08f58e5e219ba067630546a55689d943d",
+    "/workspace/scratch/anv-167-pidfd-fixed-repro.go": "6e7b34a763e6d816ea06bb9a553fa9b285c13328c1d13be53acb05ab5151e093",
+    "/workspace/scratch/anv-167-pidfd-fixed-repro.txt": "8b6bb2b9026ebf892cb0554bd96389d52ea859ee825235922dfeffd2a63109b3",
+    "/workspace/scratch/anv-167-pidfd-fixed-helper.sha256": "cd07a9b60ed8fd63ab312faca4922d0d9a232e043245c9cb424618ac135fcb37"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-167-security-final.md",
+    "sha256": "d58f1abdcfb2a10076c43d33476ce6a8423a83d916bafbd62caab603e6a989ea"
+  },
+  "scope": "bounded own-process and fake-seam controls only; no provider/root/network/CI or historical-cause attestation"
+}

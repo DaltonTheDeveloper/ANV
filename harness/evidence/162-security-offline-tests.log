@@ -1,0 +1,18 @@
+test_actual_multiple_parts_and_reordering_refused (test_native_inspection.NativeInspectionTests.test_actual_multiple_parts_and_reordering_refused) ... ok
+test_descriptor_bounds_and_optimized_mode_refusal (test_native_inspection.NativeInspectionTests.test_descriptor_bounds_and_optimized_mode_refusal) ... ok
+test_parts_complete_and_exact_commit_not_head (test_native_inspection.NativeInspectionTests.test_parts_complete_and_exact_commit_not_head) ... ok
+test_producer_rejects_changed_copies_or_reports_before_outputs (test_native_inspection.NativeInspectionTests.test_producer_rejects_changed_copies_or_reports_before_outputs) ... ok
+test_six_bundles_and_complete_git_source_positive (test_native_inspection.NativeInspectionTests.test_six_bundles_and_complete_git_source_positive) ... ok
+test_zip_and_external_binding_refusals (test_native_inspection.NativeInspectionTests.test_zip_and_external_binding_refusals) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/zipfile/__init__.py:1625: UserWarning: Duplicate name: 'candidate.bin'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+ok
+test_zip_decompression_has_explicit_budget (test_native_inspection.NativeInspectionTests.test_zip_decompression_has_explicit_budget) ... ok
+test_exact_blobs_modes_determinism_and_changed_content_refusal (test_source_archive.SourceArchive.test_exact_blobs_modes_determinism_and_changed_content_refusal) ... ok
+test_pinned_function_namespace_and_bounded_inflation (test_source_archive.SourceArchive.test_pinned_function_namespace_and_bounded_inflation) ... ok
+test_special_sparse_and_logical_entry_bounds_before_read (test_source_archive.SourceArchive.test_special_sparse_and_logical_entry_bounds_before_read) ... ok
+test_trailing_nonzero_source_bytes_refused (test_source_archive.SourceArchive.test_trailing_nonzero_source_bytes_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.917s
+
+OK

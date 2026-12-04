@@ -1,0 +1,49 @@
+{
+  "scope": "Phase174 bounded single-fixture review, original source173 Windows reports and local checks. No product gate qualified.",
+  "reviewed_source": {
+    "path": "internal/nativeapp/bundle_test.go",
+    "sha256": "7399c93e037a1062387d8a3ad69d4d157cb448295cb9f9119beaa9e75adfd5de"
+  },
+  "artifacts": [
+    {
+      "path": "harness/evidence/174-173-windows-native-logs.zip",
+      "bytes": 83631,
+      "sha256": "1ed7ea46758600756a8e3d7ce4fc8a923d4668c21386a9dc46ef7cc221a6bf92"
+    },
+    {
+      "path": "harness/evidence/174-173-windows-observation.json",
+      "bytes": 1732,
+      "sha256": "b0e5bd226a4bfa68ef0a2df618ebb4366fecb60623c05b19a910dbd51a848ad6"
+    },
+    {
+      "path": "harness/evidence/174-backend-review.hashes.json",
+      "bytes": 972,
+      "sha256": "0762ce1a25d46e1f1603a0002d67d5ba0b9947e268159f6a065de588a15ac9de"
+    },
+    {
+      "path": "harness/evidence/174-backend-review.md",
+      "bytes": 1662,
+      "sha256": "4f4944f79e7c78a47b411da48fc2f0cb49481944538fa76618b419089c0fc5e5"
+    },
+    {
+      "path": "harness/evidence/174-focused.txt",
+      "bytes": 1290,
+      "sha256": "1047905675c022e95722cca689acad3b06d2f07225941d0ae0eeccaa836b9688"
+    },
+    {
+      "path": "harness/evidence/174-native-bundle-rename-controls.md",
+      "bytes": 3659,
+      "sha256": "bee86fcc5446d3589ff7ed816b9f404cbfa6b88f4ae1fc9cd0b10dd5a6a75222"
+    },
+    {
+      "path": "harness/evidence/174-race.txt",
+      "bytes": 651,
+      "sha256": "98fb0c2c37b626bf353305e847895ce987a45489f4e733898e8351e28fde6371"
+    },
+    {
+      "path": "harness/evidence/174-vet.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

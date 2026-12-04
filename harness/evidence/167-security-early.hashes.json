@@ -1,0 +1,24 @@
+{
+  "review": "phase167 early design only",
+  "baseline": "e00ef22763ea0b1e3a79cc6c3894aeaccf6df90a",
+  "baseline_files": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e",
+    "HANDOFF.md": "79636f5a624c28752de2446d69df917ad2e8d70d1e3acb811e1f1b5f0a64e96e",
+    "docs/control/FINAL_REPORT.md": "1fe7b55a111b277772aadba60deddb0b852f47d1b25f350ca0db1a18af621bc2",
+    "internal/guard/kernel_linux.go": "9ca9db023568605c361191c6db27570922e43a9989a18f6bb410d525c5351999",
+    "internal/guard/kernel_linux_test.go": "279f6978d5e4f39f63b409c222c6ea45b311863436c380948d8e42626a5325f8",
+    "internal/guard/kernel_other.go": "81ebe0ea2160f8b5a5d19245d84002c5979b1746680e0d2a2018e2cf8dbc3542",
+    "internal/guard/work_changes_native_linux.go": "c3f84b1cc6e3f5e1884eab29698cce6aeef63bf39fcc6f204fb7587753cd50f4"
+  },
+  "working_contract_sha256": "748b0c7d9c12ae22757a088b6563dd00b3e7c6da08e52fc05a3337ab1a4a42e9",
+  "read_only_parent_artifacts": {
+    "/workspace/scratch/anv-167-pidfd-repro.go": "5ba50151b4c1c5c3db5fed0633e148e03e050e8cd20df43a037b721fa7886d1c",
+    "/workspace/scratch/anv-167-pidfd-repro.txt": "b8d6e1eb97533ebf84ddc4b6c082a3a08f58e5e219ba067630546a55689d943d"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-167-security-early.md",
+    "sha256": "5324d2cfa1544e28a798548b097d076f5bc08033be8a774b25f3cf15ea31be70"
+  },
+  "scope": "no execution/native or historical-cause attestation"
+}

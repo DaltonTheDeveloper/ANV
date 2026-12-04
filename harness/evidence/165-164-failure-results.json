@@ -1,0 +1,95 @@
+[
+  {
+    "id": 15751651323,
+    "name": "podman-pty-arm64-pty-legacy-detach",
+    "size_in_bytes": 36948,
+    "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15751651323",
+    "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15751651323/zip",
+    "expired": false,
+    "created_at": "2026-12-03T16:50:46Z",
+    "expires_at": "2027-03-03T16:48:48Z",
+    "updated_at": "2026-12-03T16:50:46Z",
+    "digest": "sha256:342fb2fb326a72c028b332dd732d1aebbf82675ac061448bf1eb499fd4f5968b",
+    "workflow_run": {
+      "id": 47155040136,
+      "repository_id": 1478773009,
+      "head_repository_id": 1478773009,
+      "head_branch": "feat/anv-v0.1-verification",
+      "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+    },
+    "archive": "harness/evidence/165-164-podman-pty-arm64-pty-legacy-detach.zip",
+    "source_commit": "a1625906210dc1ef3bdda8e92df5da435235f6a9",
+    "qualification_pass": false,
+    "observed_lines": [
+      "    podman_operations_acceptance_test.go:258: synthetic exec inspect {\"CanRemove\":true,\"ContainerID\":\"eba71181d2732a65f97ca23569cde9a0e4d9452f5b062f803ea24d83c6cfe6b5\",\"DetachKeys\":\"ctrl-p,ctrl-q\",\"ExitCode\":0,\"ID\":\"d275b53c5569248d2e7f1c6d77e610b5a452302d4f639b8ba432837078211604\",\"OpenStderr\":true,\"OpenStdin\":false,\"OpenStdout\":true,\"Running\":false,\"Pid\":0,\"ProcessConfig\":{\"arguments\":[\"exec-io\"],\"entrypoint\":\"/probe\",\"privileged\":false,\"tty\":false,\"user\":\"65534:65534\"}}",
+      "    podman_operations_acceptance_test.go:258: actual finite exec status: guard refused: finite exec final native session terminal=true code=0 wire={Status:101 ContentType:tcp Upgrade:application/vnd.docker.multiplexed-stream Connection:Upgrade}",
+      "--- FAIL: TestPodmanAuthenticatedLifecycle (13.45s)"
+    ],
+    "terminal_error_type": null,
+    "terminal_error_message": "",
+    "cause": "unknown",
+    "cleanup_or_absence_claim": false
+  },
+  {
+    "id": 15751688224,
+    "name": "podman-finite-work-amd64-cli-signed-authority",
+    "size_in_bytes": 176194,
+    "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15751688224",
+    "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15751688224/zip",
+    "expired": false,
+    "created_at": "2026-12-03T16:58:07Z",
+    "expires_at": "2027-03-03T16:48:48Z",
+    "updated_at": "2026-12-03T16:58:07Z",
+    "digest": "sha256:b370a3f5e14f1adcdb3bca054cec25c717aa1b5f066da5d3de76a76e616d96bb",
+    "workflow_run": {
+      "id": 47155040229,
+      "repository_id": 1478773009,
+      "head_repository_id": 1478773009,
+      "head_branch": "feat/anv-v0.1-verification",
+      "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+    },
+    "archive": "harness/evidence/165-164-podman-finite-work-amd64-cli-signed-authority.zip",
+    "source_commit": "a1625906210dc1ef3bdda8e92df5da435235f6a9",
+    "qualification_pass": false,
+    "observed_lines": [
+      "    podman_work_acceptance_linux_test.go:399: finite canonical CLI result 0 EOF",
+      "    podman_work_acceptance_linux_test.go:200: synthetic owner/runtime directory retained: /tmp/anv-native-podman-work-2820442861",
+      "--- FAIL: TestPodmanWorkNormalNative (235.73s)"
+    ],
+    "terminal_error_type": null,
+    "terminal_error_message": "",
+    "cause": "unknown",
+    "cleanup_or_absence_claim": false
+  },
+  {
+    "id": 15752915399,
+    "name": "podman-finite-work-amd64-cli-legacy-authority",
+    "size_in_bytes": 159491,
+    "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15752915399",
+    "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15752915399/zip",
+    "expired": false,
+    "created_at": "2026-12-03T17:01:55Z",
+    "expires_at": "2027-03-03T16:48:48Z",
+    "updated_at": "2026-12-03T17:01:55Z",
+    "digest": "sha256:4a75d3d2616ac707d20e92e1a04934bf4e91287cb4c1ca19556efe4919a909eb",
+    "workflow_run": {
+      "id": 47155040229,
+      "repository_id": 1478773009,
+      "head_repository_id": 1478773009,
+      "head_branch": "feat/anv-v0.1-verification",
+      "head_sha": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8"
+    },
+    "archive": "harness/evidence/165-164-podman-finite-work-amd64-cli-legacy-authority.zip",
+    "source_commit": "a1625906210dc1ef3bdda8e92df5da435235f6a9",
+    "qualification_pass": false,
+    "observed_lines": [
+      "    podman_work_acceptance_linux_test.go:399: finite canonical CLI result 0 EOF",
+      "    podman_work_acceptance_linux_test.go:200: synthetic owner/runtime directory retained: /tmp/anv-native-podman-work-3342352700",
+      "--- FAIL: TestPodmanWorkNormalNative (89.69s)"
+    ],
+    "terminal_error_type": null,
+    "terminal_error_message": "",
+    "cause": "unknown",
+    "cleanup_or_absence_claim": false
+  }
+]

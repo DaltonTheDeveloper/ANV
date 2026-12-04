@@ -1,0 +1,29 @@
+=== RUN   TestPodmanFiniteOwnedSignalOutputControl
+=== RUN   TestPodmanFiniteOwnedSignalOutputControl/finite-empty
+ANV_PODMAN_PTY_CONTROL_ACK=owner-sigterm
+=== RUN   TestPodmanFiniteOwnedSignalOutputControl/finite-stdout-leak
+ANV_PODMAN_PTY_CONTROL_ACK=owner-sigterm
+=== RUN   TestPodmanFiniteOwnedSignalOutputControl/finite-held-stdout
+ANV_PODMAN_PTY_CONTROL_ACK=owner-sigterm
+--- PASS: TestPodmanFiniteOwnedSignalOutputControl (0.85s)
+    --- PASS: TestPodmanFiniteOwnedSignalOutputControl/finite-empty (0.04s)
+    --- PASS: TestPodmanFiniteOwnedSignalOutputControl/finite-stdout-leak (0.02s)
+    --- PASS: TestPodmanFiniteOwnedSignalOutputControl/finite-held-stdout (0.78s)
+=== RUN   TestPodmanFiniteCancelPacingDoesNotAcquireOwnerLease
+--- PASS: TestPodmanFiniteCancelPacingDoesNotAcquireOwnerLease (0.02s)
+=== RUN   TestPodmanFiniteCancelPacingMalformedState
+=== RUN   TestPodmanFiniteCancelPacingMalformedState/partial
+=== RUN   TestPodmanFiniteCancelPacingMalformedState/symlink
+=== RUN   TestPodmanFiniteCancelPacingMalformedState/fifo
+=== RUN   TestPodmanFiniteCancelPacingMalformedState/hardlink
+=== RUN   TestPodmanFiniteCancelPacingMalformedState/permissions
+=== RUN   TestPodmanFiniteCancelPacingMalformedState/poison
+--- PASS: TestPodmanFiniteCancelPacingMalformedState (0.07s)
+    --- PASS: TestPodmanFiniteCancelPacingMalformedState/partial (0.01s)
+    --- PASS: TestPodmanFiniteCancelPacingMalformedState/symlink (0.01s)
+    --- PASS: TestPodmanFiniteCancelPacingMalformedState/fifo (0.01s)
+    --- PASS: TestPodmanFiniteCancelPacingMalformedState/hardlink (0.01s)
+    --- PASS: TestPodmanFiniteCancelPacingMalformedState/permissions (0.01s)
+    --- PASS: TestPodmanFiniteCancelPacingMalformedState/poison (0.02s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.962s

@@ -1,0 +1,15 @@
+{
+  "base_commit": "ef2668c932e3ff7775712c662abb735b73293a8d",
+  "files": {
+    "harness/online_agent_acceptance.py": "6f117daf1e9694c50e3d105c54ec9569d0cb1e46933353069010eaf548239e8a",
+    "harness/test_online_agent_acceptance.py": "97c5a103e656718ee1b4bf8d87de6452603b0c19d981c7c968df05f118a0c233",
+    "docs/ONLINE_CODING.md": "7dd04bfecb8b609f320790ed9a88762a2112cc162e05e3c0bb2cac6bf4dd7d0d",
+    "harness/online_agent_interactive.py": "bcc16352cd17560198060ae7d703373cbc89e01705bc53f9aee9c2c11fe9f7c3",
+    "harness/test_online_agent_interactive.py": "ad79a96b02258efb787e16c9b826383a749a931cae65ddc6db451aa0be6e8f3a",
+    "examples/online-agent/anv-codex-agent-pty": "0a7e39bc25ff837e6811e8cff0496da6f858e6a9de1af25cbdfff2054426420a",
+    "harness/test_online_codex_pty_wrapper.py": "eac843e5b389751e6231d4654b0209f139fff90833133c74b491bd95cf78f0e4"
+  },
+  "scope": "final driver3 +framed wrapper2 +ownedPTYhelper2",
+  "supersedes_manifest_sha256": "4be1c39874ed994ac132bc99f8a35e3824ff6c77c8718743cdb944d3c4374302",
+  "actual_tui_provider_backend_or_model_executed": false
+}

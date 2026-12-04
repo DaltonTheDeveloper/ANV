@@ -1,0 +1,29 @@
+{
+  "snapshot": "/workspace/scratch/anv194-ui-bootstrap-review-hnp5lnj3",
+  "files": {
+    "internal/ownerterminal/output_filter.go": "5f3f1f36607ce715016fefe7109529dfca9f71faeb29968184522fdf7c0f3eaa",
+    "internal/ownerterminal/output_filter_test.go": "a35b2830ba7f791d84b68359ff6470e5fbb03ca1e1df221249b04b659dbd62ea",
+    "internal/guard/codex_tui_acceptance_linux_test.go": "509ad6e81082b0166bb020f07b1681f6368babb9b49eb7f7326e4cf9ce8f2a7a",
+    "examples/online-agent/anv-codex-tui-bootstrap": "a0b6c9e4fa77baec03b6c008fa5bf46bcaa6e38d220b6a81e4b3d14c75c9e6ac",
+    "examples/online-agent/anv-codex-agent-pty": "c52d9b0c45a2a50094f4808476fc42f2a6a7738750ed4f1a64ae25bd641b8c69",
+    "examples/online-agent/build_context.py": "9674e14573e09517c9ff6b1f91f36615b26420e2d1c69c1235b04cd48c97511b",
+    "harness/test_codex_tui_bootstrap.py": "e13dd4e5c8bea330acd2ac8a0a46cea01c5d4e5bec7671f74759d1d78c172317",
+    "harness/test_online_codex_pty_wrapper.py": "260321d4baf00e3b8a967eadf0cb6007779c07a091f7425ff3058a74a9159557",
+    "harness/test_online_agent_acceptance.py": "43b66deea73c95782d587ebcf26d491478131a7c30526d26cb51bcc9a035c63a"
+  },
+  "handoff_sha256": "0bab04de5f3389a04b838b256ce811c1c9d4619f7b23771ba0d5e56e789bfa98",
+  "final_two_file_delta_snapshot": "/workspace/scratch/anv194-ui-bootstrap-review-hnp5lnj3/final",
+  "shared_controller_unchanged_sha256": "c7a61e799d5014eec788d05881d35756e350785ab289e0fa3548685f8fe7f4a4",
+  "report": "/workspace/scratch/anv194-ui-bootstrap-independent-review.md",
+  "report_sha256": "9057c01de1036641f8019df878c2c0454034e981631e8dbd5053da9f580d23eb",
+  "verdict": "no scoped blocker",
+  "local_new_controls": {
+    "thinfilter_race_pass": 1,
+    "queryclassifier_race_pass": 1,
+    "python_initial_pass": 4,
+    "python_marker_delta_pass": 2,
+    "mandatory_native_nonroot_refusal": true
+  },
+  "actual_codex_ui_guard_provider_model_local_execution": false,
+  "root_integration_review": "security_review separately assigned after root freeze"
+}

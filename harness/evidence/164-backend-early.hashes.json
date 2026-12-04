@@ -1,0 +1,20 @@
+{
+  "baseline_commit": "49b67bbd183d97bfca1d67d4952b7d46738bdf02",
+  "scope": "Read-only early architecture; no implementation/tests/provider/network/CI execution",
+  "reference_sources": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e",
+    "cmd/anv/main.go": "19426aebab05d8f960f028cdacc7bba0b4fc3c4592aeff834781449ad7f12dab",
+    "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f",
+    "internal/stage/changes.go": "b10451b61f55bcabb4cda4d9a84f57f41bf2fc290399129944829d840e6c212c",
+    "internal/securefs/fs.go": "bfd3985c0e337e430d10b9e70de5409a60b10b7c2825853028078141e445dac3",
+    "harness/native_core.py": "a8f046b1f7d7f32be5e21f84da8b2e68c1e5e3fdb8e3175b939066c3b24c9bce",
+    "harness/dependency_workspace.py": "93b0c79d51252230bb57a6f8467354d19999cc79f6d351bbf3b74706f399d6eb",
+    "harness/COMPLETION_CONTRACT.json": "1200664ef5b2933e552ee0bbb5044ffdda609d6ea1918c950da53dbe2e502b9d"
+  },
+  "reference_hash_note": "All files pinned to baseline Git blobs except phase-updated current COMPLETION_CONTRACT.json",
+  "report": {
+    "path": "/workspace/scratch/anv-164-backend-early.md",
+    "sha256": "fa7c1393e7ca3db0643a50df8352e9af2acd6ca3e779be350f2b2d040afeb54d"
+  }
+}

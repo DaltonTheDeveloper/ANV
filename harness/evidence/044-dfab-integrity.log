@@ -1,0 +1,14 @@
+test_backend_discovery_change_invalidates_prior_proof (test_completion.CompletionIntegrity.test_backend_discovery_change_invalidates_prior_proof) ... ok
+test_kind_and_platform_cannot_bypass_native_or_provider_checks (test_completion.CompletionIntegrity.test_kind_and_platform_cannot_bypass_native_or_provider_checks) ... ok
+test_missing_platform_gate_refused (test_completion.CompletionIntegrity.test_missing_platform_gate_refused) ... ok
+test_optimized_python_cannot_disable_contract (test_completion.CompletionIntegrity.test_optimized_python_cannot_disable_contract) ... ok
+test_optimized_recovery_cannot_skip_acceptance_controls (test_completion.CompletionIntegrity.test_optimized_recovery_cannot_skip_acceptance_controls) ... ok
+test_optimized_service_cannot_skip_lifecycle_controls (test_completion.CompletionIntegrity.test_optimized_service_cannot_skip_lifecycle_controls) ... ok
+test_required_attack_list_cannot_be_removed (test_completion.CompletionIntegrity.test_required_attack_list_cannot_be_removed) ... ok
+test_source_change_invalidates_prior_proof (test_completion.CompletionIntegrity.test_source_change_invalidates_prior_proof) ... ok
+test_subset_cannot_be_release_ready (test_completion.CompletionIntegrity.test_subset_cannot_be_release_ready) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.689s
+
+OK

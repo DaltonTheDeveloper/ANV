@@ -1,0 +1,20 @@
+{
+  "baseline": "38edb6bd8671a94aef7e741b45bae03536268ef9",
+  "scope": "static exact container-remove header-timer exception and offline-control source review",
+  "source_sha256": {
+    "internal/guard/podman_operations.go": "de4dd7e8647a77f85a146bb33a12c21d485ef4dbc62a62aea4fdc96fa09faefe",
+    "internal/guard/podman_remove_budget_test.go": "8d2b5396326fb188bdfa37c66dd1251d23dc0a64bb7842e738b4f4d0246ae0bc",
+    "internal/guard/podman_remove_receipt_linux_test.go": "496becf082f80fb0a70d625413544440bc012d73f04dfee494ffcdbde79fea0d"
+  },
+  "operations_baseline_sha256": "7f639bb8c58e36e4de0ee5975506afa40294160b4dfeae24f689d9ce7627fe05",
+  "operations_exact_allowed_normalization_equals_baseline": true,
+  "unchanged_caller_source_sha256": {
+    "internal/guard/podman_api.go": "acf711e379f6f37fb74d381398180a524625cc8f109cebb2ed42a2581eb03e8b",
+    "internal/guard/podman_api_linux.go": "ce351581741a1d8ae434b04f6e2894308240dbb3a371bf2da0c89122d0e24f30",
+    "internal/guard/podman_work_linux.go": "fc21e2c7e181320dc72aa94ab2652359496d2f58569a8e7a52aeb41ec2f156fc",
+    "internal/guard/podman_work_cleanup_linux.go": "048d02e4072c96452b0ad173912051476e860b256e29590339b64be7b622324f"
+  },
+  "git_diff_check_passed": true,
+  "go_tests_or_provider_network_native_operations": false,
+  "report_sha256": "dc83dcbdde6c6c88a2204889213ac3bc5ff2fd0145ec0b3a22dea08e50570734"
+}

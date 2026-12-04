@@ -1,0 +1,22 @@
+{
+  "scope": "static parity only, not native proof",
+  "baseline": "ae9f4538b55e802559a7bc8ecc251cbdf6de5592",
+  "results": {
+    "TTY_entire_file_exact_after_enumerated_signature_context_and_high_branch_normalization": true,
+    "common_capsule_finish_and_API_outer_terminal_close_bodies_unchanged": true,
+    "ownerPTY_only_direct_checked_marker_detection_added": true,
+    "finite_actual_execution_body_unchanged": true,
+    "unchanged_file_sha256": {
+      "internal/guard/podman_provider.go": "53b326148528a5c568f27b0bf0a8d6874ffbec6ec8958681f0c056fa8b14b51f",
+      "internal/guard/podman_terminal_linux.go": "5e829db0487f3d614d61124b66a7e244101c8cd881b281e3beddc261488a0a4b",
+      "internal/guard/podman_owner.go": "b82e1c82dbbde2ff64ca658466c3b3b4447035c738b1750e5277c957ff891766",
+      "internal/guard/podman_work_recovery_linux.go": "8b404a35ca92bde695f61f55c9cf62e81d5a21e87e31667e11814d3bce3f0960",
+      "internal/guard/podman_journal_model.go": "173e86291ad5eb400ce5b0722adb96f03a63c479128c3ca42fe4bb4e87f6d5fb",
+      "internal/guard/work.go": "b1857dcb894cbb487ef1c357e4b7b3efb62f9b0a8e82b63114ce329c64ac37a0",
+      "internal/guard/backend.go": "5951733af54b260acbe187b0ddc51ae33b65d505ec97092d66ac90c4db925030",
+      "cmd/anv/main.go": "7c87a512108be0468eaf97031fa0b080c249fe85c5f9a117c665097bcd0debb9",
+      "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f"
+    },
+    "workflows_only_add_two_shards_and_offline_unit_step": true
+  }
+}

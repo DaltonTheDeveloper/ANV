@@ -1,0 +1,255 @@
+{
+  "source_commit": "d7cf2806c6e4eefcc38bd13154273a5f46bc08a2",
+  "classification": "V2_PRIVATE_METADATA_STORAGE_AND_NATIVE_SERVICE_INTENT_ONLY",
+  "full_product_completion": false,
+  "mandatory_completion_cells_pending": 80,
+  "podman_workspace_admission": false,
+  "podman_provider_journal_integration": false,
+  "podman_recovery_enabled": false,
+  "workflow_runs": [
+    {
+      "id": 46824320210,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46824320210",
+      "jobs": [
+        {
+          "id": 143265507302,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265507602,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46824328358,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46824328358",
+      "jobs": [
+        {
+          "id": 143265534403,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265534619,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46824320217,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46824320217",
+      "jobs": [
+        {
+          "id": 143265507762,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265508076,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265508154,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265508155,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265508190,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265508455,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143267214387,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46824328241,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46824328241",
+      "jobs": [
+        {
+          "id": 143265532829,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265533317,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265533395,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265533467,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265533475,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265533483,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143266846238,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46824320237,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46824320237",
+      "jobs": [
+        {
+          "id": 143265507151,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265507443,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143265507501,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265507556,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265507670,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143266987584,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46824328268,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46824328268",
+      "jobs": [
+        {
+          "id": 143265533031,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265533366,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143265533449,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265533532,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143265533671,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143267298979,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "review": "harness/evidence/075-independent-v2-storage-review.md",
+  "artifact_proof": "harness/evidence/079-v2-storage-artifacts.json",
+  "logs": [
+    {
+      "job_id": 143265507302,
+      "path": "harness/evidence/078-v2-arm64-job.log",
+      "normalization": "CRLF to LF; strip trailing whitespace; one terminal LF"
+    },
+    {
+      "job_id": 143265507602,
+      "path": "harness/evidence/078-v2-amd64-job.log",
+      "normalization": "CRLF to LF; strip trailing whitespace; one terminal LF"
+    },
+    {
+      "job_id": 143265507151,
+      "path": "harness/evidence/078-docker-regression.log",
+      "normalization": "CRLF to LF; strip trailing whitespace; one terminal LF"
+    }
+  ],
+  "scope": "Actual six-native private V2 storage/model/lease/fault/custody/budget/cross-version tests; rootful native Linux amd64+arm64 actual live service/boot binding and distinct intent-only metadata fixture twice. Metadata fixture emits no resource-start record/provider request. Existing12 aggregate checks/14exec/5same-process snapshots/custody/unmount/source-free cleanup regressions pass.",
+  "windows_follow_up": "NativeWindowsbotharch competing empty-lease read records ERROR_LOCK_VIOLATION; metadata-only check passes. Live root rename is blocked with unchanged custody; same-owner quiescent rename succeeds. Actual byte-identical copied-root native-ID refusal executes on all6. Failed6fa andbe812 attempts remain failed in077; their original generic errors retain diagnostic limits.",
+  "limits": "Records model facts/order; actual provider journaling, exact recovery/quiescence, first-custody/public Work, VM/WSL2/PTY/network/real agents and all remaining full-product gates pending. No subset release completion.",
+  "source_tree_sha256": "60059213e66f5fff470d1dd66c156c4afbb4a3e9603998f3754f5b916634f7ee",
+  "log_digests": {
+    "harness/evidence/078-docker-regression.log": "1908ffcb380a338f7d9725d20b5e374b9ce428c6d9b9937bd3ce6199deaecd88",
+    "harness/evidence/078-v2-amd64-job.log": "98f6bdff32ca373f801e1f5727a584cf23a110671d2aab8ef735a86adcd9a4be",
+    "harness/evidence/078-v2-arm64-job.log": "5383c68d233726609d768e9ba1d5fd6328da256b6bd420b8bb57f5716921a132"
+  }
+}

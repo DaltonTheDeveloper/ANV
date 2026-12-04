@@ -1,0 +1,11 @@
+# 134 bounded backend diagnostic review
+
+Read-only diff/artifact review over `9f8101eb89155b6db7085f67c88bd87d07155f82`. No shared edits, provider/daemon call or test rerun. No finding in this diagnostic-only delta.
+
+Only work.go and work_changes_native_linux.go change. Machine normalization of the known diagnostic transformations reproduces both old files byte-for-byte. Ten bare returns gain closed phase labels; the quota suffix comes only from the unchanged four literal keys. Running/frozen wrappers preserve the inner guard error with %w and still return zero/nil results on failure. Front guard order remains captured → daemon → handles → pidfd; final order remains context → pidfd → daemon. Nil-native and other short circuits invoke the same calls the same number of times. Predicates, resource/command/deadline policy, cleanup and retries are unchanged. Inner current/daemon errors remain closed guard phases, not raw OS/project/key values. Root reports focused race passes; those are not independently attested here.
+
+Provided133 artifacts were inspected, native preludes replayed using the pinned9f verifier, and completed-row stdout/stderr/patch hashes checked. AMD64 report:21completed cases, qualificationPass=true. ARM64:11completed, then failed symlink row; stdout empty, no symlink.patch, stderr only its canonical transaction and running-custody refusal. The pinned source places this guard after input copy and before probe execution. Failed-row postchecks/resource-restoration facts were not reached and are not inferred. Precise failed predicate/cause remains unknown; no transient/freezer/transport label is justified.
+
+The AMD result is scoped to the supplied9f component artifact, not independent full source/build or all-target qualification. Original ARM failure remains failed/unqualified. New diagnostics require a new actual outcome; no success or causal explanation follows from this diff. Full product/VM/WSL2/online completion remains outside this review.
+
+Exact source hashes: work.go `81d2dcccf059ec0b013160ecd0bcedbddbdfb1f15d6cf20741da0d40e98f766d`; native_linux `a5670d80048d072eb7d7e656fd75dac77024be992e60ca4887b64163ab449953`. Before/after bytes, source-normalization control, artifact proof and ZIP hashes: `/workspace/scratch/anv-134-backend-diagnostic-review-9f8101e/` and adjacent `.hashes.json`.

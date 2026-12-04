@@ -1,0 +1,27 @@
+# Phase163 early security review: offline local npm dependency workflow
+
+Design-only review against baseline `e0203e4b1843032e4571cadefff639240b726566`; baseline Git-blob hashes accompany this report. No proposed implementation is certified. No shared edits, delegation, tests, image build/execution, Docker/provider/network/CI operation or real credential retrieval. Earlier native jobs were not retried/replayed.
+
+No inherent blocker is confirmed for a narrowly advertised local file: dependency install/use/subprocess/edit/manual-patch example within the existing Docker WorkChanges boundary. It is not general registry/private-package/online-agent support or another platform's evidence.
+
+## Trust boundary and image constraint
+
+Direct FROM node:22-bookworm-slim would inherit extra image environment such as NODE_VERSION/YARN_VERSION and fail the current guard's single canonical PATH image policy. The implementer's refined final FROM scratch/COPY-from-reviewed-tooling image with only canonical PATH is appropriate; preserve all existing Env/Volumes/OnBuild/health and container inspection restrictions. This is a design resolution, not a reviewed build. Pin the resulting immutable image ID and report actual OS/architecture, Node/npm versions and owner-resolved base RepoDigests. Mutable base acquisition/owner image construction is separate from guest offline behavior; no runtime pull or image-policy fallback. Fixed build context contains only public fixture/tool inputs, never host home/.npmrc, credentials, vaults, keys or source originals. Public image contents and builder remain trusted prerequisites.
+
+Keep all current user65534/caps/NNP/seccomp/read-only root/namespaces/network-none/resources/freeze/owned tmpfs/native path checks, source selection, signer/plan revalidation and checked exact cleanup. A usable install that does not fit current128MiB tmpfs/256MiB memory/pid budget must fail or be optimized within it, not silently relax the profile.
+
+## npm and executed dependency semantics
+
+Use explicit private HOME and npm cache under the existing fresh/work tmpfs, preferably exact cache/config arguments rather than assuming defaults. No inherited host npm/auth/proxy/registry config or warm host cache is supplied. The selected text fixture and file:vendor/helper must be inside the declared candidate/source union; do not export node_modules, cache, global configuration or logs by accident. --install-links must be tested for the actual npm version rather than assuming link/copy semantics. Installer-generated links inside disposable scratch do not expand candidate-export link permissions.
+
+--offline --ignore-scripts --no-audit --no-fund --no-package-lock are installer choices, not containment. Requiring/importing a dependency or running its program deliberately executes arbitrary guest code; npm can also have version-specific local packing/lifecycle behavior. No project credentials may enter that code. Keep root/dependency hook suppression claims narrow and observational; do not describe arbitrary executed dependencies as safe because install scripts were ignored. Root filesystem/network/secret isolation remains the independent security boundary.
+
+The proposed lifecycle-enabled SAME npm control in a separate private guest scratch project is a useful positive, provided it proves both intended root/dependency hook markers are detectable. Then install the equivalent controlled fixture with scripts ignored and require exact marker absence, successful helper import/use and an actual subprocess. The enabled control stays in the sandbox with only synthetic public data; no elevated host execution of project hooks. Capture actual argv/version/status and bounded output; install exit0 or a program's printed claim alone is insufficient.
+
+A fresh-cache registry miss returning actual ENOTCACHED demonstrates npm offline behavior for that probe. It does not prove network isolation. Independently require a synthetic host canary reachable by a deliberately separate fixed trusted control, no arrival under the unchanged guarded Node HTTP/socket attempts, and canary liveness before/after. Do not enable networking in the product path. Check direct host paths/socket/originals/private-key paths, printenv, Node process.env/fs and subprocess equivalents against synthetic fixtures, with positive controls demonstrating detectability. Never print/fetch real credentials to test this.
+
+## Evidence and scope
+
+Both native Linux architectures need real Node/npm execution with matching host/daemon/image architecture, legacy and signed snapshots, actual file install/use/test/child process, original bytes/native identity/mode/mtime retention, exact resource restoration and patch bytes manually Git-applied to an independent expected tree. Preserve inert .anv and owner authority. Artifact capture must be bounded and source/image/candidate/driver linked; retain finite expected inventory/transcripts and no node_modules/cache/owner-key upload. Failed prerequisites/cancellation/refusals remain incomplete/no patch; no synthetic receipt can substitute for genuine execution or cleanup.
+
+Keep all69 previous jobs/caps and current timeouts/gates. New success can qualify only the declared offline local-dependency example, not npm registry access, limited agent authentication, Codex/Claude, Podman/VM/WSL2, full active-cancellation cleanup or all80 product completion. Implementation review and actual source-matched acceptance remain pending. No merge/publication approval follows.

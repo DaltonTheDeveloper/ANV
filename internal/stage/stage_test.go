@@ -38,7 +38,7 @@ func TestPatchRoundTrip(t *testing.T) {
 	if e != nil {
 		t.Fatal("patch tool required for interoperability check")
 	}
-	c := exec.Command(tool, "--batch", "--fuzz=0", "-p1")
+	c := exec.Command(tool, "-f", "-F", "0", "-p1")
 	c.Dir = src
 	c.Stdin = bytes.NewReader(patch)
 	if b, e := c.CombinedOutput(); e != nil {
@@ -113,5 +113,55 @@ func TestExportExtraAndSymlink(t *testing.T) {
 				t.Fatal("unreviewed change accepted")
 			}
 		})
+	}
+}
+
+func TestInertPublicReferences(t *testing.T) {
+	for _, contents := range []string{"API_KEY=anv://API_KEY\n", "API_KEY=synthetic-not-a-reference\n", "#comment\nAPI_KEY=anv://API_KEY\n"} {
+		src, mod, dst := fixture(t)
+		os.WriteFile(filepath.Join(src, ".anv"), []byte(contents), 0600)
+		h, e := Create(src, dst, []string{".anv"})
+		if contents != "API_KEY=anv://API_KEY\n" {
+			if e == nil {
+				t.Fatal("unsafe public manifest accepted")
+			}
+			continue
+		}
+		if e != nil {
+			t.Fatal(e)
+		}
+		t.Cleanup(func() { os.Chmod(dst, 0700) })
+		os.Remove(filepath.Join(mod, "hello.txt"))
+		os.WriteFile(filepath.Join(mod, ".anv"), []byte("API_KEY=synthetic-not-a-reference\n"), 0600)
+		if _, e = Export(dst, mod, h); e == nil {
+			t.Fatal("literal values exported as public references")
+		}
+	}
+}
+
+func TestSnapshotCopyAndUntrustedEdits(t *testing.T) {
+	src, _, dst := fixture(t)
+	h, e := Create(src, dst, []string{"hello.txt"})
+	if e != nil {
+		t.Fatal(e)
+	}
+	t.Cleanup(func() { os.Chmod(dst, 0700) })
+	s, e := Load(dst, h)
+	if e != nil {
+		t.Fatal(e)
+	}
+	view := s.Files()
+	view["hello.txt"][0] = 'X'
+	if string(s.Files()["hello.txt"]) != "before\n" {
+		t.Fatal("caller mutated reviewed baseline")
+	}
+	for _, edits := range []map[string][]byte{nil, {"other.txt": []byte("foreign\n")}, {"hello.txt": []byte("missing newline")}, {"hello.txt": []byte("after\n"), "extra": []byte("foreign\n")}} {
+		if _, e = s.Patch(edits); e == nil {
+			t.Fatal("unsafe edit set accepted")
+		}
+	}
+	patch, e := s.Patch(map[string][]byte{"hello.txt": []byte("after\n")})
+	if e != nil || !strings.Contains(string(patch), "-before\n+after\n") {
+		t.Fatal("valid in-memory edits rejected")
 	}
 }

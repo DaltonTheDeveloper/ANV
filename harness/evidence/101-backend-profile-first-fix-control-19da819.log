@@ -1,0 +1,88 @@
+{
+  "valid": {
+    "available": true,
+    "retention_reached": true,
+    "diagnostic_error_type": null,
+    "bounded_read_sizes": [
+      4194305
+    ],
+    "fd_leaks": 0
+  },
+  "exact-cap": {
+    "available": true,
+    "retention_reached": true,
+    "diagnostic_error_type": null,
+    "bounded_read_sizes": [
+      4194305
+    ],
+    "fd_leaks": 0
+  },
+  "over-cap": {
+    "available": false,
+    "retention_reached": true,
+    "diagnostic_error_type": "ValueError",
+    "bounded_read_sizes": [
+      4194305
+    ],
+    "fd_leaks": 0
+  },
+  "empty": {
+    "available": false,
+    "retention_reached": true,
+    "diagnostic_error_type": "ValueError",
+    "bounded_read_sizes": [
+      4194305
+    ],
+    "fd_leaks": 0
+  },
+  "missing": {
+    "available": false,
+    "retention_reached": true,
+    "diagnostic_error_type": "FileNotFoundError",
+    "bounded_read_sizes": [],
+    "fd_leaks": 0
+  },
+  "symlink": {
+    "available": false,
+    "retention_reached": true,
+    "diagnostic_error_type": "OSError",
+    "bounded_read_sizes": [],
+    "fd_leaks": 0
+  },
+  "directory": {
+    "available": false,
+    "retention_reached": true,
+    "diagnostic_error_type": "IsADirectoryError",
+    "bounded_read_sizes": [],
+    "fd_leaks": 1
+  },
+  "fifo": {
+    "available": false,
+    "retention_reached": true,
+    "diagnostic_error_type": "ValueError",
+    "bounded_read_sizes": [],
+    "fd_leaks": 0
+  },
+  "read-error": {
+    "available": false,
+    "retention_reached": true,
+    "diagnostic_error_type": "OSError",
+    "bounded_read_sizes": [
+      4194305
+    ],
+    "fd_leaks": 0
+  },
+  "stat-error": {
+    "available": false,
+    "retention_reached": true,
+    "diagnostic_error_type": "OSError",
+    "bounded_read_sizes": [],
+    "fd_leaks": 0
+  }
+}
+Traceback (most recent call last):
+  File "/workspace/scratch/anv-backend-profile-final-control-19da819.py", line 60, in <module>
+    assert not any(x['fd_leaks'] for x in results.values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit=1

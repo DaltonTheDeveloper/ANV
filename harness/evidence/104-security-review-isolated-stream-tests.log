@@ -1,0 +1,10 @@
+=== RUN   TestServiceToolStreamingDigestParity
+--- PASS: TestServiceToolStreamingDigestParity (0.03s)
+=== RUN   TestServiceToolStreamingDigestBoundsAndFaults
+--- PASS: TestServiceToolStreamingDigestBoundsAndFaults (0.65s)
+=== RUN   TestServiceToolStreamingFreshSameHandle
+--- PASS: TestServiceToolStreamingFreshSameHandle (0.00s)
+=== RUN   TestSecurityStreamingReaderParityEdges
+--- PASS: TestSecurityStreamingReaderParityEdges (0.35s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	2.052s

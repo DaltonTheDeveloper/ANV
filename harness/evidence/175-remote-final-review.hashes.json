@@ -1,0 +1,50 @@
+{
+  "scope": "phase175 final frozen21-file bounded review and packaging",
+  "author_manifest": {
+    "path": "/workspace/scratch/anv175-final-source-manifest.json",
+    "sha256": "44fab9707bbe4f42abdfde0c6cd284597a4719e3f2b8a4a16a06c5c6ba3a5e7f"
+  },
+  "reviewed_source_sha256": {
+    ".github/workflows/native.yml": "ad3f8262cd274c916038113dac35bb8227a65cdf19b5d320c4a708811cc16995",
+    "THIRD_PARTY_NOTICES.md": "761bd8a6464be2e5c3600c2e7aa3b00496194a6734166ebbb2390c4604b9b894",
+    "cmd/anv/main.go": "61a27565b76e0983ce1e378a117267f7e2b483a0364a88d396e169694ccd2663",
+    "cmd/anv/remote_work.go": "89a468413f49c0e10f72c8c027371adbc734b541fd5f29bfca4e47751befb1af",
+    "cmd/anv/remote_work_test.go": "30d895a3194daec7412c193811aed18e3c10febeaafbf66b19e285d40309d2e3",
+    "cmd/anv/work_changes.go": "73e2c24203cd93db6cf904f07831e0bd3cd56f51590d5de0d49481ed2668c7f5",
+    "cmd/anv/work_plan.go": "746663f44edd8ab56b5c93b1920f9dd6e27966d88f72424b28384d79fc436f6a",
+    "docs/REMOTE_WORKER.md": "972419bfccb7fe23a4f5ed45f7cdea91ccbe2a3190bfe4679499cd8670805a13",
+    "docs/design/REMOTE_CODING_WORKER.md": "40a3e03bac3898a1c26ff708a4fc78db944aef8f00f1522b9352f042e531c345",
+    "go.mod": "2fa35ac985ec866e5a7a4f413d41fb42000e7a88ef93454a5e811703b54a65be",
+    "go.sum": "6da6c5a3473234684b03e47f9f99c6d19f0b779c58af02b9cb85067d6975fcea",
+    "harness/native_core.py": "6936939e917012ba028fb618296dd1529866b089987b47f130626d2396f06c85",
+    "harness/native_inspection.py": "8c0647c791dd43ab0e0221706f43fdaa0cb1930903e47b4e68c58dd8bf73a175",
+    "harness/test_native_inspection.py": "da7673d6f86d85728ac5e810fa4f797dc47dea3e7436b9dd2db0cb43f43865c1",
+    "internal/remotework/client.go": "b61c8892895cee468d4f07c885e517667d223e2b1956fbd55be9ee343628bea7",
+    "internal/remotework/profile.go": "14e48840c0ef334ac346616aef0e5483c6ecb20f254fedff321ff526721fdcb3",
+    "internal/remotework/protocol.go": "2b9d38d5915beff6d35b7165cd96085948f46ee9c585e22e4631045c24b45172",
+    "internal/remotework/remote_test.go": "b50351c71b3188ce039ab9341a9deec36c6b4237b6dda815fa06985e00d54f6e",
+    "internal/remotework/worker.go": "878331db4969cfeb2a6b032454ac11780506067cbd93ae07f5f1f408a80da03a",
+    "internal/remotework/worker_linux_test.go": "4b9dafece61059525202c2a136bb818acc05465338e2180ead682ab07444309b",
+    "scripts/assemble-candidate.py": "3776fde2c5faf45183082374d99a2c6b33c04c36111dacd005181f0b734ab634"
+  },
+  "snapshot": "/workspace/scratch/anv-175-remote-final-4rohv6m1/source",
+  "report": {
+    "path": "/workspace/scratch/anv-175-remote-final.md",
+    "sha256": "d5aff19861c053d8e3e68b68eeb5839ac54a1cfeeb29afbd79154ee93aeb4e94"
+  },
+  "preserved_prior_review_sha256": {
+    "/workspace/scratch/anv-175-remote-early.md": "af5dede3a54aec9f3894baf3ed6bfbdc3d11788a2ca07f760fff1f8290781586",
+    "/workspace/scratch/anv-175-remote-early.hashes.json": "67f575ddab9d6cd1c2daf928048923e6f35e80467dc46b9ac55f1483e18499a5",
+    "/workspace/scratch/anv-175-remote-implementation-initial.md": "fc50a4546711343025fc344cd4af75bc685c60389f0616a23c6e6856909d4c1b",
+    "/workspace/scratch/anv-175-remote-implementation-initial.hashes.json": "2db0b3ca99c7abfd984086c367a56223a3596940c51502c32efe758e005e0f6e"
+  },
+  "capture_control_sha256": {
+    "/workspace/scratch/anv-175-remote-implementation-t54mt6jh/capture-bypass.go": "f8be65acffffa4550069f6c47cf493d2571db0ead960fca7f57549bbb99f2ffe",
+    "/workspace/scratch/anv-175-remote-implementation-t54mt6jh/capture-bypass.log": "3a7fb4f59caea84a408a69b2881825a215b1abd79b6ae21df7ea46d44ee3b11c",
+    "/workspace/scratch/anv-175-remote-implementation-t54mt6jh/capture-fixed.go": "234c82e2239397183f3039242d09283bd54986987c3552f5387c0460a312a2b3",
+    "/workspace/scratch/anv-175-remote-implementation-t54mt6jh/capture-fixed.log": "350349162646a61b02a8cd24df7387f7736ed6a13cbdb5373cd8b8774a630690"
+  },
+  "verdict": "no remaining concrete production blocker established in frozen scope; original findings fixed",
+  "independent_execution": "only the preserved bounded in-memory capture reproduction/fixed replay; no additional final tests/native/provider/history replay",
+  "limits": "local root unavailable; fresh native/root/actual guarded remote/VM/WSL2/PTY/online/recovery/full-product qualification pending"
+}

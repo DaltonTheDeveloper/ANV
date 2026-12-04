@@ -1,0 +1,8 @@
+go test -race -count=1 -v ./internal/guard -run ^TestReviewerLivePublicationSubstitutedDataCleanup$
+=== RUN   TestReviewerLivePublicationSubstitutedDataCleanup
+    reviewer_live_publication_test.go:29: confirmed: seal rejects replacement and publishes nothing, but fail leaves original file open and closes substituted file
+--- PASS: TestReviewerLivePublicationSubstitutedDataCleanup (0.04s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.060s
+
+exit=0

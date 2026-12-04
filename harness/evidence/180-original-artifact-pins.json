@@ -1,0 +1,383 @@
+{
+  "scope": "original bounded API-digest ZIP inspection, not independent execution; full Debian ZIPs remain Actions artifacts and local scratch, selected original command/pending bytes retained",
+  "artifacts": [
+    {
+      "id": 15794389222,
+      "name": "debian-development-linux-arm64",
+      "size_bytes": 6842314,
+      "digest": "sha256:730c80f6392acb0f630215136295588f3024091dc3963720db15c5d871e97394",
+      "source": "c836ec7ddf02798abd56fb992648ab74957708f5",
+      "run_id": 47246697573,
+      "bounded_regular_zip_inventory_eof_verified": true,
+      "members": [
+        {
+          "member": "build-a.deb",
+          "bytes": 3423838,
+          "sha256": "ff5dedb06488792ec33ea8d0c1757a561101a5467398b2f76813429c62c36622"
+        },
+        {
+          "member": "build-b.deb",
+          "bytes": 3423838,
+          "sha256": "ff5dedb06488792ec33ea8d0c1757a561101a5467398b2f76813429c62c36622"
+        },
+        {
+          "member": "commands.jsonl",
+          "bytes": 679,
+          "sha256": "fdaaaf006bb5294cc726e481e00bcc3f5e3203b3a6f48a26482ec40af9a63ae4"
+        },
+        {
+          "member": "pending.json",
+          "bytes": 218,
+          "sha256": "5f2c098617db905f9ed723e9925b30beb28271b1cb65f57c68298250796d70f1"
+        }
+      ],
+      "full_zip_retained_in_repo": false
+    },
+    {
+      "id": 15793297404,
+      "name": "debian-development-linux-amd64",
+      "size_bytes": 7621276,
+      "digest": "sha256:6da78599d35a84d9387c513be4c61e54c7f172195285dc86017c2b127c592eaa",
+      "source": "c836ec7ddf02798abd56fb992648ab74957708f5",
+      "run_id": 47246697573,
+      "bounded_regular_zip_inventory_eof_verified": true,
+      "members": [
+        {
+          "member": "build-a.deb",
+          "bytes": 3813734,
+          "sha256": "0ad2a387e64d349a4e4d8c3249537937c68ec73c0f247fb3da8d7a7eb4ab08ef"
+        },
+        {
+          "member": "build-b.deb",
+          "bytes": 3813734,
+          "sha256": "0ad2a387e64d349a4e4d8c3249537937c68ec73c0f247fb3da8d7a7eb4ab08ef"
+        },
+        {
+          "member": "commands.jsonl",
+          "bytes": 679,
+          "sha256": "2fc74750f8d4396172e0f4e10f70be4d77cb2b7d96cefa204634ddd2fd19210f"
+        },
+        {
+          "member": "pending.json",
+          "bytes": 218,
+          "sha256": "60c89ad55989e11e445c703c28c0109dfcfad4d49b3227350eed1d65654dcb78"
+        }
+      ],
+      "full_zip_retained_in_repo": false
+    },
+    {
+      "id": 15794282643,
+      "name": "remote-docker-arm64",
+      "size_bytes": 10604,
+      "digest": "sha256:aebada55ef66ff7f855f3bd76bd421544edcebe69dc445f506d74f3fdd03d3d6",
+      "source": "c836ec7ddf02798abd56fb992648ab74957708f5",
+      "run_id": 47246697553,
+      "bounded_regular_zip_inventory_eof_verified": true,
+      "members": [
+        {
+          "member": "guest-mountinfo.raw",
+          "bytes": 3030,
+          "sha256": "eea45de8fcd390ee406e6d6dd7a83893cf9023412f31a44c4f7bc9b6360eb169"
+        },
+        {
+          "member": "image-build.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "native-primitive.log",
+          "bytes": 3522,
+          "sha256": "0e74cb056c651b8f8cda3aae1c213c2d54f90d0043fc07291fe4fab1ab9c76fd"
+        },
+        {
+          "member": "remote-bad-plan.stderr",
+          "bytes": 75,
+          "sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+        },
+        {
+          "member": "remote-bad-plan.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-check.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-check.stdout",
+          "bytes": 107,
+          "sha256": "139c9307b8cd61ed2a98e470b8c52f23b42a1371147977225d764f86008a34ea"
+        },
+        {
+          "member": "remote-checkpoint.json",
+          "bytes": 478,
+          "sha256": "89b616f0cbe19264272be7aac5fc245f0178f6ca966643edf8f319cfd216906f"
+        },
+        {
+          "member": "remote-exit7.patch",
+          "bytes": 1194,
+          "sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512"
+        },
+        {
+          "member": "remote-exit7.stderr",
+          "bytes": 27,
+          "sha256": "f91da2f8713c7e2597f47443c65ad8b8c2de554ff036f864de5f169d974af470"
+        },
+        {
+          "member": "remote-exit7.stdout",
+          "bytes": 411,
+          "sha256": "47cb540ef130a58ccfe0e753e62f5158dd5b6868d8f42469f9da8f7e4428ba11"
+        },
+        {
+          "member": "remote-full.patch",
+          "bytes": 1194,
+          "sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512"
+        },
+        {
+          "member": "remote-full.stderr",
+          "bytes": 27,
+          "sha256": "f91da2f8713c7e2597f47443c65ad8b8c2de554ff036f864de5f169d974af470"
+        },
+        {
+          "member": "remote-full.stdout",
+          "bytes": 401,
+          "sha256": "95c0330fe865abe863ddc2e580ade2659d52d36360287b02fda1313f026cc2f5"
+        },
+        {
+          "member": "remote-keygen.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-keygen.stdout",
+          "bytes": 81,
+          "sha256": "008386df336c4c986b7ec12a84fbcff07ae9cdf52828d8666e0ee050a614b2c6"
+        },
+        {
+          "member": "remote-keys-dir.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-keys-dir.stdout",
+          "bytes": 36,
+          "sha256": "366663f23f040e56755c7a95496b14f832ec987f0136efb767cfed06c6cf6a62"
+        },
+        {
+          "member": "remote-migrate.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-migrate.stdout",
+          "bytes": 91,
+          "sha256": "d63ee13f15786d8871e9d1f5c9a357126ba297a97b353be808b5da7623597c7b"
+        },
+        {
+          "member": "remote-plan.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-plan.stdout",
+          "bytes": 65,
+          "sha256": "0af7ec6f073269128de116ac88108f2b92dbd1aa1f89c055714f25ff18d040c8"
+        },
+        {
+          "member": "remote-project-key.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-project-key.stdout",
+          "bytes": 69,
+          "sha256": "ebcfadbf84a1c6e4191dbdc9f95f5c10d7913e44699a764ad9457e0598610134"
+        },
+        {
+          "member": "remote-snapshot.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-snapshot.stdout",
+          "bytes": 65,
+          "sha256": "037095c1dfdbdf6b056b8f3a32da3af441a67af9f093436f36a77cf79751c0ab"
+        },
+        {
+          "member": "remote-work.json",
+          "bytes": 7657,
+          "sha256": "d4f1e04b6db39198917fc60c78e95fc4ba5cd904549ea74eff15d7e5820c3444"
+        },
+        {
+          "member": "remote-wrong-binding.stderr",
+          "bytes": 193,
+          "sha256": "605884ccac44f68dd008723348f70000a3ea4cd292079c7a55697bd7abde27e3"
+        },
+        {
+          "member": "remote-wrong-binding.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "full_zip_retained_in_repo": true
+    },
+    {
+      "id": 15793068165,
+      "name": "remote-docker-amd64",
+      "size_bytes": 10617,
+      "digest": "sha256:a9ee7f38fe8c0e946f8c9fc0e4df54d9d58286b3600092597fc16945fa5fdfb7",
+      "source": "c836ec7ddf02798abd56fb992648ab74957708f5",
+      "run_id": 47246697553,
+      "bounded_regular_zip_inventory_eof_verified": true,
+      "members": [
+        {
+          "member": "image-build.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "native-primitive.log",
+          "bytes": 3522,
+          "sha256": "4a21963812210da6027ecb981c64e0acfa3513fb44a0758e8c6ee47ac59ca2f6"
+        },
+        {
+          "member": "guest-mountinfo.raw",
+          "bytes": 3036,
+          "sha256": "0ee5332eb6a442a34a63d57a707f41a19626676e7cb9fd47006b53f9c831ff76"
+        },
+        {
+          "member": "remote-bad-plan.stderr",
+          "bytes": 75,
+          "sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+        },
+        {
+          "member": "remote-bad-plan.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-check.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-check.stdout",
+          "bytes": 107,
+          "sha256": "139c9307b8cd61ed2a98e470b8c52f23b42a1371147977225d764f86008a34ea"
+        },
+        {
+          "member": "remote-checkpoint.json",
+          "bytes": 478,
+          "sha256": "3491ce47f7531b053b7fda934a34ce8105cb442a694f2591410427e85169d268"
+        },
+        {
+          "member": "remote-exit7.patch",
+          "bytes": 1194,
+          "sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512"
+        },
+        {
+          "member": "remote-exit7.stderr",
+          "bytes": 27,
+          "sha256": "f91da2f8713c7e2597f47443c65ad8b8c2de554ff036f864de5f169d974af470"
+        },
+        {
+          "member": "remote-exit7.stdout",
+          "bytes": 411,
+          "sha256": "d9b7d8d13fb7b9145dcd1ff2c3ad8fd7d33b1e062dbea6e6c8bf3fe0d2bb4526"
+        },
+        {
+          "member": "remote-full.patch",
+          "bytes": 1194,
+          "sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512"
+        },
+        {
+          "member": "remote-full.stderr",
+          "bytes": 27,
+          "sha256": "f91da2f8713c7e2597f47443c65ad8b8c2de554ff036f864de5f169d974af470"
+        },
+        {
+          "member": "remote-full.stdout",
+          "bytes": 401,
+          "sha256": "953f00581dc9f826914b10cf79f6e17416eddeef725a2175096dfe78f6a36a41"
+        },
+        {
+          "member": "remote-keygen.stdout",
+          "bytes": 81,
+          "sha256": "7bec79b92e5a2d926e72ce9b791a5bac850a8edf093b46fa998f3d8b595362e4"
+        },
+        {
+          "member": "remote-keygen.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-keys-dir.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-keys-dir.stdout",
+          "bytes": 36,
+          "sha256": "366663f23f040e56755c7a95496b14f832ec987f0136efb767cfed06c6cf6a62"
+        },
+        {
+          "member": "remote-migrate.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-migrate.stdout",
+          "bytes": 91,
+          "sha256": "d63ee13f15786d8871e9d1f5c9a357126ba297a97b353be808b5da7623597c7b"
+        },
+        {
+          "member": "remote-plan.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-plan.stdout",
+          "bytes": 65,
+          "sha256": "0af7ec6f073269128de116ac88108f2b92dbd1aa1f89c055714f25ff18d040c8"
+        },
+        {
+          "member": "remote-project-key.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-project-key.stdout",
+          "bytes": 69,
+          "sha256": "ebcfadbf84a1c6e4191dbdc9f95f5c10d7913e44699a764ad9457e0598610134"
+        },
+        {
+          "member": "remote-snapshot.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "member": "remote-snapshot.stdout",
+          "bytes": 65,
+          "sha256": "037095c1dfdbdf6b056b8f3a32da3af441a67af9f093436f36a77cf79751c0ab"
+        },
+        {
+          "member": "remote-work.json",
+          "bytes": 7677,
+          "sha256": "778c7f70d6f45fd251c29b94ba28111e2dfc6bdd2f993363e0e39d24b7d8fbce"
+        },
+        {
+          "member": "remote-wrong-binding.stderr",
+          "bytes": 193,
+          "sha256": "ce6e09150957238ce9218f17555c9beb692635f0e0d5d9e675d47192efb06cf0"
+        },
+        {
+          "member": "remote-wrong-binding.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "full_zip_retained_in_repo": true
+    }
+  ]
+}

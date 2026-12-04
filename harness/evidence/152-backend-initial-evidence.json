@@ -1,0 +1,22 @@
+{
+  "baseline": "369026b6b8150b1e4f64ae2b02e572b7ff38520b",
+  "original_source_sha256": "2441fa1923df3e790e1302f8b05eaeb43e104a24d8e6bb77506f73aa6f442b08",
+  "first_eio_witness_sha256": "73dde4aaf0c95a3f6d7aeea5d5b6d7feb2df4c23b1a0e6e0cac6608f4af32b39",
+  "actual_job": "144095967894",
+  "command_json": "/workspace/scratch/anv-152-job-144095967894-command.json",
+  "command_json_sha256": "a9f06ab43be36450ff9fdcd882d6597c19b3edb64cdee3ad4638fac66cf9677d",
+  "actual_command": [
+    "go",
+    "test",
+    "-count=1",
+    "-v",
+    "./..."
+  ],
+  "actual_exit_code": 1,
+  "observed": "hangup protected JOINED_UNAVAILABLE marker missing; EOF;0.00s subcase; no childWait status in original output",
+  "root_reported_reproductions": {
+    "parent_wait_count1000": "10 EOF/exitstatus1 failures; not HUP death",
+    "protected_prefinish_TCGETS_count500": "2 failures with ANV_HANGUP_FINISH_FAILED <nil>"
+  },
+  "reviewer_tests_run": false
+}

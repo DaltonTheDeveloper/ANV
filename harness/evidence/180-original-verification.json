@@ -1,0 +1,58 @@
+{
+  "classification": "ORIGINAL_TWO_ARCH_DOCKER_REMOTE_COMPONENT_RECEIPTS_VERIFIED",
+  "head_commit": "c836ec7ddf02798abd56fb992648ab74957708f5",
+  "actual_checkout": "41b0f47665d13ed9cd9a5625b008b1ee3562e86d",
+  "full_tree": "03d7e60fc5556341ffeacf14097ffe02c26eb283",
+  "same_tree_as_head": true,
+  "job_id": 144751663953,
+  "job_api_conclusion": "success",
+  "source_bound_reader_pass": true,
+  "original_prelude_mount_table_pass": true,
+  "cases": [
+    "wrong-binding",
+    "source-free-check",
+    "bad-local-plan",
+    "full",
+    "exit7"
+  ],
+  "guarded_transactions": 5,
+  "binary_sha256": "b65d5ec12d46d032c43a2ba88afe68591e2792d25828b8154562706afe60985c",
+  "vm_qualified": false,
+  "online_qualified": false,
+  "full_product_completion": false,
+  "packages": [
+    {
+      "architecture": "amd64",
+      "source_checkout": "41b0f47665d13ed9cd9a5625b008b1ee3562e86d",
+      "repeated_deb_sha256": "0ad2a387e64d349a4e4d8c3249537937c68ec73c0f247fb3da8d7a7eb4ab08ef",
+      "binary_sha256": "e821349b0ffbbd26b4937b87ff135d22e5c58ee36b7a54497fc9d74045a56fa3",
+      "exact_closed_archive_contents_verified": true,
+      "install_command_exit": 2,
+      "package_install_qualified": false,
+      "binary_matches_corresponding_actual_remote_candidate": true
+    },
+    {
+      "architecture": "arm64",
+      "source_checkout": "41b0f47665d13ed9cd9a5625b008b1ee3562e86d",
+      "repeated_deb_sha256": "ff5dedb06488792ec33ea8d0c1757a561101a5467398b2f76813429c62c36622",
+      "binary_sha256": "b65d5ec12d46d032c43a2ba88afe68591e2792d25828b8154562706afe60985c",
+      "exact_closed_archive_contents_verified": true,
+      "install_command_exit": 2,
+      "package_install_qualified": false,
+      "binary_matches_corresponding_actual_remote_candidate": true
+    }
+  ],
+  "independent_native_execution": false,
+  "amd64_remote": {
+    "actual_checkout": "41b0f47665d13ed9cd9a5625b008b1ee3562e86d",
+    "full_tree": "03d7e60fc5556341ffeacf14097ffe02c26eb283",
+    "job_id": 144751664192,
+    "job_api_conclusion": "success",
+    "source_bound_reader_pass": true,
+    "original_prelude_mount_table_pass": true,
+    "same_tree_as_head": true,
+    "binary_sha256": "e821349b0ffbbd26b4937b87ff135d22e5c58ee36b7a54497fc9d74045a56fa3",
+    "five_cases_five_transactions": true,
+    "binary_matches_native_deb_payload": true
+  }
+}

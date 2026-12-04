@@ -1,0 +1,22 @@
+{
+  "baseline": "0100041be5d9eb40dcc8cea5e0330ffba7edcf3c",
+  "scope": "early supplementary native artifact architecture; refined raw-TAR agreement/one compressed-source download protocol",
+  "baseline_source_sha256": {
+    "scripts/assemble-candidate.py": "79c5daf475c5db4f41f634494aac4aa94a6cbb850c768c7f66959c83062a3a35",
+    "scripts/source-archive.py": "e178c2dfda61e7c1df1e34dcf7d463bb9d723a34cc4cfbcb53ac0ae3904f6dff",
+    "scripts/build-release.sh": "140284aa91d8bf4c8975f2e1b8bdfb3d97ed11931792ff1c7c882e7218f9b2c3",
+    "harness/verify_workspace_candidate.py": "e19efaec514f26575100a70535d02d727b1c399d9afc38064a6a8c4590923125",
+    "harness/test_source_archive.py": "bd7f3325d874ce7dcfc3f0a8869a5f305ef444eb570eef0f5870a1890a244891",
+    "harness/native_core.py": "a8f046b1f7d7f32be5e21f84da8b2e68c1e5e3fdb8e3175b939066c3b24c9bce",
+    ".github/workflows/native.yml": "972205545084b4f57b6d669cb1d7dd280c0c87bc020cb2b2a8b4c598f5939b5d"
+  },
+  "report_sha256": "9160d374d3c50a4bfd655fc49027fd9fce792b97fa87376f9d1002f2825c9e15",
+  "confirmed_inherent_design_blockers": [],
+  "baseline_corrections_required": [
+    "verify selected commit rather than HEAD",
+    "bound GZIP expansion before allocation",
+    "guard logical TAR reads/sparse entries"
+  ],
+  "implementation_reviewed": false,
+  "reviewer_tests_provider_network_ci_privileged_operations": false
+}

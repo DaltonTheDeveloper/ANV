@@ -1,0 +1,18 @@
+{
+  "finding": "Low structural-oracle false projection",
+  "initial_source_sha256": "a0abb4a3cdbdd0905ccc7c0d855d8ee87f77e4af0bde180fa248c1d1080ab788",
+  "affected_extra_file": "internal/guard/podman_live_publication_test.go",
+  "runtime_18_sources_unchanged": true,
+  "reproduced_unsafe_acceptances": [
+    "reachable Else containing native call",
+    "flag assignment changing pinned false",
+    "always-run If initializer containing native call"
+  ],
+  "scope": "mutated provider source parsed by isolated compiled test only; never executed",
+  "required_guards": [
+    "If.Init nil",
+    "If.Else nil",
+    "no other body use/mutation/shadow/escape of cleanupOnRejected"
+  ],
+  "state": "awaiting producer correction; final addendum not yet issued"
+}

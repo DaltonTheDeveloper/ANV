@@ -1,0 +1,120 @@
+{
+  "scope": "original failed remote artifacts + reviewed remote fixes/local controls + offline Debian development package controls; fresh actual CI pending",
+  "files": [
+    {
+      "path": "harness/evidence/179-completion-tests.txt",
+      "bytes": 111,
+      "sha256": "eb9c5916b44aec2e226793ead6a401a70ecbe6050fddb8492bf9e0808fdf060f"
+    },
+    {
+      "path": "harness/evidence/179-early-review.md",
+      "bytes": 3029,
+      "sha256": "53a980f774a573b2ac09cf76cb2b18eec580184870915b2f36c32ed06f26d2e9"
+    },
+    {
+      "path": "harness/evidence/179-local-package.json",
+      "bytes": 826,
+      "sha256": "47ed5c86a2ac096c25e2808a86925d91292033148d2212524cab534c3c723293"
+    },
+    {
+      "path": "harness/evidence/179-original-api-pins.json",
+      "bytes": 1571,
+      "sha256": "3635610e0468f5d71a5ef357847cece5122578193b6244e5bdc707f73a40620c"
+    },
+    {
+      "path": "harness/evidence/179-original-failure-proof.json",
+      "bytes": 2844,
+      "sha256": "3673452a233e9a3efc9eefb5fad004e5ce192cd05af8e8a9a6f6549474044e05"
+    },
+    {
+      "path": "harness/evidence/179-original-podman-finite-work-amd64-remote-signed.zip",
+      "bytes": 186920,
+      "sha256": "5cdb2c974836c7dd62f30cd8b16b819a3d10799092345ee8dd645acac6e6eebf"
+    },
+    {
+      "path": "harness/evidence/179-original-podman-finite-work-arm64-remote-signed.zip",
+      "bytes": 169798,
+      "sha256": "044be0157f2407ae1bc34072ae414d41926ec1318f888506f14b69a39d928653"
+    },
+    {
+      "path": "harness/evidence/179-original-remote-docker-amd64.zip",
+      "bytes": 5266,
+      "sha256": "42ad4b7372b76cacc6c512437dd29a51d487847347522e5dc06ca768f7efbd66"
+    },
+    {
+      "path": "harness/evidence/179-original-remote-docker-arm64.zip",
+      "bytes": 5267,
+      "sha256": "8dd97e87fe1d9a7164d0ce746e515ed3233c986ca58253187297b718ee1238a0"
+    },
+    {
+      "path": "harness/evidence/179-package-source-manifest.json",
+      "bytes": 601,
+      "sha256": "11e862701e23fdb01fb693c0dcd9017050479b6e0bc12437b4ac24042f10b4fd"
+    },
+    {
+      "path": "harness/evidence/179-package-tests.txt",
+      "bytes": 814,
+      "sha256": "2465ad2bf4886429f1a2644b6f10a8f9972b3de7fde9e2ac88b6253032390cca"
+    },
+    {
+      "path": "harness/evidence/179-race.txt",
+      "bytes": 787,
+      "sha256": "b59cd684f038f52031cdb68df601c1e1544f232e83845d5ec85beb40c9267a1c"
+    },
+    {
+      "path": "harness/evidence/179-remote-fixes-debian.md",
+      "bytes": 5010,
+      "sha256": "ae3538c5268a826bc3940066e25450968c465185323154490208afaae4ee91b0"
+    },
+    {
+      "path": "harness/evidence/179-remote-regressions.txt",
+      "bytes": 303,
+      "sha256": "96136d30c83fd23a95989cb9cade4137f4a5fae91e866063f6b38625d8c153a8"
+    },
+    {
+      "path": "harness/evidence/179-remote-review.hashes.json",
+      "bytes": 1762,
+      "sha256": "f35abfcbe6988ac46dc6e2d6ccdf677f3a1420e4d752eb3976859b535a7dab46"
+    },
+    {
+      "path": "harness/evidence/179-remote-review.md",
+      "bytes": 2213,
+      "sha256": "1d10199f0ace3f256f830e4755298b0494897b31e3cc074e52472acbc69eb36c"
+    },
+    {
+      "path": "harness/evidence/179-review-package-tests.txt",
+      "bytes": 814,
+      "sha256": "c4c19d2fc1378eb32c4e021c7a072d268c2d6def1cea34f40d00b8dcad7002d5"
+    },
+    {
+      "path": "harness/evidence/179-review-remote-command.json",
+      "bytes": 369,
+      "sha256": "28baa0410b45754001b24f6c02fdc019824790f3b41f1658a0a86aa925e73442"
+    },
+    {
+      "path": "harness/evidence/179-review-remote-tests.txt",
+      "bytes": 66,
+      "sha256": "55d1376bb908152ce5a6da515d03f7dd0cd4f4870f3cec24860b5a0108330580"
+    },
+    {
+      "path": "harness/evidence/179-security-review.hashes.json",
+      "bytes": 1199,
+      "sha256": "a7878ca77d5a0c398b69e1173fe7aa80b79001f7de48ac74ce5ebcf32a304237"
+    },
+    {
+      "path": "harness/evidence/179-security-review.md",
+      "bytes": 3538,
+      "sha256": "dbd05d8458bc196f63e6fbd7dc98bcc9f0940a8081e1e28ef1bf2b266a99a9cf"
+    },
+    {
+      "path": "harness/evidence/179-source-tests.txt",
+      "bytes": 102,
+      "sha256": "98a86e27399ac4fbaaea5c618344e388bac4ea897f042b9e1c473339ffc42cf4"
+    },
+    {
+      "path": "harness/evidence/179-vet.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

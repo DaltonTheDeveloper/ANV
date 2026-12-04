@@ -1,0 +1,226 @@
+{
+  "source_commit": "01a413befb2d6dc5cfc86763ff0bfe893ec3d129",
+  "captured_utc": "2026-12-03 02:34:07 UTC",
+  "ordinary_jobs_pass": 22,
+  "podman_work_shards_pass": 4,
+  "podman_work_shards_required": 6,
+  "full_product_completion": false,
+  "runs": [
+    {
+      "run_id": 47017206987,
+      "workflow": "reviewed-workspace",
+      "jobs": [
+        {
+          "id": 143949560329,
+          "name": "reviewed-workspace-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949560718,
+          "name": "reviewed-workspace-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47017207060,
+      "workflow": "publication-matrix",
+      "jobs": [
+        {
+          "id": 143949561117,
+          "name": "publication-arm64-phase",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949561378,
+          "name": "publication-amd64-exec",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949561472,
+          "name": "publication-arm64-exec",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949561522,
+          "name": "publication-amd64-phase",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47017206933,
+      "workflow": "native-core",
+      "jobs": [
+        {
+          "id": 143949560522,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949560818,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949560901,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949560935,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949560940,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949561041,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143952127175,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47017207026,
+      "workflow": "podman-work",
+      "jobs": [
+        {
+          "id": 143949560598,
+          "name": "podman-finite-work-arm64-legacy",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143949560881,
+          "name": "podman-finite-work-amd64-signed",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143949560972,
+          "name": "podman-finite-work-arm64-signed",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949560981,
+          "name": "podman-finite-work-arm64-recovery",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949560993,
+          "name": "podman-finite-work-amd64-recovery",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949561061,
+          "name": "podman-finite-work-amd64-legacy",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47017206925,
+      "workflow": "backend-discovery",
+      "jobs": [
+        {
+          "id": 143949559582,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949559815,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47017207006,
+      "workflow": "pty-workspace",
+      "jobs": [
+        {
+          "id": 143949560266,
+          "name": "pty-workspace-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949560809,
+          "name": "pty-workspace-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47017206882,
+      "workflow": "verify",
+      "jobs": [
+        {
+          "id": 143949559682,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949559923,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949559991,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143949560187,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143949560434,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143952073067,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

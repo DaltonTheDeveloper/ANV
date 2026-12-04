@@ -1,0 +1,18 @@
+{
+  ".github/workflows/verify.yml": "c87145c1e48cb98970a7029f8016337e99789b40a95ade902e5a26591cd9a757",
+  "cmd/anv/main.go": "f63a3d199d1a2fcf4294bf45719b7477a2a2ee37ea236d80241660666e92cf63",
+  "cmd/anv/podman_recovery.go": "d1cb90bab7c59f1470008eb8fa7ec221e382d67fe8cfe44b2e73a5d613123fa9",
+  "cmd/anv/podman_recovery_test.go": "4e5a591d9f712ddabbb4f3a71ee46b2601da10e1b59ef6498cfa152f1e6b6aaf",
+  "internal/guard/podman_owner.go": "03d3dd134861faafcee4f40f19600b5674d90422aef7501b59c21dc8bb678449",
+  "internal/guard/podman_owner_linux.go": "ebf443c42a7b70f57ad4bb34b731a990b332a60d4cd31452f9238cb755f96317",
+  "internal/guard/podman_owner_other.go": "c7ad563148796d2111a432fe473086dd46a915d05c904d9a5980ceff1d4a434a",
+  "internal/guard/podman_owner_test.go": "10c864191b66647ccf614c74baba0fe1152e4534d2d01acef175f5d4d37e6e31",
+  "internal/guard/podman_work_acceptance_linux_test.go": "5c0d994ee23262449bb4f7544023bf4045f08f4b6cbb35663e4f9ea3aeae77b5",
+  "internal/guard/podman_cleanup_owner_acceptance_linux_test.go": "5a707450f08136fd2710e86c4bb46b6bd76fac5267520112f7351dbe146673e8",
+  "harness/completion.py": "4a86617bb126b96b888107d9c4867a22d1afca2fdc4428c8b28920ed471aef4e",
+  "harness/podman_discovery.py": "04eaa0b01a958e1a52da83b3ec057548cdd64c9a66d00ab1d49cc2a5c952e16a",
+  "harness/podman_work_finite_cancel.py": "26357f8e39f8e834a386f52bb3310fbb934a8bc0627f69b104a111a63fd9f080",
+  "harness/test_podman_work_finite_cancel.py": "00d2f0052494516366623af5b2dbb37c683d574f91e66f68c09526a32fa1ef1e",
+  "harness/podman_cleanup_receipt.py": "574f7ddc06645e34d84e2f6031e2a3344b9f9565262b59a0b15343a0aaeb9370",
+  "harness/test_podman_cleanup_receipt.py": "183f4273fd92215c62e0b037e7b0bec0b11e4fdb71c30de16f57aa9e05ed9699"
+}

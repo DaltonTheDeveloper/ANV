@@ -1,0 +1,51 @@
+{
+  "review": "phase164 final ten-source bounded addendum",
+  "baseline": "49b67bbd183d97bfca1d67d4952b7d46738bdf02",
+  "previous_eight_source_report_sha256": "43448f51f2351ce966e529af70567a0a8a3a186a982b9f57f3b222081eb23133",
+  "previous_eight_source_manifest_sha256": "af2298dccf453b5e9791b03ebf702030600b4c3f3c05e76cc930f6e91720d657",
+  "previous_eight_source_hashes": {
+    "cmd/anv/main.go": "bb05bffac7ed5c0b10a88719e3a568f1d78b166928fa6d60c36bf00828829ea8",
+    "cmd/anv/work_plan.go": "6988ed3e5159a000c34e5dadd82809619394240a9b5e27d9674d43b53c67473a",
+    "cmd/anv/work_plan_test.go": "36cc0e5e679c76a6b25142d429a79120650c995fcf44fe6213601ad7ee31d262",
+    "harness/native_core.py": "79bc4643ab40e8b1e061d242e4bece20e208f35fd9d38a2a1e101250143e1396",
+    "harness/native_inspection.py": "005ee84d0fa82c08b4c86371a424f17e97fa1396f3ffb2d6681765fa072744f2",
+    "harness/dependency_workspace.py": "2016fc54387d32b65531fcdcd13c13333ae67c2d40efddf4678b9116094f2bad",
+    "harness/test_native_inspection.py": "4e1ef6f605f9906e181f99a37194182897bd8df6e900b388d8b473b32e4056a3",
+    "scripts/assemble-candidate.py": "a90610b124acdd281c20bcf23a72d10e8b9fc873e6b61d04e31b9513dc465337"
+  },
+  "files": {
+    "cmd/anv/main.go": "bb05bffac7ed5c0b10a88719e3a568f1d78b166928fa6d60c36bf00828829ea8",
+    "cmd/anv/work_plan.go": "6988ed3e5159a000c34e5dadd82809619394240a9b5e27d9674d43b53c67473a",
+    "cmd/anv/work_plan_test.go": "36cc0e5e679c76a6b25142d429a79120650c995fcf44fe6213601ad7ee31d262",
+    "harness/native_core.py": "378ea07db613d209effd6dd67701f4c63a6862431a1a0059878249be79c4f2a3",
+    "harness/native_inspection.py": "005ee84d0fa82c08b4c86371a424f17e97fa1396f3ffb2d6681765fa072744f2",
+    "harness/dependency_workspace.py": "2016fc54387d32b65531fcdcd13c13333ae67c2d40efddf4678b9116094f2bad",
+    "harness/test_native_inspection.py": "c1e7246b9dddce39bf9532eb2ebc2c4b783e32132e863e8abddc784fea674984",
+    "scripts/assemble-candidate.py": "a90610b124acdd281c20bcf23a72d10e8b9fc873e6b61d04e31b9513dc465337",
+    "scripts/build-release.sh": "fc2564fade341c80f3333a4641ac3f835a03fb8aa6195803b3f5e6345800c421",
+    ".github/workflows/native.yml": "22b9b6ea237c4dcd4c49bc9c913a331c365c046dffd230588d858c9fdf13e43c"
+  },
+  "context_contract_sha256": "026d5bd1abbafb626498719d560ca4299c3cd81e0d462098dc9d39480ebff203",
+  "prior_review_artifacts": {
+    "/workspace/scratch/anv-164-security-controls/initial-six.hashes.json": "7997333565c4cb83bd40aee6075da5b3d4056d3293e8e7986970a16e3a9be190",
+    "/workspace/scratch/anv-164-security-controls/source/cmd/anv/security164_linux_test.go": "7e78eada8f336843da57cf5d1f3c32965c615ee530e74b753d37e35e22a870a5",
+    "/workspace/scratch/anv-164-security-controls/go-controls.log": "58e773afa9f9fdf025609d746a3104898c2b59382c65c1c54a3f9ac65db33471",
+    "/workspace/scratch/anv-164-security-controls/assembly-baseline.log": "90bee0d2391b1c5f8a1adbec5e0c1a8e34cb5cdfe76f45d292cb629bd384712e",
+    "/workspace/scratch/anv-164-security-controls/assembly-current.log": "509209020ae329a73c94704a0da1c4da8c9e1e8b913234a31890ded886bd2b6d",
+    "/workspace/scratch/anv-164-security-controls/assembly-and-preservation.json": "32cb17235471783af6efdf3527670d2ee9b1d08d0daf92f85de29a2fb0d07f7d",
+    "/workspace/scratch/anv-164-security-controls/replay.py": "29d630380ae9725a9bfe5b4717888a624ba00266008595944565b98dd378201d"
+  },
+  "addendum_artifacts": {
+    "/workspace/scratch/anv-164-security-checksum-controls/checksum-test.log": "a059c32ab2b7c51cfc9c07f6a6e2fb313ddf2396c328d5bd45f4c62ee6b9df95",
+    "/workspace/scratch/anv-164-security-checksum-controls/preservation.json": "35592da6230e65696266e0cae8a69c3c8b60d48fc26a7bef8cc460c1aa851659",
+    "/workspace/scratch/anv-164-security-checksum-controls/windows_model.py": "ba326e9936208fe20c3e71b72f7b8530669c40808752b895ee5cac9cd01c8c89",
+    "/workspace/scratch/anv-164-security-checksum-controls/windows-model.json": "8443c8009582620d2714e4e0e64c9c37e63b1439f5dbe3e66073e74987d84d23",
+    "/workspace/scratch/anv-164-security-checksum-controls/baseline_windows_model.SHA256SUMS": "e739cce86542ab9114a0234ca315580688f3dcdbc4f8322269d40be4cddd420f",
+    "/workspace/scratch/anv-164-security-checksum-controls/current_windows_model.SHA256SUMS": "78c5c65f5a107723058c73e14be7889ad2ca9227e06dbe5d2daed877fa1f662d"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-164-security-final.md",
+    "sha256": "8eb5e3d7ba9bed602450d387b2d3eb46b280629b9294cd2ac1a482d3cb7709ee"
+  },
+  "qualification": "offline/synthetic/static only; actual nativeWindows/finalsource pending"
+}

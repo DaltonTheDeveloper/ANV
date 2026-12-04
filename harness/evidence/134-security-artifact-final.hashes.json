@@ -1,0 +1,53 @@
+{
+  "baseline": "8a345f95f1e2770ec0f41ac97ee4bad6e90953bd",
+  "scope": "read-only offline verifier implementation review; no native/provider proof",
+  "initial_source_sha256": {
+    "harness/reviewed_candidate.py": "0d6c0d17ee3ac035e7426499d53bbf8f06670ed99ee1e354edf2fa0f8498d2ae",
+    "harness/verify_workspace_candidate.py": "e8d8ad6680c727a53ed26a83adca1ff12e0ef892640086475740265507ee8083",
+    "harness/test_reviewed_candidate.py": "69a226ee0d7617ebca1ce083abf221f16f7382827181caa37cc31330aafb0bc5",
+    ".github/workflows/verify.yml": "05837d61624fc747e09a29b07cb336a790522cc5960343659958d3d4cad251e1",
+    "harness/evidence/133-amd64-complete.zip": "ed3e63652180e433a78b4ad33f92636893bfdb38801287fe53c4ec554c922f77",
+    "harness/evidence/133-arm64-incomplete.zip": "e9bbb530bd74d5e7d71e6150a870bf27c958731a904e9619a2c4ae76324f5883",
+    "harness/evidence/134-amd64-complete.zip": "3e4f3493c689a15cb9e3ad97ad5e7f6e644bb181399747611034220c8e93de3e",
+    "harness/evidence/134-arm64-incomplete.zip": "e478587d2160771f99ef58272411e055ddc3024176449320138f4af6c4e5cce9"
+  },
+  "final_source_sha256": {
+    "harness/reviewed_candidate.py": "28d113b70dde9e2ad0aa56010a1aa4b3125a40942b088fcd33f5ca3763be9d4b",
+    "harness/verify_workspace_candidate.py": "e19efaec514f26575100a70535d02d727b1c399d9afc38064a6a8c4590923125",
+    "harness/test_reviewed_candidate.py": "d112231335ef0b82979c4430e437afeb148f458ea43af6686e0bd29ec57958be",
+    ".github/workflows/verify.yml": "05837d61624fc747e09a29b07cb336a790522cc5960343659958d3d4cad251e1",
+    "harness/evidence/133-amd64-complete.zip": "ed3e63652180e433a78b4ad33f92636893bfdb38801287fe53c4ec554c922f77",
+    "harness/evidence/133-arm64-incomplete.zip": "e9bbb530bd74d5e7d71e6150a870bf27c958731a904e9619a2c4ae76324f5883",
+    "harness/evidence/134-amd64-complete.zip": "3e4f3493c689a15cb9e3ad97ad5e7f6e644bb181399747611034220c8e93de3e",
+    "harness/evidence/134-arm64-incomplete.zip": "e478587d2160771f99ef58272411e055ddc3024176449320138f4af6c4e5cce9"
+  },
+  "snapshot": "/workspace/scratch/anv-security-reviewed-candidate-kf_d08_w",
+  "control_sha256": {
+    "repo/harness/security_marker_controls.py": "9219c79b2661210323697596a91dbe00773323ba383f5410f6d9c8bfbfe86f00",
+    "repo/harness/security_replay_controls.py": "41af5b7f5cc3b2e9b678d88bf42a36aec20a54bc82118639d097c70e4e894a51",
+    "fixed-repo/harness/security_marker_controls.py": "132c0bad8bbc1247b1715a1c2ec873787cabc09170b97f8215ff922f290cde64",
+    "fixed-repo/harness/security_replay_controls.py": "41af5b7f5cc3b2e9b678d88bf42a36aec20a54bc82118639d097c70e4e894a51",
+    "supplied-tests.log": "0505fbfa49fea6bb4792cf53ad8a6e7b119ba6ba340be4804f0ccef43ad33360",
+    "supplied-tests-fixed.log": "0642b4bf8c637b782e227731189e8252ca79710278a2424561219c071c167ba6",
+    "security-marker-before.json": "59f9fe368ba6e7ef516e4eb0a761760449e6bd69943c04477c31485f44126790",
+    "security-marker-before.log": "59f9fe368ba6e7ef516e4eb0a761760449e6bd69943c04477c31485f44126790",
+    "security-marker-fixed.json": "6debb510bac4d37b20250754c0a633e81a1b644479667adf8367221baf1f9097",
+    "security-marker-fixed.log": "6debb510bac4d37b20250754c0a633e81a1b644479667adf8367221baf1f9097",
+    "security-replay.log": "43c3705dddce3998a3e8fcab74e3931d6e18551bfb48262dc0e7dd0fddacaa35",
+    "security-replay-fixed.log": "43c3705dddce3998a3e8fcab74e3931d6e18551bfb48262dc0e7dd0fddacaa35",
+    "optimized-fixed.log": "5e28cf76dae6acde6dbd4f35bd56a0ea7cce60aaf529432dd366526fab6511f1"
+  },
+  "results": {
+    "initial_groups": "PASS6/1.862s",
+    "fixed_groups": "PASS7/2.211s",
+    "independent_corruptions": 11,
+    "before_all_accepted": true,
+    "fixed_all_refused": true,
+    "actual134amd_receipt_standalone": true,
+    "actual134arm_incomplete_refused": true,
+    "current_candidate_binary_bytes_verified": false,
+    "true_eleven_role_positive_verified": false,
+    "native_or_provider_operations_executed": false
+  },
+  "report_sha256": "94909645c812d901ea2e6b3a8a34ab7ae236af7bc26ba10f2df999f71ac3cc39"
+}

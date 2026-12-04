@@ -1,0 +1,26 @@
+{
+  "classification": "ROOTFUL_LINUX_DISCOVERY_ONLY",
+  "production_podman_enabled": false,
+  "full_product_completion": false,
+  "records": [
+    {
+      "architecture": "amd64",
+      "source_commit": "40dbb9dc079e800565ca53bff38c1e48773798a0",
+      "run_id": 46770624754,
+      "job_id": 143082857421,
+      "observations_file": "harness/evidence/031-podman-amd64-discovery.json",
+      "observations_sha256": "5b0f7511a591686d1c0609a4da659a18b4edd8e15c9a380e287e6e8d738fe17f",
+      "downloaded_job_log_sha256": "43b3a2190c1371cfc81e532398d7724bd2622e710e5e31c78368c3cace02318a"
+    },
+    {
+      "architecture": "arm64",
+      "source_commit": "40dbb9dc079e800565ca53bff38c1e48773798a0",
+      "run_id": 46770624754,
+      "job_id": 143082857931,
+      "observations_file": "harness/evidence/031-podman-arm64-discovery.json",
+      "observations_sha256": "a87fd2fab9e17356dfcbc52527765774b1aeaa19a6697243d05d2e69fe47ec2c",
+      "downloaded_job_log_sha256": "36e4063d5cd9c6ef4593a416872b40dd1e98c8e928dcfffdfa4da6fd31977771"
+    }
+  ],
+  "local_docker_scope": "Actual daemon inspect/ownership positive and missing-field/refusal tests pass; backend-check refuses unavailable freezer and removes its container; full hosted rerun pending"
+}

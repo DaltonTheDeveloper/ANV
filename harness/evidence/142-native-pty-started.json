@@ -1,0 +1,36 @@
+{
+  "source_commit": "2c633c06752fd3d1ce045cde98321c38273c6a39",
+  "captured_utc": "2026-12-03 03:22:59 UTC",
+  "classification": "FOUR_NATIVE_PTY_JOBS_STARTED_NOT_QUALIFIED",
+  "run_id": 47026793066,
+  "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/47026793066",
+  "qualification_pass": false,
+  "public_work_admitted": false,
+  "full_product_completion": false,
+  "jobs": [
+    {
+      "id": 143981580702,
+      "name": "podman-pty-arm64-pty-legacy",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 143981581187,
+      "name": "podman-pty-amd64-pty-legacy",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 143981581244,
+      "name": "podman-pty-amd64-pty-signed",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 143981581356,
+      "name": "podman-pty-arm64-pty-signed",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ]
+}

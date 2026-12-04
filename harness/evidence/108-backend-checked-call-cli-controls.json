@@ -1,0 +1,17 @@
+{
+  "zero": "returned",
+  "nonzero": "RuntimeError",
+  "timeout": "TimeoutExpired",
+  "unmanaged-shard-exec": {
+    "exit": 2,
+    "output_created": false
+  },
+  "unmanaged-shard-phase": {
+    "exit": 2,
+    "output_created": false
+  },
+  "unmanaged-shard-invalid": {
+    "exit": 2,
+    "output_created": false
+  }
+}

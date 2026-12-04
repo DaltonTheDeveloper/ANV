@@ -1,0 +1,486 @@
+{
+  "scope": "Read-only parser replay of preserved historical ZIP bytes; no resumed resources or retroactive shard qualification",
+  "index_sha256": "1bf5d9c65bc053f45e188f95750fff35684ebdc8c641b1a1337150415fd12bba",
+  "artifacts": [
+    {
+      "artifact_id": 15622890010,
+      "artifact_name": "publication-arm64-exec",
+      "run_id": 46909580866,
+      "zip_digest": "sha256:da84a3f86ab7a57dcdcd7a50a5575d677e5bf69fb5868f65076d253d17a9a887",
+      "source_commit": "11bbd4be6877bdd6d072a9ea3286cc14ae332201",
+      "original_qualification_pass": false,
+      "checkpoint_completed": 3,
+      "checkpoint_pending": "directory-error:exec-terminal-ack",
+      "observations": [
+        {
+          "case": "directory-error:exec-create-begin",
+          "stdout_sha256": "a779b52b79e9c80ac4043147ac92aef8df0f8a7962bd40e1110d5b156c8217cf",
+          "seconds": 22.36,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:exec-create-ack",
+          "stdout_sha256": "45a8e6e7fdf70ea6e29c4f1934b19b269c212f39b86d8ab0ee2676c7005d3e1b",
+          "seconds": 26.78,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:exec-start-begin",
+          "stdout_sha256": "bd7eb6042046463a890341949df35f309b5706c80d5f27c08ea696bcb656e8a9",
+          "seconds": 29.2,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:exec-terminal-ack",
+          "stdout_sha256": "db23c015b7c2cc40d2fad18fbb982710364d810b55df118d8081ab65b8b6291e",
+          "seconds": 34.15,
+          "old_parser_accepted": false,
+          "corrected_parser_accepted": true,
+          "status_line": "HTTP/1.1 101 UPGRADED"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15621045846,
+      "artifact_name": "publication-amd64-exec",
+      "run_id": 46909580866,
+      "zip_digest": "sha256:933c1de6cfecab3d67bfaa8ac122fd84eeb2b58dbfe08eab355e93e16ff005f0",
+      "source_commit": "11bbd4be6877bdd6d072a9ea3286cc14ae332201",
+      "original_qualification_pass": false,
+      "checkpoint_completed": 3,
+      "checkpoint_pending": "directory-error:exec-terminal-ack",
+      "observations": [
+        {
+          "case": "directory-error:exec-create-begin",
+          "stdout_sha256": "90806dd1264bc78cda340b978c7ffa8b039fea92a15810a3f59f3f7b7b5c6666",
+          "seconds": 21.95,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:exec-create-ack",
+          "stdout_sha256": "b024c71244ac9ae87d38b60b37b7ec145f1c8064b20f609eb3d8124124f0c2a6",
+          "seconds": 26.31,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:exec-start-begin",
+          "stdout_sha256": "edee28cfc957ebd8db6c533b3eb52122795cb0c618c515220a268bbd23d1deb5",
+          "seconds": 28.61,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:exec-terminal-ack",
+          "stdout_sha256": "5f3963280dc480d03748c2dc299fb10238aa5fc1a852b11283e68bd02f92418c",
+          "seconds": 34.1,
+          "old_parser_accepted": false,
+          "corrected_parser_accepted": true,
+          "status_line": "HTTP/1.1 101 UPGRADED"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15622305633,
+      "artifact_name": "publication-arm64-exec",
+      "run_id": 46909598954,
+      "zip_digest": "sha256:b38eb5799593a6223f1c052305e9348c32c6024bbe166099c9b11bdce62b1deb",
+      "source_commit": "4ec247442ff4a00c2ec3c88354e4a4f3dd4ab534",
+      "original_qualification_pass": false,
+      "checkpoint_completed": 3,
+      "checkpoint_pending": "directory-error:exec-terminal-ack",
+      "observations": [
+        {
+          "case": "directory-error:exec-create-begin",
+          "stdout_sha256": "6f6970bab43606ea7f436e86545bbd0cbefd508e84ce73a5a51b858cfa1003ed",
+          "seconds": 22.14,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:exec-create-ack",
+          "stdout_sha256": "9062b27a0cb5fc20630ca307b2707b8306b33a44b4f83d1582d65ffecdeabf8d",
+          "seconds": 26.75,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:exec-start-begin",
+          "stdout_sha256": "664170d5943214d06d42293fe097eb74a903fd4d78307f49855d47dcf43fbf16",
+          "seconds": 28.83,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:exec-terminal-ack",
+          "stdout_sha256": "adbfa6e1b3f5d02504e00a0d23425107aa208b96778ba4104d3c7cd9fc5fa221",
+          "seconds": 33.79,
+          "old_parser_accepted": false,
+          "corrected_parser_accepted": true,
+          "status_line": "HTTP/1.1 101 UPGRADED"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15619866786,
+      "artifact_name": "publication-arm64-phase",
+      "run_id": 46909580866,
+      "zip_digest": "sha256:452d2f64aeaff58d41a8bbe15365aedcb9eeddd2de96d893ab40ef4393d66a3e",
+      "source_commit": "11bbd4be6877bdd6d072a9ea3286cc14ae332201",
+      "original_qualification_pass": true,
+      "checkpoint_completed": 8,
+      "checkpoint_pending": "",
+      "observations": [
+        {
+          "case": "directory-error:pause-begin",
+          "stdout_sha256": "034be37819cc4bf2d42eedb41f9d895129d07ad05dae379258106de6b5ae9222",
+          "seconds": 21.68,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:pause-ack",
+          "stdout_sha256": "b3e59bf3ab147f4a6b25defd78c969ec8fac8624038fa23a41c1465ecba84acc",
+          "seconds": 26.02,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:unpause-begin",
+          "stdout_sha256": "3c1d3ff09f69dc139f317f2bc663c057bb8c8f0e359fce5e16fa199f81caeec8",
+          "seconds": 31.11,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:unpause-ack",
+          "stdout_sha256": "cc09a60b3a8ff6b7d6669292d809591dd897f37d9201e0b02281e8c68630195a",
+          "seconds": 35.75,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:pause-begin",
+          "stdout_sha256": "90be66a16e94024be9a516a437749c5c220d6c17b8a74fe08f02d8a48c8da4a1",
+          "seconds": 21.47,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:pause-ack",
+          "stdout_sha256": "3f0d3ee691b4d04e8fd9b5ef68accc07a355596dd9f65da71898d6e04d96936d",
+          "seconds": 25.72,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:unpause-begin",
+          "stdout_sha256": "cc6cc498184f543e978d704b2c382a35dbdae918656c7cfdb85255c5e17a7c2a",
+          "seconds": 30.45,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:unpause-ack",
+          "stdout_sha256": "3c57e830865e82a755ba3984e692d2850fcfeb3e9342614e648d81fe4d2eb682",
+          "seconds": 34.67,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        }
+      ]
+    },
+    {
+      "artifact_id": 15621131125,
+      "artifact_name": "publication-arm64-phase",
+      "run_id": 46909598954,
+      "zip_digest": "sha256:64523eb16f1ad86dde673a52168271076d6d6958d4a8e408fffd288ec3415dd5",
+      "source_commit": "4ec247442ff4a00c2ec3c88354e4a4f3dd4ab534",
+      "original_qualification_pass": true,
+      "checkpoint_completed": 8,
+      "checkpoint_pending": "",
+      "observations": [
+        {
+          "case": "directory-error:pause-begin",
+          "stdout_sha256": "842f94178fa4672beb491c0ba0769a3977bfca192ae314baede9f8e77638ca56",
+          "seconds": 21.9,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:pause-ack",
+          "stdout_sha256": "355471d6722b5181a1c0228f518869202708489ae804c0e3ab88c036a2e65f7f",
+          "seconds": 26.37,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:unpause-begin",
+          "stdout_sha256": "d37d629dd6f6d1c004d0561185303b25211dfc3aa9bba48383c1e9d028519798",
+          "seconds": 31.44,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:unpause-ack",
+          "stdout_sha256": "742f53b1551bb8a6d5eb4e6eec7a4423023de94e211b02856fde5212190a0275",
+          "seconds": 35.82,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:pause-begin",
+          "stdout_sha256": "5f7a31dc235bee3d0cc4d91d75945bb1d6d5bd6f029beff608d1f03eea79f306",
+          "seconds": 21.81,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:pause-ack",
+          "stdout_sha256": "7398850620c632da8c65727ee80d8b6c0c32ac16afa9fce115f2c0c176f49fac",
+          "seconds": 26.22,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:unpause-begin",
+          "stdout_sha256": "3831d2293119204f6516b1af6ec698def36874ebdea1fc5df834e0d4a697031b",
+          "seconds": 31.21,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:unpause-ack",
+          "stdout_sha256": "9c25aaa1283fc47f2f956763abd07a1bf55f02b6a1399822544b6761a51ebc80",
+          "seconds": 35.63,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        }
+      ]
+    },
+    {
+      "artifact_id": 15620317901,
+      "artifact_name": "publication-amd64-exec",
+      "run_id": 46909598954,
+      "zip_digest": "sha256:75aad336073926b0731f190c36393ea68fe4be4c02bfe623c758d30a4ce53389",
+      "source_commit": "4ec247442ff4a00c2ec3c88354e4a4f3dd4ab534",
+      "original_qualification_pass": false,
+      "checkpoint_completed": 3,
+      "checkpoint_pending": "directory-error:exec-terminal-ack",
+      "observations": [
+        {
+          "case": "directory-error:exec-create-begin",
+          "stdout_sha256": "9bfe91ba89f4c1fd053f0484475d7fecd1909326f5608b472a721a766953d90a",
+          "seconds": 27.67,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:exec-create-ack",
+          "stdout_sha256": "73aed7eb95ed41c2565cf73bca2abb308e5c289feb0f29731bbe7854dd9aa1cb",
+          "seconds": 33.72,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:exec-start-begin",
+          "stdout_sha256": "4296d9784c526c9861957fc974b4551f895bc40a2eb0cb0a8ec8ecd1f9e43e44",
+          "seconds": 36.74,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:exec-terminal-ack",
+          "stdout_sha256": "e955a9d83fa1aef564fbdee8732ab1b6c417436d7a005a5be48d5e1243999299",
+          "seconds": 43.0,
+          "old_parser_accepted": false,
+          "corrected_parser_accepted": true,
+          "status_line": "HTTP/1.1 101 UPGRADED"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15623055310,
+      "artifact_name": "publication-amd64-phase",
+      "run_id": 46909580866,
+      "zip_digest": "sha256:c267f5611e3645d4f0b65295b8b30908459eabe37136e0c629191daae00f38fd",
+      "source_commit": "11bbd4be6877bdd6d072a9ea3286cc14ae332201",
+      "original_qualification_pass": true,
+      "checkpoint_completed": 8,
+      "checkpoint_pending": "",
+      "observations": [
+        {
+          "case": "directory-error:pause-begin",
+          "stdout_sha256": "4058b6123d01de707f42b731756a428ea443a9920472c0f0204ff12fa812fa75",
+          "seconds": 21.92,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:pause-ack",
+          "stdout_sha256": "e3086e7849ad6ddd6010b9bfc15c3767668f7d9d99fcc9ffc6c8302917537fc2",
+          "seconds": 27.54,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:unpause-begin",
+          "stdout_sha256": "03fa9e13d2eb10e14b80d29ad4d02a960b625c0f42e3c67e7ad77bce786f6024",
+          "seconds": 34.48,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:unpause-ack",
+          "stdout_sha256": "6188f90b3a2d33cb33ac6d514f4b60634a8e3dd0ba4b8f1fd2cdcf30572a3332",
+          "seconds": 37.85,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:pause-begin",
+          "stdout_sha256": "f7ad4dbc0b5ebad567abfe3f2948be9848c7265acbcf12263d691702c4ec8496",
+          "seconds": 22.27,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:pause-ack",
+          "stdout_sha256": "eb6331904b6c8a24701e65dcc965ebb4753a3acecb1fcb1e9760a8fb3bea2fd2",
+          "seconds": 27.1,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:unpause-begin",
+          "stdout_sha256": "09902a341d23de02f60e49457ac1d6263cdcd3c8cbf020568f9fab3c6d6395c8",
+          "seconds": 33.2,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:unpause-ack",
+          "stdout_sha256": "bc064341c2c8a2c1e53510a7a449f6df806ab5e4355d3402ec5e58214aa46d53",
+          "seconds": 36.63,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        }
+      ]
+    },
+    {
+      "artifact_id": 15619803895,
+      "artifact_name": "publication-amd64-phase",
+      "run_id": 46909598954,
+      "zip_digest": "sha256:08b6826ee9ae017569cb9e51b3022fd63b9e15c4c59940984e36ceff5afb7669",
+      "source_commit": "4ec247442ff4a00c2ec3c88354e4a4f3dd4ab534",
+      "original_qualification_pass": true,
+      "checkpoint_completed": 8,
+      "checkpoint_pending": "",
+      "observations": [
+        {
+          "case": "directory-error:pause-begin",
+          "stdout_sha256": "fe7ba26922112c3b489537da34c476d7af95b6d3ad6155a69f8cbb2dc6b584fa",
+          "seconds": 27.28,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:pause-ack",
+          "stdout_sha256": "ef1b4285f12dad653ce77306687d6c5bc77dd42c8e7c2e2e27de8dc69e610f67",
+          "seconds": 32.8,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:unpause-begin",
+          "stdout_sha256": "cfedffa5c5c25de1325b0d669deebb889ab36385c80acb7c463147a18e4d0969",
+          "seconds": 39.11,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "directory-error:unpause-ack",
+          "stdout_sha256": "5e6e58204b0e591cd99d88d6b009bc4dafa3c3d4e3cd845ca9ea31420229eb7b",
+          "seconds": 44.8,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:pause-begin",
+          "stdout_sha256": "322768288412e5ba805cab1a4bcd02c3f132d2d9ef0a797bcc22c850a0e8d349",
+          "seconds": 27.14,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:pause-ack",
+          "stdout_sha256": "e5801ff9597e8e76940f24804379cf28e5d7d2a52c02afc1bf8351fbfcc6f78f",
+          "seconds": 32.74,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:unpause-begin",
+          "stdout_sha256": "883ea16532c64b5ec01d6bf48675398e90fb66ebe5fae25ef1ff7038db48494d",
+          "seconds": 39.24,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        },
+        {
+          "case": "cancel:unpause-ack",
+          "stdout_sha256": "5e1af7d33f46b27dc060ee8c2da8cd79ae0bfa35d1266910149ea62e9f39c24d",
+          "seconds": 44.94,
+          "old_parser_accepted": true,
+          "corrected_parser_accepted": true,
+          "status_line": null
+        }
+      ]
+    }
+  ]
+}

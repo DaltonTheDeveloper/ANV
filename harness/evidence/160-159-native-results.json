@@ -1,0 +1,261 @@
+{
+  "source_commit": "a2e0ef826060abce960e9e04c4add856170a3e0c",
+  "actual_checkout": "0fc6fd512f70b80b93da82f25993327eabaa6071",
+  "both_full_git_trees": "7974ea7428b8163d0cd30c527889c3282df838a7",
+  "qualification": "12 rejected-range cleanup/no-result canonical CLI cases only; expected125/130/255 inputs are not independent numeric status receipts",
+  "inspection": "author bounded original archive/API size/SHA/source/full-tree/log/unchanged strict receipt checks; no independent native replay or packaged candidate-byte proof",
+  "full_product_complete": false,
+  "whole_cohort_pass": false,
+  "artifacts": [
+    {
+      "name": "podman-finite-work-arm64-cli-signed-rejected",
+      "artifact_id": 15723590324,
+      "bytes": 216427,
+      "sha256": "ced397ecdc7baa40e6cc01391e74bef17de213e5d4249d4cc9c82ba3ec7fc361",
+      "run_id": 47108986075,
+      "actual_checkout": "0fc6fd512f70b80b93da82f25993327eabaa6071",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 898127,
+          "sha256": "a7a240cb1a103908af336831739d61f3c59d7282f84aa0ddd0316b873f715071"
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "bytes": 83136,
+          "sha256": "9152762a343c8070af6aec42c58115dacae832419f6973b4784c2022451bfb6a"
+        },
+        {
+          "name": "profile-input.json",
+          "bytes": 19599,
+          "sha256": "8654d6b84edcfb5a344e3a3d73fae3b8287a19662153d4ffd4bc733a59756bcc"
+        },
+        {
+          "name": "server.log",
+          "bytes": 139,
+          "sha256": "1034fa4a1dab519a36de348e1020d12bb2a1f223ce3a6ad1cd380347e94b8163"
+        },
+        {
+          "name": "work-normal.log",
+          "bytes": 108101,
+          "sha256": "ae998a032cb166f5a2a1be865deeeffbcd726056f8a02b974cf7fb826bc39e6a"
+        }
+      ],
+      "native_arch": "arm64",
+      "cases": 3,
+      "strict_unchanged_validator_pass": true,
+      "component_pass": true,
+      "independently_verified_numeric_guest_status": false,
+      "finite_owner_cli_sha256": "2de458e8c69197441ab8367f1d82dae2cb3b73f4d4651123344583c5f7f45475",
+      "image": "sha256:4bf359273950a0eac985026a051e001fd21a2bc48a049b0ef0c8192641fda40f",
+      "transactions": [
+        "57d087812c88b8f82023ca01b5c2aedb",
+        "fbcc2c957a73fd873cbc8de5cc416870",
+        "a1d54d5afdbc045d1e8dc2fcea77a7a6"
+      ],
+      "archive_path": "harness/evidence/160-159-podman-finite-work-arm64-cli-signed-rejected.zip"
+    },
+    {
+      "name": "podman-finite-work-amd64-cli-signed-rejected",
+      "artifact_id": 15723475043,
+      "bytes": 208521,
+      "sha256": "5c78c48e392d6ed48f0948432f485103a2aa5d034b33ddea3d88d469d5f2d09c",
+      "run_id": 47108986075,
+      "actual_checkout": "0fc6fd512f70b80b93da82f25993327eabaa6071",
+      "entries": [
+        {
+          "name": "forward-cpu.pprof",
+          "bytes": 78662,
+          "sha256": "49cafcb9f6a650e41f8b2f747f85083bbb90789968c5648f1e54a627272c14d8"
+        },
+        {
+          "name": "server.log",
+          "bytes": 139,
+          "sha256": "d22992a33d07167c65ee1a7cb0268e533b3caeea97d42bc6dafb316e4d3e836e"
+        },
+        {
+          "name": "discovery.json",
+          "bytes": 901838,
+          "sha256": "b3e0a9523db6a82e63066e9d55dbc4e529c03406fc509d8f3a967c755252873b"
+        },
+        {
+          "name": "profile-input.json",
+          "bytes": 19599,
+          "sha256": "21faf5ba50122b640f567da9fcc712fc42350bd6fb51a4decbba9a8f3fde721e"
+        },
+        {
+          "name": "work-normal.log",
+          "bytes": 108701,
+          "sha256": "a4907e8fba377ed6fdde96d8a3d974acaf48c28455c9f20d4888feab4ef95366"
+        }
+      ],
+      "native_arch": "amd64",
+      "cases": 3,
+      "strict_unchanged_validator_pass": true,
+      "component_pass": true,
+      "independently_verified_numeric_guest_status": false,
+      "finite_owner_cli_sha256": "64d2a77b133a14d0648ebe4787fb535a725a8a3391cff30f2b7c910a4018a3a8",
+      "image": "sha256:6720537e61685d2fdfb60bdbb119edf9bcbf362125135d0a1e4aeab012adf2e2",
+      "transactions": [
+        "7128a1450bf8c0604ad1f95bd5a3791d",
+        "0129b5d435e2cbf46e40a29681c7b246",
+        "0e414ca2ef1d413dc164bab3c49bc591"
+      ],
+      "archive_path": "harness/evidence/160-159-podman-finite-work-amd64-cli-signed-rejected.zip"
+    },
+    {
+      "name": "podman-finite-work-amd64-cli-legacy-rejected",
+      "artifact_id": 15723265111,
+      "bytes": 212234,
+      "sha256": "a908e83dac63d66bf0cee4c749aff21820791b58bd4975e0987ad3ec2854f855",
+      "run_id": 47108986075,
+      "actual_checkout": "0fc6fd512f70b80b93da82f25993327eabaa6071",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 901872,
+          "sha256": "9ab1dd67a8b40cf4fcc81706ac5ea31160df91c747b6a4f2c9ff27a7fb1e062c"
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "bytes": 82801,
+          "sha256": "b2c96997fb5e02e0656ebd9b6bd7d459e5d8bc9c0736e158762445c249204914"
+        },
+        {
+          "name": "profile-input.json",
+          "bytes": 19598,
+          "sha256": "16c3c3e0eb62097d09fe8875eb764eca3b041ab229016ed851ea8db6fce849b0"
+        },
+        {
+          "name": "server.log",
+          "bytes": 139,
+          "sha256": "c4ecbacd2e2caa80469f7363f6055a9a5d5ce1942db59f779f5b100485d71438"
+        },
+        {
+          "name": "work-normal.log",
+          "bytes": 108713,
+          "sha256": "ba0f22cc3a6425ac599d65a092029b6d9b050d0f6718228777c984712947b3bb"
+        }
+      ],
+      "native_arch": "amd64",
+      "cases": 3,
+      "strict_unchanged_validator_pass": true,
+      "component_pass": true,
+      "independently_verified_numeric_guest_status": false,
+      "finite_owner_cli_sha256": "64d2a77b133a14d0648ebe4787fb535a725a8a3391cff30f2b7c910a4018a3a8",
+      "image": "sha256:2ae45c3a77919363b9932fde4fde1eac29305b87293360eacf9c7adcdaca8067",
+      "transactions": [
+        "f86d7ac070aa67831eb087cd4530615e",
+        "fa53cb3574c1ad6a8e14c322fc63ec0e",
+        "f98ccd4fea316afff56cb14bc30371dc"
+      ],
+      "archive_path": "harness/evidence/160-159-podman-finite-work-amd64-cli-legacy-rejected.zip"
+    },
+    {
+      "name": "podman-finite-work-arm64-finite-legacy-cancel",
+      "artifact_id": 15721590498,
+      "bytes": 14451,
+      "sha256": "41ce17cd688fae903fbaafc642de5a587f64eceb59eef7768c7605267a322154",
+      "run_id": 47108986075,
+      "actual_checkout": "0fc6fd512f70b80b93da82f25993327eabaa6071",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 75640,
+          "sha256": "6d843c80105fef477fac5f0242545aadb4bda5177fb430df4f9f8514fbfbfb95"
+        },
+        {
+          "name": "server.log",
+          "bytes": 120,
+          "sha256": "e7f3251d58e483d361a572fb59891b31c8619c99974badc7f6e1b3ad4c7332c2"
+        }
+      ],
+      "component_pass": false,
+      "before_intended_work": true,
+      "failure_lines": [
+        "    podman_operations_acceptance_test.go:90: actual direct lifecycle create guard refused: controlled Podman operation readiness version read: service GET: HTTP exchange transport timeout",
+        "--- FAIL: TestPodmanAuthenticatedLifecycle (13.99s)"
+      ],
+      "cause": "unknown; observed closed refusal only",
+      "cleanup_or_absence_claim": false,
+      "archive_path": "harness/evidence/160-159-podman-finite-work-arm64-finite-legacy-cancel.zip"
+    },
+    {
+      "name": "podman-finite-work-arm64-cli-legacy-rejected",
+      "artifact_id": 15721517682,
+      "bytes": 212978,
+      "sha256": "1800a5b585b9b457da43b0d252d72f29b4e5722d139e05413ffc4cbe7e351a3c",
+      "run_id": 47108986075,
+      "actual_checkout": "0fc6fd512f70b80b93da82f25993327eabaa6071",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 898127,
+          "sha256": "c6be985fbce28465413d84f2a9f870c634674dbbdcf6301a519ab620e25a9a65"
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "bytes": 80270,
+          "sha256": "3d15f26573020416b98c03b4349b10b18bd222c36d66511249b5cc75ba63e1de"
+        },
+        {
+          "name": "profile-input.json",
+          "bytes": 19599,
+          "sha256": "e606e9f89cd5e2568ac0d197649331eebb91f1758deee8277527f078c4578072"
+        },
+        {
+          "name": "server.log",
+          "bytes": 139,
+          "sha256": "c2d680d7a1383cc81579c0f70d8539814750b086335883f8e3ac90b0fd494a6b"
+        },
+        {
+          "name": "work-normal.log",
+          "bytes": 108113,
+          "sha256": "edf2729b5c7dd0d19c83d6bfdc921451e20cc9b17f2ef417f9f12263874b38ab"
+        }
+      ],
+      "native_arch": "arm64",
+      "cases": 3,
+      "strict_unchanged_validator_pass": true,
+      "component_pass": true,
+      "independently_verified_numeric_guest_status": false,
+      "finite_owner_cli_sha256": "2de458e8c69197441ab8367f1d82dae2cb3b73f4d4651123344583c5f7f45475",
+      "image": "sha256:e401b926d8441e50475844863428b49eef258d71e3fa1911f20a7310758a03b7",
+      "transactions": [
+        "ac4930b1ea5f4d98069d355da82adb06",
+        "b43d50e56f3cdc2011e37b2e3a98c1e2",
+        "1b0ab1a2249126a2b992480adb454fc9"
+      ],
+      "archive_path": "harness/evidence/160-159-podman-finite-work-arm64-cli-legacy-rejected.zip"
+    },
+    {
+      "name": "podman-finite-work-amd64-cli-signed",
+      "artifact_id": 15720164814,
+      "bytes": 44020,
+      "sha256": "c5275a5fa0d48e4f172c7a5123d6544239026b956feffdca568cf0dd52aa3dd3",
+      "run_id": 47108986075,
+      "actual_checkout": "0fc6fd512f70b80b93da82f25993327eabaa6071",
+      "entries": [
+        {
+          "name": "server.log",
+          "bytes": 139,
+          "sha256": "1aaed960e3f7ecfd60ee91a817c12b00f0650547726f65d526b7138f44a1eb01"
+        },
+        {
+          "name": "discovery.json",
+          "bytes": 192381,
+          "sha256": "283f89a6967e788477af081e264945baa1456db242e57d545c002ccfe88e318c"
+        }
+      ],
+      "component_pass": false,
+      "before_intended_work": true,
+      "failure_lines": [
+        "    podman_operations_acceptance_test.go:355: actual frozen alias did not reach expected refusal hard-alias.txt guard refused: changed native process/service identity: retained process lifetime",
+        "--- FAIL: TestPodmanAuthenticatedLifecycle (48.18s)"
+      ],
+      "cause": "unknown; observed closed refusal only",
+      "cleanup_or_absence_claim": false,
+      "archive_path": "harness/evidence/160-159-podman-finite-work-amd64-cli-signed.zip"
+    }
+  ]
+}

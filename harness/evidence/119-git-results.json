@@ -1,0 +1,196 @@
+{
+  "git_version": "git version 2.56.1",
+  "base": "/workspace/scratch/anv-security-119-git-empty-d3mdyejs",
+  "results": [
+    {
+      "patch": "headers-only",
+      "executable": false,
+      "checks": {
+        "worktree": {
+          "rc": 128,
+          "stderr": "error: patch with only garbage at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/headers-only.patch:4"
+        },
+        "index": {
+          "rc": 128,
+          "stderr": "error: patch with only garbage at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/headers-only.patch:4"
+        }
+      },
+      "apply": {
+        "rc": 128,
+        "stderr": "error: patch with only garbage at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/headers-only.patch:4"
+      },
+      "exists_after": true
+    },
+    {
+      "patch": "headers-only",
+      "executable": true,
+      "checks": {
+        "worktree": {
+          "rc": 128,
+          "stderr": "error: patch with only garbage at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/headers-only.patch:4"
+        },
+        "index": {
+          "rc": 128,
+          "stderr": "error: patch with only garbage at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/headers-only.patch:4"
+        }
+      },
+      "apply": {
+        "rc": 128,
+        "stderr": "error: patch with only garbage at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/headers-only.patch:4"
+      },
+      "exists_after": true
+    },
+    {
+      "patch": "zero-hunk",
+      "executable": false,
+      "checks": {
+        "worktree": {
+          "rc": 128,
+          "stderr": "error: corrupt patch at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/zero-hunk.patch:5"
+        },
+        "index": {
+          "rc": 128,
+          "stderr": "error: corrupt patch at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/zero-hunk.patch:5"
+        }
+      },
+      "apply": {
+        "rc": 128,
+        "stderr": "error: corrupt patch at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/zero-hunk.patch:5"
+      },
+      "exists_after": true
+    },
+    {
+      "patch": "zero-hunk",
+      "executable": true,
+      "checks": {
+        "worktree": {
+          "rc": 128,
+          "stderr": "error: corrupt patch at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/zero-hunk.patch:5"
+        },
+        "index": {
+          "rc": 128,
+          "stderr": "error: corrupt patch at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/zero-hunk.patch:5"
+        }
+      },
+      "apply": {
+        "rc": 128,
+        "stderr": "error: corrupt patch at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/zero-hunk.patch:5"
+      },
+      "exists_after": true
+    },
+    {
+      "patch": "mode-only",
+      "executable": false,
+      "checks": {
+        "worktree": {
+          "rc": 0,
+          "stderr": ""
+        },
+        "index": {
+          "rc": 0,
+          "stderr": ""
+        }
+      },
+      "apply": {
+        "rc": 0,
+        "stderr": ""
+      },
+      "exists_after": false
+    },
+    {
+      "patch": "mode-only",
+      "executable": true,
+      "checks": {
+        "worktree": {
+          "rc": 0,
+          "stderr": "warning: empty.txt has type 100755, expected 100644"
+        },
+        "index": {
+          "rc": 0,
+          "stderr": "warning: empty.txt has type 100755, expected 100644"
+        }
+      },
+      "apply": {
+        "rc": 0,
+        "stderr": "warning: empty.txt has type 100755, expected 100644"
+      },
+      "exists_after": false
+    },
+    {
+      "patch": "mode-index",
+      "executable": false,
+      "checks": {
+        "worktree": {
+          "rc": 0,
+          "stderr": ""
+        },
+        "index": {
+          "rc": 0,
+          "stderr": ""
+        }
+      },
+      "apply": {
+        "rc": 0,
+        "stderr": ""
+      },
+      "exists_after": false
+    },
+    {
+      "patch": "mode-index",
+      "executable": true,
+      "checks": {
+        "worktree": {
+          "rc": 0,
+          "stderr": "warning: empty.txt has type 100755, expected 100644"
+        },
+        "index": {
+          "rc": 0,
+          "stderr": "warning: empty.txt has type 100755, expected 100644"
+        }
+      },
+      "apply": {
+        "rc": 0,
+        "stderr": "warning: empty.txt has type 100755, expected 100644"
+      },
+      "exists_after": false
+    },
+    {
+      "patch": "index-headers",
+      "executable": false,
+      "checks": {
+        "worktree": {
+          "rc": 128,
+          "stderr": "error: patch with only garbage at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/index-headers.patch:5"
+        },
+        "index": {
+          "rc": 128,
+          "stderr": "error: patch with only garbage at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/index-headers.patch:5"
+        }
+      },
+      "apply": {
+        "rc": 128,
+        "stderr": "error: patch with only garbage at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/index-headers.patch:5"
+      },
+      "exists_after": true
+    },
+    {
+      "patch": "index-headers",
+      "executable": true,
+      "checks": {
+        "worktree": {
+          "rc": 128,
+          "stderr": "error: patch with only garbage at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/index-headers.patch:5"
+        },
+        "index": {
+          "rc": 128,
+          "stderr": "error: patch with only garbage at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/index-headers.patch:5"
+        }
+      },
+      "apply": {
+        "rc": 128,
+        "stderr": "error: patch with only garbage at /workspace/scratch/anv-security-119-git-empty-d3mdyejs/index-headers.patch:5"
+      },
+      "exists_after": true
+    }
+  ]
+}

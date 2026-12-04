@@ -1,0 +1,39 @@
+{
+  "source_commit": "be812b5f5c61fa69d678fc0dc7537dccce36942a",
+  "classification": "FAILED_NATIVE_WINDOWS_ROOT_FIXTURE_WITH_LEASE_FIX_QUALIFIED",
+  "observations": [
+    {
+      "architecture": "amd64",
+      "run_id": 46823198333,
+      "job_id": 143261737854,
+      "conclusion": "failure",
+      "native_locked_lease_probe": "podman_journal_binding_windows_test.go:54: synthetic-empty-lease competing_read_bytes=0 lock_violation=true error=read aabbccddaabbccddaabbccddaabbccdd.lease: The process cannot access the file because another process has locked a portion of the file.",
+      "top_level_v2_failures": [
+        "--- FAIL: TestV2JournalNativeReplacementAndTailLimits (2.28s)"
+      ],
+      "root_fixture_failures": [
+        "    --- FAIL: TestV2JournalNativeReplacementAndTailLimits/root (0.49s)"
+      ],
+      "decoded_log_path": "harness/evidence/077-second-windows-amd64-job.log",
+      "decoded_log_sha256": "eba1361682b0b4bf1d6ccc899c6e59a8a4551dbb04b4901dc31ee6deebf9ee46"
+    },
+    {
+      "architecture": "arm64",
+      "run_id": 46823198333,
+      "job_id": 143261738407,
+      "conclusion": "failure",
+      "native_locked_lease_probe": "podman_journal_binding_windows_test.go:54: synthetic-empty-lease competing_read_bytes=0 lock_violation=true error=read aabbccddaabbccddaabbccddaabbccdd.lease: The process cannot access the file because another process has locked a portion of the file.",
+      "top_level_v2_failures": [
+        "--- FAIL: TestV2JournalNativeReplacementAndTailLimits (1.67s)"
+      ],
+      "root_fixture_failures": [
+        "    --- FAIL: TestV2JournalNativeReplacementAndTailLimits/root (0.43s)"
+      ],
+      "decoded_log_path": "harness/evidence/077-second-windows-arm64-job.log",
+      "decoded_log_sha256": "415554a5063361883a4da10a3dd3b7b9cd93a33b983f01352ce7003a472e4532"
+    }
+  ],
+  "qualified_follow_up": "Actual Windows lock probe rejects competing empty-lease content read with ERROR_LOCK_VIOLATION while metadata-only size/identity check and V2 constructors pass. This reproduces the incompatible former content-read contract; the precise original6fa failing OS error was not retained.",
+  "remaining_failure": "Root fixture uses a combined rename/init assertion and does not retain which call failed. New fixture separates them: recognized Windows live-root rename denial requires unchanged custody and positive same-owner rename after closing handles; byte-identical copied-root identity refusal is required on every target. No product check is weakened or skipped.",
+  "full_product_completion": false
+}

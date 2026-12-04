@@ -1,0 +1,37 @@
+{
+  "classification": "ORIGINAL_TWO_ARCH_NATIVE_DEBIAN_COMPONENT_RECEIPTS_VERIFIED",
+  "independent_native_execution": false,
+  "rows": [
+    {
+      "architecture": "amd64",
+      "source_checkout": "91997dcebe91d9c426b9580051ee583edcbc642c",
+      "head_commit": "31a74a69221ec4489ac1490ee4c2d455f9f8b770",
+      "full_tree": "27d96228ed9677eb12c9c4f0ff80404d6fd09775",
+      "source_tree_equals_head": true,
+      "package_sha256": "4aa6da3679a8ed82359f431130c02603b1bc1c2563ca5c29eb9b99c6b18bf934",
+      "candidate_sha256": "e821349b0ffbbd26b4937b87ff135d22e5c58ee36b7a54497fc9d74045a56fa3",
+      "closed_payload_and_repeat_bytes_verified": true,
+      "source_bound_driver_builder_verified": true,
+      "original_all4_commands_exit0": true,
+      "native_report_sha256": "6b4ed0f2dc2aadaac652f50359e48ce973f20bb9a7e989fab4f64e84181da071",
+      "actual_native_install_query_version_purge_component": true,
+      "full_product_completion": false
+    },
+    {
+      "architecture": "arm64",
+      "source_checkout": "91997dcebe91d9c426b9580051ee583edcbc642c",
+      "head_commit": "31a74a69221ec4489ac1490ee4c2d455f9f8b770",
+      "full_tree": "27d96228ed9677eb12c9c4f0ff80404d6fd09775",
+      "source_tree_equals_head": true,
+      "package_sha256": "8ee46768cf328212ba8f3df3ebe033501c603725863f12b0e570c7ddf430ab81",
+      "candidate_sha256": "b65d5ec12d46d032c43a2ba88afe68591e2792d25828b8154562706afe60985c",
+      "closed_payload_and_repeat_bytes_verified": true,
+      "source_bound_driver_builder_verified": true,
+      "original_all4_commands_exit0": true,
+      "native_report_sha256": "f7fb617265da280bf4c571fa784262abf156706af960e23bbcbaf10538b0a43b",
+      "actual_native_install_query_version_purge_component": true,
+      "full_product_completion": false
+    }
+  ],
+  "full_product_completion": false
+}

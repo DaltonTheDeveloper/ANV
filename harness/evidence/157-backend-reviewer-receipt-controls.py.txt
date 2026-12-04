@@ -1,0 +1,34 @@
+"""Independent bounded synthetic receipts; no native/provider authority."""
+import base64,copy,hashlib,json,pathlib,sys
+sys.path.insert(0,str(pathlib.Path(__file__).parent/'harness'))
+from test_podman_cleanup_receipt import CleanupReceiptTests,cleanup_receipt
+from podman_cleanup_receipt import validate_cleanup_receipt,validate_recovery_cases,_record_chain
+work,image=CleanupReceiptTests().recovery_cases()
+validate_recovery_cases(work,image,'d'*64)
+print('original linked format: ACCEPTED')
+for success in [False,True]:validate_cleanup_receipt(cleanup_receipt(success),'a'*32,success)
+print('explicit empty base64 channels: ACCEPTED')
+report=copy.deepcopy(work);row=report['cleanup_only_recovery_cases'][1]
+changed=[];previous_file='';previous_sha=''
+for raw in row['sealed_records']:
+ obj=json.loads(base64.b64decode(raw));obj['previous_file_identity']=previous_file;obj['previous_sha256']=previous_sha
+ b=json.dumps(obj,indent=2).encode();changed.append(base64.b64encode(b).decode());previous_file=obj['file_identity'];previous_sha=hashlib.sha256(b).hexdigest()
+row['sealed_records']=changed
+_record_chain(row['sealed_records']);_record_chain(row['done_records'])
+try:validate_recovery_cases(report,image,'d'*64)
+except AssertionError:print('two independently valid chains with unequal raw prefix: REFUSED')
+else:raise RuntimeError('raw prefix mismatch accepted')
+for mode in ['duplicate-key','duplicate-identity']:
+ report=copy.deepcopy(work);row=report['cleanup_only_recovery_cases'][1];raw=base64.b64decode(row['done_records'][-1]);obj=json.loads(raw)
+ if mode=='duplicate-key':raw=raw[:-1]+b',"sequence":'+str(obj['sequence']).encode()+b'}'
+ else:
+  obj['file_identity']=json.loads(base64.b64decode(row['done_records'][0]))['file_identity'];raw=json.dumps(obj).encode()
+ row['done_records'][-1]=base64.b64encode(raw).decode()
+ try:validate_recovery_cases(report,image,'d'*64)
+ except AssertionError:print(mode+': REFUSED')
+ else:raise RuntimeError(mode+' accepted')
+row=cleanup_receipt();row['stdout']=None
+try:validate_cleanup_receipt(row,'a'*32,False)
+except AssertionError:print('JSON-null empty output: REFUSED')
+else:raise RuntimeError('JSON-null output accepted')
+print('PASS six synthetic controls')

@@ -1,0 +1,42 @@
+{
+  "kind": "anv-windows-installer-syntax-controls-1",
+  "tool_receipt": "tool-receipt.json",
+  "controls": [
+    {
+      "control": "invalid-checksum",
+      "exit_code": 1,
+      "diagnostic": {
+        "kind": "anv-windows-installer-refusal-1",
+        "stage": "validate-input",
+        "category": "runtime",
+        "hresult": -2146233087
+      },
+      "stderr_bytes": 139
+    },
+    {
+      "control": "missing-source",
+      "exit_code": 1,
+      "diagnostic": {
+        "kind": "anv-windows-installer-refusal-1",
+        "stage": "verify-source",
+        "category": "other",
+        "hresult": -2146233087
+      },
+      "stderr_bytes": 136
+    },
+    {
+      "control": "wrong-checksum",
+      "exit_code": 1,
+      "diagnostic": {
+        "kind": "anv-windows-installer-refusal-1",
+        "stage": "verify-source",
+        "category": "runtime",
+        "hresult": -2146233087
+      },
+      "stderr_bytes": 138
+    }
+  ],
+  "native_windows_acceptance": false,
+  "no_binary_or_model_execution": true,
+  "no_provider_or_project_credentials": true
+}

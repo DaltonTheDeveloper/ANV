@@ -1,0 +1,363 @@
+{
+  "pr_head_commit": "2725bdec95eabf7fcdf5c115b63da224e64febcc",
+  "actual_checkout_commit": "9e63e995cd81c8bdffa6bf54abeb57a798296bea",
+  "identical_full_git_tree": "04697901343bcc6da7902c766b9f0d9bf6ef92fb",
+  "pr_run_id": 47030183118,
+  "passed_shards": 4,
+  "required_shards": 4,
+  "completed_project_cases": 8,
+  "inspection_scope": "Implementation-author API ZIP digest/source-tree/observation inspection; not fresh independent artifact replay or full qualification.",
+  "public_work_admitted": false,
+  "active_cancellation_cleanup_qualified": false,
+  "full_product_completion": false,
+  "artifacts": [
+    {
+      "id": 15684311405,
+      "name": "podman-pty-amd64-pty-legacy",
+      "size": 295127,
+      "digest": "sha256:2fcc1a2bbb12657327822ac1e520f8462e5c6bbc9969e8d03a184a294f133ae3",
+      "archive": "harness/evidence/144-passed-podman-pty-amd64-pty-legacy.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1018-aws"
+      },
+      "shard": "pty-legacy",
+      "image": "sha256:38d34f47e8daa37406e9ce6596cb8f103fcb4b7156038cdda2fa15827197bb47",
+      "cases": [
+        {
+          "case": "false-full",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "full",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": false,
+          "returned_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_retained": true,
+          "stdout_capture": "external-owned-terminal-transcript",
+          "success": true,
+          "transaction": "39f16eda1da8ac55f45397cf27cc2824"
+        },
+        {
+          "case": "false-stream-failure",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 7,
+          "manual_patch_tree_verified": true,
+          "mode": "stream-failure",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": false,
+          "returned_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_retained": true,
+          "stdout_capture": "external-owned-terminal-transcript",
+          "success": true,
+          "transaction": "584ba73bd1150b88b2dba485e67937b3"
+        }
+      ],
+      "interactions": [
+        {
+          "case": "false-full",
+          "offset": 0,
+          "stage": "finish",
+          "queries": 2,
+          "next_query": 385.20193268,
+          "stage_deadline": null,
+          "stage_times_seconds": {
+            "initial-control": 86.934,
+            "initial-size": 95.766,
+            "changed-control": 95.766,
+            "changed-size": 107.058,
+            "interrupt": 107.059,
+            "finish": 107.059
+          },
+          "restored_before_fixture_cleanup": true,
+          "end_offset": 672,
+          "terminal_sha256": "f1b556a97bf70be27dacddab51b8699a47eebca83d39d8a6af26ef7939068d46"
+        },
+        {
+          "case": "false-stream-failure",
+          "offset": 672,
+          "stage": "finish",
+          "queries": 2,
+          "next_query": 548.937735354,
+          "stage_deadline": null,
+          "stage_times_seconds": {
+            "initial-control": 91.774,
+            "initial-size": 101.372,
+            "changed-control": 101.373,
+            "changed-size": 113.434,
+            "interrupt": 113.435,
+            "finish": 113.436
+          },
+          "restored_before_fixture_cleanup": true,
+          "end_offset": 1374,
+          "terminal_sha256": "1be22a85f24b1b7ffd2e050b123487433766c45900129d70c26505373e895986"
+        }
+      ],
+      "original_termios_restored": true
+    },
+    {
+      "id": 15683628012,
+      "name": "podman-pty-amd64-pty-signed",
+      "size": 308344,
+      "digest": "sha256:6aea969809f244b9c3a6ffa24b51a13c939f0c887d3a86fcde235ad9d1d04aad",
+      "archive": "harness/evidence/144-passed-podman-pty-amd64-pty-signed.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "shard": "pty-signed",
+      "image": "sha256:366ee2c660652f3c56aff58206cb65cceb756d80d4af00fb754b537b5f40b57c",
+      "cases": [
+        {
+          "case": "true-full",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "full",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": true,
+          "returned_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_retained": true,
+          "stdout_capture": "external-owned-terminal-transcript",
+          "success": true,
+          "transaction": "15b9c77364b703e84f725a94f5e66c1b"
+        },
+        {
+          "case": "true-stream-failure",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 7,
+          "manual_patch_tree_verified": true,
+          "mode": "stream-failure",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": true,
+          "returned_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_retained": true,
+          "stdout_capture": "external-owned-terminal-transcript",
+          "success": true,
+          "transaction": "4967c04c17bb2f667868a0e471f877e7"
+        }
+      ],
+      "interactions": [
+        {
+          "case": "true-full",
+          "offset": 0,
+          "stage": "finish",
+          "queries": 2,
+          "next_query": 608.11428086,
+          "stage_deadline": null,
+          "stage_times_seconds": {
+            "initial-control": 100.503,
+            "initial-size": 110.6,
+            "changed-control": 110.601,
+            "changed-size": 123.661,
+            "interrupt": 123.662,
+            "finish": 123.663
+          },
+          "restored_before_fixture_cleanup": true,
+          "end_offset": 670,
+          "terminal_sha256": "3a0ec934e071a1864a115c4945b0e09003faecf29501404ec70d832775473ec8"
+        },
+        {
+          "case": "true-stream-failure",
+          "offset": 670,
+          "stage": "finish",
+          "queries": 2,
+          "next_query": 790.556469381,
+          "stage_deadline": null,
+          "stage_times_seconds": {
+            "initial-control": 100.573,
+            "initial-size": 110.669,
+            "changed-control": 110.67,
+            "changed-size": 123.73,
+            "interrupt": 123.731,
+            "finish": 123.731
+          },
+          "restored_before_fixture_cleanup": true,
+          "end_offset": 1370,
+          "terminal_sha256": "7b87afc7bba75ee1da21872a9c3d5aaeb11012dd8eb32c5cfa4f23b4d7ee125d"
+        }
+      ],
+      "original_termios_restored": true
+    },
+    {
+      "id": 15683432751,
+      "name": "podman-pty-arm64-pty-legacy",
+      "size": 307328,
+      "digest": "sha256:2237dd90e35be72e5ab47daa6a3855df3155f339dda016d095b98b1f90b65ef8",
+      "archive": "harness/evidence/144-passed-podman-pty-arm64-pty-legacy.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "shard": "pty-legacy",
+      "image": "sha256:0465855cb239a7444fc7e9fbf6bbbe577b1f1730ae39a9f3f70d26b1fc8ea8ca",
+      "cases": [
+        {
+          "case": "false-full",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "full",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": false,
+          "returned_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_retained": true,
+          "stdout_capture": "external-owned-terminal-transcript",
+          "success": true,
+          "transaction": "8fca2f7935db8569594e57a21953b776"
+        },
+        {
+          "case": "false-stream-failure",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 7,
+          "manual_patch_tree_verified": true,
+          "mode": "stream-failure",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": false,
+          "returned_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_retained": true,
+          "stdout_capture": "external-owned-terminal-transcript",
+          "success": true,
+          "transaction": "8d0b53f3e268c813a7d082f28f12aba0"
+        }
+      ],
+      "interactions": [
+        {
+          "case": "false-full",
+          "offset": 0,
+          "stage": "finish",
+          "queries": 2,
+          "next_query": 822.354058064,
+          "stage_deadline": null,
+          "stage_times_seconds": {
+            "initial-control": 87.104,
+            "initial-size": 95.944,
+            "changed-control": 95.945,
+            "changed-size": 107.248,
+            "interrupt": 107.249,
+            "finish": 107.249
+          },
+          "restored_before_fixture_cleanup": true,
+          "end_offset": 672,
+          "terminal_sha256": "53e2e3579e9a8a3e0beb2dd7e266b0489d0bd0a3ad4a0917a6f100ef061a9f1e"
+        },
+        {
+          "case": "false-stream-failure",
+          "offset": 672,
+          "stage": "finish",
+          "queries": 2,
+          "next_query": 987.392864925,
+          "stage_deadline": null,
+          "stage_times_seconds": {
+            "initial-control": 87.719,
+            "initial-size": 96.56,
+            "changed-control": 96.561,
+            "changed-size": 107.863,
+            "interrupt": 107.864,
+            "finish": 107.864
+          },
+          "restored_before_fixture_cleanup": true,
+          "end_offset": 1374,
+          "terminal_sha256": "82d3eb42e0b6ac372a523adb55502d0654dcfa1decee9bc25e8e5d165ab4f934"
+        }
+      ],
+      "original_termios_restored": true
+    },
+    {
+      "id": 15683138653,
+      "name": "podman-pty-arm64-pty-signed",
+      "size": 306895,
+      "digest": "sha256:9c0e67600e4971b7ccac22f03bdd77e34ddecefb06514a389178a9785ae2656e",
+      "archive": "harness/evidence/144-passed-podman-pty-arm64-pty-signed.zip",
+      "host": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "shard": "pty-signed",
+      "image": "sha256:6758df0d022991853b25a30e9dcd849dd1adc75ad1d2b3b83d2097030a9e9961",
+      "cases": [
+        {
+          "case": "true-full",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "full",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": true,
+          "returned_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_retained": true,
+          "stdout_capture": "external-owned-terminal-transcript",
+          "success": true,
+          "transaction": "313dbfae7dc68c61f7dfc41fcc4e56ea"
+        },
+        {
+          "case": "true-stream-failure",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 7,
+          "manual_patch_tree_verified": true,
+          "mode": "stream-failure",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": true,
+          "returned_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_retained": true,
+          "stdout_capture": "external-owned-terminal-transcript",
+          "success": true,
+          "transaction": "7287dfb32092eb0fd455d476e4ad3eee"
+        }
+      ],
+      "interactions": [
+        {
+          "case": "true-full",
+          "offset": 0,
+          "stage": "finish",
+          "queries": 2,
+          "next_query": 483.016515929,
+          "stage_deadline": null,
+          "stage_times_seconds": {
+            "initial-control": 88.763,
+            "initial-size": 97.605,
+            "changed-control": 97.606,
+            "changed-size": 109.161,
+            "interrupt": 109.162,
+            "finish": 109.162
+          },
+          "restored_before_fixture_cleanup": true,
+          "end_offset": 670,
+          "terminal_sha256": "8ee26aaa93353d78b94ade6d7fd14b727aa8ac7a74300d08393d094daf0dd787"
+        },
+        {
+          "case": "true-stream-failure",
+          "offset": 670,
+          "stage": "finish",
+          "queries": 2,
+          "next_query": 653.569460077,
+          "stage_deadline": null,
+          "stage_times_seconds": {
+            "initial-control": 89.735,
+            "initial-size": 98.577,
+            "changed-control": 98.578,
+            "changed-size": 110.132,
+            "interrupt": 110.134,
+            "finish": 110.134
+          },
+          "restored_before_fixture_cleanup": true,
+          "end_offset": 1370,
+          "terminal_sha256": "ca8005b115587efd20d53c652bd8206948bb7e30e9a56b1f1247d779f222c023"
+        }
+      ],
+      "original_termios_restored": true
+    }
+  ]
+}

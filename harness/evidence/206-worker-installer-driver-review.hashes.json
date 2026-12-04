@@ -1,0 +1,11 @@
+{
+  "kind": "anv-worker-installer-live-driver-independent-review-1",
+  "author_manifest_sha256": "4a995f86b4c5ca8f1733af21c7216c5eedc437bf405ec15d889d34d5ca0b0f96",
+  "files": {
+    "harness/test_worker_installer_acceptance.py": "4a01f25f67a486d8fb229c01eb50ec27e12ca9f247b65c45bfee67ca0420a272",
+    "harness/worker_installer_acceptance.py": "3fa07ae7b09ac136462df618feed957bed77cf9f32a526b4cb86562989108a07"
+  },
+  "verdict": "no-scoped-blocker",
+  "source_edits": false,
+  "native_or_provider_qualification": false
+}

@@ -1,0 +1,41 @@
+{
+  "head": "869c6f8f310da61b5f1299a392ec5ec9b9793097",
+  "snapshot": "/workspace/scratch/anv-retirement-review-kkcvbiwe",
+  "files": {
+    "harness/native_core.py": "0e5ae1535a6f7a9d5210033e62c8892b87f367e751c04e965734c60125531077",
+    "harness/podman_discovery.py": "bcbf41eb2590d6b2aa090d09e07744043ffe4ba81caded5f1890b86f380e8b9e",
+    "internal/guard/podman_operations_acceptance_test.go": "70ac0c3ea12f5e01d81625e4e7f12f1e8eb0606fdad467fac3968e24a7d1261f",
+    "internal/guard/retirement.go": "fd7a4e09badfe7098d051417967d12e8ae74c2d28595386ad823c525cb48cdb1",
+    "internal/guard/retirement_linux.go": "6286a5c215c18d38097b94d06600787a9c00767cc7bee7cee4fe57cd01d29fea",
+    "internal/guard/retirement_linux_test.go": "e086779e3c245839f5a2b4681ad53744e93de09379896c30a50d40704b40bc7d",
+    "internal/guard/retirement_other.go": "782c6d40528084e3479aa38ae50412ab7d72addf5f23f8cf9874c0ba75761d4b",
+    "internal/guard/retirement_other_test.go": "4499530205e525b36c47e34647e5935435c75da6eb53666e967200e0334b7102",
+    "internal/guard/retirement_test.go": "cdb676cedeb562b3a585e46dec2a26746e0e58648ac0c5f41ad9a73a34ad99c4"
+  },
+  "initial_files": {
+    "harness/native_core.py": "0e5ae1535a6f7a9d5210033e62c8892b87f367e751c04e965734c60125531077",
+    "harness/podman_discovery.py": "4b7ab9318bdccd43a51e132bb7066ed20ab30cc0581bd422d8f17a3207e2995e",
+    "internal/guard/podman_operations_acceptance_test.go": "7d715eb13cb7088de057dfc90ed3bfcdfe9e2d1ba2b924fc088b7b0f20025cd7",
+    "internal/guard/retirement.go": "fd7a4e09badfe7098d051417967d12e8ae74c2d28595386ad823c525cb48cdb1",
+    "internal/guard/retirement_linux.go": "6286a5c215c18d38097b94d06600787a9c00767cc7bee7cee4fe57cd01d29fea",
+    "internal/guard/retirement_linux_test.go": "5a6c87d5bf12cef4b48b83d803d7f218894b80b0c1944aae35544c73fb926e49",
+    "internal/guard/retirement_other.go": "782c6d40528084e3479aa38ae50412ab7d72addf5f23f8cf9874c0ba75761d4b",
+    "internal/guard/retirement_other_test.go": "4499530205e525b36c47e34647e5935435c75da6eb53666e967200e0334b7102",
+    "internal/guard/retirement_test.go": "cdb676cedeb562b3a585e46dec2a26746e0e58648ac0c5f41ad9a73a34ad99c4"
+  },
+  "final_head": "4d22ca946de64b7b42ff672148edb1ad97443f61",
+  "context_hashes": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e",
+    "docs/design/NATIVE_RETIREMENT.md": "3fe3a9e1be9cefef6fc7977c89e1a6b3d2298e18588461a73f7da6f13d958219"
+  },
+  "evidence_hashes": {
+    "/workspace/scratch/anv-retirement-review-tests.log": "16b3006d7d5ec1ab564e89bffcfdffbf4e7ca413167d5350a5e0c4b92abc6920",
+    "/workspace/scratch/anv-retirement-review-cross-compile.json": "f08f9dd05a866cab6d27dff31595d05045022973bd409a1397851b39fe9a0f78",
+    "/workspace/scratch/anv-retirement-review-final-tests.log": "450e42567f9f984d596c9b41c832d107e8b07d7955b761c52ba1580959b985bc",
+    "/workspace/scratch/anv-retirement-review-final-compile.json": "d3c2fc9ec5a2731ed09d6e86fe612515c4489a436d24dbd136a8b036972a6824",
+    "/workspace/scratch/anv-retirement-review-harness-controls.py": "67f1b9c5bc37354fd56e0195aa96c5bd649e25f4eec3ec324d4287778f594b47",
+    "/workspace/scratch/anv-retirement-review-harness-controls.log": "0264ece3cc23ec3475058398df96e18dd7305b3a2c275d6fb2d1972ed10022b5",
+    "/workspace/scratch/anv-retirement-review-identity-control-compile.json": "b4fa8d048fa7aeba16d5b4658321b4c5dce340e03c509371e5b3f3450e14a63e"
+  }
+}

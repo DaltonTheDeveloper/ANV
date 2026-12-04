@@ -1,0 +1,55 @@
+//go:build linux
+package guard
+
+import (
+ "bytes"
+ "fmt"
+ "os"
+ "os/exec"
+ "strings"
+ "syscall"
+ "testing"
+ "golang.org/x/sys/unix"
+)
+
+func TestSecurityPTYFlagRefusalAndOwnedCLOEXEC(t *testing.T) {
+ if mode := os.Getenv("ANV_SECURITY_PTY_STRICT_FLAGS_CHILD"); mode != "" {
+  get := func(f *os.File, command int) int {
+   value := -1
+   if terminalControl(f,func(fd int) error { var e error; value,e=unix.FcntlInt(uintptr(fd),command,0); return e }) != nil {t.Fatal("get own terminal flags")}
+   return value
+  }
+  original := get(os.Stdin,unix.F_GETFL)
+  selected := map[string]int{"blocking":0,"nonblock":unix.O_NONBLOCK,"async":unix.O_ASYNC,"both":unix.O_NONBLOCK|unix.O_ASYNC}[mode]
+  if terminalControl(os.Stdin,func(fd int)error{_,e:=unix.FcntlInt(uintptr(fd),unix.F_SETFL,original|selected);return e})!=nil{t.Fatal("set own fixture flags")}
+  defer terminalControl(os.Stdin,func(fd int)error{_,e:=unix.FcntlInt(uintptr(fd),unix.F_SETFL,original);return e})
+  before:=get(os.Stdin,unix.F_GETFL)
+  if before&selected != selected {t.Fatal("fixture flags were not effective")}
+  term,e:=prepareWorkTerminal(os.Stdin,os.Stdout)
+  if selected!=0 {
+   if e==nil {term.finish();fmt.Fprintln(os.Stderr,"FLAGGED_TERMINAL_ADMITTED:"+mode);t.Fatal("flagged terminal admitted",mode)}
+   if after:=get(os.Stdin,unix.F_GETFL);after!=before {t.Fatal("refusal mutated borrowed flags",before,after)}
+  } else {
+   if e!=nil {t.Fatal("blocking positive refused",e)}
+   for _,f:=range []*os.File{term.input,term.output} {
+    if get(f,unix.F_GETFD)&unix.FD_CLOEXEC==0 {t.Fatal("owned terminal leaked across unrelated exec")}
+   }
+   if term.finish()!=nil {t.Fatal("finish blocking positive")}
+   if after:=get(os.Stdin,unix.F_GETFL);after!=before {t.Fatal("positive mutated borrowed flags",before,after)}
+  }
+  fmt.Fprintln(os.Stderr,"SECURITY_PTY_FLAGS_CHECKED:"+mode)
+  return
+ }
+ for _,mode:=range []string{"blocking","nonblock","async","both"} {
+  t.Run(mode,func(t *testing.T){
+   _,slave:=terminalFixture(t)
+   child:=exec.Command(os.Args[0],"-test.run=^TestSecurityPTYFlagRefusalAndOwnedCLOEXEC$")
+   child.Env=[]string{"ANV_SECURITY_PTY_STRICT_FLAGS_CHILD="+mode}
+   child.Stdin,child.Stdout=slave,slave
+   child.SysProcAttr=&syscall.SysProcAttr{Setsid:true,Setctty:true,Ctty:0}
+   var diagnostic bytes.Buffer;child.Stderr=&diagnostic
+   if e:=child.Run();e!=nil {t.Fatal("own terminal flag control",e,diagnostic.String())}
+   if !strings.Contains(diagnostic.String(),"SECURITY_PTY_FLAGS_CHECKED:"+mode) {t.Fatal("missing child assertion marker")}
+  })
+ }
+}

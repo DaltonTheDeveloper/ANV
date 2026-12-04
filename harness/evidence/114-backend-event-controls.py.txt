@@ -1,0 +1,61 @@
+import ast,json,os,selectors,tempfile,uuid
+from pathlib import Path
+from types import SimpleNamespace
+SOURCE=Path('/workspace/scratch/anv-backend-work-pty-final-akpa07cg/harness/workspace_pty.py')
+tree=ast.parse(SOURCE.read_text());fn=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='marker')
+marker_code=compile(ast.fix_missing_locations(ast.Module(body=[fn],type_ignores=[])),'isolated-marker','exec')
+results={}
+for mode in ['fragmented-positive','partial-line','observer-eof','observer-exited','wrong-type']:
+ r,w=os.pipe();os.set_blocking(r,False);selection=selectors.DefaultSelector();selection.register(r,selectors.EVENT_READ)
+ name='anv-pty-observer-'+'a'*32
+ event={'Type':'container' if mode=='wrong-type' else 'volume','Actor':{'ID':name},'Action':'create','timeNano':123}
+ wire=json.dumps(event).encode()+b'\n'
+ if mode=='partial-line':os.write(w,wire[:13])
+ elif mode not in ['observer-eof','observer-exited']:os.write(w,wire)
+ if mode=='observer-eof':os.close(w);w=None
+ ticks=0;reads=[]
+ def clock():
+  global ticks
+  ticks+=1;return ticks
+ def call(argv):
+  if 'create' in argv:return SimpleNamespace(stdout=(name+'\n').encode())
+  return SimpleNamespace(stdout=json.dumps([{'Labels':{'org.anv.pty-observer':name}}]).encode())
+ def read(fd,size):
+  reads.append(size);assert size==16384
+  # Exercise split JSON assembly even with a complete line already buffered.
+  return os.read(fd,7 if mode=='fragmented-positive' else size)
+ ns={'event_bytes':0,'event_buffer':bytearray(),'events':[],'positive_controls':[],'controls':[],'uuid':SimpleNamespace(uuid4=lambda:SimpleNamespace(hex='a'*32)),'call':call,'dc':[],'json':json,'time':SimpleNamespace(monotonic=clock),'event_process':SimpleNamespace(stdout=SimpleNamespace(fileno=lambda:r),poll=lambda:0 if mode=='observer-exited' else None),'selection':selection,'os':SimpleNamespace(read=read)}
+ # Fragmented positive needs enough synthetic time steps for all chunks.
+ if mode=='fragmented-positive':ns['time']=SimpleNamespace(monotonic=lambda:0)
+ exec(marker_code,ns)
+ try:count=ns['marker']()
+ except BaseException as e:error=type(e).__name__;count=None
+ else:error=None
+ finally:
+  selection.close();os.close(r)
+  if w is not None:os.close(w)
+ if mode=='fragmented-positive':assert error is None and count==1 and len(ns['positive_controls'])==1
+ else:assert error=='AssertionError'
+ results[mode]={'exception_type':error,'read_calls':len(reads),'controls':len(ns['positive_controls']),'remaining_partial_bytes':len(ns['event_buffer'])}
+
+block=next(n for n in ast.walk(tree) if isinstance(n,ast.Try) and n.body and isinstance(n.body[0],ast.Assign) and any(isinstance(t,ast.Name) and t.id=='begin' for t in n.body[0].targets))
+init=next(n for n in ast.walk(tree) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Subscript) and isinstance(t.value,ast.Name) and t.value.id=='report' and isinstance(t.slice,ast.Constant) and t.slice.value=='pipe_refusal' for t in n.targets))
+code=compile(ast.fix_missing_locations(ast.Module(body=[init,ast.Try(body=block.body,handlers=block.handlers,orelse=[],finalbody=[])],type_ignores=[])),'final-pipe-assertions','exec')
+for mode in ['valid-bracket','unexpected-create','marker-failure','pipe-unexpected-success']:
+ with tempfile.TemporaryDirectory(prefix='anv-pty-observer-final-',dir='/workspace/scratch') as temporary:
+  controls=['control1','control2'];events=[{'Action':'create','Actor':{'ID':'control1'}}]
+  if mode=='unexpected-create':events.append({'Action':'create','Actor':{'ID':'unexpected'}})
+  events.append({'Action':'create','Actor':{'ID':'control2'}});values=iter([1,len(events)])
+  def marker():
+   if mode=='marker-failure':raise AssertionError('synthetic incomplete marker')
+   return next(values)
+  ns={'marker':marker,'resources':lambda:{},'output':Path(temporary),'subprocess':SimpleNamespace(run=lambda *a,**k:SimpleNamespace(returncode=0 if mode=='pipe-unexpected-success' else 1,stderr=b'PTY requires owner terminal')),'command':lambda *x:[],'env':{},'events':events,'positive_controls':[],'controls':controls,'report':{'qualification_pass':False}}
+  try:exec(code,ns)
+  except AssertionError:error=True
+  else:error=False
+  fact=ns['report']['pipe_refusal'];assert ns['report']['qualification_pass'] is False
+  if mode=='valid-bracket':assert not error and fact['refused_before_allocation_observation'] is True
+  else:assert error and fact['refused_before_allocation_observation'] is False and ns['report']['pipe_failure']
+  if mode=='unexpected-create':assert fact['observed_workspace_create_events']==[events[1]]
+  results['bracket-'+mode]={'refused_truth':fact['refused_before_allocation_observation'],'failure_persisted':'pipe_failure' in ns['report'],'events_preserved':len(fact['events'])}
+print(json.dumps(results,indent=2))

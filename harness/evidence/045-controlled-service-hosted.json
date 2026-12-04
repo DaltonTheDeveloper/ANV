@@ -1,0 +1,515 @@
+{
+  "source_commit": "dfab64135f32254a6b5e2071b6710b45c8ac64c6",
+  "classification": "CONTROLLED_ROOTFUL_LINUX_SERVICE_PROVISIONING_VERIFIED",
+  "full_product_completion": false,
+  "mandatory_completion_cells_passed": 0,
+  "mandatory_completion_cells_pending": 80,
+  "production_podman_workspace_admission": false,
+  "production_podman_trusted_execution": false,
+  "rootful_service_api_authority": "Full trusted administrator capability; never expose to an agent",
+  "scope": "Actual native Linux amd64 and arm64, rootful Podman4.9.3, crun, cgroup-v2; not rootless, VM, WSL2 or online-agent acceptance",
+  "workflow_runs": [
+    {
+      "id": 46788612460,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46788612460",
+      "jobs": [
+        {
+          "id": 143145117023,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143145117252,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143145117254,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143145117525,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143145117565,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143145117616,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143146444822,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46788620641,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46788620641",
+      "jobs": [
+        {
+          "id": 143144998175,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143144998404,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143144998441,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143144998461,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143144998485,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143144998633,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143146190735,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46788612483,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46788612483",
+      "jobs": [
+        {
+          "id": 143144968756,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143144969420,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46788620718,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46788620718",
+      "jobs": [
+        {
+          "id": 143144997979,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143144998272,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46788612527,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46788612527",
+      "jobs": [
+        {
+          "id": 143145088550,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143145088697,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143145088837,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143145089008,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143145089031,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143146513800,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46788620660,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46788620660",
+      "jobs": [
+        {
+          "id": 143145122855,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143145123233,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143145123274,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143145123302,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143145123518,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143146648869,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "expected_full_product_job_failure": "All80 mandatory gates remain pending; this deliberate failure keeps release BLOCKED",
+  "downloaded_actual_observations": [
+    {
+      "architecture": "arm64",
+      "path": "harness/evidence/045-service-arm64-actual.json",
+      "sha256": "0a3b2a6af5879bee80efc8db6d0d19fb06f3c285ed08fc5e0d0e4b419e67b236",
+      "service_readiness": true,
+      "managed_effective_controls": {
+        "managed_service_single_owner_lease": true,
+        "positive_root_write_and_network": true,
+        "actual_uid_caps_nnp_seccomp": true,
+        "actual_private_namespaces": true,
+        "actual_resources": true,
+        "root_readonly_network_none_clean_env": true,
+        "private_bounded_memory_workspace": true,
+        "freezer_preflight": true,
+        "readonly_peer_policy": true,
+        "frozen_export_via_readonly_peer": true,
+        "actual_podman_metadata_profile": true,
+        "exact_fixture_cleanup": true
+      },
+      "lifecycle_checks": {
+        "create_only_private_provision": true,
+        "all_preexisting_endpoint_types_refused_unchanged": true,
+        "config_tamper_refused": true,
+        "nonempty_hook_directory_refused": true,
+        "active_service_lease_refused": true,
+        "normal_cancel_reaps_child_and_retains_profile": true,
+        "supervisor_death_attempt_marker_blocks_restart": true,
+        "actual_supervisor_sigkill_direct_child_termination_observed": true,
+        "exact_synthetic_fixture_cleanup": true
+      },
+      "zip_digest_verified": true
+    },
+    {
+      "architecture": "amd64",
+      "path": "harness/evidence/045-service-amd64-actual.json",
+      "sha256": "99ad7fc5a6496a03584ca18b9a28cdf85fbd2437fdb5742d544bf8decad023f2",
+      "service_readiness": true,
+      "managed_effective_controls": {
+        "managed_service_single_owner_lease": true,
+        "positive_root_write_and_network": true,
+        "actual_uid_caps_nnp_seccomp": true,
+        "actual_private_namespaces": true,
+        "actual_resources": true,
+        "root_readonly_network_none_clean_env": true,
+        "private_bounded_memory_workspace": true,
+        "freezer_preflight": true,
+        "readonly_peer_policy": true,
+        "frozen_export_via_readonly_peer": true,
+        "actual_podman_metadata_profile": true,
+        "exact_fixture_cleanup": true
+      },
+      "lifecycle_checks": {
+        "create_only_private_provision": true,
+        "all_preexisting_endpoint_types_refused_unchanged": true,
+        "config_tamper_refused": true,
+        "nonempty_hook_directory_refused": true,
+        "active_service_lease_refused": true,
+        "normal_cancel_reaps_child_and_retains_profile": true,
+        "supervisor_death_attempt_marker_blocks_restart": true,
+        "actual_supervisor_sigkill_direct_child_termination_observed": true,
+        "exact_synthetic_fixture_cleanup": true
+      },
+      "zip_digest_verified": true
+    }
+  ],
+  "logs": [
+    {
+      "path": "harness/evidence/045-service-amd64-job.log",
+      "sha256": "fcf72d4988a32c5ffb1a96df49a18662a7a3f6bcf31b05fe9224f954716c0e0a"
+    },
+    {
+      "path": "harness/evidence/045-service-arm64-job.log",
+      "sha256": "06dda2fbc48997498a81fffd5276154d56d0283dcbcc0f3bdd0324fd729cc96e"
+    },
+    {
+      "path": "harness/evidence/045-docker-regression.log",
+      "sha256": "7f99053e4d77b16400104fc0e0415b4a46eaf21d6172b5adf54d749ef6122875"
+    }
+  ],
+  "ci_only_prerequisite_observations": [
+    {
+      "architecture": "amd64",
+      "path": "/usr/share/containers/seccomp.json",
+      "package": "golang-github-containers-common",
+      "manifest_consistency_verified": true,
+      "source_sha256": "cc374cf23846ce1f62f4dc807a8e2b8673c783c6f56cb475467621035d281e6c",
+      "namespace_mode_changes": [
+        {
+          "path": "/usr/share",
+          "uid": 0,
+          "mode": "0o777",
+          "type": 16384
+        }
+      ],
+      "directory_old_mode": "0o777",
+      "directory_mode": "0o755",
+      "old_mode": "0o777",
+      "mode": "0o644",
+      "product_performs_this_change": false
+    },
+    {
+      "architecture": "arm64",
+      "path": "/usr/share/containers/seccomp.json",
+      "package": "golang-github-containers-common",
+      "manifest_consistency_verified": true,
+      "source_sha256": "cc374cf23846ce1f62f4dc807a8e2b8673c783c6f56cb475467621035d281e6c",
+      "namespace_mode_changes": [
+        {
+          "path": "/usr/share",
+          "uid": 0,
+          "mode": "0o777",
+          "type": 16384
+        }
+      ],
+      "directory_old_mode": "0o777",
+      "directory_mode": "0o755",
+      "old_mode": "0o777",
+      "mode": "0o644",
+      "product_performs_this_change": false
+    }
+  ],
+  "ci_only_prerequisite_method": "Explicit synthetic test administrator; verify fixed public seccomp policy against protected installed-package manifest, monotonically remove group/other write from fixed root-owned public ancestors/directory, set fixed policy0644 without changing bytes. Manifest consistency is not package signature or full-host attestation. Product never hardens dependencies or invokes sudo.",
+  "local_verification": {
+    "command": "PATH=/workspace/scratch/toolchain/go/bin:$PATH make verify",
+    "result": "PASS",
+    "log_path": "harness/evidence/045-final-local-verify.log",
+    "log_sha256": "871e3ce570eb490b421e5001775f1a7d348634e37defcbfb5832fdabe5022c17",
+    "local_freezer": "Unavailable; local workspace refuses before source intake, no bypass"
+  },
+  "independent_review": {
+    "path": "harness/evidence/044-controlled-service-implementation-review.md",
+    "sha256": "50762ee3436e9481fe1a1fc9880f71bfefdc27f1fa2128447ad1f360e66e26df",
+    "final_source": "dfab64135f32254a6b5e2071b6710b45c8ac64c6",
+    "fixed_findings": [
+      "C11 Medium durable unresolved-start marker",
+      "C12 Low reject aliased profile input consistently",
+      "C13 Low record actual managed policy digest and child argv",
+      "C14 Medium correct bounded exact HOME directory-read semantics"
+    ],
+    "scope": "Independent isolated file/parser/path/marker tests and static implementation/fixture review; privileged actual execution is separately evidenced here, final full-product review remains pending"
+  },
+  "failed_development_runs": [
+    {
+      "conclusion": "failure",
+      "databaseId": 46788302262,
+      "headSha": "36b718799d447ed1442fceba10eebc015a3d9e76",
+      "workflowName": "backend-discovery"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46788292698,
+      "headSha": "36b718799d447ed1442fceba10eebc015a3d9e76",
+      "workflowName": "backend-discovery"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46787876118,
+      "headSha": "e6a6ad76e5be39d060d006ed0c4970722a75f6bf",
+      "workflowName": "backend-discovery"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46787867486,
+      "headSha": "e6a6ad76e5be39d060d006ed0c4970722a75f6bf",
+      "workflowName": "backend-discovery"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46787454503,
+      "headSha": "ce5ff3c3fbef975e40e398713e385050ec3139b6",
+      "workflowName": "backend-discovery"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46787447893,
+      "headSha": "ce5ff3c3fbef975e40e398713e385050ec3139b6",
+      "workflowName": "backend-discovery"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46786903168,
+      "headSha": "7309fd427b09c4be1829489cce5a7b6af9e0a9f7",
+      "workflowName": "backend-discovery"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46786894375,
+      "headSha": "7309fd427b09c4be1829489cce5a7b6af9e0a9f7",
+      "workflowName": "backend-discovery"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46786441189,
+      "headSha": "d9fd24baf055d88af6362741d2ca865006e7234f",
+      "workflowName": "backend-discovery"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46786430054,
+      "headSha": "d9fd24baf055d88af6362741d2ca865006e7234f",
+      "workflowName": "backend-discovery"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46785882516,
+      "headSha": "b389d4a3c5c3e4da33caad3d57aeea7814304ca5",
+      "workflowName": "backend-discovery"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46785872247,
+      "headSha": "b389d4a3c5c3e4da33caad3d57aeea7814304ca5",
+      "workflowName": "backend-discovery"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46785405651,
+      "headSha": "5d0776c68221131f64aaa4df743e5295adec09d6",
+      "workflowName": "backend-discovery"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46785399486,
+      "headSha": "5d0776c68221131f64aaa4df743e5295adec09d6",
+      "workflowName": "backend-discovery"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46784757823,
+      "headSha": "dda060dd249df01a264331212ee47d22844e77bd",
+      "workflowName": "backend-discovery"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46784751135,
+      "headSha": "dda060dd249df01a264331212ee47d22844e77bd",
+      "workflowName": "backend-discovery"
+    }
+  ],
+  "diagnosed_development_failures": [
+    {
+      "sources": [
+        "dda060d",
+        "5d0776c"
+      ],
+      "observation": "Product correctly refused installed root-owned world-writable public seccomp dependency; no project/auth intake"
+    },
+    {
+      "sources": [
+        "b389d4a",
+        "d9fd24b"
+      ],
+      "observation": "Fixed public policy prerequisite also required protection of its root-owned writable parent namespaces; CI helper hardened only audited fixed public paths, product trust checks preserved"
+    },
+    {
+      "sources": [
+        "7309fd4",
+        "ce5ff3c",
+        "e6a6ad7"
+      ],
+      "observation": "Readiness exposed fresh owned socket default mode and Podman package-query writes in HOME; private-enclosed fresh socket restricted0600, protected helper PATH/private engine tmp, explicit private RPM database with pinned HOME macro added. Preexisting endpoint refusal unchanged."
+    },
+    {
+      "source": "36b7187",
+      "observation": "Independent actual directory-read regression confirmed one allowed HOME entry may return nil rather than EOF; exact bounded helper fixed at dfab641 and both native service runs now pass"
+    }
+  ],
+  "lifecycle_scope": "Actual normal supervisor cancellation and SIGKILL controls observed direct-child termination on tested Podman4.9.3 and durable marker restart block. Linux Pdeathsig is a direct-child signal request, not guaranteed descendant/container cleanup. Unknown state remains retained and blocked.",
+  "artifact_verification": "harness/evidence/046-controlled-service-native-artifacts.json",
+  "next": "Strict controlled Podman runtimeClient/workspace capability admission and exact common journal/recovery, then required VM/WSL2 and remaining product scopes",
+  "checkpoint_validation": {
+    "commands": [
+      "python3 -m unittest discover -s harness -p test_completion.py",
+      "python3 harness/completion.py",
+      "python3 harness/completion.py --require-complete",
+      "git diff --check"
+    ],
+    "integrity_tests_passed": 9,
+    "completion_pending": 80,
+    "require_complete_exit_code": 1,
+    "log_path": "harness/evidence/045-checkpoint-integrity.log",
+    "log_sha256": "3213e324c8cd39d1b38ee044f7b679cd0f939b82c2ef34df350f58c696d03f61",
+    "review_provenance": "044manifest describes exact dfab641 source; subsequent checkpoint documentation/evidence changes do not alter implementation. No new source security review is implied by doc updates."
+  }
+}

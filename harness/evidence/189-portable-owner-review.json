@@ -1,0 +1,51 @@
+{
+  "kind": "anv-portable-owner-delta-review-1",
+  "verdict": "NO_REMAINING_SCOPED_BLOCKER",
+  "review_independence": "Reviewer authored the original online fixture/base driver. This independent focused review covers cli_workflow portable-owner delta and new helper/ACL/controls only, not independent certification of the original base.",
+  "source_sha256": {
+    "harness/online_agent_acceptance.py": "ca76bbeab4d467f423602e8864ab81cd86869adca79ce1f87a79b25b6e398317",
+    "harness/online_acceptance_platform.py": "d4b04cccef65321f200fb498be4389af9c41b4e20956e32a5ca809860885ad39",
+    "harness/online_agent_owner_acl.ps1": "018c542a5a6d8405229df5fa1c7bee1093e46741426863d2d4f63a21746c0122",
+    "harness/test_online_agent_acceptance.py": "7a15f2c9629d92d26d102bba19cffdb2d0d264a8b2f65b67d55012937b385b7a"
+  },
+  "execution_environment": "Linux amd64 ordinary UID1000; native macOS/Windows code paths were source-reviewed and inert format/data controls only, not executed natively.",
+  "checks": {
+    "native_file_custody": "Windows CreateFileW disk/no-reparse/single-link handle; local fixed drive and real parent directories; noninheritable CRT fd; POSIX nofollow/nonblock/cloexec. Sensitive supplied auth/worker files remain validated by ANV and are not read or repaired by this driver.",
+    "fresh_private_output": "New directory only; Windows SID-owner/protected allowlisted DACL applied and checked before data. No Windows runtime DACL claim from this Linux review.",
+    "bounded_commands": "Dual-stream bounded capture, genuine EOF plus total wait deadline, explicit Windows PeekNamedPipe; timeout fails. Cleanup owns exact host process/pipes only and makes no descendant/guest-cleanup claim.",
+    "clean_environment": "Closed native env for installer/Git/ANV child; final narrow macOS sysctl query now fixed closed PATH+locale, DEVNULL stdin, close_fds and timeout. Provider bytes are never read by driver.",
+    "installation_and_identity": "Native installer with verified copy; exact ELF/MachO/PE architecture header and optional retained digest; expected owner target checked; native execution marked only after installed binary version command succeeds.",
+    "fixture_identity": "Public source fixtures read via exact committed Git blobs, never imported/run on host; working checkout CRLF/smudge bytes not used.",
+    "patch_and_tests": "Returned patch restricted to calculator text and replayed through hook-free Git; original trusted tests restored; fresh offline tests remain worker guarded, never host execution.",
+    "windows_boundary_scope": "Windows literal paths treated as data only, explicitly no Win32 open from Linux; canonical coverage counts checked. Partial known-share-anchor checks alone do not establish general host isolation.",
+    "mode_and_prerequisites": "prepare-only returns before account/backend validation/actions; native ordinary users require explicit remote profile/digest; unsupported local host execution has no fallback; missing worker/account/image-policy inputs remain separate.",
+    "qualification": "All actual pass flags still depend on producer success and final report publication; no native/full-product gate is completed by source review or prepare-only."
+  },
+  "validation": [
+    {
+      "command": "PYTHONPATH=harness python3 -m unittest harness/test_online_agent_acceptance.py -v",
+      "result": "10 groups PASS in 0.187s on frozen driver/tests; helper had only subsequently source-reviewed macOS closed-env query change, inactive on Linux"
+    },
+    {
+      "command": "python3 /workspace/scratch/anv-portable-owner-independent-controls.py",
+      "result": "3 independent local controls PASS: real closed child environment; parent/leaf aliases and FIFO refused; exact process exit with held stream refuses EOF deadline"
+    },
+    {
+      "command": "python3 -m py_compile harness/online_agent_acceptance.py harness/online_acceptance_platform.py harness/test_online_agent_acceptance.py",
+      "result": "PASS before final source-reviewed macOS environment-only change; author also reports final helper compile PASS"
+    },
+    {
+      "command": "git diff --check -- harness/online_agent_acceptance.py harness/online_acceptance_platform.py harness/online_agent_owner_acl.ps1 harness/test_online_agent_acceptance.py",
+      "result": "PASS on final frozen source"
+    }
+  ],
+  "findings_fixed_during_freeze": [
+    "Windows CRT fd now explicitly O_NOINHERIT; missing native shared-worker requirement classified before provider actions; trusted macOS sysctl query now has closed environment. No demonstrated original credential escape was found from these hardening notes."
+  ],
+  "limits": [
+    "Native Windows/macOS install/import/ACL/pipe behavior still requires actual platform jobs.",
+    "Actual provider edit/test and fresh guarded final retest still require a passing live run with designated limited test auth.",
+    "Local native VM provisioning and cross-platform VM/WSL2/PTY/recovery/full aggregate acceptance remain implementation or acceptance gaps.",
+    "Source-only header/data checks and Linux prepare results cannot qualify another native target."
+  ]
+}

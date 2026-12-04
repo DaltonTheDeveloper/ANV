@@ -1,0 +1,51 @@
+{
+  "source_commit": "90f1a7cfe8a1eb66946040a849b1bd1fdac42cb2",
+  "run_id": 47257503373,
+  "scope": "API job status only; ARM64 Homebrew original receipt separately inspected",
+  "jobs": [
+    {
+      "id": 144788413101,
+      "name": "native-windows-arm64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144788413477,
+      "name": "native-darwin-arm64",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144788413486,
+      "name": "native-linux-arm64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144788413517,
+      "name": "native-darwin-amd64",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144788413519,
+      "name": "native-windows-amd64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144788413523,
+      "name": "native-linux-amd64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144791681122,
+      "name": "assemble-native-candidate",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "other_native_payloads_replayed": false,
+  "full_product_completion": false
+}

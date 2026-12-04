@@ -1,0 +1,19 @@
+Native private journal and process-death lease controls executed=true
+Native reviewed manual plan/patch and closed CLI controls executed=true; experimental rootful Linux Docker sandbox changes require separate actual acceptance
+Reviewed workspace CLI/metadata/capability controls executed=true; root Docker workflow is qualified separately
+Native resource-operation protocol controls executed=true; actual privileged lifecycle is separate
+Native finite-exec/archive protocol controls executed=true; actual privileged backend acceptance is separate
+Native retained-custody model controls executed=true; actual mount/process lifetime proof is separate
+Native V2 private metadata controls executed=true; actual provider journaling/recovery is separate
+Native retirement parser controls executed=true; actual cgroup snapshots and action barriers are separate
+Native locator metadata controls executed=true; captured provenance/provider order/barriers are separate
+Native API observation models executed=true; actual native response schemas/admission remain separate
+Traceback (most recent call last):
+  File "/workspace/ANV/harness/native_core.py", line 412, in <module>
+    main()
+  File "/workspace/ANV/harness/native_core.py", line 158, in main
+    command([build_bash, 'scripts/build-release.sh', (output / ('build-' + index)).as_posix()])
+  File "/workspace/ANV/harness/native_core.py", line 56, in command
+    assert p.returncode == expected, records[-1]
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'argv': ['/bin/bash', 'scripts/build-release.sh', '/workspace/scratch/anv-160-native-core/build-a'], 'exit_code': 1, 'expected_exit_code': 0, 'stdout': '', 'stderr': 'Refusing candidate build from dirty checkout\n'}

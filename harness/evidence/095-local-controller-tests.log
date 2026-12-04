@@ -1,0 +1,58 @@
+=== RUN   TestV2ProviderProtocolMetadataAndLegacyExclusion
+=== RUN   TestV2ProviderProtocolMetadataAndLegacyExclusion/legacy/provider-gates-begin
+=== RUN   TestV2ProviderProtocolMetadataAndLegacyExclusion/legacy/exec-create-begin
+=== RUN   TestV2ProviderProtocolMetadataAndLegacyExclusion/legacy/exec-start-begin
+=== RUN   TestV2ProviderProtocolMetadataAndLegacyExclusion/legacy/exec-terminal-ack
+--- PASS: TestV2ProviderProtocolMetadataAndLegacyExclusion (0.45s)
+    --- PASS: TestV2ProviderProtocolMetadataAndLegacyExclusion/legacy/provider-gates-begin (0.20s)
+    --- PASS: TestV2ProviderProtocolMetadataAndLegacyExclusion/legacy/exec-create-begin (0.03s)
+    --- PASS: TestV2ProviderProtocolMetadataAndLegacyExclusion/legacy/exec-start-begin (0.03s)
+    --- PASS: TestV2ProviderProtocolMetadataAndLegacyExclusion/legacy/exec-terminal-ack (0.03s)
+=== RUN   TestV2ProviderProtocolClosedTransitions
+--- PASS: TestV2ProviderProtocolClosedTransitions (0.00s)
+=== RUN   TestV2ProviderProtocolCanonicalReceiptsAndBudget
+--- PASS: TestV2ProviderProtocolCanonicalReceiptsAndBudget (2.69s)
+=== RUN   TestV2ProviderProtocolPublicationFailureAndNoCleanup
+=== RUN   TestV2ProviderProtocolPublicationFailureAndNoCleanup/open
+=== RUN   TestV2ProviderProtocolPublicationFailureAndNoCleanup/short
+=== RUN   TestV2ProviderProtocolPublicationFailureAndNoCleanup/write
+=== RUN   TestV2ProviderProtocolPublicationFailureAndNoCleanup/sync
+=== RUN   TestV2ProviderProtocolPublicationFailureAndNoCleanup/close
+=== RUN   TestV2ProviderProtocolPublicationFailureAndNoCleanup/directory
+=== RUN   TestV2ProviderProtocolPublicationFailureAndNoCleanup/revalidation
+=== RUN   TestV2ProviderProtocolPublicationFailureAndNoCleanup/no-barrier/container-remove-begin
+=== RUN   TestV2ProviderProtocolPublicationFailureAndNoCleanup/no-barrier/container-absent
+=== RUN   TestV2ProviderProtocolPublicationFailureAndNoCleanup/no-barrier/volume-remove-begin
+=== RUN   TestV2ProviderProtocolPublicationFailureAndNoCleanup/no-barrier/volume-absent
+=== RUN   TestV2ProviderProtocolPublicationFailureAndNoCleanup/no-barrier/done
+=== RUN   TestV2ProviderProtocolPublicationFailureAndNoCleanup/complete-visible-after-failed-return
+--- PASS: TestV2ProviderProtocolPublicationFailureAndNoCleanup (0.56s)
+    --- PASS: TestV2ProviderProtocolPublicationFailureAndNoCleanup/open (0.04s)
+    --- PASS: TestV2ProviderProtocolPublicationFailureAndNoCleanup/short (0.04s)
+    --- PASS: TestV2ProviderProtocolPublicationFailureAndNoCleanup/write (0.04s)
+    --- PASS: TestV2ProviderProtocolPublicationFailureAndNoCleanup/sync (0.04s)
+    --- PASS: TestV2ProviderProtocolPublicationFailureAndNoCleanup/close (0.05s)
+    --- PASS: TestV2ProviderProtocolPublicationFailureAndNoCleanup/directory (0.05s)
+    --- PASS: TestV2ProviderProtocolPublicationFailureAndNoCleanup/revalidation (0.06s)
+    --- PASS: TestV2ProviderProtocolPublicationFailureAndNoCleanup/no-barrier/container-remove-begin (0.04s)
+    --- PASS: TestV2ProviderProtocolPublicationFailureAndNoCleanup/no-barrier/container-absent (0.03s)
+    --- PASS: TestV2ProviderProtocolPublicationFailureAndNoCleanup/no-barrier/volume-remove-begin (0.04s)
+    --- PASS: TestV2ProviderProtocolPublicationFailureAndNoCleanup/no-barrier/volume-absent (0.04s)
+    --- PASS: TestV2ProviderProtocolPublicationFailureAndNoCleanup/no-barrier/done (0.04s)
+    --- PASS: TestV2ProviderProtocolPublicationFailureAndNoCleanup/complete-visible-after-failed-return (0.05s)
+=== RUN   TestJournaledPodmanImmutableModeAndNoLegacyCleanup
+--- PASS: TestJournaledPodmanImmutableModeAndNoLegacyCleanup (0.00s)
+=== RUN   TestJournaledPodmanClosedFailedAndCancellationRefusals
+=== RUN   TestJournaledPodmanClosedFailedAndCancellationRefusals/closed
+=== RUN   TestJournaledPodmanClosedFailedAndCancellationRefusals/failed
+=== RUN   TestJournaledPodmanClosedFailedAndCancellationRefusals/canceled
+=== RUN   TestJournaledPodmanClosedFailedAndCancellationRefusals/missing-api
+=== RUN   TestJournaledPodmanClosedFailedAndCancellationRefusals/recovered
+--- PASS: TestJournaledPodmanClosedFailedAndCancellationRefusals (0.03s)
+    --- PASS: TestJournaledPodmanClosedFailedAndCancellationRefusals/closed (0.01s)
+    --- PASS: TestJournaledPodmanClosedFailedAndCancellationRefusals/failed (0.01s)
+    --- PASS: TestJournaledPodmanClosedFailedAndCancellationRefusals/canceled (0.01s)
+    --- PASS: TestJournaledPodmanClosedFailedAndCancellationRefusals/missing-api (0.01s)
+    --- PASS: TestJournaledPodmanClosedFailedAndCancellationRefusals/recovered (0.01s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	4.759s

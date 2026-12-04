@@ -1,0 +1,23 @@
+import hashlib,json,zipfile,shutil
+from pathlib import Path
+root=Path('/workspace/ANV');out=root/'harness/evidence';rows=[]
+arts=json.loads(Path('/workspace/scratch/anv-163-native-local.json').read_text())
+with zipfile.ZipFile(out/'163-162-native-report-copies.zip','x',zipfile.ZIP_DEFLATED) as dest:
+ for a in arts:
+  p=Path(a['local_path']);raw=p.read_bytes();assert len(raw)==a['size_in_bytes'] and 'sha256:'+hashlib.sha256(raw).hexdigest()==a['digest']
+  if not a['name'].startswith('native-inspection-'):continue
+  with zipfile.ZipFile(p) as z:
+   for i in z.infolist():
+    if i.filename=='candidate.bin':continue
+    data=z.read(i);name=a['name']+'/'+i.filename;dest.writestr(name,data)
+    rows.append({'name':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+logs=json.loads(Path('/workspace/scratch/anv-163-windows-decoded-logs.json').read_text())
+with zipfile.ZipFile(out/'163-162-windows-decoded-logs.zip','x',zipfile.ZIP_DEFLATED) as z:
+ for job,text in logs.items():
+  data=text.encode('utf-8');name=job+'.decoded-utf8.log';z.writestr(name,data);rows.append({'name':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'scope':'API-decoded UTF8 text, not raw original job-log archive'})
+result=json.loads(Path('/workspace/scratch/anv-163-162-native-results.json').read_text());result['retained_report_and_log_entries']=rows
+result['retained_archives']=[{'path':'harness/evidence/'+name,'bytes':(out/name).stat().st_size,'sha256':hashlib.sha256((out/name).read_bytes()).hexdigest()} for name in ['163-162-native-report-copies.zip','163-162-windows-decoded-logs.zip']]
+result['retention_scope']='Author-derived ZIP preserves exact selected original report/index/metadata bytes; original downloaded8ZIPs including allsourcechunks/binaries retained locally, officialAPIids/digests/sizes permit redownload while available; full archives not recursively duplicated into Git.'
+(out/'163-162-native-results.json').write_text(json.dumps(result,indent=2)+'\n')
+for source,name in [('anv-163-native-api.json','163-162-native-api.json'),('anv-163-native-jobs.json','163-162-native-jobs.json'),('anv-163-162-jobs.json','163-162-jobs-snapshot.json')]:shutil.copyfile('/workspace/scratch/'+source,out/name)
+print('Archivedfouractualnative report/index copies andbothWindowsdecodedlogs; completecanonicalsourceverificationrecorded without recursivelycommittingGit sourcechunks.')

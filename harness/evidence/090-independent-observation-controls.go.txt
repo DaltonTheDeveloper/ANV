@@ -1,0 +1,69 @@
+package guard
+
+import (
+ "bytes"
+ "context"
+ "encoding/json"
+ "net/http"
+ "strings"
+ "testing"
+)
+
+func TestReviewObservationStrictHeadersAndPostIdentity(t *testing.T) {
+ for _,status:=range []int{200,404}{
+  for _,h:=range []http.Header{
+   {"Content-Type":[]string{"application/json"},"Content-Encoding":[]string{""}},
+   {"Content-Type":[]string{"application/json"},"Content-Encoding":[]string{"","gzip"}},
+   {"Content-Type":[]string{"application/json, application/json"}},
+   {"Content-Type":[]string{"application/json","application/json"}},
+   {"Content-Type":[]string{"application/json; charset=latin1"}},
+   {"Content-Type":[]string{"application/json; charset=utf-8; other=x"}},
+  }{if podmanObservationHeaders(&http.Response{StatusCode:status,Header:h})==nil{t.Fatal("ambiguous/encoded response accepted",status,h)}}
+ }
+ for _,r:=range []*http.Response{
+  {StatusCode:204,Header:http.Header{"Content-Length":[]string{"1"}}},
+  {StatusCode:204,Header:http.Header{"Content-Length":[]string{"0","0"}}},
+  {StatusCode:204,Header:http.Header{},TransferEncoding:[]string{"chunked"}},
+ }{if podmanObservationHeaders(r)==nil{t.Fatal("204 framing accepted")}}
+ id:=strings.Repeat("c",64)
+ for _,failAt:=range []int{1,2}{
+  calls:=0
+  dial,count:=operationWire(t,operationResponse(204,""),nil)
+  o:=podmanObserver{current:func(context.Context)error{return nil},read:func(ctx context.Context,op podmanOp,target string)(int,[]byte,error){return podmanExchange(ctx,op,target,nil,dial,func(context.Context)error{calls++;if calls==failAt{return Err};return nil})}}
+  got,e:=o.resource(context.Background(),podmanObserveContainerExists,podmanObserveContainerInspect,id,func([]byte)(string,error){return "created",nil})
+  if e==nil||got.presence!=podmanUnknown||len(got.inspect)!=0||len(got.absence)!=0{t.Fatal("identity failure produced observation")}
+  want:=int32(0);if failAt==2{want=1};if count.Load()!=want{t.Fatal("unexpected failed identity dial count",count.Load(),want)}
+ }
+}
+
+func TestReviewObservationCopiesAndLateCancellation(t *testing.T){
+ p,_,_:=observationFixture(t)
+ raw:=observationAbsent(false);want:=append([]byte(nil),raw...)
+ o:=podmanObserver{current:func(context.Context)error{return nil},read:func(context.Context,podmanOp,string)(int,[]byte,error){return 404,raw,nil}}
+ got,e:=o.container(context.Background(),p);if e!=nil||got.presence!=podmanAbsent{t.Fatal(e)}
+ for i:=range raw{raw[i]='x'};if !bytes.Equal(got.absence,want){t.Fatal("absence shares transport buffer")}
+ for i:=range got.absence{got.absence[i]='y'};if bytes.Equal(raw,got.absence){t.Fatal("returned absence owns no copy")}
+ ctx,cancel:=context.WithCancel(context.Background());defer cancel();checks:=0
+ o.current=func(context.Context)error{checks++;if checks==2{cancel()};return nil};o.read=func(context.Context,podmanOp,string)(int,[]byte,error){return 404,want,nil}
+ got,e=o.container(ctx,p);if e==nil||got.presence!=podmanUnknown||len(got.absence)!=0{t.Fatal("late cancellation became absence")}
+}
+
+func TestReviewObservationContradictoryStateTuples(t *testing.T){
+ p,original,_:=observationFixture(t)
+ for _,status:=range []string{"created","running","paused","exited"}{
+  for _,key:=range []string{"Running","Paused","Restarting","Dead","Error","OOMKilled"}{
+   if key=="OOMKilled"&&status=="exited"{continue}
+   v,_:=podmanJSON(original);c:=podmanObject(v);s:=podmanObject(c["State"])
+   s["Status"],s["Running"],s["Paused"],s["Pid"]=status,status=="running",status=="paused",json.Number("0")
+   if status=="running"||status=="paused"{s["Pid"]=json.Number("42")}
+   if key=="Error"{s[key]="synthetic failure"}else{s[key]=!s[key].(bool)}
+   raw,_:=json.Marshal(c);if _,e:=podmanObservedContainerState(raw,p);e==nil{t.Fatal("contradictory state accepted",status,key)}
+  }
+ }
+ for _,raw:=range [][]byte{
+  []byte(`{"cause":"no such container","message":"x","response":404,"respon\u0073e":404}`),
+  []byte(`{"cause":"no such container","message":"x","response":4.04e2}`),
+  []byte(`{"cause":"no such container","message":"x","response":null}`),
+  []byte(`{"cause":"no such container","message":"`+strings.Repeat("x",4097)+`","response":404}`),
+ }{if qualifiedPodmanAbsence(podmanObserveContainerExists,raw)==nil{t.Fatal("ambiguous absence schema accepted")}}
+}

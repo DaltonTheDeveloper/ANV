@@ -28,6 +28,13 @@ An initial internet-based positive control failed in this hosted environment and
 was replaced with the deterministic local server. This does not claim internet
 access or verified named online agent profiles.
 
-This guard currently runs code baked into reviewed images only. Staging/patch
-export and secret-bearing trusted run remain incomplete. It is not a complete
-release candidate. A compromised daemon/host is outside this boundary.
+This guard runs code baked into reviewed images only. The separate secret-free
+[workspace](WORKSPACE.md) adds selected source copies, streamed input/output and
+patch capture in private memory. Neither profile mounts owner source. Signed
+trusted execution follows [owner approval](OWNER.md) and permits no mounts.
+A compromised daemon/host is outside this boundary.
+
+The CLI handles SIGINT, SIGTERM and SIGHUP by cancelling execution and waiting
+for bounded cleanup. SIGKILL, abrupt process failure, a suspended supervisor,
+host crash or daemon loss can leave containers behind. Timeouts are enforced by
+the live owner-side ANV process; Docker has no independent expiry watchdog.

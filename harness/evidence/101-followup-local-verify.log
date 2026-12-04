@@ -1,0 +1,14 @@
+python3 harness/completion.py
+Full product incomplete: 80/80 gates remain
+/workspace/scratch/toolchain/go/bin/go test -race ./...
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	(cached)
+?   	github.com/DaltonTheDeveloper/ANV/harness/backendprobe	[no test files]
+?   	github.com/DaltonTheDeveloper/ANV/harness/probe	[no test files]
+ok  	github.com/DaltonTheDeveloper/ANV/internal/approval	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/dotenv	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	35.567s
+ok  	github.com/DaltonTheDeveloper/ANV/internal/securefs	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/stage	(cached)
+ok  	github.com/DaltonTheDeveloper/ANV/internal/vault	(cached)
+/workspace/scratch/toolchain/go/bin/go vet ./...
+/workspace/scratch/toolchain/go/bin/go build -trimpath -o dist/anv ./cmd/anv

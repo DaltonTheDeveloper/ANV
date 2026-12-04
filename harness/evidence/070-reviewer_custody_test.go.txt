@@ -1,0 +1,33 @@
+package guard
+
+import (
+    "context"
+    "os"
+    "testing"
+)
+
+type reviewLifetime struct{ closes int }
+func (l *reviewLifetime) current(kernelIdentity) error { return nil }
+func (l *reviewLifetime) close() { l.closes++ }
+type reviewParent struct{ closes int }
+func (p *reviewParent) identity() volumeParentIdentity { return volumeParentIdentity{} }
+func (p *reviewParent) current(*podmanServiceRoot,string) error { return nil }
+func (p *reviewParent) close() { p.closes++ }
+
+// Reviewer-only: exercises permanent refusal/ownership without a service.
+func TestReviewCustodyMismatchPermanentlyClosesOwnership(t *testing.T) {
+    data,e:=os.CreateTemp(t.TempDir(),"synthetic")
+    if e!=nil { t.Fatal(e) }
+    defer data.Close()
+    api:=&podmanAPI{identity:"observed-service"}
+    lifetime,parent:=&reviewLifetime{},&reviewParent{}
+    s:=&kernelSession{api:api,service:"expected-service",data:data,lifetime:lifetime,parent:parent}
+    if s.held(context.Background())==nil || !s.closed { t.Fatal("changed service did not poison session") }
+    if lifetime.closes!=1 || parent.closes!=1 { t.Fatal("ownership not closed exactly once") }
+    if _,e:=data.Stat();e==nil { t.Fatal("data handle retained after failed gate") }
+    api.identity="expected-service"
+    if s.held(context.Background())==nil { t.Fatal("restored expectations revived poisoned session") }
+    if _,e:=s.check(context.Background(),false);e==nil { t.Fatal("poisoned session allowed fresh check") }
+    s.close()
+    if lifetime.closes!=1 || parent.closes!=1 { t.Fatal("repeated closure repeated owned native close") }
+}

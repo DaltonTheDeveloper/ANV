@@ -1,0 +1,4 @@
+=== RUN   TestPodmanLivePublicationFullBoundaryPreservation
+    podman_live_publication_test.go:342: finite mode flag reassigned, shadowed or otherwise used
+--- FAIL: TestPodmanLivePublicationFullBoundaryPreservation (0.00s)
+FAIL

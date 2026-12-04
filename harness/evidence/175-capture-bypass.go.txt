@@ -1,0 +1,12 @@
+package main
+import("bytes";"errors";"fmt";"io")
+const outputLimit=16<<20
+var Err=errors.New("refused")
+type cappedOutput struct{ bytes.Buffer }
+func (b *cappedOutput) Write(p []byte) (int, error) {
+ if len(p)>outputLimit-b.Len() {return 0,Err};return b.Buffer.Write(p)
+}
+
+type zeros struct{}
+func(zeros)Read(p []byte)(int,error){clear(p);return len(p),nil}
+func main(){var b cappedOutput;_,promoted:=any(&b).(io.ReaderFrom);n,e:=io.Copy(&b,io.LimitReader(zeros{},outputLimit+1));fmt.Printf("promoted_ReaderFrom=%t copied=%d captured=%d limit=%d err=%v\n",promoted,n,b.Len(),outputLimit,e);if !promoted || n!=outputLimit+1 || b.Len()<=outputLimit || e!=nil {panic("original bypass not reproduced")}}

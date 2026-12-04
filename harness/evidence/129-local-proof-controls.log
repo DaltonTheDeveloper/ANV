@@ -1,0 +1,11 @@
+test_actual_pipe_and_pty_transcripts_reach_eof (test_reviewed_controls.ReviewedProofControls.test_actual_pipe_and_pty_transcripts_reach_eof) ... ok
+test_finite_publication_and_failure_preserves_false_gate (test_reviewed_controls.ReviewedProofControls.test_finite_publication_and_failure_preserves_false_gate) ... ok
+test_original_transaction_prefix (test_reviewed_controls.ReviewedProofControls.test_original_transaction_prefix) ... ok
+test_report_write_sync_and_close_faults_cannot_leave_success (test_reviewed_controls.ReviewedProofControls.test_report_write_sync_and_close_faults_cannot_leave_success) ... ANV acceptance evidence unpublishable: failure report storage did not complete; workflow failed
+ok
+test_root_suite_cannot_be_zero_tests_or_nonroot (test_reviewed_controls.ReviewedProofControls.test_root_suite_cannot_be_zero_tests_or_nonroot) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.083s
+
+OK

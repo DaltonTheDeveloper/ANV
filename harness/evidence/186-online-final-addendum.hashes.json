@@ -1,0 +1,23 @@
+{
+  "reviewed_final_guard_and_test_hashes": {
+    "internal/guard/online.go": "7e83f6092cfe5b4360868f0976ee5d3ef60c4831db44e6f7abe8d170c98b3725",
+    "internal/guard/online_firewall.go": "19035f03fed2a83520b596286c40054123e9ead6e32e0e726d7f643b001a2c6b",
+    "internal/guard/online_inspection.go": "49033beb84d36e7cf594c7f40fc92918f71b052fd1713e02d624b6facb69e925",
+    "internal/guard/online_linux.go": "af29288ebeb61f9ee4a7370a339927d0e47d446a92a638728c24ac3532b62d8b",
+    "internal/guard/online_other.go": "1f4aff5ba2bb49e18e759c61eea4ed89108f3620f9c44be7161c3863dd3974df",
+    "internal/guard/online_session.go": "22257a3426fc032913fc965b1dd5a2e6860aa1c8103536614327cdc30527affe",
+    "internal/guard/online_mount.go": "a47e08d476d870fbc06b8bc900f27ad8e909763f2c11d8d40feeec729f7cf75c",
+    "internal/guard/online_test.go": "3fdd4518ef42fe29bc36639b646dfc615606557febb98fd0d6192139ba4c0520",
+    "internal/guard/online_linux_test.go": "39a0f2c50958995c8b4aa82c9dee798f2d2e06bc1fc3ae8a6a3b3da242541be7",
+    "internal/guard/guard.go": "fab05448de99df900efffdd8286ac6b5c0039e9c00a971626224f9c5a05e0f22",
+    "internal/guard/work.go": "15cc8b23aa7771bbce2f5c9ca881bdc124c31f71d0f63838196fd387984709a1",
+    "internal/guard/work_changes_metadata.go": "0333e258267fb864953d22bdfb17f6395553b5e1caa76ed5d92c873e9e6a2739",
+    "internal/guard/work_changes_native_linux.go": "ad1dd376e08ba0d35fad1cde28504073bed77e562543916b00e1ad55f15392a7",
+    "internal/guard/podman_exec_tty_linux_test.go": "9d360df92d3de19829ed4218b45e628eb53f070262e73da768dcb3166d3ba3a9"
+  },
+  "prior_report_sha256": "b00f0aa7b2dc9a3e6363f1f6630753cfcebf5877a660f345c344912b9b4a03c8",
+  "prior_non_guard_groups_verified_unchanged": true,
+  "report_sha256": "e398a3b58f831167f7667f80b30e0b508fd6c1320d6ecedfaa0b412d37995e9a",
+  "snapshot": "/workspace/scratch/anv-security-online-vj6l6zwd/final-addendum",
+  "review_mode": "narrow static only; no new test execution"
+}

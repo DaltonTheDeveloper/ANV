@@ -1,0 +1,163 @@
+{
+  "classification": "FAILED_INCOMPLETE_NATIVE_ATTEMPTS",
+  "full_product_completion": false,
+  "pty": [
+    {
+      "id": 15634520924,
+      "name": "pty-workspace-arm64",
+      "digest": "sha256:2c5b0482fb534553137724e327ce6d0f92198381123294484e34b93933494cab",
+      "run_id": 46929966975,
+      "source_commit": "368bbc980e492435c0c37469d608316c9caacc25",
+      "qualification_pass": false,
+      "completed_cases": [],
+      "failed_case": "legacy-edit",
+      "unrun_cases": [
+        "signed-edit",
+        "detach-live",
+        "external-cancel",
+        "client-nonzero",
+        "stdin-eof",
+        "link-refused",
+        "oversize-refused"
+      ],
+      "entries": {
+        "pty.json": {
+          "saved_as": "harness/evidence/115-initial-pty-workspace-arm64-pty.json.gz",
+          "raw_sha256": "5db95631fd80290d499432462adff78c3a0a36ba5b9270262403726cf287f9be",
+          "saved_sha256": "304d7a1d10eaca9fd3d1a85c5072837e1f6fc7d0670bdffe56a678b79f791699"
+        }
+      }
+    },
+    {
+      "id": 15633447342,
+      "name": "pty-workspace-amd64",
+      "digest": "sha256:724302185a0cf0562f020e29cef65465540ad69d0659088bfb201de803a0892c",
+      "run_id": 46929966975,
+      "source_commit": "368bbc980e492435c0c37469d608316c9caacc25",
+      "qualification_pass": false,
+      "completed_cases": [
+        "legacy-edit"
+      ],
+      "failed_case": "signed-edit",
+      "unrun_cases": [
+        "detach-live",
+        "external-cancel",
+        "client-nonzero",
+        "stdin-eof",
+        "link-refused",
+        "oversize-refused"
+      ],
+      "entries": {
+        "legacy-edit.patch": {
+          "saved_as": "harness/evidence/115-initial-pty-workspace-amd64-legacy-edit.patch.gz",
+          "raw_sha256": "4b969e8a49e252b1c1f5949104a013d1284fd6e992d7b1477f1415813d462eff",
+          "saved_sha256": "235e0a86229d3934dd076229e746c971b0f6a3d6a7d4e43554d6fdc84845788d"
+        },
+        "pty.json": {
+          "saved_as": "harness/evidence/115-initial-pty-workspace-amd64-pty.json.gz",
+          "raw_sha256": "7f79727314a3d82e970e878f271113580e55ecf6be65137c91c7a335c4ed33a4",
+          "saved_sha256": "834d7e2161371c143d1d3253a24d5137ed937efacc2d3eecb9cb4a64ad50dc67"
+        }
+      }
+    }
+  ],
+  "earlier_checkpoint": {
+    "source_commit": "6de2114f8e24047d6dceb4a434ed22b2445dfab8",
+    "run_id": 46916365823,
+    "job_id": 143585348101,
+    "id": 15626375574,
+    "digest": "sha256:f807ded7fc60c71ca05e67f5d1d42bc07f5acfa0a37ad4c4a4c36a30725dbc6c",
+    "qualification_pass": false,
+    "entries": {
+      "discovery.json": {
+        "saved_as": "harness/evidence/115-checkpoint-failed-discovery.json.gz",
+        "raw_sha256": "4bac958d04218a30e47299f38c615096d0e04c7049e215e7233681737b0fc98f",
+        "saved_sha256": "8fd259815bf1188fe6aa3c74443991741329157d455650d35a4801b733e1fbb0"
+      },
+      "publication-checkpoint.json": {
+        "saved_as": "harness/evidence/115-checkpoint-failed-publication-checkpoint.json.gz",
+        "raw_sha256": "baa142e91a9fb686ebd20f56031f14dfe1281506db8b196c4bb45cf995c464e8",
+        "saved_sha256": "4963a3b4d1d18856c00b7237e0fc62999abcefef8bd3d748153ddfc853f7464b"
+      },
+      "forward-cpu.pprof": {
+        "saved_as": "harness/evidence/115-checkpoint-failed-forward-cpu.pprof.gz",
+        "raw_sha256": "41a3d97d10ecb8b9b36517f02055f558c813f3d548ba20f77f5ef695fdd839d4",
+        "saved_sha256": "da96111b000b2b930ed37b85501ad45e673af85ec5d0cfd7bfef3551b9791d41"
+      },
+      "server.log": {
+        "saved_as": "harness/evidence/115-checkpoint-failed-server.log.gz",
+        "raw_sha256": "6d8e87d0352724c730229bcc347d23211e814d3030e39fc56f2130cb5894cfc9",
+        "saved_sha256": "10498e3b530fafef4791b591c81eadd6a629e9b64f67a003fe83db667680a839"
+      }
+    }
+  },
+  "isolation_log_only": {
+    "source_commit": "368bbc980e492435c0c37469d608316c9caacc25",
+    "run_id": 46929966974,
+    "job_id": 143635494713,
+    "completed_cases": [
+      "legacy-edit",
+      "signed-edit"
+    ],
+    "failed_case": "detach-live",
+    "unrun_cases": [
+      "external-cancel",
+      "client-nonzero",
+      "stdin-eof",
+      "link-refused",
+      "oversize-refused"
+    ],
+    "qualification_pass": false,
+    "limit": "No PTY artifact uploaded by isolation. Raw log shows old detach expectation failed after termios comparison; no final resource-set observation available."
+  },
+  "preserved_files": {
+    "harness/evidence/115-checkpoint-failed-discovery.json.gz": {
+      "saved_sha256": "8fd259815bf1188fe6aa3c74443991741329157d455650d35a4801b733e1fbb0",
+      "raw_sha256": "4bac958d04218a30e47299f38c615096d0e04c7049e215e7233681737b0fc98f"
+    },
+    "harness/evidence/115-checkpoint-failed-forward-cpu.pprof.gz": {
+      "saved_sha256": "da96111b000b2b930ed37b85501ad45e673af85ec5d0cfd7bfef3551b9791d41",
+      "raw_sha256": "41a3d97d10ecb8b9b36517f02055f558c813f3d548ba20f77f5ef695fdd839d4"
+    },
+    "harness/evidence/115-checkpoint-failed-publication-checkpoint.json.gz": {
+      "saved_sha256": "4963a3b4d1d18856c00b7237e0fc62999abcefef8bd3d748153ddfc853f7464b",
+      "raw_sha256": "baa142e91a9fb686ebd20f56031f14dfe1281506db8b196c4bb45cf995c464e8"
+    },
+    "harness/evidence/115-checkpoint-failed-server.log.gz": {
+      "saved_sha256": "10498e3b530fafef4791b591c81eadd6a629e9b64f67a003fe83db667680a839",
+      "raw_sha256": "6d8e87d0352724c730229bcc347d23211e814d3030e39fc56f2130cb5894cfc9"
+    },
+    "harness/evidence/115-checkpoint-publication-failed-job.log.gz": {
+      "saved_sha256": "a035c603087df14c0dc74659535edfc7b8b79ee15a31f1fede10d1c96f7bd924",
+      "raw_sha256": "fc34c89609e9b90af0332461846102f0c9935720f751de277b2ad98b5bc236f2"
+    },
+    "harness/evidence/115-initial-pty-workspace-amd64-legacy-edit.patch.gz": {
+      "saved_sha256": "235e0a86229d3934dd076229e746c971b0f6a3d6a7d4e43554d6fdc84845788d",
+      "raw_sha256": "4b969e8a49e252b1c1f5949104a013d1284fd6e992d7b1477f1415813d462eff"
+    },
+    "harness/evidence/115-initial-pty-workspace-amd64-pty.json.gz": {
+      "saved_sha256": "834d7e2161371c143d1d3253a24d5137ed937efacc2d3eecb9cb4a64ad50dc67",
+      "raw_sha256": "7f79727314a3d82e970e878f271113580e55ecf6be65137c91c7a335c4ed33a4"
+    },
+    "harness/evidence/115-initial-pty-workspace-arm64-pty.json.gz": {
+      "saved_sha256": "304d7a1d10eaca9fd3d1a85c5072837e1f6fc7d0670bdffe56a678b79f791699",
+      "raw_sha256": "5db95631fd80290d499432462adff78c3a0a36ba5b9270262403726cf287f9be"
+    },
+    "harness/evidence/115-pty-initial-amd64-job.log.gz": {
+      "saved_sha256": "148a8893e7c1b37e6ce29e87cbade8b3b9c5f0e6cac59a3c9d0ac5eecf710ed3",
+      "raw_sha256": "36e314d119ee6700374c986915fc714689dbb117dd3aa04c4e6615dff619ecab"
+    },
+    "harness/evidence/115-pty-initial-arm64-job.log.gz": {
+      "saved_sha256": "11f1be1a6eaa1611a2515bfb99c667fbf0344177deeffae9b7e34ccdc62cb3c6",
+      "raw_sha256": "b59eaf215e1d2d8951ddd40706fe3d7e02824ba530279034d843d1ab4e2ed108"
+    },
+    "harness/evidence/115-pty-isolation-failed-job.log.gz": {
+      "saved_sha256": "280fa1a4d1cf0442defaa43fec93a99398db71c12bbf57d47d45d23ee088b407",
+      "raw_sha256": "32b6b52efc948bb81b776cc8e0fadf0e703796bb0f862b7e1999f2c541953fb3"
+    }
+  },
+  "hosted_job_status": {
+    "saved_as": "harness/evidence/115-368bbc9-hosted-job-status.json",
+    "sha256": "b14ba0ae7a59d0834f751f08555c3d776067994e8327432f6b42a6074b75a568"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "baseline": "56bfd25dfd8839cd5ab90e635933126f7170c166",
+  "source_sha256": {
+    ".github/workflows/podman-pty.yml": "cc13b177958b268df962a731d49f483f59d9a3b2dfba3e0e2c9470f5220bf4d8",
+    "harness/podman_discovery.py": "2b2f1a8bd76001ff07a1e3d2046379a2ca7d96a4b566fa4d52ce3098eacc7951",
+    "harness/podman_work_pty.py": "6d331172b8e68847ac0207091dc5f4b132ccc96cc9394bd0064486c11df0dc5c",
+    "internal/guard/podman_cancel_acceptance_linux_test.go": "54609f15c8233ce48b6fb53e07b7e0795225ec69adbc9e969e6a1f07578d3f9f",
+    "internal/guard/podman_terminal_linux_test.go": "2441fa1923df3e790e1302f8b05eaeb43e104a24d8e6bb77506f73aa6f442b08",
+    "internal/guard/podman_work_acceptance_linux_test.go": "79cf4b8f6f02845c1d06b0510ef85e32a50dae669110839c744b6480e3038f3d"
+  }
+}

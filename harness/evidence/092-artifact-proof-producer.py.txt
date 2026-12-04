@@ -1,0 +1,185 @@
+import hashlib,importlib.util,json,pathlib,stat,subprocess,tempfile,zipfile
+if not __debug__: raise SystemExit('Optimized Python cannot verify artifact evidence')
+r=pathlib.Path('/workspace/ANV'); s=pathlib.Path('/workspace/scratch'); source='5a7e45e346e058dae9cb05c3a270033ffa358941'
+assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=r,text=True).strip()==source, 'Run producer at exact tested source HEAD'
+items=json.loads((s/'anv-api-observation-5a7e45e-downloads.json').read_text())
+assert len(items)==12
+assert len({x['id'] for x in items})==12
+assert {x['name'] for x in items if x['name'].startswith('native-core-')}=={'native-core-'+t for t in ['linux-amd64','linux-arm64','darwin-amd64','darwin-arm64','windows-amd64','windows-arm64']}
+assert sum(x['name'].startswith('native-core-') for x in items)==6
+assert sum(x['name']=='anv-six-native-development-candidate' for x in items)==2
+assert sorted(x['name'] for x in items if x['name'].startswith('podman-discovery-'))==['podman-discovery-amd64']*2+['podman-discovery-arm64']*2
+e=r/'harness/evidence'; native=e/'native-core-5a7e45e'; native.mkdir(exist_ok=True)
+sha=lambda b:hashlib.sha256(b).hexdigest()
+spec=importlib.util.spec_from_file_location('assemble',r/'scripts/assemble-candidate.py');a=importlib.util.module_from_spec(spec);spec.loader.exec_module(a)
+proof={'source_commit':source,'classification':'DEVELOPMENT_COMPONENT_EVIDENCE_ONLY','full_product_completion':False,'verified_zip_count':12,'zip_download_method':'Connected GitHub download_workflow_artifact then Sediment download_file','artifacts':[],'native_reports':[],'managed_service_artifacts':[]}
+reference={}
+def validate_api(operation,token,lifecycle_volume,image):
+ api = operation['api_observations']
+ assert set(api) == {'unallocated_reference_container', 'derived_volume_before_allocation', 'wrong_label_derived_volume', 'created', 'volume_created', 'running', 'wrong_image', 'wrong_transaction', 'changed_binding_refusals_without_resource_request', 'paused', 'administrator_stop', 'exited', 'volume_after_stop', 'removed_between_reads', 'container_removed', 'volume_after_verified_unmount', 'volume_removed'}
+ import base64
+ for phase in ['created', 'running', 'paused', 'exited']:
+     row = api[phase]
+     assert row['presence'] == 'present' and row['state'] == phase
+     raw = base64.b64decode(row['inspect_bytes'], validate=True)
+     assert hashlib.sha256(raw).hexdigest() == row['inspect_sha256'] and json.loads(raw) == row['inspect']
+     assert row['inspect']['Id'] == operation['container'] and row['inspect']['Name'] == 'anv-'+token
+     assert row['inspect']['Image'] == image and row['inspect']['State']['Status'] == phase
+ for phase in ['volume_created', 'volume_after_stop', 'volume_after_verified_unmount']:
+     row = api[phase]
+     assert row['presence'] == 'present' and row['inspect']['Name'] == lifecycle_volume
+     raw = base64.b64decode(row['inspect_bytes'], validate=True)
+     assert hashlib.sha256(raw).hexdigest() == row['inspect_sha256'] and json.loads(raw) == row['inspect']
+ for phase in ['unallocated_reference_container', 'derived_volume_before_allocation', 'container_removed', 'volume_removed']:
+     row = api[phase]
+     assert row['presence'] == 'absent' and row['state'] == ''
+     cause = 'no such container' if phase in ['unallocated_reference_container', 'container_removed'] else 'no such volume'
+     assert row['absence_schema']['cause'] == cause and row['absence_schema']['response'] == 404
+     assert row['absence_schema']['exact_fields'] is True and row['absence_schema']['nonblank_message'] is True
+     assert 0 < row['absence_schema']['message_bytes'] <= 4096
+ for phase in ['wrong_label_derived_volume', 'wrong_image', 'wrong_transaction', 'removed_between_reads']:
+     row = api[phase]
+     assert row['presence'] == 'unknown' and row['state'] == '' and 'inspect' not in row and 'absence_schema' not in row
+ assert api['wrong_label_derived_volume']['distinct_control_transaction'] is True and api['wrong_label_derived_volume']['create_only_collision_refused'] is True and api['wrong_label_derived_volume']['administrator_exact_cleanup'] is True
+ assert api['wrong_label_derived_volume']['observer_submitted_delete'] is False and api['removed_between_reads']['observer_submitted_delete'] is False
+ assert api['removed_between_reads']['administrator_acknowledged_delete_between_reads'] is True
+ assert [x['wire_status'] for x in api['removed_between_reads']['requests']] == [204, 404]
+ assert set(api['changed_binding_refusals_without_resource_request']) == {'service', 'boot', 'root', 'graph'} and all(api['changed_binding_refusals_without_resource_request'].values())
+ assert api['administrator_stop'] == {'scope': 'fixture-only', 'method': 'POST', 'resource': 'containers/'+operation['container']+'/stop?timeout=0', 'acknowledged': True, 'controller_data_handles_closed': True}
+ cid_exists = 'containers/'+operation['container']+'/exists?external=false'
+ cid_inspect = 'containers/'+operation['container']+'/json'
+ vol_exists = 'volumes/'+lifecycle_volume+'/exists'
+ vol_inspect = 'volumes/'+lifecycle_volume+'/json'
+ reference_cid = hashlib.sha256(('ANV-API-UNALLOCATED-REFERENCE-1/'+token).encode()).hexdigest()
+ control_tx = hashlib.sha256(('ANV-OBSERVATION-WRONG-LABEL-1/'+token).encode()).hexdigest()[:32]
+ required_sequences = {phase: ([cid_exists, cid_inspect, cid_exists], [204, 200, 204]) for phase in ['created', 'running', 'paused', 'exited']}
+ required_sequences.update({phase: ([vol_exists, vol_inspect, vol_exists], [204, 200, 204]) for phase in ['volume_created', 'volume_after_stop', 'volume_after_verified_unmount']})
+ required_sequences.update({'unallocated_reference_container': (['containers/'+reference_cid+'/exists?external=false'], [404]), 'derived_volume_before_allocation': ([vol_exists], [404]), 'container_removed': ([cid_exists], [404]), 'volume_removed': ([vol_exists], [404]), 'removed_between_reads': ([cid_exists, cid_inspect], [204, 404]), 'wrong_label_derived_volume': (['volumes/anv-work-'+control_tx+'/exists', 'volumes/anv-work-'+control_tx+'/json'], [204, 200])})
+ for phase, (resources, statuses) in required_sequences.items():
+     requests = api[phase]['requests']
+     assert requests is not None and [x['resource'] for x in requests] == resources
+     assert [x['status'] for x in requests] == statuses and [x['wire_status'] for x in requests] == statuses
+     assert [x['exchange_succeeded'] for x in requests] == ([True, False] if phase == 'removed_between_reads' else [True]*len(requests))
+ for phase, row in api.items():
+     if phase in ['administrator_stop', 'changed_binding_refusals_without_resource_request']:
+         continue
+     assert row['api_snapshot_only'] is True and row['native_custody_claim'] is False and row['cleanup_authority'] is False
+     if phase in ['wrong_image', 'wrong_transaction']:
+         assert row['requests'] is None  # Ordinary wrapper negatives, intentionally untraced.
+     else:
+         assert phase in required_sequences and row['requests']
+     for request in row['requests'] or []:
+         assert request['method'] == 'GET' and request['authenticated_request_dials'] == 1 and request['serialized_request_verified'] is True
+         assert request['content_encoding_values'] == 0
+         if request['wire_status'] in [200, 404]:
+             assert request['json_content_type'] is True and request['content_type_values'] == 1
+
+def sums(z,prefix=''):
+ names=set()
+ for line in z.read(prefix+'SHA256SUMS').decode().splitlines():
+  want,name=line.split(None,1);assert name not in names;names.add(name);assert sha(z.read(prefix+name))==want
+ return names
+def exact(z,prefix,commit):
+ with tempfile.TemporaryDirectory() as d:
+  p=pathlib.Path(d)/'source.tar.gz';p.write_bytes(z.read(prefix+'anv-source.tar.gz'));return a.verify_source(p,commit,r)
+for x in items:
+ p=pathlib.Path(x['local_path']);assert 'sha256:'+sha(p.read_bytes())==x['digest']
+ row={k:x[k] for k in ['run_id','id','name','digest']};row.update(zip_sha256=sha(p.read_bytes()),size_bytes=p.stat().st_size,zip_bytes_verified=True)
+ with zipfile.ZipFile(p) as z:
+  ns=z.namelist();assert len(ns)==len(set(ns)) and sum(i.file_size for i in z.infolist())<150*1024*1024
+  for i in z.infolist():
+   assert not stat.S_ISLNK(i.external_attr>>16) and not i.filename.startswith('/') and '\\' not in i.filename
+   assert all(v not in ['', '..'] for v in pathlib.PurePosixPath(i.filename).parts)
+  if x['name']=='anv-six-native-development-candidate':
+   assert sums(z)==set(ns)-{'SHA256SUMS'};commit=z.read('SOURCE_COMMIT').decode().strip();row['source_commit']=commit;row['source_tar_sha256']=exact(z,'',commit);row['internal_checksums_verified']=row['exact_git_source_verified']=True
+   bins={n:z.read(n) for n in ns if n.startswith('anv-') and n!='anv-source.tar.gz'}
+   assert len(bins)==6
+   if reference: assert reference==bins
+   else:reference=bins
+   row['binary_checksums']={n:sha(b) for n,b in bins.items()}
+  proof['artifacts'].append(row)
+assert len(reference)==6
+expected_commits={x['source_commit'] for x in proof['artifacts'] if x['name']=='anv-six-native-development-candidate'}
+assert source in expected_commits and len(expected_commits)==2
+pr_source=next(x['source_commit'] for x in proof['artifacts'] if x['name']=='anv-six-native-development-candidate' and x['run_id']==46853818115)
+assert next(x['source_commit'] for x in proof['artifacts'] if x['name']=='anv-six-native-development-candidate' and x['run_id']==46853807356)==source
+backend_sources={46853807352:source,46853818128:pr_source}
+assert all(sum(x['run_id']==rid and x['name']==name for x in items)==1 for rid in backend_sources for name in ['podman-discovery-amd64','podman-discovery-arm64'])
+assert all(subprocess.check_output(['git','rev-parse',c+'^{tree}'],cwd=r,text=True).strip()==subprocess.check_output(['git','rev-parse',source+'^{tree}'],cwd=r,text=True).strip() for c in expected_commits)
+proof['binary_checksums']={n:sha(b) for n,b in reference.items()}
+old=json.loads((e/'062-authenticated-lifecycle-artifacts.json').read_text())
+required=old['native_reports'][0]['required_native_tests_pass']+['TestWorkFileRequiresCompletePhysicalFraming','TestWorkFilePOSIXMetadataAndExtensionRefusals','TestWorkFilePhysicalPAXPaddingAndRecords','TestPodmanExecRequiresBoundTerminalState','TestPodmanExecFrameBoundsAndClosure','TestPodmanExecUpgradeRetainsBufferedFirstFrame','TestPodmanExecCancellationAndInputScope','TestPodmanFiniteInputHalfCloseAndBlockedPumpCancellation','TestPodmanArchiveClosedPathAndBoundedResponse','TestFrozenFileOwnerPolicy']
+required += ['TestRetainedCustodyPoliciesAndClosedSession']
+required += ['TestV2JournalCanonicalStorageLifecycle', 'TestV2JournalUnknownAllocationsAndCleanupOnlyLoading', 'TestV2JournalPublicationFailuresPermanentlyPoison', 'TestV2JournalCanonicalAndNativeCustodyRefusals', 'TestV2JournalV1V2ConcurrentReservation', 'TestV2JournalNativeProcessDeathLease', 'TestV2JournalNativeReplacementAndTailLimits', 'TestV2JournalRecordBudgetPreservesExactCleanup', 'TestV2JournalSharedDirectoryCapacityRefuses', 'TestV2JournalPendingKnownCIDIsCleanupOnly']
+required += ['TestRetirementCanonicalLocatorAndBounds', 'TestRetirementProcessBirthAndRecursiveEvents', 'TestRetirementProcVisibilityMapping']
+required += ['TestV2NativeStartGoldenLegacyBytes','TestV2NativeStartStorageCopiesAndLegacyExclusion','TestV2NativeStartCanonicalTransitionRefusals','TestV2NativeStartPublicationFailures','TestV2NativeStartBoundsAndReservedCleanup','TestV2NativeStartProcessDeathBoundaries','TestV2NativeStartFailedReturnAndRecordIdentity']
+required += ['TestPodmanObservationClosedWireAndErrorSchema','TestPodmanObservationSequencesAndSnapshotLimits','TestPodmanObservationStateAndStaticPolicyRefusals','TestPodmanObservationCreatedGateDifferential','TestPodmanObservationRequestIdentityAndCancellation']
+for x,row in zip(items,proof['artifacts']):
+ with zipfile.ZipFile(x['local_path']) as z:
+  if x['name'].startswith('native-core-'):
+   target=x['name'].removeprefix('native-core-');data=z.read('native-core.json');report=json.loads(data);assert report['source_commit']==source and report['target']==target.replace('-','/')
+   assert report['runner_observations']['system']+'/'+report['runner_observations']['architecture']==report['target']
+   assert report['runner_observations']['execution_method']=='native' and not report['runner_observations']['translated']
+   assert all(c['exit_code']==c['expected_exit_code'] for c in report['commands'])
+   tests=[c for c in report['commands'] if c['argv']==['go','test','-count=1','-v','./...'] and c['exit_code']==0];assert len(tests)==1
+   checks=required+(['TestFrozenNativePathMetadataAndAliasRefusals','TestNativeParentDirectoryNoFollowAndReplacement','TestV2JournalNativeBootEpoch','TestRetirementNativeKnownChildAndNoFollow'] if target.startswith('linux-') else [])
+   if target.startswith('windows-'): checks += ['TestV2JournalNativeLockedLeaseMetadata']
+   for name in checks:assert '--- PASS: '+name+' (' in tests[0]['stdout'],(target,name)
+   assert 'differential_created_cases=3355' in tests[0]['stdout']
+   for stage in ['before-open','created','partial','complete-unsynced','file-synced','file-closed','directory-synced','published']:
+    assert '--- PASS: TestV2NativeStartProcessDeathBoundaries/'+stage+' (' in tests[0]['stdout']
+   name='anv-'+target+('.exe' if target.startswith('windows-') else '')
+   assert report['two_clean_native_builds_identical'] and report['workspace_journal_native_storage_lease_and_cli_verified']
+   for prefix in ['build-a/','build-b/']:
+    sums(z,prefix);assert z.read(prefix+name)==reference[name];exact(z,prefix,source)
+   assert z.read('anv'+('.exe' if target.startswith('windows-') else ''))==reference[name]
+   for n in z.namelist():
+    if n.startswith('build-a/'):
+     assert z.read(n)==z.read(n.replace('build-a/','build-b/',1))
+   diagnostics=[line.strip() for line in tests[0]['stdout'].splitlines() if 'synthetic-empty-lease' in line or 'synthetic-live-root' in line]
+   if target.startswith('windows-'): assert any('lock_violation=true' in line for line in diagnostics) and any('quiescent_rename_succeeded=true' in line for line in diagnostics)
+   dest=native/(target+'.json');dest.write_bytes(data)
+   proof['native_reports'].append({'target':report['target'],'log_path':str(dest.relative_to(r)),'log_sha256':sha(data),'runner_observations':report['runner_observations'],'candidate_sha256':report['candidate_sha256'],'required_native_tests_pass':checks,'native_diagnostics':diagnostics,'uncached':True,'two_downloaded_clean_native_builds_byte_equal':True,'native_checksums_and_exact_git_source_verified':True})
+  elif x['name'].startswith('podman-discovery-'):
+   m=json.loads(z.read('backend-managed-out/discovery.json'));u=json.loads(z.read('backend-out/discovery.json'));life=json.loads(z.read('service-lifecycle-out/lifecycle.json'))
+   assert {q['source_commit'] for q in [m,u]} <= expected_commits
+   assert m['source_commit']==u['source_commit']==backend_sources[x['run_id']]
+   assert 'source_commit' not in life  # Same checked workflow job/bundle, no self-reported source field.
+   assert all(q['qualification_pass'] for q in [m,u,life]) and all(m['required_capabilities'].values()) and all(life['checks'].values())
+   assert not m['production_backend_enabled'] and not life['production_workspace_admission']
+   op=m['authenticated_source_free_lifecycle'];assert len(op['checks'])==18 and all(op['checks'].values()) and not op['exec_unresolved'] and not op['workspace_admission'] and not op['unknown_create_retained']
+   assert len(op['finite_exec'])==14 and all(q['terminal_verified'] for q in op['finite_exec'])
+   assert [q['exit_code'] for q in op['finite_exec']]==[0,0,0,1,124,125,126,127,0,1,0,0,0,127]
+   assert [q['refused'] for q in op['finite_exec']]==[False,False,False,False,False,True,True,True,False,False,False,False,False,True]
+   assert all(q['wire']=={'status':101,'content_type':'tcp','upgrade':'application/vnd.docker.multiplexed-stream','connection':'Upgrade'} for q in op['finite_exec'])
+   custody=op['retained_custody'];assert custody['parent_identity']==custody['parent_identity_after_unmount'];assert all(custody[k] is True for k in ['changed_parent_mode_refused_permanently','closed_session_refused','live_data_identity_changed_after_unmount','removed_parent_refused'])
+   assert op['provider_order_qualified'] is False
+   assert set(op['native_locator_metadata'])=={'actual_original_live_capture','same_known_cid_parent_and_binding','exclusive_private_publication','exact_locator_reopened_after_writer_close','recovered_work_and_native_ack_refused','synthetic_model_prefix_not_provider_order'} and all(op['native_locator_metadata'].values())
+   ret=op['native_retirement'];assert ret['locator']['binding']['image']=='sha256:'+m['image']['Id'];assert ret['locator']['container_id']==op['container'] and ret['locator']['init']==op['kernel_measurements'][0]['identity'] and ret['locator']['binding']['transaction']==op['transaction'] and ret['locator']['cgroup_mount_id']>0
+   assert ret['running']=={'init_retired':False,'domain':'populated','retired_snapshot':False}
+   assert ret['after_normal_acknowledged_delete']['init_retired'] and ret['after_normal_acknowledged_delete']['retired_snapshot'] and ret['after_normal_acknowledged_delete']['domain'] in ['empty','absent']
+   assert set(ret['changed_identity_refusals'])=={'boot','service','profile','root','mount','ancestor','leaf'} and all(ret['changed_identity_refusals'].values())
+   assert set(ret['separate_synthetic_kernel_tree_controls'])=={'separate_synthetic_tree_not_captured_container','direct_empty_but_descendant_populated_refused','whole_domain_empty_snapshot','exact_final_leaf_absence_snapshot','replaced_leaf_refused','missing_ancestor_refused','replaced_ancestor_refused','exact_synthetic_tree_cleanup'} and all(ret['separate_synthetic_kernel_tree_controls'].values())
+   assert ret['action_barrier'] is False and ret['cleanup_authority'] is False
+   validate_api(op,op['transaction'],op['volume'],m['image']['Id'])
+   metadata=op['v2_intent_metadata'];assert len(metadata)==8 and all(metadata.values());assert op['classification']=='AUTHENTICATED_SYNTHETIC_API_OBSERVATIONS_ONLY'
+   ms=op['kernel_measurements'];assert [q['frozen'] for q in ms]==[False,False,True,False,True] and all(q['identity']==ms[0]['identity'] and len(q['checks'])==8 and all(q['checks'].values()) for q in ms)
+   arch=x['name'].removeprefix('podman-discovery-');event='push' if x['run_id']==46853807352 else 'pr';dest=e/f'091-api-observation-service-{arch}-{event}-actual.json'
+   record={'source_commit':m['source_commit'],'application_source_commit':source,'classification':'AUTHENTICATED_SYNTHETIC_API_OBSERVATIONS_ONLY','artifact':row,'unmanaged':u,'managed':m,'lifecycle':life};dest.write_text(json.dumps(record,indent=2)+'\n')
+   row['source_commit']=m['source_commit'];proof['managed_service_artifacts'].append({'path':str(dest.relative_to(r)),'sha256':sha(dest.read_bytes()),'architecture':arch,'run_id':x['run_id'],'artifact_id':x['id'],'lifecycle_source_attribution':'Same-job digest-verified artifact; lifecycle has no self-reported source field'})
+assert {q['target'] for q in proof['native_reports']}=={'linux/amd64','linux/arm64','darwin/amd64','darwin/arm64','windows/amd64','windows/arm64'}
+assert len(proof['native_reports'])==6 and len(proof['managed_service_artifacts'])==4
+assert (s/'anv-api-observation-5a7e45e-native/build-a/anv-linux-amd64').read_bytes()==reference['anv-linux-amd64']==(s/'anv-api-observation-5a7e45e-native/build-b/anv-linux-amd64').read_bytes()
+proof['local_linux_native_matches_downloaded_candidate']={'sha256':sha(reference['anv-linux-amd64']),'toolchain':'go1.27.4 linux/amd64','two_local_empty_cache_builds_identical':True}
+proof['push_and_pr_full_git_tree']=subprocess.check_output(['git','rev-parse',source+'^{tree}'],cwd=r,text=True).strip()
+proof['pr_merge_source_commit']=next(q['source_commit'] for q in proof['artifacts'] if q['name']=='anv-six-native-development-candidate' and q['run_id']==46853818115)
+assert subprocess.check_output(['git','rev-parse',proof['pr_merge_source_commit']+'^{tree}'],cwd=r,text=True).strip()==proof['push_and_pr_full_git_tree']
+proof['all_eight_death_boundaries_verified_on_all_six_native_targets']=True
+proof['api_observation_phases_verified_in_all_four_bundles']=True
+proof['created_validator_differential_cases_on_all_six_targets']=3355
+commit_bytes=subprocess.check_output(['git','cat-file','commit',proof['pr_merge_source_commit']],cwd=r)
+assert hashlib.sha1(b'commit '+str(len(commit_bytes)).encode()+b'\0'+commit_bytes).hexdigest()==proof['pr_merge_source_commit']
+commit_path=e/'092-pr-merge-commit.txt';commit_path.write_bytes(commit_bytes)
+proof['pr_merge_commit_object']={'path':str(commit_path.relative_to(r)),'sha256':sha(commit_bytes),'attribution':'Exact Git commit object; hashed OID and tree verified. Preserved so offline replay does not need a temporary GitHub PR merge ref.'}
+(e/'092-api-observation-artifacts.json').write_text(json.dumps(proof,indent=2)+'\n')
+print('Verified12ZIP digests, two exact-Git candidate archives,6native uncached reports/build pairs,6cross-run binaries/local Linux equality, and4actual native service-bound API-observation/native-start-locator-storage/retirement/custody/finite exec/archive bundles; full release remains BLOCKED.')

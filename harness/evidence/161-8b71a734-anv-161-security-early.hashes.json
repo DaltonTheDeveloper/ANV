@@ -1,0 +1,17 @@
+{
+  "baseline": "ae9f4538b55e802559a7bc8ecc251cbdf6de5592",
+  "scope": "early Work-only PTY cleanup architecture; direct3-result refinement accepted",
+  "baseline_source_sha256": {
+    "internal/guard/podman_exec_tty_linux.go": "f1f163702eaeb2fd92719eea98ac2420308579aa7613315976c728a02c4715e3",
+    "internal/guard/podman_exec.go": "a784fd54b31207d37a1b1fa9ac650e7529872414c414dd886c275c7faeef52a9",
+    "internal/guard/podman_work_linux.go": "42fd4d00bddb1d8aa1fec5a0b9dbb4a6a75bd889c8b8b62a992690045c5f52c1",
+    "internal/guard/podman_work_cleanup_linux.go": "48337ee17f8ac3f84abf38eaff233e638225377dafdaac71de45c0a9e08c93af",
+    "internal/guard/podman_owner_linux.go": "851dd9ab2ee0cb5cf38b4320d731930eaa02f3b8e17250064b4c09ed214d05a4",
+    "internal/guard/podman_terminal_linux.go": "5e829db0487f3d614d61124b66a7e244101c8cd881b281e3beddc261488a0a4b",
+    "internal/guard/podman_owner.go": "b82e1c82dbbde2ff64ca658466c3b3b4447035c738b1750e5277c957ff891766"
+  },
+  "report_sha256": "8436b7188316d15a33c99fa418aeefde1e8cf1e949eeb9257f0764e7e5269cb5",
+  "confirmed_inherent_design_blockers": [],
+  "implementation_reviewed": false,
+  "reviewer_tests_provider_native_ci_operations": false
+}

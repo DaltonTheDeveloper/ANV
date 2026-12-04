@@ -1,0 +1,15 @@
+{
+  "id": 15762845378,
+  "name": "publication-arm64-phase",
+  "size_in_bytes": 2749,
+  "digest": "sha256:9b568cd61a15efb9672216268a9bbb583642221bb4092bf9c274e58fab972e5c",
+  "api_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15762845378",
+  "archive": "harness/evidence/168-167-publication-arm64-phase.zip",
+  "source_commit": "49f29530bea4a3575e7bcb5419b982975cf37839",
+  "actual_checkout": "fab6ea26bdd763a383dcb7b3e2869ba56808a307",
+  "qualification_pass": false,
+  "observed_stage": "controlled service readiness unavailable before intended publication fault matrix",
+  "cause": "unknown",
+  "fixture_cleanup_observation": true,
+  "product_cleanup_or_absence_authority": false
+}

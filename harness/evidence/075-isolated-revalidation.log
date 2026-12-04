@@ -1,0 +1,18 @@
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/open
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/write
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/short
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/sync
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/close
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/directory
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/revalidation
+--- PASS: TestV2JournalPublicationFailuresPermanentlyPoison (0.09s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/open (0.02s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/write (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/short (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/sync (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/close (0.02s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/directory (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/revalidation (0.01s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.110s

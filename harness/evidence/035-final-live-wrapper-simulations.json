@@ -1,0 +1,32 @@
+[
+  {
+    "case": "valid-stored-control",
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout": "PASS\n"
+  },
+  {
+    "case": "missing-expectations",
+    "exit": 1,
+    "expected_exit": 1,
+    "stdout": "--- FAIL: TestPodmanDiscoveryProfile (0.00s)\n    podman_profile_test.go:108: live acceptance requires independently recorded profile expectations\nFAIL\n"
+  },
+  {
+    "case": "wrong-created-id",
+    "exit": 1,
+    "expected_exit": 1,
+    "stdout": "--- FAIL: TestPodmanDiscoveryProfile (0.00s)\n    podman_profile_test.go:108: actual Podman profile refused: guard_inspect\nFAIL\n"
+  },
+  {
+    "case": "wrong-configured-root",
+    "exit": 1,
+    "expected_exit": 1,
+    "stdout": "--- FAIL: TestPodmanDiscoveryProfile (0.00s)\n    podman_profile_test.go:108: actual Podman profile refused: writer_inspect\nFAIL\n"
+  },
+  {
+    "case": "wrong-returned-id",
+    "exit": 1,
+    "expected_exit": 1,
+    "stdout": "--- FAIL: TestPodmanDiscoveryProfile (0.00s)\n    podman_profile_test.go:108: actual Podman profile refused: guard_inspect\nFAIL\n"
+  }
+]

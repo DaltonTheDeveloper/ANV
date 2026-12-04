@@ -1,0 +1,60 @@
+{
+  "baseline": "2a28ba1d37a3be42023974f222c7ce615d14cdd4",
+  "classification": "LOCAL_ONLY_NATIVE_BACKEND_ACCEPTANCE_PENDING",
+  "files": {
+    "internal/guard/podman_operations.go": "979d2fadd95a9d26b778a226c76c8fda2b0bc33c02761bf403fe530cb3395438",
+    "internal/guard/podman_exec.go": "a369bebe3b55b2939631982704b419e60e7c0fcb0858e44288249b6ec95f3ec7",
+    "internal/guard/podman_exec_test.go": "57fc0f0e86c82970eff4062032fccdb443811891a6578f7d47c574d7ab790d74",
+    "internal/guard/podman_archive.go": "09f64fae5981c9682e3c644263aa64be01493697013d8bf6845c276ff6751a3c",
+    "internal/guard/podman_archive_test.go": "13028c8ea608eda7bd8867dd12e7049a49b5ee36e71a4cf4e44f0fddae417c17",
+    "internal/guard/frozen_file_linux.go": "7b41e2a8ac715f3e803b70409529e570cdf804bee5b060461bab1e2403288f2c",
+    "internal/guard/frozen_file_other.go": "2139ea263bb076ab0c00966be674e782a8543da7cc56a86cdb13f69a9ba526f4",
+    "internal/guard/frozen_file_linux_test.go": "525d9267ab77d1a25b9157f6cd9a1b8e85d3958d194fe9b47f74113950cfae10",
+    "internal/guard/podman_operations_acceptance_test.go": "dfc2204a98112aeb40e2e4704e9b4d7d6489a4418a4f38c322421148008218e5",
+    "harness/backendprobe/main.go": "082d4adb693bb60e516f1180fb2ac5871604e14fb58798cdb186f339a3c95e12",
+    "harness/podman_discovery.py": "94bc4e8a4bcd341efbeff0f2307458160f3c506119841cd0d6e969352c0c3e48",
+    "harness/native_core.py": "8db766765f58e0bd9535207834e41507851fa13317aa0922df689c21f9335620",
+    "internal/guard/podman_operations_test.go": "2de92a2fb33288e89c02e9d872ee6ce143e888aee2a0f0790ec865645f97b1ce"
+  },
+  "checks": [
+    {
+      "command": "make verify (Go1.27.4 linux/amd64)",
+      "result": "PASS after replacing net.Pipe-only close/deadline fixture with actual loopback socket; includes completion schema (80 pending), race tests, vet and build"
+    },
+    {
+      "command": "go test -race -count=1 ./...",
+      "result": "PASS; actual privileged Podman tests skip without explicit synthetic fixture"
+    },
+    {
+      "command": "go test -race -count=20 ./internal/guard -run ^TestPodmanExecUpgradeRetainsBufferedFirstFrame$",
+      "result": "PASS after fixture correction"
+    },
+    {
+      "command": "python3 -m unittest discover -s harness -p test_*.py",
+      "result": "PASS 10 tests"
+    },
+    {
+      "command": "python3 -m py_compile harness/native_core.py harness/podman_discovery.py",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    },
+    {
+      "command": "scripts/build-release.sh /workspace/scratch/anv-finite-exec-crossbuild",
+      "result": "REFUSED dirty checkout as designed; no candidate produced and this script only builds native host, not six cross-builds"
+    },
+    {
+      "command": "go test -race -count=1 ./internal/guard -run ^TestPodmanOperationRoutesAndWire$",
+      "result": "PASS; includes new exact exec-create/inspect routes"
+    }
+  ],
+  "limitations": [
+    "No actual native backend or new Docker compatibility claim from these checks",
+    "Independent implementation review pending; physical-framing review064 is separately complete",
+    "Historical b28f95a artifacts do not cover current changed source",
+    "All80full product gates remain pending; goal ACTIVE/release BLOCKED"
+  ],
+  "follow_up": "Exact same source independently reviewed065 and actual native backend/Docker/six-native regressions pass067;12ZIP/native reproduction verified068. Initial local-only limitations above preserve their original checkpoint scope."
+}

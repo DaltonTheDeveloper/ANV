@@ -1,0 +1,11 @@
+COMMAND ["/workspace/scratch/toolchain/go/bin/go", "test", "-race", "-count=3", "-v", "./internal/guard", "-run", "^TestReviewObservationRecorderConcurrentForwardingAndBounds$"]
+=== RUN   TestReviewObservationRecorderConcurrentForwardingAndBounds
+--- PASS: TestReviewObservationRecorderConcurrentForwardingAndBounds (0.03s)
+=== RUN   TestReviewObservationRecorderConcurrentForwardingAndBounds
+--- PASS: TestReviewObservationRecorderConcurrentForwardingAndBounds (0.02s)
+=== RUN   TestReviewObservationRecorderConcurrentForwardingAndBounds
+--- PASS: TestReviewObservationRecorderConcurrentForwardingAndBounds (0.03s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.091s
+
+EXIT 0

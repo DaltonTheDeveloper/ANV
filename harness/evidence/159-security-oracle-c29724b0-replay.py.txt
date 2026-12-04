@@ -1,0 +1,11 @@
+"""Execute only the source-parsing test against isolated source mutations."""
+import hashlib,json,pathlib,subprocess,sys
+p=pathlib.Path(__file__).resolve().parent;binary=pathlib.Path(sys.argv[1]).resolve();label=sys.argv[2]
+rows={}
+for name in ['positive','reachable_else','flag_assignment','reachable_initializer']:
+    r=subprocess.run([str(binary),'-test.run=^TestPodmanLivePublicationFullBoundaryPreservation$','-test.count=1','-test.v'],cwd=p/name,capture_output=True,text=True,timeout=5)
+    (p/(name+'-'+label+'.log')).write_text(r.stdout+r.stderr)
+    rows[name]={'returncode':r.returncode,'oracle_passed':r.returncode==0}
+result={'scope':'isolated structural source parsing only; mutated provider never executed','results':rows}
+(p/(label+'-results.json')).write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps(result,indent=2))

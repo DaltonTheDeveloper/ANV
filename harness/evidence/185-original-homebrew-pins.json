@@ -1,0 +1,38 @@
+[
+  {
+    "architecture": "amd64",
+    "artifact_id": 15807931156,
+    "job_id": 144802535778,
+    "run_id": 47261724903,
+    "source_head": "84c95bee07b1360a2c7cb3c5d8fac7b9cf68c4e9",
+    "actual_checkout": "37e6789e5b0aabf3bd31c20956ac2e3f8f417d45",
+    "full_tree": "36037d5da712927b20c8e645ef767eb2cdd27a0a",
+    "zip_bytes": 1143,
+    "zip_sha256": "1e39e03988c58df97cebb262425ae5faa6db407eac4fa6dd7837fec6421c6db2",
+    "single_regular_member_complete_eof_checked": true,
+    "exact_five_staged_source_blob_hashes_checked": true,
+    "command_count": 11,
+    "last_exit_code": 128,
+    "cause": "local file upload-pack did not inherit command-line safe.directory; cached .git refused",
+    "native_repair_verified": false,
+    "package_install_success": false
+  },
+  {
+    "architecture": "arm64",
+    "artifact_id": 15807737184,
+    "job_id": 144802535783,
+    "run_id": 47261724903,
+    "source_head": "84c95bee07b1360a2c7cb3c5d8fac7b9cf68c4e9",
+    "actual_checkout": "37e6789e5b0aabf3bd31c20956ac2e3f8f417d45",
+    "full_tree": "36037d5da712927b20c8e645ef767eb2cdd27a0a",
+    "zip_bytes": 1138,
+    "zip_sha256": "6fcc7927b6e6afd65fa8a9d3974f120e93a270610bab1076655f58621db9b108",
+    "single_regular_member_complete_eof_checked": true,
+    "exact_five_staged_source_blob_hashes_checked": true,
+    "command_count": 11,
+    "last_exit_code": 128,
+    "cause": "local file upload-pack did not inherit command-line safe.directory; cached .git refused",
+    "native_repair_verified": false,
+    "package_install_success": false
+  }
+]

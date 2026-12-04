@@ -1,0 +1,13 @@
+{
+  "baseline": "8a345f95f1e2770ec0f41ac97ee4bad6e90953bd",
+  "scope": "early read-only design review only; no implementation or tests",
+  "source_sha256": {
+    "harness/verify_workspace_candidate.py": "72b2acb96aa21e65124a0044b3568f48661bb4e6099cd9cb5386ba3b911f37c7",
+    "harness/reviewed_controls.py": "1f172ec68dd2a6946f12792153227d3caa741922c4fc1499412cafc25d29ba1a",
+    "harness/reviewed_workspace.py": "2229d383f61423bfb684346dfd7b1f012ae39092725c935db9866ebfd4629f21",
+    "harness/probe/changes_linux.go": "305405cf71ecff37950e66d764b52de16249edbd75ed20ca9b0b8753e11fa4cf",
+    "cmd/anv/main.go": "4456a12392dbf5e2099e02870bcc60ce904cb8b587d59f1e87daeaae8ee11b7e",
+    "internal/stage/changes.go": "b10451b61f55bcabb4cda4d9a84f57f41bf2fc290399129944829d840e6c212c"
+  },
+  "report_sha256": "a858e8985eaa1e699612d8e46627347b5572812f83ec3ee65b72c59001b59f9f"
+}

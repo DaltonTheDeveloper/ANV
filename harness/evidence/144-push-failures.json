@@ -1,0 +1,38 @@
+{
+  "qualification_pass": false,
+  "cohort": "push only; separate from complete PR PTY positives",
+  "artifacts": [
+    {
+      "run_id": 47030175796,
+      "job_id": 143992806806,
+      "id": 15682969806,
+      "name": "podman-pty-arm64-pty-legacy",
+      "size": 46287,
+      "digest": "sha256:b217d82c40a6a0ed86c1250953f53d83521039aed240236dd0a970396bc4a2c0",
+      "archive": "harness/evidence/144-failed-push-podman-pty-arm64-pty-legacy.zip",
+      "actual_checkout_commit": "2725bdec95eabf7fcdf5c115b63da224e64febcc",
+      "failed_command_test": "-test.run=^TestPodmanAuthenticatedLifecycle$",
+      "diagnostic_lines": [
+        "    podman_observation_acceptance_test.go:215: fixture administrative exact delete unresolved guard refused: controlled Podman mutation outcome unresolved: container remove exchange: guard refused: controlled Podman mutation outcome unresolved: HTTP exchange transport timeout",
+        "    podman_operations_acceptance_test.go:55: exact lifecycle cleanup unresolved guard refused",
+        "--- FAIL: TestPodmanAuthenticatedLifecycle (42.45s)"
+      ]
+    },
+    {
+      "run_id": 47030175976,
+      "job_id": 143992806301,
+      "id": 15684010836,
+      "name": "podman-finite-work-arm64-legacy",
+      "size": 44683,
+      "digest": "sha256:090e2a8328edd55a8c29ac94ddc69f9bd10436ced2f5f4db723997e92b5332dd",
+      "archive": "harness/evidence/144-failed-push-podman-finite-work-arm64-legacy.zip",
+      "actual_checkout_commit": "2725bdec95eabf7fcdf5c115b63da224e64febcc",
+      "failed_command_test": "-test.run=^TestPodmanAuthenticatedLifecycle$",
+      "diagnostic_lines": [
+        "    podman_observation_acceptance_test.go:215: fixture administrative exact delete unresolved guard refused: controlled Podman mutation outcome unresolved: container remove exchange: guard refused: controlled Podman mutation outcome unresolved: HTTP exchange transport timeout",
+        "    podman_operations_acceptance_test.go:55: exact lifecycle cleanup unresolved guard refused",
+        "--- FAIL: TestPodmanAuthenticatedLifecycle (45.85s)"
+      ]
+    }
+  ]
+}

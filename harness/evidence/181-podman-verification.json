@@ -1,0 +1,33 @@
+{
+  "classification": "ORIGINAL_PODMAN_ARM64_REMOTE_COMPONENT_PASS_AMD64_TIMEOUT_ONLY",
+  "source_head": "c836ec7ddf02798abd56fb992648ab74957708f5",
+  "checkout": "41b0f47665d13ed9cd9a5625b008b1ee3562e86d",
+  "full_tree": "03d7e60fc5556341ffeacf14097ffe02c26eb283",
+  "arm64": {
+    "job_id": 144754031929,
+    "actual_job_conclusion": "success",
+    "strict_source_stream_patch_journal_process_reader_pass": true,
+    "five_cases_five_transactions": true,
+    "native_prelude_retained_fingerprint_matches": true,
+    "native_prelude_independently_reverified": false,
+    "binary_sha256": "b65d5ec12d46d032c43a2ba88afe68591e2792d25828b8154562706afe60985c"
+  },
+  "amd64": {
+    "job_id": 144754031643,
+    "actual_job_conclusion": "failure",
+    "completed_cases": [
+      "wrong-binding",
+      "source-free-check",
+      "bad-local-plan"
+    ],
+    "failure_type": "TimeoutExpired",
+    "finite_full_command_bound_seconds": 300,
+    "exclusive_cause": "unknown",
+    "no_timeout_waiver": true,
+    "qualification_pass": false
+  },
+  "independent_native_execution": false,
+  "full_product_completion": false,
+  "vm_qualified": false,
+  "online_qualified": false
+}

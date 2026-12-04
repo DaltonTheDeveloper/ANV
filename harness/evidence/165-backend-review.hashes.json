@@ -1,0 +1,39 @@
+{
+  "baseline_commit": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8",
+  "snapshot": "/workspace/scratch/anv-165-backend-final-bacxgxow",
+  "scope": "Seven-source bounded read-only final; isolated AST/mutation/synthetic Go tests, actual root fixture skipped, no provider/daemon/network/CI execution",
+  "sources": {
+    "internal/guard/work_changes_native_linux.go": "c3f84b1cc6e3f5e1884eab29698cce6aeef63bf39fcc6f204fb7587753cd50f4",
+    "internal/guard/kernel_session.go": "41429816da280c652eb32a9663517bd1df6d7880cff49fad503393da53b187c1",
+    "internal/guard/podman_provider.go": "e9718eba62496e5c9f79fa63cf69e6243ddad9030101d77ef894bca44bdcb991",
+    "internal/guard/work_changes_diagnostics_linux_test.go": "fb4ba48f5cda101b424f3b886584083460e4447d14a83cf3c84a46f9563a2160",
+    "internal/guard/kernel_session_diagnostics_test.go": "d4ed6a3402ad3b01ba2d7048e138862c06d97c2b25624a117c06bdf3c5d5d1d6",
+    "harness/reviewed_controls.py": "14e22905604e84fce63a60b06e6a8b000ee7aafae4bf7709c01cb64eb98a3de8",
+    "internal/guard/podman_live_publication_test.go": "11a9cfede103a0313d064a7ecb94fefb5b459686ecda43616b09e6be65611432"
+  },
+  "initial_sources": {
+    "internal/guard/work_changes_native_linux.go": "c3f84b1cc6e3f5e1884eab29698cce6aeef63bf39fcc6f204fb7587753cd50f4",
+    "internal/guard/kernel_session.go": "41429816da280c652eb32a9663517bd1df6d7880cff49fad503393da53b187c1",
+    "internal/guard/podman_provider.go": "e9718eba62496e5c9f79fa63cf69e6243ddad9030101d77ef894bca44bdcb991",
+    "internal/guard/work_changes_diagnostics_linux_test.go": "fb4ba48f5cda101b424f3b886584083460e4447d14a83cf3c84a46f9563a2160",
+    "internal/guard/kernel_session_diagnostics_test.go": "d4ed6a3402ad3b01ba2d7048e138862c06d97c2b25624a117c06bdf3c5d5d1d6",
+    "harness/reviewed_controls.py": "14e22905604e84fce63a60b06e6a8b000ee7aafae4bf7709c01cb64eb98a3de8",
+    "internal/guard/podman_live_publication_test.go": "11a9cfede103a0313d064a7ecb94fefb5b459686ecda43616b09e6be65611432"
+  },
+  "unchanged_references": {
+    "internal/guard/kernel_linux.go": "9ca9db023568605c361191c6db27570922e43a9989a18f6bb410d525c5351999",
+    "internal/guard/podman_operations.go": "aac1033aaf8db738ea0c9b9e6fcb674f74e90d13e467f7f85b7659edf24557de"
+  },
+  "evidence": {
+    "scope.json": "6f0c232427b8eb2e68e85dfabef6768067dd2462f04bada351934be11f1eece9",
+    "165-projection.log": "00de8cdb38884c57a8d420e34b9381da0ca2a1afcfdc434f3aff9233e3ecc797",
+    "165-focused-tests.log": "66760827da9337f4c32a8665e88045363aff763b2532a80172dfec243245bb99",
+    "165-mutation-controls.log": "7638a35c7731b250cfe06fef7bffff6df768923bbc604bd56874916bdd1ae748",
+    "165-projection.go": "0f3480d93f120c8416215885e4ebcb177ffc1e244face202c7e11b7c9b577a20",
+    "165-mutation-controls.py": "e0187f5e21dc4c5a38a0e2954acd6223dedfaa73b8a7c4b9091ecf2d370567db"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-165-backend-final.md",
+    "sha256": "61b1d1ed98bfa67b4d987b1a7427328ca7b35f3b46c9f1a9519b1bd5131bf366"
+  }
+}

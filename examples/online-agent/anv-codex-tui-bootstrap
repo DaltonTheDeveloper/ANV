@@ -1,0 +1,254 @@
+#!/usr/local/bin/python3
+"""Actual empty-auth Codex UI startup collector, ONLY in offline ANV guard.
+
+The native acceptance must enforce network=none outside this process. No model
+prompt, provider auth, project credential or host TUI is accepted. All workspace
+bytes are the fixed public fixture; raw output is captured privately by its
+controller, never copied into the closed result file.
+"""
+import errno
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import pty
+import selectors
+import signal
+import stat
+import struct
+import subprocess
+import sys
+import termios
+import time
+import tty
+from anv_codex_terminal import BASELINE,QueryAdapter
+
+CODEX='/usr/local/bin/codex'
+RESULT=Path('/work/tui-bootstrap-result.json')
+SDK_CAPTURE=Path('/work/tui-bootstrap-sdk.bin')
+# UI frames/queries need not end in LF. Force a separate control-marker line so
+# an actual first query cannot hide READY and deadlock scripted cancellation.
+READY=b'\nANV_CODEX_TUI_BOOTSTRAP_READY\n'
+DONE=b'\nANV_CODEX_TUI_BOOTSTRAP_DONE\n'
+OUTPUT_LIMIT=1<<20
+CONFIG=('approval_policy = "never"\n'
+        'sandbox_mode = "danger-full-access"\n'
+        'web_search = "disabled"\n'
+        '[analytics]\nenabled = false\n'
+        '[feedback]\nenabled = false\n'
+        '[otel]\nexporter = "none"\n')
+
+
+def command():
+    return [CODEX,'--strict-config','--no-daemon','--no-alt-screen','--sandbox','danger-full-access',
+            '--ask-for-approval','never','--cd','/work']
+
+
+def fresh_environment(work):
+    home=work/'.anv-tui-bootstrap-home'
+    codex=work/'.anv-tui-bootstrap-codex'
+    temporary=work/'.anv-tui-bootstrap-tmp'
+    for path in [home,codex,temporary]:path.mkdir(mode=0o700)
+    (codex/'config.toml').write_text(CONFIG)
+    if (codex/'auth.json').exists():raise ValueError('Empty auth required')
+    return {'PATH':'/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
+            'HOME':str(home),'CODEX_HOME':str(codex),'TMPDIR':str(temporary),
+            'TERM':'xterm-256color','LANG':'C.UTF-8','LC_ALL':'C.UTF-8',
+            'CODEX_TUI_DISABLE_KEYBOARD_ENHANCEMENT':'1',
+            'TOKIO_WORKER_THREADS':'2','RAYON_NUM_THREADS':'2'}
+
+
+def child_terminal():
+    os.setsid()
+    fcntl.ioctl(0,termios.TIOCSCTTY,0)
+
+
+def start_ui(slave,environment):
+    return subprocess.Popen(command(),stdin=slave,stdout=slave,stderr=slave,env=environment,
+                            close_fds=True,preexec_fn=child_terminal)
+
+
+def write_result(value):
+    raw=json.dumps(value,separators=(',',':')).encode()+b'\n'
+    if len(raw)>8192:raise ValueError('Result bound')
+    fd=os.open(RESULT,os.O_WRONLY|os.O_TRUNC|os.O_NOFOLLOW|os.O_CLOEXEC)
+    try:
+        info=os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1:raise ValueError('Ordinary result required')
+        remaining=memoryview(raw)
+        while remaining:
+            count=os.write(fd,remaining)
+            if count<=0:raise OSError('Result short write')
+            remaining=remaining[count:]
+        os.fsync(fd)
+    finally:os.close(fd)
+
+
+def private_sdk_capture():
+    # The guard supplies this exact empty public fixture candidate. Do not
+    # truncate a linked/foreign file before verifying the opened descriptor.
+    fd=os.open(SDK_CAPTURE,os.O_WRONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC)
+    try:
+        info=os.fstat(fd)
+        if (not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_size!=0 or
+                info.st_uid!=os.geteuid()):raise ValueError('Empty owned SDK capture required')
+        return fd
+    except BaseException:
+        os.close(fd);raise
+
+
+def main():
+    if (not __debug__ or len(sys.argv)!=1 or os.getuid()!=65534 or os.geteuid()!=65534 or
+            Path.cwd()!=Path('/work') or not all(os.isatty(fd) for fd in (0,1,2))):return 77
+    if os.path.lexists('/anv-agent-auth'):return 77
+    if any(name in os.environ for name in ['OPENAI_API_KEY','CODEX_API_KEY','ANTHROPIC_API_KEY','ANV_PROJECT_TOKEN']):return 77
+    environment=fresh_environment(Path('/work'))
+    master,slave=pty.openpty()
+    observer=os.dup(slave)
+    before=termios.tcgetattr(0)
+    original_flags={fd:fcntl.fcntl(fd,fcntl.F_GETFL) for fd in (0,1)}
+    child=None
+    raw_fd=-1
+    raw_hash=hashlib.sha256();raw_bytes=0;input_bytes=0;input_received=0
+    raw_mode=False;ready=False;inner_eof=False;limit_hit=False;adapter_refused=False
+    exit_method='natural';term_sent=None;kill_sent=None
+    geometry=os.get_terminal_size(0)
+    size=struct.pack('HHHH',geometry.lines,geometry.columns,0,0)
+    fcntl.ioctl(slave,termios.TIOCSWINSZ,size)
+    inner_original=termios.tcgetattr(observer)
+    adapter=QueryAdapter()
+    pending=bytearray(BASELINE)
+    replies=bytearray()
+    started=time.monotonic()
+    try:
+        raw_fd=private_sdk_capture()
+        tty.setraw(0,termios.TCSANOW)
+        for fd in (0,1):fcntl.fcntl(fd,fcntl.F_SETFL,original_flags[fd]|os.O_NONBLOCK)
+        os.set_blocking(master,False)
+        # No positional prompt or input text can start a model task. The only
+        # fixture keyboard bytes admitted below are ESC/Ctrl-C exit controls.
+        child=start_ui(slave,environment)
+        os.close(slave);slave=-1
+        with selectors.DefaultSelector() as watch:
+            watch.register(master,selectors.EVENT_READ,'ui')
+            watch.register(0,selectors.EVENT_READ,'input')
+            while True:
+                elapsed=time.monotonic()-started
+                status=child.poll()
+                if observer>=0:
+                    attrs=termios.tcgetattr(observer)
+                    if attrs[3]&(termios.ICANON|termios.ECHO)==0 and attrs!=inner_original:raw_mode=True
+                    if status is not None:os.close(observer);observer=-1
+                if not ready and (status is not None or (elapsed>=.5 and (raw_bytes or raw_mode)) or elapsed>=5):
+                    pending.extend(READY);ready=True
+                if status is None and elapsed>=12 and term_sent is None:
+                    child.send_signal(signal.SIGTERM);term_sent=time.monotonic();exit_method='term-signal'
+                if status is None and term_sent is not None and time.monotonic()-term_sent>=3 and kill_sent is None:
+                    child.kill();kill_sent=time.monotonic();exit_method='kill-signal'
+                if elapsed>=22:raise TimeoutError('Bounded actual UI collector')
+                if status is not None and inner_eof and not pending and (input_received or elapsed>=7):break
+                events=watch.select(.025)
+                for event,_ in events:
+                    if event.data=='ui':
+                        try:data=os.read(master,8192)
+                        except BlockingIOError:continue
+                        except OSError as error:
+                            if error.errno!=errno.EIO:raise
+                            data=b''
+                        if not data:
+                            if not adapter_refused:
+                                try:adapter.finish()
+                                except ValueError:adapter_refused=True
+                            inner_eof=True;watch.unregister(master);continue
+                        raw_bytes+=len(data)
+                        if raw_bytes>OUTPUT_LIMIT:
+                            limit_hit=True
+                            if child.poll() is None:child.kill();exit_method='output-bound'
+                            raise ValueError('Private UI capture bound')
+                        raw_hash.update(data)
+                        remaining=memoryview(data)
+                        while remaining:
+                            count=os.write(raw_fd,remaining)
+                            if count<=0:raise OSError('Private SDK capture short write')
+                            remaining=remaining[count:]
+                        if not adapter_refused:
+                            try:visible,response=adapter.feed(data)
+                            except ValueError:adapter_refused=True
+                            else:pending.extend(visible);replies.extend(response)
+                    else:
+                        try:data=os.read(0,16)
+                        except BlockingIOError:continue
+                        if not data:watch.unregister(0);continue
+                        if any(value not in (3,27) for value in data) or input_bytes+len(data)>8:
+                            raise ValueError('Exit controls only; no model prompt')
+                        input_received+=len(data)
+                        if input_received>8:raise ValueError('Exit control bound')
+                        if child.poll() is None:
+                            try:written=os.write(master,data)
+                            except OSError as error:
+                                if error.errno==errno.EIO and child.poll() is not None:written=0
+                                else:raise
+                            if written not in (0,len(data)):raise OSError('Exit control short write')
+                            input_bytes+=written
+                            if written and exit_method=='natural':exit_method='owner-control'
+                if len(pending)>65536 or len(replies)>4096:raise ValueError('Private UI queue bound')
+                if replies:
+                    try:count=os.write(master,replies)
+                    except BlockingIOError:count=0
+                    if count<0:raise OSError('Guest query reply short write')
+                    del replies[:count]
+                if pending:
+                    try:count=os.write(1,pending[:8192])
+                    except BlockingIOError:continue
+                    if count<=0:raise OSError('UI output short write')
+                    del pending[:count]
+                if status is not None and not inner_eof and elapsed>=20:
+                    # Preserve an explicit negative fact; the outer guard must
+                    # still freeze/export/kill and verify its own exact cleanup.
+                    break
+        code=child.wait(timeout=2)
+        if not ready:raise ValueError('Collector ready marker absent')
+        os.fsync(raw_fd);os.close(raw_fd);raw_fd=-1
+        result={'kind':'anv-codex-empty-auth-ui-bootstrap-1','official_process_started':True,
+                'child_waited':True,'exit_code':code,'exit_method':exit_method,
+                'raw_mode_observed':raw_mode,'output_observed':raw_bytes>0,
+                'output_bytes':raw_bytes,'output_sha256':raw_hash.hexdigest(),'input_bytes':input_bytes,
+                'input_received_bytes':input_received,
+                'terminal_eof':inner_eof,'output_limit_hit':limit_hit,
+                'guest_local_query_profile':'anv-codex-legacy-local-1',
+                'guest_local_adapter_refused':adapter_refused,
+                'guest_local_refusal':adapter.failure,'guest_local_previous_token':adapter.previous,
+                'guest_local_queries':dict(sorted(adapter.counts.items())),'guest_local_reply_bytes':adapter.reply_bytes,
+                'auth_file_created':(Path(environment['CODEX_HOME'])/'auth.json').exists(),
+                'provider_auth_supplied':False,'model_prompt_supplied':False,'full_product_completion':False}
+        write_result(result)
+        # This marker says collection/child join completed, never UI/model
+        # compatibility. The controller independently checks filter/exit facts.
+        deadline=time.monotonic()+2
+        remaining=memoryview(DONE)
+        while remaining:
+            try:count=os.write(1,remaining)
+            except BlockingIOError:
+                if time.monotonic()>=deadline:raise TimeoutError('Done marker bound')
+                time.sleep(.01);continue
+            if count<=0:raise OSError('Done marker short write')
+            remaining=remaining[count:]
+        return 0
+    finally:
+        if child is not None and child.poll() is None:
+            child.kill();child.wait(timeout=2)
+        if observer>=0:os.close(observer)
+        if slave>=0:os.close(slave)
+        os.close(master)
+        if raw_fd>=0:os.close(raw_fd)
+        termios.tcsetattr(0,termios.TCSANOW,before)
+        for fd,flags in original_flags.items():fcntl.fcntl(fd,fcntl.F_SETFL,flags)
+        if termios.tcgetattr(0)!=before:raise ValueError('Collector terminal restoration refused')
+
+
+if __name__=='__main__':
+    try:raise SystemExit(main())
+    except (OSError,ValueError,subprocess.SubprocessError,TimeoutError):
+        os.write(2,b'ANV_CODEX_TUI_BOOTSTRAP_REFUSED\n')
+        raise SystemExit(77)

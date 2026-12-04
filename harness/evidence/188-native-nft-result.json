@@ -1,0 +1,16 @@
+{
+  "source_head": "2a2298ed5cce07eda7a183175edfb5f9161a2384",
+  "run_id": 47274279215,
+  "job_id": 144844153321,
+  "artifact_id": 15811993219,
+  "zip_bytes": 2676,
+  "zip_sha256": "1ad71927b56e379149cb0516a415be9480d43ff10628b05141922accdac95a25",
+  "root_protocol": "PASS",
+  "isolated_kernel_roundtrip": "FAIL strict comparator",
+  "observed_kernel": "nft 1.0.9",
+  "observed_difference": "kernel readback elides redundant meta l4proto TCP before tcp payload; fixed IPv4/port/established/verdict retained",
+  "full_online_transaction": "NOT REACHED",
+  "real_codex": "SKIPPED before credential step",
+  "model_call": false,
+  "full_product_completion": false
+}

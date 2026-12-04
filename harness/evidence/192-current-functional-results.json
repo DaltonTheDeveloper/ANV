@@ -1,0 +1,56 @@
+{
+  "source_head": "b4d9297e521e2ce047d03933080fc6ce5aba7e66",
+  "credential_free_run_id": 47293656525,
+  "native_run_id": 47293655904,
+  "native_online_policy": {
+    "job_id": 144907857620,
+    "result": "PASS"
+  },
+  "actual_codex_image_capability": {
+    "job_id": 144908846439,
+    "step_result": "PASS",
+    "overall_job_result": "FAIL at later owned OpenSSH join"
+  },
+  "actual_openssh": {
+    "result": "CAPABILITY_REACHED_JOIN_UNPASSED",
+    "auth_callback_count": 1,
+    "same_connection_capability_reached": true,
+    "public_request_sent": false,
+    "provider_auth_supplied": false,
+    "agent_executed": false,
+    "result_authority": false,
+    "cleanup_authority": false,
+    "last_producer_stage": "owned-openssh-join",
+    "failed_predicate": "UNKNOWN; closed diagnostics added for next native run",
+    "artifact_id": 15820687790,
+    "zip_bytes": 1598,
+    "zip_sha256": "2d7f65d01b76137b802ac06c61262b4581a40ebd54f5bb1089915ee46cdc20de"
+  },
+  "native_core_all_six_including_private_auth_import_tests": "PASS by exact-source job step status; full bundles not reread",
+  "native_owner_preparation": {
+    "linux/amd64": "PASS",
+    "linux/arm64": "PASS",
+    "darwin/amd64": "PASS",
+    "darwin/arm64": "PASS"
+  },
+  "windows_owner_preparation": {
+    "both_architectures": "FAIL; native core PASS",
+    "amd64_inspected_receipt": "Native protected directory creation PASS; PowerShell7 installer exits1, stderr119B; cause unknown, not timeout",
+    "amd64_artifact_id": 15820418444,
+    "amd64_zip_bytes": 2356,
+    "amd64_zip_sha256": "57da6f8ec46ba0d83721d6714c5f0aaf51c10cf194ed200fc446f642d0a36c56"
+  },
+  "macos_homebrew": {
+    "both_architectures": "FAIL; native core and owner preparation PASS",
+    "arm64_inspected_receipt": "Fresh private primary group and no-sudo check PASS; driver raises PermissionError traversing evidence path before package/network controls; specific ancestor cause unknown",
+    "arm64_artifact_id": 15820838440,
+    "arm64_zip_bytes": 2085,
+    "arm64_zip_sha256": "6cce97158d9b35e7341ef9952a863ec461a1487a9db64f84752da501003d2af3"
+  },
+  "native_candidate_assembly": "SKIPPED",
+  "provider_auth_read_or_sent": false,
+  "actual_model_executed": false,
+  "real_agent_workflow": "UNPASSED; last real-mode secret availability check was empty; preflight-only mode does not read it",
+  "current192_changes_native_qualified": false,
+  "full_product_completion": false
+}

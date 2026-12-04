@@ -1,0 +1,18 @@
+=== RUN   TestNativeApplicationBundleRevalidatesOriginalObjects
+=== RUN   TestNativeApplicationBundleRevalidatesOriginalObjects/bytes
+=== RUN   TestNativeApplicationBundleRevalidatesOriginalObjects/manifest
+=== RUN   TestNativeApplicationBundleRevalidatesOriginalObjects/extra
+=== RUN   TestNativeApplicationBundleRevalidatesOriginalObjects/replacement
+    bundle_test.go:234: synthetic bundle: live_rename_succeeded=true
+=== RUN   TestNativeApplicationBundleRevalidatesOriginalObjects/hardlink
+=== RUN   TestNativeApplicationBundleRevalidatesOriginalObjects/root-alias
+    bundle_test.go:234: synthetic bundle: live_rename_succeeded=true
+--- PASS: TestNativeApplicationBundleRevalidatesOriginalObjects (1.55s)
+    --- PASS: TestNativeApplicationBundleRevalidatesOriginalObjects/bytes (0.45s)
+    --- PASS: TestNativeApplicationBundleRevalidatesOriginalObjects/manifest (0.28s)
+    --- PASS: TestNativeApplicationBundleRevalidatesOriginalObjects/extra (0.16s)
+    --- PASS: TestNativeApplicationBundleRevalidatesOriginalObjects/replacement (0.11s)
+    --- PASS: TestNativeApplicationBundleRevalidatesOriginalObjects/hardlink (0.17s)
+    --- PASS: TestNativeApplicationBundleRevalidatesOriginalObjects/root-alias (0.18s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/nativeapp	2.616s

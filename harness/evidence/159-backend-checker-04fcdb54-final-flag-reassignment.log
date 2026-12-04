@@ -1,0 +1,5 @@
+--- FAIL: TestPodmanLivePublicationFullBoundaryPreservation (0.00s)
+    podman_live_publication_test.go:342: finite mode flag reassigned, shadowed or otherwise used
+FAIL
+FAIL	github.com/DaltonTheDeveloper/ANV/internal/guard	0.011s
+FAIL

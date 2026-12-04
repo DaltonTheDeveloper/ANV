@@ -1,0 +1,97 @@
+{
+  "pr_head_commit": "a1f4b61953d7636ea9ca32598d248622d9d0e429",
+  "actual_checkout_commit": "ee0483a0ae0a59359a55df0d773848d25343bd9a",
+  "identical_full_git_tree": "2d52f127ed397f61a0862bc1324fa8942dacaf28",
+  "run_id": 47032121865,
+  "job_id": 143999253863,
+  "artifact_id": 15684685724,
+  "api_digest": "sha256:9d8b975dc073aad1e7795d8a98f9235ae50c84d7d6233470c7c73fe50d0304df",
+  "size": 179589,
+  "archive": "harness/evidence/144-layered-amd64-signed-pty-failed.zip",
+  "qualification_pass": false,
+  "case": "true-full",
+  "stage": "finish",
+  "actual_guest_markers": [
+    "24x80",
+    "40x100",
+    "guest interrupt",
+    "TTY subprocess"
+  ],
+  "missing_markers": [
+    "created Go test",
+    "DONE",
+    "protected case END"
+  ],
+  "tail_kinds": [
+    "exec-create-ack",
+    "exec-start-begin",
+    "exec-resize-begin",
+    "exec-resize-ack",
+    "exec-resize-begin",
+    "exec-resize-ack"
+  ],
+  "original_termios_restored_before_fixture_cleanup": true,
+  "fixture_forced_kill": false,
+  "product_error": "Podman Work agent outcome unresolved",
+  "cause_established": false,
+  "patch_or_cleanup_qualified": false,
+  "additional_failed_artifacts": [
+    {
+      "id": 15684234023,
+      "job_id": 143999254284,
+      "name": "podman-pty-arm64-pty-signed",
+      "size": 184501,
+      "digest": "sha256:fb3afba827545f32aee6d4a7319ab3e45231d497a62d2f9c5ff217da582006c4",
+      "archive": "harness/evidence/144-layered-failed-podman-pty-arm64-pty-signed.zip",
+      "actual_checkout_commit": "ee0483a0ae0a59359a55df0d773848d25343bd9a",
+      "case_reports": [
+        {
+          "qualification_pass": false,
+          "error_type": "AssertionError",
+          "error_stage": "finish",
+          "original_termios_restored_before_fixture_cleanup": true,
+          "fixture_forced_kill": null,
+          "failed_interaction": {
+            "case": "true-full",
+            "offset": 0,
+            "stage": "finish",
+            "queries": 2,
+            "next_query": 429.007285121,
+            "stage_deadline": null,
+            "stage_times_seconds": {
+              "initial-control": 89.516,
+              "initial-size": 98.359,
+              "changed-control": 98.36,
+              "changed-size": 110.167,
+              "interrupt": 110.168,
+              "finish": 110.168
+            },
+            "restored_before_fixture_cleanup": false
+          }
+        }
+      ],
+      "failure_lines": [
+        "    created_test.go:8: ANV_REVIEWED_CREATED_TEST",
+        "    podman_work_acceptance_linux_test.go:218: integrated finite Work 752381e1c83a992007a976cb3ab84ae0 Podman Work exact cleanup: guard refused: controlled Podman mutation outcome unresolved",
+        "    podman_work_acceptance_linux_test.go:124: failed synthetic owner/runtime directory retained: /tmp/anv-native-podman-work-3698188515",
+        "--- FAIL: TestPodmanWorkNormalNative (169.82s)",
+        "    --- FAIL: TestPodmanWorkNormalNative/true-full (169.82s)",
+        "FAIL"
+      ],
+      "failure_tail_kinds": [
+        [
+          "exec-start-begin",
+          "exec-resize-begin",
+          "exec-resize-ack",
+          "exec-resize-begin",
+          "exec-resize-ack",
+          "exec-terminal-ack",
+          "pause-begin",
+          "pause-ack",
+          "work-seal",
+          "container-remove-begin"
+        ]
+      ]
+    }
+  ]
+}

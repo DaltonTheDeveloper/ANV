@@ -1,0 +1,7 @@
+# Phase171 documentation-only follow-up
+
+Read the complete new `docs/NATIVE_APPLICATIONS.md` and only the added bundle paragraph in README.md. No tests, source edits, history replay, application execution, provider or native operations. The original final report and manifest remain byte-for-byte unchanged; all 23 reviewed source hashes still match.
+
+No scope drift or additional concrete finding. Both texts describe keyless preparation only, with fresh six-target acceptance pending. The guide accurately identifies native-binary-1 as a preparation format, one binary up to 128 MiB, CLI OS/build-target and header/dependency limits rather than hardware or behavior proof, private source and parent/protected Windows DACL, attribute refusal without stripping, retained partial/completed output on failure, and sampled integrity under trusted owner namespaces. Status/digest is not a reservation or execution approval. Runtime plugin/code discovery, owner approval, launch, credential delivery and Windows creation-time containment/crash-gap requirements are explicitly left unsupported. Full native/VM/WSL2/online/release gates are not waived.
+
+The examples copy and check code only. The guide explains that vault-init is used solely to create a private directory and imports no values. No staged executable is launched by either new command. Author-reported full checks are separate from this prose-only review; no additional native qualification is inferred.

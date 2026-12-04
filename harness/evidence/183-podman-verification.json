@@ -1,0 +1,47 @@
+{
+  "classification": "ORIGINAL_NATIVE_TWO_ARCH_PODMAN_FINITE_LOOPBACK_COMPONENT_ONLY",
+  "rows": [
+    {
+      "id": 15803793445,
+      "name": "podman-finite-work-amd64-remote-signed",
+      "bytes": 226090,
+      "digest": "sha256:527d5a62df5604cb5a1fc5095a3d82fb083051575f87eb350f81cce06556441b",
+      "source": "688ef9449fac89f82a9b73bb6034a0bf4974fddc",
+      "run_id": 47253707959,
+      "actual_checkout": "d6b494305c99d328a8793b9222d08fdb468e1801",
+      "full_tree": "bc841d495ff9fec37edeb8af0ae19ef24fcb510b",
+      "api_zip_digest_size_regular_inventory_eof_checked": true,
+      "strict_source_stream_patch_journal_process_reader_pass": true,
+      "five_cases_five_transactions": true,
+      "candidate_sha256": "e821349b0ffbbd26b4937b87ff135d22e5c58ee36b7a54497fc9d74045a56fa3",
+      "same_package_binary_as_prior_native": true,
+      "native_prelude_fingerprint_matches": true,
+      "native_prelude_independently_replayed": false,
+      "full_product_completion": false
+    },
+    {
+      "id": 15804790667,
+      "name": "podman-finite-work-arm64-remote-signed",
+      "bytes": 229899,
+      "digest": "sha256:9d122ec099a000cf38c55af716f7744d1d2613468f23565f99bcdd8240c88c68",
+      "source": "688ef9449fac89f82a9b73bb6034a0bf4974fddc",
+      "run_id": 47253707959,
+      "actual_checkout": "d6b494305c99d328a8793b9222d08fdb468e1801",
+      "full_tree": "bc841d495ff9fec37edeb8af0ae19ef24fcb510b",
+      "api_zip_digest_size_regular_inventory_eof_checked": true,
+      "strict_source_stream_patch_journal_process_reader_pass": true,
+      "five_cases_five_transactions": true,
+      "candidate_sha256": "b65d5ec12d46d032c43a2ba88afe68591e2792d25828b8154562706afe60985c",
+      "same_package_binary_as_prior_native": true,
+      "native_prelude_fingerprint_matches": true,
+      "native_prelude_independently_replayed": false,
+      "full_product_completion": false
+    }
+  ],
+  "independent_native_execution": false,
+  "prior_timeout_cause": "unknown",
+  "prior_timeout_diagnosed_by_new_pass": false,
+  "vm_qualified": false,
+  "online_qualified": false,
+  "full_product_completion": false
+}

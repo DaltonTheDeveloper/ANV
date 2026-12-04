@@ -1,0 +1,22 @@
+{
+  "baseline": "6de2114f8e24047d6dceb4a434ed22b2445dfab8",
+  "baseline_blob_sha256": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e",
+    "cmd/anv/main.go": "e75ca43d294dee20d54d0a905286bfda9f0554534d9222c1597fcd2259a49bfe",
+    "internal/guard/work.go": "e45c36fb72f1224f6cd058f01322c5296397eb807d49ad36c4326e99a3fcf0e6",
+    "internal/guard/backend.go": "5951733af54b260acbe187b0ddc51ae33b65d505ec97092d66ac90c4db925030",
+    "internal/guard/journal.go": "0bf4c1959ad1c80f1da6e059c06b641113de5ed15eb57ce224121c5ea87e8920",
+    "harness/workspace.sh": "702dc46ce7cc3a9dc6ed2efc5753b08b54af259fe829acad8328e21c40fa95ce",
+    "harness/workspace_signals.py": "8d92d9d66485d960dc0f3d562fbd76a3bcac0333c95503cde1298c7dddded5e9",
+    "harness/probe/main.go": "27c0c4a7a0fa7e2787ec13e750b8cfeb6d17271a69809899a3efad70aef21a50"
+  },
+  "design_path": "docs/design/WORKSPACE_PTY.md",
+  "design_sha256": "28fb58b9de11547fea61e11efa4dae9f451507aa44f7bc300fed8c622162127d",
+  "design_copy": "/workspace/scratch/anv-backend-workspace-pty-design-6de2114.md.txt",
+  "scope": "Earlydesign only; product implementation begun during review is not attested.",
+  "report": {
+    "path": "/workspace/scratch/anv-backend-workspace-pty-early-review-6de2114.md",
+    "sha256": "ea3fb3b795b77eec61d350c7dd3a357396448b37d039bcaf0a70872b3b4daa35"
+  }
+}

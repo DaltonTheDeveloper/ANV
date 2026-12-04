@@ -1,0 +1,31 @@
+{
+  "python_ast": "PASS",
+  "results": [
+    {
+      "target": "linux/amd64",
+      "argv": [
+        "/workspace/scratch/toolchain/go/bin/go",
+        "test",
+        "-c",
+        "-o",
+        "/workspace/scratch/anv-retirement-review-kkcvbiwe/review-builds/linux-amd64.test",
+        "./internal/guard"
+      ],
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "target": "linux/arm64",
+      "argv": [
+        "/workspace/scratch/toolchain/go/bin/go",
+        "test",
+        "-c",
+        "-o",
+        "/workspace/scratch/anv-retirement-review-kkcvbiwe/review-builds/linux-arm64.test",
+        "./internal/guard"
+      ],
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

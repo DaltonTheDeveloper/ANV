@@ -1,0 +1,11 @@
+{
+  "controls": "initial 5 PASS0.169s; final test-only refresh1 PASS0.230s",
+  "initial_review_sha256": "a7d1deb4f2db5afe041bf82c88256550abc5950a49c9a88e360435d9df9ccfe9",
+  "kind": "anv191-windows-owner-security-review-1",
+  "review_sha256": "e7efce1f403e8cef8e69a356aca6cce40e39ce82a14443890a18190bc4f63019",
+  "source_sha256": {
+    "harness/online_acceptance_platform.py": "829922aab1bb5497a0ef339602c64efd24e710a1f51bfb6710485bf97f2f3c1d",
+    "harness/online_agent_acceptance.py": "1f9cbbbc7f788da738116d1ba18c24a2740ec2af100c29ea6a66dc14eb1dc3a2",
+    "harness/test_online_agent_acceptance.py": "6bee2b7aae9c0c48f0acb8a347945566c8ad45166b57a2a642b929974fd64249"
+  }
+}

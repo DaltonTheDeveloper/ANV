@@ -1,0 +1,7 @@
+# Actual Codex image preflight test
+
+Added one test only: TestOnlineCodexImageNative in online_acceptance_linux_test.go. It reuses ANV_REQUIRE_ONLINE_NATIVE, ANV_TEST_ONLINE_IMAGE/POLICY/EVIDENCE_DIR and the existing bounded fixture reader. Explicit native root/image prerequisites and strict canonical public policy are required before allocation. It creates a fresh retained owner-private runtime state and calls only the existing CheckOnlineChangesWithState with a four-minute fixture context. Original policy bytes must remain unchanged. ANV_ONLINE_CODEX_IMAGE_PREFLIGHT_PASS is emitted only after the checked API capability/cleanup returns successfully.
+
+No provider credential environment/file, model operation, project payload, new production primitive, image asset, workflow or shell change was introduced. The existing capability uses generated public files and synthetic bootstrap auth, and the reviewed image executes its reserved source-free TLS/tool path. The test does not remove retained state or attempt recovery on failure. Root will run it on the actual locked Codex image after build and before real key staging.
+
+Local race checks: default invocation explicitly SKIP (1.016s), with no success marker; required flag at UID1000 explicitly FAIL (0.016s) with the fixed native-root refusal, no skip and no success marker. These were expected refusal controls, not native acceptance. Actual root/image preflight remains pending and real-model acceptance still requires the separately limited test account.

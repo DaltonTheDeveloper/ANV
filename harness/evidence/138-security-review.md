@@ -1,0 +1,34 @@
+# 138 bounded independent security review
+
+Baseline `8d132b91b3679de31a82ac5b2fb9f9ce4bdaaced`, uncommitted private finite Podman Work integration. Read-only production repository; reviewed cleanup/recovery, handover/checked native closure, purpose/seal/ACK/budget model and the narrow structural-test adjustment. No provider/daemon/network/privileged operation, downloaded executable, production edit or delegation. Exact initial/final copies and offline logs are under `/workspace/scratch/anv-security-138-6v7lsunz`.
+
+**No unresolved confirmed finding remains in this bounded scope.** Two source-contract gaps were found and corrected below. This is permission to proceed to actual qualification work, not a claim that the new cleanup barrier or workflow has passed installed-runtime tests. Public admission, PTY and active-cancellation cleanup remain false; all80 gates remain pending.
+
+## F1 — Medium: retirement was not revalidated at destructive/final boundaries — fixed
+
+The initial cleanup source observed retirement once after container DELETE ACK, then advanced through volume deletion and done using that earlier snapshot (initial read podman_work_cleanup_linux.go181–209). This omitted the explicit080 repeated-quiescence contract. No late-task survival/race was reproduced.
+
+Final source adds retired(ctx) at cleanup file148–156, bracketed by complete cleanup binding/journal validation. It is required after durable volume-remove-begin and immediately before the sole volume DELETE (218), and again after volume-absent before checked native closure/done (225). Failure yields no mutation retry, result or completion. The first pre-fix excerpt was observed before the first copied snapshot; only final exact file bytes are attested by the manifest, not an invented pre-fix full-file hash.
+
+## F2 — Medium: parent absence lacked a postcheck of named ancestry — fixed
+
+Initial linuxVolumeParent.absent reopened named root/graph/volumes before raw final-name ENOENT, but afterward checked only held descriptor identities and p.current(), which validates the profile root. If the named volumes ancestor changed during observation, the old held directory could be absent while the current named directory contained a parent. The normal binding validates the graph role, not the volumes child. This was a static before/after identity-contract gap, not a reproduced guest escape or hostile-root exploit.
+
+Final volume_parent_linux.go112–153 factors cleanupAncestryCurrent, checking held AND freshly named root/graph/volumes, root continuity and checked temporary descriptor closure. absent155–172 invokes it before and after the exact no-follow/NO_XDEV final ENOENT, while also requiring the original held parent inode unlinked. Pre-fix full source remains in the first snapshot; final source is separate.
+
+## Other reviewed invariants
+
+- sealWorkCleanup46–85 requires healthy original association, paused native proof, explicit Work purpose, no pending exec/resize and budget. Under serialization it irreversibly closes the old owner, transfers only original non-data custody, successfully closes the original Data FD and validates binding BEFORE first seal bytes. Any append failure stops that writer and closes under lease. A complete surviving unpoisoned seal can only grant fresh cleanup under the stated pre-write semantics; it does not attest the original append return or permit Work/patch recovery. Visible poison/invalid tails still refuse; no unsupported rollback-protection claim.
+- remove159 onward requires the exact unspent paused Present CID, original PID/lifetime/parent and owned volume, marks the capsule used before begin, submits each DELETE at most once and requires real ACKs. Lost/error results never become absent/completed from API absence alone. Native retirement, API container absence, exact volume/parent observations and checked closure precede done. No legacy cleanup, prune, name adoption, host unmount/removal or retry fallback is reachable here.
+- recovery12–76 acquires the exact independently bound journal lease, admits only a complete unspent Work seal with no deletion boundary, freshly verifies native locator/parent and closes its temporary Data FD before first DELETE. It never constructs journaledPodman or returns selected files. Already-spent/done/unknown histories do not gain mutation authority. Checked cleanup errors suppress success.
+- The early purpose marker cannot be retrofitted into historical provider prefixes. Work sealing bars subsequent live operations. New delete ACKs distinguish actual receipts from absence; the eight-record closing reserve includes seal, both begin/ACK/absence triples and done. Seed TAR/base64 and total operation capacity are computed before resources. Resize metadata is bounded but actual resize/PTY is not implemented or qualified by this finite increment.
+- The structural regression normalizes exactly one added sealed-state refusal, requires that occurrence count, then checks the original pinned function digest; it adds the sealed-association negative. It does not repin an arbitrary changed body.
+- Root separately found the test-only automatic t.TempDir cleanup issue. Final native fixtures now retain/log generated failed owner/state directories and remove them only on success; static follow-up confirmed both sites. The fixture tests original Data closure/no resumed Work and fresh-process cleanup. These additions were compiled, not run as native acceptance here.
+
+## Actual checks and limits
+
+Copied focused offline race suite: four new seed/model/budget/preflight groups plus original-association and full-boundary preservation PASS6.731s. After final ancestry/fixture edits, a fresh copied final-source run of exact ACK-order and pinned-boundary tests PASS1.248s, compiling all guard test files. ANV_/GIT_ fixture variables were scrubbed; dependencies/toolchain offline. git diff --check passed. No native/provider test was run, and no synthetic metadata ACK is described as a live resource receipt.
+
+Actual AMD64/ARM64 product orchestration, first-DELETE semantics, ACK/retirement/parent absence, unpromoted seal faults, lost replies, process crash/retained prefixes and close/identity faults still need their corresponding native evidence. This review does not certify general preexisting measurement/close helpers, full lost-reply recovery, interactive streams/PTY, active cancellation cleanup, public CLI owner-authority reload or other platform/VM/WSL2/online scope. The finite internal returned-map API is not public admission. Current source changes invalidate inheritance of the older artifact proof; RELEASE_GATE now says refresh required, and contract additions record only partial progress with80 pending.
+
+Source references/line numbers refer to the exact final hashes in `/workspace/scratch/anv-138-security-review.hashes.json`. No merge/publication or full-product readiness follows.

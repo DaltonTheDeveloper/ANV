@@ -1,0 +1,44 @@
+[
+  {
+    "case": "positive",
+    "expected_pass": true,
+    "observed_pass": true,
+    "exit_code": 0,
+    "provider_sha256": "53b326148528a5c568f27b0bf0a8d6874ffbec6ec8958681f0c056fa8b14b51f"
+  },
+  {
+    "case": "legacy-mode-true",
+    "expected_pass": false,
+    "observed_pass": false,
+    "exit_code": 1,
+    "provider_sha256": "2622bb747b47b4813142a8b40b1aa82cd2b8920e6b1a3d60003c2a4d408b35e1"
+  },
+  {
+    "case": "missing-postnative",
+    "expected_pass": false,
+    "observed_pass": false,
+    "exit_code": 1,
+    "provider_sha256": "b1c836d03f4a72854e2f3f07ae5d13d4745ad465269c52e81aae8be0014c3659"
+  },
+  {
+    "case": "third-projected-branch",
+    "expected_pass": false,
+    "observed_pass": false,
+    "exit_code": 1,
+    "provider_sha256": "1a40e6a95fb4d3881ce478926f57d6317bd6da6097d7cf5bf9a7dc6b42bc31d5"
+  },
+  {
+    "case": "flag-reassignment",
+    "expected_pass": false,
+    "observed_pass": true,
+    "exit_code": 0,
+    "provider_sha256": "fb8655460e24f1f4dcd856ff3049cadb464974eb703a483fc1f55f56ad175b4c"
+  },
+  {
+    "case": "shadow-init",
+    "expected_pass": false,
+    "observed_pass": true,
+    "exit_code": 0,
+    "provider_sha256": "5e2cc52e024d0b2299727c6537886d35bb023369c5e56135f0b5d3cef58f38af"
+  }
+]

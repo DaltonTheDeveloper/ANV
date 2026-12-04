@@ -1,0 +1,55 @@
+{
+  "review_base": "1ccec0b4e84265d3d18fb89578d277eaee7bd6bd",
+  "scope": "bounded read-only phase154 fixture/shard review; no native/provider execution; runtime production source unchanged",
+  "report": {
+    "path": "harness/evidence/154-backend-review.md",
+    "sha256": "680258f3724775c5dde595c0a83de5aa81196fa56a17607278bfdf5381164d6e"
+  },
+  "initial_sources": {
+    ".github/workflows/podman-work.yml": "1f7583d39b9b859b661d4ec65f6a91775bbb236d612acae3d33deb2ca660b8c0",
+    "harness/completion.py": "b0810662f548807a8c4cd75ee80fb8013a92b7d0662853efd8de65f9a7edf7ef",
+    "harness/podman_discovery.py": "f17d35edef94e3967610d30ff5ccb60550b04e89406eceb4383180bf60225bb4",
+    "harness/probe/changes_linux.go": "fb3243828ad3e759062bf2851e687077eea08e7ee4962b1e046fccf20ed7ab59",
+    "harness/podman_work_finite_cancel.py": "1f8db9b2f92b3d3f2fed146409b88f1a8797cbf61cf3a9d554937636cfd28888",
+    "harness/test_podman_work_finite_cancel.py": "a4b6a0ed48ed95c1ed09c4ad395bdf406101b8df738d446b7164d0c5801d61fe",
+    "internal/guard/podman_cancel_acceptance_linux_test.go": "bf302bd41795e9b42939404be99361ccb8f15adb47e2fc07bfcf05405c5c9346",
+    "internal/guard/podman_cancel_control_linux_test.go": "5934ae9d9257b94ed1e0db615c04b3c0e3a61af3743a2c5d85cd7b75cec54fd7",
+    "internal/guard/podman_work_acceptance_linux_test.go": "77a51d0c6ef3d65d1d302bf4408a3b8a1512d455c1f5aec3febc60313e02710b",
+    "internal/guard/podman_finite_owner_acceptance_linux_test.go": "5ac95b7769f8bac04e06efeb0dc7bc4e07fc60be6245e82d8c2311616f0f8d29",
+    "internal/guard/podman_finite_cancel_acceptance_linux_test.go": "441d2ed2ff93cb181289312d74806892cd25134fa8c5e023b39ed4ef92def53b",
+    "internal/guard/podman_finite_cancel_control_linux_test.go": "b31514235e698ec4730c610fe4ee9d6028b2481d35773cf200fb1691ee0ad567"
+  },
+  "reviewed_sources": {
+    ".github/workflows/podman-work.yml": "1f7583d39b9b859b661d4ec65f6a91775bbb236d612acae3d33deb2ca660b8c0",
+    "harness/completion.py": "b0810662f548807a8c4cd75ee80fb8013a92b7d0662853efd8de65f9a7edf7ef",
+    "harness/podman_discovery.py": "c33a131c708b09d83fd450188133dc25c68d69e1a63b1dea296f64e456dd0c67",
+    "harness/probe/changes_linux.go": "fb3243828ad3e759062bf2851e687077eea08e7ee4962b1e046fccf20ed7ab59",
+    "harness/podman_work_finite_cancel.py": "b8db30af7a78e085f16aef2af2f504820147d5b01ae1425d832c5a3f97b96b90",
+    "harness/test_podman_work_finite_cancel.py": "2319d7a93737de61a3decb3b1a308f3dd4d19955ea348a00c87f280a877cdc5f",
+    "internal/guard/podman_cancel_acceptance_linux_test.go": "bf302bd41795e9b42939404be99361ccb8f15adb47e2fc07bfcf05405c5c9346",
+    "internal/guard/podman_cancel_control_linux_test.go": "5934ae9d9257b94ed1e0db615c04b3c0e3a61af3743a2c5d85cd7b75cec54fd7",
+    "internal/guard/podman_work_acceptance_linux_test.go": "de118c2f201318b9082aaa41d6963312c572cd811fa9443de41cb5276034e35d",
+    "internal/guard/podman_finite_owner_acceptance_linux_test.go": "7e17c2ecf8d655bf802e4c816bd57ba9ec2067df25b21b06fee5804b5f27dd0e",
+    "internal/guard/podman_finite_cancel_acceptance_linux_test.go": "441d2ed2ff93cb181289312d74806892cd25134fa8c5e023b39ed4ef92def53b",
+    "internal/guard/podman_finite_cancel_control_linux_test.go": "b31514235e698ec4730c610fe4ee9d6028b2481d35773cf200fb1691ee0ad567"
+  },
+  "preserved_reviewer_artifacts": {
+    "/workspace/scratch/anv-154-backend-ubdt1zz4/initial-hashes.json": "d94cdb86367a365b219b356de54277609bd8290a59787bca3b0c761b640fc0d5",
+    "/workspace/scratch/anv-154-backend-ubdt1zz4/final-hashes.json": "39e398d0a3d8d1823dcf68cbf2b51874f3190bfba388eb0d6910322d146cb7dc",
+    "/workspace/scratch/anv-154-backend-ubdt1zz4/initial.diff": "1e529861bc08dc23071588664441622d3e2cbffc4656dd4bf090fe51e12e5389",
+    "/workspace/scratch/anv-154-backend-ubdt1zz4/reviewer-focused-go.log": "70023465eb287525eaf18adea5023b4d8a24125a546faa1464bcc04534ee80ac",
+    "/workspace/scratch/anv-154-backend-ubdt1zz4/reviewer-final-python.log": "4d08c1b1f5ea9901e69283c1d807e1a8378be327bdbcbbc487af11b384ce8e68",
+    "/workspace/scratch/anv-154-backend-ubdt1zz4/optimized-validator-control.py": "2d7c2ec084079344f59eb590c35efc6fcb1b3904a27dbec9dd9e40cb7e4fa5c7",
+    "/workspace/scratch/anv-154-backend-ubdt1zz4/optimized-validator-control.log": "4dd89ba3409639a07826ed29dcd86ad4aef114911fdade170a4feff739ffb552",
+    "/workspace/scratch/anv-154-backend-ubdt1zz4/initial-fresh-optimized-import.log": "970529869ee34995eb37f09860a02a6ea4638831a64d003929bd8107aee1e3e2"
+  },
+  "tests": {
+    "focused_go_race": "PASS 1.962s, initial snapshot; three groups",
+    "initial_python_format": "PASS 4 groups 0.008s",
+    "final_python_format": "PASS 5 groups 0.057s, includes optimized-import refusal"
+  },
+  "native_execution": false,
+  "public_admission_qualified": false,
+  "full_product_qualified": false,
+  "optimization_control_scope": "Initial isolated optimize=2 module reused a nonoptimized cached podman_work_pty dependency; fresh original import already refused through the preexisting transitive guard. New direct guard is independent hardening, not repair of a demonstrated fresh-driver bypass."
+}

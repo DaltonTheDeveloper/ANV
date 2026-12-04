@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/workspace/scratch/toolchain/go/bin/go",
+    "test",
+    "-race",
+    "-count=1",
+    "-timeout=45s",
+    "-run",
+    "^TestPodmanRemove(ExchangeBudget|ReceiptStillRequired|PreCancelledDoesNotDispatch)$",
+    "./internal/guard"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 16.898,
+  "environment": "ANV_* removed; local Go1.27.4; GOPROXY=off GOSUMDB=off; no daemon/provider"
+}

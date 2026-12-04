@@ -1,0 +1,58 @@
+PASS154operative files unchanged
+Full product incomplete: 80/80 gates remain
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.887s
+
+OK
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.196s
+
+OK
+PASS unchanged synthetic positive; not native evidence
+PASS rejected all-exec-reads-absent
+PASS rejected created-read-absent
+PASS rejected terminal-read-absent
+PASS rejected created-read404
+PASS rejected terminal-read404
+PASS rejected preflight-after-create
+PASS rejected prior-ack-after-next-request
+PASS rejected ack-directory-before-close
+PASS rejected inspect-before-create-reply
+PASS all9 synthetic trace regressions
+PASS synthetic positive sync-before-exec; not native evidence
+PASS rejected sync-before-exec/empty-trace
+PASS rejected sync-before-exec/missing-post
+PASS rejected sync-before-exec/bad-status
+PASS rejected sync-before-exec/prefix-hash
+PASS rejected sync-before-exec/early-next-record
+PASS rejected sync-before-exec/missing-directory
+PASS rejected sync-before-exec/missing-preflight
+PASS rejected sync-before-exec/deadline
+PASS rejected sync-before-exec/subsequent-io
+PASS rejected sync-before-exec/result-leak
+PASS rejected sync-before-exec/cleanup-missing
+PASS rejected sync-before-exec/promoted-tail
+PASS rejected sync-before-exec/authority
+PASS rejected sync-before-exec/wrong-phase
+PASS rejected sync-before-exec/wrong-check-name
+PASS synthetic positive phase-during-ack; not native evidence
+PASS rejected phase-during-ack/empty-trace
+PASS rejected phase-during-ack/missing-post
+PASS rejected phase-during-ack/bad-status
+PASS rejected phase-during-ack/prefix-hash
+PASS rejected phase-during-ack/early-next-record
+PASS rejected phase-during-ack/missing-directory
+PASS rejected phase-during-ack/missing-preflight
+PASS rejected phase-during-ack/deadline
+PASS rejected phase-during-ack/subsequent-io
+PASS rejected phase-during-ack/result-leak
+PASS rejected phase-during-ack/cleanup-missing
+PASS rejected phase-during-ack/promoted-tail
+PASS rejected phase-during-ack/authority
+PASS rejected phase-during-ack/wrong-phase
+PASS rejected phase-during-ack/wrong-check-name
+PASS both synthetic positives and30 negative controls; no native acceptance
+PASS fullproduct refuses80pending
+PASS optimized replay refused

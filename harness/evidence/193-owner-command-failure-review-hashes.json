@@ -1,0 +1,17 @@
+{
+  "baseline_head": "392ae317cb1c05e750e56048f32f730195481c7e",
+  "snapshot": "/workspace/scratch/anv193-owner-failure-review-vpjk8fi5",
+  "files": {
+    "harness/online_worker_fixture.py": "4b63ae07d08106179810a07fa0fe90dabae1a6c97fb4d6bc2681e230cf2db592",
+    "harness/run_online_owner_acceptance.py": "975c702d3f58c394e8d686a83f3889f72bab8fdcfb741d4dac609dc9b9d03b01",
+    "harness/test_online_owner_launcher.py": "b63ff5c85b5a5377988c44e514e53da64db2276080ce9f2ef21c0b532d3726f0"
+  },
+  "report": "/workspace/scratch/anv193-owner-command-failure-independent-review.md",
+  "report_sha256": "5e63795c391a213d54dc66b92507e2f30f1167a34e63516c01c91232c531681c",
+  "verdict": "no scoped blocker found",
+  "new_focused_test_groups": {
+    "pass": 3,
+    "seconds": 0.037
+  },
+  "native_root_provider_model_execution": false
+}

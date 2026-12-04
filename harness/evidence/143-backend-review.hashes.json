@@ -1,0 +1,24 @@
+{
+  "base_commit": "13a0a85f8224cec9e368f1a26490347ee7d1fd99",
+  "head_at_review": "13a0a85f8224cec9e368f1a26490347ee7d1fd99",
+  "scope": "Read-only static review; no native execution or tests by reviewer. Only requested evidence report/manifest written inside repository.",
+  "source_snapshot": "/workspace/scratch/anv-143-backend-reviewed-source",
+  "source_sha256": {
+    "harness/podman_work_pty.py": "eb55f632fa891a3da9e88522762040e2b8c2936ec32982948cb92e9692223639",
+    "harness/test_completion.py": "d5303bd1e73311f28bc1c54d77e5d25b71682553a6cb604d2f5b732355fa4c18",
+    "internal/guard/podman_operations.go": "f6e60cfbbcd871f95191abe3e0a8b87da689c659a61f70c8e19ed1cd035f3417",
+    "internal/guard/podman_resize_test.go": "ba252605719629de209546fb0ec014026cac4a8a7ec751261e1e758948cea789",
+    "internal/guard/podman_work_acceptance_linux_test.go": "2779e9b26d1cd9697ed1cbd15cd84387e28e5791cf6d673cbf0cb17c70e51979",
+    "harness/podman_discovery.py": "61e7daa1bb0a009af058b6484989c2b1e3f3fd8d1810cd53cf67e96e2f12f0f5",
+    "internal/guard/podman_exec_tty_linux.go": "636000ab69ad82b1099a8660c21acc8b8b7565354c185ef507294c5aec23c48b",
+    "internal/guard/podman_work_linux.go": "a263878f8a3bce812409d3801f859f60f07321cb5f2fb7cc4208e111f69bcd05",
+    ".github/workflows/podman-work.yml": "cacd0e28daf585cad3f4b59b7195cc5c01a8ac7f77359a5e4e053aed35af1455",
+    ".github/workflows/podman-pty.yml": "1823bc43d41cad8dfdbfdacfec4e270940a73f7e1124544c218bb9237fbe02fd"
+  },
+  "report_sha256": "70052e6528aae3cdd51f1172577d8f7dcd53b06de147d54a79f08181c39fcc9e",
+  "findings": {
+    "late_snapshot_after_successful_owner_directory_removal": "fixed: live opens restricted to the2 control-wait stages",
+    "post_exit_termios_sample": "verified: final sample after exit/forcedkill before fixture repair; earlier sample distinct"
+  },
+  "native_qualification_claimed": false
+}

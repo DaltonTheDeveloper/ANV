@@ -1,0 +1,32 @@
+=== RUN   TestKernelNativeOwnProcessAndFilesystemControls
+--- PASS: TestKernelNativeOwnProcessAndFilesystemControls (0.00s)
+=== RUN   TestPIDFDPollInterruptedMeasurementBounds
+=== RUN   TestPIDFDPollInterruptedMeasurementBounds/live
+=== RUN   TestPIDFDPollInterruptedMeasurementBounds/event
+=== RUN   TestPIDFDPollInterruptedMeasurementBounds/error
+=== RUN   TestPIDFDPollInterruptedMeasurementBounds/interrupted-live
+=== RUN   TestPIDFDPollInterruptedMeasurementBounds/interrupted-event
+=== RUN   TestPIDFDPollInterruptedMeasurementBounds/interrupted-error
+=== RUN   TestPIDFDPollInterruptedMeasurementBounds/wrapped-interruption
+=== RUN   TestPIDFDPollInterruptedMeasurementBounds/contradictory-events
+=== RUN   TestPIDFDPollInterruptedMeasurementBounds/negative-result
+=== RUN   TestPIDFDPollInterruptedMeasurementBounds/exhaustion
+--- PASS: TestPIDFDPollInterruptedMeasurementBounds (0.00s)
+    --- PASS: TestPIDFDPollInterruptedMeasurementBounds/live (0.00s)
+    --- PASS: TestPIDFDPollInterruptedMeasurementBounds/event (0.00s)
+    --- PASS: TestPIDFDPollInterruptedMeasurementBounds/error (0.00s)
+    --- PASS: TestPIDFDPollInterruptedMeasurementBounds/interrupted-live (0.00s)
+    --- PASS: TestPIDFDPollInterruptedMeasurementBounds/interrupted-event (0.00s)
+    --- PASS: TestPIDFDPollInterruptedMeasurementBounds/interrupted-error (0.00s)
+    --- PASS: TestPIDFDPollInterruptedMeasurementBounds/wrapped-interruption (0.00s)
+    --- PASS: TestPIDFDPollInterruptedMeasurementBounds/contradictory-events (0.00s)
+    --- PASS: TestPIDFDPollInterruptedMeasurementBounds/negative-result (0.00s)
+    --- PASS: TestPIDFDPollInterruptedMeasurementBounds/exhaustion (0.00s)
+=== RUN   TestPIDFDPollFixtureChild
+--- PASS: TestPIDFDPollFixtureChild (0.00s)
+=== RUN   TestPIDFDLiveAndTerminatedOwnedProcess
+--- PASS: TestPIDFDLiveAndTerminatedOwnedProcess (0.00s)
+=== RUN   TestPodmanLivePublicationFullBoundaryPreservation
+--- PASS: TestPodmanLivePublicationFullBoundaryPreservation (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	0.016s

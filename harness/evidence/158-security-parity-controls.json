@@ -1,0 +1,22 @@
+{
+  "scope": "static exact source parity, not runtime evidence",
+  "baseline": "4fdca57cbc60e9529f628c1b68d5edbe6f8421b7",
+  "results": {
+    "internal/guard/podman_exec.go": {
+      "normalized_to_exact_baseline": true,
+      "final_source_sha256": "6160a6804befdb7541cf5965f5cb9aa018af95d65daef0a3a4d924b2628f20b7"
+    },
+    "internal/guard/podman_provider.go": {
+      "normalized_to_exact_baseline": true,
+      "final_source_sha256": "bae5956e5f8a09339edc64e408047913d46a9540dfde4c47f1541f2cf164ebec"
+    },
+    "internal/guard/podman_api.go": {
+      "normalized_to_exact_baseline": true,
+      "final_source_sha256": "0996062a781b1c9ac7612c0f5e99633eb2196d487ac54b6428a7d67ace7f7576"
+    },
+    "internal/guard/podman_operations.go": {
+      "normalized_to_exact_baseline": true,
+      "final_source_sha256": "aac1033aaf8db738ea0c9b9e6fcb674f74e90d13e467f7f85b7659edf24557de"
+    }
+  }
+}

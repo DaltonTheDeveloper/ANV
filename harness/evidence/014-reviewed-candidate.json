@@ -1,0 +1,30 @@
+{
+  "review_baseline": "f4542198e886093b43ce01d9cf1a335d07621648",
+  "application_source_commit": "281986e7295972e5fb14badbfd5ba8766e57af3e",
+  "run_id": 46710211429,
+  "artifact_id": 15521930766,
+  "ci_source_commit": "12f9b3ad86f4fa0c5c725e92f09ef308dfcecbd3",
+  "ci_toolchain": "go version go1.27.4 linux/amd64",
+  "local_toolchain": "go version go1.27.4 darwin/arm64",
+  "zip_sha256": "411e8ad016bdc87b9c0df35b403aef1fecf923a0477bc616d0f23a0620c082bd",
+  "service_digest_verified": true,
+  "internal_checksums_verified": true,
+  "local_repeated_builds_identical": true,
+  "cross_host_binaries_identical": true,
+  "application_sources_match": true,
+  "targets": {
+    "anv-linux-amd64": "59e4036fb426e5adab9a7ad52538284e570a632879f7f7ed72e63b605b871cb6",
+    "anv-linux-arm64": "44bace38d948a3249ca242149445156eddc85005a0a78dd3130a293047b37774",
+    "anv-darwin-amd64": "69b5ac945f31b15809aacf9be592a68413d1c7e82af1f4cb7ba3704495f8dd98",
+    "anv-darwin-arm64": "dbb03ee2494f1c157b7641ecd30ae06e0ce12b895ffa36ca85e0d081c6403d2f"
+  },
+  "native_runtime_this_review": "darwin/arm64 core and macOS guard refusal",
+  "cross_built_not_natively_executed_this_review": [
+    "linux/amd64 candidate binary",
+    "linux/arm64",
+    "darwin/amd64"
+  ],
+  "real_linux_boundary": "hosted CI source-built CLI, positive/negative controls and baseline/fixed signal regression",
+  "independent_automated_review_complete": true,
+  "publication_authorized": false
+}

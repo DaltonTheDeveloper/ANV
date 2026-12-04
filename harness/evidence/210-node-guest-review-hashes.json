@@ -1,0 +1,25 @@
+{
+  "classification": "bounded_guest_harness_review_no_native_qualification",
+  "coherent_manifest_sha256": "9ac683179123c3dade0c2acc63e273cd1360455b7291731cced6514660f02bd3",
+  "assigned_source_sha256": {
+    "examples/online-agent/README.md": "01522a43b0d737549c1a45b4ad16ae0dab3356db66f3591bfbb13baab1d02804",
+    "examples/online-agent/anv-npm-ci": "840582b77525a615752e4351be7a943c353c830734bf6a7e7146c21d3b8907ed",
+    "examples/online-agent/project-node/cache-miss.cjs": "a7ee462c4e2bcc01fd3f59f84b8362e360976fb430f63edcfeaa959d1bc7eec5",
+    "examples/online-agent/project-node/main.cjs": "41ebd31302ed46d394c7844d1b7397a4bda469a9be5d96ae8c327bbaba0c79d7",
+    "examples/online-agent/project-node/package-lock.json": "132d5bf147dbbce7fee19b5a417ee5d362697751467fe4b6e8d50acfd7f50032",
+    "examples/online-agent/project-node/package.json": "eb2e687ac1fd07eaceccf5e1a4c9c7ed29f95e930bceff67fe9587a5607ef7e8",
+    "examples/online-agent/project-node/test.cjs": "58c25240a46744b8a86a1605dee31019daf913f1a94894a82d33c10142330199",
+    "harness/online_dependency_acceptance.py": "7b9f055b6a543e401c0183fda1a5af053d07f6fb66e5ad5318f0c450d7409115",
+    "harness/test_online_npm_cache.py": "5693e5f9e0343920e467f37296c4136d5d27879099ffd5eb8d3ec8b829c9ba16"
+  },
+  "host_builder_scope": "independently reviewed by online_security_acceptance",
+  "report_sha256": "2dbe69948d26b9379e97c37a8817eb4dbeb20b758dd655ad579b3c6f6ae2e6df",
+  "control_sha256": "3f1f9fb203bf7a294d3281b7a4e6acba5fbfb7d055902e9071c4f1a10e56dc9a",
+  "current_cli_context_sha256": {
+    "cmd/anv/changes.go": "c2595fd2ca372416f646312f73d50efbd6fb0003fda409e9f59112ce410c8433",
+    "cmd/anv/work_changes.go": "73e2c24203cd93db6cf904f07831e0bd3cd56f51590d5de0d49481ed2668c7f5"
+  },
+  "final_controls_exit_code": 0,
+  "evidence_directory": "/workspace/scratch/anv-security-npm-guest-ixtl3976",
+  "native_node_npm_execution": false
+}

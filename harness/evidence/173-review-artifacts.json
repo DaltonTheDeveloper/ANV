@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "scope": "Windows aligned query buffer candidate; native acceptance and historical causality unproven",
+  "source_sha256": {
+    "internal/nativeapp/attributes_windows.go": "b0639bb73f3d7d06c553d359a835c70a34cddd054e57973f217c9e6ef6c6f1ae",
+    "internal/nativeapp/primitives_windows_test.go": "1ec82e62f3f1f632c4914a6d7893a24020f74e8ad788893e6f68d691b2ef10f5",
+    "harness/native_core.py": "00cf46949fc304cf183d737573810c84863d321070809e736065d1e14c73dd6a"
+  },
+  "review_complete": true,
+  "artifacts": {
+    "harness/evidence/173-172-windows-arm64-diagnostics.zip": {
+      "size_bytes": 41469,
+      "sha256": "dd10799819684cbb85780023e5e01e22e8567202d0d6256ddd0cafbd9242875e"
+    },
+    "harness/evidence/173-172-windows-observation.json": {
+      "size_bytes": 1041,
+      "sha256": "39de46b90343868c4e26c9c1e9c0a03b0db1a139017b8a676e19ae2ec1770013"
+    },
+    "harness/evidence/173-aligned-windows-stream-buffer.md": {
+      "size_bytes": 3673,
+      "sha256": "814b76f7db96b55fdf2b4daaf3e6638e44c481461c6cec3af470d53a00bad50c"
+    },
+    "harness/evidence/173-backend-review.hashes.json": {
+      "size_bytes": 1573,
+      "sha256": "f72742a419ba3e2cc23636df64001a039da1b8ffb550e676fa9e33aef3bf2444"
+    },
+    "harness/evidence/173-backend-review.md": {
+      "size_bytes": 3264,
+      "sha256": "b841d7bfe3e62b7134478ac73e01315ddc044865a430b0fefbee2459cb61b18a"
+    },
+    "harness/evidence/173-python.txt": {
+      "size_bytes": 697,
+      "sha256": "0972ee0aa9fe94528326ed760d62e221debe00353bf55bde6c954634a962a545"
+    },
+    "harness/evidence/173-race.txt": {
+      "size_bytes": 653,
+      "sha256": "66313ed65080e812bfec783af38ba09ba4aad68b05ef701793833c761d0c856c"
+    },
+    "harness/evidence/173-vet.txt": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "native_windows_acceptance": false,
+  "full_product_completion": false
+}

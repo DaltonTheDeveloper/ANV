@@ -1,0 +1,8 @@
+=== RUN   TestSecurityResizeOwnedProcessStop
+=== RUN   TestSecurityResizeOwnedProcessStop/normal
+=== RUN   TestSecurityResizeOwnedProcessStop/cancelled
+--- PASS: TestSecurityResizeOwnedProcessStop (2.14s)
+    --- PASS: TestSecurityResizeOwnedProcessStop/normal (1.57s)
+    --- PASS: TestSecurityResizeOwnedProcessStop/cancelled (0.57s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	3.231s

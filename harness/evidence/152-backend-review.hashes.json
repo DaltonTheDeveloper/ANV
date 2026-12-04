@@ -1,0 +1,24 @@
+{
+  "baseline": "369026b6b8150b1e4f64ae2b02e572b7ff38520b",
+  "scope": "One test-file hangup ordering race and bounded exact-EIO witness; read-only diagnosis/static review",
+  "reviewed_source_sha256": {
+    "internal/guard/podman_terminal_linux_test.go": "73dde4aaf0c95a3f6d7aeea5d5b6d7feb2df4c23b1a0e6e0cac6608f4af32b39"
+  },
+  "snapshot": "/workspace/scratch/anv-152-backend-ol05mt9r",
+  "evidence_sha256": {
+    "/workspace/scratch/anv-152-backend-ol05mt9r/initial-evidence.json": "177a457b2a679c0a5cba728974166f1348144889d0a633b258745a08e3c10338",
+    "/workspace/scratch/anv-152-backend-ol05mt9r/original-test.go": "2441fa1923df3e790e1302f8b05eaeb43e104a24d8e6bb77506f73aa6f442b08",
+    "/workspace/scratch/anv-152-backend-ol05mt9r/first-eio-witness-test.go": "73dde4aaf0c95a3f6d7aeea5d5b6d7feb2df4c23b1a0e6e0cac6608f4af32b39",
+    "/workspace/scratch/anv-152-backend-ol05mt9r/final-test.go": "73dde4aaf0c95a3f6d7aeea5d5b6d7feb2df4c23b1a0e6e0cac6608f4af32b39",
+    "/workspace/scratch/anv-152-backend-ol05mt9r/original-hosted-failure-excerpt.txt": "ee20001250870f4edae61b869a231db56a63964dee11f62b54babd24d12f0c84",
+    "/workspace/scratch/anv-152-job-144095967894-command.json": "a9f06ab43be36450ff9fdcd882d6597c19b3edb64cdee3ad4638fac66cf9677d",
+    "/workspace/scratch/anv-152-job-144095967894.log": "28aee6702e02813c103cc6649a8b344472b6ebe3c961a8665199b8909b10dddb"
+  },
+  "validation": {
+    "git_diff_check_exit": 0,
+    "reviewer_tests_run": false,
+    "provider_native_execution": false,
+    "root_final_stress_race_vet_pending_at_report": true
+  },
+  "report_sha256": "6758492970d7a48e7f8637f96b46e9cd6897da27e3e0f9eda8fbbead938ca3cd"
+}

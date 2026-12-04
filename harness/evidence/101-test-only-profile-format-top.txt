@@ -1,0 +1,27 @@
+File: guard.test
+Build ID: 495e8f36612cf2185bc8b480bf5a28034370c58a
+Type: cpu
+Time: 2026-12-02 12:42:55 UTC
+Duration: 16.63ms, Total samples = 20ms (120.30%)
+Showing nodes accounting for 20ms, 100% of 20ms total
+      flat  flat%   sum%        cum   cum%
+      10ms 50.00% 50.00%       10ms 50.00%  internal/runtime/syscall/linux.Syscall6
+      10ms 50.00%   100%       10ms 50.00%  runtime.timer_create
+         0     0%   100%       10ms 50.00%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*v2Journal).append (inline)
+         0     0%   100%       10ms 50.00%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*v2Journal).appendRecord
+         0     0%   100%       10ms 50.00%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*v2Journal).baseCurrent
+         0     0%   100%       10ms 50.00%  github.com/DaltonTheDeveloper/ANV/internal/guard.(*v2Journal).replay
+         0     0%   100%       10ms 50.00%  github.com/DaltonTheDeveloper/ANV/internal/guard.TestJournaledPodmanTracePrefixAndForwarding
+         0     0%   100%       10ms 50.00%  github.com/DaltonTheDeveloper/ANV/internal/guard.v2Emit
+         0     0%   100%       10ms 50.00%  github.com/DaltonTheDeveloper/ANV/internal/guard.v2ProviderMetadata
+         0     0%   100%       10ms 50.00%  github.com/DaltonTheDeveloper/ANV/internal/securefs.Private
+         0     0%   100%       10ms 50.00%  github.com/DaltonTheDeveloper/ANV/internal/securefs.privateFilesystem
+         0     0%   100%       10ms 50.00%  golang.org/x/sys/unix.Fstatfs
+         0     0%   100%       10ms 50.00%  runtime.execute
+         0     0%   100%       10ms 50.00%  runtime.mcall
+         0     0%   100%       10ms 50.00%  runtime.park_m
+         0     0%   100%       10ms 50.00%  runtime.schedule
+         0     0%   100%       10ms 50.00%  runtime.setThreadCPUProfiler
+         0     0%   100%       10ms 50.00%  syscall.RawSyscall6
+         0     0%   100%       10ms 50.00%  syscall.Syscall
+         0     0%   100%       10ms 50.00%  testing.tRunner

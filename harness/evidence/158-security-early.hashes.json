@@ -1,0 +1,16 @@
+{
+  "baseline": "4fdca57cbc60e9529f628c1b68d5edbe6f8421b7",
+  "scope": "early design only; hashes are baseline Git blobs, not uncommitted158 implementation",
+  "baseline_source_sha256": {
+    "internal/guard/podman_operations.go": "de4dd7e8647a77f85a146bb33a12c21d485ef4dbc62a62aea4fdc96fa09faefe",
+    "internal/guard/podman_exec.go": "cbffa1b6efcf263fd4ec1e89c85217dbbbb7a1d3e4cd15930acabd3afbc1cd63",
+    "internal/guard/podman_provider.go": "9fb477c9c3838181e1685324340215597a0410aa4123ef0151218d41f6de66e3",
+    "internal/guard/podman_api.go": "acf711e379f6f37fb74d381398180a524625cc8f109cebb2ed42a2581eb03e8b",
+    "internal/guard/podman_resize_test.go": "1e6d7c26eab0e84119aa9a904e731e1d7c3f460bf4fd68f9f6c8b5bbc4dd1dd9",
+    "internal/guard/work.go": "b1857dcb894cbb487ef1c357e4b7b3efb62f9b0a8e82b63114ce329c64ac37a0"
+  },
+  "report_sha256": "8abf50226dece946d87c3ec7534d0cb429eade809b603680dacdae1a2d38912a",
+  "required_design_correction": "preserve outer execFinite Err chain; do not directly add lower cause via existing g.failAt",
+  "implementation_reviewed": false,
+  "tests_provider_network_privileged_operations": false
+}

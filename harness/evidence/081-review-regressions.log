@@ -1,0 +1,237 @@
+COMMAND ["/workspace/scratch/toolchain/go/bin/go", "test", "-race", "-count=1", "-v", "./internal/guard", "-run", "^Test(Retirement|RetainedCustody|PodmanOperation|PodmanDelayedCreate|PodmanImageAndWorkspaceProfileVariants|V2Journal)"]
+=== RUN   TestRetainedCustodyPoliciesAndClosedSession
+--- PASS: TestRetainedCustodyPoliciesAndClosedSession (0.00s)
+=== RUN   TestV2JournalNativeBootEpoch
+--- PASS: TestV2JournalNativeBootEpoch (0.00s)
+=== RUN   TestV2JournalNativeProcessDeathLease
+--- PASS: TestV2JournalNativeProcessDeathLease (0.03s)
+=== RUN   TestV2JournalNativeReplacementAndTailLimits
+=== RUN   TestV2JournalNativeReplacementAndTailLimits/root
+=== RUN   TestV2JournalNativeReplacementAndTailLimits/copied-root
+=== RUN   TestV2JournalNativeReplacementAndTailLimits/marker
+=== RUN   TestV2JournalNativeReplacementAndTailLimits/lease
+=== RUN   TestV2JournalNativeReplacementAndTailLimits/tail
+--- PASS: TestV2JournalNativeReplacementAndTailLimits (0.20s)
+    --- PASS: TestV2JournalNativeReplacementAndTailLimits/root (0.04s)
+    --- PASS: TestV2JournalNativeReplacementAndTailLimits/copied-root (0.03s)
+    --- PASS: TestV2JournalNativeReplacementAndTailLimits/marker (0.03s)
+    --- PASS: TestV2JournalNativeReplacementAndTailLimits/lease (0.03s)
+    --- PASS: TestV2JournalNativeReplacementAndTailLimits/tail (0.07s)
+=== RUN   TestV2JournalRecordBudgetPreservesExactCleanup
+--- PASS: TestV2JournalRecordBudgetPreservesExactCleanup (2.76s)
+=== RUN   TestV2JournalSharedDirectoryCapacityRefuses
+--- PASS: TestV2JournalSharedDirectoryCapacityRefuses (0.57s)
+=== RUN   TestV2JournalPendingKnownCIDIsCleanupOnly
+=== RUN   TestV2JournalPendingKnownCIDIsCleanupOnly/exec-begin
+=== RUN   TestV2JournalPendingKnownCIDIsCleanupOnly/pause-begin
+=== RUN   TestV2JournalPendingKnownCIDIsCleanupOnly/unpause-begin
+=== RUN   TestV2JournalPendingKnownCIDIsCleanupOnly/container-remove-begin
+--- PASS: TestV2JournalPendingKnownCIDIsCleanupOnly (0.26s)
+    --- PASS: TestV2JournalPendingKnownCIDIsCleanupOnly/exec-begin (0.07s)
+    --- PASS: TestV2JournalPendingKnownCIDIsCleanupOnly/pause-begin (0.06s)
+    --- PASS: TestV2JournalPendingKnownCIDIsCleanupOnly/unpause-begin (0.08s)
+    --- PASS: TestV2JournalPendingKnownCIDIsCleanupOnly/container-remove-begin (0.05s)
+=== RUN   TestV2JournalCanonicalStorageLifecycle
+--- PASS: TestV2JournalCanonicalStorageLifecycle (0.10s)
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/#00
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack/container-start
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack/container-start/container-candidate
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack/container-start/container-ack/start-begin
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/volume-start
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/container-start
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/container-ack
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/start-begin
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/exec-begin
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/pause-begin
+=== RUN   TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/unpause-begin
+--- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading (0.30s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/#00 (0.01s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start (0.01s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack (0.01s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack/container-start (0.02s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack/container-start/container-candidate (0.02s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/volume-start/volume-ack/container-start/container-ack/start-begin (0.02s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/volume-start (0.03s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/container-start (0.03s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/container-ack (0.03s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/start-begin (0.03s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/exec-begin (0.03s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/pause-begin (0.04s)
+    --- PASS: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading/recovered/unpause-begin (0.03s)
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/open
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/write
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/short
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/sync
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/close
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/directory
+=== RUN   TestV2JournalPublicationFailuresPermanentlyPoison/revalidation
+--- PASS: TestV2JournalPublicationFailuresPermanentlyPoison (0.05s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/open (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/write (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/short (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/sync (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/close (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/directory (0.01s)
+    --- PASS: TestV2JournalPublicationFailuresPermanentlyPoison/revalidation (0.01s)
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/duplicate
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/unknown
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/missing
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/null
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/trailing
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/whitespace
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/oversize
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/kind
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/domain
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/sequence
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/own-id
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/service
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/boot
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/profile
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/root
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/marker
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/lease
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/lease-data
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/previous
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/replacement
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/hardlink
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/mixed-v1
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/case-alias
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/hole
+=== RUN   TestV2JournalCanonicalAndNativeCustodyRefusals/poison
+--- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals (0.20s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/duplicate (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/unknown (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/missing (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/null (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/trailing (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/whitespace (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/oversize (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/kind (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/domain (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/sequence (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/own-id (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/service (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/boot (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/profile (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/root (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/marker (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/lease (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/lease-data (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/previous (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/replacement (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/hardlink (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/mixed-v1 (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/case-alias (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/hole (0.01s)
+    --- PASS: TestV2JournalCanonicalAndNativeCustodyRefusals/poison (0.01s)
+=== RUN   TestV2JournalV1V2ConcurrentReservation
+--- PASS: TestV2JournalV1V2ConcurrentReservation (0.00s)
+=== RUN   TestPodmanOperationRoutesAndWire
+=== RUN   TestPodmanOperationRoutesAndWire/images/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json
+=== RUN   TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists
+=== RUN   TestPodmanOperationRoutesAndWire/containers/anv-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists
+=== RUN   TestPodmanOperationRoutesAndWire/volumes/create
+=== RUN   TestPodmanOperationRoutesAndWire/containers/create
+=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/start
+=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/pause
+=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/unpause
+=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb?depend=false&force=true&ignore=false&timeout=0&volumes=false
+=== RUN   TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa?force=false
+=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/exec
+=== RUN   TestPodmanOperationRoutesAndWire/exec/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json
+--- PASS: TestPodmanOperationRoutesAndWire (0.01s)
+    --- PASS: TestPodmanOperationRoutesAndWire/images/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/anv-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/volumes/create (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/create (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/start (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/pause (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/unpause (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb?depend=false&force=true&ignore=false&timeout=0&volumes=false (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa?force=false (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/exec (0.00s)
+    --- PASS: TestPodmanOperationRoutesAndWire/exec/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json (0.00s)
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/redirect
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/already-running
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/foreign-success
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/server-error
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/duplicate-json
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/trailing-json
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/oversize
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/truncated
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/oversize-header
+=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/postidentity
+--- PASS: TestPodmanOperationBoundsStatusesAndIdentity (0.01s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/redirect (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/already-running (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/foreign-success (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/server-error (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/duplicate-json (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/trailing-json (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/oversize (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/truncated (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/oversize-header (0.00s)
+    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/postidentity (0.00s)
+=== RUN   TestPodmanDelayedCreateRemainsUnresolved
+--- PASS: TestPodmanDelayedCreateRemainsUnresolved (0.00s)
+=== RUN   TestPodmanImageAndWorkspaceProfileVariants
+--- PASS: TestPodmanImageAndWorkspaceProfileVariants (0.05s)
+=== RUN   TestRetirementNativeKnownChildAndNoFollow
+--- PASS: TestRetirementNativeKnownChildAndNoFollow (0.00s)
+=== RUN   TestRetirementCanonicalLocatorAndBounds
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-owner
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-device
+=== RUN   TestRetirementCanonicalLocatorAndBounds/binding
+=== RUN   TestRetirementCanonicalLocatorAndBounds/CID
+=== RUN   TestRetirementCanonicalLocatorAndBounds/pid
+=== RUN   TestRetirementCanonicalLocatorAndBounds/zero-mount
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-type
+=== RUN   TestRetirementCanonicalLocatorAndBounds/depth
+=== RUN   TestRetirementCanonicalLocatorAndBounds/path
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-special
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-writable
+=== RUN   TestRetirementCanonicalLocatorAndBounds/domain
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-canonical
+=== RUN   TestRetirementCanonicalLocatorAndBounds/traversal
+=== RUN   TestRetirementCanonicalLocatorAndBounds/missing-node
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-owner
+=== RUN   TestRetirementCanonicalLocatorAndBounds/node-inode
+=== RUN   TestRetirementCanonicalLocatorAndBounds/duplicate-native
+=== RUN   TestRetirementCanonicalLocatorAndBounds/birth-zero
+=== RUN   TestRetirementCanonicalLocatorAndBounds/root-writable
+--- PASS: TestRetirementCanonicalLocatorAndBounds (0.01s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-owner (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-device (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/binding (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/CID (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/pid (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/zero-mount (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-type (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/depth (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/path (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-special (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-writable (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/domain (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-canonical (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/traversal (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/missing-node (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-owner (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/node-inode (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/duplicate-native (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/birth-zero (0.00s)
+    --- PASS: TestRetirementCanonicalLocatorAndBounds/root-writable (0.00s)
+=== RUN   TestRetirementProcessBirthAndRecursiveEvents
+--- PASS: TestRetirementProcessBirthAndRecursiveEvents (0.00s)
+=== RUN   TestRetirementProcVisibilityMapping
+--- PASS: TestRetirementProcVisibilityMapping (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	5.605s
+
+EXIT 0

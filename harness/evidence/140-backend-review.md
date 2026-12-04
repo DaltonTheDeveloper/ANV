@@ -1,0 +1,17 @@
+#140 bounded fixture sharding review
+
+Read-only static review of the three current fixture/harness/workflow changes over05429c6830d220ae60f372777490dac1799c37b6. No tests, experiments, provider/daemon/privilege actions, archive inspection or shared edits. Exact source/runtime hashes are in the adjacent `.hashes.json`.
+
+**Result:** no remaining blocking sharding defect found after the two corrections below. This is a scheduling change for the existing finite component, not runtime admission or a deadline extension. Actual source-matched results from all6 jobs are still required.
+
+The initial workflow specified shard as the sole original matrix dimension and attempted to add both architectures through include. That does not construct the required Cartesian product. Root corrected it to original arch=[amd64,arm64] × shard=[legacy,signed,recovery], with runner mappings by arch, unique job/artifact names and fail-fast=false:6 explicit combinations.
+
+The initial Python equality check could accept numeric0/1 as false/true projection values and did not check case names. Final source explicitly requires bool projection and exact lower-case projection-mode case name in addition to the existing exact ordered projection/mode list. Expected count requires exact int, so false cannot substitute for0 on recovery.
+
+Go accepts only the explicit closed shard names. Legacy selects precisely the original4 false-projection cases; signed selects precisely the original4 true-projection cases. Recovery selects0 source cases and executes the existing fresh-process unspent-seal recovery, including original data closure/sealed-owner refusal, child success, done replay refusal and exact resource restoration. Nonrecovery returns only after its4 cases; its required recovery boolean is false. Recovery requires true. No previous case body, product cleanup assertion, journal suffix or recovery assertion was removed.
+
+Python requires --work-flow and --work-shard together, a dedicated managed service and no publication shard. It passes the exact shard to the test binary, requires one observation, process exit0, matching shard/image/rootUID, exact4/4/0 count/rows, correct recovery boolean, positive case facts, existing ACK/absence/done suffix, Go PASS and no SKIP. Its capability name explicitly ends in the selected shard_only. A single passing shard is not whole-component proof; combine all six exact-source reports and successful workflow jobs. Public Work, PTY, active-cancellation and full-product flags remain false.
+
+The existing15-minute Go context,1000-second process deadline,90-second recovery child context and45-minute job deadline remain unchanged. All operation and25-second product cleanup deadlines remain unchanged because no runtime source changed. `git diff --exit-code 8173621 -- '*.go' ':!**/*_test.go'` exited0 with no output; current status contains no untracked production Go file. The complete per-transaction bodies still execute within those original caps; no timeout increase was used to obtain a pass.
+
+work_pending is still set before dispatch and cleared only after complete shard validation. Exceptions, timeout, partial rows, failed cleanup or parser refusal continue to latch cleanup_ok=false and retain the dedicated profile, without adopting Work names or substituting administrator teardown. The original two900-second failed attempts remain failed evidence; sharding does not qualify their unrun tails or unknown outcomes. Hosted6-job qualification remains pending, as do the wider product gates.

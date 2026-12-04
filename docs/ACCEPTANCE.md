@@ -12,15 +12,24 @@ macOS runtime verification. All fixtures are synthetic.
 | environment | synthetic env visible in control | inherited project env absent under guard | real Linux Docker |
 | root filesystem | control can write | guarded write denied | real Linux Docker |
 | privilege | control UID zero | guarded UID non-root, CapEff zero, NNP set | real Linux Docker |
-| namespaces/config | daemon inspect before start | no host PID/UTS/IPC/network, no mounts or devices | real Linux Docker |
+| namespaces/config | daemon inspect and real kernel namespace comparison | no host PID/UTS/IPC/network, no mounts or devices | real Linux Docker |
 | network | local server reachable in control | same target unreachable under guard/trusted run | real Linux Docker |
 | image policy | immutable scratch ID | mutable tag, extra env, declared volume | real Linux Docker |
 | signature | valid owner-signed plan | changed policy fields, wrong signer, expiry, alternate JSON | unit/race tests |
 | selected keys | approved synthetic key present | unselected key absent | real trusted container |
 | output | probe writes synthetic value | CLI emits status only | real trusted container |
-| replay | first approved run succeeds | second use fails | real trusted container |
+| expiry | real running trusted container | hard stop and removal at signed expiry; old code regression fails | real Linux Docker |
+| replay | first approved run succeeds | second use fails; 16 concurrent callers permit one attempt, failure consumes approval | real trusted container plus race test |
+| CLI shutdown | observe running selected-secret container | baseline SIGTERM survives expiry; revised SIGINT/SIGTERM/SIGHUP remove container | real hosted Linux before/after controls |
+| workspace loop | original Go test fails; streamed edit makes it pass; patch applies | host source/.env unchanged; no host env/paths/socket/network | real hosted Linux, evidence 016 |
+| workspace memory | actual tmpfs type/size plus strict volume/mount inspection | no host-path or disk-backed substitute; labelled volume cleanup | real hosted Linux, evidence 016 |
+| workspace output | selected ordinary text patch | symlink/oversize refused without patch; archive attacks bounded | real hosted Linux plus unit/race tests |
+| workspace shutdown | actual CLI running control | SIGTERM removes container and memory volume, saves no patch | real hosted Linux, evidence 016 |
 | online profiles | none | no unsafe fallback | unverified; no claims |
-| macOS guard | none | runtime refusal | cross-build only; runtime unverified |
+| macOS guard | none | runtime refusal | macOS core CI passes; guard runtime unverified |
 
-Pending: independent review, broader crash/recovery/cleanup tests, hosted CI
-confirmation and real macOS runtime checks. No mocked test is isolation evidence.
+Independent automated implementation review is complete in evidence 013; final
+baseline artifacts are in 014. New workspace acceptance/artifacts are in 016–017;
+the old independent review does not cover new code. Power-loss/disconnected-daemon recovery and
+macOS guard remain unverified. Expiry needs a responsive live supervisor/daemon.
+No mocked test is isolation evidence.

@@ -1,0 +1,24 @@
+{
+  "baseline": "543d7dde306bcfec3b0288425e6bd73510908338",
+  "files": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e",
+    ".github/workflows/backend-discovery.yml": "4d63c4f37b394058af0ba6d762d09de306e0695857ec1e5bcefa27f68db29237",
+    "harness/podman_discovery.py": "cbd795c53e8776feeea6af55ce6f460be85dec2bbd65551e0ea83a42b2ad9137",
+    "internal/guard/podman_live_publication_acceptance_test.go": "df1ba6d4979723008f5df1f2421ced78df291019b52ce47aedc90cd514da8e8d",
+    "internal/guard/podman_live_publication.go": "a759ef8a3157e1e67eac73b3b158f61595896eb0a90e1667796d183701598dec",
+    "internal/guard/podman_provider.go": "febc7254b0a8c96e21aa7ae95ede8433edc522b76af87c39d177c8929606ed6b",
+    "internal/guard/podman_exec.go": "3d26111edb8a32135b52cf950236fb306f72c298be07db462ff88d3ec4146dd4",
+    "internal/guard/podman_journal_store.go": "7283643565d2df99946708b32f9c681bacedb5a611355ce60ff002676d661d64",
+    "internal/guard/podman_journal_model.go": "bd139f6ba2eb41811df370e340381f6885f4c4dda375b3dc2b48fedc484f96c4",
+    "internal/guard/podman_provider_acceptance_test.go": "007d32f4e12b3011464d80c0e258fca3b5e1171621beeff0d6027c9ae532883f",
+    "docs/design/PODMAN_PROVIDER_PROTOCOL.md": "f1308f4f82a6f44f6dcc04a6f5253ba5f9270a2bd708a4af3f02039b962444fc",
+    "harness/evidence/105-native-qualification.md": "e131add9802082184b79164a075ffed0aa93f77128b1529f7bd760584a1b4bbc"
+  },
+  "scope": "Early read-only local-publication16case matrix fixture/harness design; no implementation review/native execution.",
+  "report": {
+    "path": "/workspace/scratch/anv-backend-publication-matrix-early-review-543d7dd.md",
+    "sha256": "98194bc79868f9ec2d79a616511b4307bcbdade1ddf464296ad3d8edb5b2920c"
+  },
+  "proposal_revision": "Dedicated new workflow aggregate60min; normal15min and all180/210 per-case bounds unchanged;2architectures\u00d72shards; always-incomplete pre-dispatch progress checkpoint."
+}

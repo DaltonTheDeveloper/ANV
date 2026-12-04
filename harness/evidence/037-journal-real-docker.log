@@ -1,0 +1,22 @@
+=== RUN   TestRealDockerWorkspaceRecovery
+=== RUN   TestRealDockerWorkspaceRecovery/control
+=== RUN   TestRealDockerWorkspaceRecovery/active
+=== RUN   TestRealDockerWorkspaceRecovery/wrong-engine
+=== RUN   TestRealDockerWorkspaceRecovery/foreign-label
+=== RUN   TestRealDockerWorkspaceRecovery/wrong-image
+=== RUN   TestRealDockerWorkspaceRecovery/wrong-cid
+=== RUN   TestRealDockerWorkspaceRecovery/wrong-volume-path
+=== RUN   TestRealDockerWorkspaceRecovery/lost-create-ack
+=== RUN   TestRealDockerWorkspaceRecovery/unresolved-create
+--- PASS: TestRealDockerWorkspaceRecovery (79.48s)
+    --- PASS: TestRealDockerWorkspaceRecovery/control (8.69s)
+    --- PASS: TestRealDockerWorkspaceRecovery/active (10.09s)
+    --- PASS: TestRealDockerWorkspaceRecovery/wrong-engine (9.31s)
+    --- PASS: TestRealDockerWorkspaceRecovery/foreign-label (11.21s)
+    --- PASS: TestRealDockerWorkspaceRecovery/wrong-image (10.54s)
+    --- PASS: TestRealDockerWorkspaceRecovery/wrong-cid (9.67s)
+    --- PASS: TestRealDockerWorkspaceRecovery/wrong-volume-path (7.73s)
+    --- PASS: TestRealDockerWorkspaceRecovery/lost-create-ack (11.98s)
+    --- PASS: TestRealDockerWorkspaceRecovery/unresolved-create (0.27s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	80.533s

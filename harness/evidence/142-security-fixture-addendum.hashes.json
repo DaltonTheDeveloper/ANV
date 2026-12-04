@@ -1,0 +1,19 @@
+{
+  "baseline": "cf327a5fca9d8aa375893aab29c4e69887be1ec7",
+  "scope": "static integrated normal-PTY acceptance/proof addendum only",
+  "source_sha256": {
+    "harness/podman_work_pty.py": "152b5f383e252c0aeb8bb78ccaafcf1f6ce1680590a35d570686764bec1ee807",
+    "harness/podman_discovery.py": "61e7daa1bb0a009af058b6484989c2b1e3f3fd8d1810cd53cf67e96e2f12f0f5",
+    "internal/guard/podman_work_acceptance_linux_test.go": "1c4aa78928b578ffcce072422833139b1b259f9bf336fc35eea0e62d4f53ff91",
+    "harness/probe/changes_linux.go": "97ba60717c3b735fb6949325a2ad6372b3ceb04eecf7f38395a6fdee95a78c77",
+    ".github/workflows/podman-pty.yml": "1823bc43d41cad8dfdbfdacfec4e270940a73f7e1124544c218bb9237fbe02fd",
+    "harness/completion.py": "4a90383793838f30e014d0f0902cbbf15942ee8197a7de9239b579781b22ad56",
+    "harness/test_completion.py": "ff6d8402781fdcd89ea85ce35a5426d3a16a06e9491e1cf7333f103be1030eda",
+    "internal/guard/podman_exec_tty_linux.go": "636000ab69ad82b1099a8660c21acc8b8b7565354c185ef507294c5aec23c48b",
+    "internal/guard/podman_terminal_linux.go": "5e829db0487f3d614d61124b66a7e244101c8cd881b281e3beddc261488a0a4b",
+    "internal/guard/podman_work_linux.go": "a263878f8a3bce812409d3801f859f60f07321cb5f2fb7cc4208e111f69bcd05"
+  },
+  "initial_manifest_sha256": "be0b0781d7d8677f4f18920f3779341d4268d881005748c879011054c39f09d9",
+  "experiments_or_provider_operations": false,
+  "report_sha256": "885a75d5fd57c42b26154b258737a990e956af8c32b4eec0eed2296af9d42e44"
+}

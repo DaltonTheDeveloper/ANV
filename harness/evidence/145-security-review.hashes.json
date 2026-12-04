@@ -1,0 +1,47 @@
+{
+  "baseline": "5bbb7480ec20e557556c770e576480d033fdc00b",
+  "scope": "static private closed-stage propagation and original call/predicate preservation",
+  "files": {
+    "internal/guard/podman_operations.go": {
+      "sha256": "7f639bb8c58e36e4de0ee5975506afa40294160b4dfeae24f689d9ce7627fe05",
+      "baseline_sha256": "f6e60cfbbcd871f95191abe3e0a8b87da689c659a61f70c8e19ed1cd035f3417",
+      "existing_classifier_and_all_operation_code_byte_identical": true
+    },
+    "internal/guard/podman_exec_tty_linux.go": {
+      "sha256": "df3e6fe4dba18fde6835403c5ccb71022b92087d1b836e785f456e7d9797b560",
+      "baseline_sha256": "636000ab69ad82b1099a8660c21acc8b8b7565354c185ef507294c5aec23c48b",
+      "receiver_call_count": 58,
+      "receiver_calls_sha256": "5c699911fbf64bad13176a3a171a0f27b6e546ebd311b973a804b03ae3880834",
+      "ordered_receiver_calls_excluding_refusal_branch_fail_and_exact_diagnostic_context_block_equal_baseline": true
+    },
+    "internal/guard/podman_work_cleanup_linux.go": {
+      "sha256": "048d02e4072c96452b0ad173912051476e860b256e29590339b64be7b622324f",
+      "baseline_sha256": "f5a17fae0815eeb9eb6c3310edea87c8f7e918f64de214b4f90253fcfcd6d6a8",
+      "receiver_call_count": 48,
+      "receiver_calls_sha256": "a3e22b50ce204df6cebf928ae7b28e0533fb57d2152838a5530666195b322288",
+      "ordered_receiver_calls_excluding_refusal_branch_fail_and_exact_diagnostic_context_block_equal_baseline": true
+    },
+    "internal/guard/podman_work_linux.go": {
+      "sha256": "fc21e2c7e181320dc72aa94ab2652359496d2f58569a8e7a52aeb41ec2f156fc",
+      "baseline_sha256": "a263878f8a3bce812409d3801f859f60f07321cb5f2fb7cc4208e111f69bcd05",
+      "receiver_call_count": 28,
+      "receiver_calls_sha256": "7a63516935afcc76467e4b4a92ca7441a4df8d336d20b77d3e55899061709d9b",
+      "ordered_receiver_calls_excluding_refusal_branch_fail_and_exact_diagnostic_context_block_equal_baseline": true
+    },
+    "internal/guard/podman_resize_test.go": {
+      "sha256": "1e6d7c26eab0e84119aa9a904e731e1d7c3f460bf4fd68f9f6c8b5bbc4dd1dd9",
+      "baseline_sha256": "ba252605719629de209546fb0ec014026cac4a8a7ec751261e1e758948cea789"
+    }
+  },
+  "git_diff_check_passed": true,
+  "tests_or_provider_network_native_operations": false,
+  "report_sha256": "262ba7139350681baad77da729cd6a24cd9a4be3df91461663f425d30773a7fc",
+  "prior_review_report_sha256": "85fe24ba03ad42d945d6d78544599de5f1cb291faeeef8f29b0b4bd0aef9cd59",
+  "prior_review_manifest_sha256": "638271b82454478a0326c595048d02273fa63e10a4fce8ed2442057d52fc90f6",
+  "context_status_refresh": {
+    "tty_inspection_before_owner_fail": true,
+    "cleanup_error_defer_before_caller_stop": true,
+    "nil_context_closed_label": true,
+    "status_not_cause_or_authority": true
+  }
+}

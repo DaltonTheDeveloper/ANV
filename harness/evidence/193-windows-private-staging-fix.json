@@ -1,0 +1,30 @@
+{
+  "actual_current_evidence": {
+    "artifact_sha256": "156bfa1c60c3c0f7c5860c2324073cda02cc1e44d26c6da91dff023beae1ada8",
+    "category": "runtime",
+    "exit_code": 1,
+    "hresult": -2146233087,
+    "run_identity_note": "root-provided current392 AMD artifact15823062213; no duplicate reread",
+    "specific_previous_operation": "unknown; stage covered create/token/icacls/manual status assertion",
+    "stage": "private-staging",
+    "stderr_bytes": 141
+  },
+  "implementation": "replace external ACL child with protected current-owner/SYSTEM/admin full-control OICI descriptor at native directory creation, fresh GUID absence check, then no-reparse/owner/exact canonical DACL/protected verification before any payload writes",
+  "kind": "anv-windows-private-staging-fix-1",
+  "preserved": [
+    "owner-controlled prefix prerequisite",
+    "Desktop and Core native API branches fail closed",
+    "checksum/exclusive file creation/publish moves/cleanup/status/EOF/deadline",
+    "no administrator fallback, existing ACL repair or candidate execution"
+  ],
+  "reference": "https://learn.microsoft.com/en-us/dotnet/api/system.io.filesystemaclextensions.create",
+  "source_sha256": {
+    "packaging/Install-Anv.ps1": "ce35ed6dafe6e083d3f9eae1d22515b1f46660717eb74b6c8b173941c6916cc7"
+  },
+  "validation": {
+    "native_windows_protected_creation": "requires next actual native run",
+    "no_real_provider_project_or_model_activity": true,
+    "official_temporary_powershell_linux": "3 fixed synthetic syntax/catch controls PASS; API overload signatures reflected",
+    "receipt_sha256": "435505d9eab56d2179318df6b6e8f6d2fd47b5225c708bbd8dda3e1c8128aca4"
+  }
+}

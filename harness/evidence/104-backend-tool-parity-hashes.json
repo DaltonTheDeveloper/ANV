@@ -1,0 +1,36 @@
+{
+  "base": "da935b563933bd0bf6ff4c3704500cb35054893f",
+  "snapshot": "/workspace/scratch/anv-backend-tool-parity-5dz1w0zl",
+  "initial_files": {
+    "internal/guard/podman_tool_fingerprint_acceptance_test.go": "ef0d930fac3ab37e1367e73f0a7bac99919cf9e41d77948ca8266351aa111328",
+    "harness/podman_discovery.py": "f79f8e0b35143435bfc850fd123f91fa6d6ed3a5cfbd8630f886ff42da182bb6",
+    "harness/native_core.py": "c0cfde394b4bdec09fe4ebdd1b8b22817323029b6beed604fb72d72df6d758be",
+    "internal/guard/podman_service.go": "b10b168c4d6a148f6f05e8c5a220597ffebfabb441a54da82077d8da1876e82a",
+    "internal/guard/podman_tool_stream_test.go": "0ada5fb93679629d2c5132e7514bee5845d6454f637eeaa751dc7133e5e76783"
+  },
+  "scope": "Tool fingerprint parity acceptance and managed harness; streaming implementation independently reviewed separately.",
+  "final_harness_copy": "/workspace/scratch/anv-backend-tool-parity-final-harness-da935b5.py.txt",
+  "final_files": {
+    "internal/guard/podman_tool_fingerprint_acceptance_test.go": "ef0d930fac3ab37e1367e73f0a7bac99919cf9e41d77948ca8266351aa111328",
+    "harness/podman_discovery.py": "cbd795c53e8776feeea6af55ce6f460be85dec2bbd65551e0ea83a42b2ad9137",
+    "harness/native_core.py": "c0cfde394b4bdec09fe4ebdd1b8b22817323029b6beed604fb72d72df6d758be",
+    "internal/guard/podman_service.go": "b10b168c4d6a148f6f05e8c5a220597ffebfabb441a54da82077d8da1876e82a",
+    "internal/guard/podman_tool_stream_test.go": "0ada5fb93679629d2c5132e7514bee5845d6454f637eeaa751dc7133e5e76783"
+  },
+  "evidence": {
+    "anv-backend-tool-parity-controls-da935b5.py": "7713568227ef5a7e60dab4bae5f583db4488dbd2ad567add3e4a84155050e797",
+    "anv-backend-tool-parity-initial-controls-da935b5.log": "c2c24eeb5bb1f41b0c4e7e6fb35eee20f35499dbe434ff2ef71e9df4be554938",
+    "anv-backend-tool-parity-local-tests-da935b5.log": "ad362556433decb51407c6c764610ffabf20bb050e95b422e312b36669c7fe5d",
+    "anv-backend-tool-parity-ast-preservation-da935b5.json": "d5dcdc3c587848fcf3202d98f36c3cdde524588e1ce19c74681d6ca3cf17dbe0",
+    "anv-backend-tool-parity-final-harness-da935b5.py.txt": "cbd795c53e8776feeea6af55ce6f460be85dec2bbd65551e0ea83a42b2ad9137",
+    "anv-backend-tool-parity-final-controls-da935b5.py": "322f69465dfcd37593a19edd6c1676c51705b70c83c3681bc397d0f86e8afe57",
+    "anv-backend-tool-parity-final-controls-da935b5.log": "3c769df3b49aefdbe9cef5b2219b4576cffe39b7f9477a698d9f068b33775aa4",
+    "anv-backend-tool-parity-final-ast-preservation-da935b5.json": "d5dcdc3c587848fcf3202d98f36c3cdde524588e1ce19c74681d6ca3cf17dbe0"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-backend-tool-fingerprint-fixture-review-da935b5.md",
+    "sha256": "30dd2d0224ef78ee40737e5dff3343c875a02fbead5e377965c5c396e4d63637"
+  },
+  "toolchain": "go version go1.27.4 linux/amd64",
+  "final_shared_matches": true
+}

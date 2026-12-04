@@ -1,0 +1,32 @@
+{
+  "scope": "phase171 early keyless bundle package only, initial snapshot",
+  "reviewed_initial_source_sha256": {
+    "internal/nativeapp/attributes_darwin.go": "40d9417505623b8f52c332211d20bd9f0686d128fa447292b8150463a552c85b",
+    "internal/nativeapp/attributes_darwin_test.go": "f7e09bafec8ec3f42348a54629a6c97e4c807f92da8dbb267dcf6edb10d149e4",
+    "internal/nativeapp/attributes_linux.go": "d8465e1dcb5f0c9390f508ecf6e933e714b1b947dc57053ea2b57bd5ab44c0b9",
+    "internal/nativeapp/attributes_linux_test.go": "26b5c75e721baceb43ffd318bbdba86ad94ededcb9d78dd8c83bb616a1bebadc",
+    "internal/nativeapp/attributes_other.go": "be9608105c7a86fdfc7f89ab92e4191fc7f13f13ea0faeb368da94b7f7e5ba83",
+    "internal/nativeapp/attributes_windows.go": "ad8fc68b0a43faf0544a319a789ed40c5f3c446be9e8b7de1d174866f56842e7",
+    "internal/nativeapp/attributes_windows_test.go": "1474a3e6751f0ee6fc410c687d6fbb6d8005c05747986a746489b1c7f652b248",
+    "internal/nativeapp/bundle.go": "f5288ad291845119c3fba8e0235c700849481de1e8a559a1ce9394ea1a7f6413",
+    "internal/nativeapp/bundle_test.go": "f0837925b8c7dbc2881e95fb0416c2675129232859af9d6c56a8dc2734cc7e3e",
+    "internal/nativeapp/image.go": "4821efe82ab8bec76cecda921af741b2085bbf03d2ab46381edaf89f0f232822",
+    "internal/nativeapp/public_unix_test.go": "e6fb24967f5ad3ce63765e7e19390a298bc02f6f1a4ce6cff01348370637aa50",
+    "internal/nativeapp/public_windows_test.go": "07e7d5e60b15a44edda26f41d128ef7a9fc38c7419b9146a0a2da064715b1939",
+    "internal/nativeapp/readonly_unix.go": "173bd848278d437ee15c33cbfd7bd8f264cdda3e10994a447dabc58ea05b9490"
+  },
+  "snapshot": "/workspace/scratch/anv-171-backend-early-ij2sqwko",
+  "reference_sha256": {
+    "/workspace/scratch/toolchain/go/src/debug/pe/file.go": "49dbd73d9e2bd92a3971c6f30c6e2cadc96d6f90e50ddde7e32c9fd82cbffb1c"
+  },
+  "control_sha256": {
+    "/workspace/scratch/anv-171-backend-early-ij2sqwko/source/internal/nativeapp/reviewer_early_test.go": "ffa496a54b41458dffb28784c9ff410acfa08a23813882175d9c6378f2bdb1a3",
+    "/workspace/scratch/anv-171-backend-early-ij2sqwko/controls.json": "2914083dfc3dfe82fdfb574e33b3d22e9925c0aa82dd5c005253bf797afc5958",
+    "/workspace/scratch/anv-171-backend-early-ij2sqwko/controls.log": "b47c57404fcdabe247c85a342d00f88657f59d18e7978905391ba46de8ae361c"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-171-backend-early.md",
+    "sha256": "efd05144b7bd2c42a6099821b8ccd19b8daecc3ae99b493529f1ac0d5f8cbe12"
+  },
+  "limits": "No native app execution, provider/daemon/privileged operations, CLI/harness qualification, secret launcher or credentials; findings remain pending root fixes/final review"
+}

@@ -1,0 +1,54 @@
+{
+  "review_base": "2f934a6304ec592d4763663e128305b7cbb5d316",
+  "report": {
+    "path": "/workspace/scratch/anv-159-backend-final.md",
+    "sha256": "8d6e6ee453adce18325bce49adfad3a97cc647f54cabfc2f82917393352f81e4"
+  },
+  "reviewed_sources": {
+    ".github/workflows/podman-work.yml": "ed22e2b2c0c20f54d255102e60887e1aefd89210b5f2c1f26b9931627dec7161",
+    ".github/workflows/verify.yml": "7537dd7c9b6e35a27432ef525725941164c7ea9949241c32c492bc8ff0a3db7e",
+    "harness/completion.py": "e138269d283fc62fc2abb6fbd4978a8656760aa228b93ba160bd97d24cd6ee69",
+    "harness/podman_discovery.py": "392e4cba2eacea475834603d54557be47e0d30cef99223862417fc024364cdef",
+    "harness/probe/changes_linux.go": "e01a2bee5521535e6aa7fa9e8d6515a9af9547ae9c3462a34f9cd299511fb7fa",
+    "harness/podman_rejected_receipt.py": "3825f6df06c997bfc98f38ffd881d8741d919bc19fe88893d9919b33b2846509",
+    "harness/test_podman_rejected_receipt.py": "a9062d818ee45bc2a121eb5a8adae44da9e552223a76afee795c80b4c39c91ae",
+    "internal/guard/podman_exec.go": "a784fd54b31207d37a1b1fa9ac650e7529872414c414dd886c275c7faeef52a9",
+    "internal/guard/podman_owner.go": "b82e1c82dbbde2ff64ca658466c3b3b4447035c738b1750e5277c957ff891766",
+    "internal/guard/podman_owner_linux.go": "851dd9ab2ee0cb5cf38b4320d731930eaa02f3b8e17250064b4c09ed214d05a4",
+    "internal/guard/podman_owner_other.go": "816e764babd38c505d00df69bcbab06d798c869ba97ef55794136319f859fbb9",
+    "internal/guard/podman_provider.go": "53b326148528a5c568f27b0bf0a8d6874ffbec6ec8958681f0c056fa8b14b51f",
+    "internal/guard/podman_work_acceptance_linux_test.go": "09761416495eadebd1c79c2c5bf8130725dbffe615421e4fa0d2008711f66237",
+    "internal/guard/podman_work_cleanup_linux.go": "48337ee17f8ac3f84abf38eaff233e638225377dafdaac71de45c0a9e08c93af",
+    "internal/guard/podman_work_linux.go": "42fd4d00bddb1d8aa1fec5a0b9dbb4a6a75bd889c8b8b62a992690045c5f52c1",
+    "internal/guard/podman_rejected_cleanup_test.go": "934d33f8e0089f42f694dc382d7f223ca2ca8609819a88b4e88002e01537cfbb",
+    "internal/guard/podman_rejected_cleanup_linux_test.go": "52ffe2d31083ca4daa465950c14b787cbdf63a074c7e501038c911c4d4ea9883",
+    "internal/guard/podman_rejected_owner_acceptance_linux_test.go": "1bac9f26d2fbb8512b91095062a13095f474eec156e93f8687ba3562ce46adde"
+  },
+  "unchanged_scope_files": {
+    "internal/guard/podman_exec_tty_linux.go": "f1f163702eaeb2fd92719eea98ac2420308579aa7613315976c728a02c4715e3",
+    "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f",
+    "internal/guard/podman_work_recovery_linux.go": "8b404a35ca92bde695f61f55c9cf62e81d5a21e87e31667e11814d3bce3f0960"
+  },
+  "controls": {
+    "/workspace/scratch/anv-159-backend-final-r5yxd3pe/reviewed-initial-hashes.json": "fb2cc726f8e027290df10d3c9f8114465b995b6424c81baff0211b7862370e2c",
+    "/workspace/scratch/anv-159-backend-final-r5yxd3pe/reviewed-final-hashes.json": "6678d52faeac1f4e6c93350944fccdcc0311c326831a7b642f377f11cb92ae47",
+    "/workspace/scratch/anv-159-backend-final-r5yxd3pe/initial.diff": "28806ee71a3dce3b7d94c36db007ec3a3713013156a5fb0c7f20ca33d4f02476",
+    "/workspace/scratch/anv-159-backend-final-r5yxd3pe/reviewer-focused-race.log": "8e80229e5b8265bb2df6ae1a2498ca1e3085873c172dc79898f027131bdfcc0e",
+    "/workspace/scratch/anv-159-backend-final-r5yxd3pe/reviewer-initial-binding-control.py": "31b0ed4fecf6901f164a6d51576cc00beeff5d294200af7bd4e9ebccd6aa70d8",
+    "/workspace/scratch/anv-159-backend-final-r5yxd3pe/reviewer-initial-binding-control.log": "a67d9e1a3bfe1a3e410629ddeff4609c914f47c90cdd81bb52ed9e91b8680d2b",
+    "/workspace/scratch/anv-159-backend-final-r5yxd3pe/reviewer_locked_parity.go": "50c163372339d034c1a54ad3f52d3350a9bd160f18e4ea86a6b7324715909d59",
+    "/workspace/scratch/anv-159-backend-final-r5yxd3pe/reviewer-locked-parity.log": "3766a74db159b7a0b8fcb1cb897ab9204efbf78dae1c5cc69f8922055d6cc625",
+    "/workspace/scratch/anv-159-backend-final-r5yxd3pe/final/reviewer-final-binding-control.py": "3f9bf02ad671e4af3be5867d45186a17304233a26f4e8745df95d001edc68a3d",
+    "/workspace/scratch/anv-159-backend-final-r5yxd3pe/reviewer-final-binding-control.log": "6da6bed8bead930c93496ab2f48f2b7e68eb8186955fdbfd72170cb1fc0957bd",
+    "/workspace/scratch/anv-159-backend-final-r5yxd3pe/reviewer-final-python.log": "40da02c8ae8042b87aac412e34e9f425d37334e924466dd5fec931d24c2672b4"
+  },
+  "results": {
+    "focused_race": "PASS four groups1.050s",
+    "final_python": "PASS three methods/thirteen mutations0.006s",
+    "binding_replay": "PASS canonical positive and two rehashed negatives",
+    "source_parity": "PASS transition/seal bodies and legacy modefalse projected body"
+  },
+  "numeric_guest_status_observed": false,
+  "native_provider_execution": false,
+  "full_product_qualified": false
+}

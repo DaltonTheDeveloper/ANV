@@ -1,0 +1,28 @@
+{
+  "kind": "anv-online-saved-intent-driver-integration-1",
+  "sha256": {
+    "harness/online_agent_acceptance.py": "4beec1c8a8365226cd145ca197be6513f3434f4c68ed10bb639efc4befa75479",
+    "harness/test_online_agent_acceptance.py": "9c9c62663fa761a31d5609a5ff284a201c20c576ef506f879ca84a7a1b249d29"
+  },
+  "change": "Existing real remote-agent acceptance saves exact remote14 public intent using canonical anv-online-reviewed-work-1, records the external SHA in its checkpoint, then invokes one work-run under the original 1200-second real-agent bound/environment/private stream policy. Public intent has a distinct owner-only directory outside project projections/keys/vault/private agent profiles and is resampled after the run.",
+  "unchanged": [
+    "Prepare-only exits before online/profile/plan/runtime actions; new saved/used flags remainfalse",
+    "Explicit native-root local online direct route remains; local online saved plans remain unsupported",
+    "Actual wrapper and boundary markers remain required",
+    "Calculator file-only patch replay, exact trusted test restoration and fresh offline guarded retest unchanged",
+    "No extra model/guard transactions or work-plan-check call",
+    "No new auth/reference file read by Python while saving; only new public intent bytes are read"
+  ],
+  "validation": {
+    "command": "PYTHONPATH=harness python3 -m unittest harness.test_online_agent_acceptance.OnlineAcceptanceAssetTests.test_online_work_plan_saves_only_public_intent_and_refuses_changed_kind_or_digest -v",
+    "result": "1 focused control PASS0.005s; compile and scoped diff checks PASS",
+    "referenced_profiles_and_project_files": "Deliberately absent in control; only public plan bytes created/read",
+    "network_provider_guard_operation": false
+  },
+  "integration_api": [
+    "work-plan NEW_PLAN --remote-worker REMOTE SHA agent-work AGENT SHA project-work-changes OWNER SNAPSHOT SHA IMAGE PLAN SHA PATCH",
+    "work-run PLAN EXTERNAL_SHA"
+  ],
+  "review_pending": "online_security_acceptance independently reviewing exact driver delta",
+  "limits": "Source/control integration, not actual authenticated coding-agent or full-product acceptance."
+}

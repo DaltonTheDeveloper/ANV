@@ -1,0 +1,16 @@
+# Phase194 online PTY frontend: bounded independent security review
+
+No confirmed unresolved blocker in the frozen four-file frontend slice. All final hashes matched the author manifest before copying and after tests. This reviews CLI/profile/patch-authority composition, not the native terminal, ANSI parser, worker child or protocol implementation; those are separate reviews/actual-native gates.
+
+The new profile kind and exact pinned-remote interactive route are explicit. Finite decoders do not accept the interactive domain, finite saved online plans cannot silently acquire this route, and runtime-state/local/nested selectors do not enable it. The ordinary finite profile's canonical bytes remain unchanged. Validation intentionally now also rejects the new reserved TTY capability task and trimmed reserved-capability aliases; this is a narrower reserved-input rejection, not a claim that every previously accepted task remains accepted.
+
+The runtime uses signed public selection/change-plan preflight, then opens only the actual CLI stdin/stdout terminal before remote allocation/connection/auth. Profile and policy inputs are bounded/private/current; selected auth/profile/policy/transport names remain outside the public snapshot. The transport owns raw entry after Ready and must join I/O before returning. The provider callback remains lazy and single-use/sticky-invalid; shared auth validation retains the Task token check, source bytes are checked before delivery, and returned candidate bytes are checked again. Docker guest status must remain nil, with unverified-session wording.
+
+Deferred checked Finish runs before edited Files leave the adapter. Restore error clears the adapter result, preserving failure. The outer final fence then requires completed Finish, live context, valid one-use auth, unchanged native profile/policy/auth identities+hashes and current remote completion binding before the existing exclusive patch publication. No owner-host application, unlock key, recovery/VM or guest-exit authority is introduced.
+
+Executed in an isolated copied repository with cached Go and module-network lookup disabled:
+
+- Four new `TestOnlineAgentPTY*` groups PASS -race1.350s: profile-domain/canonical compatibility, thirteen Finish/current/refusal cases, finite/nonterminal/unsigned preauth refusal and saved-plan/selector closure.
+- Independent `TestSecurityPTYAuthorityChangesInsideSuccessfulFinishWithholdPatch` PASS -race1.061s: a successful Finish cancels the context or replaces the provider file with byte-identical new native identity; both still withhold the patch. These specifically test authority changes during the restoration boundary rather than only before it.
+
+Snapshot/control/log: `/workspace/scratch/anv-security-pty-frontend-mgxnk06w`. Tests use fake terminal/remote adapters and synthetic files only. No real terminal, SSH/network/provider, worker/daemon, root, credential retrieval or model was run. The current platform/backend restoration/pump contracts must be established by their separate source reviews and native acceptance; a passing frontend seam cannot attest them. Full cross-platform/VM/WSL2/provider gates remain pending, and shared production source was not edited.

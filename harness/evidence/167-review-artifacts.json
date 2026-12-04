@@ -1,0 +1,329 @@
+[
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final.md",
+    "saved_path": "harness/evidence/167-backend-review.md",
+    "sha256": "ccbdc14f30eccd458afdedf3072326db8e482761d40a03caf311b993891172a6"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final.hashes.json",
+    "saved_path": "harness/evidence/167-backend-review.hashes.json",
+    "sha256": "335acdd902bc4902cbf5349b2a65fefe0e1f119dc63c5828b188b827205d614f"
+  },
+  {
+    "original_path": "/workspace/ANV/internal/guard/kernel_linux.go",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "sources/internal/guard/kernel_linux.go.txt",
+    "sha256": "09faa35475b36d4a8c3c3b933ae835f3c0aa5c57bfe595f42958997ca7386672"
+  },
+  {
+    "original_path": "/workspace/ANV/internal/guard/pidfd_poll_linux_test.go",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "sources/internal/guard/pidfd_poll_linux_test.go.txt",
+    "sha256": "f26a4bed3dd760f1da15927d0c2f67827f72f01ce1c993eca48c05309dd21d49"
+  },
+  {
+    "original_path": "/workspace/ANV/harness/native_core.py",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "sources/harness/native_core.py.txt",
+    "sha256": "edef12c35f1a588df1a9ee48805aa21b1451e2f8aa4124507320806e194ca47a"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/invalid-descriptor-dispatched.log",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/invalid-descriptor-dispatched.log",
+    "sha256": "428daadfd9b2cd6ca50c0bc7e8fc9de6643af5cf1668d854e7dc348a68303831"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/baseline-kernel_linux.go.txt",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/baseline-kernel_linux.go.txt",
+    "sha256": "9ca9db023568605c361191c6db27570922e43a9989a18f6bb410d525c5351999"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/all-errors-retried.log",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/all-errors-retried.log",
+    "sha256": "cf726b4e2dac3d39c659f2f53edf5f5d505457141ed559a7df61d522d1681040"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/scope.json",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/scope.json",
+    "sha256": "73fac5c7512b3a5f3819cf7b94388ed8b2a49129e9e31616f03d76a5c9088206"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/eighth-attempt-removed.log",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/eighth-attempt-removed.log",
+    "sha256": "cba064b007fe9eddf98ad644b87975c1bb574bb11eede032c01650bb85283b03"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/167-caller-parity.py",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/167-caller-parity.py.txt",
+    "sha256": "d0bfae541fb0d2cc9ffa821ea4e8ff093830b49bb12798de09c80fa11e0f9bfc"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/nonzero-timeout.log",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/nonzero-timeout.log",
+    "sha256": "3ae55cb8bafb2c88411fc100be6553570dfa896881dbe4f8a0e96d6e68a9e6a8"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/167-caller-parity.log",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/167-caller-parity.log",
+    "sha256": "c89f3a8feb90e5b9e9cd1a08d38e00adcb446e5f4cc15741a1a55f26ce43a4c5"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/167-mutation-controls.log",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/167-mutation-controls.log",
+    "sha256": "cf217a83abf41350e58d4cef371c73fe3fc95d6dd14a3ff5cfac3f303127ff36"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/167-mutation-controls.py",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/167-mutation-controls.py.txt",
+    "sha256": "a7b0029e0ae7cd51a51183e5a62722d3df6f851d6fce5faa3dc180405117d72d"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/ninth-attempt-allowed.log",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/ninth-attempt-allowed.log",
+    "sha256": "1ec90aeced6cb21e572b44b125d471a0c7d2a334bbf84d5aa9a4602102548c4d"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/error-with-zero-count-accepted.log",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/error-with-zero-count-accepted.log",
+    "sha256": "071fd04fc8d7e22c29e01f3004eae5e6f200a724a11f4231738bbd2279f4a638"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/reconstructed-old-coupled-oracle.log",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/reconstructed-old-coupled-oracle.log",
+    "sha256": "2aca3e3a89a70de99c26d5cef702ad1a6d6145ae6aa081b57d389ff86952d08f"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/events-ignored.log",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/events-ignored.log",
+    "sha256": "ed9f5ab3d4827136a4b57ccecf12fa11db77f37ccf4096707aad429d31a2adde"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/167-focused-tests.log",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/167-focused-tests.log",
+    "sha256": "8652868f23d0e41ef3db687660d03b6f4c8da65e25b3c32d21f2ec28911a63ff"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-final-qxyesybd/internal/guard/reviewer_pidfd_poll_linux_test.go",
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_entry": "controls/internal/guard/reviewer_pidfd_poll_linux_test.go.txt",
+    "sha256": "14f55939797e730ba2d7b44bdc2b50bc28e920ed39d0abeb7fd2d75f18a7f372"
+  },
+  {
+    "saved_path": "harness/evidence/167-backend-review-files.zip",
+    "archive_sha256": "e19400e75660eec5cb208103c3791ebbae0c3eb8e20c75b90bb3799647781a40"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-early.md",
+    "saved_path": "harness/evidence/167-backend-early.md",
+    "sha256": "9fa81ae9af9d7cbfeed9c3af691f9ab3b92fabb37d97ad92f90e24cd08436230"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-backend-early.hashes.json",
+    "saved_path": "harness/evidence/167-backend-early.hashes.json",
+    "sha256": "77843f55c67fbca9ed41cb81529f48748ff8c30dc3451ef5bf19c2736dc0975b"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-final.md",
+    "saved_path": "harness/evidence/167-security-review.md",
+    "sha256": "d58f1abdcfb2a10076c43d33476ce6a8423a83d916bafbd62caab603e6a989ea"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-final.hashes.json",
+    "saved_path": "harness/evidence/167-security-review.hashes.json",
+    "sha256": "a0c1ff336a9be1fde5d2c6630bd36fb07ba6209019943c5cc2b706188602928e"
+  },
+  {
+    "original_path": "/workspace/ANV/internal/guard/kernel_linux.go",
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_entry": "sources/internal/guard/kernel_linux.go.txt",
+    "sha256": "09faa35475b36d4a8c3c3b933ae835f3c0aa5c57bfe595f42958997ca7386672"
+  },
+  {
+    "original_path": "/workspace/ANV/internal/guard/pidfd_poll_linux_test.go",
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_entry": "sources/internal/guard/pidfd_poll_linux_test.go.txt",
+    "sha256": "f26a4bed3dd760f1da15927d0c2f67827f72f01ce1c993eca48c05309dd21d49"
+  },
+  {
+    "original_path": "/workspace/ANV/harness/native_core.py",
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_entry": "sources/harness/native_core.py.txt",
+    "sha256": "edef12c35f1a588df1a9ee48805aa21b1451e2f8aa4124507320806e194ca47a"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-controls/initial-three.hashes.json",
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_entry": "controls/initial-three.hashes.json",
+    "sha256": "f6a1ee09492339906035853818eb12dc96289e87818c44d7eb6709ce6345dcd2"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-controls/initial-test.go.txt",
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_entry": "controls/initial-test.go.txt",
+    "sha256": "d60751d2075511b17708a5badbdec9da41b6259ad9065ef26de7bacb178a6084"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-controls/initial-bound-nine-mutation.log",
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_entry": "controls/initial-bound-nine-mutation.log",
+    "sha256": "a251a294bb77c14a90e54c2558a4a0114a87eb589fd1b4c3db922d7ef7f5dc61"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-controls/source/internal/guard/security167_linux_test.go",
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_entry": "controls/security167_linux_test.go.txt",
+    "sha256": "e36c1c451aee4c8f0bbe3fe69c77f2b871da00269fb7d06cc927be0452a0ceec"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-controls/final-controls.log",
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_entry": "controls/final-controls.log",
+    "sha256": "42ba8b7a737814651ef7566997192b99edca341733e1973328be4ac1ea4acb43"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-controls/mutation_controls.py",
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_entry": "controls/mutation_controls.py.txt",
+    "sha256": "ef739baf5f61540ea3283260a86a51e79574e303d53fed7608b9de9120b23742"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-controls/mutation-results.json",
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_entry": "controls/mutation-results.json",
+    "sha256": "cf7feef6e1cb03c7010331a1b17c07d484a47f20289409c685e41eb1698e7303"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-controls/fixed-bound-nine.log",
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_entry": "controls/fixed-bound-nine.log",
+    "sha256": "f883bb6dc78c2ed72a614d4f11914f1fb14f464cc15ef89abfeb6345879cb3d2"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-controls/event-check-removed.log",
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_entry": "controls/event-check-removed.log",
+    "sha256": "31d3961c6d4609a925e8db04bcdd1a24f922d459d08d168ce91286e2ca8e47a1"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-controls/wrapped-eintr-retry.log",
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_entry": "controls/wrapped-eintr-retry.log",
+    "sha256": "6a39f5ea3875e2db5f306d1af521c6e133ca637e78fde8d79622dc34cd460de7"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-controls/reused-result-frame.log",
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_entry": "controls/reused-result-frame.log",
+    "sha256": "71fcbfc0cb8376b1f18c7e8ee4ca3085cc277ad3f9768cc2af6528479929300a"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-controls/source-preservation.json",
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_entry": "controls/source-preservation.json",
+    "sha256": "ed55c1dd13bd59a50545b4c761ed89dd4fcb7ecc95ed647691e2daf6a8bab76e"
+  },
+  {
+    "saved_path": "harness/evidence/167-security-review-files.zip",
+    "archive_sha256": "942c53d06922f459585f2868aed04d7d4e6ea1d6d943502071dd8a19043e1150"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-early.md",
+    "saved_path": "harness/evidence/167-security-early.md",
+    "sha256": "5324d2cfa1544e28a798548b097d076f5bc08033be8a774b25f3cf15ea31be70"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-security-early.hashes.json",
+    "saved_path": "harness/evidence/167-security-early.hashes.json",
+    "sha256": "e87c9024674c226852a741971e040018fa3241eee26aedef66c49e967cbef922"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-pidfd-repro.go",
+    "saved_path": "harness/evidence/167-author-pidfd-repro.go.txt",
+    "sha256": "5ba50151b4c1c5c3db5fed0633e148e03e050e8cd20df43a037b721fa7886d1c"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-pidfd-repro.txt",
+    "saved_path": "harness/evidence/167-author-pidfd-repro.txt",
+    "sha256": "b8d6e1eb97533ebf84ddc4b6c082a3a08f58e5e219ba067630546a55689d943d"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-pidfd-fixed-repro.go",
+    "saved_path": "harness/evidence/167-author-pidfd-fixed-repro.go.txt",
+    "sha256": "6e7b34a763e6d816ea06bb9a553fa9b285c13328c1d13be53acb05ab5151e093"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-pidfd-fixed-repro.txt",
+    "saved_path": "harness/evidence/167-author-pidfd-fixed-repro.txt",
+    "sha256": "8b6bb2b9026ebf892cb0554bd96389d52ea859ee825235922dfeffd2a63109b3"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-pidfd-fixed-helper.sha256",
+    "saved_path": "harness/evidence/167-author-pidfd-fixed-helper.sha256",
+    "sha256": "cd07a9b60ed8fd63ab312faca4922d0d9a232e043245c9cb424618ac135fcb37"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-focused.txt",
+    "saved_path": "harness/evidence/167-author-focused.txt",
+    "sha256": "136681bae2960ccad3a4c1ba123c4f0e7cad530bd4e86ea3c9b4cc7340bb386a"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-focused-final.txt",
+    "saved_path": "harness/evidence/167-author-focused-final.txt",
+    "sha256": "af4abaa6c0d1129516e8e68e53366fdc1331b0b04aed20477083c837f1649c80"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-focused-fixed.txt",
+    "saved_path": "harness/evidence/167-author-focused-fixed.txt",
+    "sha256": "1586bfcf42d775069a01d2379aa7c270bd1c016f22cbfacbc8e759e5be34f4a3"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-race.txt",
+    "saved_path": "harness/evidence/167-author-race.txt",
+    "sha256": "a695873e048c87865a56e2a11f3c42dc32b3a57d582d1078059a83a9f4225734"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-vet.txt",
+    "saved_path": "harness/evidence/167-author-vet.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-python.txt",
+    "saved_path": "harness/evidence/167-author-python.txt",
+    "sha256": "c208d42c56b002b9bca0e5a634f7ba79e3cf5159fe99321a7fbf0178cdde002b"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-completion-tests.txt",
+    "saved_path": "harness/evidence/167-author-completion-tests.txt",
+    "sha256": "60063aea911246fe538a3b057872fa83cc9c6abec57cae0b21f30f5c6b2513ce"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-completion.txt",
+    "saved_path": "harness/evidence/167-author-completion.txt",
+    "sha256": "86a6a0626d185eef046e17eb0588bf2c62ae12447a23c8c0ca81ba70ac6b8cf4"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-required-complete.txt",
+    "saved_path": "harness/evidence/167-author-required-complete.txt",
+    "sha256": "fb57e2173821299c3f4393f126f98fddb29331df637b64cd7ed782b4156ffdd1"
+  },
+  {
+    "original_path": "/workspace/scratch/anv-167-inspect-native-receipts.py",
+    "saved_path": "harness/evidence/167-author-inspect-native-receipts.py.txt",
+    "sha256": "f2b348e08a14b950ee2deb217f8e0ae72da18e512e2e542f2c24a48352f55503"
+  }
+]

@@ -1,0 +1,17 @@
+from pathlib import Path
+import sys,zipfile,json
+s=Path(__file__).parent;sys.path.insert(0,str(s/'harness'))
+from test_native_inspection import NativeInspectionTests
+import native_inspection as n
+case=NativeInspectionTests('test_descriptor_bounds_and_optimized_mode_refusal');case.setUp()
+try:
+ _,_,index,_,_,partdir=case.package(parts=True);part=next(partdir.iterdir());paths=[]
+ for label,comment in [('official',b''),('changed-wrapper',b'not the original API ZIP')]:
+  path=case.root/(label+'.zip')
+  with zipfile.ZipFile(path,'x') as z:z.writestr(part.name,part.read_bytes());z.comment=comment
+  paths.append(path)
+ official=n.digest(paths[0].read_bytes());changed=n.digest(paths[1].read_bytes());assert official!=changed
+ hashes=[n.verify_source_parts([p],index['source'],case.commit,case.repo) for p in paths]
+ assert hashes[0]==hashes[1]
+ print(json.dumps({'same_chunk_different_zip_digest_accepted':True,'zip_digests_differ':True,'chunk_and_full_source_hashes_unchanged':True,'external_part_api_digest_parameter_present':False}))
+finally:case.doCleanups()

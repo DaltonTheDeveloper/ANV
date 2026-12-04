@@ -1,0 +1,10 @@
+{
+  "scope": "own-process-only-unprivileged",
+  "mismatched_cid_refused": true,
+  "proc_relative_reads_before_refusal": [
+    "stat",
+    "cgroup"
+  ],
+  "status_or_mounts_read": false,
+  "no_payload_output_before_refusal": true
+}

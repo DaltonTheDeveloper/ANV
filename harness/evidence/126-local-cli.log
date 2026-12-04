@@ -1,0 +1,46 @@
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/legacy
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/signed
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/legacy-pty
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/signed-pty
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/all-deleted
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/runtime-error
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/cancel
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/pre-cancel
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/changed-plan
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/changed-baseline
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/changed-public
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/unapproved-delete
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/extra
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/binary
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/literal-refs
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/oversize
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/stream-failure
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/pty-failure
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/existing-output
+=== RUN   TestReviewedWorkspaceCLIFlowAndRevalidation/bad-plan-digest
+--- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation (0.17s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/legacy (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/signed (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/legacy-pty (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/signed-pty (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/all-deleted (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/runtime-error (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/cancel (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/pre-cancel (0.00s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/changed-plan (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/changed-baseline (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/changed-public (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/unapproved-delete (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/extra (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/binary (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/literal-refs (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/oversize (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/stream-failure (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/pty-failure (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/existing-output (0.01s)
+    --- PASS: TestReviewedWorkspaceCLIFlowAndRevalidation/bad-plan-digest (0.01s)
+=== RUN   TestReviewedWorkspaceCLIRejectsUnlockInput
+--- PASS: TestReviewedWorkspaceCLIRejectsUnlockInput (0.01s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	1.203s

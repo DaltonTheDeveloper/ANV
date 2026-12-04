@@ -1,0 +1,11 @@
+# Phase166 early independent design review
+
+Baseline1da1ec1d7c2290ca5080001fd4013ab17b6ea49d. Design/current-draft read only; no confirmed architecture blocker. Existing work-plan reader/canonical external hash must remain the sole entry. Strip only saved selectors already accepted by its closed grammar, never reinterpret guest arguments or allow outer runtime/key overrides.
+
+The private built-in adapter must return nil files/nil status plus a fresh per-call sentinel before any provider, terminal, runtime, publication or result. Only exact error identity, not text/errors.Is/nil, can signal completion. Derive/recheck cancellation before recognizing success; retain original caller context checks too. No runtime/profile path or key/stdin access is permitted. Role-selected signer/snapshot/change-plan and unused-patch parent reads are intentionally allowed.
+
+Important promise limit: an adapter error exits runWorkChangesUsing before the post-execution signer/snapshot/plan reloads. This is sampled INITIAL public-input preflight, not final authority/atomic currentness, patch-path reservation, backend/image/terminal qualification or cached authority. work-run must still repeat all execution and final checks. No new backend/platform/recovery/result grant follows. Public argv must remain credential-free.
+
+Necessary controls: all4 forms with default/state/profile selectors and absent opaque runtime paths; original execution runner/input sentinels untouched; malformed/hash-mismatched plans, outer key/runtime overrides, current signer/snapshot/change-plan mutations and existing output refuse without success/output creation; successful check followed by authority mutation still cannot bypass work-run. Context and output-write failures withhold success classification. Preserve plan/originals/patch absence and repeat-check behavior. Actual native6 proof must include new commands/required markers and mandatory exactTrue feature flag in both assemblers, not reuse historical work-plan qualification.
+
+Read existing main/work-plan/runWorkChangesUsing, AGENTS/HANDOFF/contract and work-plan guide. No tests, provider/network/root/CI actions or product edits. Later draft/final sources require a separate bounded implementation review; full80-platform/backend/online completion remains pending.

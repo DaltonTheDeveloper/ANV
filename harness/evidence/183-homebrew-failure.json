@@ -1,0 +1,29 @@
+{
+  "id": 15804122400,
+  "name": "homebrew-development-darwin-arm64",
+  "bytes": 6382784,
+  "digest": "sha256:628151c79fe45e85d4b8c60acd2b6ef1824add31d506cc6b1a2b627443205e6d",
+  "source": "90f1a7cfe8a1eb66946040a849b1bd1fdac42cb2",
+  "run_id": 47257503373,
+  "job_id": 144788413477,
+  "actual_checkout": "91cb643a0f201af3dbdf1cab1ba18bd1d1027d4d",
+  "full_tree": "3e8de695813d1dbbf5593dea72c6d742422d960c",
+  "api_zip_digest_size_checked": true,
+  "selected_original_members": {
+    "commands.jsonl": {
+      "path": "harness/evidence/183-original-homebrew-arm64-commands.jsonl",
+      "sha256": "bdb64f2184020757c838765c6759c31ce1c57699bbe68cd12adb11d2d645c14a",
+      "bytes": 49949
+    },
+    "pending.json": {
+      "path": "harness/evidence/183-original-homebrew-arm64-pending.json",
+      "sha256": "bb500f88fbb6bf7ea999116a9e032ffaf5e4372309faa52a1e0445efcae1a112",
+      "bytes": 212
+    }
+  },
+  "command_count": 30,
+  "ipv4_ipv6_private_and_outside_ipc_controls_pass": true,
+  "install_success": false,
+  "full_product_completion": false,
+  "failure": "inner sandbox_apply EPERM; no successful package install/test/remove"
+}

@@ -1,0 +1,140 @@
+{
+  "source_commit": "14a29f51d5874b332c68c36320618b7b89d6568a",
+  "classification": "KERNEL_CONTROLS_PASS_OVERALL_FIXTURE_CLEANUP_FAILED",
+  "artifact_id": 15566124141,
+  "artifact_zip_digest": "sha256:3f38fbe0a02498c192f5c8ff42d0a407c4b4f42bef0582f0894042dc93b120eb",
+  "host_kernel_measurements": [
+    {
+      "changed_expected_identity_refused": true,
+      "measurement": {
+        "identity": {
+          "pid": 5406,
+          "birth": "11349",
+          "cgroup": "/libpod_parent/libpod-5eab746f3d12eef4337bd8a2fd196a7a067ce9baaee4318bcd9a549221fa58f2"
+        },
+        "frozen": false,
+        "checks": {
+          "effective_freezer_state": true,
+          "effective_resources": true,
+          "loopback_only_network": true,
+          "native_proc_and_cgroup2": true,
+          "pidfd_and_birth_binding": true,
+          "private_namespaces": true,
+          "readonly_root_bounded_tmpfs": true,
+          "uid_caps_nnp_seccomp": true
+        }
+      },
+      "phase": "running",
+      "workspace_admission": false,
+      "wrong_actual_frozen_phase_refused": true
+    },
+    {
+      "phase": "permissive",
+      "actual_host_measurement_refused": true,
+      "workspace_admission": false
+    },
+    {
+      "phase": "observer-namespace",
+      "actual_native_fault_refused": true,
+      "workspace_admission": false
+    },
+    {
+      "changed_expected_identity_refused": true,
+      "measurement": {
+        "identity": {
+          "pid": 5406,
+          "birth": "11349",
+          "cgroup": "/libpod_parent/libpod-5eab746f3d12eef4337bd8a2fd196a7a067ce9baaee4318bcd9a549221fa58f2"
+        },
+        "frozen": true,
+        "checks": {
+          "effective_freezer_state": true,
+          "effective_resources": true,
+          "loopback_only_network": true,
+          "native_proc_and_cgroup2": true,
+          "pidfd_and_birth_binding": true,
+          "private_namespaces": true,
+          "readonly_root_bounded_tmpfs": true,
+          "uid_caps_nnp_seccomp": true
+        }
+      },
+      "phase": "frozen",
+      "workspace_admission": false,
+      "wrong_actual_frozen_phase_refused": true
+    },
+    {
+      "phase": "volume-mode",
+      "actual_native_fault_refused": true,
+      "workspace_admission": false
+    },
+    {
+      "changed_expected_identity_refused": true,
+      "measurement": {
+        "identity": {
+          "pid": 5406,
+          "birth": "11349",
+          "cgroup": "/libpod_parent/libpod-5eab746f3d12eef4337bd8a2fd196a7a067ce9baaee4318bcd9a549221fa58f2"
+        },
+        "frozen": false,
+        "checks": {
+          "effective_freezer_state": true,
+          "effective_resources": true,
+          "loopback_only_network": true,
+          "native_proc_and_cgroup2": true,
+          "pidfd_and_birth_binding": true,
+          "private_namespaces": true,
+          "readonly_root_bounded_tmpfs": true,
+          "uid_caps_nnp_seccomp": true
+        }
+      },
+      "phase": "running",
+      "workspace_admission": false,
+      "wrong_actual_frozen_phase_refused": true
+    },
+    {
+      "changed_expected_identity_refused": true,
+      "measurement": {
+        "identity": {
+          "pid": 5406,
+          "birth": "11349",
+          "cgroup": "/libpod_parent/libpod-5eab746f3d12eef4337bd8a2fd196a7a067ce9baaee4318bcd9a549221fa58f2"
+        },
+        "frozen": true,
+        "checks": {
+          "effective_freezer_state": true,
+          "effective_resources": true,
+          "loopback_only_network": true,
+          "native_proc_and_cgroup2": true,
+          "pidfd_and_birth_binding": true,
+          "private_namespaces": true,
+          "readonly_root_bounded_tmpfs": true,
+          "uid_caps_nnp_seccomp": true
+        }
+      },
+      "phase": "frozen",
+      "workspace_admission": false,
+      "wrong_actual_frozen_phase_refused": true
+    }
+  ],
+  "required_capabilities": {
+    "managed_service_single_owner_lease": true,
+    "managed_service_authenticated_request_transport": true,
+    "positive_root_write_and_network": true,
+    "actual_uid_caps_nnp_seccomp": true,
+    "actual_private_namespaces": true,
+    "actual_resources": true,
+    "root_readonly_network_none_clean_env": true,
+    "private_bounded_memory_workspace": true,
+    "freezer_preflight": true,
+    "host_trusted_kernel_pid_resource_freezer_binding": true,
+    "readonly_peer_policy": true,
+    "frozen_export_via_readonly_peer": true,
+    "actual_podman_metadata_profile": true,
+    "exact_fixture_cleanup": false
+  },
+  "cleanup_errors": [
+    "cannot establish container absence"
+  ],
+  "qualification_pass": false,
+  "podman_workspace_admission": false
+}

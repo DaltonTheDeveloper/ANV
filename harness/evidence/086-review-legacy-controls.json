@@ -1,0 +1,34 @@
+{
+  "old_snapshot": "/workspace/scratch/anv-native-start-old-reader-0dziu4dy",
+  "golden_regeneration": "byte-identical PASS",
+  "results": [
+    {
+      "cwd": "/workspace/scratch/anv-native-start-review-hrhk9dgi",
+      "command": [
+        "/workspace/scratch/toolchain/go/bin/go",
+        "test",
+        "-count=1",
+        "-v",
+        "./internal/guard",
+        "-run",
+        "^TestReviewWriteNativeEnvelope$"
+      ],
+      "exit": 0,
+      "output": "=== RUN   TestReviewWriteNativeEnvelope\n--- PASS: TestReviewWriteNativeEnvelope (0.00s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/internal/guard\t0.007s\n"
+    },
+    {
+      "cwd": "/workspace/scratch/anv-native-start-old-reader-0dziu4dy",
+      "command": [
+        "/workspace/scratch/toolchain/go/bin/go",
+        "test",
+        "-count=1",
+        "-v",
+        "./internal/guard",
+        "-run",
+        "^Test(GeneratePreExtensionJournal|ReviewOldReaderRejectsNativeEnvelope)$"
+      ],
+      "exit": 0,
+      "output": "=== RUN   TestReviewOldReaderRejectsNativeEnvelope\n--- PASS: TestReviewOldReaderRejectsNativeEnvelope (0.00s)\n=== RUN   TestGeneratePreExtensionJournal\n--- PASS: TestGeneratePreExtensionJournal (0.00s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/internal/guard\t0.007s\n"
+    }
+  ]
+}

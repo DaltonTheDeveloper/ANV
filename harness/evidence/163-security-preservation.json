@@ -1,0 +1,15 @@
+{
+  "runtime_cmd_internal_files_unchanged": true,
+  "existing_workflows_unchanged_except_one_offline_unit_step": true,
+  "new_workflow_only": ".github/workflows/dependency-workspace.yml",
+  "unchanged_boundary_sha256": {
+    "internal/guard/guard.go": "285ba6fdceed52fc3aec8a7da1f7b3119e9c30146930a5dd2a4101ae853d2aa4",
+    "internal/guard/work.go": "b1857dcb894cbb487ef1c357e4b7b3efb62f9b0a8e82b63114ce329c64ac37a0",
+    "internal/guard/work_changes.go": "d90dc3ac796f32efc23df7d08dcaf5ff230c89e1ceb10ab7ec9bc3bcbde489ca",
+    "internal/guard/work_changes_native_linux.go": "c52b19880696e672abc027375b4a8860754b23c61fdb6064899ba7666b2dd380",
+    "internal/guard/backend.go": "5951733af54b260acbe187b0ddc51ae33b65d505ec97092d66ac90c4db925030",
+    "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f",
+    "internal/vault/projection.go": "7f54bcfe16c697660eabf591ab43e123988adee99fe971d4373fe47a6242d5de"
+  },
+  "scope": "static preservation only; no Docker/Node/native execution"
+}

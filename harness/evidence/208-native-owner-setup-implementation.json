@@ -1,0 +1,10 @@
+{
+  "base_commit": "8824fc55dd612d6b55ababf932e404b4b3ebe737",
+  "files": {
+    "harness/online_agent_acceptance.py": "c692b38b203070fa6b502ffc9f7fcfafa066f23d038730db09a492be63c0222d",
+    "harness/test_online_agent_acceptance.py": "1a184c9ddc73dd2a27a681d1de83b4c8edd7e2f048daf03cd501f41764714678",
+    "docs/ONLINE_CODING.md": "6aefc612435ac35aacfdf37bcd189a01a4f03232d551490b869a54346b8acecd"
+  },
+  "scope": "existing native owner finite driver trusted-descriptor setup +sourcefree check before provider inputs; no Go/backend/platform/SSH/protocol/CI change",
+  "native_macos_windows_or_model_execution": false
+}

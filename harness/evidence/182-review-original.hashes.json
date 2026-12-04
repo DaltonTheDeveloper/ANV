@@ -1,0 +1,21 @@
+{
+  "scope": "phase182 historical intermediate observer review",
+  "source_sha256": {
+    "harness/remote_diagnostics.py": "3f6604633f36d26547ae3556bbe9b02d517dc2a59ef91d4a3985306e26cc8baa",
+    "harness/test_remote_diagnostics.py": "0d004c5811b531b6e45911079ab31f8e69d3d6c90695b63e9a5c51942bbb4d04",
+    "harness/remote_worker.py": "e8829fa9f27b7fed1f9e3d6018e1fea5b0e885eee3b422822afca5e0d537a6bb",
+    "harness/completion.py": "5a141ae0f40bd6ea4814dd2e712c3da07483e343335a8b4ca8b15202f3285322",
+    ".github/workflows/verify.yml": "94b089f7f9aca39cd7ff1c10eda4abe1d2b68ab9a499fa19611859cf6707c5ef"
+  },
+  "snapshot": "/workspace/scratch/anv182-review-6yi3yhe4/intermediate",
+  "controls_sha256": {
+    "/workspace/scratch/anv182-review-6yi3yhe4/offline-controls.py": "6b7dbd3ce10ee469ca9bfb689a7d0b13afd0e531689c0f2925f3f1c0c9f06f8a",
+    "/workspace/scratch/anv182-review-6yi3yhe4/offline-controls.json": "630d1199da8a34f442576bfb8d599b4d4bd8215817a7c8c73e718178704cf019"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv182-review-original.md",
+    "sha256": "a1f29a7f56653df3bd626bfd510d174ec57208013613a96b892eccaab49a60b6"
+  },
+  "result": "one raw FD leak and exceeded global read budget reproduced; all authority flags false",
+  "limits": "owned temporary-file controls only; no root/backend/provider/process/engine observations"
+}

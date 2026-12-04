@@ -1,0 +1,6 @@
+Executed in isolated final source copy:
+python3 -B -m unittest discover -s harness -p test_remote_diagnostics.py -v
+
+6 tests passed in 0.070s; exit 0.
+Groups: bounds/unexpected observer fault; closed peer schema/kind allowlist; failed-read/shared-peer global budget; known read-only kind/no authority; post-read metadata refusal charges bytes and closes original FD; unknown/link/FIFO/oversize/public/replaced-root refusal.
+This is a recorded tool-result summary, not native backend execution.

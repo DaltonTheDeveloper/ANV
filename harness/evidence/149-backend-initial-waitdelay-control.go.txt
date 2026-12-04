@@ -1,0 +1,117 @@
+package main
+import("bytes";"context";"encoding/json";"errors";"fmt";"io";"os";"os/exec";"os/signal";"path/filepath";"time";"github.com/DaltonTheDeveloper/ANV/internal/securefs";"golang.org/x/sys/unix")
+var Err=errors.New("review refusal")
+func signalOwnedPodmanCLI(ctx context.Context, child *exec.Cmd, directory string) (receipt map[string]any, err error) {
+	receipt = map[string]any{"signal_dispatched": false, "child_live_before_signal": false, "joined_without_force": false}
+	root, e := os.OpenRoot(directory)
+	if e != nil || !securefs.PrivateRoot(root) {
+		if root != nil {
+			root.Close()
+		}
+		return receipt, Err
+	}
+	defer root.Close()
+	control, e := securefs.OpenRootFile(root, "owner-control", os.O_RDONLY, 0)
+	if e != nil {
+		return receipt, Err
+	}
+	defer control.Close()
+	identity, e := securefs.Identity(control)
+	if e != nil || (!securefs.Private(control, false) || !securefs.SingleLink(control)) {
+		return receipt, Err
+	}
+	initialInfo, e := control.Stat()
+	if e != nil || initialInfo.Mode().Perm() != 0600 || initialInfo.Size() != 0 {
+		return receipt, Err
+	}
+	receipt["control_identity"] = identity
+	if e = child.Start(); e != nil {
+		return receipt, e
+	}
+	waited := false
+	defer func() {
+		if !waited {
+			child.Process.Kill() // failed-fixture hygiene; never a passing cancellation
+			child.Wait()
+		}
+	}()
+	ticker := time.NewTicker(20 * time.Millisecond)
+	defer ticker.Stop()
+	for {
+		var info unix.Siginfo
+		if unix.Waitid(unix.P_PID, child.Process.Pid, &info, unix.WEXITED|unix.WNOHANG|unix.WNOWAIT, nil) != nil {
+			return receipt, Err
+		}
+		if info.Signo != 0 {
+			waited = true
+			return receipt, child.Wait() // early exit is not a dispatched signal control
+		}
+		current, e := securefs.OpenRootFile(root, "owner-control", os.O_RDONLY, 0)
+		if e != nil {
+			return receipt, Err
+		}
+		id, ie := securefs.Identity(current)
+		currentInfo, fe := current.Stat()
+		valid := ie == nil && fe == nil && currentInfo.Mode().Perm() == 0600 && id == identity && securefs.Private(current, false) && securefs.SingleLink(current)
+		raw, re := io.ReadAll(io.LimitReader(current, 33))
+		current.Close()
+		if !valid || re != nil || len(raw) > 32 || len(raw) != 0 && string(raw) != "cancel-sigterm\n" {
+			return receipt, Err
+		}
+		if string(raw) == "cancel-sigterm\n" {
+			// WNOWAIT checks actual liveness without permitting PID reuse. The
+			// child still cannot be reaped by another fixture Wait/Release.
+			info = unix.Siginfo{}
+			if ctx.Err() != nil || unix.Waitid(unix.P_PID, child.Process.Pid, &info, unix.WEXITED|unix.WNOHANG|unix.WNOWAIT, nil) != nil || info.Signo != 0 {
+				return receipt, Err
+			}
+			receipt["child_live_before_signal"] = true
+			if child.Process.Signal(unix.SIGTERM) != nil {
+				return receipt, Err
+			}
+			receipt["signal_dispatched"] = true
+			joined := make(chan error, 1)
+			go func() { joined <- child.Wait() }()
+			select {
+			case e = <-joined:
+				waited = true
+				receipt["joined_without_force"] = true
+				return receipt, e
+			case <-time.After(10 * time.Second):
+				child.Process.Kill()
+				<-joined // WaitDelay bounds the exited child's owned stderr copier
+				waited = true
+				return receipt, Err
+			}
+		}
+		select {
+		case <-ctx.Done():
+			return receipt, Err
+		case <-ticker.C:
+		}
+	}
+}
+
+
+func main(){
+ root:=os.Getenv("REVIEW_ROOT")
+ switch os.Getenv("REVIEW_ROLE") {
+ case "holder": time.Sleep(750*time.Millisecond);os.WriteFile(filepath.Join(root,"holder-done"),[]byte("done"),0600);return
+ case "owner":
+  ctx,stop:=signal.NotifyContext(context.Background(),unix.SIGTERM);defer stop()
+  holder:=exec.Command(os.Args[0]);holder.Env=[]string{"REVIEW_ROLE=holder","REVIEW_ROOT="+root};holder.Stderr=os.Stderr
+  if holder.Start()!=nil{os.Exit(4)};holder.Process.Release()
+  os.WriteFile(filepath.Join(root,"ready"),[]byte("ready"),0600);<-ctx.Done();os.Exit(1)
+ }
+ root,e:=os.MkdirTemp("","anv-review-owned-pipe-");if e!=nil{panic(e)};defer os.RemoveAll(root)
+ os.WriteFile(filepath.Join(root,"owner-control"),nil,0600)
+ ctx,stop:=context.WithTimeout(context.Background(),3*time.Second);defer stop()
+ child:=exec.CommandContext(ctx,os.Args[0]);child.Env=[]string{"REVIEW_ROLE=owner","REVIEW_ROOT="+root};var stderr bytes.Buffer;child.Stderr=&stderr;child.WaitDelay=20*time.Millisecond
+ writer:=make(chan struct{});go func(){defer close(writer);for{if _,e:=os.Stat(filepath.Join(root,"ready"));e==nil{os.WriteFile(filepath.Join(root,"owner-control"),[]byte("cancel-sigterm\n"),0600);return};select{case<-ctx.Done():return;case<-time.After(time.Millisecond):}}}()
+ started:=time.Now();receipt,err:=signalOwnedPodmanCLI(ctx,child,root);<-writer
+ exit:=-999;var exited *exec.ExitError;if errors.As(err,&exited){exit=exited.ExitCode()};_,doneErr:=os.Stat(filepath.Join(root,"holder-done"))
+ result:=map[string]any{"receipt":receipt,"exit_code":exit,"err_waitdelay_visible":errors.Is(err,exec.ErrWaitDelay),"holder_still_had_stderr":os.IsNotExist(doneErr),"elapsed_ms":time.Since(started).Milliseconds()}
+ raw,_:=json.Marshal(result);fmt.Println(string(raw))
+ for os.IsNotExist(doneErr)&&ctx.Err()==nil{time.Sleep(10*time.Millisecond);_,doneErr=os.Stat(filepath.Join(root,"holder-done"))}
+ if exit!=1||receipt["joined_without_force"]!=true||result["holder_still_had_stderr"]!=true{os.Exit(5)}
+}

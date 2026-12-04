@@ -1,0 +1,33 @@
+{
+  "source_commit": "e215f80476f3ad2750967e48bd5cdaebca3fff46",
+  "run_id": 46764452205,
+  "downloaded_run_logs_zip_sha256": "eecebb296fb911520ee4215e6462925aac682fffb53ed39df4a32fd857b5c600",
+  "windows_failures": [
+    {
+      "log_name": "native (windows-11-arm, windows_arm64, arm64, windows-arm64)/5_Run on native OS and architecture.txt",
+      "log_sha256": "2bec1472b2cae62786b076be71b63db838a545afd997406252f6ff9567a562df",
+      "errors": [
+        "    migration_test.go:499: original lost or changed",
+        "--- FAIL: TestMigrationNamedDirectoryReplacementCannotComplete (0.24s)",
+        "    --- FAIL: TestMigrationNamedDirectoryReplacementCannotComplete/source (0.14s)",
+        "FAIL",
+        "FAIL\tgithub.com/DaltonTheDeveloper/ANV/internal/vault\t8.627s",
+        "FAIL"
+      ]
+    },
+    {
+      "log_name": "native (windows-2025, windows_amd64, amd64, windows-amd64)/5_Run on native OS and architecture.txt",
+      "log_sha256": "8b82ea80e52e6c9f94fb097abd3071084b30ef066ddacd8116bcdd2719b099e0",
+      "errors": [
+        "    migration_test.go:499: original lost or changed",
+        "--- FAIL: TestMigrationNamedDirectoryReplacementCannotComplete (0.23s)",
+        "    --- FAIL: TestMigrationNamedDirectoryReplacementCannotComplete/source (0.15s)",
+        "FAIL",
+        "FAIL\tgithub.com/DaltonTheDeveloper/ANV/internal/vault\t13.311s",
+        "FAIL"
+      ]
+    }
+  ],
+  "fix": "Require no completion and original bytes preserved at actual old/retained location; record whether native OS denied the rename; production code unchanged",
+  "native_rerun": "pending"
+}

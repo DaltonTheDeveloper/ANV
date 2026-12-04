@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/toolchain/go/bin/go",
+    "test",
+    "-race",
+    "-count=1",
+    "-timeout=20s",
+    "-v",
+    "-run",
+    "^(TestReviewHangupDiagnostic|TestPodmanOwnedTerminalNative)$/^hangup$",
+    "./internal/guard"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 9.644,
+  "scope": "owned local PTY hangup and pure diagnostic constructor only; no Podman/provider",
+  "environment": "ANV_* removed; local Go1.27.4; GOPROXY=off/GOSUMDB=off"
+}

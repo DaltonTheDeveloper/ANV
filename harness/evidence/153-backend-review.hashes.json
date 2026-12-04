@@ -1,0 +1,48 @@
+{
+  "baseline": "8e7ff2cf133145952817de787ef904c8557f7ca8",
+  "scope": "Twelve-file explicit fixedempty finite owner API/CLI, captured-output publication and actual-CLI normal fixture review",
+  "reviewed_source_sha256": {
+    "cmd/anv/main.go": "f13a1ea0cc851a12bba79f1da8b7b01a297f7cced3fa429f0d4c48f0b692c156",
+    "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f",
+    "cmd/anv/work_changes_test.go": "3acc39a9672060b21d49511104c587df128eb65ba6cd34a27a8cb9a7199c02b9",
+    "cmd/anv/podman_finite_test.go": "6e4a26d5297888dcc6c2b63c9db6dc31aacb189e00a1a699a694bf8330e8ef51",
+    "internal/guard/podman_owner.go": "a1f19b6f0f4992671e67add9ca4e603a4ad250995f636dd268f055b10a369de1",
+    "internal/guard/podman_owner_linux.go": "d52a5e02476444da4b5afb19266ae337f0885ed2bd9a564d97ff3de840405271",
+    "internal/guard/podman_owner_other.go": "1f59e34a2285a5cded86ea8ee592138ebebcab1a5f92d8a5274944ec0d540f20",
+    "internal/guard/podman_owner_test.go": "9d6473e880ddf254fe5eed1c088da3395d3096b7e784a6e2f5bac277fe82d0e1",
+    "internal/guard/podman_work_acceptance_linux_test.go": "94fd4d4d6806dec1f094a1aabed15d60aaad0e8c9a02065bcb006255345c048b",
+    "internal/guard/podman_finite_owner_acceptance_linux_test.go": "0971beaf363c48f484833faba273132eb9288ba914181841cb0600a58b818a28",
+    "harness/probe/changes_linux.go": "5c4d3c5a60e7cd396bea25eab6bbd94643abb3d1663dc4febf298c9a9e273484",
+    "harness/podman_discovery.py": "7e3e7893a3a875b94c1d9b40bba9bc0238e4391e5e4d8447f4fedf8804b56d50"
+  },
+  "initial_source_sha256": {
+    "cmd/anv/main.go": "f13a1ea0cc851a12bba79f1da8b7b01a297f7cced3fa429f0d4c48f0b692c156",
+    "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f",
+    "cmd/anv/work_changes_test.go": "3acc39a9672060b21d49511104c587df128eb65ba6cd34a27a8cb9a7199c02b9",
+    "cmd/anv/podman_finite_test.go": "6e4a26d5297888dcc6c2b63c9db6dc31aacb189e00a1a699a694bf8330e8ef51",
+    "internal/guard/podman_owner.go": "a1f19b6f0f4992671e67add9ca4e603a4ad250995f636dd268f055b10a369de1",
+    "internal/guard/podman_owner_linux.go": "d52a5e02476444da4b5afb19266ae337f0885ed2bd9a564d97ff3de840405271",
+    "internal/guard/podman_owner_other.go": "1f59e34a2285a5cded86ea8ee592138ebebcab1a5f92d8a5274944ec0d540f20",
+    "internal/guard/podman_owner_test.go": "9d6473e880ddf254fe5eed1c088da3395d3096b7e784a6e2f5bac277fe82d0e1",
+    "internal/guard/podman_work_acceptance_linux_test.go": "94fd4d4d6806dec1f094a1aabed15d60aaad0e8c9a02065bcb006255345c048b",
+    "internal/guard/podman_finite_owner_acceptance_linux_test.go": "0971beaf363c48f484833faba273132eb9288ba914181841cb0600a58b818a28",
+    "harness/probe/changes_linux.go": "5c4d3c5a60e7cd396bea25eab6bbd94643abb3d1663dc4febf298c9a9e273484",
+    "harness/podman_discovery.py": "285465bb84d9c409efc1b703add0d1eb57c7d17ec2c8fb7e844256ac7df5c6a2"
+  },
+  "snapshot": "/workspace/scratch/anv-153-backend-hlfw4dlb",
+  "evidence_sha256": {
+    "initial-manifest.json": "a7aee5e0f18502dddeb0119247b1ff39292160ecd96941475e2f1e7721e27662",
+    "initial-diff.patch": "56a79cd2e3764de1870da1d00f68a3d37fe5737ac1d5a6a34142d5013af4399f",
+    "focused-race.log": "1e4bee6654d24072bdd21da3226ef4a80341cdd25fd4f5dd05e6d2e410d31493",
+    "focused-race.json": "29d2d7daea71df84fb54b49f24f1762808043b93570596057fe7d44d1738b7f6",
+    "final-static-checks.json": "46cd6e934e9b6fc6647d333feb2fbc54f637576f0db42692c9f6652218d3d236"
+  },
+  "validation": {
+    "focused_portable_race_exit": 0,
+    "cmd_seconds": 1.14,
+    "guard_seconds": 1.026,
+    "git_diff_check_exit": 0,
+    "actual_Podman_provider_execution": false
+  },
+  "report_sha256": "80327866ca856cefa1dab1ddde6d054861445e2a30c88ca6a07d0a67838223b0"
+}

@@ -1,0 +1,37 @@
+"""Extracted source assertions only; no native build/CLI/provider execution."""
+import ast,pathlib
+root=pathlib.Path(__file__).parent/'final'
+flag='multi_original_migration_lifecycle_and_union_projection_verified'
+source=ast.parse((root/'scripts/assemble-candidate.py').read_text())
+matches=[n for n in ast.walk(source) if isinstance(n,ast.Assert) and any(isinstance(x,ast.Constant) and x.value==flag for x in ast.walk(n))]
+assert len(matches)==1
+code=compile(ast.fix_missing_locations(ast.Module(body=matches,type_ignores=[])),'extracted-assembly-flag','exec',optimize=0)
+for label,report,want in [('missing',{},False),('false',{flag:False},False),('integer',{flag:1},False),('true',{flag:True},True)]:
+ try:exec(code,{'report':report});accepted=True
+ except (KeyError,AssertionError):accepted=False
+ assert accepted==want,label
+ print('assembly '+label+': '+('ACCEPTED' if accepted else 'REFUSED'))
+recorded=[value for n in ast.walk(source) if isinstance(n,ast.Dict) for key,value in zip(n.keys,n.values) if isinstance(key,ast.Constant) and key.value==flag]
+assert len(recorded)==1 and isinstance(recorded[0],ast.Constant) and recorded[0].value is True
+print('assembled target records checked true flag')
+source=ast.parse((root/'harness/native_core.py').read_text())
+loops=[n for n in ast.walk(source) if isinstance(n,ast.For) and isinstance(n.iter,ast.List) and any(isinstance(x,ast.Constant) and x.value=='TestMigrateManyOwnerCLI' for x in n.iter.elts)]
+assert len(loops)==1
+loop=loops[0];names=[x.value for x in loop.iter.elts];assert len(names)==7
+linux=[n for n in ast.walk(source) if isinstance(n,ast.If) and isinstance(n.test,ast.Compare) and any(isinstance(x,ast.Constant) and isinstance(x.value,str) and 'TestMigrationManyInvalidUTF8PathRefusesBeforeOutputs' in x.value for x in ast.walk(n))]
+assert len(linux)==1
+code=compile(ast.fix_missing_locations(ast.Module(body=[loop,linux[0]],type_ignores=[])),'extracted-native-markers','exec',optimize=0)
+all_pass=''.join('--- PASS: '+n+' (0.00s)\n' for n in names)
+byte_marker='--- PASS: TestMigrationManyInvalidUTF8PathRefusesBeforeOutputs (0.00s)\n'
+exec(code,{'native_tests':all_pass,'system':'darwin'})
+exec(code,{'native_tests':all_pass+byte_marker,'system':'linux'})
+print('native portable and Linux complete positives: ACCEPTED')
+for name in names:
+ text=all_pass.replace('--- PASS: '+name+' (','--- SKIP: '+name+' (')+byte_marker
+ try:exec(code,{'native_tests':text,'system':'linux'})
+ except AssertionError:pass
+ else:raise RuntimeError('skipped native group accepted: '+name)
+try:exec(code,{'native_tests':all_pass,'system':'linux'})
+except AssertionError:pass
+else:raise RuntimeError('unrun Linux byte-filename group accepted')
+print('seven skipped portable groups and missing Linux group: REFUSED')
