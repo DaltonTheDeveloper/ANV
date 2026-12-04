@@ -31,6 +31,8 @@ jobs:
       - run: python3 -m unittest discover -s harness -p test_online_codex_pty_wrapper.py
       - run: python3 -m unittest discover -s harness -p test_codex_tui_bootstrap.py
       - run: python3 -m unittest discover -s harness -p test_openssh_worker_fixture.py
+      - run: python3 -m unittest discover -s harness -p test_worker_installer_acceptance.py
+      - run: python3 -m unittest discover -s packaging -p test_install_worker.py
       - run: python3 -m unittest discover -s harness -p test_online_owner_launcher.py
       - run: python3 -m unittest discover -s harness -p test_dependency_workspace.py
       - run: python3 -m unittest discover -s harness -p test_publication_matrix.py

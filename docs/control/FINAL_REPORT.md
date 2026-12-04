@@ -10,7 +10,8 @@
 | Mac development package | Both architectures install, formula-test, normally uninstall and untap; strict private groups/no-sudo/network/IPC/retention/cleanup pass | Final source-matched release packages and full product acceptance remain required |
 | Source-free Codex and pinned Linux worker | Latest real-mode `4f3906a` run passes actual policy/image/SSH capability and guarded interactive-tool control | The worker check is not a VM/no-share attestation or authenticated coding run |
 | Real Codex application edit/test | Driver and isolated/manual-review pipeline implemented; latest attempt reaches credential staging | Actions provides an empty designated test-secret binding, so no model request or application result exists |
-| Interactive Codex UI | Actual empty-auth UI starts/exits with restoration and cleanup; strict host filter still refuses unknown CSI after the official keyboard setting works | Whole-stream compatibility remains unfinished; pinned official SDK option is being implemented |
+| Interactive Codex UI | Actual source059818e SDK startup, whole-stream production filter, Ctrl-C exit, EOF/join, terminal restoration and guard cleanup PASS | Network-none/empty-auth component only; no model or full owner coding loop |
+| Reusable Linux worker installation | Product installer and ordinary-owner profile/check driver implemented; independent input, lifecycle, driver and routing review pass | Actual fresh native install/check pending; no VM provisioning, recovery or uninstall claim |
 | Recovery and wider profiles | Scoped vault/backup, Docker and narrow Podman mechanisms exist with separate evidence | Full active cancellation/recovery, dependencies, other agents, VM/WSL2, backend/profile and final attack matrix remain incomplete |
 
 The main implementation includes strict dotenv import, encrypted owner-private vault and inert references, signed public projections, bounded source transfer, offline edit/test/manual patch, pinned shared Linux SSH transport, separate limited-agent auth, explicit direct-network policy, and native owner terminal adapters. These features do not together establish the full completion contract.
@@ -21,20 +22,20 @@ Source: `4f3906a89839db0f02d0a193e12d97357f9b7c01`. [Run 47342246717](https://gi
 
 - Policy, immutable Codex image, actual pinned OpenSSH pre-auth capability and guarded interactive tool controls pass.
 - Dedicated account staging fails with `BLOCKED_LIMITED_TEST_ACCOUNT_MISSING`; model step is skipped. The checked public receipt contains only status flags. No provider request or project credential is used.
-- The separate empty-auth/network-none SDK UI control latest70dcf run passes guest query handling/cleanup but fails the host filter with unknown CSI. Exit/EOF/join/restoration/cleanup pass in that scoped control.
+- The later separate empty-auth/network-none SDK UI control PASSES at059818e/run47348296262. That run overall still fails because the SSH pre-auth fixture rejects a70-byte shell-warning prefix, callback0, before auth. Exact message/cause are not established.
 
 Earlier owner-reported usage-policy notices have no established technical cause in the repository evidence; GitHub access and independent reviewer assignment are resolved. Current blocks are concrete implementation/acceptance and account requirements.
 
-Earlier pre-auth SSH refusals were intermittent: a later pass does not establish their cause. The failed Mac supplementary-group/package paths are repaired at their recorded sources; both actual Mac package workflows now pass without weakening groups or privilege checks. The pinned SDK source identifies the complete startup batch. The official keyboard setting is now actual-tested; reviewed fixed guest-local query handling awaits the next whole-stream test.
+Earlier pre-auth SSH refusals were intermittent: a later pass does not establish their cause. The failed Mac supplementary-group/package paths are repaired at their recorded sources; both actual Mac package workflows now pass without weakening groups or privilege checks. The pinned complete SDK startup batch is now actual-tested successfully without relaxing host filtering. Installer review found and fixed orphan systemd overrides: the installer refuses stale configuration and requires empty resolved DropInPaths before activation.
 
 ## Remaining work and prerequisites
 
-Implementation: finish usable real coding and interactive intent; reusable Linux worker/VM setup and no-share validation; full cancellation/crash/daemon recovery; dependencies; Claude/generic agents and required backends; WSL2 and full architecture/profile coverage; trusted-application delivery/faults; final packages, reproducibility, attack matrix and independent review. None is waived.
+Implementation/qualification: actual reusable worker installation and authenticated saved interactive/finite coding; shared VM setup and no-share validation; full cancellation/crash/daemon recovery; dependencies; Claude/generic agents and required backends; WSL2 and full architecture/profile coverage; trusted-application delivery/faults; final packages, reproducibility, attack matrix and independent review. None is waived.
 
 External: Actions must supply the owner-designated spending-limited `ANV_TEST_OPENAI_API_KEY`; actual native VM/WSL2 configurations and runner access are needed for their qualification. Empty Actions binding does not identify where a secret may be stored or prove runner absence. No reliable full-product completion date is established.
 
 ## Evidence and continuation
 
-[Current handoff](../../HANDOFF.md), [review brief](PROGRESS_AUDIT.md), [native/Mac receipts and exact limits](../../harness/evidence/202-native-matrix-and-online-blockers.md), [release gate](../../RELEASE_GATE.json), [mandatory contract](../../harness/COMPLETION_CONTRACT.json). New source-based SDK/owner/worker implementation will add only affected checks and actual outcomes.
+[Current handoff](../../HANDOFF.md), [review brief](PROGRESS_AUDIT.md), [native/Mac receipts and exact limits](../../harness/evidence/202-native-matrix-and-online-blockers.md), [release gate](../../RELEASE_GATE.json), [mandatory contract](../../harness/COMPLETION_CONTRACT.json). [Current installer implementation/reviews and exact UI/SSH outcomes](../../harness/evidence/206-usable-worker-installation.md). Only affected checks and new actual outcomes are collected.
 
 The previous full report is preserved in [FINAL_REPORT_HISTORY_THROUGH_202.md](FINAL_REPORT_HISTORY_THROUGH_202.md). Its older READY_EXPERIMENTAL statements describe historical subsets; the present full-product classification is BLOCKED.

@@ -1,6 +1,6 @@
 # Local installation and removal
 
-These installers copy a supplied native candidate after SHA256 verification. They
+The owner-binary installers copy a supplied native candidate after SHA256 verification. They
 do not download code, modify PATH, configure a cloud account, run a service or
 touch private vault/original data. Use a verified matching-platform binary and
 checksum from a trusted candidate manifest. Current full-product release remains
@@ -35,7 +35,7 @@ exact transaction rather than deleting directories recursively.
 Native CI tests install/version, overwrite refusal, tamper/removal refusal,
 successful uninstall and retained unrelated/original/vault data on each target.
 WinGet and final release packages remain unfinished requirements. Homebrew local
-development artifacts are implemented below; native acceptance is pending.
+development artifacts pass both native Mac install/test/normal-uninstall workflows at their recorded source (see [native package results](../harness/evidence/202-macos-native-package-results.md)); final release packages remain unqualified.
 The historical Homebrew template is not a published or qualified formula.
 
 ## Offline Debian development candidates
@@ -113,7 +113,7 @@ It captures exact Git-matched read-only fixture source/native inputs, clones the
 cached Homebrew commit through a local file transport without shared Git objects,
 and copies pinned cached Ruby/bundle files with internal links only. It modifies
 ownership only on its new prefix/home/evidence. The runner's installed Homebrew
-and caches are retained. A fresh UID/name, disabled login, staff-only groups and
+and caches are retained. A fresh UID/name, disabled login, dedicated private primary group, exact kernel supplementary-group checks and
 root sudoers-denial query are required. It drops all supplementary privilege,
 scrubs environment/stdin/descriptors and executes the fixture as that user.
 
@@ -147,3 +147,19 @@ workspace. This profile is package-test administration,
 not ANV macOS agent/backend or native secret-injection admission. Final
 distributable formula/bottle, signing/publication and full-product gates remain
 unqualified.
+
+## Trusted Linux worker administration
+
+The separate [worker installer](../docs/WORKER_INSTALL.md) creates a dedicated
+restricted SSH/systemd service and protected worker configuration/state. It
+requires explicit root administration, a supplied matching binary/digest,
+already-local immutable Docker image and transport PUBLIC key. Optional online
+setup takes only a separately pinned public network policy. The owner transport
+seed, provider authentication, project vault and original dotenv are excluded.
+
+This is a fresh Linux/systemd Docker setup path, not VM/no-share/WSL2 provisioning
+or automatic privilege elevation. Existing resources and uncertain outcomes
+refuse and remain for inspection. Native installation-to-owner-check acceptance
+is pending; no uninstall, guard recovery or full-product claim follows from
+service activation. Normal owners continue using the native binary installers
+above and the pinned worker profile described in the guide.

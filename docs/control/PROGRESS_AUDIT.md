@@ -11,16 +11,16 @@ Same branch `feat/anv-v0.1-verification`, draft [PR #2](https://github.com/Dalto
 | Mac development package install/test/normal uninstall | Both architectures pass with private groups/no-sudo and other security checks |
 | Source-free actual Codex image and pinned Linux SSH capability | Latest 4f real-mode attempt passes |
 | Real authenticated edit/test/manual patch/fresh isolated retest | Not executed: Actions supplies no value for designated test secret |
-| Actual Codex UI compatibility | Official keyboard option passes at70dcf; host filter still refuses unknown CSI; complete source-backed startup-query fix reviewed, new-image acceptance pending |
+| Actual Codex UI compatibility | Actual059818e whole-stream UI/start/input-exit/restore/guard-cleanup PASS in network-none/empty-auth mode |
 | Shared native VM/WSL2, complete recovery, other profiles and final release | Required implementation and qualification remain unfinished |
 
 ## Latest blockers and repairs
 
 [Real run 47342246717](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47342246717) reaches account staging and reports `BLOCKED_LIMITED_TEST_ACCOUNT_MISSING`. No model/provider request happens. Do not conflate the separate offline UI failure with credential provisioning or claim prior SSH intermittency has been diagnosed by this pass.
 
-Pinned public Codex rust-v0.174.0 source exposes `CODEX_TUI_DISABLE_KEYBOARD_ENHANCEMENT=1`; its default keyboard PUSH uses flags not in ANV's legacy profile. The implementation uses the supported option and locally consumes only exact zero cleanup. Preserve host filtering and refuse other keyboard protocols. Repeated guessed-token retries were inefficient; inspect the pinned source before the next functional change.
+Pinned public Codex rust-v0.174.0 source exposes `CODEX_TUI_DISABLE_KEYBOARD_ENHANCEMENT=1`; its default keyboard PUSH uses flags not in ANV's legacy profile. The implementation uses the supported option and locally consumes only exact zero cleanup. Preserve host filtering and refuse other keyboard protocols. This complete source-backed startup batch now passes actual UI acceptance. A separate pre-auth SSH shell-warning refusal remains under execution-path diagnosis; the whole run is still failed. Do not turn that component pass into an authenticated coding result.
 
-Saved interactive owner intent is implemented through the unchanged current dispatcher; independent review is completing. Parallel implementation targets reusable Linux worker administration. These should connect the existing verified components into usable workflows. No additional historical replay is requested.
+Saved interactive owner intent is implemented/reviewed through the unchanged current dispatcher. Reusable Linux worker installation/ordinary-owner check and isolated provider-free CI are implemented/reviewed, with actual native execution pending. These should connect the existing verified components into usable workflows. No additional historical replay is requested.
 
 ## Review for mistakes and speed
 

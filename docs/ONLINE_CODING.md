@@ -13,15 +13,13 @@ so no provider/model request occurs. All six native component jobs and candidate
 assembly pass, including both development Mac Homebrew workflows; this is not the
 full native/backend/agent contract.
 
-The separate empty-auth Codex UI starts and exits with checked restoration and
-cleanup but its host display filter still refuses unknown CSI. The official keyboard
-enhancement-disable option works in actual source70dcf preflight. The current
-implementation additionally handles only the two fixed startup mode queries
-inside the guest: virtual alternate-scroll disabled, and optional BiDi unknown
-with no reply. No owner query or terminal mode change is added. Actual
-rebuilt-image whole-stream acceptance remains pending. Host terminal filtering stays strict. Authenticated
-coding, online recovery, Claude/generic agents and the full native/VM/WSL2 matrix
-remain required. Full release BLOCKED; no Linux subset completes the contract.
+Actual source059818e empty-auth/network-none Codex UI now passes startup,
+whole-stream production filtering, owner Ctrl-C exit, EOF/join, terminal
+restoration and guard cleanup. Its source-backed fixed mode queries stay inside
+the guest. This qualifies the offline UI component. The same run's separate
+SSH pre-auth fixture still refuses a shell warning, so the whole run is failed.
+No authenticated application result or full native/VM/WSL2 acceptance is claimed.
+Full release remains BLOCKED; the complete contract still applies.
 
 ## Prepare the worker
 
@@ -38,7 +36,7 @@ Use `arm64` only with its matching native image/worker. Fetching public build
 assets is an explicit preparation step; ANV does not pull an image during Work.
 Do not put credentials in the build context or image.
 
-Follow [remote-worker administration](REMOTE_WORKER.md), including dedicated
+Use the [trusted Linux worker installer](WORKER_INSTALL.md) to prepare a dedicated service from reviewed local inputs. Its actual native acceptance is pending; it does not provision/qualify a VM. Manual setup remains in [remote-worker administration](REMOTE_WORKER.md), including dedicated
 public-key-only forced-command SSH authentication and private configuration/state.
 Online mode additionally requires `/etc/anv/online-policy.json`, a root-private
 canonical policy file, and its exact SHA256 in the optional

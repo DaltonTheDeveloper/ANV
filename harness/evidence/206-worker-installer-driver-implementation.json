@@ -1,0 +1,16 @@
+{
+  "base_commit": "059818e9eeb5c0ca7e2a992f687adf507dd3260e",
+  "delta": "Failure-only command entry installer_stage: fixed product STAGES enum only for exact complete code1+empty stdout+fixed full stderr template; unavailable otherwise. No product import/capture rendering or new authority; original refusal/metadata unchanged.",
+  "files": {
+    "harness/test_worker_installer_acceptance.py": "7f7f72ef340835eef99eec5a4dfc1c40466756c67c38e9c05dcdb9883c7022ad",
+    "harness/worker_installer_acceptance.py": "0f286eb1b90f75f25ba9e42b9d6287c6ff8222f9ab4baad6480e274d5d642ddc"
+  },
+  "kind": "anv-product-installer-closed-stage-delta-1",
+  "previous_reviewed_manifest": "/workspace/scratch/anv-worker-installer-acceptance-wfazbt08/source-hashes.json",
+  "validation": {
+    "actual_native_installer": "pending",
+    "git_diff_check": "PASS",
+    "new_closed_stage_control_and_changed_unknown_control": "PASS2/0.020s",
+    "python_compile": "PASS"
+  }
+}

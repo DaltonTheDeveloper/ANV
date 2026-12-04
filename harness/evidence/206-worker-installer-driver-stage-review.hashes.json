@@ -1,0 +1,16 @@
+{
+  "kind": "anv-worker-installer-stage-delta-independent-review-1",
+  "author_manifest_sha256": "8b8c80ce7461abbbd337c9ade07315da4732ead797836eaf0881acc237d3b80d",
+  "files": {
+    "harness/test_worker_installer_acceptance.py": "7f7f72ef340835eef99eec5a4dfc1c40466756c67c38e9c05dcdb9883c7022ad",
+    "harness/worker_installer_acceptance.py": "0f286eb1b90f75f25ba9e42b9d6287c6ff8222f9ab4baad6480e274d5d642ddc"
+  },
+  "exact_reverse_patch_sha256": "f4122ec3a5c33cc5c100fc7f94b772c35032fd58c8f330079436614a1261f0a0",
+  "reproduced_previously_reviewed_base_hashes": {
+    "harness/test_worker_installer_acceptance.py": "4a01f25f67a486d8fb229c01eb50ec27e12ca9f247b65c45bfee67ca0420a272",
+    "harness/worker_installer_acceptance.py": "3fa07ae7b09ac136462df618feed957bed77cf9f32a526b4cb86562989108a07"
+  },
+  "verdict": "no-scoped-blocker",
+  "source_edits": false,
+  "native_qualification": false
+}

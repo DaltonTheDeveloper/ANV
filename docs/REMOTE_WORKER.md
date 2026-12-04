@@ -10,12 +10,7 @@ writer. No patch is applied automatically.
 Original two-architecture finite native Linux Docker and Podman component
 receipts now pass at their recorded sources; see [Docker evidence](../harness/evidence/180-dpkg-path-remote-result.md)
 and [Podman evidence](../harness/evidence/183-podman-results-macos-blocker.md).
-The new owner setup helpers require fresh native acceptance. Local SSH fixtures
-and finite loopback receipts are component tests, not desktop VM evidence.
-VM provisioning/no-share validation, WSL2, remote interactive PTY, online network
-policy/provider authentication and complete recovery remain unsupported. This
-feature cannot complete their release gates. Use synthetic data while these
-requirements remain blocked.
+The [trusted Linux worker installer](WORKER_INSTALL.md) now prepares a dedicated restricted service and public bindings; fresh actual installer acceptance is pending. Local SSH/finite loopback receipts remain component tests, not desktop VM evidence. Separately explicit interactive/online paths are documented in [online coding](ONLINE_CODING.md); actual offline SDK UI now passes, while authenticated coding remains unqualified. VM provisioning/no-share, WSL2 and complete recovery remain required unfinished work. These components cannot complete their aggregate release gates. Use synthetic data while those requirements remain blocked.
 
 The worker receives public projected files, candidate names, immutable image ID
 and public program arguments. It receives no vault, unlock/signing key, original

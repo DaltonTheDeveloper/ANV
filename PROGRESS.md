@@ -6,4 +6,6 @@
 
 Six native component workflows and both Mac development Homebrew workflows pass at their recorded source. Latest real-mode attempt at `4f3906a` passes actual policy, Codex image, SSH capability and guarded-tool controls, then receives an empty `ANV_TEST_OPENAI_API_KEY` binding. No model request or completed online coding application exists.
 
-Saved interactive intent is implemented and reviewed. The official SDK keyboard setting works at70dcf; reviewed handling for the remaining fixed startup queries awaits actual new-image acceptance. Reusable Linux worker setup is in progress. Full VM/WSL2, recovery, dependencies, remaining agents/backends/profiles, final packages/reproducibility/attack matrix/review remain required. [Historical progress text](PROGRESS_HISTORY_THROUGH_202.md) is preserved separately.
+Actual Codex UI startup, whole-stream filtering, Ctrl-C exit, terminal restoration and guard cleanup pass at059818e in network-none/empty-auth mode. Its separate SSH fixture still refuses before auth, so the overall run fails. Saved interactive intent and reusable Linux worker installer/ordinary-owner check/isolated CI are implemented and reviewed; actual native installation acceptance is next.
+
+Full VM/WSL2, recovery, dependencies, remaining agents/backends/profiles, final packages/reproducibility/attack matrix/review remain required. [Current implementation and exact results](harness/evidence/206-usable-worker-installation.md) · [historical progress](PROGRESS_HISTORY_THROUGH_202.md).

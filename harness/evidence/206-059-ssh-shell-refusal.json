@@ -1,0 +1,48 @@
+{
+  "source_commit": "059818e9eeb5c0ca7e2a992f687adf507dd3260e",
+  "run_id": 47348296262,
+  "job_id": 145094339568,
+  "artifact_id": 15848776518,
+  "artifact_zip_bytes": 1625,
+  "artifact_zip_sha256": "1dcd02e5d23ca577942a43100d6f9fc8c697f04cf4a38c0bc32339b98c69bdb5",
+  "validated_closed_failure": {
+    "kind": "anv-owner-command-failure-1",
+    "stage": "owner-capability-probe",
+    "outcome": "exit-refused",
+    "exit_code": 1,
+    "capture_within_bound": true,
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 712,
+    "stderr_sha256": "6b2387250d6fbc804c0e8705bfe3b69b949b03576d9a4ebd3d2efc14e4b02f9e",
+    "result_authority": false,
+    "cleanup_authority": false,
+    "actual_model_executed": false,
+    "full_product_completion": false,
+    "probe_failure": {
+      "kind": "anv-agent-ready-probe-failure-1",
+      "stage": "callback-count",
+      "client_stage": "ssh-extended-stderr",
+      "original_client_stage": "ready-frame",
+      "ssh_stderr_observed": true,
+      "ssh_stderr_prefix": {
+        "kind": "anv-ssh-rejected-prefix-1",
+        "class": "shell-warning",
+        "prefix_bytes": 70,
+        "prefix_sha256": "be45b57d469b04c49846f3685f0afc3b11466f176af1149bc9785dd9a110e31f",
+        "covered_first_write": true
+      },
+      "callback_count": 0,
+      "callback_admitted": false,
+      "caller_context": "active",
+      "result_fields_present": false,
+      "observation_only": true,
+      "result_authority": false,
+      "cleanup_authority": false,
+      "full_product_completion": false
+    }
+  },
+  "raw_stderr_read": false,
+  "shell_text_or_cause_established": false,
+  "full_product_completion": false
+}
