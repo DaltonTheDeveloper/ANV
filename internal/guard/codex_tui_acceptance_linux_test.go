@@ -77,6 +77,16 @@ func bootstrapQueries(raw []byte) map[string]int {
 		{"dcs-capability-query", []byte("\x1bP+q")}, {"dcs-setting-query", []byte("\x1bP$q")},
 		{"focus-events-enable", []byte("\x1b[?1004h")}, {"alternate-screen-enable", []byte("\x1b[?1049h")},
 		{"mouse-basic-enable", []byte("\x1b[?1000h")}, {"mouse-sgr-enable", []byte("\x1b[?1006h")},
+		// Exact fixed-token observations from the already private SDK capture.
+		// These never revise the first-refusal class when a frame was truncated.
+		{"kitty-push-disambiguate", []byte("\x1b[>1u")}, {"kitty-push-events", []byte("\x1b[>3u")},
+		{"kitty-push-all-keys", []byte("\x1b[>15u")}, {"kitty-push-associated-text", []byte("\x1b[>31u")},
+		{"kitty-pop-default", []byte("\x1b[<u")}, {"kitty-pop-one", []byte("\x1b[<1u")},
+		{"application-cursor-enable", []byte("\x1b[?1h")}, {"application-cursor-disable", []byte("\x1b[?1l")},
+		{"autowrap-enable", []byte("\x1b[?7h")}, {"autowrap-disable", []byte("\x1b[?7l")},
+		{"cursor-blink-enable", []byte("\x1b[?12h")}, {"cursor-blink-disable", []byte("\x1b[?12l")},
+		{"graphics-charset-g0", []byte("\x1b(0")}, {"graphics-charset-g1", []byte("\x1b)0")},
+		{"application-keypad-enable", []byte("\x1b=")}, {"application-keypad-disable", []byte("\x1b>")},
 		{"osc-envelope", []byte("\x1b]")}, {"dcs-envelope", []byte("\x1bP")},
 	} {
 		result[entry.name] = bytes.Count(raw, entry.value)
@@ -209,6 +219,7 @@ func TestCodexTUIOfflineNative(t *testing.T) {
 	metadata["guard_cleanup_verified"] = true
 	metadata["owner_terminal_restored"] = true
 	metadata["production_filter_accepted"] = !observed.FilterRefused && !observed.FilterFinishErr
+	metadata["production_filter_refusal_class"] = filter.RefusalClass()
 	metadata["official_ui_process_started"] = s.Started
 	metadata["sdk_raw_mode_observed"] = s.RawMode
 	metadata["sdk_output_observed"] = s.Output
@@ -383,12 +394,15 @@ func TestBootstrapLocalQueryFactsAreClosed(t *testing.T) {
 }
 
 func TestBootstrapQueryClassificationNeverCopiesPayload(t *testing.T) {
-	value := bootstrapQueries([]byte("\x1b[6n\x1b[?u\x1b]52;c;PRIVATE_PAYLOAD\a"))
+	value := bootstrapQueries([]byte("\x1b[6n\x1b[?u\x1b]52;c;PRIVATE_PAYLOAD\a\x1b[>1u\x1b[<1u\x1b[?7l\x1b[>987654uPRIVATE_BODY"))
 	if value["cursor-position-dsr"] != 1 || value["keyboard-protocol-query"] != 1 || value["osc-clipboard"] != 1 {
 		t.Fatal("closed query classification")
 	}
+	if value["kitty-push-disambiguate"] != 1 || value["kitty-pop-one"] != 1 || value["autowrap-disable"] != 1 {
+		t.Fatal("exact fixed-mode observations missing")
+	}
 	raw, _ := json.Marshal(value)
-	if bytes.Contains(raw, []byte("PRIVATE_PAYLOAD")) || bytes.Contains(raw, []byte{0x1b}) {
+	if bytes.Contains(raw, []byte("PRIVATE_PAYLOAD")) || bytes.Contains(raw, []byte("PRIVATE_BODY")) || bytes.Contains(raw, []byte("987654")) || bytes.Contains(raw, []byte{0x1b}) {
 		t.Fatal("raw controls or payload escaped classification")
 	}
 }

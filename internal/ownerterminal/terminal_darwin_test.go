@@ -135,16 +135,16 @@ func darwinTestJoined(done <-chan struct{}, deadline time.Time) bool {
 }
 
 func darwinTestStage(value string) bool {
-	for _, known := range []string{"before-open", "before-raw", "before-output", "ready", "before-read", "before-resize", "before-read-cancel", "before-write-cancel", "write-cancelled", "before-finish", "before-restore-check", "finished"} {
+	for _, known := range []string{"before-open", "before-raw", "before-output", "ready", "before-read", "before-resize", "before-read-cancel", "before-write-cancel", "write-cancelled", "before-finish", "before-first-finish", "after-first-finish", "before-read-join", "after-read-join", "before-second-finish", "after-second-finish", "before-restore-check", "finished"} {
 		if value == known {
 			return true
 		}
 	}
 	parts := strings.Split(value, ":")
-	if len(parts) != 2 || (parts[0] != "refused-open" && parts[0] != "refused-raw" && parts[0] != "refused-output") {
+	if len(parts) != 2 || (parts[0] != "refused-open" && parts[0] != "refused-raw" && parts[0] != "refused-output" && parts[0] != "refused-finish" && parts[0] != "refused-read-join" && parts[0] != "refused-second-finish") {
 		return false
 	}
-	for _, known := range []string{"raw-mode-mismatch", "attributes-before-raw", "descriptor-flags", "attribute-alias-mismatch", "foreground", "session-changed", "standard-handle-changed", "errno-not-terminal", "errno-bad-fd", "errno-io", "errno-permission", "errno-argument", "errno-no-device-address", "errno-no-device", "errno-unsupported", "errno-no-system-call", "io-closed-pipe", "io-eof", "io-no-progress", "descriptor-closed", "context-cancelled", "context-deadline", "short-output", "other-native-refusal"} {
+	for _, known := range []string{"raw-mode-mismatch", "attributes-before-raw", "descriptor-flags", "attribute-alias-mismatch", "foreground", "session-changed", "standard-handle-changed", "errno-not-terminal", "errno-bad-fd", "errno-io", "errno-permission", "errno-argument", "errno-no-device-address", "errno-no-device", "errno-unsupported", "errno-no-system-call", "io-closed-pipe", "io-eof", "io-no-progress", "descriptor-closed", "context-cancelled", "context-deadline", "restoration-mismatch", "missing-error", "join-deadline", "short-output", "other-native-refusal"} {
 		if parts[1] == known {
 			return true
 		}
@@ -165,6 +165,7 @@ func darwinTestRefusal(phase string, e error) string {
 			{"foreground", "foreground"},
 			{"owner terminal process or session changed", "session-changed"},
 			{"owner terminal standard handle changed", "standard-handle-changed"},
+			{"owner terminal mode restoration did not match", "restoration-mismatch"},
 		} {
 			if strings.Contains(e.Error(), entry.message) {
 				class = entry.class
@@ -263,6 +264,28 @@ func TestDarwinFixtureJoinBudgetAndClosedStageProtocol(t *testing.T) {
 			t.Fatal("closed native error-chain classification changed")
 		}
 	}
+	for _, phase := range []string{"finish", "read-join", "second-finish"} {
+		for _, entry := range []struct {
+			err   error
+			class string
+		}{
+			{errors.New("owner terminal mode restoration did not match"), "restoration-mismatch"},
+			{fmt.Errorf("restore owner terminal mode: %w", syscall.EIO), "errno-io"},
+			{fmt.Errorf("verify restored owner terminal mode: %w", syscall.ENXIO), "errno-no-device-address"},
+			{io.ErrClosedPipe, "io-closed-pipe"}, {io.EOF, "io-eof"},
+			{context.Canceled, "context-cancelled"}, {context.DeadlineExceeded, "context-deadline"},
+		} {
+			got := darwinTestRefusal(phase, entry.err)
+			if got != "refused-"+phase+":"+entry.class || !darwinTestStage(got) {
+				t.Fatal("closed finish/read-join observation changed")
+			}
+		}
+	}
+	for _, value := range []string{"before-first-finish", "after-first-finish", "before-read-join", "after-read-join", "before-second-finish", "after-second-finish", "refused-read-join:missing-error", "refused-read-join:join-deadline"} {
+		if !darwinTestStage(value) {
+			t.Fatal("fixed finish observation rejected")
+		}
+	}
 	r, w, e := os.Pipe()
 	if e != nil {
 		t.Fatal(e)
@@ -277,10 +300,10 @@ func TestDarwinFixtureJoinBudgetAndClosedStageProtocol(t *testing.T) {
 	if got := darwinTestRefusal("open", fmt.Errorf("%s: %w", private, syscall.ENOTTY)); got != "refused-open:errno-not-terminal" || strings.Contains(got, private) || !darwinTestStage(got) {
 		t.Fatal("native refusal classification was not closed")
 	}
-	if _, e = io.WriteString(w, "before-open\n"+refusal+"\n"); e != nil || w.Close() != nil {
+	if _, e = io.WriteString(w, "before-open\n"+refusal+"\n"+darwinTestRefusal("finish", errors.New("owner terminal mode restoration did not match"))+"\n"); e != nil || w.Close() != nil {
 		t.Fatal("synthetic stage writer")
 	}
-	for _, want := range []string{"before-open", "refused-raw:raw-mode-mismatch"} {
+	for _, want := range []string{"before-open", "refused-raw:raw-mode-mismatch", "refused-finish:restoration-mismatch"} {
 		select {
 		case got := <-stages:
 			if !got.valid || got.value != want {
@@ -673,20 +696,34 @@ func TestDarwinOwnerTerminalProcess(t *testing.T) {
 	stage("before-finish")
 	readDone := make(chan error, 1)
 	go func() { _, e := native.read(context.Background(), make([]byte, 1)); readDone <- e }()
+	stage("before-first-finish")
 	if err = native.finish(); err != nil {
+		stage(darwinTestRefusal("finish", err))
 		t.Fatal(err)
 	}
+	stage("after-first-finish")
+	stage("before-read-join")
 	select {
 	case e := <-readDone:
 		if !errors.Is(e, io.ErrClosedPipe) {
+			if e == nil {
+				stage("refused-read-join:missing-error")
+			} else {
+				stage(darwinTestRefusal("read-join", e))
+			}
 			t.Fatalf("finish did not cancel native input: %v", e)
 		}
 	case <-time.After(2 * time.Second):
+		stage("refused-read-join:join-deadline")
 		t.Fatal("native input was not joined")
 	}
+	stage("after-read-join")
+	stage("before-second-finish")
 	if err = native.finish(); err != nil {
+		stage(darwinTestRefusal("second-finish", err))
 		t.Fatal(err)
 	}
+	stage("after-second-finish")
 	stage("before-restore-check")
 	after, err := unix.IoctlGetTermios(0, unix.TIOCGETA)
 	if err != nil || *after != *before {

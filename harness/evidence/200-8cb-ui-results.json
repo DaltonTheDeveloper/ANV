@@ -1,0 +1,40 @@
+{
+  "kind": "anv-fresh-ui-result-199-1",
+  "run": 47326650373,
+  "job": 145020143473,
+  "source_commit": "8cb414e6c43638ee47bfed12ada95f4cfe29ef78",
+  "artifact": 15836649195,
+  "zip_path": "/workspace/scratch/anv199-ui-failure-15836649195.zip",
+  "zip_bytes": 1499,
+  "zip_sha256": "36cd801dc15ad04391619fa92a5b22eb2963759417f1909d3241bda0bcd94129",
+  "image": "sha256:6d2302e6243e74b1a655a92f17b3cb8ea3744b02700d93944d0818b593fbc968",
+  "sole_ui_failed_predicate": "production_filter_accepted",
+  "guest_local_adapter_refused": false,
+  "guest_local_refusal": "none",
+  "guest_local_query_counts": {
+    "background-color-query": 1,
+    "cursor-position-dsr": 1,
+    "focus-events-local-only": 2,
+    "foreground-color-query": 1,
+    "keyboard-protocol-query": 1,
+    "primary-device-attributes": 2
+  },
+  "guest_reply_bytes": 70,
+  "passed": [
+    "official-sdk-process-start",
+    "sdk-raw-mode",
+    "sdk-output",
+    "sdk-exit0-owner-control",
+    "sdk-child-wait",
+    "sdk-pty-eof",
+    "one-owner-CtrlC-forwarded",
+    "network-none-observed",
+    "owner-terminal-restored",
+    "guard-cleanup-verified"
+  ],
+  "unknown_refused_token": "NOT_IDENTIFIED_BY_CURRENT_CLOSED_COUNTS",
+  "raw_sdk_read_or_published": false,
+  "provider_auth_supplied": false,
+  "model_executed": false,
+  "full_product_completion": false
+}

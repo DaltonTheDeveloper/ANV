@@ -28,3 +28,22 @@ func (f *OutputFilter) Finish() error {
 	}
 	return f.final
 }
+
+// RefusalClass reports only a closed diagnostic name for the first refusal.
+// It does not change parsing, grant display admission, or expose token bytes.
+// Incomplete output is reported only after Finish has established EOF.
+func (f *OutputFilter) RefusalClass() string {
+	if f == nil {
+		return "absent-filter"
+	}
+	if f.filter.firstRefusal != "" {
+		return f.filter.firstRefusal
+	}
+	if f.filter.refused {
+		return "unknown-refusal"
+	}
+	if f.ended && f.final != nil {
+		return "incomplete-output"
+	}
+	return "none"
+}

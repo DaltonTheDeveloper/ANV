@@ -15,6 +15,14 @@ const maxSequence = 128
 type screenFilter struct {
 	pending []byte
 	refused bool
+	// Diagnostic enum only. No token bytes, body or parameters are retained.
+	firstRefusal string
+}
+
+func (f *screenFilter) noteRefusal(class string) {
+	if f.firstRefusal == "" {
+		f.firstRefusal = class
+	}
 }
 
 func (f *screenFilter) fail() ([]byte, error) {
@@ -25,6 +33,9 @@ func (f *screenFilter) fail() ([]byte, error) {
 
 func (f *screenFilter) feed(p []byte) ([]byte, error) {
 	if f.refused || len(p) > 65536 {
+		if !f.refused {
+			f.noteRefusal("input-bound")
+		}
 		return f.fail()
 	}
 	data := make([]byte, 0, len(f.pending)+len(p))
@@ -37,6 +48,7 @@ func (f *screenFilter) feed(p []byte) ([]byte, error) {
 		if b == 0x1b {
 			n, more, ok := safeEscape(data[i:])
 			if !ok {
+				f.noteRefusal(escapeRefusalClass(data[i:]))
 				return f.fail()
 			}
 			if more {
@@ -49,6 +61,7 @@ func (f *screenFilter) feed(p []byte) ([]byte, error) {
 		}
 		if b < 0x20 || b == 0x7f {
 			if b != '\n' && b != '\r' && b != '\t' && b != '\b' {
+				f.noteRefusal("c0-or-delete-control")
 				return f.fail()
 			}
 			out = append(out, b)
@@ -66,12 +79,80 @@ func (f *screenFilter) feed(p []byte) ([]byte, error) {
 		}
 		r, n := utf8.DecodeRune(data[i:])
 		if n == 1 && r == utf8.RuneError || unicode.IsControl(r) {
+			class := "unicode-control"
+			if n == 1 && r == utf8.RuneError {
+				class = "invalid-utf8"
+				if b >= 0x80 && b <= 0x9f {
+					class = "raw-c1-byte"
+				}
+			} else if r >= 0x80 && r <= 0x9f {
+				class = "unicode-c1-control"
+			}
+			f.noteRefusal(class)
 			return f.fail()
 		}
 		out = append(out, data[i:i+n]...)
 		i += n
 	}
 	return out, nil
+}
+
+// Called only AFTER safeEscape has refused these bytes. Exact known tokens
+// name a protocol class, never imply support. A prefix cut before the complete
+// token stays unknown: later frames cannot revise this first-refusal fact.
+func escapeRefusalClass(p []byte) string {
+	for _, known := range []struct{ token, class string }{
+		{"\x1b[>1u", "kitty-keyboard-push"}, {"\x1b[>3u", "kitty-keyboard-push"},
+		{"\x1b[>15u", "kitty-keyboard-push"}, {"\x1b[>31u", "kitty-keyboard-push"},
+		{"\x1b[<u", "kitty-keyboard-pop"}, {"\x1b[<1u", "kitty-keyboard-pop"},
+		{"\x1b[?u", "kitty-keyboard-query"},
+		{"\x1b[?1h", "application-cursor-mode"}, {"\x1b[?1l", "application-cursor-mode"},
+		{"\x1b[?7h", "autowrap-mode"}, {"\x1b[?7l", "autowrap-mode"},
+		{"\x1b[?12h", "cursor-blink-mode"}, {"\x1b[?12l", "cursor-blink-mode"},
+		{"\x1b[?1049h", "alternate-screen-mode"}, {"\x1b[?1049l", "alternate-screen-mode"},
+		{"\x1b[?1004h", "focus-mode"}, {"\x1b[?1004l", "focus-mode"},
+		{"\x1b[?1000h", "mouse-mode"}, {"\x1b[?1000l", "mouse-mode"},
+		{"\x1b[?1006h", "mouse-mode"}, {"\x1b[?1006l", "mouse-mode"},
+		{"\x1b(0", "graphics-charset"}, {"\x1b)0", "graphics-charset"},
+		{"\x1b=", "application-keypad-mode"}, {"\x1b>", "application-keypad-mode"},
+	} {
+		if bytes.HasPrefix(p, []byte(known.token)) {
+			return known.class
+		}
+	}
+	if len(p) < 2 {
+		return "unknown-escape"
+	}
+	switch p[1] {
+	case ']':
+		return "osc-envelope"
+	case 'P', 'X', '^', '_':
+		return "control-string-envelope"
+	case '[':
+		// Follow the same lexical boundary as safeEscape. Do not inspect or
+		// infer a later final byte past an already invalid parameter byte.
+		for i := 2; i < len(p); i++ {
+			if i >= maxSequence {
+				return "escape-bound"
+			}
+			b := p[i]
+			if b >= 0x40 && b <= 0x7e {
+				if b == 'm' {
+					return "sgr-parameters-refused"
+				}
+				return "unknown-csi"
+			}
+			if !(b >= '0' && b <= '9' || b == ';' || b == ':' || b == '?' || b == ' ') {
+				return "unknown-csi"
+			}
+		}
+		if len(p) >= maxSequence {
+			return "escape-bound"
+		}
+		return "unknown-csi"
+	default:
+		return "unknown-escape"
+	}
 }
 
 func (f *screenFilter) end() error {

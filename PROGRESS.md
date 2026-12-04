@@ -1,6 +1,6 @@
 # ANV progress — start here
 
-Latest implementation:199. Branch `feat/anv-v0.1-verification`, existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
+Latest implementation:200. Branch `feat/anv-v0.1-verification`, existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Goal active; full cross-platform v0.1 release BLOCKED.** No merge or publication is authorized.
 
 For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_AUDIT.md),
@@ -14,7 +14,17 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Dependencies and agents | Offline npm example, saved finite plans, private limited-provider import, same-connection pre-auth checks and actual Linux network-policy controls | Authenticated Codex/Claude/generic and online dependency workflows across required profiles |
 | Release | MIT source, native candidate builds and component evidence | Actual Homebrew/WinGet and final six-target packages/reproducibility, attack matrix and final independent review |
 
-## Current 199: Windows native input passes; Darwin and SDK fixes await execution
+## Current 200: report specific SDK and macOS terminal failures
+
+Source8cb completes both Linux and both Windows native jobs. Darwin now passes
+input/resize/read-write cancellation, then fails at finish/join. The SDK local
+query adapter passes, while a later host display sequence still refuses.
+Closed first-refusal and native-ending labels preserve every security check.
+SSH also refuses before credentials; a separate worker diagnostic is in progress.
+[Actual outcomes, scoped reviews and remaining work](harness/evidence/200-terminal-failure-diagnostics.md).
+All80 gates remain pending; no authenticated model or full-product completion.
+
+## Historical 199: Windows native input passes; Darwin and SDK fixes await execution
 
 Source5ad6 passes native Linux jobs and Windows core/owner preparation on both
 architectures, including mandatory composed input/resize/cancel/restoration.

@@ -1,6 +1,16 @@
 # ANV current status
 
-## Current 199: Windows native input passes; Darwin and SDK fixes await execution
+## Current 200: report specific SDK and macOS terminal failures
+
+Source8cb completes both Linux and both Windows native jobs. Darwin now passes
+input/resize/read-write cancellation, then fails at finish/join. The SDK local
+query adapter passes, while a later host display sequence still refuses.
+Closed first-refusal and native-ending labels preserve every security check.
+SSH also refuses before credentials; a separate worker diagnostic is in progress.
+[Actual outcomes, scoped reviews and remaining work](../../harness/evidence/200-terminal-failure-diagnostics.md).
+All80 gates remain pending; no authenticated model or full-product completion.
+
+## Historical 199: Windows native input passes; Darwin and SDK fixes await execution
 
 Source5ad6 passes native Linux jobs and Windows core/owner preparation on both
 architectures, including mandatory composed input/resize/cancel/restoration.
