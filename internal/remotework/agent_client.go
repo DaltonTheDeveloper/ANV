@@ -73,6 +73,7 @@ func RunAgent(parent context.Context, name, expected, image string, files map[st
 	stage := "public-request"
 	var extendedStderr atomic.Bool
 	var workerFacts atomic.Pointer[WorkerFailureFacts]
+	var stderrPrefix atomic.Pointer[SSHStderrPrefixFacts]
 	defer func() {
 		if err != nil {
 			completed = Completed{}
@@ -80,7 +81,7 @@ func RunAgent(parent context.Context, name, expected, image string, files map[st
 			if extendedStderr.Load() {
 				legacyStage = "ssh-extended-stderr"
 			}
-			err = &agentFailure{refusal: &Refusal{nonce}, stage: closedAgentFailureStage(legacyStage), clientStage: closedAgentFailureStage(stage), stderrSeen: extendedStderr.Load(), worker: workerFacts.Load()}
+			err = &agentFailure{refusal: &Refusal{nonce}, stage: closedAgentFailureStage(legacyStage), clientStage: closedAgentFailureStage(stage), stderrSeen: extendedStderr.Load(), worker: workerFacts.Load(), stderrPrefix: stderrPrefix.Load()}
 		}
 	}()
 	req := ownedAgentRequest(nonce, files, candidates, argv, policySHA)
@@ -161,7 +162,7 @@ func RunAgent(parent context.Context, name, expected, image string, files map[st
 	if e != nil {
 		return Completed{}, Err
 	}
-	session.Stderr = agentRejectSSHStderr{conn, &extendedStderr, &workerFacts}
+	session.Stderr = agentRejectSSHStderr{conn, &extendedStderr, &workerFacts, &stderrPrefix}
 	stage = "worker-start"
 	if session.Start(WorkerCommand) != nil {
 		return Completed{}, Err

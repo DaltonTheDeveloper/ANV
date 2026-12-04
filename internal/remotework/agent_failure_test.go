@@ -95,6 +95,16 @@ func TestRemoteAgentClosedFailurePreservesRefusalAndNoDelivery(t *testing.T) {
 					t.Fatal("observation aliases retained state")
 				}
 			}
+			prefix := AgentStderrPrefixObservation(e)
+			if (prefix != nil) != stderrSeen {
+				t.Fatal("first rejected prefix observation missing or invented")
+			}
+			if prefix != nil {
+				expectedClass := map[string]string{"worker-record": "worker-record-complete", "partial-worker-record": "worker-record-partial", "ssh-stderr": "other"}[mode]
+				if !prefix.valid() || prefix.Class != expectedClass || !prefix.CoveredFirstWrite {
+					t.Fatal("SSH prefix metadata changed delivery/refusal")
+				}
+			}
 		})
 	}
 	for _, e := range []error{nil, Err, errors.New("private cause"), &Refusal{Nonce: strings.Repeat("a", 32)}, &agentFailure{refusal: &Refusal{Nonce: strings.Repeat("a", 32)}, stage: "private raw cause"}} {

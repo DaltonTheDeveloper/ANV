@@ -23,7 +23,7 @@ class GuestTerminalAdapterTests(unittest.TestCase):
                  (b'\x1b]10;?\x07',b'\x1b]10;rgb:dddd/dddd/dddd\x1b\\'),
                  (b'\x1b]11;?\x1b\\',b'\x1b]11;rgb:0000/0000/0000\x1b\\'),
                  (b'\x1b[?1004h',b''),(b'\x1b[?1004l',b''),
-                 (b'\x1b[<u',b''),(b'\x1b[<1u',b'')]
+                 (b'\x1b[<u',b''),(b'\x1b[<1u',b''),(b'\x1b[=0u',b'')]
         for query,expected in queries:
             for split in range(len(query)+1):
                 adapter=QueryAdapter();visible=b'';reply=b''
@@ -82,15 +82,17 @@ class GuestTerminalAdapterTests(unittest.TestCase):
         self.assertEqual((adapter.failure,adapter.previous),('unknown-osc','text'))
 
     def test_keyboard_pushes_and_other_pop_parameters_refuse_at_all_splits(self):
-        for bad in [b'\x1b[>1u',b'\x1b[>3u',b'\x1b[>7u',b'\x1b[>31u',
-                    b'\x1b[<0u',b'\x1b[<2u',b'\x1b[<99u',b'\x1b[?2u']:
+        for bad in [b'\x1b[>0u',b'\x1b[>1u',b'\x1b[>3u',b'\x1b[>7u',b'\x1b[>31u',
+                    b'\x1b[<0u',b'\x1b[<2u',b'\x1b[<99u',b'\x1b[?2u',b'\x1b[0u',
+                    b'\x1b[=1u',b'\x1b[=31u',b'\x1b[=00u',b'\x1b[=0;1u',b'\x1b[=0:0u']:
             for split in range(len(bad)+1):
                 adapter=QueryAdapter();visible=b'';replies=b''
                 with self.assertRaises(ValueError):
                     for part in (bad[:split],bad[split:]):
                         output,reply=adapter.feed(part);visible+=output;replies+=reply
                 self.assertEqual((visible,replies),(b'',b''))
-                self.assertEqual(adapter.failure,'unsupported-keyboard-control')
+                category={b'=':'set',b'>':'push',b'<':'pop'}.get(bad[2:3],'other')
+                self.assertEqual(adapter.failure,'unsupported-keyboard-'+category)
         # Ordinary cursor restoration is unchanged and still goes through the
         # authoritative host filter; it is not a Kitty cleanup POP.
         self.assertEqual(QueryAdapter().feed(b'\x1b[u'),(b'\x1b[u',b''))
@@ -101,7 +103,7 @@ class GuestTerminalAdapterTests(unittest.TestCase):
         synthetic=r'''import os,termios,time,tty
 assert all(os.isatty(fd) for fd in (0,1,2))
 tty.setraw(0)
-os.write(1,b'VISIBLE_BEFORE_QUERY')
+os.write(1,b'\x1b[=0uVISIBLE_BEFORE_QUERY')
 queries=b'\x1b[6n\x1b[?u\x1b[c\x1b]10;?\x07\x1b]11;?\x1b\\\x1b[?1004h'
 answer=b'\x1b[1;1R\x1b[?1;0c\x1b]10;rgb:dddd/dddd/dddd\x1b\\\x1b]11;rgb:0000/0000/0000\x1b\\'
 os.write(1,queries)
@@ -141,7 +143,7 @@ os.write(1,b'SYNTHETIC_RESIZE_OK\n\x1b[<1u\x1b[<u')
             self.assertEqual(child.wait(timeout=2),0)
             self.assertTrue(bytes(result).startswith(BASELINE))
             self.assertIn(b'VISIBLE_BEFORE_QUERY'+BASELINE,result)
-            for forbidden in [b'\x1b[6n',b'\x1b]10;',b'\x1b[?1004h',b'\x1b[1;1R',b'\x1b[<u',b'\x1b[<1u']:
+            for forbidden in [b'\x1b[6n',b'\x1b]10;',b'\x1b[?1004h',b'\x1b[1;1R',b'\x1b[<u',b'\x1b[<1u',b'\x1b[=0u']:
                 self.assertNotIn(forbidden,result)
             self.assertEqual(termios.tcgetattr(slave),original)
         finally:

@@ -1,0 +1,40 @@
+{
+  "kind": "anv-fresh-empty-auth-ui-result-201-1",
+  "run": 47336572551,
+  "job": 145054086425,
+  "source_commit": "c46e12261cb9177bb97c1969928b2237ca8a5cc8",
+  "artifact": 15841579037,
+  "zip_path": "/workspace/scratch/anv201-ui-failure-15841579037.zip",
+  "zip_sha256": "3c6e1a18560cabca56f338056b93112254d5c6fc39280fe992f86214ced50fed",
+  "zip_bytes": 1613,
+  "failed_predicate": "guest_local_adapter_refused",
+  "closed_refusal": "unsupported-keyboard-control",
+  "closed_previous_token": "csi-output",
+  "handled_queries": {},
+  "guest_reply_bytes": 0,
+  "host_filter_accepted": true,
+  "host_filter_refusal_class": "none",
+  "exact_rejected_token": "NOT_PRESENT_IN_CLOSED_METADATA",
+  "sdk_observed_cleanup_counts": {
+    "kitty-pop-default": 1,
+    "kitty-pop-one": 1
+  },
+  "sdk_output_bytes": 2193,
+  "sdk_output_sha256": "85df262012facc077c56b59d6147fdd2ea7b721ba1e50420c116412500db914b",
+  "passed": [
+    "sdk-process-start",
+    "sdk-raw-mode",
+    "sdk-exit0-owner-control",
+    "sdk-child-wait",
+    "sdk-pty-eof",
+    "one-owner-CtrlC-forwarded",
+    "network-none-observed",
+    "owner-terminal-restored",
+    "guard-cleanup-verified"
+  ],
+  "raw_sdk_read_or_published": false,
+  "provider_model_logs_or_material_read": false,
+  "offline_ui_provider_auth_supplied": false,
+  "offline_ui_model_prompt_supplied": false,
+  "full_product_completion": false
+}

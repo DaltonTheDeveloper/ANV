@@ -1,6 +1,6 @@
 # ANV progress — start here
 
-Latest implementation:201. Branch `feat/anv-v0.1-verification`, existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
+Latest implementation:202. Branch `feat/anv-v0.1-verification`, existing [draft PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2).
 **Goal active; full cross-platform v0.1 release BLOCKED.** No merge or publication is authorized.
 
 For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_AUDIT.md),
@@ -14,7 +14,17 @@ For another ChatGPT/Codex, read the [short review brief](docs/control/PROGRESS_A
 | Dependencies and agents | Offline npm example, saved finite plans, private limited-provider import, same-connection pre-auth checks and actual Linux network-policy controls | Authenticated Codex/Claude/generic and online dependency workflows across required profiles |
 | Release | MIT source, native candidate builds and component evidence | Actual Homebrew/WinGet and final six-target packages/reproducibility, attack matrix and final independent review |
 
-## Current 201: targeted SDK cleanup and macOS restoration corrections
+## Current 202: six native targets pass; online workflow blockers remain
+
+Sourcec46 completes all six native jobs and assembly. Both Mac development
+packages pass actual install/test/normal uninstall/untap with security controls.
+The real coding attempt stops at pre-auth SSH stderr before any credential read.
+The SDK still refuses an unidentified keyboard control; exact legacy zero reset
+now stays inside the guest, and rejected SSH prefix facts remain failure-only.
+[Actual outcomes, implementation, reviews and remaining work](harness/evidence/202-native-matrix-and-online-blockers.md).
+All80 product gates remain pending; no model run, merge or publication.
+
+## Historical 201: targeted SDK cleanup and macOS restoration corrections
 
 Source5000 passes image/SSH/guarded-tool controls but still rejects an SDK display
 sequence. Exact observed keyboard cleanup now stays inside the legacy guest.

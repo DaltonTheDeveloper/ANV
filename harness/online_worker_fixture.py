@@ -78,13 +78,14 @@ READY_CLIENT_STAGES = frozenset(('public-request profile transport-key tcp-dial 
 READY_WORKER_STAGES = frozenset(('worker-entry worker-config online-policy worker-identity hello-binding state-parent pre-capability-binding state-initialization source-free-capability post-capability-binding ready-output public-request auth-intake request-binding agent-work result-output unavailable').split())
 READY_GUARD_PHASES = frozenset(('preflight network-allocation host-firewall container-capture netns-firewall auth-intake agent-exec cleanup unavailable').split())
 READY_GUARD_DETAILS = frozenset(('install-already-active install-native-custody install-network install-netns-open install-netns-identity auth-root-open auth-directory-open auth-directory-stamp auth-directory-filesystem auth-current-handle auth-current-stamp auth-current-name auth-mountinfo-read auth-mountinfo-policy guest-firewall-command host-firewall-command guest-firewall-schema host-firewall-schema fence-not-active fence-native-custody fence-network fence-context capability-exit capability-files capability-stdout capability-stderr unavailable').split())
+READY_SSH_PREFIX_CLASSES = frozenset(('worker-record-complete worker-record-partial generic-anv sudo-lecture sudo-warning pam-session-warning session-home-warning shell-warning go-runtime-prefix go-http-log-prefix go-standard-log-prefix other').split())
 
 
 def validate_ready_probe_failure(value):
     fields={'kind','stage','client_stage','callback_count','callback_admitted','caller_context',
             'result_fields_present','observation_only','result_authority','cleanup_authority','full_product_completion'}
     extra={'original_client_stage','ssh_stderr_observed'}
-    if not isinstance(value,dict) or set(value) not in (fields,fields|extra,fields|extra|{'worker_failure'}):raise ValueError('Closed probe observation required')
+    if not isinstance(value,dict) or set(value) not in (fields,fields|extra,fields|extra|{'worker_failure'},fields|extra|{'ssh_stderr_prefix'},fields|extra|{'worker_failure','ssh_stderr_prefix'}):raise ValueError('Closed probe observation required')
     if value['kind']!='anv-agent-ready-probe-failure-1':raise ValueError('Probe observation domain refused')
     if not isinstance(value['stage'],str) or value['stage'] not in READY_PROBE_STAGES:raise ValueError('Probe stage refused')
     if not isinstance(value['client_stage'],str) or value['client_stage'] not in READY_CLIENT_STAGES:raise ValueError('Client stage refused')
@@ -98,6 +99,14 @@ def validate_ready_probe_failure(value):
         if facts['kind']!='anv-remote-worker-failure-1':raise ValueError('Worker observation domain refused')
         for name,allowed in [('stage',READY_WORKER_STAGES),('guard_phase',READY_GUARD_PHASES),('guard_detail',READY_GUARD_DETAILS)]:
             if not isinstance(facts[name],str) or facts[name] not in allowed:raise ValueError('Worker observation code refused')
+    if 'ssh_stderr_prefix' in value:
+        facts=value['ssh_stderr_prefix']
+        if value['ssh_stderr_observed'] is not True or not isinstance(facts,dict) or set(facts)!={'kind','class','prefix_bytes','prefix_sha256','covered_first_write'}:raise ValueError('SSH prefix observation refused')
+        if facts['kind']!='anv-ssh-rejected-prefix-1' or not isinstance(facts['class'],str) or facts['class'] not in READY_SSH_PREFIX_CLASSES:raise ValueError('SSH prefix class refused')
+        if type(facts['prefix_bytes']) is not int or not 1<=facts['prefix_bytes']<=512:raise ValueError('SSH prefix bound refused')
+        if not isinstance(facts['prefix_sha256'],str) or re.fullmatch('[0-9a-f]{64}',facts['prefix_sha256']) is None:raise ValueError('SSH prefix digest refused')
+        if type(facts['covered_first_write']) is not bool or not facts['covered_first_write'] and facts['prefix_bytes']!=512:raise ValueError('SSH prefix coverage refused')
+        if (facts['class']=='worker-record-complete')!=('worker_failure' in value):raise ValueError('SSH worker-prefix observation mismatch')
     if type(value['callback_count']) is not int or not 0<=value['callback_count']<=2:raise ValueError('Probe count refused')
     for name in ['callback_admitted','result_fields_present']:
         if type(value[name]) is not bool:raise ValueError('Probe flag refused')

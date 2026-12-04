@@ -67,10 +67,15 @@ class QueryAdapter:
             # two observed unconditional cleanup POPs are guest-local no-ops;
             # they must not pop an unrelated owner emulator keyboard stack.
             self.record('keyboard-cleanup-local-only');self.previous='keyboard-cleanup';return '', ''
+        if value=='\x1b[=0u':
+            # Explicit zero flags are idempotent in this non-Kitty virtual
+            # profile. Do not change the owner emulator or input encoding.
+            self.record('keyboard-zero-reset-local-only');self.previous='keyboard-reset';return '', ''
         if value.startswith('\x1b[') and value.endswith('u') and value!='\x1b[u':
             # No protocol pushes, alternate POP parameters, or unknown keyboard
             # controls become owner modes or silently acquire compatibility.
-            self.refuse('unsupported-keyboard-control')
+            category={'=':'set','>':'push','<':'pop'}.get(value[2:3],'other')
+            self.refuse('unsupported-keyboard-'+category)
         if value.startswith('\x1b]'):
             if value.endswith('\x07'):body=value[2:-1]
             elif value.endswith('\x1b\\'):body=value[2:-2]

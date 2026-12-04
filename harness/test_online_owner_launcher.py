@@ -148,6 +148,47 @@ class OwnerLauncherTests(unittest.TestCase):
                     uid=os.getuid(),gid=os.getgid(),environment={}),b'public-only')
             self.assertEqual(list(output.iterdir()),[])
 
+    def test_rejected_ssh_prefix_is_bounded_private_and_hash_bound(self):
+        first_write=b'2026/12/04 17:22:34 http: private-host /private/path sk-synthetic-private\n'
+        prefix={'kind':'anv-ssh-rejected-prefix-1','class':'go-http-log-prefix',
+                'prefix_bytes':len(first_write),'prefix_sha256':hashlib.sha256(first_write).hexdigest(),
+                'covered_first_write':True}
+        facts={'kind':'anv-agent-ready-probe-failure-1','stage':'callback-count',
+               'client_stage':'ssh-extended-stderr','original_client_stage':'ready-frame',
+               'ssh_stderr_observed':True,'ssh_stderr_prefix':prefix,'callback_count':0,
+               'callback_admitted':False,'caller_context':'active','result_fields_present':False,
+               'observation_only':True,'result_authority':False,'cleanup_authority':False,'full_product_completion':False}
+        stderr=worker.READY_PROBE_REFUSAL+worker.READY_PROBE_PREFIX+json.dumps(facts,separators=(',',':')).encode()+b'\n'
+        self.assertEqual(worker.parse_ready_probe_failure(stderr),facts)
+        with tempfile.TemporaryDirectory() as temp:
+            worker.owner_command_failure(Path(temp),os.getuid(),os.getgid(),'owner-capability-probe','exit-refused',1,b'',stderr)
+            raw=(Path(temp)/'public-owner-command-failure.json').read_bytes();value=json.loads(raw)
+        launcher.verify_owner_command_failure(value)
+        self.assertNotEqual(prefix['prefix_bytes'],value['stderr_bytes'])
+        for body in [b'private-host',b'/private/path',b'sk-synthetic-private']:
+            self.assertNotIn(body,raw)
+        changed=json.loads(json.dumps(value));changed['probe_failure']['ssh_stderr_prefix']['prefix_sha256']='a'*64
+        with self.assertRaises(AssertionError):launcher.verify_owner_command_failure(changed)
+        for name,changed in [('class','private class'),('class','worker-record-complete'),('prefix_bytes',False),
+                             ('prefix_bytes',0),('prefix_bytes',513),('prefix_sha256','A'*64),
+                             ('prefix_sha256','a'*63),('covered_first_write',1),('covered_first_write',False),
+                             ('raw','sk-synthetic-private'),('result_authority',True)]:
+            mutant=dict(facts);mutant['ssh_stderr_prefix']=dict(prefix);mutant['ssh_stderr_prefix'][name]=changed
+            captured=worker.READY_PROBE_REFUSAL+worker.READY_PROBE_PREFIX+json.dumps(mutant,separators=(',',':')).encode()+b'\n'
+            with self.subTest(name=name,changed=type(changed).__name__):self.assertIsNone(worker.parse_ready_probe_failure(captured))
+        duplicate=stderr.replace(b'"prefix_sha256":',b'"prefix_sha256":"sk-synthetic-private","prefix_sha256":',1)
+        self.assertIsNone(worker.parse_ready_probe_failure(duplicate))
+        for marker in worker.READY_SSH_PREFIX_CLASSES-{'worker-record-complete'}:
+            mutant=dict(facts);mutant['ssh_stderr_prefix']=dict(prefix,**{'class':marker})
+            worker.validate_ready_probe_failure(mutant)
+        bounded=dict(facts);bounded['ssh_stderr_prefix']=dict(prefix,prefix_bytes=512,covered_first_write=False)
+        worker.validate_ready_probe_failure(bounded)
+        complete=dict(facts);complete['ssh_stderr_prefix']=dict(prefix,**{'class':'worker-record-complete'})
+        complete['worker_failure']={'kind':'anv-remote-worker-failure-1','stage':'source-free-capability','guard_phase':'agent-exec','guard_detail':'capability-exit'}
+        worker.validate_ready_probe_failure(complete)
+        complete['ssh_stderr_prefix']=dict(prefix)
+        with self.assertRaises(ValueError):worker.validate_ready_probe_failure(complete)
+
     def test_parent_preserves_exact_failure_before_producer_or_diagnostic_rejection(self):
         owner_uid,owner_gid=os.getuid(),os.getgid()
         for mode in ['nonzero','timeout','log-bound','contradictory-zero','duplicate-private-key']:

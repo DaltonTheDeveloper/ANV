@@ -9,11 +9,12 @@ import (
 // A failure-only annotation preserves the original Refusal text and chain.
 // No stage is execution, request-delivery, cleanup or recovery authority.
 type agentFailure struct {
-	refusal     *Refusal
-	stage       string
-	clientStage string
-	stderrSeen  bool
-	worker      *WorkerFailureFacts
+	refusal      *Refusal
+	stage        string
+	clientStage  string
+	stderrSeen   bool
+	worker       *WorkerFailureFacts
+	stderrPrefix *SSHStderrPrefixFacts
 }
 
 // AgentFailureObservation preserves the original client predicate separately
@@ -55,6 +56,7 @@ type agentRejectSSHStderr struct {
 	conn   net.Conn
 	seen   *atomic.Bool
 	worker *atomic.Pointer[WorkerFailureFacts]
+	prefix *atomic.Pointer[SSHStderrPrefixFacts]
 }
 
 func (w agentRejectSSHStderr) Write(p []byte) (int, error) {
@@ -63,6 +65,9 @@ func (w agentRejectSSHStderr) Write(p []byte) (int, error) {
 	}
 	first := !w.seen.Swap(true)
 	n, err := (rejectSSHStderr{w.conn}).Write(p)
+	if first && w.prefix != nil {
+		w.prefix.Store(rejectedSSHStderrPrefix(p))
+	}
 	if first && w.worker != nil {
 		if facts := parseWorkerFailureChunk(p); facts != nil {
 			w.worker.Store(facts)

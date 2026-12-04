@@ -1,0 +1,19 @@
+{
+  "kind": "anv-guest-local-keyboard-zero-reset-review-202-1",
+  "files": {
+    "examples/online-agent/anv_codex_terminal.py": "fea904bd19a5efa41e6f3d461ca51ad44a09c1e365fbbdf817567721d4679934",
+    "harness/test_codex_terminal_adapter.py": "dc7be760652ac255ab802dc4d5a3134e727fa5abec623aa3468b62a16aebd3c2",
+    "internal/guard/codex_tui_acceptance_linux_test.go": "9dc4f004c2d7ed6383bf30d2ebca7b58a15e56e4ef461bcc7aead181cb9b0ce8"
+  },
+  "functional_change": "ONLY exact CSI=0u becomes a guest-local idempotent zero-flags reset with no reply/owner mode/input change",
+  "unknown_actual_token_proven_zero_reset": false,
+  "unqualified_cases": "all nonzero/alternate set,push,pop,other controls still refused with closed subtype enum",
+  "extra_collection_or_host_filter_changes": false,
+  "tests": {
+    "affected_python_12": "PASS0.115s",
+    "bootstrap_race": "PASS (latest producer0; see tool output)"
+  },
+  "actual_native_sdk_with_new_fix": "PENDING_NEW_IMAGE_CI",
+  "provider_model_used": false,
+  "full_product_completion": false
+}

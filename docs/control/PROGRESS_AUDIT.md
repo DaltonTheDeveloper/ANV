@@ -4,7 +4,17 @@ Same `feat/anv-v0.1-verification`, draft [PR #2](https://github.com/DaltonTheDev
 Full MIT cross-platform v0.1 release BLOCKED; goal active. The full80-gate
 [contract](../../harness/COMPLETION_CONTRACT.json) has not been reduced.
 
-## Current 201: targeted SDK cleanup and macOS restoration corrections
+## Current 202: six native targets pass; online workflow blockers remain
+
+Sourcec46 completes all six native jobs and assembly. Both Mac development
+packages pass actual install/test/normal uninstall/untap with security controls.
+The real coding attempt stops at pre-auth SSH stderr before any credential read.
+The SDK still refuses an unidentified keyboard control; exact legacy zero reset
+now stays inside the guest, and rejected SSH prefix facts remain failure-only.
+[Actual outcomes, implementation, reviews and remaining work](../../harness/evidence/202-native-matrix-and-online-blockers.md).
+All80 product gates remain pending; no model run, merge or publication.
+
+## Historical 201: targeted SDK cleanup and macOS restoration corrections
 
 Source5000 passes image/SSH/guarded-tool controls but still rejects an SDK display
 sequence. Exact observed keyboard cleanup now stays inside the legacy guest.

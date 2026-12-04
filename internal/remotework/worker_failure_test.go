@@ -58,7 +58,7 @@ func TestRemoteAgentStderrRejectsBeforeBoundedFirstChunkObservation(t *testing.T
 			conn := &failureCloseConn{}
 			var seen atomic.Bool
 			var facts atomic.Pointer[WorkerFailureFacts]
-			w := agentRejectSSHStderr{conn, &seen, &facts}
+			w := agentRejectSSHStderr{conn: conn, seen: &seen, worker: &facts}
 			if n, e := w.Write(nil); n != 0 || e != nil || seen.Load() || conn.closes.Load() != 0 {
 				t.Fatal("empty write changed original rejection predicate")
 			}
