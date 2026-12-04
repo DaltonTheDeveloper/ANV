@@ -46,7 +46,7 @@ func TestReadyProbeClosedFailureObservation(t *testing.T) {
 			}
 			var facts probeFailureFacts
 			raw := bytes.TrimSuffix(out.Bytes()[len(prefix):], []byte{'\n'})
-			if json.Unmarshal(raw, &facts) != nil || !facts.ObservationOnly || facts.ResultAuthority || facts.CleanupAuthority || facts.FullProductCompletion || facts.ClientStage != "unavailable" {
+			if json.Unmarshal(raw, &facts) != nil || !facts.ObservationOnly || facts.ResultAuthority || facts.CleanupAuthority || facts.FullProductCompletion || facts.ClientStage != "unavailable" || facts.OriginalClientStage != "unavailable" || facts.SSHStderrObserved || facts.WorkerFailure != nil {
 				t.Fatal("observation gained authority")
 			}
 			expected := map[string]string{"no-callback": "callback-count", "bad-nonce": "remote-nonce", "changed-binding": "final-binding", "nonzero-result": "result-fields", "cancelled": "caller-context"}[mode]

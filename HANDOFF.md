@@ -1,6 +1,16 @@
 # ANV active handoff
 
-## Current 200: report specific SDK and macOS terminal failures
+## Current 201: targeted SDK cleanup and macOS restoration corrections
+
+Source5000 passes image/SSH/guarded-tool controls but still rejects an SDK display
+sequence. Exact observed keyboard cleanup now stays inside the legacy guest.
+Darwin now handles only a documented exact-gated canonical transition and requires
+full original attributes; negative fixtures privately drain output before exit.
+Worker failure records preserve immediate stderr rejection and expose closed facts.
+[Implementation, actual evidence, reviews and remaining work](harness/evidence/201-coding-compatibility-corrections.md).
+New actual SDK/native acceptance is pending; all80 gates unchanged, no model pass.
+
+## Historical 200: report specific SDK and macOS terminal failures
 
 Source8cb completes both Linux and both Windows native jobs. Darwin now passes
 input/resize/read-write cancellation, then fails at finish/join. The SDK local

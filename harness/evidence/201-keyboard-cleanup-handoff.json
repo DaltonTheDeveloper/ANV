@@ -1,0 +1,27 @@
+{
+  "kind": "anv-guest-local-keyboard-cleanup-review-201-1",
+  "files": {
+    "examples/online-agent/anv_codex_terminal.py": "a2430e7b3550f9be4d65b550b675e23b4fb5ce607b6ccd63c0efd3e83afa2734",
+    "harness/test_codex_terminal_adapter.py": "ab624ff656c7833db7f35966ffde20483ef3ded69e8c2c2764de7ec0d4380043",
+    "internal/guard/codex_tui_acceptance_linux_test.go": "74b85af5647f610247c57c3e51565325ffaffbfa24e6e237ff6e8f3638febe60"
+  },
+  "fresh_artifact_zip": "/workspace/scratch/anv200-ui-failure-15839798641.zip",
+  "fresh_artifact_sha256": "54fffc032ad44355feb6cc8c32e3fb8724a5ca0168f9a151130bfc3aac8c8789",
+  "observed_exact_cleanup_tokens": [
+    "CSI<u",
+    "CSI<1u"
+  ],
+  "actual_first_refusal_class": "unknown-csi",
+  "actual_first_refusal_causally_proven_pop": false,
+  "behavior": "consume only exact two cleanup POPs as guest-local no-ops under non-Kitty profile; no reply, host mode change, or new input protocol",
+  "all_other_keyboard_controls": "refused with closed unsupported-keyboard-control enum; ordinary CSIu cursor restore unchanged and host-filtered",
+  "tests": {
+    "affected_python_12": "PASS0.108s",
+    "guard_metadata_race": "PASS1.027s",
+    "unchanged_host_filter_diagnostic_controls_race": "PASS1.018s"
+  },
+  "native_actual_sdk_with_fix": "PENDING_REBUILT_IMAGE_CI",
+  "provider_model_used": false,
+  "full_product_completion": false,
+  "host_filter_changed": false
+}

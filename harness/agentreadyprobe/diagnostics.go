@@ -12,17 +12,20 @@ import (
 const probeFailurePrefix = "ANV_READY_PROBE_FAILURE "
 
 type probeFailureFacts struct {
-	Kind                  string `json:"kind"`
-	Stage                 string `json:"stage"`
-	ClientStage           string `json:"client_stage"`
-	CallbackCount         int32  `json:"callback_count"`
-	CallbackAdmitted      bool   `json:"callback_admitted"`
-	CallerContext         string `json:"caller_context"`
-	ResultFieldsPresent   bool   `json:"result_fields_present"`
-	ObservationOnly       bool   `json:"observation_only"`
-	ResultAuthority       bool   `json:"result_authority"`
-	CleanupAuthority      bool   `json:"cleanup_authority"`
-	FullProductCompletion bool   `json:"full_product_completion"`
+	Kind                  string                         `json:"kind"`
+	Stage                 string                         `json:"stage"`
+	ClientStage           string                         `json:"client_stage"`
+	OriginalClientStage   string                         `json:"original_client_stage"`
+	SSHStderrObserved     bool                           `json:"ssh_stderr_observed"`
+	WorkerFailure         *remotework.WorkerFailureFacts `json:"worker_failure,omitempty"`
+	CallbackCount         int32                          `json:"callback_count"`
+	CallbackAdmitted      bool                           `json:"callback_admitted"`
+	CallerContext         string                         `json:"caller_context"`
+	ResultFieldsPresent   bool                           `json:"result_fields_present"`
+	ObservationOnly       bool                           `json:"observation_only"`
+	ResultAuthority       bool                           `json:"result_authority"`
+	CleanupAuthority      bool                           `json:"cleanup_authority"`
+	FullProductCompletion bool                           `json:"full_product_completion"`
 }
 type probeFailure struct{ facts probeFailureFacts }
 
@@ -55,7 +58,8 @@ func failedProbe(ctx context.Context, stage string, source error, count int32, a
 	if count > 2 {
 		count = 2
 	}
-	return &probeFailure{probeFailureFacts{Kind: "anv-agent-ready-probe-failure-1", Stage: closedProbeStage(stage), ClientStage: remotework.AgentFailureStage(source), CallbackCount: count, CallbackAdmitted: admitted, CallerContext: probeContext(ctx), ResultFieldsPresent: present, ObservationOnly: true}}
+	original, stderrSeen, worker := remotework.AgentFailureObservation(source)
+	return &probeFailure{probeFailureFacts{Kind: "anv-agent-ready-probe-failure-1", Stage: closedProbeStage(stage), ClientStage: remotework.AgentFailureStage(source), OriginalClientStage: original, SSHStderrObserved: stderrSeen, WorkerFailure: worker, CallbackCount: count, CallbackAdmitted: admitted, CallerContext: probeContext(ctx), ResultFieldsPresent: present, ObservationOnly: true}}
 }
 func renderProbeFailure(out io.Writer, e error) {
 	io.WriteString(out, refused.Error()+"\n")

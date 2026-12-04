@@ -13,7 +13,7 @@ import (
 )
 
 func TestRemoteAgentClosedFailurePreservesRefusalAndNoDelivery(t *testing.T) {
-	for _, mode := range []string{"missing-ready", "wrong-kind", "wrong-header", "ssh-stderr", "callback-error"} {
+	for _, mode := range []string{"missing-ready", "wrong-kind", "wrong-header", "ssh-stderr", "worker-record", "partial-worker-record", "callback-error"} {
 		t.Run(mode, func(t *testing.T) {
 			var callbacks atomic.Int32
 			var delivered atomic.Bool
@@ -27,6 +27,18 @@ func TestRemoteAgentClosedFailurePreservesRefusalAndNoDelivery(t *testing.T) {
 				}
 				if mode == "ssh-stderr" {
 					_, _ = ch.Stderr().Write([]byte("private synthetic error must not escape"))
+					return 1
+				}
+				if mode == "worker-record" || mode == "partial-worker-record" {
+					record := WorkerFailureRecord(workerFailureAt("source-free-capability", &guard.OnlineRefusal{Phase: "agent-exec", Detail: "capability-exit"}))
+					if mode == "partial-worker-record" {
+						record = record[:len(record)/2]
+					}
+					_, _ = ch.Stderr().Write(record)
+					var req agentRequest
+					if frameRead(ch, requestLimit, &req) == nil {
+						delivered.Store(true)
+					}
 					return 1
 				}
 				r := agentReady{agentReadyKind, h}
@@ -58,7 +70,7 @@ func TestRemoteAgentClosedFailurePreservesRefusalAndNoDelivery(t *testing.T) {
 			if e == nil || !errors.Is(e, Err) || !errors.As(e, &refusal) || len(refusal.Nonce) != 32 || e.Error() != refusal.Error() || value.Current() || value.Files != nil || value.Nonce != "" || value.RequestSHA256 != "" {
 				t.Fatal("original refusal class/result changed", e)
 			}
-			expected := map[string]string{"missing-ready": "ready-frame", "wrong-kind": "ready-kind", "wrong-header": "ready-header", "ssh-stderr": "ssh-extended-stderr", "callback-error": "auth-callback"}[mode]
+			expected := map[string]string{"missing-ready": "ready-frame", "wrong-kind": "ready-kind", "wrong-header": "ready-header", "ssh-stderr": "ssh-extended-stderr", "worker-record": "ssh-extended-stderr", "partial-worker-record": "ssh-extended-stderr", "callback-error": "auth-callback"}[mode]
 			if AgentFailureStage(e) != expected {
 				t.Fatal("closed sampled stage", AgentFailureStage(e), expected)
 			}
@@ -69,9 +81,23 @@ func TestRemoteAgentClosedFailurePreservesRefusalAndNoDelivery(t *testing.T) {
 			if callbacks.Load() != n || delivered.Load() {
 				t.Fatal("callback/request ordering changed")
 			}
+			original, stderrSeen, worker := AgentFailureObservation(e)
+			if original == "unavailable" || original == "ssh-extended-stderr" || stderrSeen != (expected == "ssh-extended-stderr") || (worker != nil) != (mode == "worker-record") {
+				t.Fatal("client predicate/first-chunk worker observation lost")
+			}
+			if worker != nil {
+				if worker.Stage != "source-free-capability" || worker.GuardDetail != "capability-exit" {
+					t.Fatal("wrong worker observation")
+				}
+				worker.Stage = "private mutation"
+				_, _, again := AgentFailureObservation(e)
+				if again == nil || again.Stage != "source-free-capability" {
+					t.Fatal("observation aliases retained state")
+				}
+			}
 		})
 	}
-	for _, e := range []error{nil, Err, errors.New("private cause"), &Refusal{Nonce: strings.Repeat("a", 32)}, &agentFailure{&Refusal{Nonce: strings.Repeat("a", 32)}, "private raw cause"}} {
+	for _, e := range []error{nil, Err, errors.New("private cause"), &Refusal{Nonce: strings.Repeat("a", 32)}, &agentFailure{refusal: &Refusal{Nonce: strings.Repeat("a", 32)}, stage: "private raw cause"}} {
 		if AgentFailureStage(e) != "unavailable" {
 			t.Fatal("nonclosed stage exposed")
 		}

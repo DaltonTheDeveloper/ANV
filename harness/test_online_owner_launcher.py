@@ -110,6 +110,36 @@ class OwnerLauncherTests(unittest.TestCase):
                 mutant=dict(value);mutant['probe_failure']=dict(facts);mutant['probe_failure'][name]=changed
                 with self.assertRaises((AssertionError,ValueError)):launcher.verify_owner_command_failure(mutant)
 
+    def test_worker_failure_is_separate_closed_observation_never_authority(self):
+        facts={'kind':'anv-agent-ready-probe-failure-1','stage':'callback-count',
+               'client_stage':'ssh-extended-stderr','original_client_stage':'ready-frame',
+               'ssh_stderr_observed':True,
+               'worker_failure':{'kind':'anv-remote-worker-failure-1','stage':'source-free-capability',
+                                 'guard_phase':'agent-exec','guard_detail':'capability-exit'},
+               'callback_count':0,'callback_admitted':False,'caller_context':'active',
+               'result_fields_present':False,'observation_only':True,'result_authority':False,
+               'cleanup_authority':False,'full_product_completion':False}
+        stderr=worker.READY_PROBE_REFUSAL+worker.READY_PROBE_PREFIX+json.dumps(facts,separators=(',',':')).encode()+b'\n'
+        self.assertEqual(worker.parse_ready_probe_failure(stderr),facts)
+        with tempfile.TemporaryDirectory() as temp:
+            worker.owner_command_failure(Path(temp),os.getuid(),os.getgid(),'owner-capability-probe','exit-refused',1,b'',stderr)
+            value=json.loads((Path(temp)/'public-owner-command-failure.json').read_bytes())
+        launcher.verify_owner_command_failure(value)
+        self.assertEqual(value['probe_failure']['original_client_stage'],'ready-frame')
+        self.assertFalse(value['result_authority']);self.assertFalse(value['cleanup_authority'])
+        changes=[('ssh_stderr_observed',False),('original_client_stage','ssh-extended-stderr'),
+                 ('original_client_stage','private predicate'),('client_stage','ready-frame')]
+        for name,changed in changes:
+            mutant=dict(facts);mutant[name]=changed
+            with self.subTest(name=name),self.assertRaises(ValueError):worker.validate_ready_probe_failure(mutant)
+        for name,changed in [('raw','sk-synthetic-private'),('stage','private-stage'),
+                             ('guard_phase','private-phase'),('guard_detail','private-detail'),('result_authority',True)]:
+            mutant=dict(facts);mutant['worker_failure']=dict(facts['worker_failure']);mutant['worker_failure'][name]=changed
+            raw=worker.READY_PROBE_REFUSAL+worker.READY_PROBE_PREFIX+json.dumps(mutant,separators=(',',':')).encode()+b'\n'
+            with self.subTest(name=name):self.assertIsNone(worker.parse_ready_probe_failure(raw))
+        no_record=dict(facts);del no_record['worker_failure']
+        worker.validate_ready_probe_failure(no_record)  # Partial/unknown SSH record stays unavailable.
+
     def test_successful_owner_command_has_no_failure_or_authority_receipt(self):
         with tempfile.TemporaryDirectory() as temp:
             output=Path(temp)

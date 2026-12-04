@@ -676,6 +676,21 @@ Use synthetic data until release gates and independent review are satisfied.
 	}
 	return nil
 }
+
+// Only the fixed worker invocation gains a closed failure-only stderr record.
+// The existing generic error line is retained verbatim in the same write.
+func renderRemoteWorkerRefusal(args []string, err error, out io.Writer) bool {
+	if len(args) != 2 || args[0] != "remote-worker" || args[1] != "/etc/anv/remote-worker.json" {
+		return false
+	}
+	record := remotework.WorkerFailureRecord(err)
+	if len(record) == 0 {
+		return false
+	}
+	_, _ = out.Write(append(record, []byte("ANV: "+err.Error()+"\n")...))
+	return true
+}
+
 func main() {
 	// Keep the process alive through bounded container cleanup on ordinary
 	// shutdown. An uncatchable kill or host/daemon failure still needs recovery.
@@ -691,7 +706,9 @@ func main() {
 		}
 		var retained *guard.PodmanWorkRefusal
 		if errors.Is(e, guard.Err) || errors.As(e, &retained) || errors.Is(e, remotework.Err) {
-			fmt.Fprintln(os.Stderr, "ANV:", e)
+			if !renderRemoteWorkerRefusal(os.Args[1:], e, os.Stderr) {
+				fmt.Fprintln(os.Stderr, "ANV:", e)
+			}
 			os.Exit(1)
 		}
 		fmt.Fprintln(os.Stderr, "ANV: operation refused (invalid input, permissions, or incomplete feature)")

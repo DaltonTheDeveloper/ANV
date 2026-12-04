@@ -22,7 +22,8 @@ class GuestTerminalAdapterTests(unittest.TestCase):
         queries=[(b'\x1b[6n',b'\x1b[1;1R'),(b'\x1b[?u',b''),(b'\x1b[c',b'\x1b[?1;0c'),
                  (b'\x1b]10;?\x07',b'\x1b]10;rgb:dddd/dddd/dddd\x1b\\'),
                  (b'\x1b]11;?\x1b\\',b'\x1b]11;rgb:0000/0000/0000\x1b\\'),
-                 (b'\x1b[?1004h',b''),(b'\x1b[?1004l',b'')]
+                 (b'\x1b[?1004h',b''),(b'\x1b[?1004l',b''),
+                 (b'\x1b[<u',b''),(b'\x1b[<1u',b'')]
         for query,expected in queries:
             for split in range(len(query)+1):
                 adapter=QueryAdapter();visible=b'';reply=b''
@@ -80,6 +81,20 @@ class GuestTerminalAdapterTests(unittest.TestCase):
         with self.assertRaises(ValueError):adapter.feed(b'no fallback')
         self.assertEqual((adapter.failure,adapter.previous),('unknown-osc','text'))
 
+    def test_keyboard_pushes_and_other_pop_parameters_refuse_at_all_splits(self):
+        for bad in [b'\x1b[>1u',b'\x1b[>3u',b'\x1b[>7u',b'\x1b[>31u',
+                    b'\x1b[<0u',b'\x1b[<2u',b'\x1b[<99u',b'\x1b[?2u']:
+            for split in range(len(bad)+1):
+                adapter=QueryAdapter();visible=b'';replies=b''
+                with self.assertRaises(ValueError):
+                    for part in (bad[:split],bad[split:]):
+                        output,reply=adapter.feed(part);visible+=output;replies+=reply
+                self.assertEqual((visible,replies),(b'',b''))
+                self.assertEqual(adapter.failure,'unsupported-keyboard-control')
+        # Ordinary cursor restoration is unchanged and still goes through the
+        # authoritative host filter; it is not a Kitty cleanup POP.
+        self.assertEqual(QueryAdapter().feed(b'\x1b[u'),(b'\x1b[u',b''))
+
     @unittest.skipUnless(sys.platform.startswith('linux'),'Image relay Linux PTY control')
     def test_actual_authored_child_gets_private_replies_resize_and_checked_eof(self):
         # This is authored synthetic code, never the actual SDK or model code.
@@ -99,7 +114,7 @@ deadline=time.monotonic()+2
 while os.get_terminal_size(0)!=(100,40):
     assert time.monotonic()<deadline
     time.sleep(.025)
-os.write(1,b'SYNTHETIC_RESIZE_OK\n')
+os.write(1,b'SYNTHETIC_RESIZE_OK\n\x1b[<1u\x1b[<u')
 '''
         runner='import sys;sys.path.insert(0,sys.argv[1]);from anv_codex_terminal import run_terminal;raise SystemExit(run_terminal([sys.executable,"-I","-c",sys.argv[2]],{"PATH":"/usr/bin:/bin","LANG":"C.UTF-8"}))'
         master,slave=pty.openpty();child=None
@@ -126,7 +141,7 @@ os.write(1,b'SYNTHETIC_RESIZE_OK\n')
             self.assertEqual(child.wait(timeout=2),0)
             self.assertTrue(bytes(result).startswith(BASELINE))
             self.assertIn(b'VISIBLE_BEFORE_QUERY'+BASELINE,result)
-            for forbidden in [b'\x1b[6n',b'\x1b]10;',b'\x1b[?1004h',b'\x1b[1;1R']:
+            for forbidden in [b'\x1b[6n',b'\x1b]10;',b'\x1b[?1004h',b'\x1b[1;1R',b'\x1b[<u',b'\x1b[<1u']:
                 self.assertNotIn(forbidden,result)
             self.assertEqual(termios.tcgetattr(slave),original)
         finally:

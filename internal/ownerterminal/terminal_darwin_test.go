@@ -144,7 +144,7 @@ func darwinTestStage(value string) bool {
 	if len(parts) != 2 || (parts[0] != "refused-open" && parts[0] != "refused-raw" && parts[0] != "refused-output" && parts[0] != "refused-finish" && parts[0] != "refused-read-join" && parts[0] != "refused-second-finish") {
 		return false
 	}
-	for _, known := range []string{"raw-mode-mismatch", "attributes-before-raw", "descriptor-flags", "attribute-alias-mismatch", "foreground", "session-changed", "standard-handle-changed", "errno-not-terminal", "errno-bad-fd", "errno-io", "errno-permission", "errno-argument", "errno-no-device-address", "errno-no-device", "errno-unsupported", "errno-no-system-call", "io-closed-pipe", "io-eof", "io-no-progress", "descriptor-closed", "context-cancelled", "context-deadline", "restoration-mismatch", "missing-error", "join-deadline", "short-output", "other-native-refusal"} {
+	for _, known := range []string{"raw-mode-mismatch", "attributes-before-raw", "descriptor-flags", "attribute-alias-mismatch", "foreground", "session-changed", "standard-handle-changed", "errno-not-terminal", "errno-bad-fd", "errno-io", "errno-permission", "errno-argument", "errno-no-device-address", "errno-no-device", "errno-unsupported", "errno-no-system-call", "io-closed-pipe", "io-eof", "io-no-progress", "descriptor-closed", "context-cancelled", "context-deadline", "restoration-mismatch", "restoration-pendin-only", "restoration-vmin-vtime-only", "restoration-pendin-vmin-vtime-only", "restoration-other-fields", "missing-error", "join-deadline", "short-output", "other-native-refusal"} {
 		if parts[1] == known {
 			return true
 		}
@@ -165,6 +165,10 @@ func darwinTestRefusal(phase string, e error) string {
 			{"foreground", "foreground"},
 			{"owner terminal process or session changed", "session-changed"},
 			{"owner terminal standard handle changed", "standard-handle-changed"},
+			{"owner terminal mode restoration did not match: pendin-vmin-vtime-only", "restoration-pendin-vmin-vtime-only"},
+			{"owner terminal mode restoration did not match: pendin-only", "restoration-pendin-only"},
+			{"owner terminal mode restoration did not match: vmin-vtime-only", "restoration-vmin-vtime-only"},
+			{"owner terminal mode restoration did not match: other-fields", "restoration-other-fields"},
 			{"owner terminal mode restoration did not match", "restoration-mismatch"},
 		} {
 			if strings.Contains(e.Error(), entry.message) {
@@ -219,6 +223,181 @@ func darwinTestStages(ctx context.Context, input *os.File) (<-chan darwinTestSta
 	return stages, done
 }
 
+type darwinTestDiscardOutcome struct {
+	bytes int64
+	kind  string
+}
+
+// Only synthetic negative-helper output is discarded. A session leader's XNU
+// exit drains its controlling terminal, so Wait cannot join while its exact
+// retained master is left unread. Output is never an assertion or public log.
+func darwinTestDiscardMaster(ctx context.Context, fd int, limit int64) (<-chan darwinTestDiscardOutcome, <-chan struct{}) {
+	outcome, done := make(chan darwinTestDiscardOutcome, 1), make(chan struct{})
+	go func() {
+		defer close(done)
+		var total int64
+		end := func(kind string) { outcome <- darwinTestDiscardOutcome{total, kind} }
+		if ctx == nil || fd < 3 || int64(fd) > 1<<31-1 || limit <= 0 || limit > 64<<10 {
+			end("invalid-request")
+			return
+		}
+		b := make([]byte, 4096)
+		defer clear(b)
+		for {
+			if e := ctx.Err(); e != nil {
+				if errors.Is(e, context.Canceled) {
+					end("cancelled")
+				} else {
+					end("deadline")
+				}
+				return
+			}
+			wait := 50
+			if deadline, ok := ctx.Deadline(); ok {
+				remaining := time.Until(deadline)
+				if remaining <= 0 {
+					end("deadline")
+					return
+				}
+				if remaining < 50*time.Millisecond {
+					wait = int(remaining / time.Millisecond)
+				}
+			}
+			p := []unix.PollFd{{Fd: int32(fd), Events: unix.POLLIN}}
+			if _, e := unix.Poll(p, wait); e != nil {
+				if e == unix.EINTR {
+					continue
+				}
+				end("poll-refused")
+				return
+			}
+			if ctx.Err() != nil {
+				continue
+			}
+			if p[0].Revents & ^int16(unix.POLLIN|unix.POLLHUP|unix.POLLERR|unix.POLLNVAL) != 0 || p[0].Revents&(unix.POLLNVAL|unix.POLLERR) != 0 {
+				end("poll-refused")
+				return
+			}
+			if p[0].Revents&unix.POLLIN == 0 {
+				if p[0].Revents&unix.POLLHUP != 0 {
+					end("eof")
+					return
+				}
+				continue
+			}
+			want := int64(len(b))
+			if remaining := limit - total + 1; remaining < want {
+				want = remaining
+			}
+			n, e := unix.Read(fd, b[:int(want)])
+			if n > 0 {
+				total += int64(n)
+			}
+			if total > limit {
+				end("byte-ceiling")
+				return
+			}
+			if e == unix.EAGAIN || e == unix.EINTR {
+				continue
+			}
+			if e != nil {
+				end("read-refused")
+				return
+			}
+			if n == 0 {
+				end("eof")
+				return
+			}
+		}
+	}()
+	return outcome, done
+}
+
+func TestDarwinFixturePrivateDiscardBoundsCancellationAndJoin(t *testing.T) {
+	for _, mode := range []string{"eof", "ceiling", "cancelled", "deadline", "invalid-limit"} {
+		t.Run(mode, func(t *testing.T) {
+			cohort := &darwinTestCohort{}
+			r, w, e := os.Pipe()
+			if e != nil {
+				t.Fatal("private pipe refused")
+			}
+			cohort.own(t, r)
+			cohort.own(t, w)
+			raw, e := r.SyscallConn()
+			if e != nil {
+				t.Fatal("private pipe reference refused")
+			}
+			fd := -1
+			var flagErr error
+			if raw.Control(func(value uintptr) { fd = int(value); flagErr = unix.SetNonblock(fd, true) }) != nil || flagErr != nil {
+				t.Fatal("owned private pipe nonblocking setup refused")
+			}
+			flags, e := unix.FcntlInt(uintptr(fd), unix.F_GETFL, 0)
+			if e != nil || flags&unix.O_NONBLOCK == 0 {
+				t.Fatal("owned private pipe flags refused")
+			}
+			ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+			if mode == "deadline" {
+				cancel()
+				ctx, cancel = context.WithTimeout(context.Background(), 20*time.Millisecond)
+			}
+			defer cancel()
+			limit := int64(1024)
+			if mode == "invalid-limit" {
+				limit = 0
+			}
+			outcome, done := darwinTestDiscardMaster(ctx, fd, limit)
+			deadline := time.Now().Add(time.Second)
+			defer func() {
+				cancel()
+				if !darwinTestJoined(done, deadline) {
+					cohort.retain()
+					t.Error("private discard control join unknown; descriptors retained")
+				}
+			}()
+			var writer <-chan error
+			payload := []byte("synthetic helper output")
+			if mode == "ceiling" {
+				payload = bytes.Repeat([]byte{'x'}, 1025)
+			}
+			if mode == "eof" || mode == "ceiling" {
+				joined := make(chan error, 1)
+				writer = joined
+				go func() {
+					n, writeErr := w.Write(payload)
+					if n != len(payload) {
+						writeErr = errors.Join(writeErr, io.ErrShortWrite)
+					}
+					joined <- errors.Join(writeErr, w.Close())
+				}()
+			} else if mode == "cancelled" {
+				cancel()
+			}
+			if !darwinTestJoined(done, deadline) {
+				cohort.retain()
+				t.Fatal("private discard control did not join")
+			}
+			observed := <-outcome
+			expected := map[string]string{"eof": "eof", "ceiling": "byte-ceiling", "cancelled": "cancelled", "deadline": "deadline", "invalid-limit": "invalid-request"}[mode]
+			if observed.kind != expected || observed.bytes > 1025 {
+				t.Fatal("closed bounded discard result changed")
+			}
+			if (mode == "eof" || mode == "ceiling") && observed.bytes != int64(len(payload)) {
+				t.Fatal("private bytes were not charged exactly")
+			}
+			if writer != nil {
+				if e, joined := darwinTestWait(writer, deadline); !joined || e != nil {
+					cohort.retain()
+					t.Fatal("private writer control did not join")
+				}
+			}
+			if after, e := unix.FcntlInt(uintptr(fd), unix.F_GETFL, 0); e != nil || after != flags {
+				t.Fatal("private discard changed descriptor flags")
+			}
+		})
+	}
+}
+
 func TestDarwinFixtureJoinBudgetAndClosedStageProtocol(t *testing.T) {
 	// Pure deadline/protocol controls, not a substitute for native PTY work.
 	unknown := make(chan error)
@@ -270,6 +449,10 @@ func TestDarwinFixtureJoinBudgetAndClosedStageProtocol(t *testing.T) {
 			class string
 		}{
 			{errors.New("owner terminal mode restoration did not match"), "restoration-mismatch"},
+			{errors.New("owner terminal mode restoration did not match: pendin-only"), "restoration-pendin-only"},
+			{errors.New("owner terminal mode restoration did not match: vmin-vtime-only"), "restoration-vmin-vtime-only"},
+			{errors.New("owner terminal mode restoration did not match: pendin-vmin-vtime-only"), "restoration-pendin-vmin-vtime-only"},
+			{errors.New("owner terminal mode restoration did not match: other-fields"), "restoration-other-fields"},
 			{fmt.Errorf("restore owner terminal mode: %w", syscall.EIO), "errno-io"},
 			{fmt.Errorf("verify restored owner terminal mode: %w", syscall.ENXIO), "errno-no-device-address"},
 			{io.ErrClosedPipe, "io-closed-pipe"}, {io.EOF, "io-eof"},
@@ -528,9 +711,23 @@ func TestDarwinOwnerTerminalRefusesRedirectedAndInvalidGeometry(t *testing.T) {
 			}
 			cohort := &darwinTestCohort{}
 			master, slave := darwinTestPTY(t, cohort, rows, 97)
-			_ = master
+			masterFD := darwinTestMasterFD(t, master)
 			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 			defer cancel()
+			deadline, _ := ctx.Deadline()
+			discardCtx, discardCancel := context.WithCancel(ctx)
+			discardOutcome, discardDone := darwinTestDiscardMaster(discardCtx, masterFD, 64<<10)
+			cohort.readers = append(cohort.readers, discardDone)
+			stopDiscard := func() bool {
+				discardCancel()
+				return darwinTestJoined(discardDone, deadline)
+			}
+			defer func() {
+				if !stopDiscard() {
+					cohort.retain()
+					t.Error("native private discard join unknown; exact cohort retained")
+				}
+			}()
 			cmd := darwinTestCommand(ctx, mode)
 			cmd.Stdin, cmd.Stdout = slave, slave
 			var stderr bytes.Buffer
@@ -540,15 +737,22 @@ func TestDarwinOwnerTerminalRefusesRedirectedAndInvalidGeometry(t *testing.T) {
 				cmd.Stdout = io.Discard
 			}
 			cohort.start(t, ctx, cmd)
-			deadline, _ := ctx.Deadline()
 			waitError, joined := darwinTestWait(cohort.waited, deadline)
 			cohort.joined = joined
 			if !cohort.joined {
 				cohort.retain()
 				t.Fatal("native refusal helper join unknown; exact cohort retained")
 			}
+			if !stopDiscard() {
+				cohort.retain()
+				t.Fatal("native private discard join unknown; exact cohort retained")
+			}
 			if waitError != nil {
 				t.Fatal("native refusal helper exit refused after checked join")
+			}
+			discarded := <-discardOutcome // Closed done guarantees its bounded outcome.
+			if discarded.bytes > 64<<10 || (discarded.kind != "cancelled" && discarded.kind != "eof") {
+				t.Fatal("native private discard refused")
 			}
 		})
 	}

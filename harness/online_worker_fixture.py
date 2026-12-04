@@ -75,15 +75,29 @@ READY_PROBE_REFUSAL = b'agent readiness probe refused; retain worker state; no c
 READY_PROBE_PREFIX = b'ANV_READY_PROBE_FAILURE '
 READY_PROBE_STAGES = frozenset(('arguments policy-file policy-binding profile-file profile-binding transport-file transport-domain local-context local-binding remote-error remote-error-class remote-refusal remote-nonce callback-count callback-admitted caller-context final-binding final-context result-current result-fields receipt-encoding receipt-output receipt-context receipt-binding receipt-final-context unavailable').split())
 READY_CLIENT_STAGES = frozenset(('public-request profile transport-key tcp-dial handshake-deadline ssh-handshake session-deadline ssh-session stdin-pipe stdout-pipe worker-start hello-write ready-frame ready-kind ready-header ready-context ready-binding auth-callback auth-format auth-public-material auth-context auth-binding public-request-write auth-write input-close result-frame result-kind result-validation result-auth-material result-eof ssh-wait final-context final-binding ssh-extended-stderr unavailable').split())
+READY_WORKER_STAGES = frozenset(('worker-entry worker-config online-policy worker-identity hello-binding state-parent pre-capability-binding state-initialization source-free-capability post-capability-binding ready-output public-request auth-intake request-binding agent-work result-output unavailable').split())
+READY_GUARD_PHASES = frozenset(('preflight network-allocation host-firewall container-capture netns-firewall auth-intake agent-exec cleanup unavailable').split())
+READY_GUARD_DETAILS = frozenset(('install-already-active install-native-custody install-network install-netns-open install-netns-identity auth-root-open auth-directory-open auth-directory-stamp auth-directory-filesystem auth-current-handle auth-current-stamp auth-current-name auth-mountinfo-read auth-mountinfo-policy guest-firewall-command host-firewall-command guest-firewall-schema host-firewall-schema fence-not-active fence-native-custody fence-network fence-context capability-exit capability-files capability-stdout capability-stderr unavailable').split())
 
 
 def validate_ready_probe_failure(value):
     fields={'kind','stage','client_stage','callback_count','callback_admitted','caller_context',
             'result_fields_present','observation_only','result_authority','cleanup_authority','full_product_completion'}
-    if not isinstance(value,dict) or set(value)!=fields:raise ValueError('Closed probe observation required')
+    extra={'original_client_stage','ssh_stderr_observed'}
+    if not isinstance(value,dict) or set(value) not in (fields,fields|extra,fields|extra|{'worker_failure'}):raise ValueError('Closed probe observation required')
     if value['kind']!='anv-agent-ready-probe-failure-1':raise ValueError('Probe observation domain refused')
     if not isinstance(value['stage'],str) or value['stage'] not in READY_PROBE_STAGES:raise ValueError('Probe stage refused')
     if not isinstance(value['client_stage'],str) or value['client_stage'] not in READY_CLIENT_STAGES:raise ValueError('Client stage refused')
+    if 'original_client_stage' in value:
+        if not isinstance(value['original_client_stage'],str) or value['original_client_stage'] not in READY_CLIENT_STAGES-{'ssh-extended-stderr'}:raise ValueError('Original client stage refused')
+        if type(value['ssh_stderr_observed']) is not bool or value['ssh_stderr_observed']!=(value['client_stage']=='ssh-extended-stderr'):raise ValueError('SSH observation refused')
+        if not value['ssh_stderr_observed'] and value['original_client_stage']!=value['client_stage']:raise ValueError('Client observation mismatch')
+    if 'worker_failure' in value:
+        facts=value['worker_failure']
+        if value['ssh_stderr_observed'] is not True or not isinstance(facts,dict) or set(facts)!={'kind','stage','guard_phase','guard_detail'}:raise ValueError('Worker observation refused')
+        if facts['kind']!='anv-remote-worker-failure-1':raise ValueError('Worker observation domain refused')
+        for name,allowed in [('stage',READY_WORKER_STAGES),('guard_phase',READY_GUARD_PHASES),('guard_detail',READY_GUARD_DETAILS)]:
+            if not isinstance(facts[name],str) or facts[name] not in allowed:raise ValueError('Worker observation code refused')
     if type(value['callback_count']) is not int or not 0<=value['callback_count']<=2:raise ValueError('Probe count refused')
     for name in ['callback_admitted','result_fields_present']:
         if type(value[name]) is not bool:raise ValueError('Probe flag refused')

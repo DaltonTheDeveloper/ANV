@@ -100,7 +100,7 @@ func TestRemoteWorkerRootOnlineProtocolOrderingAndRefusals(t *testing.T) {
 					t.Fatal("source/auth consumed before online capability")
 				}
 				if mode == "capability-refusal" {
-					return errors.New("synthetic capability refused")
+					return &guard.OnlineRefusal{Phase: "agent-exec", Detail: "capability-exit", Transaction: "private-transaction"}
 				}
 				if mode == "changed-policy-after-cap" {
 					if e := os.Rename(policyPath, policyPath+".retained"); e != nil {
@@ -128,6 +128,12 @@ func TestRemoteWorkerRootOnlineProtocolOrderingAndRefusals(t *testing.T) {
 			}}
 			var output bytes.Buffer
 			e := serveProtocolUsing(context.Background(), name, input, &output, workerOperations{}, ops, identity)
+			if mode == "capability-refusal" {
+				facts := parseWorkerFailureChunk(WorkerFailureRecord(e))
+				if facts == nil || facts.Stage != "source-free-capability" || facts.GuardPhase != "agent-exec" || facts.GuardDetail != "capability-exit" || !errors.Is(e, Err) || errors.Is(e, guard.Err) || e.Error() != Err.Error() || output.Len() != 0 || input.read != headerBytes.Len() || caps != 1 || works != 0 || identities != 2 {
+					t.Fatal("capability refusal annotation changed call/order/error/publication boundary")
+				}
+			}
 			if mode == "positive" {
 				var ready agentReady
 				var result agentResult

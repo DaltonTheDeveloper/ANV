@@ -351,15 +351,16 @@ func validBootstrapLocalQueries(s codexBootstrapStatus) bool {
 	reasons := map[string]bool{"none": true, "query-count-bound": true, "multiple-cursor-query": true,
 		"osc-terminator": true, "unknown-osc": true, "stream-state": true, "input-bound": true,
 		"escape-bound": true, "csi-byte": true, "osc-escape": true, "osc-byte": true, "control-string": true,
-		"control-byte": true, "reply-bound": true, "invalid-utf8": true, "incomplete-output": true}
+		"control-byte": true, "reply-bound": true, "invalid-utf8": true, "incomplete-output": true,
+		"unsupported-keyboard-control": true}
 	previous := map[string]bool{"stream-start": true, "cursor-rebaseline": true, "startup-query": true,
-		"focus-mode": true, "csi-output": true, "esc-output": true, "text": true, "control-whitespace": true}
+		"focus-mode": true, "keyboard-cleanup": true, "csi-output": true, "esc-output": true, "text": true, "control-whitespace": true}
 	if !reasons[s.LocalRefusal] || !previous[s.LocalPrevious] || s.LocalRefused != (s.LocalRefusal != "none") {
 		return false
 	}
 	allowed := map[string]bool{"cursor-position-dsr": true, "keyboard-protocol-query": true,
 		"primary-device-attributes": true, "focus-events-local-only": true,
-		"foreground-color-query": true, "background-color-query": true}
+		"foreground-color-query": true, "background-color-query": true, "keyboard-cleanup-local-only": true}
 	total := 0
 	for name, n := range s.LocalQueries {
 		if !allowed[name] || n < 1 || n > 16 {

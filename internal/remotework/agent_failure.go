@@ -9,8 +9,25 @@ import (
 // A failure-only annotation preserves the original Refusal text and chain.
 // No stage is execution, request-delivery, cleanup or recovery authority.
 type agentFailure struct {
-	refusal *Refusal
-	stage   string
+	refusal     *Refusal
+	stage       string
+	clientStage string
+	stderrSeen  bool
+	worker      *WorkerFailureFacts
+}
+
+// AgentFailureObservation preserves the original client predicate separately
+// from the legacy stderr stage. Worker facts are untrusted observations only.
+func AgentFailureObservation(err error) (clientStage string, stderrSeen bool, worker *WorkerFailureFacts) {
+	var failure *agentFailure
+	if !errors.As(err, &failure) || failure == nil {
+		return "unavailable", false, nil
+	}
+	if failure.worker != nil {
+		copy := *failure.worker
+		worker = &copy
+	}
+	return closedAgentFailureStage(failure.clientStage), failure.stderrSeen, worker
 }
 
 func (e *agentFailure) Error() string { return e.refusal.Error() }
@@ -35,11 +52,21 @@ func AgentFailureStage(err error) string {
 }
 
 type agentRejectSSHStderr struct {
-	conn net.Conn
-	seen *atomic.Bool
+	conn   net.Conn
+	seen   *atomic.Bool
+	worker *atomic.Pointer[WorkerFailureFacts]
 }
 
 func (w agentRejectSSHStderr) Write(p []byte) (int, error) {
-	w.seen.Store(true)
-	return (rejectSSHStderr{w.conn}).Write(p)
+	if len(p) == 0 {
+		return (rejectSSHStderr{w.conn}).Write(p)
+	}
+	first := !w.seen.Swap(true)
+	n, err := (rejectSSHStderr{w.conn}).Write(p)
+	if first && w.worker != nil {
+		if facts := parseWorkerFailureChunk(p); facts != nil {
+			w.worker.Store(facts)
+		}
+	}
+	return n, err
 }

@@ -1,0 +1,17 @@
+{
+  "base_commit": "5000c45df072f87279a958cc32013905ad98321d",
+  "reviewed_sources_sha256": {
+    "internal/ownerterminal/terminal_darwin.go": "21d81ad18f77b47d61826ecde18b7f6d32a2fa4eb3dd1d804a8c1f83cacf657b",
+    "internal/ownerterminal/terminal_darwin_restore_test.go": "b2cbf7bb01710b834bb0ba1592b9e9eb39a7bd1ac998e637d644971b12c0c28b"
+  },
+  "excluded_fixture_source_sha256": "55dd469ec4397be748828fe3168bad0e0fa18d5da0ee8e53d07c361b7d070e30",
+  "snapshot": "/workspace/scratch/anv-security-darwin-settlement-fzu2t64n",
+  "report_sha256": "c0a48347844cd0431b4f127022b35f3bcc39ec4e21586fa269a9e7dd0928b4e4",
+  "focused_log_sha256": "c4de82d6770e599f8d78b072f77cf6c5a5c401d248ebbfd38928e2711f934efa",
+  "xnu_sources_sha256": {
+    "xnu-tty.c": "de57a5a52aa5dba2e484eb65a53fbc1ef70c567589490066e134b325a7145d35",
+    "xnu-tty_tty.c": "a45081d6b1a5da1be02ad1ea88f75a315e84f8a2ef4cfed39483172ed770be77",
+    "xnu-tty_dev.c": "a9bd50db11211d42f368654b26212d04d93ae2affceee0d7abc6e4eb7e06fd9e"
+  },
+  "xnu_claimed_commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea"
+}

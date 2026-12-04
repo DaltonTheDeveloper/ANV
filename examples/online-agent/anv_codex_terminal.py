@@ -62,6 +62,15 @@ class QueryAdapter:
             self.record('primary-device-attributes');self.previous='startup-query';return '', '\x1b[?1;0c'
         if value in ('\x1b[?1004h','\x1b[?1004l'):
             self.record('focus-events-local-only');self.previous='focus-mode';return '', ''
+        if value in ('\x1b[<u','\x1b[<1u'):
+            # This virtual profile never pushes/advertises Kitty. The SDK's
+            # two observed unconditional cleanup POPs are guest-local no-ops;
+            # they must not pop an unrelated owner emulator keyboard stack.
+            self.record('keyboard-cleanup-local-only');self.previous='keyboard-cleanup';return '', ''
+        if value.startswith('\x1b[') and value.endswith('u') and value!='\x1b[u':
+            # No protocol pushes, alternate POP parameters, or unknown keyboard
+            # controls become owner modes or silently acquire compatibility.
+            self.refuse('unsupported-keyboard-control')
         if value.startswith('\x1b]'):
             if value.endswith('\x07'):body=value[2:-1]
             elif value.endswith('\x1b\\'):body=value[2:-2]

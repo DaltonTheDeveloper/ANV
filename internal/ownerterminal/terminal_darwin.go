@@ -309,6 +309,41 @@ func (t *darwinTerminal) size() (uint16, uint16, error) {
 	return w.Row, w.Col, nil
 }
 
+// darwinRestoreDifference describes only fixed classes of already-read state.
+// It never renders control characters, flags, speeds or other owner data.
+func darwinRestoreDifference(original, got unix.Termios) string {
+	if got == original {
+		return "equal"
+	}
+	pendinOnly := got.Lflag^original.Lflag == unix.PENDIN
+	controlsChanged := got.Cc[unix.VMIN] != original.Cc[unix.VMIN] || got.Cc[unix.VTIME] != original.Cc[unix.VTIME]
+	other := got
+	other.Lflag = original.Lflag
+	other.Cc[unix.VMIN], other.Cc[unix.VTIME] = original.Cc[unix.VMIN], original.Cc[unix.VTIME]
+	if other != original {
+		return "other-fields"
+	}
+	if pendinOnly && controlsChanged {
+		return "pendin-vmin-vtime-only"
+	}
+	if pendinOnly {
+		return "pendin-only"
+	}
+	if got.Lflag == original.Lflag && controlsChanged {
+		return "vmin-vtime-only"
+	}
+	return "other-fields"
+}
+
+func darwinCanonicalRestorePending(original, got unix.Termios) bool {
+	if original.Lflag&unix.ICANON == 0 || original.Lflag&unix.PENDIN != 0 {
+		return false
+	}
+	expected := original
+	expected.Lflag |= unix.PENDIN
+	return got == expected
+}
+
 func (t *darwinTerminal) restore() error {
 	// Borrowed-handle drift must refuse final authority, but it must not prevent
 	// restoring the original mode through a still-owned foreground descriptor.
@@ -323,8 +358,29 @@ func (t *darwinTerminal) restore() error {
 	if err != nil {
 		return errors.Join(fenceErr, fmt.Errorf("verify restored owner terminal mode: %w", err))
 	}
+	if darwinCanonicalRestorePending(t.original, *got) {
+		// XNU's noncanonical→canonical TIOCSETA adds PENDIN even with no
+		// input queued, and another setter preserves it. A read-readiness
+		// query runs ttypend through native read-readiness/ttnread. This performs normal
+		// canonical processing of queued input (including normal control-
+		// character effects); it is not a user-space read, flush or promise
+		// to preserve/discard input. Every other field must already match.
+		if err := t.ownedForeground(); err != nil {
+			return errors.Join(fenceErr, fmt.Errorf("owner terminal canonical settlement requires foreground ownership: %w", err))
+		}
+		// The helper floors one nanosecond to a fresh zero-microsecond
+		// native timeout. Call it once directly, never the retrying loop.
+		if _, err := darwinSelectReady(t.fd, unix.POLLIN, time.Nanosecond, unix.Select); err != nil {
+			return errors.Join(fenceErr, fmt.Errorf("settle owner terminal canonical mode: %w", err))
+		}
+		got, err = unix.IoctlGetTermios(t.fd, unix.TIOCGETA)
+		if err != nil {
+			return errors.Join(fenceErr, fmt.Errorf("verify settled owner terminal mode: %w", err))
+		}
+		fenceErr = errors.Join(fenceErr, t.foreground())
+	}
 	if *got != t.original {
-		return errors.Join(fenceErr, errors.New("owner terminal mode restoration did not match"))
+		return errors.Join(fenceErr, errors.New("owner terminal mode restoration did not match: "+darwinRestoreDifference(t.original, *got)))
 	}
 	t.raw = false
 	return fenceErr
