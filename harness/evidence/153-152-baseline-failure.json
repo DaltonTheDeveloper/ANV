@@ -1,0 +1,77 @@
+{
+  "id": 15697907447,
+  "name": "podman-discovery-arm64",
+  "size_in_bytes": 141496,
+  "digest": "sha256:e6f269abfacb5c6f4e9b84a2c9604f8511b17c06aa973755d34492873bed8d79",
+  "pr_head_commit": "8e7ff2cf133145952817de787ef904c8557f7ca8",
+  "actual_checkout_commit": "a2933c135eb50391d8fd82962e340fe3088100df",
+  "identical_full_git_tree": "617ad018fdbc5c913800a9cf5fbf89d47587a9a1",
+  "archive": "harness/evidence/153-152-podman-discovery-arm64.zip",
+  "inspection_scope": "Implementation-author bounded original ZIP/API size/SHA/source/diagnostic inspection; not independent native replay or candidate binary proof. No downloaded executable run.",
+  "reports": [
+    {
+      "member": "backend-out/discovery.json",
+      "qualification_pass": true,
+      "required_capabilities": {
+        "positive_root_write_and_network": true,
+        "actual_uid_caps_nnp_seccomp": true,
+        "actual_private_namespaces": true,
+        "actual_resources": true,
+        "root_readonly_network_none_clean_env": true,
+        "private_bounded_memory_workspace": true,
+        "freezer_preflight": true,
+        "readonly_peer_policy": true,
+        "frozen_export_via_readonly_peer": true,
+        "actual_podman_metadata_profile": true,
+        "exact_fixture_cleanup": true
+      }
+    },
+    {
+      "member": "backend-managed-out/discovery.json",
+      "qualification_pass": false,
+      "required_capabilities": {
+        "managed_service_single_owner_lease": true,
+        "managed_service_authenticated_request_transport": true,
+        "managed_fresh_stream_full_tool_parity_only": true,
+        "managed_authenticated_source_free_lifecycle": true,
+        "exact_fixture_cleanup": false
+      },
+      "failed_command": [
+        "-test.run=^TestPodmanJournaledForward$",
+        "-test.count=1",
+        "-test.v",
+        "-test.cpuprofile=/home/runner/work/ANV/ANV/backend-managed-out/forward-cpu.pprof"
+      ],
+      "diagnostics": [
+        "    podman_provider_acceptance_test.go:384: actual journaled finite command 124 guard refused"
+      ],
+      "forward_summary": {
+        "classification": "INCOMPLETE_FORWARD_PROTOTYPE_DIAGNOSTIC_ONLY",
+        "fixture_deadline_exceeded": false,
+        "phase": "running",
+        "pending": "exec-create",
+        "failed": true,
+        "cleanup_authority": false
+      },
+      "forward_record_kinds": [
+        "intent",
+        "provider-gates-begin",
+        "volume-start",
+        "volume-ack",
+        "container-start",
+        "container-ack",
+        "start-begin",
+        "start-ack-native",
+        "exec-create-begin",
+        "exec-create-ack",
+        "exec-start-begin",
+        "exec-terminal-ack",
+        "exec-create-begin",
+        "exec-create-ack",
+        "exec-start-begin",
+        "exec-terminal-ack",
+        "exec-create-begin"
+      ]
+    }
+  ]
+}

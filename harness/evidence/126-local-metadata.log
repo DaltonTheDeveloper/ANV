@@ -1,0 +1,40 @@
+=== RUN   TestReviewedWorkspaceDockerMetadata
+=== RUN   TestReviewedWorkspaceDockerMetadata/positive
+=== RUN   TestReviewedWorkspaceDockerMetadata/Id
+=== RUN   TestReviewedWorkspaceDockerMetadata/Image
+=== RUN   TestReviewedWorkspaceDockerMetadata/Running
+=== RUN   TestReviewedWorkspaceDockerMetadata/Paused
+=== RUN   TestReviewedWorkspaceDockerMetadata/Restarting
+=== RUN   TestReviewedWorkspaceDockerMetadata/OOMKilled
+=== RUN   TestReviewedWorkspaceDockerMetadata/Dead
+=== RUN   TestReviewedWorkspaceDockerMetadata/Pid
+=== RUN   TestReviewedWorkspaceDockerMetadata/Error
+=== RUN   TestReviewedWorkspaceDockerMetadata/missing-running
+=== RUN   TestReviewedWorkspaceDockerMetadata/wrong-label
+=== RUN   TestReviewedWorkspaceDockerMetadata/host-mount
+=== RUN   TestReviewedWorkspaceDockerMetadata/env
+--- PASS: TestReviewedWorkspaceDockerMetadata (0.00s)
+    --- PASS: TestReviewedWorkspaceDockerMetadata/positive (0.00s)
+    --- PASS: TestReviewedWorkspaceDockerMetadata/Id (0.00s)
+    --- PASS: TestReviewedWorkspaceDockerMetadata/Image (0.00s)
+    --- PASS: TestReviewedWorkspaceDockerMetadata/Running (0.00s)
+    --- PASS: TestReviewedWorkspaceDockerMetadata/Paused (0.00s)
+    --- PASS: TestReviewedWorkspaceDockerMetadata/Restarting (0.00s)
+    --- PASS: TestReviewedWorkspaceDockerMetadata/OOMKilled (0.00s)
+    --- PASS: TestReviewedWorkspaceDockerMetadata/Dead (0.00s)
+    --- PASS: TestReviewedWorkspaceDockerMetadata/Pid (0.00s)
+    --- PASS: TestReviewedWorkspaceDockerMetadata/Error (0.00s)
+    --- PASS: TestReviewedWorkspaceDockerMetadata/missing-running (0.00s)
+    --- PASS: TestReviewedWorkspaceDockerMetadata/wrong-label (0.00s)
+    --- PASS: TestReviewedWorkspaceDockerMetadata/host-mount (0.00s)
+    --- PASS: TestReviewedWorkspaceDockerMetadata/env (0.00s)
+=== RUN   TestReviewedWorkspaceListenerAndMounts
+--- PASS: TestReviewedWorkspaceListenerAndMounts (0.00s)
+=== RUN   TestReviewedWorkspaceCandidateEnvelope
+--- PASS: TestReviewedWorkspaceCandidateEnvelope (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	0.008s
+=== RUN   TestReviewedChangePathsAreCopiedAndBound
+--- PASS: TestReviewedChangePathsAreCopiedAndBound (0.01s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/stage	0.014s

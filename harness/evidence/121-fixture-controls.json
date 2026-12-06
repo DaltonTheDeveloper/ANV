@@ -1,0 +1,92 @@
+{
+  "failed_source_commit": "7deb5f0e135e0a8f475d786d3e34414362ed7c02",
+  "archive": "harness/evidence/121-fixture-controls.tar.gz",
+  "archive_sha256": "a823e2ff9321dd757bec202f767cd1da0f6e6041035d167ea18928a235eeccd6",
+  "entries": 21,
+  "native_failures": 6,
+  "same_fixture_failure_each": true,
+  "manual_native_verified": false,
+  "corrected_test_sha256": "033736de0853ab04b1fcdb6bffe7e4c8b23095e893b0d32ca9eacdb238c24ed2",
+  "files": {
+    "143698129497.log": {
+      "bytes": 139123,
+      "sha256": "7eaf20549d3fc1d71fce7b02ec94a2fa94195c8b3aa77058ca693f50b32d50f8"
+    },
+    "143698129951.log": {
+      "bytes": 138303,
+      "sha256": "7f60e93cc29981323df398218b37c651e46bda61ee99fbda7fc6b1173e662af0"
+    },
+    "143698130146.log": {
+      "bytes": 136068,
+      "sha256": "cf2ac27eff9d5b184712f4e810a3d34c3f83d7336b62bdbf1a281abcb9e0d689"
+    },
+    "143698130199.log": {
+      "bytes": 140332,
+      "sha256": "a753fd39514b2380193f89ab8fe8913a96563ee98c29484fe3bb5c64e2e0c370"
+    },
+    "143698130276.log": {
+      "bytes": 138465,
+      "sha256": "265a598c9ae691e33cb82ffb7ae3f082919d02e1b4429185e1957bdef48117a2"
+    },
+    "143698130757.log": {
+      "bytes": 136869,
+      "sha256": "85974fcf45abc7b5d11469eaa58c3376c7103cddccfe5b71e59ab94ceb483abe"
+    },
+    "143698159650.log": {
+      "bytes": 17336,
+      "sha256": "7b7fb57a16e0255d0d7e9a5ce873904a53574ebb8670063bcb516258779e2d4c"
+    },
+    "run-46947032743-jobs.json": {
+      "bytes": 12174,
+      "sha256": "955647e2c091f284f0430eed815435a10a03478d952ad3b527f10ded79cd7c00"
+    },
+    "run-46947042280-jobs.json": {
+      "bytes": 7653,
+      "sha256": "208f058f14407ee2e0f533be464ed8ca6a2f49617fb3cd57f8a4d089d422f8e9"
+    },
+    "run-46947051040-jobs.json": {
+      "bytes": 4195,
+      "sha256": "abb946a684c099bb571fc5a09921383b32b02c07a2ba24f61be12575db0c687e"
+    },
+    "run-46947061092-jobs.json": {
+      "bytes": 6653,
+      "sha256": "7e28a8a61c786bb26430f4026cd19e9b2c053e2f19b193edd0bf582fea4c63a5"
+    },
+    "run-46947070195-jobs.json": {
+      "bytes": 2999,
+      "sha256": "d4e60e2760c22c6d94545b4cabd29aaa7a365bc08e9ea06457b068c427c67726"
+    },
+    "local/fixture-before.log": {
+      "bytes": 536,
+      "sha256": "140d5e3e44603156b3e21d933dcf63d284b078feb573ed0e01559f7ed2128f14"
+    },
+    "local/fixture-after-022.log": {
+      "bytes": 431,
+      "sha256": "023c1b71ef748df5624849e042d556dc6f2b73229d032ac9fbe63dd3fb82e487"
+    },
+    "local/fixture-after-077.log": {
+      "bytes": 431,
+      "sha256": "ee11b93e062c29ef0e8e0532b0a2be051f322aa2738e8599f870b56d3e98c4ae"
+    },
+    "local/verify.log": {
+      "bytes": 729,
+      "sha256": "7ca4b4ea6883f4f981a1c24b683f466a91fc65b1400425a67f1eb61daeb4e5cb"
+    },
+    "independent/before-umask022.log": {
+      "bytes": 536,
+      "sha256": "13c01e5abab4fd1305f5c9a3a3e9d7c47ea1c3eb6b0c0ff52eca2d7c8f2ba95d"
+    },
+    "independent/after-umask022.log": {
+      "bytes": 431,
+      "sha256": "ecac010809505446775e7cebf4489d1db8115502ff7464a0676d0bf2749a9f39"
+    },
+    "independent/hashes.json": {
+      "bytes": 1363,
+      "sha256": "e51c775736eccb17216da6aa11f73f15ba3419766397570c507c7f070ee6e597"
+    },
+    "independent/review-hashes.json": {
+      "bytes": 2017,
+      "sha256": "99685d10da3ff62f1c118ba630518e9ce17ffa3ccefb1f74519ac3d643317faa"
+    }
+  }
+}

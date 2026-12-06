@@ -1,0 +1,31 @@
+{
+  "base_commit": "5000c45df072f87279a958cc32013905ad98321d",
+  "files": {
+    "internal/ownerterminal/terminal_darwin.go": "21d81ad18f77b47d61826ecde18b7f6d32a2fa4eb3dd1d804a8c1f83cacf657b",
+    "internal/ownerterminal/terminal_darwin_test.go": "55dd469ec4397be748828fe3168bad0e0fa18d5da0ee8e53d07c361b7d070e30",
+    "internal/ownerterminal/terminal_darwin_restore_test.go": "b2cbf7bb01710b834bb0ba1592b9e9eb39a7bd1ac998e637d644971b12c0c28b"
+  },
+  "pure_control_sha256": "5a40f09ed3bdfa60cfc3e7e3342916a8599867e3f2b7857b455435adae8b06a2",
+  "abi_source_sha256": "b17d2e512a7bab550ef24d3d3ed9b0f3bed89de5a15ac003d7371058d6ea168e",
+  "constants_source_sha256": "24bc49f2caa5d7af55ba3f6e293c3adcf2cfa711019088e321e66fa49e358972",
+  "xnu_tty_blob_sha1": "433330e89092ea193d4ab199571ec4966b652af1",
+  "xnu_tty_sha256": "de57a5a52aa5dba2e484eb65a53fbc1ef70c567589490066e134b325a7145d35",
+  "xnu_commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+  "xnu_auxiliary_sources": {
+    "xnu-tty_tty.c": {
+      "blob_sha1": "36e75d1fb0f97f9c2466ab74dcf1ec5a67792598",
+      "sha256": "a45081d6b1a5da1be02ad1ea88f75a315e84f8a2ef4cfed39483172ed770be77"
+    },
+    "xnu-tty_dev.c": {
+      "blob_sha1": "9deb01fa73be0256dcd749008cc319f3c25516e4",
+      "sha256": "a9bd50db11211d42f368654b26212d04d93ae2affceee0d7abc6e4eb7e06fd9e"
+    }
+  },
+  "owned_pipe_protocol_control_sha256": "af6907b3461da67793cff73f46d63cac307f88af35542f9a44b376531a1087b6",
+  "xnu_exit_excerpt": {
+    "source_path": "bsd/kern/kern_exit.c",
+    "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+    "blob_sha1": "1e79b94b13d36e6a6c21b4c2ba52fb74d89e5b67",
+    "excerpt_sha256": "9a2dded35d3a864994ce5ed1a1484ad81de7f496b5e224f79f6ec0d06e213bf1"
+  }
+}

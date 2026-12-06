@@ -1,0 +1,22 @@
+{
+  "source_commit": "b37f22e47fdf2069f091cde112b7abfab72eea9d",
+  "job_id": 144646617093,
+  "run_id": 47216305815,
+  "platform": "windows/arm64",
+  "archive": "harness/evidence/173-172-windows-arm64-diagnostics.zip",
+  "archive_sha256": "dd10799819684cbb85780023e5e01e22e8567202d0d6256ddd0cafbd9242875e",
+  "original_decoded_job_log_sha256": "03a6be5aea231063344eed43ec105ab0d86cb7afa0c14b34d02781e6433767ea",
+  "original_go_stdout_sha256": "f90da8b2768344f048875cbd1537404ac5033885a79b5c0def9d6b9c26eb4654",
+  "actual_checkout_candidates": [
+    "e0a218a4f9e202bf0f3aeb32e9c1ef7bffa7f9a7"
+  ],
+  "observed_stage": "source attributes",
+  "source_stream_query_errno": 998,
+  "source_private_stat_size_and_close_pass": true,
+  "publication_write_sync_chmod_sync_close_pass": true,
+  "unaligned_original_address_recorded": false,
+  "causal_alignment_repair_proven": false,
+  "full_product_completion": false,
+  "actual_checkout": "e0a218a4f9e202bf0f3aeb32e9c1ef7bffa7f9a7",
+  "same_full_git_tree": "a6d2e90520cdb1a567d62939b3712d521400388c"
+}

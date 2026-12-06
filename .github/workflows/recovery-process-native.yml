@@ -1,0 +1,91 @@
+name: recovery-process-native
+on:
+  workflow_dispatch:
+    inputs:
+      architecture:
+        description: Native Linux architecture for the read-only original-process recovery prerequisite
+        type: choice
+        required: true
+        default: amd64
+        options: [amd64, arm64]
+  workflow_call:
+    inputs:
+      architecture:
+        description: Explicit caller-selected native Linux architecture
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: recovery-process-native-${{ github.ref }}-${{ inputs.architecture }}
+  cancel-in-progress: false
+jobs:
+  original-process:
+    name: readonly-original-process-linux-${{ inputs.architecture }}
+    runs-on: ${{ inputs.architecture == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 10
+    env:
+      ANV_RECOVERY_ARCH: ${{ inputs.architecture }}
+    steps:
+      - name: Validate explicit native architecture
+        run: |
+          case "$ANV_RECOVERY_ARCH" in
+            amd64|arm64) ;;
+            *) exit 1 ;;
+          esac
+          test -x /usr/bin/cc
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          architecture: ${{ inputs.architecture }}
+      - name: Build exact source native test binary
+        run: |
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/anv-recovery-process-public"
+          CGO_ENABLED=0 go test -c -trimpath -buildvcs=false -o "$RUNNER_TEMP/anv-recovery-process-public/guard.test" ./internal/guard
+      - name: Actual original incarnation nonparent and remaining-thread controls
+        run: |
+          sudo -n /usr/bin/env -i PATH=/usr/bin:/bin HOME=/ LC_ALL=C \
+            ANV_REQUIRE_ONLINE_RECOVERY_NATIVE=1 \
+            "$RUNNER_TEMP/anv-recovery-process-public/guard.test" \
+            -test.run='^TestOnlineCleanupProcessNativeNonparentRoundTripAndRetirement$' \
+            -test.v -test.timeout=15s \
+            > "$RUNNER_TEMP/anv-recovery-process-public/native-process.log" 2>&1
+          /usr/bin/python3 -I - "$RUNNER_TEMP/anv-recovery-process-public/native-process.log" "$ANV_RECOVERY_ARCH" <<'PY'
+          from pathlib import Path
+          import json
+          import sys
+          if not __debug__:raise ValueError('Optimized native validation refused')
+          raw=Path(sys.argv[1]).read_bytes()
+          assert 0<len(raw)<=131072
+          assert b'--- PASS: TestOnlineCleanupProcessNativeNonparentRoundTripAndRetirement (' in raw
+          assert b'ANV_ONLINE_RECOVERY_PIDFS_PROCESS_WITNESS_PASS' in raw
+          assert b'--- SKIP:' not in raw and b'--- FAIL:' not in raw
+          marker=b'ANV_ONLINE_RECOVERY_PIDFS_COMPATIBILITY_FACTS '
+          assert raw.count(marker)==1
+          record=next(line.split(marker,1)[1] for line in raw.split(b'\n') if marker in line)
+          assert 0<len(record)<=4096
+          def unique(pairs):
+              value={}
+              for key,item in pairs:
+                  if key in value:raise ValueError('Duplicate native fact refused')
+                  value[key]=item
+              return value
+          facts=json.loads(record,object_pairs_hook=unique)
+          assert type(facts) is dict and set(facts)=={'kind','kernel_release','architecture','pidfs_magic','unique_mount_support','kernel_source_nonreuse_qualified','cleanup_authority'}
+          assert facts['kind']=='anv-online-pidfs-compatibility-observations-1'
+          assert facts['architecture']==sys.argv[2] and sys.argv[2] in {'amd64','arm64'}
+          assert type(facts['pidfs_magic']) is int and facts['pidfs_magic']==0x50494446
+          assert facts['unique_mount_support'] is True
+          assert facts['kernel_source_nonreuse_qualified'] is False
+          assert facts['cleanup_authority'] is False
+          release=facts['kernel_release']
+          assert type(release) is str and 0<len(release)<=128 and not any(c in release for c in '\x00\r\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: readonly-original-process-linux-${{ inputs.architecture }}
+          path: ${{ runner.temp }}/anv-recovery-process-public/native-process.log
+          if-no-files-found: warn

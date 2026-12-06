@@ -1,0 +1,144 @@
+{
+  "kind": "anv-podman-selector-independent-review-1",
+  "source": ".github/workflows/podman-work.yml",
+  "sha256": "871dff5cd178de32ecf6e1990dfc30bc9b979ac83087d4a59daa232cb4ac675b",
+  "default_old_exact_jobs": [
+    {
+      "arch": "amd64",
+      "shard": "legacy",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "amd64",
+      "shard": "signed",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "amd64",
+      "shard": "recovery",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "amd64",
+      "shard": "cli-legacy",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "amd64",
+      "shard": "cli-signed",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "amd64",
+      "shard": "cli-legacy-authority",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "amd64",
+      "shard": "cli-signed-authority",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "amd64",
+      "shard": "cli-legacy-rejected",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "amd64",
+      "shard": "cli-signed-rejected",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "amd64",
+      "shard": "finite-legacy-cancel",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "amd64",
+      "shard": "finite-signed-cancel",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "amd64",
+      "shard": "remote-signed",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "arm64",
+      "shard": "legacy",
+      "runner": "ubuntu-24.04-arm"
+    },
+    {
+      "arch": "arm64",
+      "shard": "signed",
+      "runner": "ubuntu-24.04-arm"
+    },
+    {
+      "arch": "arm64",
+      "shard": "recovery",
+      "runner": "ubuntu-24.04-arm"
+    },
+    {
+      "arch": "arm64",
+      "shard": "cli-legacy",
+      "runner": "ubuntu-24.04-arm"
+    },
+    {
+      "arch": "arm64",
+      "shard": "cli-signed",
+      "runner": "ubuntu-24.04-arm"
+    },
+    {
+      "arch": "arm64",
+      "shard": "cli-legacy-authority",
+      "runner": "ubuntu-24.04-arm"
+    },
+    {
+      "arch": "arm64",
+      "shard": "cli-signed-authority",
+      "runner": "ubuntu-24.04-arm"
+    },
+    {
+      "arch": "arm64",
+      "shard": "cli-legacy-rejected",
+      "runner": "ubuntu-24.04-arm"
+    },
+    {
+      "arch": "arm64",
+      "shard": "cli-signed-rejected",
+      "runner": "ubuntu-24.04-arm"
+    },
+    {
+      "arch": "arm64",
+      "shard": "finite-legacy-cancel",
+      "runner": "ubuntu-24.04-arm"
+    },
+    {
+      "arch": "arm64",
+      "shard": "finite-signed-cancel",
+      "runner": "ubuntu-24.04-arm"
+    },
+    {
+      "arch": "arm64",
+      "shard": "remote-signed",
+      "runner": "ubuntu-24.04-arm"
+    }
+  ],
+  "failed_pair": [
+    {
+      "arch": "amd64",
+      "shard": "legacy",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "arm64",
+      "shard": "remote-signed",
+      "runner": "ubuntu-24.04-arm"
+    }
+  ],
+  "hostile_refusals": 12,
+  "all_work_steps_unchanged": true,
+  "permissions_concurrency_work_timeout_unchanged": true,
+  "selector_no_checkout_or_actions": true,
+  "no_native_backend_execution": true
+}

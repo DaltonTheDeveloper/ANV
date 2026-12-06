@@ -1,0 +1,7 @@
+COMMAND ["/workspace/scratch/toolchain/go/bin/go", "test", "-race", "-count=1", "-v", "./internal/guard", "-run", "^TestReviewNativeCompleteBytesWithoutPoisonRemainCleanupOnly$"]
+=== RUN   TestReviewNativeCompleteBytesWithoutPoisonRemainCleanupOnly
+--- PASS: TestReviewNativeCompleteBytesWithoutPoisonRemainCleanupOnly (0.08s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.096s
+
+EXIT 0

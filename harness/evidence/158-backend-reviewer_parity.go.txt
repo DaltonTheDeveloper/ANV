@@ -1,0 +1,47 @@
+package main
+
+import (
+ "bytes"
+ "crypto/sha256"
+ "fmt"
+ "go/ast"
+ "go/parser"
+ "go/printer"
+ "go/token"
+ "os"
+ "strings"
+)
+func die(s string) { panic(s) }
+func function(path,name string) *ast.FuncDecl {
+ f,e:=parser.ParseFile(token.NewFileSet(),path,nil,parser.SkipObjectResolution); if e!=nil {panic(e)}
+ for _,d:=range f.Decls {if fn,ok:=d.(*ast.FuncDecl);ok&&fn.Name.Name==name{return fn}}
+ die("missing function "+name);return nil
+}
+func show(n any) string { var b bytes.Buffer;if e:=printer.Fprint(&b,token.NewFileSet(),n);e!=nil{panic(e)};return b.String() }
+func equal(name string,a,b any) {x,y:=show(a),show(b);if x!=y{os.WriteFile("parity-old.txt",[]byte(x),0600);os.WriteFile("parity-new.txt",[]byte(y),0600);die(name+" changed")};fmt.Printf("%s: MATCH %x\n",name,sha256.Sum256([]byte(x)))}
+func main(){
+ old:=function("baseline-podman_exec.go","execFiniteGated")
+ now:=function("internal/guard/podman_exec.go","execFiniteGated")
+ first,ok:=old.Body.List[0].(*ast.AssignStmt);if !ok||show(first)!="result := podmanExecResult{}"{die("unexpected baseline initialization")}
+ old.Body.List=old.Body.List[1:]
+ removedStage,removedDefer:=0,0
+ kept:=[]ast.Stmt{}
+ for _,s:=range now.Body.List {
+  if a,ok:=s.(*ast.AssignStmt);ok&&len(a.Lhs)==1&&show(a.Lhs[0])=="stage" {
+   if len(a.Rhs)!=1 {die("stage assignment shape")};if lit,ok:=a.Rhs[0].(*ast.BasicLit);!ok||lit.Kind!=token.STRING{die("nonliteral stage")}
+   removedStage++;continue
+  }
+  if d,ok:=s.(*ast.DeferStmt);ok&&strings.Contains(show(d),"podmanClosedFailure") {
+   if show(d)!="defer func() {\n\tif err != nil {\n\t\terr = podmanClosedFailure(err, stage)\n\t}\n}()"{die("unexpected diagnostic defer")}
+   removedDefer++;continue
+  }
+  kept=append(kept,s)
+ }
+ if removedStage!=15||removedDefer!=1{die(fmt.Sprintf("unexpected removed counts stage=%d defer=%d",removedStage,removedDefer))}
+ now.Body.List=kept
+ for _,f:=range now.Type.Results.List {f.Names=nil}
+ equal("execFiniteGated signature excluding result names",old.Type,now.Type)
+ equal("execFiniteGated body excluding literal labels/defer/zero-init relocation",old.Body,now.Body)
+ for _,name:=range []string{"failAt","fail"}{equal("unchanged provider "+name,function("baseline-podman_provider.go",name),function("internal/guard/podman_provider.go",name))}
+ for _,name:=range []string{"podmanEndpoint","podmanExchange","podmanHTTPTransportStage","podmanOperationFailure","podmanStageFailure"}{equal("unchanged operation "+name,function("baseline-podman_operations.go",name),function("internal/guard/podman_operations.go",name))}
+}

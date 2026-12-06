@@ -1,0 +1,82 @@
+{
+  "classification": "SOURCE_BOUND_PARTIAL_NATIVE_RESULTS_ONLY",
+  "source_commit": "19da819401b5a1e9ea0ead627e9fdcbdd716b2fd",
+  "all_six_native_qualified": false,
+  "all_platform_provider_qualified": false,
+  "full_fault_matrix_qualified": false,
+  "action_barrier": false,
+  "provider_recovery": false,
+  "public_work_admission": false,
+  "fixture_context_seconds": 180,
+  "driver_cap_seconds": 210,
+  "artifacts": [
+    {
+      "run_id": 46882459081,
+      "id": 15604327629,
+      "name": "podman-discovery-amd64",
+      "digest": "sha256:56b6338ddb90831552054162ef2b01e26959fc7931d28c2957cf048cbe6e29c1",
+      "source_commit": "19da819401b5a1e9ea0ead627e9fdcbdd716b2fd",
+      "path": "harness/evidence/101-19da819-amd64-push-discovery.json",
+      "sha256": "330447bc9eb994effddf1e10417256c1eb991e3396b1559f59094c8eb21e0fac",
+      "baseline_seconds": 90.75,
+      "basic_forward_positive": false,
+      "deadline_exceeded": true,
+      "published_records": 21,
+      "pending": "pause",
+      "two_scoped_native_refusals": false,
+      "diagnostic_path": "harness/evidence/101-19da819-amd64-push-incomplete.json",
+      "diagnostic_sha256": "bc6460c20c2c8f596c2bf1fb6e69c577b58a708aa76c8bb73a753e441466fa2b"
+    },
+    {
+      "run_id": 46882459081,
+      "id": 15603913394,
+      "name": "podman-discovery-arm64",
+      "digest": "sha256:9423ec5a5eede7fc8e99bead5287e3e05a8e3917f10f03a01c5f38d3549547bf",
+      "source_commit": "19da819401b5a1e9ea0ead627e9fdcbdd716b2fd",
+      "path": "harness/evidence/101-19da819-arm64-push-discovery.json",
+      "sha256": "d1b31d1bbfba4f14fa8868f0bff3ec182ef0bab14c17ac6a4f145a15de2c2e72",
+      "baseline_seconds": 48.24,
+      "basic_forward_positive": true,
+      "forward_seconds": 115.77,
+      "two_scoped_native_refusals": true,
+      "fault_seconds": {
+        "sync-before-exec": 27.31,
+        "phase-during-ack": 34.38
+      }
+    },
+    {
+      "run_id": 46882473681,
+      "id": 15604177871,
+      "name": "podman-discovery-arm64",
+      "digest": "sha256:9a59e7951436ffea073237a71dddf0269db0e6f143f0cd9528972f1aff846ae5",
+      "source_commit": "81276225c6e3a70fdb5ad96f772253ea10473fff",
+      "path": "harness/evidence/101-19da819-arm64-pr-discovery.json",
+      "sha256": "440fc9f2d5408c9738e6f2c254969d2daadc987e0963f243cf4f8d3cf35d8d24",
+      "baseline_seconds": 52.34,
+      "basic_forward_positive": true,
+      "forward_seconds": 115.98,
+      "two_scoped_native_refusals": true,
+      "fault_seconds": {
+        "sync-before-exec": 27.6,
+        "phase-during-ack": 34.28
+      }
+    },
+    {
+      "run_id": 46882473681,
+      "id": 15603692291,
+      "name": "podman-discovery-amd64",
+      "digest": "sha256:12833bcbfb43f81ca68411272356c89aa0555ab56f53ddca6b6d2be43a8e7827",
+      "source_commit": "81276225c6e3a70fdb5ad96f772253ea10473fff",
+      "path": "harness/evidence/101-19da819-amd64-pr-discovery.json",
+      "sha256": "effc86fbb7cfbccdca892dff46a064949e2f8f5287f3612a55ec1af75f1e3795",
+      "baseline_seconds": 93.5,
+      "basic_forward_positive": false,
+      "deadline_exceeded": true,
+      "published_records": 21,
+      "pending": "pause",
+      "two_scoped_native_refusals": false,
+      "diagnostic_path": "harness/evidence/101-19da819-amd64-pr-incomplete.json",
+      "diagnostic_sha256": "600cc486c6e945cea4c82fabf4ab0041ef46b43d05006866e4b22af4d1d0ce56"
+    }
+  ]
+}

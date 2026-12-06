@@ -1,0 +1,42 @@
+"""Static exact-source parity controls; no terminal/provider execution."""
+import hashlib,json,pathlib,subprocess
+root=pathlib.Path('/workspace/ANV');baseline='ae9f4538b55e802559a7bc8ecc251cbdf6de5592'
+def old(p):return subprocess.check_output(['git','show',baseline+':'+p],cwd=root).decode()
+def once(text,new,prior):
+ assert text.count(new)==1,(new[:100],text.count(new));return text.replace(new,prior,1)
+def fn(text,signature):
+ start=text.index(signature);return text[start:text.index('\n}',start)+2]
+results={}
+p='internal/guard/podman_exec_tty_linux.go';text=(root/p).read_text();before=old(p)
+text=once(text,'(result podmanExecResult, cleanup podmanSealedCleanup, err error) {','(result podmanExecResult, err error) {')
+text=once(text,'\townerCtx := ctx // sealing revokes the linked actor lifetime\n','')
+start=text.index('\tif result.code >= 125 {',text.index('func (g *journaledPodman) execTTY('));end=text.index('\tg.w.execBlocked = false',start)
+assert 'rejectedPodmanTTYTerminal(result, policy)' in text[start:end] and 'g.rejectedWorkCleanupLocked(ownerCtx, ctx)' in text[start:end]
+old_start=before.index('\tif result.code >= 125 {',before.index('func (g *journaledPodman) execTTY('));old_end=before.index('\tg.w.execBlocked = false',old_start)
+text=text[:start]+before[old_start:old_end]+text[end:]
+text=once(text,'\t\treturn result, nil, Err','\t\treturn result, Err')
+assert text.count('return result, nil, g.fail()')==15
+text=text.replace('return result, nil, g.fail()','return result, g.fail()')
+text=once(text,'\treturn result, nil, nil\n','\treturn result, nil\n')
+assert text==before;results['TTY_entire_file_exact_after_enumerated_signature_context_and_high_branch_normalization']=True
+p='internal/guard/podman_work_linux.go';text=(root/p).read_text()
+text=once(text,'agent, rejectedCleanup, e = g.execTTY(ctx, plan.argv, terminal)','agent, e = g.execTTY(ctx, plan.argv, terminal)')
+text=once(text,'// never reads candidates or publishes buffered guest output. Live TTY\n\t\t// bytes were already streamed and cannot be recalled.','// never reads candidates or publishes buffered guest output.')
+assert text==old(p);results['common_capsule_finish_and_API_outer_terminal_close_bodies_unchanged']=True
+p='internal/guard/podman_owner_linux.go';text=(root/p).read_text()
+start=text.index('func workPodmanOwnerPTY(');end=text.index('func workPodmanOwnerBatch(',start)
+piece=text[start:end]
+piece=once(piece,'\t\t\t_, completed := e.(*podmanResultCleanupCompleted)\n\t\t\te = &PodmanWorkRefusal{Transaction: r.transaction, cause: e, cleanupCompleted: completed}','\t\t\te = &PodmanWorkRefusal{Transaction: r.transaction, cause: e}')
+assert text[:start]+piece+text[end:]==old(p);results['ownerPTY_only_direct_checked_marker_detection_added']=True
+p='internal/guard/podman_exec.go';text=(root/p).read_text()
+for signature in ['func (w *podmanLifecycle) execFiniteGated(','func podmanExecTTYAttach(']:
+ if signature in text:assert fn(text,signature)==fn(old(p),signature)
+results['finite_actual_execution_body_unchanged']=True
+unchanged=['internal/guard/podman_provider.go','internal/guard/podman_terminal_linux.go','internal/guard/podman_owner.go','internal/guard/podman_work_recovery_linux.go','internal/guard/podman_journal_model.go','internal/guard/work.go','internal/guard/backend.go','cmd/anv/main.go','cmd/anv/work_changes.go']
+results['unchanged_file_sha256']={}
+for p in unchanged:
+ data=(root/p).read_bytes();assert data==old(p).encode(),p;results['unchanged_file_sha256'][p]=hashlib.sha256(data).hexdigest()
+p='.github/workflows/podman-pty.yml';assert (root/p).read_text().replace(', pty-legacy-rejected, pty-signed-rejected','')==old(p)
+p='.github/workflows/verify.yml';assert (root/p).read_text().replace('      - run: python3 -m unittest discover -s harness -p test_podman_pty_rejected_receipt.py\n','')==old(p)
+results['workflows_only_add_two_shards_and_offline_unit_step']=True
+print(json.dumps({'scope':'static parity only, not native proof','baseline':baseline,'results':results},indent=2))

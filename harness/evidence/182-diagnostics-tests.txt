@@ -1,0 +1,11 @@
+test_bounds_and_observer_fault_do_not_promote (test_remote_diagnostics.DiagnosticTests.test_bounds_and_observer_fault_do_not_promote) ... ok
+test_closed_peer_schema_and_kind_allowlist (test_remote_diagnostics.DiagnosticTests.test_closed_peer_schema_and_kind_allowlist) ... ok
+test_global_budget_includes_failed_reads_and_peer (test_remote_diagnostics.DiagnosticTests.test_global_budget_includes_failed_reads_and_peer) ... ok
+test_known_kind_only_read_only_and_never_authority (test_remote_diagnostics.DiagnosticTests.test_known_kind_only_read_only_and_never_authority) ... ok
+test_refused_reads_are_charged_and_owned_fd_closes (test_remote_diagnostics.DiagnosticTests.test_refused_reads_are_charged_and_owned_fd_closes) ... ok
+test_unknown_names_aliases_fifo_oversize_and_private_modes_refuse (test_remote_diagnostics.DiagnosticTests.test_unknown_names_aliases_fifo_oversize_and_private_modes_refuse) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.040s
+
+OK

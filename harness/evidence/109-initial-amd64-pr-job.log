@@ -1,0 +1,268 @@
+﻿2026-12-02T15:01:56.6668956Z Current runner version: '2.338.2'
+2026-12-02T15:01:56.6695781Z ##[group]Runner Image Provisioner
+2026-12-02T15:01:56.6696786Z Hosted Compute Agent
+2026-12-02T15:01:56.6697454Z Version: 20261111.635
+2026-12-02T15:01:56.6698159Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T15:01:56.6698936Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T15:01:56.6700020Z Worker ID: {8d681e99-628f-41ce-b963-ca483ea59739}
+2026-12-02T15:01:56.6700844Z Region: westus
+2026-12-02T15:01:56.6701491Z Cloud: Azure
+2026-12-02T15:01:56.6702069Z ##[endgroup]
+2026-12-02T15:01:56.6703997Z ##[group]Operating System
+2026-12-02T15:01:56.6704689Z Ubuntu
+2026-12-02T15:01:56.6705315Z 24.04.5
+2026-12-02T15:01:56.6705896Z LTS
+2026-12-02T15:01:56.6706399Z ##[endgroup]
+2026-12-02T15:01:56.6707048Z ##[group]Runner Image
+2026-12-02T15:01:56.6707657Z Image: ubuntu-24.04
+2026-12-02T15:01:56.6708280Z Version: 20261122.23.1
+2026-12-02T15:01:56.6709991Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-02T15:01:56.6711649Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-02T15:01:56.6712629Z ##[endgroup]
+2026-12-02T15:01:56.6713824Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T15:01:56.6715776Z Contents: read
+2026-12-02T15:01:56.6716523Z Metadata: read
+2026-12-02T15:01:56.6717113Z ##[endgroup]
+2026-12-02T15:01:56.6719514Z Secret source: Actions
+2026-12-02T15:01:56.6720648Z Cache mode: write
+2026-12-02T15:01:56.6721401Z Prepare workflow directory
+2026-12-02T15:01:56.7078731Z Prepare all required actions
+2026-12-02T15:01:56.7153516Z Getting action download info
+2026-12-02T15:01:57.2424812Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-02T15:01:57.4025605Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-02T15:01:57.7896344Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-02T15:01:58.0030339Z Complete job name: publication-amd64-exec
+2026-12-02T15:01:58.0962278Z ##[group]Run actions/checkout@v4
+2026-12-02T15:01:58.0963203Z with:
+2026-12-02T15:01:58.0963670Z   repository: DaltonTheDeveloper/ANV
+2026-12-02T15:01:58.0967657Z   token: ***
+2026-12-02T15:01:58.0968104Z   ssh-strict: true
+2026-12-02T15:01:58.0968541Z   ssh-user: git
+2026-12-02T15:01:58.0968991Z   persist-credentials: true
+2026-12-02T15:01:58.0969826Z   clean: true
+2026-12-02T15:01:58.0970284Z   sparse-checkout-cone-mode: true
+2026-12-02T15:01:58.0970821Z   fetch-depth: 1
+2026-12-02T15:01:58.0971260Z   fetch-tags: false
+2026-12-02T15:01:58.0971707Z   show-progress: true
+2026-12-02T15:01:58.0972188Z   lfs: false
+2026-12-02T15:01:58.0972611Z   submodules: false
+2026-12-02T15:01:58.0973056Z   set-safe-directory: true
+2026-12-02T15:01:58.0973564Z   allow-unsafe-pr-checkout: false
+2026-12-02T15:01:58.0974424Z ##[endgroup]
+2026-12-02T15:01:58.4064964Z Syncing repository: DaltonTheDeveloper/ANV
+2026-12-02T15:01:58.4067557Z ##[group]Getting Git version info
+2026-12-02T15:01:58.4068372Z Working directory is '/home/runner/work/ANV/ANV'
+2026-12-02T15:01:58.4070002Z [command]/usr/bin/git version
+2026-12-02T15:01:58.4152493Z git version 2.56.1
+2026-12-02T15:01:58.4177298Z ##[endgroup]
+2026-12-02T15:01:58.4194559Z Temporarily overriding HOME='/home/runner/work/_temp/059eb188-82a6-49d5-b82b-9f261f5c923f' before making global git config changes
+2026-12-02T15:01:58.4196840Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T15:01:58.4201351Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ANV/ANV
+2026-12-02T15:01:58.4265047Z Deleting the contents of '/home/runner/work/ANV/ANV'
+2026-12-02T15:01:58.4284912Z ##[group]Initializing the repository
+2026-12-02T15:01:58.4291256Z [command]/usr/bin/git init /home/runner/work/ANV/ANV
+2026-12-02T15:01:58.4438917Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T15:01:58.4441464Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T15:01:58.4442996Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T15:01:58.4444231Z hint: call:
+2026-12-02T15:01:58.4444905Z hint:
+2026-12-02T15:01:58.4445766Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T15:01:58.4446737Z hint:
+2026-12-02T15:01:58.4447647Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T15:01:58.4449462Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T15:01:58.4450693Z hint:
+2026-12-02T15:01:58.4451351Z hint: 	git branch -m <name>
+2026-12-02T15:01:58.4452088Z hint:
+2026-12-02T15:01:58.4453108Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T15:01:58.4463071Z Initialized empty Git repository in /home/runner/work/ANV/ANV/.git/
+2026-12-02T15:01:58.4489319Z [command]/usr/bin/git remote add origin https://github.com/DaltonTheDeveloper/ANV
+2026-12-02T15:01:58.4575514Z ##[endgroup]
+2026-12-02T15:01:58.4576858Z ##[group]Disabling automatic garbage collection
+2026-12-02T15:01:58.4587888Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T15:01:58.4632605Z ##[endgroup]
+2026-12-02T15:01:58.4633858Z ##[group]Setting up auth
+2026-12-02T15:01:58.4638590Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T15:01:58.4707205Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T15:01:58.5200039Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T15:01:58.5246971Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T15:01:58.5498067Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T15:01:58.5546083Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T15:01:58.5797461Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T15:01:58.5850384Z ##[endgroup]
+2026-12-02T15:01:58.5851380Z ##[group]Fetching the repository
+2026-12-02T15:01:58.5864209Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4ec247442ff4a00c2ec3c88354e4a4f3dd4ab534:refs/remotes/pull/2/merge
+2026-12-02T15:01:59.5017561Z From https://github.com/DaltonTheDeveloper/ANV
+2026-12-02T15:01:59.5019474Z  * [new ref]         4ec247442ff4a00c2ec3c88354e4a4f3dd4ab534 -> pull/2/merge
+2026-12-02T15:01:59.5024414Z ##[endgroup]
+2026-12-02T15:01:59.5026146Z ##[group]Determining the checkout info
+2026-12-02T15:01:59.5028089Z ##[endgroup]
+2026-12-02T15:01:59.5033167Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T15:01:59.5117417Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T15:01:59.5159637Z ##[group]Checking out the ref
+2026-12-02T15:01:59.5162661Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/2/merge
+2026-12-02T15:01:59.6469307Z Note: switching to 'refs/remotes/pull/2/merge'.
+2026-12-02T15:01:59.6470859Z 
+2026-12-02T15:01:59.6472006Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-02T15:01:59.6474836Z changes and commit them, and you can discard any commits you make in this
+2026-12-02T15:01:59.6477542Z state without impacting any branches by switching back to a branch.
+2026-12-02T15:01:59.6479331Z 
+2026-12-02T15:01:59.6480471Z If you want to create a new branch to retain commits you create, you may
+2026-12-02T15:01:59.6483187Z do so (now or later) by using -c with the switch command. Example:
+2026-12-02T15:01:59.6484895Z 
+2026-12-02T15:01:59.6486128Z   git switch -c <new-branch-name>
+2026-12-02T15:01:59.6487414Z 
+2026-12-02T15:01:59.6488199Z Or undo this operation with:
+2026-12-02T15:01:59.6509787Z 
+2026-12-02T15:01:59.6510532Z   git switch -
+2026-12-02T15:01:59.6511549Z 
+2026-12-02T15:01:59.6513015Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-02T15:01:59.6515111Z 
+2026-12-02T15:01:59.6517449Z HEAD is now at 4ec2474 Merge 11bbd4be6877bdd6d072a9ea3286cc14ae332201 into 2624b63513e00347b057ca0bc84a436bf18513ea
+2026-12-02T15:01:59.6525991Z ##[endgroup]
+2026-12-02T15:01:59.6580092Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T15:01:59.6614281Z 4ec247442ff4a00c2ec3c88354e4a4f3dd4ab534
+2026-12-02T15:01:59.6999718Z ##[group]Run actions/setup-go@v5
+2026-12-02T15:01:59.7000914Z with:
+2026-12-02T15:01:59.7001776Z   go-version: 1.27.4
+2026-12-02T15:01:59.7002751Z   architecture: amd64
+2026-12-02T15:01:59.7003742Z   check-latest: false
+2026-12-02T15:01:59.7014244Z   token: ***
+2026-12-02T15:01:59.7015157Z   cache: true
+2026-12-02T15:01:59.7016021Z ##[endgroup]
+2026-12-02T15:01:59.8402052Z Setup go version spec 1.27.4
+2026-12-02T15:01:59.8477139Z Attempting to download 1.27.4...
+2026-12-02T15:01:59.8686711Z (node:2375) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T15:01:59.8690958Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T15:02:00.7941297Z matching 1.27.4...
+2026-12-02T15:02:00.8183436Z Not found in manifest.  Falling back to download directly from Go
+2026-12-02T15:02:01.4424196Z Install from dist
+2026-12-02T15:02:01.4424907Z Acquiring go1.27.4 from https://go.dev/dl/go1.27.4.linux-amd64.tar.gz
+2026-12-02T15:02:02.5840278Z Extracting Go...
+2026-12-02T15:02:02.5994872Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/15c6036b-e4c8-49c1-b68b-922f24c2f1ca -f /home/runner/work/_temp/6257667c-1076-4528-b130-f4ffff345c53
+2026-12-02T15:02:04.2591142Z Successfully extracted go to /home/runner/work/_temp/15c6036b-e4c8-49c1-b68b-922f24c2f1ca
+2026-12-02T15:02:04.2592101Z Adding to the cache ...
+2026-12-02T15:02:09.2668265Z Successfully cached go to /opt/hostedtoolcache/go/1.27.4/amd64
+2026-12-02T15:02:09.2672454Z Added go to the path
+2026-12-02T15:02:09.2674509Z Successfully set up Go version 1.27.4
+2026-12-02T15:02:09.2957030Z [command]/opt/hostedtoolcache/go/1.27.4/amd64/bin/go env GOMODCACHE
+2026-12-02T15:02:09.3015231Z [command]/opt/hostedtoolcache/go/1.27.4/amd64/bin/go env GOCACHE
+2026-12-02T15:02:09.3076695Z /home/runner/go/pkg/mod
+2026-12-02T15:02:09.3100101Z /home/runner/.cache/go-build
+2026-12-02T15:02:09.5706247Z Cache hit for: setup-go-Linux-x64-ubuntu24-go-1.27.4-ce2d2ae18bf71427c9e0c7c2e4424fcba38c9688bf9d22ba1de03f0d173ca060
+2026-12-02T15:02:09.5873144Z (node:2375) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T15:02:10.8675307Z Received 16777216 of 36734064 (45.7%), 16.0 MBs/sec
+2026-12-02T15:02:11.1818587Z Received 36734064 of 36734064 (100.0%), 26.6 MBs/sec
+2026-12-02T15:02:11.1819370Z Cache Size: ~35 MB (36734064 B)
+2026-12-02T15:02:11.1940647Z [command]/usr/bin/tar -xf /home/runner/work/_temp/925d12cb-fc77-4e74-a1d6-660f8822278c/cache.tzst -P -C /home/runner/work/ANV/ANV --use-compress-program unzstd
+2026-12-02T15:02:11.4944917Z Cache restored successfully
+2026-12-02T15:02:11.4972409Z Cache restored from key: setup-go-Linux-x64-ubuntu24-go-1.27.4-ce2d2ae18bf71427c9e0c7c2e4424fcba38c9688bf9d22ba1de03f0d173ca060
+2026-12-02T15:02:11.4997515Z go version go1.27.4 linux/amd64
+2026-12-02T15:02:11.4997756Z 
+2026-12-02T15:02:11.4998088Z ##[group]go env
+2026-12-02T15:02:11.5168436Z AR='ar'
+2026-12-02T15:02:11.5168960Z CC='gcc'
+2026-12-02T15:02:11.5169608Z CGO_CFLAGS='-O2 -g'
+2026-12-02T15:02:11.5169974Z CGO_CPPFLAGS=''
+2026-12-02T15:02:11.5170270Z CGO_CXXFLAGS='-O2 -g'
+2026-12-02T15:02:11.5171017Z CGO_ENABLED='1'
+2026-12-02T15:02:11.5171279Z CGO_FFLAGS='-O2 -g'
+2026-12-02T15:02:11.5171551Z CGO_LDFLAGS='-O2 -g'
+2026-12-02T15:02:11.5171822Z CXX='g++'
+2026-12-02T15:02:11.5172052Z GCCGO='gccgo'
+2026-12-02T15:02:11.5172286Z GO111MODULE=''
+2026-12-02T15:02:11.5172538Z GOAMD64='v1'
+2026-12-02T15:02:11.5172779Z GOARCH='amd64'
+2026-12-02T15:02:11.5173012Z GOAUTH='netrc'
+2026-12-02T15:02:11.5173264Z GOBIN='/home/runner/go/bin'
+2026-12-02T15:02:11.5173582Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-02T15:02:11.5173915Z GOCACHEPROG=''
+2026-12-02T15:02:11.5174157Z GODEBUG=''
+2026-12-02T15:02:11.5174408Z GOENV='/home/runner/.config/go/env'
+2026-12-02T15:02:11.5174712Z GOEXE=''
+2026-12-02T15:02:11.5175168Z GOEXPERIMENT=''
+2026-12-02T15:02:11.5175429Z GOFIPS140='off'
+2026-12-02T15:02:11.5175770Z GOFLAGS=''
+2026-12-02T15:02:11.5176625Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3707296877=/tmp/go-build -gno-record-gcc-switches'
+2026-12-02T15:02:11.5177476Z GOHOSTARCH='amd64'
+2026-12-02T15:02:11.5177739Z GOHOSTOS='linux'
+2026-12-02T15:02:11.5177982Z GOINSECURE=''
+2026-12-02T15:02:11.5178299Z GOMOD='/home/runner/work/ANV/ANV/go.mod'
+2026-12-02T15:02:11.5178663Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-02T15:02:11.5178980Z GONOPROXY=''
+2026-12-02T15:02:11.5179615Z GONOSUMDB=''
+2026-12-02T15:02:11.5179830Z GOOS='linux'
+2026-12-02T15:02:11.5180044Z GOPACKAGESDRIVER=''
+2026-12-02T15:02:11.5180290Z GOPATH='/home/runner/go'
+2026-12-02T15:02:11.5180534Z GOPRIVATE=''
+2026-12-02T15:02:11.5180839Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-02T15:02:11.5181209Z GOROOT='/opt/hostedtoolcache/go/1.27.4/amd64'
+2026-12-02T15:02:11.5181558Z GOSUMDB='sum.golang.org'
+2026-12-02T15:02:11.5181818Z GOTELEMETRY='local'
+2026-12-02T15:02:11.5182102Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-02T15:02:11.5182425Z GOTMPDIR=''
+2026-12-02T15:02:11.5182647Z GOTOOLCHAIN='auto'
+2026-12-02T15:02:11.5182999Z GOTOOLDIR='/opt/hostedtoolcache/go/1.27.4/amd64/pkg/tool/linux_amd64'
+2026-12-02T15:02:11.5183400Z GOVCS=''
+2026-12-02T15:02:11.5183607Z GOVERSION='go1.27.4'
+2026-12-02T15:02:11.5183835Z GOWORK=''
+2026-12-02T15:02:11.5184075Z PKG_CONFIG='pkg-config'
+2026-12-02T15:02:11.5184228Z 
+2026-12-02T15:02:11.5184599Z ##[endgroup]
+2026-12-02T15:02:11.5438765Z ##[group]Run sudo -n /usr/bin/env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/python3 harness/prepare_podman_ci.py
+2026-12-02T15:02:11.5440110Z [36;1msudo -n /usr/bin/env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/python3 harness/prepare_podman_ci.py[0m
+2026-12-02T15:02:11.5491000Z shell: /usr/bin/bash -e {0}
+2026-12-02T15:02:11.5491291Z ##[endgroup]
+2026-12-02T15:02:15.2364830Z ANV_CI_POLICY_NAMESPACE={"path":"/","uid":0,"mode":"0o755","type":16384}
+2026-12-02T15:02:15.2365553Z ANV_CI_POLICY_NAMESPACE={"path":"/usr","uid":0,"mode":"0o755","type":16384}
+2026-12-02T15:02:15.2366245Z ANV_CI_POLICY_NAMESPACE={"path":"/usr/share","uid":0,"mode":"0o777","type":16384}
+2026-12-02T15:02:15.2535485Z ANV_CI_POLICY_PREREQUISITE={"path":"/usr/share/containers/seccomp.json","package":"golang-github-containers-common","manifest_consistency_verified":true,"source_sha256":"cc374cf23846ce1f62f4dc807a8e2b8673c783c6f56cb475467621035d281e6c","namespace_mode_changes":[{"path":"/usr/share","uid":0,"mode":"0o777","type":16384}],"directory_old_mode":"0o777","directory_mode":"0o755","old_mode":"0o777","mode":"0o644","product_performs_this_change":false}
+2026-12-02T15:02:15.2667010Z ##[group]Run python3 harness/podman_discovery.py 'amd64' publication-out --managed-service --publication-shard 'exec'
+2026-12-02T15:02:15.2667908Z [36;1mpython3 harness/podman_discovery.py 'amd64' publication-out --managed-service --publication-shard 'exec'[0m
+2026-12-02T15:02:15.2711388Z shell: /usr/bin/bash -e {0}
+2026-12-02T15:02:15.2711675Z ##[endgroup]
+2026-12-02T15:08:55.2720690Z ANV_DISCOVERY_JSON={"version":{"Client":{"APIVersion":"4.9.3","Version":"4.9.3","GoVersion":"go1.22.2","GitCommit":"","BuiltTime":"Thu Jan  1 00:00:00 1970","Built":0,"OsArch":"linux/amd64","Os":"linux"},"Server":{"APIVersion":"4.9.3","Version":"4.9.3","GoVersion":"go1.22.2","GitCommit":"","BuiltTime":"Thu Jan  1 00:00:00 1970","Built":0,"OsArch":"linux/amd64","Os":"linux"}},"required_capabilities":{"managed_service_single_owner_lease":true,"managed_service_authenticated_request_transport":true,"managed_fresh_stream_full_tool_parity_only":true,"managed_authenticated_source_free_lifecycle":true,"managed_forward_prototype_basic_order_only":true,"managed_local_publication_two_refusals_only":true,"exact_fixture_cleanup":false}}
+2026-12-02T15:08:55.2726441Z Podman synthetic capability discovery: FAIL; production support and full native/VM/online gates remain incomplete
+2026-12-02T15:08:55.2730452Z ANV_SERVICE_DEPENDENCY_METADATA={"/usr/bin/podman":{"link_uid":0,"link_mode":"0o100755","uid":0,"mode":"0o100755","links":1,"resolved":"/usr/bin/podman"},"/usr/bin/conmon":{"link_uid":0,"link_mode":"0o100755","uid":0,"mode":"0o100755","links":1,"resolved":"/usr/bin/conmon"},"/usr/bin/crun":{"link_uid":0,"link_mode":"0o100755","uid":0,"mode":"0o100755","links":1,"resolved":"/usr/bin/crun"},"/usr/bin/runc":{"link_uid":0,"link_mode":"0o100755","uid":0,"mode":"0o100755","links":1,"resolved":"/usr/bin/runc"},"/usr/share/containers/seccomp.json":{"link_uid":0,"link_mode":"0o100644","uid":0,"mode":"0o100644","links":1,"resolved":"/usr/share/containers/seccomp.json"}}
+2026-12-02T15:08:55.2736105Z ANV_SERVICE_FAILED_ROLE_METADATA={"home":{"uid":0,"mode":"0o40700","identity":"unix:2049:4766420","entries":[".rpmmacros"]},"hooks":{"uid":0,"mode":"0o40700","identity":"unix:2049:4766421","entries":[]},"engine-run":{"uid":0,"mode":"0o40700","identity":"unix:2049:4766423","entries":["crun"]},"graph":{"uid":0,"mode":"0o40700","identity":"unix:2049:4766424","entries":["vfs","libpod","secrets","volumes","storage.lock","db.sql","userns.lock","vfs-containers","defaultNetworkBackend","vfs-layers","vfs-images"]},"run":{"uid":0,"mode":"0o40700","identity":"unix:2049:4766425","entries":["vfs-containers","vfs-locks","vfs-layers"]},"libpod-tmp":{"uid":0,"mode":"0o40700","identity":"unix:2049:4766435","entries":["alive.lck","exits","alive","events"]},"rpmdb":{"uid":0,"mode":"0o40700","identity":"unix:2049:4766439","entries":["data"]}}
+2026-12-02T15:08:55.2738619Z 
+2026-12-02T15:08:55.2836602Z ##[error]Process completed with exit code 1.
+2026-12-02T15:08:55.2924451Z ##[group]Run actions/upload-artifact@v4
+2026-12-02T15:08:55.2924772Z with:
+2026-12-02T15:08:55.2924989Z   name: publication-amd64-exec
+2026-12-02T15:08:55.2925264Z   path: publication-out/
+2026-12-02T15:08:55.2925509Z   if-no-files-found: error
+2026-12-02T15:08:55.2925751Z   compression-level: 6
+2026-12-02T15:08:55.2925972Z   overwrite: false
+2026-12-02T15:08:55.2926188Z   include-hidden-files: false
+2026-12-02T15:08:55.2926437Z ##[endgroup]
+2026-12-02T15:08:55.4675344Z (node:5809) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T15:08:55.4676696Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T15:08:55.4784864Z With the provided path, there will be 4 files uploaded
+2026-12-02T15:08:55.4787922Z Artifact name is valid!
+2026-12-02T15:08:55.4788358Z Root directory input is valid!
+2026-12-02T15:08:55.8837499Z Beginning upload of artifact content to blob storage
+2026-12-02T15:08:55.9326447Z (node:5809) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T15:08:56.3673071Z Uploaded bytes 188208
+2026-12-02T15:08:56.4417233Z Finished uploading artifact content to blob storage!
+2026-12-02T15:08:56.4418477Z SHA256 digest of uploaded artifact zip is 75aad336073926b0731f190c36393ea68fe4be4c02bfe623c758d30a4ce53389
+2026-12-02T15:08:56.4420237Z Finalizing artifact upload
+2026-12-02T15:08:56.8645710Z Artifact publication-amd64-exec.zip successfully finalized. Artifact ID 15620317901
+2026-12-02T15:08:56.8647675Z Artifact publication-amd64-exec has been successfully uploaded! Final size is 188208 bytes. Artifact ID is 15620317901
+2026-12-02T15:08:56.8652681Z Artifact download URL: https://github.com/DaltonTheDeveloper/ANV/actions/runs/46909598954/artifacts/15620317901
+2026-12-02T15:08:56.8887277Z Post job cleanup.
+2026-12-02T15:08:56.9794168Z [command]/usr/bin/git version
+2026-12-02T15:08:56.9845890Z git version 2.56.1
+2026-12-02T15:08:56.9893519Z Temporarily overriding HOME='/home/runner/work/_temp/cda08223-d581-4af6-a82b-94a442097272' before making global git config changes
+2026-12-02T15:08:56.9895030Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T15:08:56.9900128Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ANV/ANV
+2026-12-02T15:08:56.9948289Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T15:08:56.9988370Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T15:08:57.0284526Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T15:08:57.0324296Z http.https://github.com/.extraheader
+2026-12-02T15:08:57.0341021Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-02T15:08:57.0386635Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T15:08:57.0696271Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T15:08:57.0753208Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T15:08:57.1253860Z Cleaning up orphan processes
+2026-12-02T15:08:57.1730085Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

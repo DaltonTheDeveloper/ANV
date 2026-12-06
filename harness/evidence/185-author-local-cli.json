@@ -1,0 +1,41 @@
+{
+  "classification": "ACTUAL_LOCAL_LINUX_AMD64_UNCOMMITTED_SETUP_CLI_ONLY",
+  "binary_sha256": "4046904759f18d6f3e2cf5c4f0c961bfad92a9160ecc95f99c331cbe4007e3cc",
+  "root_describe_executed": false,
+  "nonroot_describe_refused": true,
+  "profile_publication_and_original_retention": true,
+  "no_network_backend_or_project_secret": true,
+  "full_product_completion": false,
+  "commands": [
+    {
+      "command": "remote-keygen",
+      "exit_code": 0,
+      "stdout": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGHsGEuvD86maTFKT3ok8r9tzkcScdZwQph4IAFisFNF\n",
+      "stderr": ""
+    },
+    {
+      "command": "remote-profile",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: remote coding worker refused; retain the selected worker state; no result or recovery authority\n"
+    },
+    {
+      "command": "remote-profile",
+      "exit_code": 0,
+      "stdout": "remote profile digest: 94dd9e8ad313f3ef9fae80738dfc70e0f3c411d6ee6e384a3d910bbf19752ea0\n",
+      "stderr": ""
+    },
+    {
+      "command": "remote-profile",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: remote coding worker refused; retain the selected worker state; no result or recovery authority\n"
+    },
+    {
+      "command": "remote-describe",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: remote coding worker refused; retain the selected worker state; no result or recovery authority\n"
+    }
+  ]
+}

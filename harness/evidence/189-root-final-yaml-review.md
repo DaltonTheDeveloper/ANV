@@ -1,0 +1,11 @@
+# Final root189 YAML-only addendum
+
+Narrow follow-up to the seven-path root189 review (report SHA256 `17eabdf99dd414789f4826b2a523ced0f7ad54bd568e62dfe7b0c1596fc1f450`). Reviewed only the two current workflow deltas in the adjacent hash manifest; the other five prior paths remain byte-identical.
+
+**Verdict:** no remaining concrete blocker in this workflow-only scope. The new typed boolean run_codex_preflight_only defaults false. On explicit manual preflight, the actual-image source-free capability may run after online-policy, but both secret staging and real owner/model work require !preflight_only plus run_real_codex and limited_account_attested. Preflight takes precedence even when both run modes are true. Existing successful-step semantics still apply, and online-policy remains the job prerequisite. No real key/model step becomes eligible on PR/push, missing attestation, failed policy/capability or preflight-only execution. The final artifact may lack real-owner output in preflight-only mode; this is not actual model or full-product acceptance.
+
+PR/push and default manual baseline coverage remain. Explicit real or preflight manual work skips only redundant reviewed/remote-docker baseline jobs, retaining the independent online-policy/root protocol path. The mode must remain explicit in progress reporting; a successful job whose name contains real-codex cannot alone be treated as real-agent evidence.
+
+The native workflow names its existing core step native_core. Homebrew now runs when the job is not cancelled, that exact core outcome succeeded and the target is Darwin, including when independent owner preparation fails. Failed/skipped native core and cancellation still block Homebrew. The owner step has no continue-on-error: its failure still fails the native job and dependent assembly/full gates. The change exposes independent package/role results without qualifying a failed owner workflow or changing package runtime security.
+
+Actual checks: both YAML files parse, exact expressions and dependency/step fields were inspected, and all96 local event/mode/attestation/policy/capability combinations were enumerated to verify real-key eligibility. These are source/logic checks, not GitHub, native, credential, provider/model or runtime execution. No historical artifact replay or existing test suite rerun occurred.

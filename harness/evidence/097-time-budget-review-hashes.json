@@ -1,0 +1,28 @@
+{
+  "baseline": "4b7e98373ae8a8a01d6747139ef9a60e6526957e",
+  "head": "4b7e98373ae8a8a01d6747139ef9a60e6526957e",
+  "files": {
+    "internal/guard/podman_operations_acceptance_test.go": "2bda61a692b3131174364a7b8a9ca70e5c25057669f8bbda61cd95caab9bfa04",
+    "internal/guard/podman_provider_acceptance_test.go": "007d32f4e12b3011464d80c0e258fca3b5e1171621beeff0d6027c9ae532883f",
+    "harness/podman_discovery.py": "7ec77af74b8d65d8ba66e1320625f64016787f70869b1d78bdb181d58c50d762",
+    "internal/guard/podman_provider.go": "c2e99a88a44beb27c28e98097f238f664ffc5d5f29440811f99f2a2d2443247c",
+    "internal/guard/podman_api.go": "acf711e379f6f37fb74d381398180a524625cc8f109cebb2ed42a2581eb03e8b",
+    "internal/guard/podman_api_linux.go": "ce351581741a1d8ae434b04f6e2894308240dbb3a371bf2da0c89122d0e24f30",
+    "internal/guard/podman_service.go": "25a460cb7c344108adc61e85df4525d06a59f3dec8df6c6ef31c5918ed0c756b",
+    "internal/guard/podman_observation.go": "e5f1c47ccc9346d0996fc00dd1b5d3582bdd88e8c3d88c2c4cbfc012393b34ac",
+    "internal/guard/podman_journal_binding.go": "fa68951d55cd47264038aad4c5fb4b41bb85daaa04777c3f94d4cef1e0ec71fa",
+    "internal/guard/kernel_session.go": "72f20efc3620cce80530d7f8ce4304c2e747c90489e580dfaa0f7018a40cf0a5",
+    "internal/guard/kernel.go": "aae3a97ae1bdfb93575c510f179dd7113dc8cdb217acc7f8a8c1d44a5a4533c1"
+  },
+  "production_unchanged": true,
+  "evidence_hashes": {
+    "/workspace/scratch/anv-forward-initial-fail-143406277439.log": "26f5cf3afa812d89953bb77b29c7cff8fdab8574cb9646c7dd15cee9b11d4082",
+    "/workspace/scratch/anv-forward-initial-fail-143406278035.log": "3117a86c26a345f10ea634a1a1b74139e787377420bfc209b90b75778e581f5f",
+    "/workspace/scratch/anv-forward-initial-fail-143406312969.log": "47b1a16150d7623ef08f12c08581373fe44a1a4890fc77260fac64bd6a10d037",
+    "/workspace/scratch/anv-forward-initial-fail-143406313375.log": "867e76ccf7f4d30f09eb84871ae8a79dca0bd51dc4700983e960a5f74dd87b10",
+    "/workspace/scratch/anv-forward-time-budget-log-summary.json": "f5d26babb3bc9d6005bc5afed574031e172d5041d2c958bb6ff43485537c4442",
+    "/workspace/scratch/anv-forward-split-retention-control.py": "04be4dc017604abf6b4d90e91ff016daa15ed76b1d4b100879a5fcdb6555b582",
+    "/workspace/scratch/anv-forward-split-retention-control.log": "97c9abb16a65c93cee45605f7f81fff681245200b0c742bdaae98123f855e86d"
+  },
+  "earlier_split_harness_sha256": "281aade57cb4cd34bc5acebd1ee3251c661cd0cfd8a286d60c258409cafc54a8"
+}

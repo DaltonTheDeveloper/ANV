@@ -1,0 +1,33 @@
+package guard
+import("fmt";"strings";"testing")
+func securityCaptureMatrix(request string,response []byte,eof bool,extraRead int)*publicationWire{
+ w:=newPublicationWire();c:=&publicationConn{providerTraceConn:&providerTraceConn{id:1,request:[]byte(request),response:response},wire:w,seenEOF:eof,readBytes:len(response)+extraRead};c.capture();return w
+}
+func TestSecurityMatrixReceiptBoundsAndAmbiguity(t *testing.T){
+ cid,id:=strings.Repeat("c",64),strings.Repeat("d",64)
+ req:="POST /v4.9.3/libpod/containers/"+cid+"/exec HTTP/1.1\r\nHost: anv.invalid\r\nContent-Length: 0\r\n\r\n"
+ body:=`{"Id":"`+id+`"}`
+ response:=func(data string,declared int,headers string)[]byte{return []byte(fmt.Sprintf("HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nContent-Length: %d\r\n%s\r\n%s",declared,headers,data))}
+ for _,row:=range []struct{name string;request string;response []byte;eof bool;extra int;valid bool}{
+  {"framed-positive",req,response(body,len(body),""),false,0,true},
+  {"body-limit",req,response(`{"Id":"`+id+`","padding":"`+strings.Repeat("x",1024)+`"}`,1024+88,""),true,0,false},
+  {"duplicate-id",req,response(`{"Id":"`+id+`","Id":"`+id+`"}`,145,""),true,0,false},
+  {"truncated",req,response(body,len(body)+1,""),true,0,false},
+  {"extra-after-body",req,response(body+"X",len(body),""),true,0,false},
+  {"encoded",req,response(body,len(body),"Content-Encoding: gzip\r\n"),true,0,false},
+  {"wrong-method",strings.Replace(req,"POST ","GET ",1),response(body,len(body),""),true,0,false},
+  {"count-mismatch",req,response(body,len(body),""),true,1,false},
+  {"close-no-wire-eof",req,[]byte("HTTP/1.1 201 Created\r\nConnection: close\r\n\r\n"+body),false,0,false},
+  {"close-wire-eof-positive",req,[]byte("HTTP/1.1 201 Created\r\nConnection: close\r\n\r\n"+body),true,0,true},
+ }{t.Run(row.name,func(t *testing.T){v:=securityCaptureMatrix(row.request,row.response,row.eof,row.extra).snapshot();if(len(v.Receipts)==1)!=row.valid{t.Fatal("receipt ambiguity/control",row.name)}})}
+}
+func TestSecurityMatrixFrameReceiptRefusals(t *testing.T){
+ id:=strings.Repeat("d",64);req:="POST /v4.9.3/libpod/exec/"+id+"/start HTTP/1.1\r\nHost: anv.invalid\r\nContent-Length: 0\r\n\r\n"
+ frames:=append(execFrame(1,[]byte("synthetic publication stdout\n")),execFrame(2,[]byte("synthetic publication stderr\n"))...)
+ valid:=execUpgrade(frames);badReserved:=append([]byte(nil),frames...);badReserved[1]=1
+ for _,row:=range []struct{name string;response []byte;eof bool;extra int;valid bool}{
+  {"positive",valid,true,0,true},{"no-real-eof",valid,false,0,false},{"counter-not-full-prefix",valid,true,8,false},
+  {"reserved-frame-bits",execUpgrade(badReserved),true,0,false},{"partial-next-header",execUpgrade(append(append([]byte(nil),frames...),1)),true,0,false},
+  {"unexpected-output",execUpgrade(append(append([]byte(nil),frames...),execFrame(1,[]byte("extra"))...)),true,0,false},
+ }{t.Run(row.name,func(t *testing.T){v:=securityCaptureMatrix(req,row.response,row.eof,row.extra).snapshot();if(len(v.Streams)==1)!=row.valid{t.Fatal("full frame/counter/control",row.name)}})}
+}

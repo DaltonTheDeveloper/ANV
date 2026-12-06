@@ -1,0 +1,32 @@
+{
+  "head": "05429c6830d220ae60f372777490dac1799c37b6",
+  "runtime_baseline": "8173621",
+  "review_method": "Static read-only diff inspection only; no tests/experiments/daemon/archive inspection.",
+  "reviewed_files": {
+    ".github/workflows/podman-work.yml": "cacd0e28daf585cad3f4b59b7195cc5c01a8ac7f77359a5e4e053aed35af1455",
+    "harness/podman_discovery.py": "0dbad6bf157d3c337d8890d33586f7cac9870c4d00230f9014a6d6199f7c2ec8",
+    "internal/guard/podman_work_acceptance_linux_test.go": "e79d7f79797c803479917a4be6a252ef59dc91b6f5991bb81e50a4af9a708780"
+  },
+  "runtime_files": {
+    "internal/guard/podman_work.go": "a6c73f6e57c1b220d24af1ebcb7084c49ced5fca31a23575740e429d88c2e15c",
+    "internal/guard/podman_work_linux.go": "5d71238f1f888b36964416de10023d7de67ad2726b6dffd24ff19e6016568115",
+    "internal/guard/podman_work_cleanup_linux.go": "f5a17fae0815eeb9eb6c3310edea87c8f7e918f64de214b4f90253fcfcd6d6a8",
+    "internal/guard/podman_work_recovery_linux.go": "8b404a35ca92bde695f61f55c9cf62e81d5a21e87e31667e11814d3bce3f0960",
+    "internal/guard/podman_journal_model.go": "173e86291ad5eb400ce5b0722adb96f03a63c479128c3ca42fe4bb4e87f6d5fb",
+    "internal/guard/podman_provider.go": "d0066416b6c9ead3d0a1c17134b171f1eeab55c4f154a98fad78b626000171d5",
+    "internal/guard/podman_live_publication.go": "fec1106a2f51c43e25a5fcc7e1ba24a9aaf33e075403237554e98af4558466a6",
+    "internal/guard/kernel_linux.go": "9ca9db023568605c361191c6db27570922e43a9989a18f6bb410d525c5351999",
+    "internal/guard/volume_parent_linux.go": "2f85988380918264bf24e7995fe220191bef29d9c92fb3ba86385d58af3a92f0"
+  },
+  "all_non_test_Go_diff_command": [
+    "git",
+    "diff",
+    "--exit-code",
+    "8173621",
+    "--",
+    "*.go",
+    ":!**/*_test.go"
+  ],
+  "all_non_test_Go_diff_exit": 0,
+  "all_non_test_Go_diff_output": ""
+}

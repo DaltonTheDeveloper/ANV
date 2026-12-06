@@ -1,0 +1,100 @@
+{
+  "source_commit": "2f934a6304ec592d4763663e128305b7cbb5d316",
+  "actual_checkout": "b932e14c85980fe834e0b9e6aa1be1c033bcc003",
+  "both_full_git_trees": "d8dffddcae4c985427f5eaf9ce3f6d0a898c5246",
+  "tree_check": "git fetch --no-tags origin b932e14c85980fe834e0b9e6aa1be1c033bcc003; compare git rev-parse SOURCE^{tree} CHECKOUT^{tree}",
+  "component_failures": [
+    {
+      "artifact_id": 15714477017,
+      "name": "reviewed-workspace-arm64",
+      "run_id": 47098476351,
+      "source_commit": "2f934a6304ec592d4763663e128305b7cbb5d316",
+      "actual_checkout": "b932e14c85980fe834e0b9e6aa1be1c033bcc003",
+      "archive_path": "harness/evidence/159-158-reviewed-workspace-arm64.zip",
+      "bytes": 4433,
+      "sha256": "69abf41e4260c0e908a69704c43d024abecbcccad9a29f625d1021b891a6f528",
+      "entries": [
+        {
+          "name": "guest-mountinfo.raw",
+          "bytes": 3030,
+          "sha256": "64151760203f99446dc344772bb76f8770676d45f723a903d0f1bab5cf4eecb5"
+        },
+        {
+          "name": "image-build.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "native-primitive.log",
+          "bytes": 3260,
+          "sha256": "3ff5e450bd0fdbeda69314a463f917a8959a46017bf524c45db38fe9a7040fc9"
+        },
+        {
+          "name": "reviewed.json",
+          "bytes": 5702,
+          "sha256": "4ef845c429cb9f5257b3a87b91b32556d560ce4e49243b5673c0c54dd582c731"
+        }
+      ],
+      "observation": "Canonical backend-check-changes CLI exits1 with empty stdout: guard refused: reviewed workspace daemon lifetime/mapping: current daemon custody: reviewed workspace running custody. Before reviewed cases; exact cause unknown.",
+      "cause": "unknown",
+      "scope": "author bounded archive inspection; no native replay or candidate executable execution; no cleanup/absence/qualification claim"
+    },
+    {
+      "artifact_id": 15715356468,
+      "name": "podman-pty-arm64-pty-signed-hangup",
+      "run_id": 47098476359,
+      "source_commit": "2f934a6304ec592d4763663e128305b7cbb5d316",
+      "actual_checkout": "b932e14c85980fe834e0b9e6aa1be1c033bcc003",
+      "archive_path": "harness/evidence/159-158-podman-pty-arm64-pty-signed-hangup.zip",
+      "bytes": 43503,
+      "sha256": "67b0b06d377a65b97f3b88f99d4ffe01fcbb89193698231222e65c10351008b6",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 189582,
+          "sha256": "91ffbc0565757546a2bfd7a093e67f75d379a4565eae5fc555b8cdacbb34ba3c"
+        },
+        {
+          "name": "server.log",
+          "bytes": 120,
+          "sha256": "617fbc7f63bf98d3c89701e578e7042066f81fd7e4b77217b77953a6d97be874"
+        }
+      ],
+      "observation": "Source-free TestPodmanAuthenticatedLifecycle fails at podman_operations_acceptance_test.go:348: actual frozen archive guard refused (34.31s), before intended PTY Work/hangup. No work-normal.log. Exact cause unknown.",
+      "cause": "unknown",
+      "scope": "author bounded archive inspection; no native replay or candidate executable execution; no cleanup/absence/qualification claim"
+    },
+    {
+      "artifact_id": 15715492743,
+      "name": "podman-finite-work-arm64-cli-signed-authority",
+      "run_id": 47098476327,
+      "source_commit": "2f934a6304ec592d4763663e128305b7cbb5d316",
+      "actual_checkout": "b932e14c85980fe834e0b9e6aa1be1c033bcc003",
+      "archive_path": "harness/evidence/159-158-podman-finite-work-arm64-cli-signed-authority.zip",
+      "bytes": 125873,
+      "sha256": "b0997526d6ec1c91af61401679ab1e496c9856edc97b29bfdcb284060febc2ab",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 352598,
+          "sha256": "fa1a4813e74742f91a153c9db5b60a169f305ec832b7310a70c1f9cdf2d92ca9"
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "bytes": 63177,
+          "sha256": "08b6258ea68b4fd4608a7b0665ea2bc55c56c435ff7bc51403324feb6e643768"
+        },
+        {
+          "name": "server.log",
+          "bytes": 139,
+          "sha256": "3108156318623003637a0de29b2bbef9b9b18e327a99abff417a8ca558aba29c"
+        }
+      ],
+      "observation": "Source-free TestPodmanJournaledForward fails at podman_provider_acceptance_test.go:384: actual journaled finite command 124 guard refused: provider finite terminal/native postgate (64.17s), before intended authority cases. No work-normal.log. Exact cause unknown; 124 is fixture command label, not a newly verified guest status.",
+      "cause": "unknown",
+      "scope": "author bounded archive inspection; no native replay or candidate executable execution; no cleanup/absence/qualification claim"
+    }
+  ],
+  "remaining_failure": "required full-product gate; all80aggregate gates pending",
+  "whole_cohort_pass": false
+}

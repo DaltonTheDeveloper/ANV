@@ -1,0 +1,79 @@
+{
+  "scope": "actual original two-native Debian package component inspection; full binary ZIPs stay in Actions/local scratch, selected original report/commands/checkpoint bytes retained",
+  "artifacts": [
+    {
+      "id": 15795137574,
+      "name": "debian-development-linux-amd64",
+      "bytes": 7622647,
+      "digest": "sha256:d50a6fc6b94bfacf6897abf8881c92b033210697b171ffec79b5333486590522",
+      "source": "31a74a69221ec4489ac1490ee4c2d455f9f8b770",
+      "run_id": 47247919011,
+      "bounded_regular_zip_inventory_eof_verified": true,
+      "members": [
+        {
+          "member": "build-a.deb",
+          "bytes": 3813736,
+          "sha256": "4aa6da3679a8ed82359f431130c02603b1bc1c2563ca5c29eb9b99c6b18bf934"
+        },
+        {
+          "member": "build-b.deb",
+          "bytes": 3813736,
+          "sha256": "4aa6da3679a8ed82359f431130c02603b1bc1c2563ca5c29eb9b99c6b18bf934"
+        },
+        {
+          "member": "commands.jsonl",
+          "bytes": 1672,
+          "sha256": "e2bdb73e002de0866d7612c8fc6eac6cda3ea850d6553e880f64a93219b2dbdc"
+        },
+        {
+          "member": "debian-package.json",
+          "bytes": 2974,
+          "sha256": "6b4ed0f2dc2aadaac652f50359e48ce973f20bb9a7e989fab4f64e84181da071"
+        },
+        {
+          "member": "pending.json",
+          "bytes": 218,
+          "sha256": "f6321a00e6c05f77d8d3b517d82ba8891f2090b712e5e59d8282092af8427a7a"
+        }
+      ],
+      "full_zip_retained_in_repo": false
+    },
+    {
+      "id": 15792504542,
+      "name": "debian-development-linux-arm64",
+      "bytes": 6843681,
+      "digest": "sha256:d0ffac1bfdcd6a6d0bcfdc2c81e0a8a9437ee8fdc521cc7f714897e7ee0889ae",
+      "source": "31a74a69221ec4489ac1490ee4c2d455f9f8b770",
+      "run_id": 47247919011,
+      "bounded_regular_zip_inventory_eof_verified": true,
+      "members": [
+        {
+          "member": "build-a.deb",
+          "bytes": 3423840,
+          "sha256": "8ee46768cf328212ba8f3df3ebe033501c603725863f12b0e570c7ddf430ab81"
+        },
+        {
+          "member": "build-b.deb",
+          "bytes": 3423840,
+          "sha256": "8ee46768cf328212ba8f3df3ebe033501c603725863f12b0e570c7ddf430ab81"
+        },
+        {
+          "member": "commands.jsonl",
+          "bytes": 1672,
+          "sha256": "00b2073a4e9e122ce4a5bd796bb401672aa3159c316e367ae4e2363519118f34"
+        },
+        {
+          "member": "debian-package.json",
+          "bytes": 2974,
+          "sha256": "f7fb617265da280bf4c571fa784262abf156706af960e23bbcbaf10538b0a43b"
+        },
+        {
+          "member": "pending.json",
+          "bytes": 218,
+          "sha256": "7a2a597202dd6e904c2366745b2e773e6e2f9379a49cadfa1d14e964c74e7050"
+        }
+      ],
+      "full_zip_retained_in_repo": false
+    }
+  ]
+}

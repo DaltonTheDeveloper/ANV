@@ -1,0 +1,7 @@
+Parsed final native/assembly/recovery drivers without executing them. Exercised actual two assembler assertion AST nodes on synthetic records:
+qualified accepted=True
+missing-flag accepted=False
+false-flag accepted=False
+cached-command accepted=False
+failed-command accepted=False
+Native source requires -count=1, five named PASS markers and packaged CLI runtime-state checks before report flag. No native matrix execution performed by reviewer.

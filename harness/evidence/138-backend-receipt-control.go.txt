@@ -1,0 +1,8 @@
+//go:build linux
+package guard
+import("strings";"testing")
+func TestReviewer138RemovalReceipt(t *testing.T){
+ id:=strings.Repeat("a",64)
+ for _,raw:=range []string{`[{"Id":"`+id+`"}]`,`[{"Id":"`+id+`","Err":null}]`}{if podmanWorkRemoveACK([]byte(raw),id)!=nil {t.Fatal("positive receipt")}}
+ for _,raw:=range []string{`[]`,`{}`,`null`,`[{"Id":"`+strings.Repeat("b",64)+`"}]`,`[{"Id":"`+id+`","Err":""}]`,`[{"Id":"`+id+`","Err":false}]`,`[{"Id":"`+id+`"},{"Id":"`+id+`"}]`,`[{"Id":"`+id+`","Id":"`+id+`"}]`,`[{"Id":"`+id+`"}]x`}{if podmanWorkRemoveACK([]byte(raw),id)==nil{t.Fatalf("accepted invalid receipt %s",raw)}}
+}

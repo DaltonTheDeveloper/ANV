@@ -1,0 +1,348 @@
+{
+  "source_commit": "b3b022a7329664476616592f7a5bd55ad9fb4e3d",
+  "classification": "AUTHENTICATED_READ_ONLY_ROOTFUL_LINUX_SERVICE_API_VERIFIED",
+  "full_product_completion": false,
+  "mandatory_completion_cells_pending": 80,
+  "podman_workspace_admission": false,
+  "podman_trusted_execution": false,
+  "common_recovery_enabled": false,
+  "scope": "Native Linux amd64+arm64 Podman4.9.3 actual read-only request-bound version/info, controlled provision/lifecycle and synthetic effective-control discovery; not workspace admission or rootless/VM/WSL2/online acceptance",
+  "workflow_runs": [
+    {
+      "id": 46792620897,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46792620897",
+      "jobs": [
+        {
+          "id": 143158592838,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158593144,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46792628264,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46792628264",
+      "jobs": [
+        {
+          "id": 143158616954,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158617261,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46792620981,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46792620981",
+      "jobs": [
+        {
+          "id": 143158592891,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158593172,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158593231,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158593349,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158593406,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158593438,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143160018082,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46792628196,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46792628196",
+      "jobs": [
+        {
+          "id": 143158616835,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158617196,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158617210,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158617251,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158617256,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158617403,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143160229545,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46792620904,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46792620904",
+      "jobs": [
+        {
+          "id": 143158592370,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158592741,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158592768,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143158592776,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158592800,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143160326383,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46792628219,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46792628219",
+      "jobs": [
+        {
+          "id": 143158617006,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158617316,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143158617356,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158617359,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143158617495,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143160489883,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "expected_full_product_failure": "All80 mandatory full-product cells remain pending; no requirement waived",
+  "actual_api_observations": [
+    {
+      "architecture": "amd64",
+      "path": "harness/evidence/050-api-amd64-actual.json",
+      "sha256": "48263f73dfb2467e755603d8136a525eb217c26dd8b6df160bb7449a4550f40e",
+      "actual_request_bound_api": true,
+      "changed_expectations_refused": true,
+      "actual_service_replacement_test": false
+    },
+    {
+      "architecture": "arm64",
+      "path": "harness/evidence/050-api-arm64-actual.json",
+      "sha256": "4853b029fa7cd8eafb85ea8d52f6399c5376ffdcb7a02cab6cdb85b4c8a213ad",
+      "actual_request_bound_api": true,
+      "changed_expectations_refused": true,
+      "actual_service_replacement_test": false
+    }
+  ],
+  "full_service_fixture_observations": [
+    {
+      "architecture": "arm64",
+      "path": "harness/evidence/050-api-service-arm64-actual.json",
+      "sha256": "edc850ae093e59abacad1b62c1d5067a23e714982f8a51beb91662667e9ee649",
+      "service_readiness": true,
+      "managed_effective_controls": {
+        "managed_service_single_owner_lease": true,
+        "managed_service_authenticated_request_transport": true,
+        "positive_root_write_and_network": true,
+        "actual_uid_caps_nnp_seccomp": true,
+        "actual_private_namespaces": true,
+        "actual_resources": true,
+        "root_readonly_network_none_clean_env": true,
+        "private_bounded_memory_workspace": true,
+        "freezer_preflight": true,
+        "readonly_peer_policy": true,
+        "frozen_export_via_readonly_peer": true,
+        "actual_podman_metadata_profile": true,
+        "exact_fixture_cleanup": true
+      },
+      "lifecycle_checks": {
+        "create_only_private_provision": true,
+        "all_preexisting_endpoint_types_refused_unchanged": true,
+        "config_tamper_refused": true,
+        "nonempty_hook_directory_refused": true,
+        "active_service_lease_refused": true,
+        "normal_cancel_reaps_child_and_retains_profile": true,
+        "supervisor_death_attempt_marker_blocks_restart": true,
+        "actual_supervisor_sigkill_direct_child_termination_observed": true,
+        "exact_synthetic_fixture_cleanup": true
+      },
+      "zip_digest_verified": true
+    },
+    {
+      "architecture": "amd64",
+      "path": "harness/evidence/050-api-service-amd64-actual.json",
+      "sha256": "5eca5db76caacd03121f0c73f8f0270bb9ffe47a825c1132a30f7b66fac87c0f",
+      "service_readiness": true,
+      "managed_effective_controls": {
+        "managed_service_single_owner_lease": true,
+        "managed_service_authenticated_request_transport": true,
+        "positive_root_write_and_network": true,
+        "actual_uid_caps_nnp_seccomp": true,
+        "actual_private_namespaces": true,
+        "actual_resources": true,
+        "root_readonly_network_none_clean_env": true,
+        "private_bounded_memory_workspace": true,
+        "freezer_preflight": true,
+        "readonly_peer_policy": true,
+        "frozen_export_via_readonly_peer": true,
+        "actual_podman_metadata_profile": true,
+        "exact_fixture_cleanup": true
+      },
+      "lifecycle_checks": {
+        "create_only_private_provision": true,
+        "all_preexisting_endpoint_types_refused_unchanged": true,
+        "config_tamper_refused": true,
+        "nonempty_hook_directory_refused": true,
+        "active_service_lease_refused": true,
+        "normal_cancel_reaps_child_and_retains_profile": true,
+        "supervisor_death_attempt_marker_blocks_restart": true,
+        "actual_supervisor_sigkill_direct_child_termination_observed": true,
+        "exact_synthetic_fixture_cleanup": true
+      },
+      "zip_digest_verified": true
+    }
+  ],
+  "logs": [
+    {
+      "path": "harness/evidence/050-api-amd64-job.log",
+      "sha256": "f922e6593123ea925258edc5619bf6c249060fd5b0271e6229a6cdf09e9e360f"
+    },
+    {
+      "path": "harness/evidence/050-api-arm64-job.log",
+      "sha256": "a95f9d7fda860782d5be32a19588aa56bc674761168735042d65b9945f7a0dd7"
+    },
+    {
+      "path": "harness/evidence/050-docker-regression.log",
+      "sha256": "25f25d2a88de0b8d5878647739287732af948bb1d1d248388de9a9d3aa6bf699"
+    }
+  ],
+  "independent_early_review": "harness/evidence/047-early-podman-workspace-review.md",
+  "independent_implementation_review": {
+    "path": "harness/evidence/049-independent-authenticated-api-review.md",
+    "sha256": "e47aa4ab32ca69be1f59cafc19914d10cd37985ff0f6ff79ff8b1f136ea359d1",
+    "source_manifest": "harness/evidence/049-reviewed-source-sha256.json",
+    "result": "No confirmed defect within bounded read-only API scope; isolated race/CLI tests pass, actual rootful acceptance separately evidenced here"
+  },
+  "negative_scope": "Native Unix unit tests refuse unauthenticated peer before request, post-read authority changes, redirects, oversized headers/body, duplicate JSON, HTTP error, deadline and unlisted resource. Actual rootful acceptance changes retained identity expectations; it is not a live daemon-replacement/takeover test.",
+  "transport": "Direct administrator Unix HTTP client authenticates the SAME request connection with SO_PEERCRED and provision/attempt/lease/socket/PID/birth/exe/argv; no proxy, ambient endpoint, TCP, redirects or mutating API.",
+  "raw_schema": "serviceIsRemote is false in raw server info; Podman CLI overwrites it locally. Native version checks use the actual Podman Engine component API/version/OS/architecture.",
+  "remaining_admission_prerequisite": "Trusted host-side kernel/resource/freezer measurements bound to actual container PID/birth, then closed mutating Libpod operations/common Work loop and V2 Podman journal/backend-specific recovery, exact service-change/foreign-resource refusals and real workflow acceptance.",
+  "artifact_evidence": "harness/evidence/051-authenticated-api-native-artifacts.json",
+  "checkpoint_validation": {
+    "completion_integrity_tests_passed": 9,
+    "full_completion_pending": 80,
+    "require_complete_exit_code": 1,
+    "source_changed_after_review": false,
+    "documentation_updates_after_review": "Recorded source manifest is exact b3b022a; this later checkpoint updates documentation and evidence, not application/harness/build paths."
+  }
+}

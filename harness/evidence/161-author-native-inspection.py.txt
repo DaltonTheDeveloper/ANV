@@ -1,0 +1,44 @@
+import base64,hashlib,json,shutil,zipfile
+from pathlib import Path
+root=Path('/workspace/ANV');out=root/'harness/evidence'
+source='ae9f4538b55e802559a7bc8ecc251cbdf6de5592';checkout='c4f2dc2b1895a9bc1ffb3c53f68ba35e82447827'
+native=json.loads(Path('/workspace/scratch/anv-161-native-logs.json').read_text())
+assembly=json.loads(Path('/workspace/scratch/anv-161-assembly-log.json').read_text())
+logs=[]
+with zipfile.ZipFile(out/'161-160-decoded-job-logs.zip','w',zipfile.ZIP_DEFLATED) as z:
+ for job in native['jobs']+[assembly]:
+  content=job['content'];raw=content.encode('utf-8');assert checkout in content
+  if job['name'].startswith('native-'):
+   target=job['name'].removeprefix('native-').rsplit('-',1);target='/'.join(target)
+   assert 'Native multi-original migration/lifecycle/union projection and owner CLI controls executed=true' in content
+   assert 'Native '+target+' CLI/core smoke PASS; full completion gates remain pending' in content
+  else:target=None
+  entry=job['name']+'.log';z.writestr(entry,raw)
+  logs.append(dict(job_id=job['id'],name=job['name'],target=target,archive_entry=entry,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
+failures=[]
+for item in json.loads(Path('/workspace/scratch/anv-161-failure-artifacts.json').read_text()):
+ p=Path(item['local_path']);raw=p.read_bytes();sha=hashlib.sha256(raw).hexdigest()
+ assert len(raw)==item['size_in_bytes'] and 'sha256:'+sha==item['digest']
+ with zipfile.ZipFile(p) as z:
+  infos=z.infolist();assert len(infos)<100 and len({i.filename for i in infos})==len(infos)
+  assert sum(i.file_size for i in infos)<8_000_000 and all(i.file_size<4_000_000 and not i.filename.startswith('/') and '..' not in Path(i.filename).parts for i in infos)
+  d=json.loads(z.read('discovery.json'));assert d['source_commit']==checkout and d['qualification_pass'] is False
+  rows=[];driver=[]
+  if 'work-normal.log' in z.namelist():
+   data=z.read('work-normal.log')
+   if data.startswith(b'{'):
+    report=json.loads(data)
+    for c in report['case_reports']:
+     err=base64.b64decode(c.get('owner_stderr_base64',''),validate=True)
+     rows.extend(line[:800] for line in err.decode(errors='replace').splitlines() if 'test.go:' in line or line.startswith('--- FAIL:') or line.startswith('ANV: guard refused:'))
+     driver.append({k:c.get(k) for k in ['error_type','error_stage','qualification_pass','retained_refusal_pass','fixture_forced_kill','owner_joined_after_fixture_cancel','termios_restored_after_cancel_wait_before_forced_kill']})
+   else:rows=[line[:800] for line in data.decode(errors='replace').splitlines() if 'test.go:' in line or line.startswith('--- FAIL:')]
+  error=str(d.get('error',''));prefix=(error.splitlines() or [''])[0][:500]
+  entries=[dict(name=i.filename,bytes=i.file_size,sha256=hashlib.sha256(z.read(i)).hexdigest()) for i in infos]
+ saved='161-160-'+item['name']+'.zip';shutil.copyfile(p,out/saved)
+ failures.append(dict(artifact_id=item['id'],name=item['name'],bytes=len(raw),sha256=sha,archive_path='harness/evidence/'+saved,entries=entries,observed_error_prefix=prefix,observed_lines=rows,driver_observations=driver,cause='unknown',qualified=False,resource_absence_or_cleanup_claim=False))
+archive=out/'161-160-decoded-job-logs.zip'
+result=dict(source_commit=source,actual_checkout=checkout,both_full_git_trees='6ef87580d9a6a8aabe97fc3613ef52551787a6d0',native_scope='six source-matched native driver job logs with multi-original marker and success; assembly job log/status. No native report or artifact binary bytes inspected; no independent native replay/full-product proof.',decoded_log_archive=dict(path='harness/evidence/'+archive.name,sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),jobs=logs),native_artifacts_NOT_downloaded=[{k:a[k] for k in ['id','name','size_in_bytes','digest']} for a in native['artifacts']],file_reader_limit_bytes=32<<20,artifact_limit_note='Native bundles109-111MB and assembled bundle69MB exceed32MiB file-reader limit; raw ZIP/report/binary inspection remains outstanding. Future CI should upload small receipt artifacts separately while preserving full bundles.',failures=failures,whole_cohort_pass=False,full_product_complete=False,cohort_counts=dict(total=65,success=60,failure=5),numeric_error_note='finite canonical CLI result 0 EOF is fixture error text, not an independent owner or guest exit status')
+(out/'161-160-native-and-failures.json').write_text(json.dumps(result,indent=2)+'\n')
+shutil.copyfile('/workspace/scratch/anv-161-160-final-jobs.json',out/'161-160-final-jobs.json')
+print('Saved7 exact UTF8 decoded joblogs,4 original API-size/SHA/source/bounded failureZIPs andfinal65job snapshot. No native bundle byte inspection claimed.')

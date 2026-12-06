@@ -1,0 +1,21 @@
+from pathlib import Path
+import sys,tarfile,gzip,io,json,importlib.util
+s=Path(__file__).parent;sys.path.insert(0,str(s/'harness'))
+from test_native_inspection import NativeInspectionTests
+case=NativeInspectionTests('test_descriptor_bounds_and_optimized_mode_refusal');case.setUp()
+try:
+ spec=importlib.util.spec_from_file_location('asm',s/'scripts/assemble-candidate.py');asm=importlib.util.module_from_spec(spec);spec.loader.exec_module(asm)
+ with tarfile.open(case.source,'r:gz') as a:members=[(i,a.extractfile(i).read() if i.isfile() else None) for i in a]
+ path=case.root/'directory-unknown-pax.tar.gz'
+ with path.open('xb') as d,gzip.GzipFile(filename='',mode='wb',fileobj=d,mtime=0) as gz,tarfile.open(fileobj=gz,mode='w',format=tarfile.PAX_FORMAT) as a:
+  changed=False
+  for item,data in members:
+   if item.isdir() and not changed:item.pax_headers={'ANV.unknown':'not-source-metadata'};changed=True
+   a.addfile(item,io.BytesIO(data) if data is not None else None)
+ assert changed
+ try:asm.verify_source(path,case.commit,case.repo)
+ except AssertionError:accepted=False
+ else:accepted=True
+ assert accepted is False
+ print(json.dumps({'directory_unknown_pax_accepted':accepted,'scope':'Synthetic exact Git blobs unchanged; metadata-extension refusal only'}))
+finally:case.doCleanups()

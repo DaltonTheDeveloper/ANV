@@ -1,0 +1,18 @@
+{
+  "baseline_commit": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d",
+  "scope": "Read-only early architecture; no implementation/tests/provider/network/CI/native execution",
+  "reference_sources": {
+    "cmd/anv/main.go": "bb05bffac7ed5c0b10a88719e3a568f1d78b166928fa6d60c36bf00828829ea8",
+    "cmd/anv/work_plan.go": "6988ed3e5159a000c34e5dadd82809619394240a9b5e27d9674d43b53c67473a",
+    "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f",
+    "internal/stage/stage.go": "933f221fed9fc2c7560d946cb7fbdecd40d048f40cd07ec44cfac6124015dbf4",
+    "internal/stage/changes.go": "b10451b61f55bcabb4cda4d9a84f57f41bf2fc290399129944829d840e6c212c",
+    "internal/securefs/fs.go": "bfd3985c0e337e430d10b9e70de5409a60b10b7c2825853028078141e445dac3",
+    "harness/COMPLETION_CONTRACT.json": "2873c9d7487cd6356039b9dde2edea35ee1995b486337b3293c129e89c6f4077"
+  },
+  "reference_note": "Baseline Git blobs except current phase-updated contract",
+  "report": {
+    "path": "/workspace/scratch/anv-166-backend-early.md",
+    "sha256": "b8a7457d968c0431c5fe014ec70617747c14f5bcb8dbe4086a77783f73864d28"
+  }
+}

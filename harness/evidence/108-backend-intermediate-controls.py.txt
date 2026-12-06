@@ -1,0 +1,51 @@
+import base64, copy, hashlib, json, sys
+from pathlib import Path
+sys.path.insert(0,'/workspace/scratch/anv-backend-publication-final-nqcltli5/harness')
+from publication_matrix import validate_case, parse_case
+from test_publication_matrix import positive, IMAGE, ORIGINAL, BINDING
+
+name='cancel:exec-terminal-ack'
+def accept(row):
+    try:validate_case(row,name,IMAGE,ORIGINAL,BINDING)
+    except (AssertionError,ValueError,KeyError,TypeError):return False
+    return True
+
+def rewrite_records(row,change=None,whitespace=False):
+    records=[json.loads(base64.b64decode(v)) for v in row['published_records']]
+    if change:change(records)
+    raw=[]
+    for i,r in enumerate(records):
+        r['previous_file_identity']=records[i-1]['file_identity'] if i else ''
+        r['previous_sha256']=hashlib.sha256(raw[-1]).hexdigest() if i else ''
+        value=json.dumps(r,separators=(',',':')).encode()
+        raw.append((b' '+value) if whitespace else value)
+    row['published_records']=[base64.b64encode(v).decode() for v in raw]
+    row['publication_tail']=row['published_records'][-1]
+    for event in row['trace']:
+        count=event['prefix']['record_count'];event['prefix']['tail_sha256']=hashlib.sha256(raw[count-1]).hexdigest()
+
+results={}
+row=positive(name);stream=row['wire']['terminal_stream_receipts'][0]
+data=base64.b64decode(stream['response']).replace(b'Connection: Upgrade\r\n',b'Connection: Upgrade\r\nContent-Length: 0\r\n')
+stream.update(response=base64.b64encode(data).decode(),response_bytes=len(data))
+results['forbidden-content-length-101']=accept(row)
+row=positive(name);rewrite_records(row,lambda r:r[1].update(unexpected_field=True))
+results['unknown-journal-field']=accept(row)
+row=positive(name);rewrite_records(row,whitespace=True)
+results['noncanonical-journal-leading-whitespace']=accept(row)
+row=positive(name);rewrite_records(row,lambda r:r[7]['retirement'].update(nodes=[]))
+results['empty-native-locator-nodes']=accept(row)
+row=positive(name);stdout=('ANV_PUBLICATION_MATRIX_OBSERVATION='+json.dumps(row)+'\n--- PASS: TestPodmanPublicationMatrix (42.00s)\nPASS\nFAIL\n').encode()
+try:parse_case(stdout,name,IMAGE,ORIGINAL,BINDING)
+except (AssertionError,ValueError,KeyError,TypeError):results['global-fail-trailer']=False
+else:results['global-fail-trailer']=True
+print(json.dumps(results,indent=2))
+assert not any(results.values())
+for label,change in [
+    ('actual-empty-cgroup-nodes',lambda r:r[7]['retirement'].update(cgroup_nodes=[])),
+    ('reordered-intent-binding',lambda r:r[0]['intent'].update(binding=dict(reversed(list(r[0]['intent']['binding'].items()))))),
+    ('float-intent-binding-version',lambda r:r[0]['intent']['binding'].update(version=2.0)),
+    ('reordered-native-init',lambda r:r[7]['retirement'].update(init=dict(reversed(list(r[7]['retirement']['init'].items()))))),
+    ('float-native-init-pid',lambda r:r[7]['retirement']['init'].update(pid=float(r[7]['retirement']['init']['pid']))),
+]:
+    row=positive(name);rewrite_records(row,change);print(label,accept(row))

@@ -1,0 +1,948 @@
+{
+  "source_commit": "1ed79730a29eb52b67c294e700c7af45747697e2",
+  "scope": "actual mechanism/capability/first15cases pass; binary refuses/no patch but harness diagnostic assertion fails; remaining5cases unexecuted; complete workflow unqualified",
+  "rows": [
+    {
+      "arch": "amd64",
+      "artifact_id": 15662479421,
+      "run_id": 46990494727,
+      "zip": "132-initial-amd64.zip",
+      "zip_sha256": "640cda007a9d9bf888fbe40334981d10c42f5c56ac409601554cba5670eba899",
+      "observation": {
+        "guest_mount_eperm": true,
+        "guest_mount_id": 415,
+        "guest_root_flags": [
+          "ro,relatime"
+        ],
+        "guest_table_bytes": 3069,
+        "guest_table_sha256": "50c1ac322286ad8e68571d487e8631a431ddde93e42c57b4bc0c10d2cddaea70",
+        "guest_work_rows": [
+          "415 407 0:52 / /work rw,nosuid,nodev,relatime master:191 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+        ],
+        "host_mount_id": 252,
+        "host_work_rows": [
+          "252 34 0:52 / /var/lib/docker/volumes/anv-work-cdffbd5a75bb2ca96bfd17428f62c76f/_data rw,nosuid,nodev,relatime shared:191 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+        ],
+        "image": "sha256:318d0c313ca2c010dc1084a730f08b3850d63dcfd9ae229655309f74bee1b39f",
+        "native_capture_pass": true,
+        "original_cid": "3de2821df2f91cd2960860fe2578e759dee6b9f73f7b4923f18321ed416b3cbb",
+        "original_frozen_brackets_verified": true,
+        "original_handles_closed": true,
+        "original_tmpfs_device": 52,
+        "original_tmpfs_inode": 1,
+        "propagation_control": {
+          "candidate_crossing_refused": true,
+          "changed_expectation_refused": true,
+          "current_and_collection_refused": true,
+          "guest_child_observed": true,
+          "guest_marker_visible": true,
+          "guest_propagation": "master:191",
+          "host_marker_read_positive": true,
+          "original_state_restored": true
+        },
+        "resources_restored": true,
+        "scope": "source-free metadata observation only",
+        "transaction": "cdffbd5a75bb2ca96bfd17428f62c76f"
+      },
+      "producer_report": {
+        "classification": "ACTUAL_NATIVE_LINUX_DOCKER_REVIEWED_TEXT_COMPONENT_ONLY",
+        "qualification_pass": false,
+        "full_product_completion": false,
+        "online_agent_qualified": false,
+        "generic_agent_qualified": false,
+        "experimental_native_docker_commands_callable": true,
+        "release_qualified": false,
+        "podman_workflow_admitted": false,
+        "source_commit": "1ed79730a29eb52b67c294e700c7af45747697e2",
+        "source_tree": "a73db0e3145a892365a4f487c470d29b5d0fb9c7",
+        "source_checkout_clean": true,
+        "driver_sha256": "7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+        "binary_sha256": "655ece1dde8fda1b195a89b0308e5da1d1354f04b4da75d04b8406aa2d8d9141",
+        "host": {
+          "system": "Linux",
+          "machine": "x86_64",
+          "kernel": "7.0.0-1018-aws",
+          "uid": 0
+        },
+        "image_id": "sha256:318d0c313ca2c010dc1084a730f08b3850d63dcfd9ae229655309f74bee1b39f",
+        "cases": [
+          {
+            "case": "legacy-full",
+            "mode": "full",
+            "projected": false,
+            "terminal": false,
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "e0d26808952166ab5595426f096a5e4aefc4706a4d0fd9e94a649b25d66d6b08",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "signed-full",
+            "mode": "full",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "ffeaadc6c47e30471a85bac1ecbeae45",
+            "original_journal_container": "fdbce1200e22f9eba0cbd9e0a971052a67f7eb70d3ce42a11f26b26adac50988",
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "e0d26808952166ab5595426f096a5e4aefc4706a4d0fd9e94a649b25d66d6b08",
+            "stderr_sha256": "81a4e4996ec58bed3d71a393c5f634e1e1d0994ec45daee2cb1889d40347aac5",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "signed-background",
+            "mode": "full-bg",
+            "projected": true,
+            "terminal": false,
+            "writer_freeze_control": {
+              "exact_cid": "7b2ed0a193fdef7e05b6e6dd36cc7276c0dbbf75759d4cb54029edf02af29183",
+              "moving_values": [
+                "12",
+                "22"
+              ],
+              "paused_values": [
+                "37",
+                "37",
+                "37"
+              ],
+              "resumed_values": [
+                "39",
+                "48"
+              ],
+              "effective_freeze_events": {
+                "populated": "1",
+                "frozen": "1"
+              },
+              "scope": "separate same-CID live writer mechanism control before tool completion; final collection has its own original native gates"
+            },
+            "runtime_transaction": "e58b893e536ff2bfa6e6a954bd4831b1",
+            "original_journal_container": "7b2ed0a193fdef7e05b6e6dd36cc7276c0dbbf75759d4cb54029edf02af29183",
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "48d80d20dfaa03b508d699dc60c54d426cc441cdd835403ea0a5bd7258ee985d",
+            "stderr_sha256": "758a3836515b1df6b5b2c34c83d91998881991f6fd0ec49b11af0b39cfecb67c",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "legacy-pty",
+            "mode": "pty-full",
+            "projected": false,
+            "terminal": true,
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "2f7a6a9106394bf7b24fa930542a6ad2ca9455706822650e2a1c8c1b2c453130",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": true
+          },
+          {
+            "case": "signed-pty",
+            "mode": "pty-full",
+            "projected": true,
+            "terminal": true,
+            "runtime_transaction": "9a05a4829cd9959b0fd9c20b6c7f15f1",
+            "original_journal_container": "f86f4140962c941d455a984877e3060683ee998c2dea35e0789b627d6b54f9e7",
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "2f7a6a9106394bf7b24fa930542a6ad2ca9455706822650e2a1c8c1b2c453130",
+            "stderr_sha256": "42ec0180629e2bd3893a2473f7e4d2df61ce5ab62b66c4453152e682d66fd785",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": true
+          },
+          {
+            "case": "all-deleted",
+            "mode": "all-deleted",
+            "projected": false,
+            "terminal": false,
+            "patch_sha256": "8b3b1ced59c785b51a26a1c090f17dbe2ef0ec981201128abe367398b66bc2f7",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "4510356bab2662881b069173cae4eb93c9c16fda2bb6f5cb6c2f877fac53c9bf",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "noop",
+            "mode": "noop",
+            "projected": false,
+            "terminal": false,
+            "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "18d6398801c004fe8fbf2208eaf3109f31b3578be190ba1c703da8537fa77ff3",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "stream-failure",
+            "mode": "stream-failure",
+            "projected": false,
+            "terminal": false,
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 1,
+            "stdout_sha256": "04ad1ad99a4e6c56e44bb5080625d47d78a1ef54d040a4a8f37ebc437f50d0dc",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "socket-delete",
+            "mode": "socket-delete",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "52763955899e3d4a9a06214886a6c1b0",
+            "original_journal_container": "4a0c59965b5449a64bc06f550dd51c603b465ce04c0a6da20248085b79348e85",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "42acf6ec166dbf4a28b3e7b5f6907be769f69b1925be71efa4c1900fd8669408",
+            "stderr_sha256": "7ea40597b0e18ba94b6839c69685180d3d51cdcb32f7417e7feceea417076eb5",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "socket-create",
+            "mode": "socket-create",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "026d0993b3d2fde39cbb3d8e74d3ffae",
+            "original_journal_container": "0fd550c14c1c019df481adb6f64f8f75e6c0ba148a2cb69b6dc97784d67e106e",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "3a2831e52912f53c544d3746348f68a50e372c98dd65bd23fa02742d87daafd1",
+            "stderr_sha256": "4dd9d0327115101bf018fb28cefcbdb6149a06c6f06b0ffe61c0a49791e6d5a4",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "fifo",
+            "mode": "fifo",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "10c5f11791e1c9151b3a950a6c42d869",
+            "original_journal_container": "c538f4220685520a420622542cfc515ddceab5ee568fcbbbe0399a351b426b13",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "6017fdca6d521edca8f86184ab8c20ce28ef3f5bc21b92a98265dde055543dba",
+            "stderr_sha256": "8ad56fd98d2954bae2cde058d3785821ea3c96cc6286823064ac6f1289b39603",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "symlink",
+            "mode": "symlink",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "cc3a3517ca84fd05432fa6e68afe8635",
+            "original_journal_container": "3ff66688623ff7861289ddf0ec76fb75bd94f47d3d5daae03fad3238359e9fa1",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "7a95d6b7fa32874660f3395a255042df4f6ae72a6e1aba01f167ae67c1f023be",
+            "stderr_sha256": "319fff68e99531af166236201bed398f9708779f4505be23e60a31eba62849a4",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "hardlink",
+            "mode": "hardlink",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "3f5c1663e89ece16e9587657cbb13455",
+            "original_journal_container": "0266c82342da82bcbcb102b1159198d2b251b93cae222d6c3fc4193f0965ccbd",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "e70c543f3a09a9bf4e63443b787152e99a1520af998f5ba1e8f02bfd6f11272a",
+            "stderr_sha256": "8276e0f0360615368062d56d53addbf89798f153e4fc1f8baad056d71e5a1347",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "parent-link",
+            "mode": "parent-link",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "a551c6c77ea7dd846ddc43713f3891f4",
+            "original_journal_container": "a11f60663c8c006f50759c24d155292d7612d263e73beb8864e04222e1b4fbca",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "69a88640f79cefe94a9615e50d27e1991c939bb6eec2b963392e791b9e40e6f8",
+            "stderr_sha256": "d0c15deab8e4110d4a249f24791b0bc98ab8feb8bb6e85dd5509c548a7cda8ac",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "oversize",
+            "mode": "oversize",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "a8e6a3466497bca2e6b91619f1a01c11",
+            "original_journal_container": "5c016151f2a79eb058454ceccb850acda5715885e6657d6a0bf625fc0cc445f5",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "f3184a1f0d18bf542d0a9f1ca81f3f011ab9afb319eb19916098473b0dd56454",
+            "stderr_sha256": "3379411b69d7a51a2a7314d7b35f1a88a715cf7e156fca03e1aad610dfbb1f6f",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "binary",
+            "mode": "binary",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "37765be120c69af8549757de44ec6beb",
+            "original_journal_container": "b25f73616430546df0d17e071e28d7814e2e4408f6c9d57ffd071f67ceb08162",
+            "failed": true,
+            "error_type": "AssertionError",
+            "error_message": "b'runtime transaction: 37765be120c69af8549757de44ec6beb\\nANV: operation refused (invalid input, permissions, or incomplete feature)\\n'",
+            "exit_code": 1,
+            "original_termios_restored_before_fixture_cleanup": null
+          }
+        ],
+        "source_free_mount_observation_verified": true,
+        "source_free_mount_capture_pass": true,
+        "source_free_propagation_mechanism_controls_verified": true,
+        "source_free_mount_observation": {
+          "guest_mount_eperm": true,
+          "guest_mount_id": 415,
+          "guest_root_flags": [
+            "ro,relatime"
+          ],
+          "guest_table_bytes": 3069,
+          "guest_table_sha256": "50c1ac322286ad8e68571d487e8631a431ddde93e42c57b4bc0c10d2cddaea70",
+          "guest_work_rows": [
+            "415 407 0:52 / /work rw,nosuid,nodev,relatime master:191 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+          ],
+          "host_mount_id": 252,
+          "host_work_rows": [
+            "252 34 0:52 / /var/lib/docker/volumes/anv-work-cdffbd5a75bb2ca96bfd17428f62c76f/_data rw,nosuid,nodev,relatime shared:191 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+          ],
+          "image": "sha256:318d0c313ca2c010dc1084a730f08b3850d63dcfd9ae229655309f74bee1b39f",
+          "native_capture_pass": true,
+          "original_cid": "3de2821df2f91cd2960860fe2578e759dee6b9f73f7b4923f18321ed416b3cbb",
+          "original_frozen_brackets_verified": true,
+          "original_handles_closed": true,
+          "original_tmpfs_device": 52,
+          "original_tmpfs_inode": 1,
+          "propagation_control": {
+            "candidate_crossing_refused": true,
+            "changed_expectation_refused": true,
+            "current_and_collection_refused": true,
+            "guest_child_observed": true,
+            "guest_marker_visible": true,
+            "guest_propagation": "master:191",
+            "host_marker_read_positive": true,
+            "original_state_restored": true
+          },
+          "resources_restored": true,
+          "scope": "source-free metadata observation only",
+          "transaction": "cdffbd5a75bb2ca96bfd17428f62c76f"
+        },
+        "native_root_primitive_controls_verified": true,
+        "native_primitive_log_sha256": "8c732b4d47921c835d7dfcf373142426a4e01441ca3c8e4375c57b9cca12ddd2",
+        "docker_version": {
+          "Client": {
+            "Platform": {
+              "Name": "Docker Engine - Community"
+            },
+            "Version": "28.0.4",
+            "ApiVersion": "1.48",
+            "DefaultAPIVersion": "1.48",
+            "GitCommit": "b8034c0",
+            "GoVersion": "go1.23.7",
+            "Os": "linux",
+            "Arch": "amd64",
+            "BuildTime": "Tue Mar 25 15:07:16 2025",
+            "Context": "default"
+          },
+          "Server": {
+            "Platform": {
+              "Name": "Docker Engine - Community"
+            },
+            "Components": [
+              {
+                "Name": "Engine",
+                "Version": "28.0.4",
+                "Details": {
+                  "ApiVersion": "1.48",
+                  "Arch": "amd64",
+                  "BuildTime": "Tue Mar 25 15:07:16 2025",
+                  "Experimental": "false",
+                  "GitCommit": "6430e49",
+                  "GoVersion": "go1.23.7",
+                  "KernelVersion": "7.0.0-1018-aws",
+                  "MinAPIVersion": "1.24",
+                  "Os": "linux"
+                }
+              },
+              {
+                "Name": "containerd",
+                "Version": "v2.4.2",
+                "Details": {
+                  "GitCommit": "b7a25261e029d68978bbf290df0a62fc819b3c51"
+                }
+              },
+              {
+                "Name": "runc",
+                "Version": "1.5.3",
+                "Details": {
+                  "GitCommit": "v1.5.3-0-g46365c62"
+                }
+              },
+              {
+                "Name": "docker-init",
+                "Version": "0.19.0",
+                "Details": {
+                  "GitCommit": "de40ad0"
+                }
+              }
+            ],
+            "Version": "28.0.4",
+            "ApiVersion": "1.48",
+            "MinAPIVersion": "1.24",
+            "GitCommit": "6430e49",
+            "GoVersion": "go1.23.7",
+            "Os": "linux",
+            "Arch": "amd64",
+            "KernelVersion": "7.0.0-1018-aws",
+            "BuildTime": "2025-03-25T15:07:16.000000000+00:00"
+          }
+        },
+        "synthetic_capability_and_cleanup_check_passed": true,
+        "same_probe_host_only_inherited_handle_positive_and_negative": true,
+        "failure": {
+          "type": "AssertionError",
+          "message": "b'runtime transaction: 37765be120c69af8549757de44ec6beb\\nANV: operation refused (invalid input, permissions, or incomplete feature)\\n'",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/ANV/ANV/harness/reviewed_workspace.py\", line 284, in <module>\n    assert diagnostic==phase,stderr\n           ^^^^^^^^^^^^^^^^^\nAssertionError: b'runtime transaction: 37765be120c69af8549757de44ec6beb\\nANV: operation refused (invalid input, permissions, or incomplete feature)\\n'\n"
+        },
+        "finite_evidence_publication_verified": true
+      }
+    },
+    {
+      "arch": "arm64",
+      "artifact_id": 15665690067,
+      "run_id": 46990494727,
+      "zip": "132-initial-arm64.zip",
+      "zip_sha256": "b3f1d5e2ff2b2d2c06bb151a2cbff59c7f05376e8cbe0fa0ed51f76f7be94fe5",
+      "observation": {
+        "guest_mount_eperm": true,
+        "guest_mount_id": 431,
+        "guest_root_flags": [
+          "ro,relatime"
+        ],
+        "guest_table_bytes": 3030,
+        "guest_table_sha256": "d95829fad7b986d67223a4b2bde9647df1e947aff04a06062b47514db3631ea7",
+        "guest_work_rows": [
+          "431 423 0:54 / /work rw,nosuid,nodev,relatime master:323 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+        ],
+        "host_mount_id": 382,
+        "host_work_rows": [
+          "382 30 0:54 / /var/lib/docker/volumes/anv-work-0213b0f1d6db6881d612d609fb820917/_data rw,nosuid,nodev,relatime shared:323 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+        ],
+        "image": "sha256:84197a9a61ca0ab83a0c6102788737e06be0c67e017c75a5ff8ce969b9285c3a",
+        "native_capture_pass": true,
+        "original_cid": "c666491564077e64817250bbe1d96fce9a6af344be2f07bc6a944cb9ecd7af56",
+        "original_frozen_brackets_verified": true,
+        "original_handles_closed": true,
+        "original_tmpfs_device": 54,
+        "original_tmpfs_inode": 1,
+        "propagation_control": {
+          "candidate_crossing_refused": true,
+          "changed_expectation_refused": true,
+          "current_and_collection_refused": true,
+          "guest_child_observed": true,
+          "guest_marker_visible": true,
+          "guest_propagation": "master:323",
+          "host_marker_read_positive": true,
+          "original_state_restored": true
+        },
+        "resources_restored": true,
+        "scope": "source-free metadata observation only",
+        "transaction": "0213b0f1d6db6881d612d609fb820917"
+      },
+      "producer_report": {
+        "classification": "ACTUAL_NATIVE_LINUX_DOCKER_REVIEWED_TEXT_COMPONENT_ONLY",
+        "qualification_pass": false,
+        "full_product_completion": false,
+        "online_agent_qualified": false,
+        "generic_agent_qualified": false,
+        "experimental_native_docker_commands_callable": true,
+        "release_qualified": false,
+        "podman_workflow_admitted": false,
+        "source_commit": "1ed79730a29eb52b67c294e700c7af45747697e2",
+        "source_tree": "a73db0e3145a892365a4f487c470d29b5d0fb9c7",
+        "source_checkout_clean": true,
+        "driver_sha256": "7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+        "binary_sha256": "058d2d9e728771b420f4870fa4e2efebcbe3db93a3a603328b673fe2e4ab359b",
+        "host": {
+          "system": "Linux",
+          "machine": "aarch64",
+          "kernel": "7.0.0-1020-azure",
+          "uid": 0
+        },
+        "image_id": "sha256:84197a9a61ca0ab83a0c6102788737e06be0c67e017c75a5ff8ce969b9285c3a",
+        "cases": [
+          {
+            "case": "legacy-full",
+            "mode": "full",
+            "projected": false,
+            "terminal": false,
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "3286076598e442867eead283371506e4f321fcd5e535eea968741cf27a5854db",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "signed-full",
+            "mode": "full",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "1b2d8be51c5afe5e2d3b8af1f539bc64",
+            "original_journal_container": "eb65874041fe01b582888c71e44ffd9d0064f37782b24f2e57916c10a5a7c099",
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "3286076598e442867eead283371506e4f321fcd5e535eea968741cf27a5854db",
+            "stderr_sha256": "93483cbe65b7caa83773cef98a2553509908cbe08d8809eab34eed91557fdc17",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "signed-background",
+            "mode": "full-bg",
+            "projected": true,
+            "terminal": false,
+            "writer_freeze_control": {
+              "exact_cid": "07cfc472bbe744de3eec8164fef431bcbb8bddebca27089c7a7066ac97c46890",
+              "moving_values": [
+                "18",
+                "27"
+              ],
+              "paused_values": [
+                "44",
+                "44",
+                "44"
+              ],
+              "resumed_values": [
+                "46",
+                "56"
+              ],
+              "effective_freeze_events": {
+                "populated": "1",
+                "frozen": "1"
+              },
+              "scope": "separate same-CID live writer mechanism control before tool completion; final collection has its own original native gates"
+            },
+            "runtime_transaction": "274712540df1d0f389e716b243114b87",
+            "original_journal_container": "07cfc472bbe744de3eec8164fef431bcbb8bddebca27089c7a7066ac97c46890",
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "39500814f24b8921a6b5b411ae64726928137342dff5c0c704b7f030dcd03a05",
+            "stderr_sha256": "fd6af6cca6dc1cf708d225e47c9d7692988680c282237f849d14817fc7e8174a",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "legacy-pty",
+            "mode": "pty-full",
+            "projected": false,
+            "terminal": true,
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "b604dd48e201dc50270de4ab335f7ffbfa74b0325d714afecd9d963bcea05567",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": true
+          },
+          {
+            "case": "signed-pty",
+            "mode": "pty-full",
+            "projected": true,
+            "terminal": true,
+            "runtime_transaction": "9f36a8c450232e55fef4e17f5848c3a7",
+            "original_journal_container": "0d631ac97e497840bbc8b11d87b3923916ecfd4feae15cab7487b7ca2d8fb373",
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "b604dd48e201dc50270de4ab335f7ffbfa74b0325d714afecd9d963bcea05567",
+            "stderr_sha256": "68d637f537ed01f92b723c9560bb470035a533e5b9bd1d2a05709ab54f3768b6",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": true
+          },
+          {
+            "case": "all-deleted",
+            "mode": "all-deleted",
+            "projected": false,
+            "terminal": false,
+            "patch_sha256": "8b3b1ced59c785b51a26a1c090f17dbe2ef0ec981201128abe367398b66bc2f7",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "4d8874439027c708d2e6a11a4029d0db97f9e46527de6f5635df9bc1125ce7bb",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "noop",
+            "mode": "noop",
+            "projected": false,
+            "terminal": false,
+            "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 0,
+            "stdout_sha256": "888f1db9f1ff6f41307a5da88ac8cb25486f72e28cd4b1d08ca97275eb97fdb4",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "stream-failure",
+            "mode": "stream-failure",
+            "projected": false,
+            "terminal": false,
+            "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+            "manual_application_exact_tree_verified": true,
+            "exit_code": 1,
+            "stdout_sha256": "c5d0c9617a2dcf67104c013fe09e542a9483152bb269e5623af30fc4d143dc5c",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "socket-delete",
+            "mode": "socket-delete",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "265f3e8348f3c810a846f3d821f393a1",
+            "original_journal_container": "a8311e797ad4f1fa783c642fed43357175ebcd00af8bd9db79a11d6f962518bf",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "b5834316fd93ca5191156347a8be1dfbf897552bcb0e1482981ed6706935ae26",
+            "stderr_sha256": "23d7127f02b9efe6e97525108a694f135fdc28e3d4fe9d9458cfd5a5d7584b78",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "socket-create",
+            "mode": "socket-create",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "ac4e65249ab6838a4040cfbf58afc128",
+            "original_journal_container": "62403c59a2a8ef25ba9881bbddff189aa348e13090e134b46d2404e11b8a4336",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "abe5b35b09fcb76754b2ba0dc61a0c589a1fb6a1925c47f5d3b9b29ed7c55fca",
+            "stderr_sha256": "ab6fbd0c5a36b4eb8cb0b6fded7d6e6460f0f50f7020b51967b008f6b3764494",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "fifo",
+            "mode": "fifo",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "e3cadecfd238c51b4440a9ad3d692c6e",
+            "original_journal_container": "45f9830332ee130404e4a871bd28b0b2fb72ed758a1df36d2a2310a0cd130edf",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "64ddac5e2cf4c0a121cdad444772ecd02501e51f7da6f72f53c95e74de21bed9",
+            "stderr_sha256": "d84aa24d679d03dcff7016a92839ad075ab6514acbe80dab79a9ff22e4b721cf",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "symlink",
+            "mode": "symlink",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "777e92bf78c7c7bae96280d3885072ab",
+            "original_journal_container": "d0347958fef7a44619795fda6fc3242b1eefe3dcd3d9661909ba60d79e1aee62",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "0b4ccbfe206987ae0b317207c48c4fca9987f30471dbf8496728cf18dcb5231f",
+            "stderr_sha256": "4103e1a491322de8e1b22adfc73f4c9d8a83639f6a81d170d18ff579926b5db5",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "hardlink",
+            "mode": "hardlink",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "642ef79a65794c7e0dea4da1f2e8769a",
+            "original_journal_container": "44b9fcf2e680270fabb6f082253354a2ab2c4d4aa74aa86f31c8588a11c503bf",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "31915ac5578caecee8167ee51b579e1299e5b16417b772f33337b0b06a2daed3",
+            "stderr_sha256": "ef809e9381f6038777d63dda99dd0e4238ce37e9bb886833786eaf76d7b799a0",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "parent-link",
+            "mode": "parent-link",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "3e6241f6546318e52cfc7841e1d55aae",
+            "original_journal_container": "09e6a7af0c1d7069d68c5bf07215fbdf942db62f46b4d8159cb584dcc1a239f4",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "81c1b0bad7e6f02c9fac27fd2cb2ae9641e16132ae4e94588d3e88198d701a07",
+            "stderr_sha256": "08af0a722feaef65566171960e0bedf5263b8fef72964cb63dde96bc2629c694",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "oversize",
+            "mode": "oversize",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "a4dbd65cb147e306d4d16607313a3c76",
+            "original_journal_container": "26f8d63a7d66be8895034b0f0f0b221dac4d794b064bc37755b8ef4baab106fe",
+            "refused_without_patch": true,
+            "exit_code": 1,
+            "stdout_sha256": "20ba250ad693dc77d10358deda8df04cd08a86a37a692cb4ddcf8a4513032744",
+            "stderr_sha256": "9ee75142775cc5332aedb35a32da7981a038b639a65476a177e77be93c9b8d5e",
+            "original_source_retained": true,
+            "exact_resource_sets_restored": true,
+            "original_identity_mode_mtime_retained": true,
+            "complete_transcript_eof_verified": true,
+            "original_termios_restored": null
+          },
+          {
+            "case": "binary",
+            "mode": "binary",
+            "projected": true,
+            "terminal": false,
+            "runtime_transaction": "1123ad931c23230ae8493afb14350d21",
+            "original_journal_container": "e10a9383dc9e1e0973c39eade2262b245ea7f93e0c8c2e20269e74c995cfc3fe",
+            "failed": true,
+            "error_type": "AssertionError",
+            "error_message": "b'runtime transaction: 1123ad931c23230ae8493afb14350d21\\nANV: operation refused (invalid input, permissions, or incomplete feature)\\n'",
+            "exit_code": 1,
+            "original_termios_restored_before_fixture_cleanup": null
+          }
+        ],
+        "source_free_mount_observation_verified": true,
+        "source_free_mount_capture_pass": true,
+        "source_free_propagation_mechanism_controls_verified": true,
+        "source_free_mount_observation": {
+          "guest_mount_eperm": true,
+          "guest_mount_id": 431,
+          "guest_root_flags": [
+            "ro,relatime"
+          ],
+          "guest_table_bytes": 3030,
+          "guest_table_sha256": "d95829fad7b986d67223a4b2bde9647df1e947aff04a06062b47514db3631ea7",
+          "guest_work_rows": [
+            "431 423 0:54 / /work rw,nosuid,nodev,relatime master:323 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+          ],
+          "host_mount_id": 382,
+          "host_work_rows": [
+            "382 30 0:54 / /var/lib/docker/volumes/anv-work-0213b0f1d6db6881d612d609fb820917/_data rw,nosuid,nodev,relatime shared:323 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64"
+          ],
+          "image": "sha256:84197a9a61ca0ab83a0c6102788737e06be0c67e017c75a5ff8ce969b9285c3a",
+          "native_capture_pass": true,
+          "original_cid": "c666491564077e64817250bbe1d96fce9a6af344be2f07bc6a944cb9ecd7af56",
+          "original_frozen_brackets_verified": true,
+          "original_handles_closed": true,
+          "original_tmpfs_device": 54,
+          "original_tmpfs_inode": 1,
+          "propagation_control": {
+            "candidate_crossing_refused": true,
+            "changed_expectation_refused": true,
+            "current_and_collection_refused": true,
+            "guest_child_observed": true,
+            "guest_marker_visible": true,
+            "guest_propagation": "master:323",
+            "host_marker_read_positive": true,
+            "original_state_restored": true
+          },
+          "resources_restored": true,
+          "scope": "source-free metadata observation only",
+          "transaction": "0213b0f1d6db6881d612d609fb820917"
+        },
+        "native_root_primitive_controls_verified": true,
+        "native_primitive_log_sha256": "2b954aa8025c4eb6f14475e2514766e2a12b8d3c1b02ba0312b088c91f835bdc",
+        "docker_version": {
+          "Client": {
+            "Platform": {
+              "Name": "Docker Engine - Community"
+            },
+            "Version": "28.0.4",
+            "ApiVersion": "1.48",
+            "DefaultAPIVersion": "1.48",
+            "GitCommit": "b8034c0",
+            "GoVersion": "go1.23.7",
+            "Os": "linux",
+            "Arch": "arm64",
+            "BuildTime": "Tue Mar 25 15:07:55 2025",
+            "Context": "default"
+          },
+          "Server": {
+            "Platform": {
+              "Name": "Docker Engine - Community"
+            },
+            "Components": [
+              {
+                "Name": "Engine",
+                "Version": "28.0.4",
+                "Details": {
+                  "ApiVersion": "1.48",
+                  "Arch": "arm64",
+                  "BuildTime": "Tue Mar 25 15:07:55 2025",
+                  "Experimental": "false",
+                  "GitCommit": "6430e49",
+                  "GoVersion": "go1.23.7",
+                  "KernelVersion": "7.0.0-1020-azure",
+                  "MinAPIVersion": "1.24",
+                  "Os": "linux"
+                }
+              },
+              {
+                "Name": "containerd",
+                "Version": "v2.4.2",
+                "Details": {
+                  "GitCommit": "b7a25261e029d68978bbf290df0a62fc819b3c51"
+                }
+              },
+              {
+                "Name": "runc",
+                "Version": "1.5.3",
+                "Details": {
+                  "GitCommit": "v1.5.3-0-g46365c62"
+                }
+              },
+              {
+                "Name": "docker-init",
+                "Version": "0.19.0",
+                "Details": {
+                  "GitCommit": "de40ad0"
+                }
+              }
+            ],
+            "Version": "28.0.4",
+            "ApiVersion": "1.48",
+            "MinAPIVersion": "1.24",
+            "GitCommit": "6430e49",
+            "GoVersion": "go1.23.7",
+            "Os": "linux",
+            "Arch": "arm64",
+            "KernelVersion": "7.0.0-1020-azure",
+            "BuildTime": "2025-03-25T15:07:55.000000000+00:00"
+          }
+        },
+        "synthetic_capability_and_cleanup_check_passed": true,
+        "same_probe_host_only_inherited_handle_positive_and_negative": true,
+        "failure": {
+          "type": "AssertionError",
+          "message": "b'runtime transaction: 1123ad931c23230ae8493afb14350d21\\nANV: operation refused (invalid input, permissions, or incomplete feature)\\n'",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/ANV/ANV/harness/reviewed_workspace.py\", line 284, in <module>\n    assert diagnostic==phase,stderr\n           ^^^^^^^^^^^^^^^^^\nAssertionError: b'runtime transaction: 1123ad931c23230ae8493afb14350d21\\nANV: operation refused (invalid input, permissions, or incomplete feature)\\n'\n"
+        },
+        "finite_evidence_publication_verified": true
+      }
+    }
+  ]
+}

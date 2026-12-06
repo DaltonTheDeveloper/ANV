@@ -1,0 +1,80 @@
+{
+  "classification": "DEFAULT_GENERATED_CONTEXT_BYTE_AND_MODE_IDENTICAL",
+  "comparison_revision": "a734844",
+  "fixture": "same inert archive and same approved lock bytes; no SDK download or execution",
+  "committed_codex_lock_sha256": "6c6371985cd6804df6bf44133a03602ff3ccd66ab5e227ba42f2380d1845963e",
+  "committed_wrapper_bytes_identical": true,
+  "files": {
+    "anv-codex-tui-bootstrap": {
+      "bytes": 12480,
+      "sha256": "992162808b0a2fa733fe7fc658feda8c35939bf2337c86072b3191cec0e04d3b",
+      "mode": "0o555"
+    },
+    "anv-codex-agent-pty": {
+      "bytes": 5825,
+      "sha256": "0a7e39bc25ff837e6811e8cff0496da6f858e6a9de1af25cbdfff2054426420a",
+      "mode": "0o555"
+    },
+    "package.json": {
+      "bytes": 45,
+      "sha256": "0b6c605b9c677634a7f554f6d271144afc6c7a92812104fe12853925664319ee",
+      "mode": "0o444"
+    },
+    "anv_codex_terminal.py": {
+      "bytes": 13666,
+      "sha256": "9cdc0e836380cf0f03d7c3cf3ca0a358c24451bb5935443108cbb8848a592f72",
+      "mode": "0o555"
+    },
+    "anv-codex-agent": {
+      "bytes": 6231,
+      "sha256": "915dabdf0e3466519dc52079de095982ed724af0218c900dc261f5683baccc51",
+      "mode": "0o555"
+    },
+    "context.json": {
+      "bytes": 2503,
+      "sha256": "f2b87e135fd7a10a45689d112210c101a1d026695466d5d081628aedf9188829",
+      "mode": "0o600"
+    },
+    "anv-online-verify": {
+      "bytes": 8396,
+      "sha256": "d6a48327932884169db65482de4e78f7785df15dd8b806e866b75ea152e69602",
+      "mode": "0o555"
+    },
+    "Dockerfile": {
+      "bytes": 978,
+      "sha256": "fb1bba99106c36fa979c0e9254b90655e32e40f39c8766aa044daf0100b5af46",
+      "mode": "0o600"
+    },
+    "README.upstream.md": {
+      "bytes": 45,
+      "sha256": "0b6c605b9c677634a7f554f6d271144afc6c7a92812104fe12853925664319ee",
+      "mode": "0o444"
+    },
+    "vendor/x86_64-unknown-linux-musl/codex-package.json": {
+      "bytes": 45,
+      "sha256": "0b6c605b9c677634a7f554f6d271144afc6c7a92812104fe12853925664319ee",
+      "mode": "0o444"
+    },
+    "vendor/x86_64-unknown-linux-musl/codex-resources/bwrap": {
+      "bytes": 45,
+      "sha256": "0b6c605b9c677634a7f554f6d271144afc6c7a92812104fe12853925664319ee",
+      "mode": "0o555"
+    },
+    "vendor/x86_64-unknown-linux-musl/bin/codex": {
+      "bytes": 45,
+      "sha256": "0b6c605b9c677634a7f554f6d271144afc6c7a92812104fe12853925664319ee",
+      "mode": "0o555"
+    },
+    "vendor/x86_64-unknown-linux-musl/bin/codex-code-mode-host": {
+      "bytes": 45,
+      "sha256": "0b6c605b9c677634a7f554f6d271144afc6c7a92812104fe12853925664319ee",
+      "mode": "0o555"
+    },
+    "vendor/x86_64-unknown-linux-musl/codex-path/rg": {
+      "bytes": 45,
+      "sha256": "0b6c605b9c677634a7f554f6d271144afc6c7a92812104fe12853925664319ee",
+      "mode": "0o555"
+    }
+  },
+  "all_generated_files_exactly_equal": true
+}

@@ -1,0 +1,368 @@
+{
+  "source_head": "663f2c58f4b1a108c2eeaabe862e5dd78b3cc414",
+  "run": 47615735606,
+  "job": 145975352482,
+  "artifact_id": 15973466177,
+  "zip_bytes": 1738,
+  "zip_sha256": "18013d0c97cc4b7a854f7122ad9297477761b37eee427e439a9badedc6aceaba",
+  "member": "public-trusted-application-acceptance.json",
+  "member_bytes": 5627,
+  "member_sha256": "d5dab2f6dec646e6bfbea30d09470ed24ec6722fd14258ebed659ca248659c09",
+  "strict_closed_failure_receipt_validated": true,
+  "fixed_failure_stage": "selected-a-run",
+  "last_stderr_classification": "EXACT_EXISTING_GENERIC_REFUSAL_BY_LENGTH_AND_HASH_ONLY",
+  "last_command": {
+    "stage": "selected-a-run",
+    "outcome": "completed",
+    "exit_code": 1,
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 75,
+    "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+  },
+  "ordered_command_metadata": [
+    {
+      "stage": "public-image-inspection",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 1980,
+      "stdout_sha256": "8c30c11de642fa5528cfb5bd11929edd4be7d364c09b7b1d7d8cf104e5263a0f",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "public-image-inspection",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 1865,
+      "stdout_sha256": "13f8e2fdb5117571125e522a472c07e668494a3bacac265eed40837f12279386",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "owner-uid",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 5,
+      "stdout_sha256": "d6a1a767319c3bf2a337b16e3a14916f63e432872e0f8df1cb73b32a8b338ae4",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "owner-gid",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 5,
+      "stdout_sha256": "d6a1a767319c3bf2a337b16e3a14916f63e432872e0f8df1cb73b32a8b338ae4",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "owner-groups",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 5,
+      "stdout_sha256": "d6a1a767319c3bf2a337b16e3a14916f63e432872e0f8df1cb73b32a8b338ae4",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "owner-vault-init",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 36,
+      "stdout_sha256": "366663f23f040e56755c7a95496b14f832ec987f0136efb767cfed06c6cf6a62",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "owner-keygen",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 69,
+      "stdout_sha256": "ebcfadbf84a1c6e4191dbdc9f95f5c10d7913e44699a764ad9457e0598610134",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "owner-authority-init",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 28,
+      "stdout_sha256": "4ed4d3c5bcd60d6f40366f2f20b3b2d3a1d0f5194f63c6d18faf52519f01bc23",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "owner-import",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 9,
+      "stdout_sha256": "db4ad2be31430992bcc7d620722087520d152617c22424e66cb46b25b85a5723",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "owner-application-transport-key",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 81,
+      "stdout_sha256": "0fa89dbc8639afcd43cc6a5e8fc6d2c4ad2b40880813f45223fd1b8861c34ca9",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "application-role-install",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 1052,
+      "stdout_sha256": "9c4cd25926ee12e8e0f2b490c00bfd3dab38fba766cc5cf79655f3fa1f229503",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "application-administrator-description",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 641,
+      "stdout_sha256": "2d9de9d7ec94498fde35ff1244cc3d5429ee305f9531eb6e99b70b4154659fee",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "owner-application-profile",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 65,
+      "stdout_sha256": "5af305967a1589a59b2d871fc9eeb5470ed0acfde8812261002ed82fbb991c10",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "selected-a-plan",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 65,
+      "stdout_sha256": "456aea571c4c72b720688a6702be767742b208fbcf5254a591783ff068c395a6",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "selected-a-review",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 1350,
+      "stdout_sha256": "12121ea2c323a9f919fe2dc36fabd74222f94b9a91482503463eeba14a0fe20d",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "selected-a-approve",
+      "outcome": "completed",
+      "exit_code": 0,
+      "stdout_bytes": 65,
+      "stdout_sha256": "9a9653e54e1d9063794e2bc16b8a9a3b70fee9d9aa8538f3f59210335cf10cb4",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "selected-a-run",
+      "outcome": "completed",
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 75,
+      "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+    }
+  ],
+  "cases_accepted": 0,
+  "owner_uid": 1001,
+  "owner_gid": 1001,
+  "synthetic_keys_created_and_import_used_unlock": true,
+  "synthetic_project_values_generated_and_imported": true,
+  "selected_value_delivery_or_lazy_unlock_during_run": "UNKNOWN_FROM_PUBLIC_RECEIPT",
+  "application_or_agent_isolation_qualification": false,
+  "provider_or_model_used": false,
+  "native_cleanup_or_post_run_original_retention_qualification": false,
+  "full_product_completion": false,
+  "preservation": "Original failed source and receipt retained; no edits, rerun or private/raw stream reads",
+  "record": {
+    "kind": "anv-synthetic-trusted-application-acceptance-1",
+    "classification": "REFUSED_NO_QUALIFICATION",
+    "stage": "selected-a-run",
+    "owner_uid": 1001,
+    "owner_gid": 1001,
+    "application_image": "sha256:a3dbfb9bb27883c4956fd3789ed20c7b2f937abdb5b619ab7e58d5dbea486ebd",
+    "agent_image": "sha256:1dd151a5e3f52e6a94506f74879248844c52d34a74be3697976fc8acf952487b",
+    "manifest_sha256": "c0874a08a8e11807f7c2b0adb4ca7f242376ea735436fa060783c44ef11157c5",
+    "source_binary_sha256": "637e73217d5a66ee71292ea27ff70f6cfe205bcb89fe1256b7ba348997f881e5",
+    "installer_sha256": "e3c802344ca95b1349d6c22d07fe6ca6e8050c6af1b3e10596336ca928b010a3",
+    "guard_control_binary_sha256": "ca9d3b9c784ad18f37ffa066f3e9353cdc5bce0206e2b0494071a7de62b9ca38",
+    "cases": [],
+    "provider_or_model_used": false,
+    "host_application_code_executed": false,
+    "runtime_image_pull": false,
+    "result_or_artifact_authority": false,
+    "general_cleanup_authority": false,
+    "vm_no_share_qualification": false,
+    "full_product_completion": false,
+    "qualification_pass": false,
+    "architecture": "amd64",
+    "images_checked_before_values_generated": true,
+    "commands": [
+      {
+        "stage": "public-image-inspection",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 1980,
+        "stdout_sha256": "8c30c11de642fa5528cfb5bd11929edd4be7d364c09b7b1d7d8cf104e5263a0f",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "public-image-inspection",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 1865,
+        "stdout_sha256": "13f8e2fdb5117571125e522a472c07e668494a3bacac265eed40837f12279386",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "owner-uid",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 5,
+        "stdout_sha256": "d6a1a767319c3bf2a337b16e3a14916f63e432872e0f8df1cb73b32a8b338ae4",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "owner-gid",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 5,
+        "stdout_sha256": "d6a1a767319c3bf2a337b16e3a14916f63e432872e0f8df1cb73b32a8b338ae4",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "owner-groups",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 5,
+        "stdout_sha256": "d6a1a767319c3bf2a337b16e3a14916f63e432872e0f8df1cb73b32a8b338ae4",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "owner-vault-init",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 36,
+        "stdout_sha256": "366663f23f040e56755c7a95496b14f832ec987f0136efb767cfed06c6cf6a62",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "owner-keygen",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 69,
+        "stdout_sha256": "ebcfadbf84a1c6e4191dbdc9f95f5c10d7913e44699a764ad9457e0598610134",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "owner-authority-init",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 28,
+        "stdout_sha256": "4ed4d3c5bcd60d6f40366f2f20b3b2d3a1d0f5194f63c6d18faf52519f01bc23",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "owner-import",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 9,
+        "stdout_sha256": "db4ad2be31430992bcc7d620722087520d152617c22424e66cb46b25b85a5723",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "owner-application-transport-key",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 81,
+        "stdout_sha256": "0fa89dbc8639afcd43cc6a5e8fc6d2c4ad2b40880813f45223fd1b8861c34ca9",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "application-role-install",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 1052,
+        "stdout_sha256": "9c4cd25926ee12e8e0f2b490c00bfd3dab38fba766cc5cf79655f3fa1f229503",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "application-administrator-description",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 641,
+        "stdout_sha256": "2d9de9d7ec94498fde35ff1244cc3d5429ee305f9531eb6e99b70b4154659fee",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "owner-application-profile",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 65,
+        "stdout_sha256": "5af305967a1589a59b2d871fc9eeb5470ed0acfde8812261002ed82fbb991c10",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "selected-a-plan",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 65,
+        "stdout_sha256": "456aea571c4c72b720688a6702be767742b208fbcf5254a591783ff068c395a6",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "selected-a-review",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 1350,
+        "stdout_sha256": "12121ea2c323a9f919fe2dc36fabd74222f94b9a91482503463eeba14a0fe20d",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "selected-a-approve",
+        "outcome": "completed",
+        "exit_code": 0,
+        "stdout_bytes": 65,
+        "stdout_sha256": "9a9653e54e1d9063794e2bc16b8a9a3b70fee9d9aa8538f3f59210335cf10cb4",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "selected-a-run",
+        "outcome": "completed",
+        "exit_code": 1,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 75,
+        "stderr_sha256": "d2623ae9d4b6bd7d1ff354852259a03bf0f2768507d3affccb43830ad62abe3b"
+      }
+    ]
+  }
+}

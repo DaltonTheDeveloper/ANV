@@ -1,0 +1,654 @@
+diff --git a/.github/workflows/podman-work.yml b/.github/workflows/podman-work.yml
+index d464717..de0b9f5 100644
+--- a/.github/workflows/podman-work.yml
++++ b/.github/workflows/podman-work.yml
+@@ -17,7 +17,7 @@ jobs:
+       fail-fast: false
+       matrix:
+         arch: [amd64, arm64]
+-        shard: [legacy, signed, recovery]
++        shard: [legacy, signed, recovery, cli-legacy, cli-signed, finite-legacy-cancel, finite-signed-cancel]
+         include:
+           - runner: ubuntu-24.04
+             arch: amd64
+diff --git a/harness/completion.py b/harness/completion.py
+index 5ab4a11..00149ab 100644
+--- a/harness/completion.py
++++ b/harness/completion.py
+@@ -30,7 +30,7 @@ SOURCE_PATHS = ['cmd', 'internal', 'go.mod', 'go.sum', 'scripts', 'packaging',
+                 'harness/verify_workspace_candidate.py', 'harness/reviewed_candidate.py',
+                 'harness/test_reviewed_candidate.py',
+                 'harness/native', 'harness/native_core.py', 'harness/backendprobe',
+-                'harness/podman_discovery.py', 'harness/podman_work_pty.py', 'harness/podman_service_lifecycle.py',
++                'harness/podman_discovery.py', 'harness/podman_work_pty.py', 'harness/podman_work_finite_cancel.py', 'harness/test_podman_work_finite_cancel.py', 'harness/podman_service_lifecycle.py',
+                 'harness/prepare_podman_ci.py', 'examples/workspace/Dockerfile']
+ 
+ 
+diff --git a/harness/podman_discovery.py b/harness/podman_discovery.py
+index 7794801..1203670 100644
+--- a/harness/podman_discovery.py
++++ b/harness/podman_discovery.py
+@@ -23,6 +23,7 @@ import threading
+ import time
+ import uuid
+ from publication_matrix import case_names as publication_cases, checkpoint as publication_checkpoint, parse_case as parse_publication_case
++from podman_work_finite_cancel import validate_report as validate_finite_cancel_report
+ from podman_work_pty import complete_lines as terminal_complete_lines
+ 
+ PATH = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
+@@ -257,7 +258,7 @@ def main():
+     parser.add_argument('output')
+     parser.add_argument('--managed-service', action='store_true')
+     parser.add_argument('--work-flow', action='store_true')
+-    parser.add_argument('--work-shard', choices=['legacy','signed','recovery','pty-legacy','pty-signed','pty-legacy-authority','pty-signed-authority','pty-legacy-cancel','pty-signed-cancel','pty-legacy-detach','pty-signed-detach','pty-legacy-hangup','pty-signed-hangup'])
++    parser.add_argument('--work-shard', choices=['legacy','signed','recovery','cli-legacy','cli-signed','finite-legacy-cancel','finite-signed-cancel','pty-legacy','pty-signed','pty-legacy-authority','pty-signed-authority','pty-legacy-cancel','pty-signed-cancel','pty-legacy-detach','pty-signed-detach','pty-legacy-hangup','pty-signed-hangup'])
+     parser.add_argument('--publication-shard', choices=['exec','phase'])
+     args = parser.parse_args()
+     if args.publication_shard and not args.managed_service:
+@@ -752,11 +753,15 @@ os.close(procfd);os.close(pidfd)
+                               'ANV_PODMAN_WORK_CLI='+str(managed_binary),
+                               'ANV_PODMAN_WORK_SHARD='+args.work_shard]
+             is_pty = args.work_shard.startswith('pty-')
++            is_finite_cancel = args.work_shard in ['finite-legacy-cancel','finite-signed-cancel']
++            is_finite_owner = args.work_shard in ['cli-legacy','cli-signed']
+             is_authority = args.work_shard.endswith('-authority')
+             pty_modes = (['plan-change', 'signer-change'] if args.work_shard=='pty-signed-authority' else ['plan-change']) if is_authority else ['full','stream-failure']
+             pty_count = len(pty_modes)
+             if is_pty:
+                 work_argv += ['/usr/bin/python3',pathlib.Path('harness/podman_work_pty.py').resolve(),profile_test]
++            elif is_finite_cancel:
++                work_argv += ['/usr/bin/python3',pathlib.Path('harness/podman_work_finite_cancel.py').resolve(),profile_test]
+             else:
+                 work_argv += [profile_test,'-test.run=^TestPodmanWorkNormalNative$','-test.count=1','-test.v']
+             work_test = call(work_argv, expected=None, timeout=1000)
+@@ -766,6 +771,20 @@ os.close(procfd);os.close(pidfd)
+             report['work_normal_log'] = {'path':'work-normal.log','size_bytes':len(work_test.stdout),
+                                          'sha256':hashlib.sha256(work_test.stdout).hexdigest()}
+ 
++            if is_finite_cancel:
++                finite=json.loads(work_test.stdout)
++                report['retained_finite_work_refusal']=finite
++                assert work_test.returncode==0
++                row=validate_finite_cancel_report(finite,args.work_shard,hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest())
++                assert finite['work_observation']['image']=='sha256:'+work_image
++                assert service is not None and service.poll() is None and managed_root is not None
++                call(['/usr/bin/sudo','-n','/usr/bin/env','-i','PATH='+PATH,managed_binary,'podman-service-check',profile])
++                caps['managed_finite_owner_sigterm_retention_only']=True
++                report['retained_refusal_pass']=True
++                report['retained_profile']=str(profile)
++                report['retained_runtime_state']=row['runtime_state']
++                report['retention_scope']='One actual finite owner SIGTERM refusal; private profile/service/state/resources retained, no result/patch/cleanup or public/full-cancel qualification'
++                return
+             if retain_cancel_fixture:
+                 terminal = json.loads(work_test.stdout)
+                 is_hangup=args.work_shard.endswith('-hangup')
+@@ -877,15 +896,15 @@ os.close(procfd);os.close(pidfd)
+             report['integrated_finite_work'] = work
+             assert work_test.returncode==0 and work['qualification_pass'] is True and work['unspent_seal_cleanup_only_recovery'] is (args.work_shard=='recovery') and type(work['uid']) is int and work['uid']==0 and work['image']=='sha256:'+work_image
+             assert work['shard']==args.work_shard and type(work['expected_case_count']) is int and work['expected_case_count']==(0 if args.work_shard=='recovery' else pty_count if is_pty else 4)
+-            assert work['classification']==(expected_work_classification if is_pty else 'ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY')
++            assert work['classification']==(expected_work_classification if is_pty else 'ACTUAL_NATIVE_PODMAN_FINITE_OWNER_NORMAL_COMPONENT_ONLY' if is_finite_owner else 'ACTUAL_NATIVE_PODMAN_FINITE_NORMAL_WORK_COMPONENT_ONLY')
+             if not is_pty:
+-                assert work['finite_owner_cli_used'] is (args.work_shard!='recovery') and work['finite_owner_cli_sha256']==hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest()
++                assert work['finite_owner_cli_used'] is is_finite_owner and work['finite_owner_cli_sha256']==hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest()
+             if is_pty:
+                 assert work['interactive_normal_only'] is (not is_authority)
+                 assert work['postrun_authority_refusal_only'] is is_authority
+                 assert work['owner_cli_used'] is True and work['owner_cli_sha256']==hashlib.sha256(pathlib.Path(managed_binary).read_bytes()).hexdigest()
+             assert all(work[key] is False for key in ['public_work_admitted','pty_qualified','active_cancellation_cleanup_qualified','full_product_completion'])
+-            expected = [(projected,mode) for projected in ([] if args.work_shard=='recovery' else [args.work_shard in ['signed','pty-signed','pty-signed-authority']]) for mode in (pty_modes if is_pty else ['full','stream-failure','all-deleted','noop'])]
++            expected = [(projected,mode) for projected in ([] if args.work_shard=='recovery' else [args.work_shard in ['signed','cli-signed','pty-signed','pty-signed-authority']]) for mode in (pty_modes if is_pty else ['full','stream-failure','all-deleted','noop'])]
+             assert [(row['projected'],row['mode']) for row in work['cases']]==expected
+             if is_pty:
+                 assert [row['case'] for row in terminal['interactions']]==[str(projected).lower()+'-'+mode for projected,mode in expected]
+@@ -905,7 +924,7 @@ os.close(procfd);os.close(pidfd)
+                 else:
+                     assert row['manual_patch_tree_verified'] is True
+                 assert row['error'] is False and type(row['exit_code']) is int and row['exit_code']==(1 if is_authority else 7 if row['mode']=='stream-failure' else 0)
+-                if not is_pty:
++                if is_finite_owner:
+                     finite=row['finite_owner_cli']
+                     assert type(finite['owner_cli_exit_code']) is int and finite['owner_cli_exit_code']==(1 if row['mode']=='stream-failure' else 0)
+                     assert type(finite['verified_guest_exit_code']) is int and finite['verified_guest_exit_code']==row['exit_code']
+@@ -924,10 +943,8 @@ os.close(procfd);os.close(pidfd)
+                     finite_records=[json.loads(base64.b64decode(raw,validate=True)) for raw in finite['records']]
+                     assert [r['sequence'] for r in finite_records]==list(range(len(finite_records))) and finite_records[2]['kind']=='provider-work-begin'
+                     finite_binding=finite_records[0]['intent']['binding']
+-                    direct_binding=json.loads(base64.b64decode(row['records'][0],validate=True))['intent']['binding']
+-                    assert type(finite['transaction']) is str and len(finite['transaction'])==32 and all(c in '0123456789abcdef' for c in finite['transaction']) and finite['transaction']!=row['transaction']
+-                    assert finite_binding['transaction']==finite['transaction'] and direct_binding['transaction']==row['transaction']
+-                    assert {k:v for k,v in finite_binding.items() if k!='transaction'}=={k:v for k,v in direct_binding.items() if k!='transaction'}
++                    assert type(finite['transaction']) is str and len(finite['transaction'])==32 and all(c in '0123456789abcdef' for c in finite['transaction']) and finite['transaction']==row['transaction']
++                    assert finite_binding['transaction']==finite['transaction'] and finite_binding['image']==work['image'] and finite['records']==row['records']
+                     assert not any(r['kind'].startswith('exec-resize-') for r in finite_records)
+                     assert [r['kind'] for r in finite_records[-8:]]==['work-seal','container-remove-begin','container-remove-ack','container-absent','volume-remove-begin','volume-remove-ack','volume-absent','done']
+                 if is_pty:
+diff --git a/harness/probe/changes_linux.go b/harness/probe/changes_linux.go
+index 57013fa..90ba864 100644
+--- a/harness/probe/changes_linux.go
++++ b/harness/probe/changes_linux.go
+@@ -13,6 +13,7 @@ import (
+ 	"runtime"
+ 	"strings"
+ 	"syscall"
++	"time"
+ 
+ 	"golang.org/x/sys/unix"
+ )
+@@ -98,6 +99,30 @@ func reviewedChangeProbe(mode string, hostPaths []string) int {
+ 	fmt.Println("ANV_REVIEWED_CONFINEMENT_OK")
+ 	fmt.Println("ANV_REVIEWED_MODE=" + mode)
+ 	fmt.Println("ANV_REVIEWED_ARCH=" + runtime.GOARCH)
++	if mode == "owner-cancel" {
++		for _, stream := range []struct {
++			file *os.File
++			data string
++		}{{os.Stdout, "ANV_FINITE_CANCEL_GUEST_STDOUT\n"}, {os.Stderr, "ANV_FINITE_CANCEL_GUEST_STDERR\n"}} {
++			if n, e := stream.file.WriteString(stream.data); e != nil || n != len(stream.data) {
++				return 70
++			}
++		}
++		const pending, ready = "anv-finite-ready-pending", "anv-finite-ready"
++		const payload = "ANV finite guest writes completed\n"
++		f, e := os.OpenFile(pending, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
++		if e != nil {
++			return 71
++		}
++		n, writeError := f.WriteString(payload)
++		syncError, closeError := f.Sync(), f.Close()
++		if writeError != nil || n != len(payload) || syncError != nil || closeError != nil || unix.Renameat2(unix.AT_FDCWD, pending, unix.AT_FDCWD, ready, unix.RENAME_NOREPLACE) != nil {
++			return 72
++		}
++		for {
++			time.Sleep(time.Hour) // actual cancellation fixture: no normal completion
++		}
++	}
+ 	pty := strings.HasPrefix(mode, "pty-")
+ 	if pty {
+ 		for _, fd := range []int{0, 1, 2} {
+diff --git a/internal/guard/podman_cancel_acceptance_linux_test.go b/internal/guard/podman_cancel_acceptance_linux_test.go
+index 88c9569..ef33aab 100644
+--- a/internal/guard/podman_cancel_acceptance_linux_test.go
++++ b/internal/guard/podman_cancel_acceptance_linux_test.go
+@@ -26,6 +26,17 @@ func signalOwnedPodmanCLI(ctx context.Context, child *exec.Cmd, directory string
+ 	return runOwnedPodmanRefusal(ctx, child, directory, diagnostics, joinBound, "owner-sigterm")
+ }
+ func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory string, diagnostics *bytes.Buffer, joinBound time.Duration, action string) (receipt map[string]any, err error) {
++	return runOwnedPodmanRefusalStreams(ctx, child, directory, diagnostics, nil, joinBound, action)
++}
++
++func runOwnedPodmanFiniteRefusal(ctx context.Context, child *exec.Cmd, directory string, diagnostics, stdout *bytes.Buffer, joinBound time.Duration) (map[string]any, error) {
++	if stdout == nil {
++		return nil, Err
++	}
++	return runOwnedPodmanRefusalStreams(ctx, child, directory, diagnostics, stdout, joinBound, "owner-sigterm")
++}
++
++func runOwnedPodmanRefusalStreams(ctx context.Context, child *exec.Cmd, directory string, diagnostics, stdout *bytes.Buffer, joinBound time.Duration, action string) (receipt map[string]any, err error) {
+ 	receipt = map[string]any{"control_action": action, "control_accepted": false, "child_live_before_control": false, "signal_dispatched": false, "child_live_before_signal": false, "joined_without_force": false, "owner_stderr_eof": false}
+ 	if (action != "owner-sigterm" && action != "owner-detach" && action != "owner-hangup") || diagnostics == nil || joinBound <= 0 || joinBound > 10*time.Second {
+ 		return receipt, Err
+@@ -69,6 +80,17 @@ func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory strin
+ 	}
+ 	defer readEnd.Close()
+ 	defer writeEnd.Close()
++	var stdoutRead, stdoutWrite *os.File
++	if stdout != nil {
++		stdoutRead, stdoutWrite, e = os.Pipe()
++		if e != nil {
++			return receipt, e
++		}
++		defer stdoutRead.Close()
++		defer stdoutWrite.Close()
++		child.Stdout = stdoutWrite
++		receipt["owner_stdout_eof"] = false
++	}
+ 	// Own stderr directly. Cmd.WaitDelay can hide forced copier closure behind
+ 	// ExitError(1), so it is not an EOF oracle and is disabled for this child.
+ 	child.Stderr, child.WaitDelay = writeEnd, 0
+@@ -76,6 +98,9 @@ func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory strin
+ 		return receipt, e
+ 	}
+ 	writeEnd.Close() // only the child's original stderr writer remains
++	if stdoutWrite != nil {
++		stdoutWrite.Close()
++	}
+ 	type captured struct {
+ 		raw []byte
+ 		err error
+@@ -88,7 +113,24 @@ func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory strin
+ 		}
+ 		stderrDone <- captured{raw, e}
+ 	}()
++	var stdoutDone chan captured
++	if stdout != nil {
++		stdoutDone = make(chan captured, 1)
++		go func() {
++			raw, e := io.ReadAll(io.LimitReader(stdoutRead, 2))
++			if len(raw) != 0 {
++				e = Err // any byte fails; limit exhaustion never proves empty EOF
++			}
++			stdoutDone <- captured{raw, e}
++		}()
++	}
+ 	waited, readJoined := false, false
++	stdoutJoined := stdout == nil
++	consumeStdout := func(r captured) {
++		stdoutJoined = true
++		stdout.Write(r.raw)
++		receipt["owner_stdout_eof"] = r.err == nil && len(r.raw) == 0
++	}
+ 	consume := func(r captured) {
+ 		readJoined = true
+ 		diagnostics.Write(r.raw)
+@@ -103,6 +145,10 @@ func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory strin
+ 			readEnd.Close()
+ 			consume(<-stderrDone)
+ 		}
++		if !stdoutJoined {
++			stdoutRead.Close()
++			consumeStdout(<-stdoutDone)
++		}
+ 	}()
+ 	ticker := time.NewTicker(20 * time.Millisecond)
+ 	defer ticker.Stop()
+@@ -143,6 +189,7 @@ func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory strin
+ 			}
+ 			joined := make(chan error, 1)
+ 			go func() { joined <- child.Wait() }()
++			joinDeadline := time.Now().Add(joinBound)
+ 			timer := time.NewTimer(joinBound)
+ 			defer timer.Stop()
+ 			select {
+@@ -163,6 +210,20 @@ func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory strin
+ 			if receipt["owner_stderr_eof"] != true {
+ 				return receipt, Err
+ 			}
++			if stdout != nil {
++				select {
++				case result := <-stdoutDone:
++					consumeStdout(result)
++				case <-timer.C:
++					return receipt, Err
++				}
++				if receipt["owner_stdout_eof"] != true {
++					return receipt, Err
++				}
++			}
++			if ctx.Err() != nil || !time.Now().Before(joinDeadline) {
++				return receipt, Err
++			}
+ 			receipt["joined_without_force"] = true
+ 			return receipt, e
+ 		}
+@@ -176,6 +237,11 @@ func runOwnedPodmanRefusal(ctx context.Context, child *exec.Cmd, directory strin
+ 
+ // Snapshot proof only: no Work authority, synthesized seal, retry or deletion.
+ func checkPodmanCancelRetention(t *testing.T, ctx context.Context, profile, state, image, tx string, argv []string, before map[string][]string, resources func(*testing.T) map[string][]string) map[string]any {
++	return checkPodmanCancelRetentionMode(t, ctx, profile, state, image, tx, argv, before, resources, true)
++}
++
++// Closed test modes: PTY has stdin/tty=true; fixed-empty finite has both false.
++func checkPodmanCancelRetentionMode(t *testing.T, ctx context.Context, profile, state, image, tx string, argv []string, before map[string][]string, resources func(*testing.T) map[string][]string, tty bool) map[string]any {
+ 	t.Helper()
+ 	api, e := newPodmanAPI(ctx, profile)
+ 	if e != nil {
+@@ -229,7 +295,7 @@ func checkPodmanCancelRetention(t *testing.T, ctx context.Context, profile, stat
+ 		t.Fatal("retained native parent/locator changed")
+ 	}
+ 	_, rawExec, e := api.operation(ctx, podmanExecInspect, s.execution, nil)
+-	_, terminalSnapshot, se := podmanExecStateMode(rawExec, s.execution, s.cid, argv, true, true, true)
++	_, terminalSnapshot, se := podmanExecStateMode(rawExec, s.execution, s.cid, argv, tty, true, tty)
+ 	value, je := podmanJSON(rawExec)
+ 	running, typed := podmanObject(value)["Running"].(bool)
+ 	if e != nil || se != nil || je != nil || !typed || running == terminalSnapshot {
+diff --git a/internal/guard/podman_cancel_control_linux_test.go b/internal/guard/podman_cancel_control_linux_test.go
+index 17f7fb9..17018bd 100644
+--- a/internal/guard/podman_cancel_control_linux_test.go
++++ b/internal/guard/podman_cancel_control_linux_test.go
+@@ -39,6 +39,15 @@ func TestPodmanOwnedSignalSyntheticChild(t *testing.T) {
+ 			t.Fatal("owned self-expiring stderr holder")
+ 		}
+ 	}
++	if mode == "finite-held-stdout" {
++		binary, _ := os.Executable()
++		holder := exec.Command(binary, "-test.run=^TestPodmanOwnedSignalSyntheticChild$", "-test.count=1")
++		holder.Env = []string{"ANV_UNIT_SIGNAL_CHILD=stderr-holder", "ANV_UNIT_SIGNAL_ROOT=" + root, "GORACE=atexit_sleep_ms=0"}
++		holder.Stdout = os.Stdout
++		if holder.Start() != nil || holder.Process.Release() != nil {
++			t.Fatal("owned self-expiring stdout holder")
++		}
++	}
+ 	if os.WriteFile(filepath.Join(root, "ready"), []byte("ready"), 0600) != nil {
+ 		t.Fatal("synthetic readiness")
+ 	}
+@@ -54,12 +63,76 @@ func TestPodmanOwnedSignalSyntheticChild(t *testing.T) {
+ 			}
+ 		}
+ 	}
++	if mode == "finite-stdout-leak" {
++		os.Stdout.WriteString("synthetic forbidden output\n")
++	}
+ 	<-ctx.Done()
+-	if mode == "held-stderr" {
++	if mode == "held-stderr" || mode == "finite-empty" || mode == "finite-stdout-leak" || mode == "finite-held-stdout" {
+ 		os.Exit(1)
+ 	}
+ }
+ 
++func TestPodmanFiniteOwnedSignalOutputControl(t *testing.T) {
++	binary, e := os.Executable()
++	if e != nil {
++		t.Fatal(e)
++	}
++	for _, mode := range []string{"finite-empty", "finite-stdout-leak", "finite-held-stdout"} {
++		t.Run(mode, func(t *testing.T) {
++			base := t.TempDir()
++			control := filepath.Join(base, "owner-control")
++			if os.Chmod(base, 0700) != nil || os.WriteFile(control, nil, 0600) != nil {
++				t.Fatal("private finite control")
++			}
++			ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
++			defer cancel()
++			child := exec.CommandContext(ctx, binary, "-test.run=^TestPodmanOwnedSignalSyntheticChild$", "-test.count=1")
++			child.Env = []string{"ANV_UNIT_SIGNAL_CHILD=" + mode, "ANV_UNIT_SIGNAL_ROOT=" + base, "GORACE=atexit_sleep_ms=0"}
++			writerDone := make(chan struct{})
++			go func() {
++				defer close(writerDone)
++				for ctx.Err() == nil {
++					if _, e := os.Stat(filepath.Join(base, "ready")); e == nil {
++						os.WriteFile(control, []byte("cancel-sigterm\n"), 0600)
++						return
++					}
++					time.Sleep(10 * time.Millisecond)
++				}
++			}()
++			joinBound := 2 * time.Second
++			if mode == "finite-held-stdout" {
++				joinBound = 50 * time.Millisecond
++				child.WaitDelay = time.Millisecond // collector must disable this
++			}
++			var stderr, stdout bytes.Buffer
++			receipt, e := runOwnedPodmanFiniteRefusal(ctx, child, base, &stderr, &stdout, joinBound)
++			<-writerDone
++			if mode == "finite-empty" {
++				var status *exec.ExitError
++				if !errors.As(e, &status) || status.ExitCode() != 1 || stdout.Len() != 0 || stderr.Len() != 0 || receipt["owner_stdout_eof"] != true || receipt["owner_stderr_eof"] != true || receipt["joined_without_force"] != true || receipt["signal_dispatched"] != true {
++					t.Fatal("finite genuine empty EOF/join lost", receipt, e)
++				}
++			} else if e == nil || receipt["owner_stdout_eof"] == true || receipt["joined_without_force"] == true {
++				t.Fatal("stdout leak/held writer acquired successful receipt", receipt, e)
++			}
++			if mode == "finite-stdout-leak" && stdout.Len() == 0 {
++				t.Fatal("leak refusal was vacuous")
++			}
++			if mode == "finite-held-stdout" {
++				for {
++					if _, e := os.Stat(filepath.Join(base, "holder-done")); e == nil {
++						break
++					}
++					if ctx.Err() != nil {
++						t.Fatal("self-expiring stdout holder did not finish")
++					}
++					time.Sleep(10 * time.Millisecond)
++				}
++			}
++		})
++	}
++}
++
+ func TestPodmanOwnedSignalControl(t *testing.T) {
+ 	binary, e := os.Executable()
+ 	if e != nil {
+diff --git a/internal/guard/podman_finite_owner_acceptance_linux_test.go b/internal/guard/podman_finite_owner_acceptance_linux_test.go
+index a5daf5e..f1a8def 100644
+--- a/internal/guard/podman_finite_owner_acceptance_linux_test.go
++++ b/internal/guard/podman_finite_owner_acceptance_linux_test.go
+@@ -9,6 +9,7 @@ import (
+ 	"os"
+ 	"os/exec"
+ 	"path/filepath"
++	"regexp"
+ 	"strings"
+ 	"testing"
+ )
+@@ -23,6 +24,27 @@ type finiteOwnerCLIControl struct {
+ 	originalInfo                                map[string]os.FileInfo
+ }
+ 
++func podmanNormalExpectedTree(t *testing.T, files map[string][]byte, mode string) map[string][]byte {
++	t.Helper()
++	if mode == "all-deleted" {
++		return map[string][]byte{}
++	}
++	if mode == "noop" {
++		return files
++	}
++	delete(files, "obsolete.txt")
++	delete(files, "empty-old.txt")
++	files["greeting.go"] = bytes.ReplaceAll(files["greeting.go"], []byte(`"before"`), []byte(`"after"`))
++	files["nested/note.txt"], files["new-empty.txt"] = []byte("nested\n"), []byte{}
++	probe, e := os.ReadFile("harness/probe/changes_linux.go")
++	created := regexp.MustCompile("(?s)created := `([^`]+)`").FindAllSubmatch(probe, -1)
++	if e != nil || len(created) != 1 {
++		t.Fatal("pinned synthetic created Go source")
++	}
++	files["created_test.go"] = created[0][1]
++	return files
++}
++
+ // A second, independent normal transaction preserves the existing internal
+ // finite cases while testing the actual canonical owner CLI and patch bytes.
+ func checkPodmanFiniteOwnerCLI(t *testing.T, ctx context.Context, c finiteOwnerCLIControl) map[string]any {
+diff --git a/internal/guard/podman_work_acceptance_linux_test.go b/internal/guard/podman_work_acceptance_linux_test.go
+index fbc8fb0..f2a9101 100644
+--- a/internal/guard/podman_work_acceptance_linux_test.go
++++ b/internal/guard/podman_work_acceptance_linux_test.go
+@@ -16,7 +16,6 @@ import (
+ 	"os/signal"
+ 	"path/filepath"
+ 	"reflect"
+-	"regexp"
+ 	"sort"
+ 	"strings"
+ 	"syscall"
+@@ -40,6 +39,8 @@ func TestPodmanWorkNormalNative(t *testing.T) {
+ 	projectedCases := []bool{}
+ 	needRecovery := shard == "recovery"
+ 	pty := strings.HasPrefix(shard, "pty-")
++	finiteCLIShard := shard == "cli-legacy" || shard == "cli-signed"
++	finiteCancelShard := shard == "finite-legacy-cancel" || shard == "finite-signed-cancel"
+ 	authorityShard := strings.HasSuffix(shard, "-authority")
+ 	detachShard := strings.HasSuffix(shard, "-detach")
+ 	hangupShard := strings.HasSuffix(shard, "-hangup")
+@@ -52,6 +53,9 @@ func TestPodmanWorkNormalNative(t *testing.T) {
+ 	}
+ 	cancelShard := strings.HasSuffix(shard, "-cancel") || detachShard || hangupShard
+ 	modes := []string{"full", "stream-failure", "all-deleted", "noop"}
++	if finiteCancelShard {
++		modes = []string{"owner-sigterm"}
++	}
+ 	if pty {
+ 		mode := os.Getenv("ANV_PODMAN_WORK_PTY_MODE")
+ 		if cancelShard && mode != retainedMode || !cancelShard && ((!authorityShard && mode != "full" && mode != "stream-failure") || (authorityShard && mode != "plan-change" && mode != "signer-change") || mode == "signer-change" && shard != "pty-signed-authority") {
+@@ -60,9 +64,9 @@ func TestPodmanWorkNormalNative(t *testing.T) {
+ 		modes = []string{mode}
+ 	}
+ 	switch shard {
+-	case "legacy", "pty-legacy", "pty-legacy-authority", "pty-legacy-cancel", "pty-legacy-detach", "pty-legacy-hangup":
++	case "legacy", "cli-legacy", "pty-legacy", "pty-legacy-authority", "pty-legacy-cancel", "pty-legacy-detach", "pty-legacy-hangup", "finite-legacy-cancel":
+ 		projectedCases = []bool{false}
+-	case "signed", "pty-signed", "pty-signed-authority", "pty-signed-cancel", "pty-signed-detach", "pty-signed-hangup":
++	case "signed", "cli-signed", "pty-signed", "pty-signed-authority", "pty-signed-cancel", "pty-signed-detach", "pty-signed-hangup", "finite-signed-cancel":
+ 		projectedCases = []bool{true}
+ 	case "recovery":
+ 	default:
+@@ -77,7 +81,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
+ 	t.Setenv("API_KEY", "synthetic-host-only")
+ 	t.Setenv("ANV_SYNTHETIC_LEAK", "synthetic-host-only")
+ 	parent := context.Background()
+-	if pty {
++	if pty || finiteCancelShard {
+ 		var stop context.CancelFunc
+ 		parent, stop = signal.NotifyContext(parent, os.Interrupt, syscall.SIGTERM)
+ 		defer stop() // fixture failure requests joined cancellation, never cleanup proof
+@@ -131,9 +135,16 @@ func TestPodmanWorkNormalNative(t *testing.T) {
+ 			observation["owner_cli_sha256"] = cliDigest
+ 		}
+ 		if !pty {
+-			observation["finite_owner_cli_used"] = expectedCases > 0
++			observation["finite_owner_cli_used"] = finiteCLIShard || finiteCancelShard
+ 			observation["finite_owner_cli_sha256"] = cliDigest
+ 		}
++		if finiteCLIShard {
++			observation["classification"] = "ACTUAL_NATIVE_PODMAN_FINITE_OWNER_NORMAL_COMPONENT_ONLY"
++		}
++		if finiteCancelShard {
++			observation["classification"] = "ACTUAL_NATIVE_PODMAN_FINITE_CANCEL_RETAINED_REFUSAL_ONLY"
++			observation["retained_refusal_pass"] = !t.Failed() && len(rows) == expectedCases
++		}
+ 		raw, e := json.Marshal(observation)
+ 		if e != nil || len(raw) > 2<<20 {
+ 			t.Error("finite synthetic observation bound")
+@@ -238,6 +249,8 @@ func TestPodmanWorkNormalNative(t *testing.T) {
+ 				var ownerDiagnostics bytes.Buffer
+ 				var authorityBefore, authorityAfter string
+ 				var signalReceipt map[string]any
++				var finiteReady map[string]any
++				var finiteCLIProof map[string]any
+ 				var guestArgs []string
+ 				probeMode := mode
+ 				if pty {
+@@ -333,13 +346,43 @@ func TestPodmanWorkNormalNative(t *testing.T) {
+ 						cliPatch, e = os.ReadFile(patchPath)
+ 					}
+ 					result.code = ownerExit
++				} else if finiteCLIShard {
++					expected := podmanNormalExpectedTree(t, baseline.Files(), mode)
++					patch, patchError := baseline.PatchChanges(plan, expected)
++					if patchError != nil {
++						t.Fatal("independent finite CLI expected patch", patchError)
++					}
++					finiteCLIProof = checkPodmanFiniteOwnerCLI(t, ctx, finiteOwnerCLIControl{cli: cli, profile: profile, image: image, base: base, snapshot: snapshot, digest: digest, owner: owner, source: source, key: key, mode: mode, projected: projected, env: env, plan: rawPlan, patch: patch, originals: originals, originalInfo: originalInfo})
++					result.transaction = finiteCLIProof["transaction"].(string)
++					result.code = finiteCLIProof["verified_guest_exit_code"].(int)
++					result.out, result.stderr = finiteCLIProof["captured_stdout"].([]byte), finiteCLIProof["captured_stderr"].([]byte)
++				} else if finiteCancelShard {
++					var diagnostic []byte
++					result.transaction, guestArgs, diagnostic, signalReceipt, finiteReady, e = runFiniteOwnerCancel(t, ctx, finiteOwnerCLIControl{cli: cli, profile: profile, image: image, base: base, snapshot: snapshot, digest: digest, owner: owner, source: source, key: key, mode: mode, projected: projected, env: env, plan: rawPlan, originals: originals}, state, candidates)
++					ownerDiagnostics.Write(diagnostic)
++					if status, ok := e.(*exec.ExitError); ok {
++						ownerExit = status.ExitCode()
++					}
++					suffix := "; Podman transaction " + result.transaction + " returned no result; retain the selected profile/runtime state; guest/resources may remain; automatic Podman recovery unsupported\n"
++					if ownerExit == 1 && ctx.Err() == nil && signalReceipt["control_accepted"] == true && signalReceipt["child_live_before_signal"] == true && signalReceipt["signal_dispatched"] == true && signalReceipt["joined_without_force"] == true && signalReceipt["owner_stdout_eof"] == true && signalReceipt["owner_stderr_eof"] == true && finiteReady["observer_handles_closed_before_token"] == true && len(diagnostic) <= 8192 && bytes.Count(diagnostic, []byte{'\n'}) == 1 && bytes.HasPrefix(diagnostic, []byte("ANV: guard refused:")) && bytes.HasSuffix(diagnostic, []byte(suffix)) {
++						e = nil
++					}
++					result.code = ownerExit
+ 				} else {
+ 					result, e = workPodmanBatch(ctx, profile, state, image, baseline.Files(), candidates, []string{"/work-probe", "reviewed-change", probeMode, filepath.Join(source, "config.env"), filepath.Join(owner, "vault.bin"), key}, nil)
+ 				}
+ 				row := map[string]any{"case": name, "projected": projected, "mode": mode, "transaction": result.transaction, "success": false}
+-				if pty {
++				if pty || finiteCancelShard {
+ 					row["owner_cli_exit_code"], row["owner_cli_stderr_sha256"] = ownerExit, serviceDigest(ownerDiagnostics.Bytes())
+ 				}
++				if finiteCancelShard {
++					row["signal_receipt"], row["finite_ready_before_control"] = signalReceipt, finiteReady
++					row["owner_cli_stderr"] = append([]byte(nil), ownerDiagnostics.Bytes()...)
++					row["runtime_state"], row["fixture_base"] = state, base
++				}
++				if finiteCLIShard {
++					row["finite_owner_cli"] = finiteCLIProof
++				}
+ 				defer func() {
+ 					for k, value := range map[string]any{"error": e != nil, "source_retained": false} {
+ 						if _, exists := row[k]; !exists {
+@@ -357,7 +400,11 @@ func TestPodmanWorkNormalNative(t *testing.T) {
+ 				} else if authorityRefusal || cancelShard {
+ 					want = 1
+ 				}
+-				if result.code != want || len(result.stderr) != 0 || !pty && !bytes.Contains(result.out, []byte("ANV_REVIEWED_DONE\n")) || bytes.Contains(result.out, []byte("synthetic-project-value")) {
++				var expectedStderr []byte
++				if finiteCLIShard {
++					expectedStderr = []byte("ANV_REVIEWED_FINITE_STDERR\n")
++				}
++				if result.code != want || !bytes.Equal(result.stderr, expectedStderr) || !pty && !finiteCancelShard && !bytes.Contains(result.out, []byte("ANV_REVIEWED_DONE\n")) || bytes.Contains(result.out, []byte("synthetic-project-value")) {
+ 					t.Fatal("real agent/test result")
+ 				}
+ 				for filename, data := range originals {
+@@ -369,7 +416,7 @@ func TestPodmanWorkNormalNative(t *testing.T) {
+ 					}
+ 				}
+ 				if cancelShard {
+-					proof := checkPodmanCancelRetention(t, ctx, profile, state, image, result.transaction, guestArgs, before, resources)
++					proof := checkPodmanCancelRetentionMode(t, ctx, profile, state, image, result.transaction, guestArgs, before, resources, !finiteCancelShard)
+ 					for k, v := range proof {
+ 						row[k] = v
+ 					}
+@@ -377,12 +424,24 @@ func TestPodmanWorkNormalNative(t *testing.T) {
+ 					row["owner_cli_stderr"] = append([]byte(nil), ownerDiagnostics.Bytes()...)
+ 					row["success"], row["source_retained"], row["owner_refusal"] = true, true, true
+ 					row["exit_code"], row["exit_code_role"] = ownerExit, "owner-refusal-not-guest-status"
+-					fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CASE_END="+name)
++					if finiteCancelShard {
++						if !reflect.DeepEqual(finiteReady["binding"], proof["binding"]) || finiteReady["container_id"] != proof["container_id"] || finiteReady["agent_exec_id"] != proof["agent_exec_id"] {
++							t.Fatal("finite readiness changed its native transaction/exec")
++						}
++						row["finite_ready_before_control"] = finiteReady
++						row["owner_stdout_empty"] = true
++						fmt.Fprintln(os.Stderr, "ANV_PODMAN_FINITE_CASE_END="+name)
++					} else {
++						fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CASE_END="+name)
++					}
+ 					return
+ 				}
+ 				if !reflect.DeepEqual(resources(t), before) {
+ 					t.Fatal("product cleanup did not restore exact resource sets")
+ 				}
++				if finiteCLIShard {
++					finiteCLIProof["exact_resource_sets_restored"] = true
++				}
+ 				api, e := newPodmanAPI(ctx, profile)
+ 				if e != nil {
+ 					t.Fatal(e)
+@@ -406,22 +465,8 @@ func TestPodmanWorkNormalNative(t *testing.T) {
+ 					fmt.Fprintln(os.Stderr, "ANV_PODMAN_PTY_CASE_END="+name)
+ 					return
+ 				}
+-				expected := baseline.Files()
+-				if mode == "all-deleted" {
+-					expected = map[string][]byte{}
+-				} else if mode != "noop" {
+-					delete(expected, "obsolete.txt")
+-					delete(expected, "empty-old.txt")
+-					expected["greeting.go"] = bytes.ReplaceAll(expected["greeting.go"], []byte(`"before"`), []byte(`"after"`))
+-					expected["nested/note.txt"], expected["new-empty.txt"] = []byte("nested\n"), []byte{}
+-					probe, e := os.ReadFile("harness/probe/changes_linux.go")
+-					created := regexp.MustCompile("(?s)created := `([^`]+)`").FindAllSubmatch(probe, -1)
+-					if e != nil || len(created) != 1 {
+-						t.Fatal("pinned synthetic created Go source")
+-					}
+-					expected["created_test.go"] = created[0][1]
+-				}
+-				if !pty && (!reflect.DeepEqual(expected, result.files) || mode == "noop" && len(result.files) != len(selected)) {
++				expected := podmanNormalExpectedTree(t, baseline.Files(), mode)
++				if !pty && !finiteCLIShard && (!reflect.DeepEqual(expected, result.files) || mode == "noop" && len(result.files) != len(selected)) {
+ 					t.Fatal("exact intended create/edit/delete tree")
+ 				}
+ 				patch, e := baseline.PatchChanges(plan, expected)
+@@ -434,14 +479,6 @@ func TestPodmanWorkNormalNative(t *testing.T) {
+ 					}
+ 					patch = cliPatch
+ 				}
+-				if !pty {
+-					proof := checkPodmanFiniteOwnerCLI(t, ctx, finiteOwnerCLIControl{cli: cli, profile: profile, image: image, base: base, snapshot: snapshot, digest: digest, owner: owner, source: source, key: key, mode: mode, projected: projected, env: env, plan: rawPlan, patch: patch, originals: originals, originalInfo: originalInfo})
+-					if !reflect.DeepEqual(resources(t), before) {
+-						t.Fatal("finite CLI did not restore exact resource sets")
+-					}
+-					proof["exact_resource_sets_restored"] = true
+-					row["finite_owner_cli"] = proof
+-				}
+ 				applied, hooks := filepath.Join(base, "applied"), filepath.Join(base, "hooks")
+ 				if os.Mkdir(applied, 0700) != nil || os.Mkdir(hooks, 0700) != nil {
+ 					t.Fatal("separate apply directories")

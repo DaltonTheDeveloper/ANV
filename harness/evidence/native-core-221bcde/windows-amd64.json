@@ -1,0 +1,665 @@
+{
+  "coverage": "native-core-only; full product contract still pending",
+  "target": "windows/amd64",
+  "runner_identity": "GitHub Actions 1000005161",
+  "runner_observations": {
+    "system": "windows",
+    "architecture": "amd64",
+    "kernel": "2025Server",
+    "execution_method": "native",
+    "translated": false
+  },
+  "source_commit": "221bcdeb2d3f4a7a22eab69a878cc09eb1a974c7",
+  "candidate_sha256": "3dce8a6b54330afe1a9ebede98c982ecfb849c81a84a965f23afc04ff30543bd",
+  "two_clean_native_builds_identical": true,
+  "install_uninstall_and_tamper_refusal_verified": true,
+  "migration_archive_lifecycle_and_signed_projection_verified": true,
+  "workspace_journal_native_storage_lease_and_cli_verified": true,
+  "commands": [
+    {
+      "argv": [
+        "go",
+        "env",
+        "GOHOSTOS",
+        "GOHOSTARCH",
+        "GOOS",
+        "GOARCH"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "windows\namd64\nwindows\namd64\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "harness",
+        "-p",
+        "test_source_archive.py"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ".\r\n----------------------------------------------------------------------\r\nRan 1 test in 1.021s\r\n\r\nOK\r\n"
+    },
+    {
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "=== RUN   TestSyntheticFlow\n--- PASS: TestSyntheticFlow (0.07s)\n=== RUN   TestKeyReject\n--- PASS: TestKeyReject (0.00s)\n=== RUN   TestOwnerKeyFileInsideDeclaredSourceRefusedBeforeOutputs\n--- PASS: TestOwnerKeyFileInsideDeclaredSourceRefusedBeforeOutputs (0.16s)\n=== RUN   TestOwnerKeyFilesNeverBecomeAgentInputOrOutput\n--- PASS: TestOwnerKeyFilesNeverBecomeAgentInputOrOutput (0.13s)\n=== RUN   TestRuntimeStateCLIInitializationAndScope\n--- PASS: TestRuntimeStateCLIInitializationAndScope (0.05s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/cmd/anv\t0.423s\n=== RUN   TestBoundPlan\n--- PASS: TestBoundPlan (0.00s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/internal/approval\t0.023s\n=== RUN   TestLiteral\n--- PASS: TestLiteral (0.00s)\n=== RUN   TestLegacyReject\n--- PASS: TestLegacyReject (0.00s)\n=== RUN   TestCommonSyntaxAndLiteralEvaluation\n--- PASS: TestCommonSyntaxAndLiteralEvaluation (0.00s)\n=== RUN   TestCommonRefusesAmbiguousOrUnsafeInput\n--- PASS: TestCommonRefusesAmbiguousOrUnsafeInput (0.00s)\n=== RUN   TestLegacyTrailingWhitespaceRetained\n--- PASS: TestLegacyTrailingWhitespaceRetained (0.00s)\n=== RUN   FuzzParse\n=== RUN   FuzzParse/seed#0\n--- PASS: FuzzParse (0.00s)\n    --- PASS: FuzzParse/seed#0 (0.00s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/internal/dotenv\t0.021s\n=== RUN   TestWorkFileRequiresCompletePhysicalFraming\n--- PASS: TestWorkFileRequiresCompletePhysicalFraming (0.00s)\n=== RUN   TestWorkFilePOSIXMetadataAndExtensionRefusals\n--- PASS: TestWorkFilePOSIXMetadataAndExtensionRefusals (0.00s)\n=== RUN   TestWorkFilePhysicalPAXPaddingAndRecords\n--- PASS: TestWorkFilePhysicalPAXPaddingAndRecords (0.00s)\n=== RUN   TestRealDockerInspectionAndOwnershipRefusals\n    backend_acceptance_test.go:18: real synthetic image supplied by make verify-isolation\n--- SKIP: TestRealDockerInspectionAndOwnershipRefusals (0.00s)\n=== RUN   TestRealCancellation\n    cancellation_test.go:16: real container fixture supplied by make verify-isolation\n--- SKIP: TestRealCancellation (0.00s)\n=== RUN   TestRealTrustedExpiry\n    expiry_test.go:20: real trusted fixture supplied by make verify-isolation\n--- SKIP: TestRealTrustedExpiry (0.00s)\n=== RUN   TestPolicy\n--- PASS: TestPolicy (0.00s)\n=== RUN   TestRefuseMutable\n--- PASS: TestRefuseMutable (0.00s)\n=== RUN   TestJournalPrivateCanonicalLifecycle\n--- PASS: TestJournalPrivateCanonicalLifecycle (0.58s)\n=== RUN   TestJournalRequiresDistinctExplicitInitialization\n--- PASS: TestJournalRequiresDistinctExplicitInitialization (0.00s)\n=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords\n=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/duplicate\n=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/unknown\n=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/trailing\n=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/whitespace\n=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/oversize\n=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/backend\n=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/endpoint\n=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/root\n=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/lease\n=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/container\n=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/volume\n=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/done\n--- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords (1.88s)\n    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/duplicate (0.27s)\n    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/unknown (0.16s)\n    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/trailing (0.18s)\n    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/whitespace (0.27s)\n    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/oversize (0.11s)\n    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/backend (0.22s)\n    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/endpoint (0.08s)\n    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/root (0.13s)\n    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/lease (0.10s)\n    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/container (0.10s)\n    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/volume (0.16s)\n    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/done (0.09s)\n=== RUN   TestJournalLeaseChild\n    journal_test.go:143: native subprocess helper\n--- SKIP: TestJournalLeaseChild (0.00s)\n=== RUN   TestJournalNativeProcessDeathReleasesLease\n--- PASS: TestJournalNativeProcessDeathReleasesLease (0.08s)\n=== RUN   TestPodmanNativeKernelMeasurement\n    kernel_acceptance_test.go:18: actual controlled synthetic writer required\n--- SKIP: TestPodmanNativeKernelMeasurement (0.00s)\n=== RUN   TestRetainedCustodyPoliciesAndClosedSession\n--- PASS: TestRetainedCustodyPoliciesAndClosedSession (0.00s)\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Uid/missing\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Uid/duplicate\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Uid/unsafe\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Gid/missing\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Gid/duplicate\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Gid/unsafe\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Groups/missing\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Groups/duplicate\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Groups/unsafe\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapInh/missing\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapInh/duplicate\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapInh/unsafe\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapPrm/missing\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapPrm/duplicate\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapPrm/unsafe\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapEff/missing\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapEff/duplicate\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapEff/unsafe\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapBnd/missing\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapBnd/duplicate\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapBnd/unsafe\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapAmb/missing\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapAmb/duplicate\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/CapAmb/unsafe\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/NoNewPrivs/missing\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/NoNewPrivs/duplicate\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/NoNewPrivs/unsafe\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Seccomp/missing\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Seccomp/duplicate\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/Seccomp/unsafe\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/NSpid/missing\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/NSpid/duplicate\n=== RUN   TestKernelRequiredStatusAndPrivilegeRefusals/NSpid/unsafe\n--- PASS: TestKernelRequiredStatusAndPrivilegeRefusals (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Uid/missing (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Uid/duplicate (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Uid/unsafe (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Gid/missing (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Gid/duplicate (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Gid/unsafe (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Groups/missing (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Groups/duplicate (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Groups/unsafe (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapInh/missing (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapInh/duplicate (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapInh/unsafe (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapPrm/missing (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapPrm/duplicate (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapPrm/unsafe (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapEff/missing (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapEff/duplicate (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapEff/unsafe (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapBnd/missing (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapBnd/duplicate (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapBnd/unsafe (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapAmb/missing (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapAmb/duplicate (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/CapAmb/unsafe (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/NoNewPrivs/missing (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/NoNewPrivs/duplicate (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/NoNewPrivs/unsafe (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Seccomp/missing (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Seccomp/duplicate (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/Seccomp/unsafe (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/NSpid/missing (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/NSpid/duplicate (0.00s)\n    --- PASS: TestKernelRequiredStatusAndPrivilegeRefusals/NSpid/unsafe (0.00s)\n=== RUN   TestKernelMountAndNetworkRefusals\n--- PASS: TestKernelMountAndNetworkRefusals (0.00s)\n=== RUN   TestKernelExplicitIncidentalMountSchema\n--- PASS: TestKernelExplicitIncidentalMountSchema (0.00s)\n=== RUN   TestKernelCgroupRootAndMembershipRefusals\n--- PASS: TestKernelCgroupRootAndMembershipRefusals (0.00s)\n=== RUN   TestKernelCgroupAndFrozenStateBindings\n--- PASS: TestKernelCgroupAndFrozenStateBindings (0.00s)\n=== RUN   TestPodmanLivePIDRequiresExactNativeState\n--- PASS: TestPodmanLivePIDRequiresExactNativeState (0.00s)\n=== RUN   TestPodmanAuthenticatedAPIService\n    podman_api_acceptance_test.go:18: actual controlled synthetic service required\n--- SKIP: TestPodmanAuthenticatedAPIService (0.00s)\n=== RUN   TestPodmanAPIAttemptCanonicalBinding\n--- PASS: TestPodmanAPIAttemptCanonicalBinding (0.00s)\n=== RUN   TestPodmanAPIVersionAndHostDeclarations\n=== RUN   TestPodmanAPIVersionAndHostDeclarations/missing\n=== RUN   TestPodmanAPIVersionAndHostDeclarations/version\n=== RUN   TestPodmanAPIVersionAndHostDeclarations/native\n=== RUN   TestPodmanAPIVersionAndHostDeclarations/duplicate-engine\n=== RUN   TestPodmanAPIVersionAndHostDeclarations/api\n=== RUN   TestPodmanAPIVersionAndHostDeclarations/foreign-root\n=== RUN   TestPodmanAPIVersionAndHostDeclarations/client-derived-remote\n--- PASS: TestPodmanAPIVersionAndHostDeclarations (0.00s)\n    --- PASS: TestPodmanAPIVersionAndHostDeclarations/missing (0.00s)\n    --- PASS: TestPodmanAPIVersionAndHostDeclarations/version (0.00s)\n    --- PASS: TestPodmanAPIVersionAndHostDeclarations/native (0.00s)\n    --- PASS: TestPodmanAPIVersionAndHostDeclarations/duplicate-engine (0.00s)\n    --- PASS: TestPodmanAPIVersionAndHostDeclarations/api (0.00s)\n    --- PASS: TestPodmanAPIVersionAndHostDeclarations/foreign-root (0.00s)\n    --- PASS: TestPodmanAPIVersionAndHostDeclarations/client-derived-remote (0.00s)\n=== RUN   TestPodmanAPINativeOperatorRefusal\n--- PASS: TestPodmanAPINativeOperatorRefusal (0.00s)\n=== RUN   TestPodmanArchiveClosedPathAndBoundedResponse\n--- PASS: TestPodmanArchiveClosedPathAndBoundedResponse (0.00s)\n=== RUN   TestFrozenFileOwnerPolicy\n--- PASS: TestFrozenFileOwnerPolicy (0.00s)\n=== RUN   TestPodmanExecRequiresBoundTerminalState\n--- PASS: TestPodmanExecRequiresBoundTerminalState (0.00s)\n=== RUN   TestPodmanExecFrameBoundsAndClosure\n--- PASS: TestPodmanExecFrameBoundsAndClosure (0.00s)\n=== RUN   TestPodmanExecUpgradeRetainsBufferedFirstFrame\n--- PASS: TestPodmanExecUpgradeRetainsBufferedFirstFrame (0.00s)\n=== RUN   TestPodmanExecCancellationAndInputScope\n--- PASS: TestPodmanExecCancellationAndInputScope (0.00s)\n=== RUN   TestPodmanFiniteInputHalfCloseAndBlockedPumpCancellation\n--- PASS: TestPodmanFiniteInputHalfCloseAndBlockedPumpCancellation (0.00s)\n=== RUN   TestPodmanAuthenticatedLifecycle\n    podman_operations_acceptance_test.go:26: actual source-free controlled lifecycle fixture required\n--- SKIP: TestPodmanAuthenticatedLifecycle (0.00s)\n=== RUN   TestPodmanOperationRoutesAndWire\n=== RUN   TestPodmanOperationRoutesAndWire/images/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json\n=== RUN   TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists\n=== RUN   TestPodmanOperationRoutesAndWire/containers/anv-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists\n=== RUN   TestPodmanOperationRoutesAndWire/volumes/create\n=== RUN   TestPodmanOperationRoutesAndWire/containers/create\n=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/start\n=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/pause\n=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/unpause\n=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb?depend=false&force=true&ignore=false&timeout=0&volumes=false\n=== RUN   TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa?force=false\n=== RUN   TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/exec\n=== RUN   TestPodmanOperationRoutesAndWire/exec/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json\n--- PASS: TestPodmanOperationRoutesAndWire (0.00s)\n    --- PASS: TestPodmanOperationRoutesAndWire/images/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json (0.00s)\n    --- PASS: TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists (0.00s)\n    --- PASS: TestPodmanOperationRoutesAndWire/containers/anv-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/exists (0.00s)\n    --- PASS: TestPodmanOperationRoutesAndWire/volumes/create (0.00s)\n    --- PASS: TestPodmanOperationRoutesAndWire/containers/create (0.00s)\n    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/start (0.00s)\n    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/pause (0.00s)\n    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/unpause (0.00s)\n    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb?depend=false&force=true&ignore=false&timeout=0&volumes=false (0.00s)\n    --- PASS: TestPodmanOperationRoutesAndWire/volumes/anv-work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa?force=false (0.00s)\n    --- PASS: TestPodmanOperationRoutesAndWire/containers/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/exec (0.00s)\n    --- PASS: TestPodmanOperationRoutesAndWire/exec/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/json (0.00s)\n=== RUN   TestPodmanOperationBoundsStatusesAndIdentity\n=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/redirect\n=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/already-running\n=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/foreign-success\n=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/server-error\n=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/duplicate-json\n=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/trailing-json\n=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/oversize\n=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/truncated\n=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/oversize-header\n=== RUN   TestPodmanOperationBoundsStatusesAndIdentity/postidentity\n--- PASS: TestPodmanOperationBoundsStatusesAndIdentity (0.00s)\n    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/redirect (0.00s)\n    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/already-running (0.00s)\n    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/foreign-success (0.00s)\n    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/server-error (0.00s)\n    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/duplicate-json (0.00s)\n    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/trailing-json (0.00s)\n    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/oversize (0.00s)\n    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/truncated (0.00s)\n    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/oversize-header (0.00s)\n    --- PASS: TestPodmanOperationBoundsStatusesAndIdentity/postidentity (0.00s)\n=== RUN   TestPodmanDelayedCreateRemainsUnresolved\n--- PASS: TestPodmanDelayedCreateRemainsUnresolved (0.00s)\n=== RUN   TestPodmanImageAndWorkspaceProfileVariants\n--- PASS: TestPodmanImageAndWorkspaceProfileVariants (0.00s)\n=== RUN   TestPodmanNativeCapturedProfiles\n=== RUN   TestPodmanNativeCapturedProfiles/amd64\n=== RUN   TestPodmanNativeCapturedProfiles/arm64\n--- PASS: TestPodmanNativeCapturedProfiles (0.00s)\n    --- PASS: TestPodmanNativeCapturedProfiles/amd64 (0.00s)\n    --- PASS: TestPodmanNativeCapturedProfiles/arm64 (0.00s)\n=== RUN   TestPodmanDiscoveryProfile\n    podman_profile_test.go:106: actual Podman discovery capture required\n--- SKIP: TestPodmanDiscoveryProfile (0.00s)\n=== RUN   TestPodmanLiveCaptureRequiresExpectedIdentity\n--- PASS: TestPodmanLiveCaptureRequiresExpectedIdentity (0.01s)\n=== RUN   TestPodmanProfileRefusesMetadataFaults\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Id/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Id/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Id/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Image/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Image/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Image/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Pod/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Pod/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Pod/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/IsInfra/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/IsInfra/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/IsInfra/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/IsService/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/IsService/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/IsService/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/OCIRuntime/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/OCIRuntime/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/OCIRuntime/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/EffectiveCaps/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/EffectiveCaps/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/EffectiveCaps/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/BoundingCaps/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/BoundingCaps/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/BoundingCaps/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Dependencies/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Dependencies/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Dependencies/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Status/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Status/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Status/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Running/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Running/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Running/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Paused/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Paused/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Paused/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Restarting/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Restarting/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Restarting/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Pid/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Pid/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/State.Pid/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.User/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.User/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.User/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.WorkingDir/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.WorkingDir/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.WorkingDir/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Hostname/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Hostname/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Hostname/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Domainname/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Domainname/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Domainname/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Tty/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Tty/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Tty/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Volumes/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Volumes/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Volumes/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Env/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Env/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Env/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Labels.org.anv.discovery/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Labels.org.anv.discovery/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Config.Labels.org.anv.discovery/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Privileged/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Privileged/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Privileged/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PublishAllPorts/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PublishAllPorts/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PublishAllPorts/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ReadonlyRootfs/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ReadonlyRootfs/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ReadonlyRootfs/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.NetworkMode/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.NetworkMode/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.NetworkMode/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PidMode/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PidMode/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PidMode/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.UTSMode/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.UTSMode/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.UTSMode/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.IpcMode/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.IpcMode/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.IpcMode/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupMode/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupMode/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupMode/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupManager/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupManager/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupManager/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.UsernsMode/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.UsernsMode/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.UsernsMode/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Memory/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Memory/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Memory/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.NanoCpus/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.NanoCpus/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.NanoCpus/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuPeriod/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuPeriod/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuPeriod/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuQuota/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuQuota/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuQuota/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PidsLimit/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PidsLimit/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PidsLimit/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.OomKillDisable/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.OomKillDisable/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.OomKillDisable/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.AutoRemove/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.AutoRemove/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.AutoRemove/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ContainerIDFile/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ContainerIDFile/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ContainerIDFile/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.VolumesFrom/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.VolumesFrom/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.VolumesFrom/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Links/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Links/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Links/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Tmpfs/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Tmpfs/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Tmpfs/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PortBindings/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PortBindings/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.PortBindings/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Devices/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Devices/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Devices/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CapAdd/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CapAdd/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CapAdd/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CapDrop/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CapDrop/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CapDrop/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.GroupAdd/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.GroupAdd/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.GroupAdd/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Dns/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Dns/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Dns/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsOptions/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsOptions/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsOptions/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsSearch/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsSearch/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsSearch/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ExtraHosts/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ExtraHosts/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.ExtraHosts/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupConf/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupConf/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupConf/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.Name/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.Name/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.Name/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.MaximumRetryCount/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.MaximumRetryCount/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.MaximumRetryCount/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.LogConfig.Type/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.LogConfig.Type/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.LogConfig.Type/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.SecurityOpt/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.SecurityOpt/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.SecurityOpt/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Binds/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Binds/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/HostConfig.Binds/null\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Mounts/missing\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Mounts/wrong-type\n=== RUN   TestPodmanProfileRefusesMetadataFaults/Mounts/null\n--- PASS: TestPodmanProfileRefusesMetadataFaults (0.05s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Id/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Id/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Id/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Image/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Image/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Image/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Pod/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Pod/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Pod/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/IsInfra/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/IsInfra/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/IsInfra/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/IsService/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/IsService/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/IsService/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/OCIRuntime/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/OCIRuntime/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/OCIRuntime/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/EffectiveCaps/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/EffectiveCaps/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/EffectiveCaps/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/BoundingCaps/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/BoundingCaps/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/BoundingCaps/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Dependencies/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Dependencies/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Dependencies/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Status/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Status/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Status/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Running/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Running/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Running/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Paused/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Paused/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Paused/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Restarting/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Restarting/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Restarting/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Pid/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Pid/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/State.Pid/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.User/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.User/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.User/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.WorkingDir/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.WorkingDir/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.WorkingDir/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Hostname/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Hostname/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Hostname/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Domainname/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Domainname/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Domainname/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Tty/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Tty/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Tty/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Volumes/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Volumes/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Volumes/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Env/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Env/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Env/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Labels.org.anv.discovery/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Labels.org.anv.discovery/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Config.Labels.org.anv.discovery/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Privileged/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Privileged/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Privileged/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PublishAllPorts/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PublishAllPorts/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PublishAllPorts/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ReadonlyRootfs/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ReadonlyRootfs/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ReadonlyRootfs/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.NetworkMode/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.NetworkMode/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.NetworkMode/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PidMode/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PidMode/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PidMode/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.UTSMode/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.UTSMode/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.UTSMode/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.IpcMode/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.IpcMode/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.IpcMode/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupMode/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupMode/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupMode/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupManager/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupManager/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupManager/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.UsernsMode/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.UsernsMode/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.UsernsMode/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Memory/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Memory/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Memory/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.NanoCpus/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.NanoCpus/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.NanoCpus/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuPeriod/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuPeriod/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuPeriod/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuQuota/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuQuota/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CpuQuota/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PidsLimit/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PidsLimit/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PidsLimit/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.OomKillDisable/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.OomKillDisable/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.OomKillDisable/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.AutoRemove/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.AutoRemove/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.AutoRemove/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ContainerIDFile/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ContainerIDFile/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ContainerIDFile/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.VolumesFrom/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.VolumesFrom/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.VolumesFrom/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Links/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Links/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Links/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Tmpfs/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Tmpfs/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Tmpfs/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PortBindings/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PortBindings/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.PortBindings/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Devices/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Devices/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Devices/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CapAdd/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CapAdd/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CapAdd/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CapDrop/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CapDrop/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CapDrop/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.GroupAdd/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.GroupAdd/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.GroupAdd/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Dns/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Dns/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Dns/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsOptions/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsOptions/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsOptions/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsSearch/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsSearch/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.DnsSearch/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ExtraHosts/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ExtraHosts/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.ExtraHosts/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupConf/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupConf/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.CgroupConf/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.Name/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.Name/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.Name/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.MaximumRetryCount/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.MaximumRetryCount/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.RestartPolicy.MaximumRetryCount/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.LogConfig.Type/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.LogConfig.Type/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.LogConfig.Type/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.SecurityOpt/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.SecurityOpt/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.SecurityOpt/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Binds/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Binds/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/HostConfig.Binds/null (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Mounts/missing (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Mounts/wrong-type (0.00s)\n    --- PASS: TestPodmanProfileRefusesMetadataFaults/Mounts/null (0.00s)\n=== RUN   TestPodmanVolumeRefusesHostOrForeignStorage\n--- PASS: TestPodmanVolumeRefusesHostOrForeignStorage (0.00s)\n=== RUN   TestPodmanServiceCanonicalProvisionRefusals\n=== RUN   TestPodmanServiceCanonicalProvisionRefusals/duplicate\n=== RUN   TestPodmanServiceCanonicalProvisionRefusals/unknown\n=== RUN   TestPodmanServiceCanonicalProvisionRefusals/trailing\n=== RUN   TestPodmanServiceCanonicalProvisionRefusals/oversize\n=== RUN   TestPodmanServiceCanonicalProvisionRefusals/kind\n=== RUN   TestPodmanServiceCanonicalProvisionRefusals/generation\n=== RUN   TestPodmanServiceCanonicalProvisionRefusals/root\n=== RUN   TestPodmanServiceCanonicalProvisionRefusals/lease\n=== RUN   TestPodmanServiceCanonicalProvisionRefusals/architecture\n=== RUN   TestPodmanServiceCanonicalProvisionRefusals/tool\n=== RUN   TestPodmanServiceCanonicalProvisionRefusals/hash\n=== RUN   TestPodmanServiceCanonicalProvisionRefusals/roles\n=== RUN   TestPodmanServiceCanonicalProvisionRefusals/files\n--- PASS: TestPodmanServiceCanonicalProvisionRefusals (0.00s)\n    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/duplicate (0.00s)\n    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/unknown (0.00s)\n    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/trailing (0.00s)\n    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/oversize (0.00s)\n    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/kind (0.00s)\n    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/generation (0.00s)\n    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/root (0.00s)\n    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/lease (0.00s)\n    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/architecture (0.00s)\n    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/tool (0.00s)\n    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/hash (0.00s)\n    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/roles (0.00s)\n    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/files (0.00s)\n=== RUN   TestPodmanServiceCommandsExcludeAmbientConfiguration\n--- PASS: TestPodmanServiceCommandsExcludeAmbientConfiguration (0.00s)\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.arch/missing\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.arch/null\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.arch/foreign\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupManager/missing\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupManager/null\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupManager/foreign\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupVersion/missing\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupVersion/null\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupVersion/foreign\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.serviceIsRemote/missing\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.serviceIsRemote/null\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.serviceIsRemote/foreign\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.rootless/missing\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.rootless/null\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.rootless/foreign\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompEnabled/missing\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompEnabled/null\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompEnabled/foreign\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompProfilePath/missing\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompProfilePath/null\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompProfilePath/foreign\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.ociRuntime.path/missing\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.ociRuntime.path/null\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.ociRuntime.path/foreign\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.conmon.path/missing\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.conmon.path/null\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.conmon.path/foreign\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.configFile/missing\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.configFile/null\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.configFile/foreign\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.graphDriverName/missing\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.graphDriverName/null\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.graphDriverName/foreign\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.graphRoot/missing\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.graphRoot/null\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.graphRoot/foreign\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.runRoot/missing\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.runRoot/null\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.runRoot/foreign\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.volumePath/missing\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.volumePath/null\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.volumePath/foreign\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.transientStore/missing\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.transientStore/null\n=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.transientStore/foreign\n--- PASS: TestPodmanServiceReadinessRequiresIndependentProvision (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.arch/missing (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.arch/null (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.arch/foreign (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupManager/missing (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupManager/null (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupManager/foreign (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupVersion/missing (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupVersion/null (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupVersion/foreign (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.serviceIsRemote/missing (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.serviceIsRemote/null (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.serviceIsRemote/foreign (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.rootless/missing (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.rootless/null (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.rootless/foreign (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompEnabled/missing (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompEnabled/null (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompEnabled/foreign (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompProfilePath/missing (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompProfilePath/null (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompProfilePath/foreign (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.ociRuntime.path/missing (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.ociRuntime.path/null (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.ociRuntime.path/foreign (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.conmon.path/missing (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.conmon.path/null (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.conmon.path/foreign (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.configFile/missing (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.configFile/null (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.configFile/foreign (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.graphDriverName/missing (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.graphDriverName/null (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.graphDriverName/foreign (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.graphRoot/missing (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.graphRoot/null (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.graphRoot/foreign (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.runRoot/missing (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.runRoot/null (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.runRoot/foreign (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.volumePath/missing (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.volumePath/null (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.volumePath/foreign (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.transientStore/missing (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.transientStore/null (0.00s)\n    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.transientStore/foreign (0.00s)\n=== RUN   TestPodmanServicePrivateRootWritesAndReplacement\n    podman_service_test.go:191: Linux-only service path primitive; native common private storage covered separately\n--- SKIP: TestPodmanServicePrivateRootWritesAndReplacement (0.00s)\n=== RUN   TestPodmanServiceUnsupportedOwnerRefusesBeforeSetup\n--- PASS: TestPodmanServiceUnsupportedOwnerRefusesBeforeSetup (0.00s)\n=== RUN   TestPodmanServiceFreshOwnedSocketHardening\n    podman_service_test.go:269: native Linux socket primitive\n--- SKIP: TestPodmanServiceFreshOwnedSocketHardening (0.00s)\n=== RUN   TestPodmanServiceExactHomeAndHooksContents\n    podman_service_test.go:308: native Linux private service roles\n--- SKIP: TestPodmanServiceExactHomeAndHooksContents (0.00s)\n=== RUN   TestRealDockerWorkspaceRecovery\n    recovery_acceptance_test.go:18: real synthetic workspace image required\n--- SKIP: TestRealDockerWorkspaceRecovery (0.00s)\n=== RUN   TestWorkArchiveRefusesEscape\n--- PASS: TestWorkArchiveRefusesEscape (0.00s)\n=== RUN   TestWorkFileRefusesArchiveAttacks\n=== RUN   TestWorkFileRefusesArchiveAttacks/symlink\n=== RUN   TestWorkFileRefusesArchiveAttacks/hardlink\n=== RUN   TestWorkFileRefusesArchiveAttacks/fifo\n=== RUN   TestWorkFileRefusesArchiveAttacks/escape\n=== RUN   TestWorkFileRefusesArchiveAttacks/extra\n=== RUN   TestWorkFileRefusesArchiveAttacks/oversize\n=== RUN   TestWorkFileRefusesArchiveAttacks/trailing\n--- PASS: TestWorkFileRefusesArchiveAttacks (0.00s)\n    --- PASS: TestWorkFileRefusesArchiveAttacks/symlink (0.00s)\n    --- PASS: TestWorkFileRefusesArchiveAttacks/hardlink (0.00s)\n    --- PASS: TestWorkFileRefusesArchiveAttacks/fifo (0.00s)\n    --- PASS: TestWorkFileRefusesArchiveAttacks/escape (0.00s)\n    --- PASS: TestWorkFileRefusesArchiveAttacks/extra (0.00s)\n    --- PASS: TestWorkFileRefusesArchiveAttacks/oversize (0.00s)\n    --- PASS: TestWorkFileRefusesArchiveAttacks/trailing (0.00s)\n=== RUN   TestWorkFileEmptyAndText\n--- PASS: TestWorkFileEmptyAndText (0.00s)\n=== RUN   TestBoundedDockerArchiveCapture\n--- PASS: TestBoundedDockerArchiveCapture (0.00s)\n=== RUN   TestWorkspaceMountSourceIsGenerated\n--- PASS: TestWorkspaceMountSourceIsGenerated (0.00s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/internal/guard\t2.657s\n=== RUN   TestPrivateCreateAndNoFollow\n--- PASS: TestPrivateCreateAndNoFollow (0.06s)\n=== RUN   TestWindowsRejectsBroadAndUnprotectedDACL\n=== RUN   TestWindowsRejectsBroadAndUnprotectedDACL/everyone\n=== RUN   TestWindowsRejectsBroadAndUnprotectedDACL/unprotected\n--- PASS: TestWindowsRejectsBroadAndUnprotectedDACL (0.00s)\n    --- PASS: TestWindowsRejectsBroadAndUnprotectedDACL/everyone (0.00s)\n    --- PASS: TestWindowsRejectsBroadAndUnprotectedDACL/unprotected (0.00s)\n=== RUN   TestWindowsReparseAndDevicePathsRefused\n--- PASS: TestWindowsReparseAndDevicePathsRefused (0.14s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/internal/securefs\t0.227s\n=== RUN   TestPatchRoundTrip\n--- PASS: TestPatchRoundTrip (0.52s)\n=== RUN   TestBadSelections\n=== RUN   TestBadSelections/../escape\n=== RUN   TestBadSelections//absolute\n=== RUN   TestBadSelections/.git/config\n=== RUN   TestBadSelections/.env\n=== RUN   TestBadSelections/a/../hello.txt\n=== RUN   TestBadSelections/a//hello.txt\n=== RUN   TestBadSelections/a_b\n=== RUN   TestBadSelections/ANV-MANIFEST.json\n--- PASS: TestBadSelections (0.03s)\n    --- PASS: TestBadSelections/../escape (0.01s)\n    --- PASS: TestBadSelections//absolute (0.00s)\n    --- PASS: TestBadSelections/.git/config (0.01s)\n    --- PASS: TestBadSelections/.env (0.00s)\n    --- PASS: TestBadSelections/a/../hello.txt (0.00s)\n    --- PASS: TestBadSelections/a//hello.txt (0.00s)\n    --- PASS: TestBadSelections/a_b (0.00s)\n    --- PASS: TestBadSelections/ANV-MANIFEST.json (0.00s)\n=== RUN   TestUnsafeFiles\n=== RUN   TestUnsafeFiles/symlink\n=== RUN   TestUnsafeFiles/hardlink\n=== RUN   TestUnsafeFiles/binary\n=== RUN   TestUnsafeFiles/no-newline\n=== RUN   TestUnsafeFiles/duplicate\n--- PASS: TestUnsafeFiles (0.02s)\n    --- PASS: TestUnsafeFiles/symlink (0.00s)\n    --- PASS: TestUnsafeFiles/hardlink (0.00s)\n    --- PASS: TestUnsafeFiles/binary (0.00s)\n    --- PASS: TestUnsafeFiles/no-newline (0.00s)\n    --- PASS: TestUnsafeFiles/duplicate (0.00s)\n=== RUN   TestExportExtraAndSymlink\n=== RUN   TestExportExtraAndSymlink/extra\n=== RUN   TestExportExtraAndSymlink/symlink\n--- PASS: TestExportExtraAndSymlink (0.28s)\n    --- PASS: TestExportExtraAndSymlink/extra (0.16s)\n    --- PASS: TestExportExtraAndSymlink/symlink (0.12s)\n=== RUN   TestInertPublicReferences\n--- PASS: TestInertPublicReferences (0.16s)\n=== RUN   TestSnapshotCopyAndUntrustedEdits\n--- PASS: TestSnapshotCopyAndUntrustedEdits (0.14s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/internal/stage\t1.189s\n=== RUN   TestOwnerSelectedUse\n--- PASS: TestOwnerSelectedUse (0.54s)\n=== RUN   TestConcurrentApprovalAndFailedRunConsumption\n--- PASS: TestConcurrentApprovalAndFailedRunConsumption (0.28s)\n=== RUN   TestLegacyVaultNamesAndUsePreserveValue\n--- PASS: TestLegacyVaultNamesAndUsePreserveValue (0.27s)\n=== RUN   TestPrivateKeyFileGeneration\n--- PASS: TestPrivateKeyFileGeneration (0.12s)\n=== RUN   TestKeyFileSourceGeometryUsesActualAncestry\n--- PASS: TestKeyFileSourceGeometryUsesActualAncestry (0.28s)\n=== RUN   TestBackupRotationRecoveryAndApprovalInvalidation\n--- PASS: TestBackupRotationRecoveryAndApprovalInvalidation (0.44s)\n=== RUN   TestLifecycleWrongKeyAndNoOpRotationRefused\n--- PASS: TestLifecycleWrongKeyAndNoOpRotationRefused (0.03s)\n=== RUN   TestLegacyRotationCompatibilityIsExplicit\n--- PASS: TestLegacyRotationCompatibilityIsExplicit (0.21s)\n=== RUN   TestMigrationExactOriginalAndLifecycle\n--- PASS: TestMigrationExactOriginalAndLifecycle (0.64s)\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/original.bin/corrupt\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/original.bin/missing\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/vault.bin/corrupt\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/vault.bin/missing\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/migration.complete/corrupt\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/migration.complete/missing\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/owner.pub/corrupt\n=== RUN   TestMigrationIncompleteCorruptAndWrongKeyRefuse/owner.pub/missing\n--- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse (0.99s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/original.bin/corrupt (0.09s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/original.bin/missing (0.12s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/vault.bin/corrupt (0.14s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/vault.bin/missing (0.16s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/migration.complete/corrupt (0.09s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/migration.complete/missing (0.09s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/owner.pub/corrupt (0.09s)\n    --- PASS: TestMigrationIncompleteCorruptAndWrongKeyRefuse/owner.pub/missing (0.10s)\n=== RUN   TestMigratedUseRequiresCompleteGenerationAndConsumesApprovalOnce\n--- PASS: TestMigratedUseRequiresCompleteGenerationAndConsumesApprovalOnce (0.12s)\n=== RUN   TestMigrationPublicationFailureCancelAndSourceChangeRemainPending\n=== RUN   TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/publication-error\n=== RUN   TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/cancel\n=== RUN   TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/changed-source\n=== RUN   TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/replaced-source\n--- PASS: TestMigrationPublicationFailureCancelAndSourceChangeRemainPending (0.29s)\n    --- PASS: TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/publication-error (0.08s)\n    --- PASS: TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/cancel (0.05s)\n    --- PASS: TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/changed-source (0.09s)\n    --- PASS: TestMigrationPublicationFailureCancelAndSourceChangeRemainPending/replaced-source (0.07s)\n=== RUN   TestMigrationGeometryAndExistingOutputRefuse\n--- PASS: TestMigrationGeometryAndExistingOutputRefuse (0.10s)\n=== RUN   TestProjectionExclusionsAttestationAndNoLegacyFallback\n--- PASS: TestProjectionExclusionsAttestationAndNoLegacyFallback (0.24s)\n=== RUN   TestMixedLegacyAndMigrationStateRefused\n--- PASS: TestMixedLegacyAndMigrationStateRefused (0.39s)\n=== RUN   TestCorruptSigningSeedRefusedBeforeSnapshotPublication\n--- PASS: TestCorruptSigningSeedRefusedBeforeSnapshotPublication (0.08s)\n=== RUN   TestMigrationNamedDirectoryReplacementCannotComplete\n=== RUN   TestMigrationNamedDirectoryReplacementCannotComplete/source\n    migration_test.go:505: native OS refused rename while directory was pinned: rename C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestMigrationNamedDirectoryReplacementCannotCompletesource2157428743\\001\\project C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestMigrationNamedDirectoryReplacementCannotCompletesource2157428743\\001\\project-retained: The process cannot access the file because it is being used by another process.\n=== RUN   TestMigrationNamedDirectoryReplacementCannotComplete/public-parent\n    migration_test.go:505: native OS refused rename while directory was pinned: rename C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestMigrationNamedDirectoryReplacementCannotCompletepublic-pare580840671\\001\\project\\public C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestMigrationNamedDirectoryReplacementCannotCompletepublic-pare580840671\\001\\project\\public-retained: The process cannot access the file because it is being used by another process.\n--- PASS: TestMigrationNamedDirectoryReplacementCannotComplete (0.14s)\n    --- PASS: TestMigrationNamedDirectoryReplacementCannotComplete/source (0.08s)\n    --- PASS: TestMigrationNamedDirectoryReplacementCannotComplete/public-parent (0.06s)\n=== RUN   TestProjectionRefusesExactCurrentKeyMaterialCopies\n--- PASS: TestProjectionRefusesExactCurrentKeyMaterialCopies (0.13s)\n=== RUN   TestImport\n--- PASS: TestImport (0.03s)\n=== RUN   TestTampering\n--- PASS: TestTampering (0.00s)\n=== RUN   TestPermissionsAndLinks\n    vault_test.go:71: Unix mode regression; native DACL/reparse controls are in securefs\n--- SKIP: TestPermissionsAndLinks (0.00s)\n=== RUN   TestKey\n--- PASS: TestKey (0.00s)\n=== RUN   TestV2CommonImportAndLegacyValues\n--- PASS: TestV2CommonImportAndLegacyValues (0.02s)\n=== RUN   TestV2RefusesAmbiguousDocuments\n--- PASS: TestV2RefusesAmbiguousDocuments (0.00s)\n=== RUN   TestV2EncodedSizeCheckedBeforeCreate\n--- PASS: TestV2EncodedSizeCheckedBeforeCreate (0.01s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/internal/vault\t5.366s\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Program Files\\Git\\bin\\bash.exe",
+        "scripts/build-release.sh",
+        "D:/a/ANV/ANV/native-out/build-a"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Native candidate created in D:/a/ANV/ANV/native-out/build-a; assemble all six native-tested outputs. Nothing published.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Program Files\\Git\\bin\\bash.exe",
+        "scripts/build-release.sh",
+        "D:/a/ANV/ANV/native-out/build-b"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Native candidate created in D:/a/ANV/ANV/native-out/build-b; assemble all six native-tested outputs. Nothing published.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "version"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "anv 0.1.0-rc.1 (experimental; see RELEASE_GATE.json)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "runtime-init",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\runtime-state"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "owner-private runtime state initialized; keep outside agent inputs\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "runtime-init",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\runtime-state"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: guard refused\n"
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "--runtime-state",
+        "",
+        "work"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: guard refused\n"
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "vault-init",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\owner"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "private vault directory initialized\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "import",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\input.env",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\owner",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\public.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "imported\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "vault-init",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "private vault directory initialized\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "keygen",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\vault.key"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "owner-private random key file created; keep it separate from backups\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "keygen",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\next.key"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "owner-private random key file created; keep it separate from backups\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "keygen",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\vault.key"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "vault-init",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\file-key-owner"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "private vault directory initialized\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "--key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\vault.key",
+        "import",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\input.env",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\file-key-owner",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\file-key.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "imported\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "--key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\vault.key",
+        "list",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\file-key-owner"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "API_KEY\nOTHER\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "--key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\vault.key",
+        "--new-key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\next.key",
+        "rotate",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\file-key-owner",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\file-rotated",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\file-rotated.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "new private generation and signing authority created; originals retained\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "--key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\next.key",
+        "doctor",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\file-rotated"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "vault: ok\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "list",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\owner"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "API_KEY\nOTHER\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "doctor",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\owner"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "vault: ok\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "list",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\owner"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "import",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\input.env",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\owner",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\overwrite.anv"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "owner-init",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\owner"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "owner authority initialized\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "backup",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\owner",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\backup"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "encrypted backup created; keep its unlock key separately\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "rotate",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\owner",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\rotated",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\rotated.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "new private generation and signing authority created; originals retained\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "recover",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\backup",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\restored",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\restored.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "new private generation and signing authority created; originals retained\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "list",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\rotated"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "API_KEY\nOTHER\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "list",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\rotated"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "list",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\restored"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "API_KEY\nOTHER\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "list",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\restored"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "refs",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\restored",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\repaired.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "inert references created\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "--key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\vault.key",
+        "migrate",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-project",
+        "config.env",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-owner",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-project\\.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "migration complete; original unchanged; use project-stage/project-work for isolated agents\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "--key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\vault.key",
+        "doctor",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-owner"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "vault: ok\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "--key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\vault.key",
+        "project-stage",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-owner",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-project",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\rejected-original",
+        "config.env"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "--key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\vault.key",
+        "project-stage",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-owner",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-project",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\rejected-copy",
+        "copy.env"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "ANV: operation refused (invalid input, permissions, or incomplete feature)\n"
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "--key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\vault.key",
+        "project-stage",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-owner",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-project",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\projected-snapshot",
+        "main.txt",
+        ".anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "95d72c7580c0c53901733ba57ed7d7c87e39cc2104ed8c67d9badad86c8a3b6f\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "--key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\vault.key",
+        "backup",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-owner",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-backup"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "encrypted backup created; keep its unlock key separately\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "--key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\vault.key",
+        "--new-key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\next.key",
+        "rotate",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-owner",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-rotate",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-project\\rotate.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "new private generation and signing authority created; originals retained\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "--key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\next.key",
+        "doctor",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-rotate"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "vault: ok\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "--key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\vault.key",
+        "--new-key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\next.key",
+        "recover",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-backup",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-recover",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-project\\recover.anv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "new private generation and signing authority created; originals retained\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "--key-file",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\key-files\\next.key",
+        "doctor",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\migration-recover"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "vault: ok\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "packaging/Install-Anv.ps1",
+        "-BinaryPath",
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "-Sha256",
+        "3dce8a6b54330afe1a9ebede98c982ecfb849c81a84a965f23afc04ff30543bd",
+        "-Prefix",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\installation with spaces"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Installed C:\\Users\\runneradmin\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\installation with spaces\\bin\\anv.exe. Add C:\\Users\\runneradmin\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\installation with spaces\\bin to PATH if desired. Vaults and originals are separate.\r\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "packaging/Install-Anv.ps1",
+        "-BinaryPath",
+        "D:\\a\\ANV\\ANV\\native-out\\anv.exe",
+        "-Sha256",
+        "3dce8a6b54330afe1a9ebede98c982ecfb849c81a84a965f23afc04ff30543bd",
+        "-Prefix",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\installation with spaces"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "\u001b[31;1mException: \u001b[0mD:\\a\\ANV\\ANV\\packaging\\Install-Anv.ps1:24\u001b[0m\r\n\u001b[31;1m\u001b[0m\u001b[36;1mLine |\u001b[0m\r\n\u001b[31;1m\u001b[0m\u001b[36;1m\u001b[36;1m  24 | \u001b[0m \u2026 receipt)) { \u001b[36;1mthrow 'Existing installation refused; uninstall it first'\u001b[0m \u2026\u001b[0m\r\n\u001b[31;1m\u001b[0m\u001b[36;1m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[0m\u001b[36;1m     | \u001b[31;1m               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\u001b[0m\r\n\u001b[31;1m\u001b[0m\u001b[36;1m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[31;1m\u001b[31;1m\u001b[36;1m     | \u001b[31;1mExisting installation refused; uninstall it first\u001b[0m\r\n"
+    },
+    {
+      "argv": [
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\installation with spaces\\bin\\anv.exe",
+        "version"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "anv 0.1.0-rc.1 (experimental; see RELEASE_GATE.json)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "packaging/Uninstall-Anv.ps1",
+        "-Prefix",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\installation with spaces"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "\u001b[31;1mException: \u001b[0mD:\\a\\ANV\\ANV\\packaging\\Uninstall-Anv.ps1:19\u001b[0m\r\n\u001b[31;1m\u001b[0m\u001b[36;1mLine |\u001b[0m\r\n\u001b[31;1m\u001b[0m\u001b[36;1m\u001b[36;1m  19 | \u001b[0m \u2026 record.sha256) { \u001b[36;1mthrow 'Installed binary changed; refusing removal'\u001b[0m }\u001b[0m\r\n\u001b[31;1m\u001b[0m\u001b[36;1m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[0m\u001b[36;1m     | \u001b[31;1m                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\u001b[0m\r\n\u001b[31;1m\u001b[0m\u001b[36;1m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[31;1m\u001b[31;1m\u001b[36;1m     | \u001b[31;1mInstalled binary changed; refusing removal\u001b[0m\r\n"
+    },
+    {
+      "argv": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "packaging/Uninstall-Anv.ps1",
+        "-Prefix",
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\anv-native-synthetic-sjpvd9i9\\installation with spaces"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Removed the verified installed binary and receipt. All other files, vaults and originals were retained.\r\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "221bcdeb2d3f4a7a22eab69a878cc09eb1a974c7\n",
+      "stderr": ""
+    }
+  ]
+}

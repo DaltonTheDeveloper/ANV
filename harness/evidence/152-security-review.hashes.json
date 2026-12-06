@@ -1,0 +1,26 @@
+{
+  "baseline": "369026b6b8150b1e4f64ae2b02e572b7ff38520b",
+  "scope": "one-file static bounded EIO witness and child-exit diagnostic review",
+  "source_sha256": {
+    "internal/guard/podman_terminal_linux_test.go": "73dde4aaf0c95a3f6d7aeea5d5b6d7feb2df4c23b1a0e6e0cac6608f4af32b39"
+  },
+  "baseline_source_sha256": "2441fa1923df3e790e1302f8b05eaeb43e104a24d8e6bb77506f73aa6f442b08",
+  "exact_allowlisted_normalization_equals_baseline": true,
+  "finding_bound_order_status": "corrected; initial issue preserved in report",
+  "existing_logs_read": {
+    "/workspace/scratch/anv-152-reproduce-1000.txt": {
+      "sha256": "0c6fd8df4be94a27e40ce3c109dc3d2dc0c35658f1818b1d5964390ef8d7f6af",
+      "hangup_failure_lines": 10,
+      "reviewer_scope": "read existing root-generated log only; not independent execution"
+    },
+    "/workspace/scratch/anv-152-reproduce-prefinish.txt": {
+      "sha256": "3208d12536492fd66142e3ffea4de8869b254ec8ded7a172e1d357153b3f913b",
+      "hangup_failure_lines": 2,
+      "reviewer_scope": "read existing root-generated log only; not independent execution"
+    }
+  },
+  "git_diff_check_passed": true,
+  "reviewer_test_or_provider_network_native_operations": false,
+  "report_sha256": "9f49ca786931fc416a39963639887ce1a8bb3a09c543f0c809491a6271e2596f",
+  "failure_provenance": "Original151 hosted marker EOF: child status unknown; local parent-Wait baseline failures: exit1; separate local pre-finish nil diagnostic. Not conflated."
+}

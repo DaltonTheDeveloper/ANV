@@ -1,0 +1,11 @@
+# 149 initial bounded findings
+
+Baseline b113b0d4322fd23a0f594703e2b00cdfbe5151a0; initial exact six-source hashes in initial-manifest.json. No provider/native runtime operated. These are fixture correctness/coverage findings, not demonstrated sandbox escapes or hosted-run causal diagnoses.
+
+F1: signalOwnedPodmanCLI reports joined_without_force for any child.Wait return. Go1.27 Cmd.Wait preserves a nonzero ExitError while suppressing the copier ErrWaitDelay; WaitDelay can forcibly close stderr before that return. The producer uses the same10s inner/outer timers, whose select order is not a proof of which event occurred. Exact copied helper control with a20ms test WaitDelay, original owned child exiting1 after SIGTERM and a750ms self-exiting owned descendant holding stderr returned joined_without_force=true, exit1, no visible ErrWaitDelay, while holder_still_had_stderr=true. Source/log/result preserved in waitdelay-control/, initial-waitdelay-control.log/.json. The shortened fixture budget deliberately exposes the path; it is not a production budget change or claim that any actual hosted CLI took it.
+
+F2: retained discovery asserts exact int owner_cli_exit_code but not exit_code; True/1.0 compare equal to1. It checks guest_exec_running_snapshot as bool but uses guest_exec_terminal_snapshot through `not`, allowing numeric0. Copied initial assertions accepted all invalid forms; initial-type-control.json preserves controls. Require both exact int exit fields and both exact bool snapshot fields.
+
+F3: successful cancellation accepts owner stderr by one substring, then derives transaction separately from a single journal filename. The diagnostic's transaction is not bound to that loaded TX, and raw diagnostic is not retained independently of its hash. Current runtime emits closed canonical text, so this is fixture coverage. Require the complete bounded diagnostic/parsed closed record to reference that exact loaded transaction and independently verify it.
+
+The broader child-unreaped signal ownership, scoped retained-pass versus false cleanup qualification, preservation of base/profile/service and before/after source-free recovery refusal structure looked consistent in this initial bounded inspection. Final verification is pending root fixes; these notes are not a final/native qualification report.

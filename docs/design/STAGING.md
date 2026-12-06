@@ -1,5 +1,11 @@
 # Reviewed staging and patch export
 
+The migration-aware path is `project-stage`/`project-work`, specified in
+[MIGRATION](MIGRATION.md). It authenticates a private exclusion policy and uses
+the distinct V2 signed projection manifest. `project-work` refuses legacy V1
+snapshots. The commands below preserve their legacy explicit-selection contract
+and do not enforce migrated-original exclusions.
+
 `anv stage SOURCE NEW_SNAPSHOT FILE [FILE...]` copies only the explicit selection
 and prints the SHA256 digest of ANV-MANIFEST.json. Review both the selected file
 contents and manifest, and retain that digest outside the agent workspace.
@@ -8,7 +14,7 @@ Never select real credentials. Explicit selection is the owner review boundary;
 ANV cannot determine whether ordinary source text contains credentials.
 
 Paths are relative ASCII components beginning with a letter, digit or underscore;
-remaining characters may also include dot or hyphen. Hidden paths, whitespace,
+remaining characters may also include dot or hyphen. Hidden paths (except canonical root .anv), whitespace,
 absolute paths, traversal, symlinks, hardlinks and special files are refused.
 ANV-MANIFEST.json is reserved. Only UTF-8 text with LF endings (including a final
 LF when nonempty) is supported. Per-file limit: 1 MiB; total: 16 MiB; 128 files.
@@ -30,4 +36,8 @@ Review it and apply manually to the intended repository revision.
 This workflow never mounts the repository or snapshot into a container. Current
 guard runs only reviewed code baked into images. Building an image from selected
 files remains an explicit owner action; review its resulting immutable image ID.
-Go 1.25+ is required for descriptor-relative os.Root filesystem operations.
+Go 1.26+ is required for descriptor-relative os.Root filesystem operations.
+
+The root .anv may be selected only when it contains exact sorted inert references
+from import. Literal values, comments and malformed references are refused in
+both snapshot creation and patch export. Other hidden paths remain unsupported.

@@ -1,0 +1,11 @@
+{
+  "kind": "anv194-windows-ownerterminal-security-review-1",
+  "review_sha256": "fce87d669bf28920708d3c8cead8bad65cf14dda3fd6f3e6420f264fb3d54ad7",
+  "scope": "static final4 Windows adapter/test source only; native execution pending",
+  "source_sha256": {
+    "internal/ownerterminal/terminal_conpty_windows_test.go": "0042212fea05a2440706fc3cd19351c9094e19d3f9da1ad46eae42f2a6e0953d",
+    "internal/ownerterminal/terminal_keys_windows.go": "f17302c0b14900489a0b8f696c50cd11ad447e520c9bb1ba2e2fac538fe88268",
+    "internal/ownerterminal/terminal_windows.go": "a351cba43fbc781737da8fd1b784e796542dc2fecb6d92c24165dc89c7ee476a",
+    "internal/ownerterminal/terminal_windows_test.go": "b9ccdef7761dd66e29914c5f51baf4384fa13eed932b77cd4dc82ae7983b5591"
+  }
+}

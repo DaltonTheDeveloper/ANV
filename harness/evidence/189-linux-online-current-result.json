@@ -1,0 +1,21 @@
+{
+  "source_head": "d6fa74cf5eefd5200d5a9acfcfe0081fde81d52e",
+  "run_id": 47275373320,
+  "native_policy_job_id": 144847735705,
+  "native_policy_artifact_id": 15813470634,
+  "native_policy_zip_bytes": 3578,
+  "native_policy_zip_sha256": "9cc0691fc636dfe95ae6abe259d7915401b608d9a556a4f3059e870e5359a0c7",
+  "native_policy": "PASS",
+  "native_kernel_roundtrip": "PASS guest/blocked-host/active-host",
+  "native_guest_controls": 12,
+  "native_original_retained": true,
+  "native_exact_cleanup": true,
+  "actual_codex_image_build": "PASS",
+  "real_agent_job_id": 144848730097,
+  "readiness_artifact_id": 15813241689,
+  "readiness_zip_sha256": "00f600c6886d8786029cf94e37ed40599756dd84d3c32af818f5b5d25f868576",
+  "readiness": "BLOCKED_LIMITED_TEST_ACCOUNT_MISSING",
+  "provider_call": false,
+  "real_agent_acceptance": false,
+  "full_product_completion": false
+}

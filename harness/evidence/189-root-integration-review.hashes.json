@@ -1,0 +1,24 @@
+{
+  "scope": "seven-root-file189 integration only",
+  "baseline_commit": "d6fa74cf5eefd5200d5a9acfcfe0081fde81d52e",
+  "source_sha256": {
+    ".github/workflows/native.yml": "dcfbb6389a303dfcc06fcd3077368d046bd178e649456128cf5a306f55874b8d",
+    ".github/workflows/reviewed-workspace.yml": "7bce51f9d862fa1d7087dd459b4aae7a46e0b5c79c397054ad10b908a80f56f3",
+    ".github/workflows/verify.yml": "792a1065d820c77a52763f49379e92918d90bee1a439a93fc3a9b450bac3e132",
+    "harness/prepare_online_test_inputs.py": "f7de892271768481abf0782c52d47bd808a59f9e80844d981d78d56607266a72",
+    "harness/test_online_test_inputs.py": "607ff9961904bbca9e8c1cbb22096232e598a19d052f2b6c9ad3379c600b6d2d",
+    "harness/completion.py": "1252b605d58c8c4e8451925b5de445f0367ecda10ffe289de6bb76641304a99a",
+    ".gitattributes": "3eee24d5bddb559fc7db41e42947b328d0a584b11fbd5d601f0cebcaec13dc09"
+  },
+  "snapshot": "/tmp/anv-root189-integration-review-tscy55an",
+  "report_sha256": "17eabdf99dd414789f4826b2a523ced0f7ad54bd568e62dfe7b0c1596fc1f450",
+  "checks": {
+    "public_input_tests": "4 PASS0.019s",
+    "independent_writer": "mode0600/umask0/exclusive/original-retention PASS",
+    "python_compile": "PASS",
+    "yaml_parse": "3 PASS",
+    "parsed_source_integration": "PASS"
+  },
+  "native_or_provider_execution": false,
+  "remaining_concrete_scoped_blocker": false
+}

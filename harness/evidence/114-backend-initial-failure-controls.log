@@ -1,0 +1,33 @@
+{
+  "initial": {
+    "exception_type": "AssertionError",
+    "failure_persisted": true,
+    "successful_rows": 0,
+    "fixture_repair_calls": 1,
+    "closed_fds": [
+      10,
+      11
+    ]
+  },
+  "first-fix-normal-state": {
+    "exception_type": "AssertionError",
+    "failure_persisted": true,
+    "successful_rows": 0,
+    "fixture_repair_calls": 1,
+    "closed_fds": [
+      10,
+      11
+    ]
+  },
+  "first-fix-termios-error": {
+    "exception_type": "error",
+    "failure_persisted": false,
+    "successful_rows": 0,
+    "fixture_repair_calls": 1,
+    "closed_fds": [
+      10,
+      11
+    ]
+  }
+}
+exit=0

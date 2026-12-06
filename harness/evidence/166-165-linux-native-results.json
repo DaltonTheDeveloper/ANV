@@ -1,0 +1,210 @@
+{
+  "source_commit": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d",
+  "actual_checkout": "6c0fc0e41203d2252efcfdce0eb38aa3b0eee3dd",
+  "same_full_git_tree": "1f2e806f29964fac7f5129cb1a1c49529504ddd8",
+  "classification": "TWO_NATIVE_LINUX_SUPPLEMENTS_ONLY",
+  "indexes": {
+    "linux/arm64": {
+      "classification": "DEVELOPMENT_NATIVE_INSPECTION_ONLY",
+      "files": {
+        "BUILD_PROFILE": {
+          "bytes": 33,
+          "sha256": "e1ec2d4b20d2f397f34503d7c3221ffa659f3abb67b4b2a9e6a1b8d63b38c408"
+        },
+        "LICENSE": {
+          "bytes": 1073,
+          "sha256": "17e16fb97385b6c3b3ba728e2215d408d85ef4cb947ba4034f7c44e850e96a6b"
+        },
+        "SOURCE_COMMIT": {
+          "bytes": 41,
+          "sha256": "2bb0a60dcfd1206ebe963aea5c447b7de03b72027be7a8a4981b3f1498f2fa01"
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "bytes": 3249,
+          "sha256": "07a270182ad6182668272b20299465a155315deddd1fed6168c23a44b6d8350d"
+        },
+        "TOOLCHAIN": {
+          "bytes": 32,
+          "sha256": "9da111d509234fc14ad21a2b2e16353665c0614e7d3e8495c01f8cfa3398670e"
+        },
+        "build-a.SHA256SUMS": {
+          "bytes": 565,
+          "sha256": "b3ccf2b316bf70c3309adb3490ef474c0cb675d518cc1eb0f95d9525932f6331"
+        },
+        "build-b.SHA256SUMS": {
+          "bytes": 565,
+          "sha256": "b3ccf2b316bf70c3309adb3490ef474c0cb675d518cc1eb0f95d9525932f6331"
+        },
+        "candidate.bin": {
+          "bytes": 7667836,
+          "sha256": "2791d6fac65ccb9c43f78da71f5c83715971536c308875c16b666b83b2d7d5f2"
+        },
+        "migration-cross-filesystem.json": {
+          "bytes": 2194,
+          "sha256": "78603c97a2e07fa139eab9aa157b7ac5d2c9f62158f713134276fce0e31c9567"
+        },
+        "native-core.json": {
+          "bytes": 223514,
+          "sha256": "251fb522de7e7e19ae7c736dbc839bd06daf3786f7e528272468f6433c0d30b0"
+        }
+      },
+      "full_product_completion": false,
+      "publication_authorized": false,
+      "schema_version": 1,
+      "source": {
+        "bytes": 54198633,
+        "parts": [
+          {
+            "bytes": 16777216,
+            "name": "000.bin",
+            "sha256": "788f95a314ec161b7740b2e190a1b28ef02c792e88644d8df0d225a8f46ff8c5"
+          },
+          {
+            "bytes": 16777216,
+            "name": "001.bin",
+            "sha256": "e58db09b69683ff4ce432ec538dadc7e05fb08e2ccff597e8f93eb3f1d1a05e3"
+          },
+          {
+            "bytes": 16777216,
+            "name": "002.bin",
+            "sha256": "bd59eaf2e75dd6122606528dabf7fbc56530da781d2ee41894da507bf20374f8"
+          },
+          {
+            "bytes": 3866985,
+            "name": "003.bin",
+            "sha256": "4e5c7f11a5cfccb1c9f0d8f63021073668316353a30e0e10d8401f0fc618939b"
+          }
+        ],
+        "sha256": "874b3d7b1fbbb09bb182dc6f8ffd1a43b080b4df0a5638088f96afb43a637429",
+        "tar_bytes": 102973440,
+        "tar_sha256": "85693343b17371cc8cf9861c140ec89e83db9cb33737e579b08ed166fed5a1a7"
+      },
+      "source_commit": "6c0fc0e41203d2252efcfdce0eb38aa3b0eee3dd",
+      "target": "linux/arm64"
+    },
+    "linux/amd64": {
+      "classification": "DEVELOPMENT_NATIVE_INSPECTION_ONLY",
+      "files": {
+        "BUILD_PROFILE": {
+          "bytes": 33,
+          "sha256": "efc351b7702ee928ee63a775d85d13da2730c2b8b460bd6dd90e0e7477fb0dc2"
+        },
+        "LICENSE": {
+          "bytes": 1073,
+          "sha256": "17e16fb97385b6c3b3ba728e2215d408d85ef4cb947ba4034f7c44e850e96a6b"
+        },
+        "SOURCE_COMMIT": {
+          "bytes": 41,
+          "sha256": "2bb0a60dcfd1206ebe963aea5c447b7de03b72027be7a8a4981b3f1498f2fa01"
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "bytes": 3249,
+          "sha256": "07a270182ad6182668272b20299465a155315deddd1fed6168c23a44b6d8350d"
+        },
+        "TOOLCHAIN": {
+          "bytes": 32,
+          "sha256": "a29205bd83967c2f70e6768fae009600038d6056499fa289de9d5f9b79beaef4"
+        },
+        "build-a.SHA256SUMS": {
+          "bytes": 565,
+          "sha256": "830433fe85521823979fe4bf4b50c991746195baf80d1548b70aafdbfafbd585"
+        },
+        "build-b.SHA256SUMS": {
+          "bytes": 565,
+          "sha256": "830433fe85521823979fe4bf4b50c991746195baf80d1548b70aafdbfafbd585"
+        },
+        "candidate.bin": {
+          "bytes": 8323196,
+          "sha256": "4434725b620e54b7728764cac7e265c9506e934406c1650cdbe49256d952c6e4"
+        },
+        "migration-cross-filesystem.json": {
+          "bytes": 2192,
+          "sha256": "88f6240dbb3f6f0207890391baa0ab7090254e5ac5ead01d660f687f419a537c"
+        },
+        "native-core.json": {
+          "bytes": 223505,
+          "sha256": "aa70935e4b98fcaabe6ecc24238ec28b9c77404e924f151ed1b1cb8d70d33807"
+        }
+      },
+      "full_product_completion": false,
+      "publication_authorized": false,
+      "schema_version": 1,
+      "source": {
+        "bytes": 54198633,
+        "parts": [
+          {
+            "bytes": 16777216,
+            "name": "000.bin",
+            "sha256": "788f95a314ec161b7740b2e190a1b28ef02c792e88644d8df0d225a8f46ff8c5"
+          },
+          {
+            "bytes": 16777216,
+            "name": "001.bin",
+            "sha256": "e58db09b69683ff4ce432ec538dadc7e05fb08e2ccff597e8f93eb3f1d1a05e3"
+          },
+          {
+            "bytes": 16777216,
+            "name": "002.bin",
+            "sha256": "bd59eaf2e75dd6122606528dabf7fbc56530da781d2ee41894da507bf20374f8"
+          },
+          {
+            "bytes": 3866985,
+            "name": "003.bin",
+            "sha256": "4e5c7f11a5cfccb1c9f0d8f63021073668316353a30e0e10d8401f0fc618939b"
+          }
+        ],
+        "sha256": "874b3d7b1fbbb09bb182dc6f8ffd1a43b080b4df0a5638088f96afb43a637429",
+        "tar_bytes": 102973440,
+        "tar_sha256": "85693343b17371cc8cf9861c140ec89e83db9cb33737e579b08ed166fed5a1a7"
+      },
+      "source_commit": "6c0fc0e41203d2252efcfdce0eb38aa3b0eee3dd",
+      "target": "linux/amd64"
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15755797505,
+      "name": "native-inspection-linux-arm64",
+      "size_in_bytes": 3225335,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15755797505",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15755797505/zip",
+      "expired": false,
+      "created_at": "2026-12-03T17:46:32Z",
+      "expires_at": "2027-03-03T17:44:04Z",
+      "updated_at": "2026-12-03T17:46:32Z",
+      "digest": "sha256:628215f01039d12abf1939ab2ec6bca0f7d8cd7d08c3d8eaeaf64c224d4f9fd7",
+      "workflow_run": {
+        "id": 47165760365,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d"
+      }
+    },
+    {
+      "id": 15754543912,
+      "name": "native-inspection-linux-amd64",
+      "size_in_bytes": 3565985,
+      "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15754543912",
+      "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15754543912/zip",
+      "expired": false,
+      "created_at": "2026-12-03T17:46:29Z",
+      "expires_at": "2027-03-03T17:44:04Z",
+      "updated_at": "2026-12-03T17:46:29Z",
+      "digest": "sha256:679cb73c38c4968ea3b374f2bae66866f14d85eecc3fd80fbbe64345ec5fa1e3",
+      "workflow_run": {
+        "id": 47165760365,
+        "repository_id": 1478773009,
+        "head_repository_id": 1478773009,
+        "head_branch": "feat/anv-v0.1-verification",
+        "head_sha": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d"
+      }
+    }
+  ],
+  "API_and_indexed_payload_checked": true,
+  "full_canonical_source_reconstructed": false,
+  "all_six_native_payloads_read": false,
+  "full_assembly_archive_read": false,
+  "candidate_binary_executed_by_author": false,
+  "full_product_completion": false
+}

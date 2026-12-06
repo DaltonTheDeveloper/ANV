@@ -1,0 +1,19 @@
+# Real SSH deployment and native setup
+
+The current [actual results](191-current-functional-results.json) show the rebuilt Codex image passing source-free native capability in2.87s at `17cf848`: the actual pinned Codex runs its fixed public tool inside the admitted sandbox, with clean stderr and checked cleanup. The [original385-byte artifact](191-original-codex-image-preflight-pass.zip) passes its API digest and exact test/marker/no-skip checks. This is bootstrap acceptance, not an authenticated model/application run. All six native core suites also pass, including the new native private provider-key import tests.
+
+Owner install/import/staging still passes on Linux/macOS, both architectures. Windows now passes tool admission but fails later in its private-directory or installer path. Both Macs now pass root-list denial, actual kernel[20] and24 network/IPC controls, then Homebrew itself refuses staff as privileged. These are implementation faults, separate from the unavailable Actions test key.
+
+## Product and acceptance changes
+
+The existing ordinary-owner workflow now has a real loopback OpenSSH route. A fresh restricted service account has only one exact sudoers command, invoking the root-owned guarded worker. The daemon uses fresh host keys/config, loopback/key-only authentication, exact forced command and no forwarding/PTY/user environment. Existing SSH config/default keys/accounts remain unchanged. Only the transport public key reaches the worker. Owned pidfd/subreaper supervision, account checks and exact created-config retirement withhold success on unknown cleanup. This is actual SSH deployment code; VM/no-share provisioning remains unfinished.
+
+A new source-free owner probe uses the existing same-connection RunAgent capability barrier, then intentionally refuses authentication before sending any request or auth frame. Its callback-only receipt has no result, cleanup or full-product authority. The root launcher requires actual-daemon producer0 plus joined listener/account/sudoers/config facts before accepting that receipt. It runs before provider-key staging. A later real invocation uses the same existing install/import/model/edit/test/patch/fresh-offline-retest driver. The legacy synthetic peer remains separately labelled; there is no automatic fallback.
+
+Windows setup now creates fresh protected directories atomically through native APIs and checks canonical owner/DACL, held identity and parent continuity. It uses the existing native-core-tested PowerShell7 family with closed module paths, retaining EOF deadlines. Mac setup creates and binds a fresh private primary group instead of bypassing Homebrew's restriction; unknown/privileged groups, actual kernel/Ruby groups, no-sudo and the outer sandbox remain mandatory. Native acceptance of both corrections is still pending.
+
+## Review and next work
+
+[OpenSSH/probe review](191-openssh-review.md), [Windows review](191-windows-owner-review.md), [Mac review](191-mac-private-group-review.md) and [root integration review](191-root-integration-review.md) identify exact frozen source and limitations. Focused controls pass; an integration review found and fixed loss of public failure receipts on oversized/changing private logs. Unknown outcomes still withhold success.
+
+Next run real root OpenSSH capability and native setup on this source, fix their first actual failures, and run the real authenticated developer scenario once ANV_TEST_OPENAI_API_KEY is available. Provider availability, reachable external workers/runners and actual VM/WSL2 configurations are external prerequisites. Local VM image/bootstrap/no-share validation, interactive terminals/cancellation/recovery, dependencies, remaining agents/backends/profiles and final packages/full attack matrix remain implementation work. All80 mandatory requirements are unchanged; goal active, release BLOCKED, same branch/draft PR2, no merge/publication.

@@ -1,0 +1,27 @@
+{
+  "baseline": "368bbc980e492435c0c37469d608316c9caacc25",
+  "source": {
+    "head": "368bbc980e492435c0c37469d608316c9caacc25",
+    "snapshot": "/workspace/scratch/anv-security-116-resize-cnkln1rf",
+    "sha256": {
+      "internal/guard/work.go": "7c5001bd6979252d12ab00369245d2d48469fc8d3fde79fa5b4a8427ec4b363a",
+      "internal/guard/work_terminal_linux.go": "57f18402a612d7c95b4d0ce488c9eef6df93c9ad9946bbf41c51cd6a9aa87166",
+      "internal/guard/work_terminal_linux_test.go": "ee8cc631320bc32c5bd8122583341f08ab5d488480a2c2efd84dbb1fb78e8383",
+      "internal/guard/work_terminal_other.go": "67f14c51e184124ac084ea46c8e9b6af879c65f6fb318e13f3336987c39dbf00",
+      "internal/guard/backend.go": "5951733af54b260acbe187b0ddc51ae33b65d505ec97092d66ac90c4db925030",
+      "cmd/anv/main.go": "6bc8af3a9fe46e7f0f3f354eeb9d419c01b5244a62fb06d2e426a2cdb1d8da87",
+      "docs/design/WORKSPACE_PTY.md": "8696b4a71218f660971cbd769fe10df5325c3b4f6eb0b18ae799d8a29a31e5bc",
+      "go.mod": "31bd3e16d70bb4a60e2a3bfb02a5deb4f67a85dad12525be43be619c9ccec7ff"
+    }
+  },
+  "evidence_sha256": {
+    "/workspace/scratch/anv-security-116-resize-cnkln1rf/source-hashes.json": "42a72df478b346d295f21563e655571159dc339caaf64d34cb7dac238bf02990",
+    "/workspace/scratch/anv-security-116-resize-cnkln1rf/116-security-resize-tests.log": "b8825baf1a9e1be68272531cff7903c74896a411947d40663b4553680a4c5292",
+    "/workspace/scratch/anv-security-116-resize-cnkln1rf/116-security-resize-cancel-tests.log": "e7e7958a439ee08a3b15cde5c47e76c6a8ac2c527415925a46dcb0ec642abdd4",
+    "/workspace/scratch/anv-security-116-resize-cnkln1rf/116-security-resize-initial-control.go.txt": "cffd22f5bf60ff1436d6c1915ef6bf94a8139218c01f132ceee1c7a752d55ac6",
+    "/workspace/scratch/anv-security-116-resize-cnkln1rf/internal/guard/reviewer_security_resize_test.go": "d86308e6374bd424c56022e4ad03f85050a23e4b009471b6682f73ab6daf49e5",
+    "/workspace/scratch/toolchain/go/src/os/exec_unix.go": "6e5581c9945c2364c01c26ed4d8659f0b0c10cd32b4eab3000132dc98e8e92f4",
+    "/workspace/scratch/toolchain/go/src/os/pidfd_linux.go": "f2a7c0e31bda943d4e2151a61f6a9eb2084815ed5c887cc8aa4fd7506805de33",
+    "/workspace/scratch/toolchain/go/src/os/wait_waitid.go": "7c2030455bb3fd966459edee00f1dc11e0034689bcae84fd44fdd155e6a0d2a1"
+  }
+}

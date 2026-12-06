@@ -1,0 +1,14 @@
+{
+  "base_commit": "059818e9eeb5c0ca7e2a992f687adf507dd3260e",
+  "files": {
+    "packaging/install-worker.py": "e25ab294cf5d4878882c5f195f41036299434cefeb1a34d64925838c1a0c2012",
+    "packaging/test_install_worker.py": "37b922f978a421f296f020c1679124cc23ffbcfbb3e99e4e6e35c6790057558d",
+    "docs/WORKER_INSTALL.md": "deaf07869482cc0815cdfc27eb6ff64a0c7ad723fa3d5db86784f33bfd3663ad",
+    "harness/test_worker_installer_acceptance.py": "7f7f72ef340835eef99eec5a4dfc1c40466756c67c38e9c05dcdb9883c7022ad",
+    "harness/worker_installer_acceptance.py": "0f286eb1b90f75f25ba9e42b9d6287c6ff8222f9ab4baad6480e274d5d642ddc",
+    ".github/workflows/reviewed-workspace.yml": "1edf5c8ef2ce07783e3bac3619be183388fb5dc5d638925531c6336f3477df8b",
+    ".github/workflows/verify.yml": "34c06051b410738fb141e0bbe1721600b95fd978ee157f85678baa1f8cdd02eb",
+    "packaging/README.md": "51073861d2d27678f728f18cf28ad3fdd888a27bbda88841dd8f6e59db4fefab"
+  },
+  "root_added_ci_controls_only": "verify workflow adds only the two meaningful installer/driver suites; all original checks unchanged"
+}

@@ -1,0 +1,19 @@
+{
+  "base_commit": "a8c6500",
+  "scope": "final changed source/doc bytes before phase131 commit; no native qualification",
+  "sha256": {
+    "SECURITY.md": "5433a4633d5b208f099982c3503fd5e1ba227fa587fdfc80df1f49396faade63",
+    "docs/USER_GUIDE.md": "b7a38d198b8c062230075d8e46b9b4b7be6782b21f1d0bf8183582e988b3a847",
+    "docs/design/NATIVE_REVIEWED_WORKSPACE.md": "4969264ac07f2ead95d6a7a8ba70164c362c390161ee09bf1b4fc942af7893e7",
+    "harness/probe/main.go": "cc714c4efa6a793c216310225c57f3627e11f9c56169e9906584eb061ff0dbd3",
+    "harness/probe/changes_linux.go": "305405cf71ecff37950e66d764b52de16249edbd75ed20ca9b0b8753e11fa4cf",
+    "harness/reviewed_controls.py": "1f172ec68dd2a6946f12792153227d3caa741922c4fc1499412cafc25d29ba1a",
+    "harness/reviewed_workspace.py": "7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+    "harness/test_reviewed_controls.py": "9566f50779ee3d6f0aac4313537bff19956459a8161ca0eac8deeda09990f07d",
+    "internal/guard/work_changes_metadata.go": "24baf3178d9ca7d0055cfb7f3468b0b9220d28fa0f0ed28004faedc2c01ba699",
+    "internal/guard/work_changes_native_linux.go": "6f82568200ef852c17a8a545ad3da74aa9922c864ef4988a87945972f2698181",
+    "internal/guard/work_changes_test.go": "84814ce1613aba33dee26eb4c37c0f034d731fe0e9083c5a8c8c789150b7b243",
+    "internal/guard/work_changes_observer_linux_test.go": "423a6a0bee7746fe986a582304572caabe74302f636840ad6395b29864a4786d",
+    "internal/guard/work_changes_propagation_linux_test.go": "2b5b14b720044c1f56bb3546e52f547f838f61071be8634a813ef4ee1a4e871f"
+  }
+}

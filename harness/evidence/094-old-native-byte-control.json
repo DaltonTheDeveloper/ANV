@@ -1,0 +1,15 @@
+{
+  "baseline": "52848bc60d9970a1ada3f6286710c9822b73c557",
+  "snapshot": "/workspace/scratch/anv-provider-old-model-r1hr0l9c",
+  "command": [
+    "/workspace/scratch/toolchain/go/bin/go",
+    "test",
+    "-count=1",
+    "-v",
+    "./internal/guard",
+    "-run",
+    "^TestReviewGenerateOldNativeRecord$"
+  ],
+  "exit": 0,
+  "output": "=== RUN   TestReviewGenerateOldNativeRecord\n--- PASS: TestReviewGenerateOldNativeRecord (0.00s)\nPASS\nok  \tgithub.com/DaltonTheDeveloper/ANV/internal/guard\t0.006s\n"
+}

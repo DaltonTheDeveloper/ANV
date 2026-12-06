@@ -1,0 +1,51 @@
+import ast,json,os,selectors,tempfile,uuid
+from pathlib import Path
+from types import SimpleNamespace
+SOURCE=Path('/workspace/scratch/anv-backend-work-pty-first-fix.py.txt')
+tree=ast.parse(SOURCE.read_text());fn=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='marker')
+marker_code=compile(ast.fix_missing_locations(ast.Module(body=[fn],type_ignores=[])),'isolated-marker','exec')
+results={}
+for mode in ['fragmented-positive','partial-line','observer-eof','observer-exited','wrong-type']:
+ r,w=os.pipe();os.set_blocking(r,False);selection=selectors.DefaultSelector();selection.register(r,selectors.EVENT_READ)
+ name='anv-pty-observer-'+'a'*32
+ event={'Type':'container' if mode=='wrong-type' else 'volume','Actor':{'ID':name},'Action':'create','timeNano':123}
+ wire=json.dumps(event).encode()+b'\n'
+ if mode=='partial-line':os.write(w,wire[:13])
+ elif mode not in ['observer-eof','observer-exited']:os.write(w,wire)
+ if mode=='observer-eof':os.close(w);w=None
+ ticks=0;reads=[]
+ def clock():
+  global ticks
+  ticks+=1;return ticks
+ def call(argv):
+  if 'create' in argv:return SimpleNamespace(stdout=(name+'\n').encode())
+  return SimpleNamespace(stdout=json.dumps([{'Labels':{'org.anv.pty-observer':name}}]).encode())
+ def read(fd,size):
+  reads.append(size);assert size==16384
+  # Exercise split JSON assembly even with a complete line already buffered.
+  return os.read(fd,7 if mode=='fragmented-positive' else size)
+ ns={'event_bytes':0,'event_buffer':bytearray(),'events':[],'positive_controls':[],'controls':[],'uuid':SimpleNamespace(uuid4=lambda:SimpleNamespace(hex='a'*32)),'call':call,'dc':[],'json':json,'time':SimpleNamespace(monotonic=clock),'event_process':SimpleNamespace(stdout=SimpleNamespace(fileno=lambda:r),poll=lambda:0 if mode=='observer-exited' else None),'selection':selection,'os':SimpleNamespace(read=read)}
+ # Fragmented positive needs enough synthetic time steps for all chunks.
+ if mode=='fragmented-positive':ns['time']=SimpleNamespace(monotonic=lambda:0)
+ exec(marker_code,ns)
+ try:count=ns['marker']()
+ except BaseException as e:error=type(e).__name__;count=None
+ else:error=None
+ finally:
+  selection.close();os.close(r)
+  if w is not None:os.close(w)
+ if mode=='fragmented-positive':assert error is None and count==1 and len(ns['positive_controls'])==1
+ else:assert error=='AssertionError'
+ results[mode]={'exception_type':error,'read_calls':len(reads),'controls':len(ns['positive_controls']),'remaining_partial_bytes':len(ns['event_buffer'])}
+# Preserve whether a detected unexpected create makes it into the report.
+block=next(n for n in ast.walk(tree) if isinstance(n,ast.Try) and n.body and isinstance(n.body[0],ast.Assign) and any(isinstance(t,ast.Name) and t.id=='begin' for t in n.body[0].targets))
+code=compile(ast.fix_missing_locations(ast.Module(body=block.body,type_ignores=[])),'isolated-pipe-assertions','exec')
+with tempfile.TemporaryDirectory(prefix='anv-pty-observer-no-provider-',dir='/workspace/scratch') as temporary:
+ values=iter([1,3]);events=[{'Action':'create','Actor':{'ID':'control1'}},{'Action':'create','Actor':{'ID':'unexpected'}},{'Action':'create','Actor':{'ID':'control2'}}]
+ ns={'marker':lambda:next(values),'resources':lambda:{},'output':Path(temporary),'subprocess':SimpleNamespace(run=lambda *a,**k:SimpleNamespace(returncode=1,stderr=b'PTY requires owner terminal')),'command':lambda *x:[],'env':{},'events':events,'controls':['control1','control2'],'report':{'qualification_pass':False}}
+ try:exec(code,ns)
+ except AssertionError:pass
+ else:raise AssertionError('unexpected create accepted')
+ results['unexpected-create-diagnostics']={'pipe_evidence_persisted':'pipe_refusal' in ns['report'],'qualification':ns['report']['qualification_pass']}
+ assert results['unexpected-create-diagnostics']['pipe_evidence_persisted'] is False
+print(json.dumps(results,indent=2))

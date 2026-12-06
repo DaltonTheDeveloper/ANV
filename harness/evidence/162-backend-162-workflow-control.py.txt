@@ -1,0 +1,15 @@
+from pathlib import Path
+import subprocess,yaml,json
+s=Path(__file__).parent;r=Path('/workspace/ANV');base=json.loads((s/'scope.json').read_text())['baseline']
+a=yaml.safe_load(subprocess.check_output(['git','show',base+':.github/workflows/native.yml'],cwd=r,text=True));b=yaml.safe_load((s/'.github/workflows/native.yml').read_text())
+old=a['jobs']['native']['steps'];new=b['jobs']['native']['steps'];assert new[:len(old)]==old
+added=new[len(old):];assert len(added)==18
+parts=added[2:];assert len(parts)==16
+for i,p in enumerate(parts):
+ assert p['with']['name']==f'native-source-{i:03d}'
+ assert p['with']['path']==f'native-source-out/{i:03d}.bin'
+ assert p['if']==f"success() && matrix.target == 'linux/amd64' && hashFiles('native-source-out/{i:03d}.bin') != ''"
+assert old[-1]['with']['name']=='native-core-${{ matrix.artifact }}'
+b['jobs']['native']['steps']=new[:len(old)]
+assert a==b
+print(json.dumps({'all_existing_native_workflow_structure_unchanged':True,'added_steps':len(added),'source_parts':len(parts),'old_full_upload_precedes_pack':True,'assembler_and_download_glob_unchanged':True},indent=2))

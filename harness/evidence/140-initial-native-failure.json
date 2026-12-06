@@ -1,0 +1,262 @@
+{
+  "source_commit": "817362179ded1d42912c6ac690a39ee23b055066",
+  "run_id": 47013684539,
+  "qualification_pass": false,
+  "cases_completed_before_deadline": 11,
+  "required_cases": 16,
+  "required_recovery_positives": 2,
+  "recovery_qualified": false,
+  "profiles_retained_on_failure": true,
+  "artifact_proof_scope": "Existing817 source/native/Docker component proof138 is separate from failed new Podman acceptance.",
+  "artifacts": [
+    {
+      "arch": "amd64",
+      "id": 15677941297,
+      "zip_bytes": 217770,
+      "zip_sha256": "25ef1e8cf0a7cf09bf2e103555cc102198e44b4ceeacb8d428526c047eee0022",
+      "path": "harness/evidence/140-original-amd64-failed.zip",
+      "complete_work_log_sha256": "e7ea945e3bc188f6ed29eddd20dc57abb5e98a7542f261079b1ca20f20c66eba",
+      "cases": [
+        {
+          "case": "false-full",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "full",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "6ecb8641e23d50f7932bf4115cfdc0469bde849688431bd9289ea9566479cf94",
+          "success": true,
+          "transaction": "16c16ccd300fbce7f65896ddc3938424",
+          "record_count": 35
+        },
+        {
+          "case": "false-stream-failure",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 7,
+          "manual_patch_tree_verified": true,
+          "mode": "stream-failure",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "9e2783070ce07a9b7836a0a7cc62a544b828d24943b320d61563be335b34b955",
+          "success": true,
+          "transaction": "f8f40ce872a5b8baa6f82625d9cb01aa",
+          "record_count": 35
+        },
+        {
+          "case": "false-all-deleted",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "all-deleted",
+          "patch_sha256": "8b3b1ced59c785b51a26a1c090f17dbe2ef0ec981201128abe367398b66bc2f7",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "c518f5cebfe7304bd8952df7877cfb42caaccb1623a8d4601c2a63f2a4005b8d",
+          "success": true,
+          "transaction": "bc6629a8ca1e85dd04c700ed810df566",
+          "record_count": 35
+        },
+        {
+          "case": "false-noop",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "noop",
+          "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "72339d356bc0c85d338ff17523988e51938cfe9e66f353153847e3fbf74f80c0",
+          "success": true,
+          "transaction": "0cedcbe6668dc5fd7c5bd7e80db61a56",
+          "record_count": 35
+        },
+        {
+          "case": "true-full",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "full",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": true,
+          "source_retained": true,
+          "stdout_sha256": "6ecb8641e23d50f7932bf4115cfdc0469bde849688431bd9289ea9566479cf94",
+          "success": true,
+          "transaction": "13d254870b9e626e2b763fa2a2543ea6",
+          "record_count": 35
+        },
+        {
+          "case": "true-stream-failure",
+          "error": true,
+          "mode": "stream-failure",
+          "projected": true,
+          "source_retained": false,
+          "success": false,
+          "transaction": "dbc6218d66b9536495360a7fd3894324"
+        }
+      ],
+      "case_timing_lines": [
+        "--- FAIL: TestPodmanWorkNormalNative (900.02s)",
+        "--- PASS: TestPodmanWorkNormalNative/false-full (179.34s)",
+        "--- PASS: TestPodmanWorkNormalNative/false-stream-failure (179.07s)",
+        "--- PASS: TestPodmanWorkNormalNative/false-all-deleted (148.75s)",
+        "--- PASS: TestPodmanWorkNormalNative/false-noop (144.08s)",
+        "--- PASS: TestPodmanWorkNormalNative/true-full (172.31s)",
+        "--- FAIL: TestPodmanWorkNormalNative/true-stream-failure (76.48s)",
+        "--- FAIL: TestPodmanWorkNormalNative/true-all-deleted (0.00s)",
+        "--- FAIL: TestPodmanWorkNormalNative/true-noop (0.00s)",
+        "--- FAIL: TestPodmanWorkNormalNative/unspent-seal-source-free-recovery (0.00s)"
+      ],
+      "failure_lines": [
+        "podman_work_acceptance_linux_test.go:171: integrated finite Work dbc6218d66b9536495360a7fd3894324 guard refused: Podman Work seeded pause",
+        "podman_work_acceptance_linux_test.go:86: failed synthetic owner/runtime directory retained: /tmp/anv-native-podman-work-2997568055",
+        "podman_work_acceptance_linux_test.go:108: synthetic owner command failed: /tmp/anv-podman-discovery-t48f6yts/anv-service (context.deadlineExceededError)",
+        "podman_work_acceptance_linux_test.go:86: failed synthetic owner/runtime directory retained: /tmp/anv-native-podman-work-628678587",
+        "podman_work_acceptance_linux_test.go:108: synthetic owner command failed: /tmp/anv-podman-discovery-t48f6yts/anv-service (context.deadlineExceededError)",
+        "podman_work_acceptance_linux_test.go:86: failed synthetic owner/runtime directory retained: /tmp/anv-native-podman-work-3832927352",
+        "podman_work_acceptance_linux_test.go:265: synthetic owner command failed: /usr/bin/podman (context.deadlineExceededError)"
+      ],
+      "cleanup_errors": [
+        "integrated finite Work failed or unresolved; exact dedicated profile retained, no work transaction adoption or fixture teardown substitution"
+      ]
+    },
+    {
+      "arch": "arm64",
+      "id": 15677806387,
+      "zip_bytes": 211118,
+      "zip_sha256": "0183d2c83bebb85c69f1b117bad31008d7f3929c94ab81ad68b5cd3900af7a91",
+      "path": "harness/evidence/140-original-arm64-failed.zip",
+      "complete_work_log_sha256": "43a122976306eb34795d6ce86c11dfdd6af15de7de5158ff90566a28743fa192",
+      "cases": [
+        {
+          "case": "false-full",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "full",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "2fe046f188a286888ca34d208cac8e36015882b8ad6cd91dcddd285f3c5763ae",
+          "success": true,
+          "transaction": "b197cf4c9305a2f0c0872a0e6d361fa4",
+          "record_count": 35
+        },
+        {
+          "case": "false-stream-failure",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 7,
+          "manual_patch_tree_verified": true,
+          "mode": "stream-failure",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "3a5ba5d3c25ca52d9bcdcb834b8d4f43bf67ce99862dfab55a905b83d7d1f5eb",
+          "success": true,
+          "transaction": "ca1b90d69398fcf62a5c3d9ec1fc899e",
+          "record_count": 35
+        },
+        {
+          "case": "false-all-deleted",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "all-deleted",
+          "patch_sha256": "8b3b1ced59c785b51a26a1c090f17dbe2ef0ec981201128abe367398b66bc2f7",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "894a7dc98e9eb2e9a6d62ff342fa558292b2e637c4de974e82d005bbc45a7f3c",
+          "success": true,
+          "transaction": "6c2c5bec86c68930a1211903356c28cd",
+          "record_count": 35
+        },
+        {
+          "case": "false-noop",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "noop",
+          "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projected": false,
+          "source_retained": true,
+          "stdout_sha256": "026c20050e9c6ad8b30d09e15e5e2df8b0b825b31791f8b182f7a81e1f56577c",
+          "success": true,
+          "transaction": "d74554acd3dd2e58b2e001c0a1205bf0",
+          "record_count": 35
+        },
+        {
+          "case": "true-full",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "full",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": true,
+          "source_retained": true,
+          "stdout_sha256": "2fe046f188a286888ca34d208cac8e36015882b8ad6cd91dcddd285f3c5763ae",
+          "success": true,
+          "transaction": "88548c1800a3399254364d8aeea0a870",
+          "record_count": 35
+        },
+        {
+          "case": "true-stream-failure",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 7,
+          "manual_patch_tree_verified": true,
+          "mode": "stream-failure",
+          "patch_sha256": "32b85f8168ab22220251434ef7b2d111f57c5eaf31b20994480a302c7f71f512",
+          "projected": true,
+          "source_retained": true,
+          "stdout_sha256": "6e71f4b1b9d1523acb7dfb3bad513dc330b7455dab736115d4b897b7b0aaac87",
+          "success": true,
+          "transaction": "796d0490254518a39d8eaa82235e1184",
+          "record_count": 35
+        },
+        {
+          "case": "true-all-deleted",
+          "error": true,
+          "mode": "all-deleted",
+          "projected": true,
+          "source_retained": false,
+          "success": false,
+          "transaction": "f1daa67e218509efc906c13c550a00e6"
+        }
+      ],
+      "case_timing_lines": [
+        "--- FAIL: TestPodmanWorkNormalNative (900.01s)",
+        "--- PASS: TestPodmanWorkNormalNative/false-full (141.43s)",
+        "--- PASS: TestPodmanWorkNormalNative/false-stream-failure (140.57s)",
+        "--- PASS: TestPodmanWorkNormalNative/false-all-deleted (112.48s)",
+        "--- PASS: TestPodmanWorkNormalNative/false-noop (111.94s)",
+        "--- PASS: TestPodmanWorkNormalNative/true-full (141.12s)",
+        "--- PASS: TestPodmanWorkNormalNative/true-stream-failure (142.87s)",
+        "--- FAIL: TestPodmanWorkNormalNative/true-all-deleted (109.61s)",
+        "--- FAIL: TestPodmanWorkNormalNative/true-noop (0.00s)",
+        "--- FAIL: TestPodmanWorkNormalNative/unspent-seal-source-free-recovery (0.00s)"
+      ],
+      "failure_lines": [
+        "podman_work_acceptance_linux_test.go:171: integrated finite Work f1daa67e218509efc906c13c550a00e6 guard refused",
+        "podman_work_acceptance_linux_test.go:86: failed synthetic owner/runtime directory retained: /tmp/anv-native-podman-work-554123415",
+        "podman_work_acceptance_linux_test.go:108: synthetic owner command failed: /tmp/anv-podman-discovery-bw4pojk5/anv-service (context.deadlineExceededError)",
+        "podman_work_acceptance_linux_test.go:86: failed synthetic owner/runtime directory retained: /tmp/anv-native-podman-work-2245757289",
+        "podman_work_acceptance_linux_test.go:265: synthetic owner command failed: /usr/bin/podman (context.deadlineExceededError)"
+      ],
+      "cleanup_errors": [
+        "integrated finite Work failed or unresolved; exact dedicated profile retained, no work transaction adoption or fixture teardown substitution"
+      ]
+    }
+  ]
+}

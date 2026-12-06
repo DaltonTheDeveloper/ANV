@@ -1,0 +1,27 @@
+{
+  "scope": "phase179 three-file bounded worker stderr separation and remote-signed CI output routing review",
+  "reviewed_source_sha256": {
+    "internal/remotework/worker.go": "e16434f0672e1ec5e8d2e6a1328fc0b5448dff56fb062408b26c42b4a0705a11",
+    "internal/remotework/worker_output_test.go": "00ab4a97fb274f9ce85162d500d5580386e8f635f276b62d3a735934c4ff98bf",
+    ".github/workflows/podman-work.yml": "34e630f17033e5c85898dd6598e43e7c41a2342367766d510373d556576e4eb9"
+  },
+  "snapshot": "/workspace/scratch/anv179-remote-review-l855f02p/source",
+  "original_report_sha256": {
+    "/workspace/scratch/anv179-originals/remote-docker-amd64/remote-work.json": "5b8499d59edda0743d7d116f4c2e5b25c7e96877ab8209187ed12b7acef0f8b9",
+    "/workspace/scratch/anv179-originals/remote-docker-arm64/remote-work.json": "6b2737e21af8b20d1b7c40a0262c9cc57b86f0236d3fb9f905c6c49afd88983a"
+  },
+  "original_api_pin_index": {
+    "path": "/workspace/scratch/anv179-original-artifacts.json",
+    "sha256": "3635610e0468f5d71a5ef357847cece5122578193b6244e5bdc707f73a40620c"
+  },
+  "focused_controls": {
+    "/workspace/scratch/anv179-remote-review-l855f02p/focused.log": "55d1376bb908152ce5a6da515d03f7dd0cd4f4870f3cec24860b5a0108330580",
+    "/workspace/scratch/anv179-remote-review-l855f02p/focused-command.json": "28baa0410b45754001b24f6c02fdc019824790f3b41f1658a0a86aa925e73442"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv179-remote-review.md",
+    "sha256": "1d10199f0ace3f256f830e4755298b0494897b31e3cc074e52472acbc69eb36c"
+  },
+  "verdict": "no blocker found; original exclusive causality unproven",
+  "limits": "two string/result unit groups only; no original artifact replay/root/backend/SSH/native-worker/provider execution; fresh actual positives pending"
+}

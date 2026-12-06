@@ -1,0 +1,84 @@
+{
+  "baseline": "e0203e4b1843032e4571cadefff639240b726566",
+  "scope": "16-source offline dependency example/driver and narrow Windows checksum repair; actual acceptance pending",
+  "source_sha256": {
+    ".github/workflows/dependency-workspace.yml": "fe4256feeec9cf6979e80074262ac69a1a0f4ba6933f55694c2890722c8f7028",
+    ".github/workflows/verify.yml": "8fdf2cb865224fbe319d4eea8a3b9be1323fc6ea9d0fcf05c43abfbe40f8bcda",
+    "harness/completion.py": "6bfff4abd0d4b70c29a18a2208b28e07ad72590bec0a496618df40238cce13e5",
+    "harness/dependency_workspace.py": "93b0c79d51252230bb57a6f8467354d19999cc79f6d351bbf3b74706f399d6eb",
+    "harness/dependency_workspace.sh": "17b3d5f9ae370c613a41fe93b5b6d9820fa9ce9d13abb698080b343abc8e3f0f",
+    "harness/test_dependency_workspace.py": "c199ce589d2051823b04e9930345ca676c64455380e7665b9608a9f92ac7148d",
+    "examples/dependencies/Dockerfile": "5230c091bf31d7198dd2f972343522c4f708655f3e649d90956d67347c09940e",
+    "examples/dependencies/project/package.json": "0972f16e7b72a79ea937b65ab31cb7f3116d32a40131d2141f1137ffdcf859ec",
+    "examples/dependencies/project/main.cjs": "453e95add3caa140875a1b3bb93830cf82f66f7788755a8eebd96d883eae9b31",
+    "examples/dependencies/project/obsolete.txt": "093f28376c129db401d3fe9850d369752f00b86893c0fe69f7a14554525d46ad",
+    "examples/dependencies/project/task.cjs": "8d358ad36c4eda327f04f4db3f26853cb1ca46526952623c30137acd4a07bff5",
+    "examples/dependencies/project/network.cjs": "148e1c080d2970701dbffc81bf30f92ef536a118f0542a8d51f1b562879da924",
+    "examples/dependencies/project/vendor/helper/package.json": "cc67e35d77211e65a982f1c4fb7d977f28ba4d1e80c9012cda3e66dc82034023",
+    "examples/dependencies/project/vendor/helper/index.cjs": "20c5c0b11d8b15fe4ab8ff6c40a22059305ae306cb884b52e4588f4cb7bebb43",
+    "harness/native_inspection.py": "96f0e0f05c2db985ff35943ea36ac53347de7b11f20a3d9a66514b8cff6f3294",
+    "harness/test_native_inspection.py": "54942ff7e6b3bc00cd46a7f2e67d6e8c9f3484d6a0d176a808b1153ac60278ea"
+  },
+  "report_sha256": "f85a6e3060eed40d2a7d090a511ce86bea31476eb52ab45a5a77bd17eb670734",
+  "artifacts_sha256": {
+    "/workspace/scratch/anv-163-security-controls.py": "bea807f932ce34ce79a17989d8536b6093b5c53f15c9a777bfc226e29343bd18",
+    "/workspace/scratch/anv-163-security-controls.json": "fe4a1041d9cb6c33da9ba492fda74d2627300be8650a3795c4af2cd1076be7a0",
+    "/workspace/scratch/anv-163-security-offline-tests.log": "903158eacca403167cd09befa3afd3fd77cbf885841f106fb49bbfdd1d27f211",
+    "/workspace/scratch/anv-163-security-preservation.json": "ca737c79d303e651d8b55f7b62fde656e02449d381019031bc8b629909835ac7",
+    "/workspace/scratch/anv-163-security-early.md": "c395501354fe01b8c1c69e23296bbdb63c9adbbba4631156f3c589695a1b31a6",
+    "/workspace/scratch/anv-163-security-early.hashes.json": "ad1a7a92bf4b43bafd3660020dd588c67229894226cd9bca83e0f3407d61e88d"
+  },
+  "findings": [
+    {
+      "severity": "Low",
+      "title": "late EOF/wait deadline qualification",
+      "status": "fixed"
+    },
+    {
+      "severity": "Low",
+      "title": "public fixture bytes read before closed metadata validation",
+      "status": "fixed"
+    },
+    {
+      "title": "owned-child stream/setup cleanup faults",
+      "status": "fixed; backend provenance attributed"
+    }
+  ],
+  "controls": {
+    "pure_mock_clock_and_fixture_controls": {
+      "late-eof": {
+        "explicit_regression": "accepted",
+        "current": "refused"
+      },
+      "late-wait": {
+        "explicit_regression": "accepted",
+        "current": "refused"
+      },
+      "public_project": "positive read; unknown/symlink/hardlink refused before any byte open",
+      "source_sha256": "93b0c79d51252230bb57a6f8467354d19999cc79f6d351bbf3b74706f399d6eb",
+      "scope": "pure mocked clock/owned-handle and local public-file checks; regression variants not historical full snapshots"
+    },
+    "selected_offline_unit_methods": 3,
+    "unit_seconds": 0.22,
+    "windows_checksum_variants": 18,
+    "scope": "no Node/npm/ANV/container/native execution"
+  },
+  "runtime_preservation": {
+    "runtime_cmd_internal_files_unchanged": true,
+    "existing_workflows_unchanged_except_one_offline_unit_step": true,
+    "new_workflow_only": ".github/workflows/dependency-workspace.yml",
+    "unchanged_boundary_sha256": {
+      "internal/guard/guard.go": "285ba6fdceed52fc3aec8a7da1f7b3119e9c30146930a5dd2a4101ae853d2aa4",
+      "internal/guard/work.go": "b1857dcb894cbb487ef1c357e4b7b3efb62f9b0a8e82b63114ce329c64ac37a0",
+      "internal/guard/work_changes.go": "d90dc3ac796f32efc23df7d08dcaf5ff230c89e1ceb10ab7ec9bc3bcbde489ca",
+      "internal/guard/work_changes_native_linux.go": "c52b19880696e672abc027375b4a8860754b23c61fdb6064899ba7666b2dd380",
+      "internal/guard/backend.go": "5951733af54b260acbe187b0ddc51ae33b65d505ec97092d66ac90c4db925030",
+      "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f",
+      "internal/vault/projection.go": "7f54bcfe16c697660eabf591ab43e123988adee99fe971d4373fe47a6242d5de"
+    },
+    "scope": "static preservation only; no Docker/Node/native execution"
+  },
+  "git_diff_check_passed": true,
+  "reviewer_docker_node_npm_anv_provider_network_privileged_ci_execution": false,
+  "remaining_confirmed_findings": []
+}

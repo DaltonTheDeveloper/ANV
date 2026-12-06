@@ -1,0 +1,96 @@
+{
+  "base_commit": "2725bdec95eabf7fcdf5c115b63da224e64febcc",
+  "workflow_count": 8,
+  "normalization": "PyYAML6.0.3 BaseLoader; sorted compact JSON jobs; explicit trigger/concurrency assertions; all other normalized fields equal",
+  "workflows": [
+    {
+      "path": ".github/workflows/backend-discovery.yml",
+      "base_sha256": "4d63c4f37b394058af0ba6d762d09de306e0695857ec1e5bcefa27f68db29237",
+      "current_sha256": "4d624d1c4c9558cd0ac0d52361bd0b645057fc9c17c58c2b421ae2e051c93f03",
+      "normalized_jobs_sha256": "d9af238d7fcbd4539134079a61905e6ac51d29f8897b111163ee32b4c2a6715f",
+      "normalized_jobs_equal": true,
+      "all_other_fields_equal_except_triggers_and_cancel": true,
+      "concurrency_group": "backend-discovery-${{ github.event_name }}-${{ github.ref }}",
+      "job_definition_count": 1
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "base_sha256": "a9a5fb88ca489287e93fe1b8df1ae4d2ce6713ecb4cc02838ac74dc2d02d78c5",
+      "current_sha256": "972205545084b4f57b6d669cb1d7dd280c0c87bc020cb2b2a8b4c598f5939b5d",
+      "normalized_jobs_sha256": "5cced71643965e37d969d7f1751d75ed014e3bfe183af0951dfad2b2cad2f8d5",
+      "normalized_jobs_equal": true,
+      "all_other_fields_equal_except_triggers_and_cancel": true,
+      "concurrency_group": "native-${{ github.event_name }}-${{ github.ref }}",
+      "job_definition_count": 2
+    },
+    {
+      "path": ".github/workflows/podman-pty.yml",
+      "base_sha256": "1823bc43d41cad8dfdbfdacfec4e270940a73f7e1124544c218bb9237fbe02fd",
+      "current_sha256": "ce68c408aa87e383b87c1c458573bde061bed4a14ecdf5b821ce7069be2e3cba",
+      "normalized_jobs_sha256": "0bdbebaa536372f518b2b66bbad75dcfc4662f54098c4c6ae7841f37833627b1",
+      "normalized_jobs_equal": true,
+      "all_other_fields_equal_except_triggers_and_cancel": true,
+      "concurrency_group": "podman-pty-${{ github.event_name }}-${{ github.ref }}",
+      "job_definition_count": 1
+    },
+    {
+      "path": ".github/workflows/podman-work.yml",
+      "base_sha256": "cacd0e28daf585cad3f4b59b7195cc5c01a8ac7f77359a5e4e053aed35af1455",
+      "current_sha256": "ebe49a430ecd9246df4bf2030ff1cb7811b0c8ad95c550b38c7d451c03aa8643",
+      "normalized_jobs_sha256": "a6394e7a66afc83d19b75610bc4eaeb238f1586867a5896c8ca3de20052ec421",
+      "normalized_jobs_equal": true,
+      "all_other_fields_equal_except_triggers_and_cancel": true,
+      "concurrency_group": "podman-work-${{ github.event_name }}-${{ github.ref }}",
+      "job_definition_count": 1
+    },
+    {
+      "path": ".github/workflows/pty-workspace.yml",
+      "base_sha256": "2e9f5eecd921204c4a70b52faaaa4b47f0917229f9b697c87e4db7b10ef4ed58",
+      "current_sha256": "2990b8245f249b5398dc67961d60d996044b0626b46eb95bdbe65337510ff316",
+      "normalized_jobs_sha256": "506999e6476ddf15b1e088aa190ffe8a0831a69d44121dab8dc01e7a31573f4c",
+      "normalized_jobs_equal": true,
+      "all_other_fields_equal_except_triggers_and_cancel": true,
+      "concurrency_group": "pty-workspace-${{ github.event_name }}-${{ github.ref }}",
+      "job_definition_count": 1
+    },
+    {
+      "path": ".github/workflows/publication-matrix.yml",
+      "base_sha256": "81439e14ec23cd3597f2424a49536130752285ed098aea4534c584b6bf91b312",
+      "current_sha256": "f2847bf1dc375a0e059745814fd647822108aba1224b498dce63fb8332bb25f9",
+      "normalized_jobs_sha256": "aa4c765cd8618c7b9dbd73f8f5041865b77a3f6e0f9050a76e46a1a116e68af7",
+      "normalized_jobs_equal": true,
+      "all_other_fields_equal_except_triggers_and_cancel": true,
+      "concurrency_group": "publication-matrix-${{ github.event_name }}-${{ github.ref }}",
+      "job_definition_count": 1
+    },
+    {
+      "path": ".github/workflows/reviewed-workspace.yml",
+      "base_sha256": "a8d70656b77e259dd6b80605d8818bb17ccf45b7ccd16ec3ddf7bf314cf8d7d2",
+      "current_sha256": "7bd3e677fc6608d97edb7d05fc455af192fca49bcb4e705cb24969b683bc65c5",
+      "normalized_jobs_sha256": "8bc8bb12b02ade858d3627b15cb514c6ec5c310e4e00cf367b8b060c41c494c3",
+      "normalized_jobs_equal": true,
+      "all_other_fields_equal_except_triggers_and_cancel": true,
+      "concurrency_group": "reviewed-workspace-${{ github.event_name }}-${{ github.ref }}",
+      "job_definition_count": 1
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "base_sha256": "05837d61624fc747e09a29b07cb336a790522cc5960343659958d3d4cad251e1",
+      "current_sha256": "b70f2e9beec8148a8e7706746c4105fcb7ef2ae65505030d82025615057d92dd",
+      "normalized_jobs_sha256": "eb224b9d9bc758505e36d679e589528e45fc882afe89bde6182c4222e538e500",
+      "normalized_jobs_equal": true,
+      "all_other_fields_equal_except_triggers_and_cancel": true,
+      "concurrency_group": "verify-${{ github.event_name }}-${{ github.ref }}",
+      "job_definition_count": 5
+    }
+  ],
+  "all_normalized_job_dicts_equal": true,
+  "all_other_fields_equal_except_triggers_and_cancel": true,
+  "unchanged_image_review_sha256": {
+    "harness/evidence/144-backend-review.md": "dec14cb9d9f721607287e9a3ec108b12dfe8d36c30066929248af88d434e1cd9",
+    "harness/evidence/144-backend-review.hashes.json": "e83f6c33c903f302959c6d09532a56b189270a5c7c4d278fe92e4e47b7c30e17"
+  },
+  "source_snapshot": "/workspace/scratch/anv-144-backend-scheduling-source",
+  "report_sha256": "4906f6f26c04355dea4c2be47c1d9bbba0d269201adcf9f8a373e98483c214bb",
+  "hosted_execution_claimed": false
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "offline actual-validator format controls only",
+  "source_sha256": "574f7ddc06645e34d84e2f6031e2a3344b9f9565262b59a0b15343a0aaeb9370",
+  "results": {
+    "synthetic_positive": "accepted",
+    "different-raw-prefix-valid-chains": "refused",
+    "broken-hash-link": "refused",
+    "boolean-sequence": "refused"
+  }
+}

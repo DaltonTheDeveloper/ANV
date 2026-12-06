@@ -1,0 +1,182 @@
+{
+  "classification": "HISTORICAL_CI_JOB_STATUS_ONLY_NOT_ARTIFACT_OR_FULL_PRODUCT_QUALIFICATION",
+  "source_commit": "46cf61e2b6ac4a78dfba9d61b929959e232ec65f",
+  "runs": [
+    {
+      "run_id": 46872565409,
+      "jobs": [
+        {
+          "id": 143430284797,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430285113,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430285167,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430285190,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430285239,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430285325,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143432923571,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 46872574645,
+      "jobs": [
+        {
+          "id": 143430316508,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430316940,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430317026,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430317100,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430317141,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430317207,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143433144640,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 46872565414,
+      "jobs": [
+        {
+          "id": 143430284335,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143430284671,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430284690,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430284812,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430284960,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143432179607,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 46872574688,
+      "jobs": [
+        {
+          "id": 143430317016,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430317174,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143430317182,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430317447,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143430317472,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143432601670,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

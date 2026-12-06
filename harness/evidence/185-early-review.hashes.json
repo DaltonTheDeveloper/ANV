@@ -1,0 +1,21 @@
+{
+  "scope": "phase185 early design only; no implementation or execution",
+  "baseline": "84c95bee07b1360a2c7cb3c5d8fac7b9cf68c4e9",
+  "reviewed_sha256": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "PLANS.md": "d52bb3443a91eb5148a4f1f28b470e4d54f2421baf3c3bfc204eb792535d284e",
+    "harness/COMPLETION_CONTRACT.json": "08de941416b4009e7f105f0112ba456c660e3c3079e3d359e9870b8754c4387f",
+    "docs/design/REMOTE_CODING_WORKER.md": "40a3e03bac3898a1c26ff708a4fc78db944aef8f00f1522b9352f042e531c345",
+    "internal/remotework/profile.go": "14e48840c0ef334ac346616aef0e5483c6ecb20f254fedff321ff526721fdcb3",
+    "internal/remotework/worker.go": "e16434f0672e1ec5e8d2e6a1328fc0b5448dff56fb062408b26c42b4a0705a11",
+    "internal/remotework/protocol.go": "2b9d38d5915beff6d35b7165cd96085948f46ee9c585e22e4631045c24b45172",
+    "cmd/anv/remote_work.go": "89a468413f49c0e10f72c8c027371adbc734b541fd5f29bfca4e47751befb1af",
+    "cmd/anv/main.go": "61a27565b76e0983ce1e378a117267f7e2b483a0364a88d396e169694ccd2663"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-185-backend-early.md",
+    "sha256": "13f5d865cbf9d12467f42512b441d1cd29f8dddb3f10559bc4d7448ae5680c25"
+  },
+  "verdict": "No architecture blocker; trust, IO, sampled identity and publication conditions recorded",
+  "limits": "Read-only source review; no tests, root/backend/provider/network/CI or secret reads"
+}

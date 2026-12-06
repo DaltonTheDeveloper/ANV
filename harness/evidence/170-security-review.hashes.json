@@ -1,0 +1,14 @@
+{
+  "scope": "read-only four Go files and one usage document; no runtime qualification",
+  "source_sha256": {
+    "cmd/anv/podman_capability.go": "cab4c7ec56d85df614d3d24cf7e5bee89c9c994ef065e27bf631ad333cc34133",
+    "cmd/anv/work_changes.go": "432e81bd71010d6fe4fe08a320d42af9c2bdfdb643ac0d9b8112a1c9a9ea5a93",
+    "cmd/anv/podman_capability_test.go": "868103d0e268ea2a7b1bb18ff68dc917018798366e4c0810d2d10ec505fd7e78",
+    "cmd/anv/work_changes_test.go": "f64802d2005d004c0de8b8233f184f6d63ce2caaac2f1c4a1958129f69c95643",
+    "docs/BACKEND_CHECKS.md": "d35305d77517b46c0104512f040d055b0f466a482413ddd4a49e7aa21b924f00"
+  },
+  "author_manifest_sha256": "8b91347ae03009395b1ded867c92815b5d9780dfcc1d6005c24e5ba451185002",
+  "author_hashes_match": true,
+  "tests_provider_agents_historical_replay_executed": false,
+  "report_sha256": "f124ed10c22bf0c76fe6263e881540bf68fc718aca1fc94678b7396e8e32c143"
+}

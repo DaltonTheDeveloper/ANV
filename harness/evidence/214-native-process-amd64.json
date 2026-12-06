@@ -1,0 +1,25 @@
+{
+  "artifact_id": 15972995640,
+  "branch": "feat/anv-v0.1-verification",
+  "daemon_barrier_qualified": false,
+  "facts": {
+    "architecture": "amd64",
+    "cleanup_authority": false,
+    "kernel_release": "7.0.0-1018-aws",
+    "kernel_source_nonreuse_qualified": false,
+    "kind": "anv-online-pidfs-compatibility-observations-1",
+    "pidfs_magic": 1346978886,
+    "unique_mount_support": true
+  },
+  "full_product_completion": false,
+  "job_id": 145969143210,
+  "kind": "anv-readonly-pidfs-native-artifact-validation-1",
+  "member": "native-process.log",
+  "member_bytes": 578,
+  "member_sha256": "46a27390d01db5c51d816387dfa82e4a78c57e2f8291a919ac582f77578d0b6f",
+  "native_test_pass": true,
+  "run_id": 47613769142,
+  "source": "fddd484c8e82d7e3f1ca3137b06ad0be02678f06",
+  "zip_bytes": 503,
+  "zip_sha256": "16d86bc27414af8b186fa4d138d2b9957745f130e7edba051d631fe8aefa781f"
+}

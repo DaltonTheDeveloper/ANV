@@ -1,0 +1,120 @@
+{
+  "podman_repeat": {
+    "id": 15803430268,
+    "name": "podman-finite-work-amd64-remote-signed",
+    "size": 187116,
+    "digest": "sha256:f8fecbd2bc9cdec9b988ba99cb4ca025d6f98673b644d19c416690055c10f1b2",
+    "source": "31a74a69221ec4489ac1490ee4c2d455f9f8b770",
+    "run_id": 47247919165,
+    "actual_checkout": "91997dcebe91d9c426b9580051ee583edcbc642c",
+    "full_tree": "27d96228ed9677eb12c9c4f0ff80404d6fd09775",
+    "api_zip_digest_size_regular_inventory_eof_checked": true,
+    "closed_case_prefix": [
+      "wrong-binding",
+      "source-free-check",
+      "bad-local-plan"
+    ],
+    "failure_type": "TimeoutExpired",
+    "limit_seconds": 300,
+    "exclusive_cause": "unknown",
+    "qualification_pass": false
+  },
+  "homebrew": [
+    {
+      "id": 15802383754,
+      "name": "homebrew-development-darwin-amd64",
+      "size": 6959998,
+      "digest": "sha256:d0a3006ad140362a4e800e03c7824b11f96881c17990ebd224f3340fd9a8dbca",
+      "source": "688ef9449fac89f82a9b73bb6034a0bf4974fddc",
+      "run_id": 47253707877,
+      "api_zip_digest_size_regular_inventory_eof_checked": true,
+      "members": [
+        {
+          "member": "build-a/anv-development-darwin-amd64.tar.gz",
+          "bytes": 3480563,
+          "sha256": "5df6cff75dcef32a5bc320431d500b25c431b761c3bac2988d38e7911bb37c08"
+        },
+        {
+          "member": "build-b/anv-development-darwin-amd64.tar.gz",
+          "bytes": 3480563,
+          "sha256": "5df6cff75dcef32a5bc320431d500b25c431b761c3bac2988d38e7911bb37c08"
+        },
+        {
+          "member": "build-a/anv-development.rb",
+          "bytes": 721,
+          "sha256": "01821181d871c7bce43952c77d5fa63bdfe9abfb137e3e8cdfdd1d8533a2d642"
+        },
+        {
+          "member": "build-b/anv-development.rb",
+          "bytes": 721,
+          "sha256": "e4c556e0dbe84eb4c5fbc9b66f36d9c05cc0a51e5ef8fd0f2ad7e79d02138be3"
+        },
+        {
+          "member": "commands.jsonl",
+          "bytes": 8631,
+          "sha256": "2c5bb13de249a3ab786381e7482fd2118956738a67addd527dbea968c7426fc8"
+        },
+        {
+          "member": "pending.json",
+          "bytes": 264,
+          "sha256": "8e0848426c1b5b09c34bc062643d0fdb3a0f09bba84b173a9bb18996238ac42e"
+        }
+      ],
+      "full_zip_in_repo": false,
+      "attempted_install_exit": 1,
+      "failure": "EPERM binding own Homebrew IPC socket under old deny-all-network fixture",
+      "native_install_qualified": false,
+      "actual_checkout": "d6b494305c99d328a8793b9222d08fdb468e1801",
+      "full_tree": "bc841d495ff9fec37edeb8af0ae19ef24fcb510b",
+      "source_tree_equals_head": true
+    },
+    {
+      "id": 15802803159,
+      "name": "homebrew-development-darwin-arm64",
+      "size": 6380085,
+      "digest": "sha256:5945b05b44e6bd1475afbcd77fa6b79c6984187da8f74dd3e98bfc77d81faa5b",
+      "source": "688ef9449fac89f82a9b73bb6034a0bf4974fddc",
+      "run_id": 47253707877,
+      "api_zip_digest_size_regular_inventory_eof_checked": true,
+      "members": [
+        {
+          "member": "build-a/anv-development-darwin-arm64.tar.gz",
+          "bytes": 3190869,
+          "sha256": "ba679514be88df11e8918483f4ae1c4b5d16efa68a122326f83f79d4cee7a6e2"
+        },
+        {
+          "member": "build-a/anv-development.rb",
+          "bytes": 720,
+          "sha256": "96e622428f394569482a30a3ce0ebe79c96a5b2d6bfb1eeb1e820d95f293c760"
+        },
+        {
+          "member": "build-b/anv-development-darwin-arm64.tar.gz",
+          "bytes": 3190869,
+          "sha256": "ba679514be88df11e8918483f4ae1c4b5d16efa68a122326f83f79d4cee7a6e2"
+        },
+        {
+          "member": "build-b/anv-development.rb",
+          "bytes": 720,
+          "sha256": "00f536b642e88cfd32dda29194bf17faf0abd46bd7f9fd79c2b42f6a0bfa9266"
+        },
+        {
+          "member": "commands.jsonl",
+          "bytes": 8202,
+          "sha256": "08c2dccd8fceb7631342650d5d81e5e279e20858c04c936ac6effd5547e6926b"
+        },
+        {
+          "member": "pending.json",
+          "bytes": 264,
+          "sha256": "5753e2d421cfc2d6d3bc6492d150a1a1a28e696ab4e960c1641d4d6eba446a6e"
+        }
+      ],
+      "full_zip_in_repo": false,
+      "attempted_install_exit": 1,
+      "failure": "EPERM binding own Homebrew IPC socket under old deny-all-network fixture",
+      "native_install_qualified": false,
+      "actual_checkout": "d6b494305c99d328a8793b9222d08fdb468e1801",
+      "full_tree": "bc841d495ff9fec37edeb8af0ae19ef24fcb510b",
+      "source_tree_equals_head": true
+    }
+  ]
+}

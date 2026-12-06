@@ -1,0 +1,21 @@
+{
+  "base_commit": "2725bdec95eabf7fcdf5c115b63da224e64febcc",
+  "head_at_review": "2725bdec95eabf7fcdf5c115b63da224e64febcc",
+  "source_snapshot": "/workspace/scratch/anv-144-backend-reviewed-source",
+  "source_sha256": {
+    "harness/podman_discovery.py": "10014643d4c58091c5c355396f9f444527af70bd7b71dccb45ac62e7af7dd11e",
+    "harness/podman_work_pty.py": "eb55f632fa891a3da9e88522762040e2b8c2936ec32982948cb92e9692223639",
+    ".github/workflows/podman-work.yml": "cacd0e28daf585cad3f4b59b7195cc5c01a8ac7f77359a5e4e053aed35af1455",
+    ".github/workflows/podman-pty.yml": "1823bc43d41cad8dfdbfdacfec4e270940a73f7e1124544c218bb9237fbe02fd",
+    "internal/guard/podman_work_linux.go": "a263878f8a3bce812409d3801f859f60f07321cb5f2fb7cc4208e111f69bcd05",
+    "internal/guard/podman_work_cleanup_linux.go": "f5a17fae0815eeb9eb6c3310edea87c8f7e918f64de214b4f90253fcfcd6d6a8",
+    "internal/guard/podman_work_recovery_linux.go": "8b404a35ca92bde695f61f55c9cf62e81d5a21e87e31667e11814d3bce3f0960",
+    "internal/guard/podman_work_acceptance_linux_test.go": "2779e9b26d1cd9697ed1cbd15cd84387e28e5791cf6d673cbf0cb17c70e51979"
+  },
+  "all_Go_diff_to_base_exit": 0,
+  "all_Go_diff_to_base_output": "",
+  "scope": "Static read-only harness review; no tests/builds/native/provider execution. Only requested evidence files written in repository.",
+  "report_sha256": "dec14cb9d9f721607287e9a3ec108b12dfe8d36c30066929248af88d434e1cd9",
+  "unresolved_blocking_findings": [],
+  "native_qualification_claimed": false
+}

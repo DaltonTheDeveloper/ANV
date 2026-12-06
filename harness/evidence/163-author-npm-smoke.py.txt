@@ -1,0 +1,14 @@
+import os,shutil,subprocess,tempfile,pathlib,json,hashlib
+src=pathlib.Path('/workspace/ANV/examples/dependencies/project');base=pathlib.Path(tempfile.mkdtemp(prefix='anv-163-npm-protocol-'));home=base/'home';home.mkdir();dest=base/'project';shutil.copytree(src,dest)
+env={'PATH':os.environ['PATH'],'HOME':str(home),'TMPDIR':str(base)}
+common=['--offline','--no-audit','--no-fund','--package-lock=false','--no-save','--install-links','--cache='+str(home/'cache'),'--userconfig='+str(home/'empty-user.npmrc'),'--globalconfig='+str(home/'empty-global.npmrc'),'--loglevel=error']
+rows=[]
+for mode in ['false','true']:
+ if mode=='true':shutil.rmtree(dest/'node_modules');(dest/'install-hook-ran.txt').unlink()
+ p=subprocess.run(['npm','install',*common,'--ignore-scripts='+mode],cwd=dest,env=env,capture_output=True,timeout=90);assert p.returncode==0,p.stderr
+ for relative in ['install-hook-ran.txt','node_modules/anv-offline-helper/install-hook-ran.txt']:assert (dest/relative).exists()==(mode=='false'),relative
+ assert not (dest/'node_modules/anv-offline-helper').is_symlink();rows.append({'ignore_scripts':mode,'actual_install_exit':p.returncode,'root_and_dependency_hooks_match_expected':True})
+p=subprocess.run(['node','main.cjs'],cwd=dest,env=env,capture_output=True,timeout=10);assert p.returncode==0 and p.stdout==b'Hello, before\n'
+miss=subprocess.run(['npm','install',*common,'--ignore-scripts','anv-synthetic-not-in-private-cache@0.0.0'],cwd=dest,env=env,capture_output=True,timeout=30);assert miss.returncode!=0 and b'ENOTCACHED' in miss.stderr
+report={'scope':'local host tooling protocol smoke only; not sandbox/nativeDocker/ANV/exactNode22image qualification','node':subprocess.check_output(['node','--version'],env=env,text=True).strip(),'npm':subprocess.check_output(['npm','--version'],env=env,text=True).strip(),'rows':rows,'ordinary_installed_package_used_by_subprocess':True,'offline_registry_ENOTCACHED':True,'synthetic_directory':str(base),'full_product_complete':False,'fixture_hashes':{p.relative_to(src).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in src.rglob('*') if p.is_file()}}
+pathlib.Path('/workspace/scratch/anv-163-npm-smoke.json').write_text(json.dumps(report,indent=2)+'\n');print('LocalhostNode/npmprotocolsmokePASS(root+dependencyhookcontrols,ordinaryinstall/use,offlinecachemiss);notANVorNode22imagequalification.')

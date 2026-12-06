@@ -1,0 +1,27 @@
+package guard
+
+import (
+ "context"
+ "net/http"
+ "strings"
+ "testing"
+)
+
+func TestReviewProviderStrictPreallocationProtocol(t *testing.T){
+ target:="anv-"+strings.Repeat("a",32)
+ method,route,status,mutation:=podmanEndpoint(podmanPreallocateContainerAbsent,target)
+ if method!="GET"||route!="containers/"+target+"/exists?external=false"||status!=204||mutation{t.Fatal("preallocation endpoint broadened")}
+ good:=`{"cause":"no such container","message":"synthetic absence without ID echo","response":404}`
+ for _,body:=range []string{good,`{"response":404}`,`{"cause":"no such volume","message":"synthetic","response":404}`,`{"cause":"no such container","message":"synthetic","response":404.0}`,`{"cause":"no such container","message":"","response":404}`,`{"cause":"no such container","message":"synthetic","response":404,"extra":false}`} {
+  dial,count:=operationWire(t,operationResponse(404,body),func(r *http.Request){if r.Method!="GET"||r.URL.RequestURI()!="/v4.9.3/libpod/"+route{t.Error("wrong preallocation wire")}})
+  got,_,e:=podmanExchange(context.Background(),podmanPreallocateContainerAbsent,target,nil,dial,func(context.Context)error{return nil})
+  if body==good {if e!=nil||got!=404||count.Load()!=1{t.Fatal("strict absence refused",e)}}else if e==nil{t.Fatal("unqualified preallocation404 accepted",body)}
+ }
+ for _,raw:=range []string{
+  strings.Replace(operationResponse(404,good),"application/json","text/plain",1),
+  strings.Replace(operationResponse(404,good),"Content-Type:","Content-Encoding: \r\nContent-Encoding: gzip\r\nContent-Type:",1),
+ }{dial,_:=operationWire(t,raw,nil);if _,_,e:=podmanExchange(context.Background(),podmanPreallocateContainerAbsent,target,nil,dial,func(context.Context)error{return nil});e==nil{t.Fatal("preallocation MIME/encoding refused no error")}}
+ for _,bad:=range []string{"",strings.Repeat("c",64),"anv-short",target+"/json",target+"?external=true","../"+target}{dial,count:=operationWire(t,operationResponse(404,good),nil);if _,_,e:=podmanExchange(context.Background(),podmanPreallocateContainerAbsent,bad,nil,dial,func(context.Context)error{return nil});e==nil||count.Load()!=0{t.Fatal("invalid generated preallocation name dialed",bad)}}
+ // Historical metadata operations intentionally retain their old interpretation.
+ for _,op:=range []podmanOp{podmanContainerExists,podmanVolumeExists}{name:=target;if op==podmanVolumeExists{name="anv-work-"+strings.Repeat("a",32)};dial,_:=operationWire(t,operationResponse(404,`{"response":404}`),nil);got,_,e:=podmanExchange(context.Background(),op,name,nil,dial,func(context.Context)error{return nil});if e!=nil||got!=404{t.Fatal("legacy404 behavior changed",e)}}
+}

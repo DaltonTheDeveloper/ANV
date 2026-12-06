@@ -1,0 +1,18 @@
+{
+  "baseline": "e04b1c837f7cacc8edaa615bdd4ce9a99fcd70ef",
+  "scope": "early design and relevant current call-graph portions only; not full-file implementation certification",
+  "source_sha256": {
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "docs/design/PODMAN_WORK_INTEGRATION.md": "d055a60512ecb446b34b81138253835c3b38af8ab40ab5bfa34abc3abc42805f",
+    "docs/design/PODMAN_V2_PROVIDER_GATES.md": "a0aff9e411fc72b49b256bec459b803f551afb9003d4f4a7bd12db0b43150d6d",
+    "harness/evidence/080-early-v2-provider-recovery-review.md": "4fad65b68911e4faa42a02c3ac75223669b7d3e16e29ad69e5564b09b9fba483",
+    "internal/guard/podman_provider.go": "febc7254b0a8c96e21aa7ae95ede8433edc522b76af87c39d177c8929606ed6b",
+    "internal/guard/podman_journal_model.go": "bd139f6ba2eb41811df370e340381f6885f4c4dda375b3dc2b48fedc484f96c4",
+    "internal/guard/podman_exec.go": "3d26111edb8a32135b52cf950236fb306f72c298be07db462ff88d3ec4146dd4",
+    "internal/guard/podman_operations.go": "23d201043064a2389cf4012204196c666f3c476f3cf81f5c8cd98156a19465cd",
+    "internal/guard/kernel_session.go": "72f20efc3620cce80530d7f8ce4304c2e747c90489e580dfaa0f7018a40cf0a5",
+    "internal/guard/retirement.go": "73d2e3456e070e3f79a723e1ab760f36ff16332dffcc58a935eaae8a2f20f465"
+  },
+  "tests_or_provider_operations_executed": false,
+  "report_sha256": "6ecdb28ea1c0d5a2ec1401ba9e33a0d0079d93da1fadb9bea429f3481fa2fb30"
+}

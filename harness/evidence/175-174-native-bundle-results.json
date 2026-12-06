@@ -1,0 +1,64 @@
+{
+  "source_commit": "95e5f569fa40da939133df50442ce417e68549e3",
+  "actual_checkout": "5b3e86938f0d972be4d5b3ecbcdb24d758598b98",
+  "full_git_tree": "20bbf71e4614e0243c2d2622b51fd6f7f4eed153",
+  "run_id": 47221219433,
+  "scope": "Six original supplementary native report/binary ZIPs verified by unchanged native_inspection reader. Source174 keyless application bundle/native component controls only; not independent native execution, full-platform completion, new175 remote qualification, full source chunks or full assembly ZIP replay. Original reports must use actual merge checkout, whose full tree equals requested branch commit. Flag is literal true.",
+  "reader_sha256": "a9f9bd9e55881568a9b3555dff66c32280c921edaee274b4e8182b224c872644",
+  "artifacts": [
+    {
+      "id": 15783120280,
+      "target": "linux/amd64",
+      "bytes": 3691412,
+      "sha256": "3a58c0c46edfdb90c5a72d481f711abcfbaa5f55a50acfca51630066b7f365df",
+      "owner_native_application_bundle_cli_verified": true,
+      "indexed_members": 10,
+      "report_sha256": "b5db99915c0d8b41e675a1b39cbfb85b0847eae861d821666567ce0e3d459a3f"
+    },
+    {
+      "id": 15782483012,
+      "target": "linux/arm64",
+      "bytes": 3336343,
+      "sha256": "0787fa0053641f5b0b3cfc2f2a4a3c469a4f90b096bb0a2a9ddb4c4195aa5ee2",
+      "owner_native_application_bundle_cli_verified": true,
+      "indexed_members": 10,
+      "report_sha256": "fffe8b5a55e343127b2ff6b224e1c1b60418459c023b7d62be1af25131d20303"
+    },
+    {
+      "id": 15781892508,
+      "target": "darwin/amd64",
+      "bytes": 3356695,
+      "sha256": "354e04c7e77c39cd5ecad3e10b213abef3e4bd1628602644e92abf9eafdaed3e",
+      "owner_native_application_bundle_cli_verified": true,
+      "indexed_members": 9,
+      "report_sha256": "2c994eb2f6bfd2913e07e82f61e933175473ab9d5c99154a452bbe6aacc2b612"
+    },
+    {
+      "id": 15781597034,
+      "target": "darwin/arm64",
+      "bytes": 3092868,
+      "sha256": "f600352aa35dea5f9adeda8ea6b49736d9c8833c25c511843cd48a9e5e7b3000",
+      "owner_native_application_bundle_cli_verified": true,
+      "indexed_members": 9,
+      "report_sha256": "3a564247357c9baccef8c6f5da3bdd20b464239018e2adf54af2cfff9bc4dedd"
+    },
+    {
+      "id": 15781562948,
+      "target": "windows/amd64",
+      "bytes": 3420125,
+      "sha256": "a73a7092a731f58a5090f45f2db21f1f76096230afdc52976bc144097684109f",
+      "owner_native_application_bundle_cli_verified": true,
+      "indexed_members": 9,
+      "report_sha256": "bc97c354dab95edcc55ae25c53ca370419ab106aaa7ca068eea13f536c4d1cab"
+    },
+    {
+      "id": 15780383497,
+      "target": "windows/arm64",
+      "bytes": 3059784,
+      "sha256": "75aaef69fed1da43629b5a1b12be10be246b12db82ee414d85d4a6ffdb87d03f",
+      "owner_native_application_bundle_cli_verified": true,
+      "indexed_members": 9,
+      "report_sha256": "86e6e0133b9830bd6189d6a207b079df4085e22f992d2d98686e3cb35956174b"
+    }
+  ]
+}

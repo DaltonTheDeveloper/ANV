@@ -1,0 +1,30 @@
+{
+  "kind": "PINNED_PUBLIC_CODEX_HELP_ONLY",
+  "archive_sha512_matches_lock": true,
+  "binary_sha256": "3ad531ae35b6619a9a6545d8d337aefb6efe9a63c7595da813a2c1e837944c1f",
+  "version": "0.174.0",
+  "rows": [
+    {
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 6018,
+      "stderr_bytes": 257,
+      "log": "codex-public-main-help.txt"
+    },
+    {
+      "args": [
+        "sandbox",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 2018,
+      "stderr_bytes": 257,
+      "log": "codex-public-sandbox-help.txt"
+    }
+  ],
+  "provider_auth_read": false,
+  "model_or_tool_command_executed": false,
+  "no_host_fallback": true
+}

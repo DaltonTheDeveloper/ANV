@@ -1,0 +1,46 @@
+{
+  "baseline": "097d7ca5c0197c3d0d7fb52268151a10bdd9a56e",
+  "source_blob_sha256": {
+    "internal/guard/work_changes_metadata.go": "4e2d0f835953bea953fdee80a9a33d9fb521417653bf4e8822a36cd2228c2a5c",
+    "internal/guard/work_changes_native_linux.go": "2ab30a3f58c6b6f610b01a3c3504ad8f8eb6ee4927773e46ff29f57653ee884c",
+    "internal/guard/work_changes_read_linux.go": "78d67f8780ebd2562ea325af4c857291c14e415a602e234f325236f479c04a45",
+    "internal/guard/work.go": "1262200b42be6e12fb49be583cc337c0c8f978d50a7a6bc1566f4bcb024c61e1",
+    "docs/design/NATIVE_REVIEWED_WORKSPACE.md": "06a808fdb42da7d4dc365f7b2ed6e8c3ed5782f7116a5e9ebaa5ac30e0a069ac",
+    "SECURITY.md": "80b5505403334215b48b88d4c8d9611524c10886bd40a3efafcaed83d78c3123",
+    "docs/design/THREAT_MODEL.md": "28d7caa2cfd84adf4372f99a65438963c16d409ef9b32afe0577620b3633082a",
+    "harness/reviewed_controls.py": "b6808d69942364795bee5f0e6a363ca2b730b1cb0f492bec45f50c6b06dddd2d"
+  },
+  "receipt_verifier_sha256": "b6808d69942364795bee5f0e6a363ca2b730b1cb0f492bec45f50c6b06dddd2d",
+  "receipts": [
+    {
+      "path": "/workspace/attachments/dc2e61d0-c77e-4055-bc3e-f248b30e36ac/anv-130-15661113202.zip",
+      "zip_sha256": "24aef8c856ac5ef31860410617bb9968bac7b673ece031959ef8bfd4fc9fb3fc",
+      "architecture": "x86_64",
+      "source_commit": "097d7ca5c0197c3d0d7fb52268151a10bdd9a56e",
+      "qualification_pass": false,
+      "native_capture_pass": false,
+      "original_handles_closed": true,
+      "resources_restored": true,
+      "original_frozen_brackets_verified": true,
+      "guest_work_row": "359 351 0:52 / /work rw,nosuid,nodev,relatime master:191 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64",
+      "host_work_row": "159 34 0:52 / /var/lib/docker/volumes/anv-work-c24cedd144da3ccb32228d4e01598a7e/_data rw,nosuid,nodev,relatime shared:191 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64",
+      "guest_raw_sha256": "27efe04c836be0816e0319975a75c67f6a219cf87dc8fb6f30961d63d0022e57",
+      "guest_raw_bytes": 3069
+    },
+    {
+      "path": "/workspace/attachments/a4f81656-e683-47ef-9188-8d401beab516/anv-130-15660414432.zip",
+      "zip_sha256": "17d88d55d9cf40e5df95c67f809c213f9e04d4817e8d735ee6f6b31a0287c310",
+      "architecture": "aarch64",
+      "source_commit": "097d7ca5c0197c3d0d7fb52268151a10bdd9a56e",
+      "qualification_pass": false,
+      "native_capture_pass": false,
+      "original_handles_closed": true,
+      "resources_restored": true,
+      "original_frozen_brackets_verified": true,
+      "guest_work_row": "431 415 0:54 / /work rw,nosuid,nodev,relatime master:323 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64",
+      "host_work_row": "100 30 0:54 / /var/lib/docker/volumes/anv-work-11c153165808c375235f06dd062ded2b/_data rw,nosuid,nodev,relatime shared:323 - tmpfs tmpfs rw,size=131072k,mode=700,uid=65534,gid=65534,inode64",
+      "guest_raw_sha256": "cf5218366ca160f266349f45b421065cb3ea6369627d2f75b35b00c521085fe7",
+      "guest_raw_bytes": 3030
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+['/workspace/scratch/toolchain/go/bin/go', 'test', '-race', '-count=1', '-v', './internal/guard', '-run', '^TestReviewerKernel(UnexpectedMount|Propagation)Refusal$']
+=== RUN   TestReviewerKernelUnexpectedMountRefusal
+=== RUN   TestReviewerKernelUnexpectedMountRefusal//unexpected
+=== RUN   TestReviewerKernelUnexpectedMountRefusal//etc/hostname
+=== RUN   TestReviewerKernelUnexpectedMountRefusal//work/shadow
+--- PASS: TestReviewerKernelUnexpectedMountRefusal (0.00s)
+    --- PASS: TestReviewerKernelUnexpectedMountRefusal//unexpected (0.00s)
+    --- PASS: TestReviewerKernelUnexpectedMountRefusal//etc/hostname (0.00s)
+    --- PASS: TestReviewerKernelUnexpectedMountRefusal//work/shadow (0.00s)
+=== RUN   TestReviewerKernelPropagationRefusal
+=== RUN   TestReviewerKernelPropagationRefusal/shared:10
+    reviewer_kernel_test.go:43: nonprivate propagation accepted
+=== RUN   TestReviewerKernelPropagationRefusal/master:10
+    reviewer_kernel_test.go:43: nonprivate propagation accepted
+=== RUN   TestReviewerKernelPropagationRefusal/propagate_from:10
+    reviewer_kernel_test.go:43: nonprivate propagation accepted
+--- FAIL: TestReviewerKernelPropagationRefusal (0.00s)
+    --- FAIL: TestReviewerKernelPropagationRefusal/shared:10 (0.00s)
+    --- FAIL: TestReviewerKernelPropagationRefusal/master:10 (0.00s)
+    --- FAIL: TestReviewerKernelPropagationRefusal/propagate_from:10 (0.00s)
+FAIL
+FAIL	github.com/DaltonTheDeveloper/ANV/internal/guard	0.016s
+FAIL

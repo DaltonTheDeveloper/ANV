@@ -1,0 +1,6 @@
+go test -race -count=1 -v ./cmd/anv -run ^TestPTYCLISelectionAndProjection$
+=== RUN   TestPTYCLISelectionAndProjection
+--- PASS: TestPTYCLISelectionAndProjection (0.02s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	1.038s
+exit=0

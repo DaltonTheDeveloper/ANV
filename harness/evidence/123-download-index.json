@@ -1,0 +1,61 @@
+{
+  "source_commit": "332e4010bcc5fc7702c6f8d3bfa873b2968d16b3",
+  "native_run": 46950318731,
+  "pty_run": 46950318837,
+  "artifacts": [
+    {
+      "id": 15644320924,
+      "name": "native-core-darwin-arm64",
+      "run_id": 46950318731,
+      "digest": "sha256:51bbad1eec893b75921bb4decd09072fc6ab6289c076e1fbc70db00f81375de1"
+    },
+    {
+      "id": 15644045961,
+      "name": "native-core-linux-arm64",
+      "run_id": 46950318731,
+      "digest": "sha256:e1b13cc7c2da1dd1a63f2ae150137bd441960e168ce1b1c51489ab8372fd7e36"
+    },
+    {
+      "id": 15644015999,
+      "name": "native-core-linux-amd64",
+      "run_id": 46950318731,
+      "digest": "sha256:daca46e32e83be25db8bcdfe7d0834ae9f56e042da7816e9481f2076925e9d2e"
+    },
+    {
+      "id": 15643499699,
+      "name": "native-core-darwin-amd64",
+      "run_id": 46950318731,
+      "digest": "sha256:b55d243ec8e0a0af48c7cf3fe19baf2fb619c8a317fe1606e095aaf6efedb42d"
+    },
+    {
+      "id": 15642334088,
+      "name": "native-core-windows-amd64",
+      "run_id": 46950318731,
+      "digest": "sha256:d1f4d804ff359ed465cde41a7afab5732ed2370afe7ac4a9bd56eca629527ff4"
+    },
+    {
+      "id": 15643589223,
+      "name": "pty-workspace-amd64",
+      "run_id": 46950318837,
+      "digest": "sha256:cd594b380270f7b328c8cf1a67aa8ca433c0f2e2dfb1a4611529974e56485df8"
+    },
+    {
+      "id": 15642264270,
+      "name": "pty-workspace-arm64",
+      "run_id": 46950318837,
+      "digest": "sha256:6bb57647b9b7f150506548a5161c9aef943e688611ffdc5f056acfda033d8961"
+    },
+    {
+      "id": 15644716289,
+      "name": "native-core-windows-arm64",
+      "run_id": 46950318731,
+      "digest": "sha256:cb1e71be13c9560379787eb8cc3edecd63022a949e5e78853fec44047c8b41b6"
+    },
+    {
+      "id": 15644751341,
+      "name": "anv-six-native-development-candidate",
+      "run_id": 46950318731,
+      "digest": "sha256:04d4d0ab892c732d240615f386a147aa1080d3ac238351836416f4d8fbe5c556"
+    }
+  ]
+}

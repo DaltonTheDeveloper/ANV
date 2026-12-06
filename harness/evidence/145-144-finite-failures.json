@@ -1,0 +1,130 @@
+{
+  "pr_head_commit": "a1f4b61953d7636ea9ca32598d248622d9d0e429",
+  "actual_checkout_commit": "ee0483a0ae0a59359a55df0d773848d25343bd9a",
+  "passed_shards": 4,
+  "required_shards": 6,
+  "completed_project_cases": 8,
+  "recovery_positive_arches": [
+    "amd64",
+    "arm64"
+  ],
+  "arm_failed_cases": 8,
+  "whole_component_qualified": false,
+  "full_product_completion": false,
+  "artifacts": [
+    {
+      "id": 15684387773,
+      "job_id": 144001236637,
+      "name": "podman-finite-work-arm64-legacy",
+      "size": 159961,
+      "digest": "sha256:a4a6237086476498fcf1288d2e3a0bef09ad232b9952f95f160b6d0b3bc65fe0",
+      "archive": "harness/evidence/145-failed-podman-finite-work-arm64-legacy.zip",
+      "cases": [
+        {
+          "case": "false-full",
+          "error": true,
+          "mode": "full",
+          "projected": false,
+          "source_retained": false,
+          "success": false,
+          "transaction": "ec5c0fb2b681359bbb763fd38df3490d"
+        },
+        {
+          "case": "false-stream-failure",
+          "error": true,
+          "mode": "stream-failure",
+          "projected": false,
+          "source_retained": false,
+          "success": false,
+          "transaction": "d6647dda18dc3bb3e5d67de8e9c51410"
+        },
+        {
+          "case": "false-all-deleted",
+          "error": true,
+          "mode": "all-deleted",
+          "projected": false,
+          "source_retained": false,
+          "success": false,
+          "transaction": "c49373a16d515dca1a03ab7f3794805e"
+        },
+        {
+          "case": "false-noop",
+          "error": true,
+          "mode": "noop",
+          "projected": false,
+          "source_retained": false,
+          "success": false,
+          "transaction": "3ea8f56e31f7e4847fb1e61f47f66a50"
+        }
+      ],
+      "diagnostic_lines": [
+        "    podman_work_acceptance_linux_test.go:218: integrated finite Work ec5c0fb2b681359bbb763fd38df3490d Podman Work exact cleanup: guard refused: controlled Podman mutation outcome unresolved",
+        "    podman_work_acceptance_linux_test.go:218: integrated finite Work d6647dda18dc3bb3e5d67de8e9c51410 Podman Work exact cleanup: guard refused: controlled Podman mutation outcome unresolved",
+        "    podman_work_acceptance_linux_test.go:218: integrated finite Work c49373a16d515dca1a03ab7f3794805e Podman Work exact cleanup: guard refused: controlled Podman mutation outcome unresolved",
+        "    podman_work_acceptance_linux_test.go:218: integrated finite Work 3ea8f56e31f7e4847fb1e61f47f66a50 Podman Work exact cleanup: guard refused: controlled Podman mutation outcome unresolved",
+        "--- FAIL: TestPodmanWorkNormalNative (519.44s)",
+        "    --- FAIL: TestPodmanWorkNormalNative/false-full (144.16s)",
+        "    --- FAIL: TestPodmanWorkNormalNative/false-stream-failure (141.79s)",
+        "    --- FAIL: TestPodmanWorkNormalNative/false-all-deleted (117.46s)",
+        "    --- FAIL: TestPodmanWorkNormalNative/false-noop (116.03s)"
+      ]
+    },
+    {
+      "id": 15684522513,
+      "job_id": 144001236944,
+      "name": "podman-finite-work-arm64-signed",
+      "size": 158141,
+      "digest": "sha256:56bb7ac77fd44622d98747b0ceb5a2a41b1242594f7b61b9142ca913cf90692e",
+      "archive": "harness/evidence/145-failed-podman-finite-work-arm64-signed.zip",
+      "cases": [
+        {
+          "case": "true-full",
+          "error": true,
+          "mode": "full",
+          "projected": true,
+          "source_retained": false,
+          "success": false,
+          "transaction": "899e2c89c8f4338394c9973afbc18224"
+        },
+        {
+          "case": "true-stream-failure",
+          "error": true,
+          "mode": "stream-failure",
+          "projected": true,
+          "source_retained": false,
+          "success": false,
+          "transaction": "8169741261d430069b4112cae8cd1552"
+        },
+        {
+          "case": "true-all-deleted",
+          "error": true,
+          "mode": "all-deleted",
+          "projected": true,
+          "source_retained": false,
+          "success": false,
+          "transaction": "c59fe25096edaf8b14755673f676bd65"
+        },
+        {
+          "case": "true-noop",
+          "error": true,
+          "mode": "noop",
+          "projected": true,
+          "source_retained": false,
+          "success": false,
+          "transaction": "01a6557df5c922899c7ec42a1d2a3898"
+        }
+      ],
+      "diagnostic_lines": [
+        "    podman_work_acceptance_linux_test.go:218: integrated finite Work 899e2c89c8f4338394c9973afbc18224 Podman Work exact cleanup: guard refused: controlled Podman mutation outcome unresolved",
+        "    podman_work_acceptance_linux_test.go:218: integrated finite Work 8169741261d430069b4112cae8cd1552 Podman Work exact cleanup: guard refused: controlled Podman mutation outcome unresolved",
+        "    podman_work_acceptance_linux_test.go:218: integrated finite Work c59fe25096edaf8b14755673f676bd65 Podman Work exact cleanup: guard refused: controlled Podman mutation outcome unresolved",
+        "    podman_work_acceptance_linux_test.go:218: integrated finite Work 01a6557df5c922899c7ec42a1d2a3898 Podman Work exact cleanup: guard refused: controlled Podman mutation outcome unresolved",
+        "--- FAIL: TestPodmanWorkNormalNative (532.17s)",
+        "    --- FAIL: TestPodmanWorkNormalNative/true-full (147.27s)",
+        "    --- FAIL: TestPodmanWorkNormalNative/true-stream-failure (147.68s)",
+        "    --- FAIL: TestPodmanWorkNormalNative/true-all-deleted (118.72s)",
+        "    --- FAIL: TestPodmanWorkNormalNative/true-noop (118.50s)"
+      ]
+    }
+  ]
+}

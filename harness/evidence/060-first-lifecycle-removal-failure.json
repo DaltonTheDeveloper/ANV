@@ -1,0 +1,18 @@
+{
+  "source_commit": "62632ee7d513d24665a8488b218d943c277400ac",
+  "push_run": 46806560270,
+  "pr_run": 46806566917,
+  "qualification_pass": false,
+  "evidence": [
+    {
+      "path": "harness/evidence/060-first-lifecycle-arm64-failure.json",
+      "sha256": "c8a97984314c54806d38128fd1862d423633fdd533b8ef16eb1f6c4cbb0cdfa0"
+    },
+    {
+      "path": "harness/evidence/060-first-lifecycle-amd64-failure.json",
+      "sha256": "b53a686e3a19e422e34b1b4cc65d6b3f4a2bf29a37810a58d1c11c4f5c08c984"
+    }
+  ],
+  "diagnosis_scope": "Both actual native fixtures pass create/pre-start/collision/changed-expectations and five same-PID kernel snapshots, then fail removal with generic unresolved outcome. Exact post-failure inspection reports stopping and configured StopTimeout10. Source-level Libpod removal uses that timeout when query.timeout is absent, while this client bounds response headers to3seconds. This establishes a timing mismatch; precise underlying HTTP timeout/error text was not logged. Explicit timeout=0 is proposed for the already-authorized exact-CID force removal. New native acceptance remains required; failed attempts remain failed.",
+  "log_normalization": "Decoded job logs retain text with trailing whitespace/extra EOF blank lines trimmed; ZIP digests and JSON artifact observations are verified independently."
+}

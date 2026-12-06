@@ -1,0 +1,477 @@
+﻿2026-12-02T13:14:11.7756136Z Current runner version: '2.338.2'
+2026-12-02T13:14:11.7777148Z ##[group]Runner Image Provisioner
+2026-12-02T13:14:11.7777784Z Hosted Compute Agent
+2026-12-02T13:14:11.7778229Z Version: 20261111.635
+2026-12-02T13:14:11.7778722Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T13:14:11.7779311Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T13:14:11.7779817Z Worker ID: {4867a70a-3377-453a-b093-cdf34394ce21}
+2026-12-02T13:14:11.7780326Z Region: us-east-1
+2026-12-02T13:14:11.7780735Z Cloud: AWS
+2026-12-02T13:14:11.7781340Z ##[endgroup]
+2026-12-02T13:14:11.7782349Z ##[group]Operating System
+2026-12-02T13:14:11.7782824Z Ubuntu
+2026-12-02T13:14:11.7783184Z 26.04.1
+2026-12-02T13:14:11.7783619Z LTS
+2026-12-02T13:14:11.7784034Z ##[endgroup]
+2026-12-02T13:14:11.7784454Z ##[group]Runner Image
+2026-12-02T13:14:11.7784889Z Image: ubuntu-26.04
+2026-12-02T13:14:11.7785513Z Version: 20261122.9.1
+2026-12-02T13:14:11.7786451Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-02T13:14:11.7787544Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-02T13:14:11.7788248Z ##[endgroup]
+2026-12-02T13:14:11.7789038Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T13:14:11.7790732Z Contents: read
+2026-12-02T13:14:11.7791349Z Metadata: read
+2026-12-02T13:14:11.7791787Z ##[endgroup]
+2026-12-02T13:14:11.7793334Z Secret source: Actions
+2026-12-02T13:14:11.7794002Z Cache mode: write
+2026-12-02T13:14:11.7794664Z Prepare workflow directory
+2026-12-02T13:14:11.8124059Z Prepare all required actions
+2026-12-02T13:14:11.8176567Z Getting action download info
+2026-12-02T13:14:12.0680652Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-02T13:14:13.7014556Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-02T13:14:13.9725841Z Complete job name: isolation
+2026-12-02T13:14:14.0482842Z ##[group]Run actions/checkout@v4
+2026-12-02T13:14:14.0484056Z with:
+2026-12-02T13:14:14.0484855Z   repository: DaltonTheDeveloper/ANV
+2026-12-02T13:14:14.0491745Z   token: ***
+2026-12-02T13:14:14.0492562Z   ssh-strict: true
+2026-12-02T13:14:14.0493386Z   ssh-user: git
+2026-12-02T13:14:14.0494198Z   persist-credentials: true
+2026-12-02T13:14:14.0495098Z   clean: true
+2026-12-02T13:14:14.0495975Z   sparse-checkout-cone-mode: true
+2026-12-02T13:14:14.0496936Z   fetch-depth: 1
+2026-12-02T13:14:14.0497730Z   fetch-tags: false
+2026-12-02T13:14:14.0498557Z   show-progress: true
+2026-12-02T13:14:14.0499375Z   lfs: false
+2026-12-02T13:14:14.0500144Z   submodules: false
+2026-12-02T13:14:14.0500955Z   set-safe-directory: true
+2026-12-02T13:14:14.0501963Z   allow-unsafe-pr-checkout: false
+2026-12-02T13:14:14.0503075Z ##[endgroup]
+2026-12-02T13:14:17.2079179Z Syncing repository: DaltonTheDeveloper/ANV
+2026-12-02T13:14:17.2080616Z ##[group]Getting Git version info
+2026-12-02T13:14:17.2081377Z Working directory is '/home/runner/work/ANV/ANV'
+2026-12-02T13:14:17.2082007Z [command]/usr/bin/git version
+2026-12-02T13:14:17.2095704Z git version 2.56.1
+2026-12-02T13:14:17.2108118Z ##[endgroup]
+2026-12-02T13:14:17.2118047Z Temporarily overriding HOME='/home/runner/work/_temp/1f1d82a4-ae5c-49d1-ba43-857988b35c52' before making global git config changes
+2026-12-02T13:14:17.2118943Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T13:14:17.2121641Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ANV/ANV
+2026-12-02T13:14:17.2213466Z Deleting the contents of '/home/runner/work/ANV/ANV'
+2026-12-02T13:14:17.2217211Z ##[group]Initializing the repository
+2026-12-02T13:14:17.2220595Z [command]/usr/bin/git init /home/runner/work/ANV/ANV
+2026-12-02T13:14:17.2976257Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T13:14:17.2977113Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T13:14:17.2977645Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T13:14:17.2978487Z hint: call:
+2026-12-02T13:14:17.2978743Z hint:
+2026-12-02T13:14:17.2979196Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T13:14:17.2979537Z hint:
+2026-12-02T13:14:17.2979883Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T13:14:17.2980373Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T13:14:17.2980838Z hint:
+2026-12-02T13:14:17.2981379Z hint: 	git branch -m <name>
+2026-12-02T13:14:17.2981860Z hint:
+2026-12-02T13:14:17.2982418Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T13:14:17.3003835Z Initialized empty Git repository in /home/runner/work/ANV/ANV/.git/
+2026-12-02T13:14:17.3013933Z [command]/usr/bin/git remote add origin https://github.com/DaltonTheDeveloper/ANV
+2026-12-02T13:14:17.3081562Z ##[endgroup]
+2026-12-02T13:14:17.3082242Z ##[group]Disabling automatic garbage collection
+2026-12-02T13:14:17.3084619Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T13:14:17.3108213Z ##[endgroup]
+2026-12-02T13:14:17.3108761Z ##[group]Setting up auth
+2026-12-02T13:14:17.3113181Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T13:14:17.3136770Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T13:14:17.7007902Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T13:14:17.7029651Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T13:14:17.7233011Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T13:14:17.7258018Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T13:14:17.7414240Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T13:14:17.7442316Z ##[endgroup]
+2026-12-02T13:14:17.7442972Z ##[group]Fetching the repository
+2026-12-02T13:14:17.7448645Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b60adf64f445e7c31ddbd585bbd05c8467049d8a:refs/remotes/origin/feat/anv-v0.1-verification
+2026-12-02T13:14:18.8024822Z From https://github.com/DaltonTheDeveloper/ANV
+2026-12-02T13:14:18.8025613Z  * [new ref]         b60adf64f445e7c31ddbd585bbd05c8467049d8a -> origin/feat/anv-v0.1-verification
+2026-12-02T13:14:18.8033666Z ##[endgroup]
+2026-12-02T13:14:18.8034129Z ##[group]Determining the checkout info
+2026-12-02T13:14:18.8034754Z ##[endgroup]
+2026-12-02T13:14:18.8035123Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T13:14:18.8092727Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T13:14:18.8113807Z ##[group]Checking out the ref
+2026-12-02T13:14:18.8117512Z [command]/usr/bin/git checkout --progress --force -B feat/anv-v0.1-verification refs/remotes/origin/feat/anv-v0.1-verification
+2026-12-02T13:14:18.8937215Z Switched to a new branch 'feat/anv-v0.1-verification'
+2026-12-02T13:14:18.8948101Z branch 'feat/anv-v0.1-verification' set up to track 'origin/feat/anv-v0.1-verification'.
+2026-12-02T13:14:18.8958758Z ##[endgroup]
+2026-12-02T13:14:18.9006351Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T13:14:18.9024731Z b60adf64f445e7c31ddbd585bbd05c8467049d8a
+2026-12-02T13:14:18.9230063Z ##[group]Run actions/setup-go@v5
+2026-12-02T13:14:18.9230360Z with:
+2026-12-02T13:14:18.9230580Z   go-version: 1.27.4
+2026-12-02T13:14:18.9230849Z   check-latest: false
+2026-12-02T13:14:18.9232762Z   token: ***
+2026-12-02T13:14:18.9232993Z   cache: true
+2026-12-02T13:14:18.9233234Z ##[endgroup]
+2026-12-02T13:14:19.0250787Z Setup go version spec 1.27.4
+2026-12-02T13:14:19.0907790Z Found in cache @ /opt/hostedtoolcache/go/1.27.4/x64
+2026-12-02T13:14:19.0908297Z Added go to the path
+2026-12-02T13:14:19.0909065Z (node:2359) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T13:14:19.0909831Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T13:14:19.0911786Z Successfully set up Go version 1.27.4
+2026-12-02T13:14:19.8041581Z [command]/opt/hostedtoolcache/go/1.27.4/x64/bin/go env GOMODCACHE
+2026-12-02T13:14:19.8066324Z [command]/opt/hostedtoolcache/go/1.27.4/x64/bin/go env GOCACHE
+2026-12-02T13:14:19.8102454Z /home/runner/go/pkg/mod
+2026-12-02T13:14:19.8134386Z /home/runner/.cache/go-build
+2026-12-02T13:14:19.9745995Z Cache hit for: setup-go-Linux-x64-ubuntu26-go-1.27.4-ce2d2ae18bf71427c9e0c7c2e4424fcba38c9688bf9d22ba1de03f0d173ca060
+2026-12-02T13:14:19.9828463Z (node:2359) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T13:14:20.5654719Z Received 89407288 of 89407288 (100.0%), 158.8 MBs/sec
+2026-12-02T13:14:20.5655543Z Cache Size: ~85 MB (89407288 B)
+2026-12-02T13:14:20.5689218Z [command]/usr/bin/tar -xf /home/runner/work/_temp/90f6de41-23c6-47b7-822d-6bd419ec017d/cache.tzst -P -C /home/runner/work/ANV/ANV --use-compress-program unzstd
+2026-12-02T13:14:20.9424871Z Cache restored successfully
+2026-12-02T13:14:20.9460319Z Cache restored from key: setup-go-Linux-x64-ubuntu26-go-1.27.4-ce2d2ae18bf71427c9e0c7c2e4424fcba38c9688bf9d22ba1de03f0d173ca060
+2026-12-02T13:14:20.9482680Z go version go1.27.4 linux/amd64
+2026-12-02T13:14:20.9482933Z 
+2026-12-02T13:14:20.9483315Z ##[group]go env
+2026-12-02T13:14:21.1511713Z AR='ar'
+2026-12-02T13:14:21.1512225Z CC='gcc'
+2026-12-02T13:14:21.1512532Z CGO_CFLAGS='-O2 -g'
+2026-12-02T13:14:21.1512778Z CGO_CPPFLAGS=''
+2026-12-02T13:14:21.1513086Z CGO_CXXFLAGS='-O2 -g'
+2026-12-02T13:14:21.1513357Z CGO_ENABLED='1'
+2026-12-02T13:14:21.1513626Z CGO_FFLAGS='-O2 -g'
+2026-12-02T13:14:21.1513870Z CGO_LDFLAGS='-O2 -g'
+2026-12-02T13:14:21.1514117Z CXX='g++'
+2026-12-02T13:14:21.1514366Z GCCGO='gccgo'
+2026-12-02T13:14:21.1514647Z GO111MODULE=''
+2026-12-02T13:14:21.1514881Z GOAMD64='v1'
+2026-12-02T13:14:21.1515138Z GOARCH='amd64'
+2026-12-02T13:14:21.1515340Z GOAUTH='netrc'
+2026-12-02T13:14:21.1515623Z GOBIN='/home/runner/go/bin'
+2026-12-02T13:14:21.1515919Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-02T13:14:21.1516305Z GOCACHEPROG=''
+2026-12-02T13:14:21.1516541Z GODEBUG=''
+2026-12-02T13:14:21.1516826Z GOENV='/home/runner/.config/go/env'
+2026-12-02T13:14:21.1517102Z GOEXE=''
+2026-12-02T13:14:21.1517338Z GOEXPERIMENT=''
+2026-12-02T13:14:21.1517991Z GOFIPS140='off'
+2026-12-02T13:14:21.1518248Z GOFLAGS=''
+2026-12-02T13:14:21.1518848Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build2709109144=/tmp/go-build -gno-record-gcc-switches'
+2026-12-02T13:14:21.1519439Z GOHOSTARCH='amd64'
+2026-12-02T13:14:21.1519671Z GOHOSTOS='linux'
+2026-12-02T13:14:21.1519941Z GOINSECURE=''
+2026-12-02T13:14:21.1520186Z GOMOD='/home/runner/work/ANV/ANV/go.mod'
+2026-12-02T13:14:21.1520474Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-02T13:14:21.1520766Z GONOPROXY=''
+2026-12-02T13:14:21.1521006Z GONOSUMDB=''
+2026-12-02T13:14:21.1521451Z GOOS='linux'
+2026-12-02T13:14:21.1521681Z GOPACKAGESDRIVER=''
+2026-12-02T13:14:21.1522181Z GOPATH='/home/runner/go'
+2026-12-02T13:14:21.1522571Z GOPRIVATE=''
+2026-12-02T13:14:21.1522832Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-02T13:14:21.1523413Z GOROOT='/opt/hostedtoolcache/go/1.27.4/x64'
+2026-12-02T13:14:21.1523708Z GOSUMDB='sum.golang.org'
+2026-12-02T13:14:21.1524011Z GOTELEMETRY='local'
+2026-12-02T13:14:21.1524287Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-02T13:14:21.1524561Z GOTMPDIR=''
+2026-12-02T13:14:21.1524802Z GOTOOLCHAIN='auto'
+2026-12-02T13:14:21.1525231Z GOTOOLDIR='/opt/hostedtoolcache/go/1.27.4/x64/pkg/tool/linux_amd64'
+2026-12-02T13:14:21.1525560Z GOVCS=''
+2026-12-02T13:14:21.1525777Z GOVERSION='go1.27.4'
+2026-12-02T13:14:21.1525994Z GOWORK=''
+2026-12-02T13:14:21.1526270Z PKG_CONFIG='pkg-config'
+2026-12-02T13:14:21.1526405Z 
+2026-12-02T13:14:21.1526815Z ##[endgroup]
+2026-12-02T13:14:21.1685439Z ##[group]Run git fetch --no-tags origin f4542198e886093b43ce01d9cf1a335d07621648
+2026-12-02T13:14:21.1686049Z [36;1mgit fetch --no-tags origin f4542198e886093b43ce01d9cf1a335d07621648[0m
+2026-12-02T13:14:21.4643765Z shell: /usr/bin/bash -e {0}
+2026-12-02T13:14:21.4644336Z ##[endgroup]
+2026-12-02T13:14:21.7029023Z From https://github.com/DaltonTheDeveloper/ANV
+2026-12-02T13:14:21.7029642Z  * branch            f4542198e886093b43ce01d9cf1a335d07621648 -> FETCH_HEAD
+2026-12-02T13:14:21.7086346Z ##[group]Run make verify-isolation
+2026-12-02T13:14:21.7086869Z [36;1mmake verify-isolation[0m
+2026-12-02T13:14:21.7121390Z shell: /usr/bin/bash -e {0}
+2026-12-02T13:14:21.7121790Z env:
+2026-12-02T13:14:21.7122122Z   ANV_REVIEW_BASELINE_REF: f4542198e886093b43ce01d9cf1a335d07621648
+2026-12-02T13:14:21.7122492Z ##[endgroup]
+2026-12-02T13:14:21.7214033Z GO=go bash harness/isolation.sh
+2026-12-02T13:14:27.0444922Z 29.4.2
+2026-12-02T13:14:31.5673811Z #0 building with "default" instance using docker driver
+2026-12-02T13:14:31.5674122Z 
+2026-12-02T13:14:31.5674475Z #1 [internal] load build definition from Dockerfile
+2026-12-02T13:14:31.5674820Z #1 transferring dockerfile: 90B done
+2026-12-02T13:14:31.5675103Z #1 DONE 0.0s
+2026-12-02T13:14:31.5675257Z 
+2026-12-02T13:14:31.5675441Z #2 [internal] load .dockerignore
+2026-12-02T13:14:31.5675827Z #2 transferring context: 2B done
+2026-12-02T13:14:31.5676119Z #2 DONE 0.0s
+2026-12-02T13:14:31.5676293Z 
+2026-12-02T13:14:31.5676663Z #3 [internal] load build context
+2026-12-02T13:14:31.5677026Z #3 transferring context: 3.67MB 0.0s done
+2026-12-02T13:14:31.5677364Z #3 DONE 0.0s
+2026-12-02T13:14:31.5677475Z 
+2026-12-02T13:14:31.5677611Z #4 [1/1] COPY probe /probe
+2026-12-02T13:14:31.5677935Z #4 DONE 0.0s
+2026-12-02T13:14:31.5678113Z 
+2026-12-02T13:14:31.5678228Z #5 exporting to image
+2026-12-02T13:14:31.5678591Z #5 exporting layers 0.1s done
+2026-12-02T13:14:31.6644376Z #5 exporting manifest sha256:8bc2760cc0b9cfcc0e5a2b661ba1a8493ee3c082d2a5776f4915e696897e207e done
+2026-12-02T13:14:31.6645131Z #5 exporting config sha256:da3fe63ee7224216949919280ffa7183f447720b410baa4bb9a1f74f87c166d7 done
+2026-12-02T13:14:31.6646131Z #5 exporting attestation manifest sha256:9a9358fe579e0ce2b55b5395e43f3be15234f095771874b2d644a43ce03c8d48 done
+2026-12-02T13:14:31.6646733Z #5 exporting manifest list sha256:5d90d0d1ab7e64a13db7ea9694fa090073c3f52160068181a37caf4b055feb41 done
+2026-12-02T13:14:31.6647307Z #5 naming to docker.io/library/anv-test-tmp.ggje0sq4nc-probe:latest done
+2026-12-02T13:14:31.6647812Z #5 unpacking to docker.io/library/anv-test-tmp.ggje0sq4nc-probe:latest 0.1s done
+2026-12-02T13:14:31.6648320Z #5 DONE 0.2s
+2026-12-02T13:14:32.8022842Z uid=true
+2026-12-02T13:14:32.8023259Z host-file=true
+2026-12-02T13:14:32.8023574Z project-env=true
+2026-12-02T13:14:32.8023897Z root-write=true
+2026-12-02T13:14:32.8028550Z network=true
+2026-12-02T13:14:39.0895964Z uid=true
+2026-12-02T13:14:39.0896686Z host-file=true
+2026-12-02T13:14:39.0897436Z project-env=true
+2026-12-02T13:14:39.0898894Z root-write=true
+2026-12-02T13:14:39.0899378Z caps=true
+2026-12-02T13:14:39.0900091Z no-new-privileges=true
+2026-12-02T13:14:39.0900528Z absent:/var/run/docker.sock=true
+2026-12-02T13:14:39.0901325Z absent:/run/codex-docker/docker.sock=true
+2026-12-02T13:14:39.0901788Z absent:/root/.ssh=true
+2026-12-02T13:14:39.0902296Z absent:/workspace/.git=true
+2026-12-02T13:14:39.0902658Z network=true
+2026-12-02T13:14:39.2736056Z #0 building with "default" instance using docker driver
+2026-12-02T13:14:39.2736775Z 
+2026-12-02T13:14:39.2737006Z #1 [internal] load build definition from Dockerfile
+2026-12-02T13:14:39.2737630Z #1 transferring dockerfile: 129B done
+2026-12-02T13:14:39.2738018Z #1 DONE 0.0s
+2026-12-02T13:14:39.2738457Z 
+2026-12-02T13:14:39.2738605Z #2 [internal] load .dockerignore
+2026-12-02T13:14:39.2739044Z #2 transferring context: 2B done
+2026-12-02T13:14:39.2739402Z #2 DONE 0.0s
+2026-12-02T13:14:39.2739579Z 
+2026-12-02T13:14:39.2739717Z #3 [internal] load build context
+2026-12-02T13:14:39.2740109Z #3 transferring context: 29B done
+2026-12-02T13:14:39.2740422Z #3 DONE 0.0s
+2026-12-02T13:14:39.2740552Z 
+2026-12-02T13:14:39.2740724Z #4 [1/1] COPY probe /probe
+2026-12-02T13:14:39.2740997Z #4 CACHED
+2026-12-02T13:14:39.2741334Z 
+2026-12-02T13:14:39.2741473Z #5 exporting to image
+2026-12-02T13:14:39.2741823Z #5 exporting layers done
+2026-12-02T13:14:39.2742291Z #5 exporting manifest sha256:04fac2e6fbb56566a6989f55fe8029d122e780b1a5ce75d8e4144280ca23cdb8 done
+2026-12-02T13:14:39.2743205Z #5 exporting config sha256:d5937ac826651abb11083bea73522108c001d178e4e19016d107c394df9a40af done
+2026-12-02T13:14:39.2743965Z #5 exporting attestation manifest sha256:f78b6f1d19962bfd20dde76338ea6d5d0f1cd20fb665ed84ee6c50ad11cf0521 done
+2026-12-02T13:14:39.2744658Z #5 exporting manifest list sha256:64daf711c637e31acb0bb431c45fd2b1c3422cc72b0195a368790191c7692eb7 done
+2026-12-02T13:14:39.2745340Z #5 naming to docker.io/library/anv-test-tmp.ggje0sq4nc-env:latest done
+2026-12-02T13:14:39.2745798Z #5 unpacking to docker.io/library/anv-test-tmp.ggje0sq4nc-env:latest done
+2026-12-02T13:14:39.2746159Z #5 DONE 0.0s
+2026-12-02T13:14:39.3550591Z ANV: guard refused
+2026-12-02T13:14:39.3554566Z rejected-image-env=true
+2026-12-02T13:14:39.4806463Z #0 building with "default" instance using docker driver
+2026-12-02T13:14:39.4807030Z 
+2026-12-02T13:14:39.4807616Z #1 [internal] load build definition from Dockerfile
+2026-12-02T13:14:39.4808387Z #1 transferring dockerfile: 110B done
+2026-12-02T13:14:39.4812450Z #1 DONE 0.0s
+2026-12-02T13:14:39.4812819Z 
+2026-12-02T13:14:39.4813080Z #2 [internal] load .dockerignore
+2026-12-02T13:14:39.4813529Z #2 transferring context: 2B done
+2026-12-02T13:14:39.4813989Z #2 DONE 0.0s
+2026-12-02T13:14:39.4814264Z 
+2026-12-02T13:14:39.4814531Z #3 [internal] load build context
+2026-12-02T13:14:39.4814990Z #3 transferring context: 29B done
+2026-12-02T13:14:39.4817992Z #3 DONE 0.0s
+2026-12-02T13:14:39.4818296Z 
+2026-12-02T13:14:39.4818593Z #4 [1/1] COPY probe /probe
+2026-12-02T13:14:39.4819222Z #4 CACHED
+2026-12-02T13:14:39.4819599Z 
+2026-12-02T13:14:39.4819808Z #5 exporting to image
+2026-12-02T13:14:39.4820278Z #5 exporting layers done
+2026-12-02T13:14:39.4820971Z #5 exporting manifest sha256:9a96edd3f529606d7c862969cc98060628ec3ebe96ad7ce9d1d6189e22b88f20 done
+2026-12-02T13:14:39.4822128Z #5 exporting config sha256:cc427acf3bd51e9f6ff18882d947faadc0b8d385ea5cd5510ac9d934b78afbb5 done
+2026-12-02T13:14:39.4823171Z #5 exporting attestation manifest sha256:281d19ad67351672f0556d6c6f01689401d4b16e699852c5e1d4d106f144ae4a done
+2026-12-02T13:14:39.4824136Z #5 exporting manifest list sha256:732c564aeff03f6179cd7e091662bc2d709e2e53ae0a3f5ddfd89b5b7235df0c done
+2026-12-02T13:14:39.4825012Z #5 naming to docker.io/library/anv-test-tmp.ggje0sq4nc-volume:latest done
+2026-12-02T13:14:39.4825814Z #5 unpacking to docker.io/library/anv-test-tmp.ggje0sq4nc-volume:latest done
+2026-12-02T13:14:39.4826430Z #5 DONE 0.0s
+2026-12-02T13:14:39.5606332Z ANV: guard refused
+2026-12-02T13:14:39.5606983Z rejected-image-volume=true
+2026-12-02T13:14:39.5631001Z ANV: guard refused
+2026-12-02T13:14:39.5634624Z rejected-mutable-tag=true
+2026-12-02T13:14:39.6961660Z #0 building with "default" instance using docker driver
+2026-12-02T13:14:39.6962014Z 
+2026-12-02T13:14:39.6962374Z #1 [internal] load build definition from Dockerfile
+2026-12-02T13:14:39.6962852Z #1 transferring dockerfile: 188B done
+2026-12-02T13:14:39.6963241Z #1 DONE 0.0s
+2026-12-02T13:14:39.6963455Z 
+2026-12-02T13:14:39.6963582Z #2 [internal] load .dockerignore
+2026-12-02T13:14:39.6963952Z #2 transferring context: 2B done
+2026-12-02T13:14:39.6964321Z #2 DONE 0.0s
+2026-12-02T13:14:39.6964456Z 
+2026-12-02T13:14:39.6964614Z #3 [internal] load build context
+2026-12-02T13:14:39.6965219Z #3 transferring context: 29B done
+2026-12-02T13:14:39.6965576Z #3 DONE 0.0s
+2026-12-02T13:14:39.6965747Z 
+2026-12-02T13:14:39.6965909Z #4 [1/1] COPY probe /probe
+2026-12-02T13:14:39.6966244Z #4 CACHED
+2026-12-02T13:14:39.6966412Z 
+2026-12-02T13:14:39.6966530Z #5 exporting to image
+2026-12-02T13:14:39.6966894Z #5 exporting layers done
+2026-12-02T13:14:39.6967418Z #5 exporting manifest sha256:ce123be38ea5c14a13b6fd78a2c9ea5d372f7cf7012a0f88624efccdfa64bc4e done
+2026-12-02T13:14:39.6968124Z #5 exporting config sha256:d47c28925db16a78c038142cff45ce2a0c8a328848a8573f76e1bdda9b4983f5 done
+2026-12-02T13:14:39.6969078Z #5 exporting attestation manifest sha256:b7b7f58abcf358cb081289f5aa798e11ff21603ac39eb5a9b71548a0f72b9f19 done
+2026-12-02T13:14:39.6982000Z #5 exporting manifest list sha256:c30abb266d95c83165a847cfcddb495e7d3a52e5e36914b2729b365384b8566e done
+2026-12-02T13:14:39.6982904Z #5 naming to docker.io/library/anv-test-tmp.ggje0sq4nc-trusted:latest done
+2026-12-02T13:14:39.6983483Z #5 unpacking to docker.io/library/anv-test-tmp.ggje0sq4nc-trusted:latest done
+2026-12-02T13:14:39.6983845Z #5 DONE 0.0s
+2026-12-02T13:14:39.7327523Z imported
+2026-12-02T13:14:39.7366047Z owner authority initialized
+2026-12-02T13:14:39.7431975Z exact plan approved
+2026-12-02T13:14:39.9596309Z trusted-selected-keys-and-suppressed-output=true
+2026-12-02T13:14:39.9620109Z ANV: operation refused (invalid input, permissions, or incomplete feature)
+2026-12-02T13:14:39.9622641Z trusted-replay-refused=true
+2026-12-02T13:14:39.9688028Z imported
+2026-12-02T13:14:39.9723702Z owner authority initialized
+2026-12-02T13:14:39.9792717Z exact plan approved
+2026-12-02T13:14:40.2022704Z exact plan approved
+2026-12-02T13:14:40.2185652Z ANV: guard refused
+2026-12-02T13:14:40.2308387Z trusted-multiline-env-injection-refused=true
+2026-12-02T13:14:43.4430527Z === RUN   TestRealDockerInspectionAndOwnershipRefusals
+2026-12-02T13:14:43.5453368Z --- PASS: TestRealDockerInspectionAndOwnershipRefusals (0.10s)
+2026-12-02T13:14:43.5454048Z === RUN   TestRealCancellation
+2026-12-02T13:14:45.6213471Z --- PASS: TestRealCancellation (2.08s)
+2026-12-02T13:14:45.6216820Z PASS
+2026-12-02T13:14:45.6221919Z ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	2.181s
+2026-12-02T13:14:45.6319691Z docker-real-inspect-field-and-ownership-refusals=true
+2026-12-02T13:14:45.6345407Z ANV: operation refused (invalid input, permissions, or incomplete feature)
+2026-12-02T13:14:45.6348415Z trusted-missing-approval-refused=true
+2026-12-02T13:14:45.6541943Z ANV: operation refused (invalid input, permissions, or incomplete feature)
+2026-12-02T13:14:45.6542526Z trusted-tampered-plan-refused=true
+2026-12-02T13:14:45.6616445Z exact plan approved
+2026-12-02T13:14:45.7162406Z ANV: guard refused
+2026-12-02T13:14:45.7165967Z trusted-wrong-manifest-refused=true
+2026-12-02T13:14:45.9394066Z private-namespace-pid=true
+2026-12-02T13:14:45.9394583Z private-namespace-mnt=true
+2026-12-02T13:14:45.9394854Z private-namespace-net=true
+2026-12-02T13:14:45.9395097Z private-namespace-uts=true
+2026-12-02T13:14:45.9395393Z private-namespace-ipc=true
+2026-12-02T13:14:45.9395687Z private-namespace-cgroup=true
+2026-12-02T13:14:46.2102645Z === RUN   TestRealTrustedExpiry
+2026-12-02T13:14:51.0686663Z --- PASS: TestRealTrustedExpiry (4.86s)
+2026-12-02T13:14:51.0690890Z PASS
+2026-12-02T13:14:51.0693000Z ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	4.861s
+2026-12-02T13:15:01.5123928Z baseline-sigterm-survives-signed-expiry=true
+2026-12-02T13:15:01.8518067Z trusted-sigint-cleanup=true
+2026-12-02T13:15:02.1447499Z trusted-sigterm-cleanup=true
+2026-12-02T13:15:02.4388678Z trusted-sighup-cleanup=true
+2026-12-02T13:15:02.7254243Z guard-sigterm-cleanup=true
+2026-12-02T13:15:02.8846044Z GO=go bash harness/workspace.sh
+2026-12-02T13:15:18.5854212Z #0 building with "default" instance using docker driver
+2026-12-02T13:15:18.5854595Z 
+2026-12-02T13:15:18.5857462Z #1 [internal] load build definition from Dockerfile
+2026-12-02T13:15:18.5858495Z #1 transferring dockerfile: 125B done
+2026-12-02T13:15:18.5859201Z #1 DONE 0.0s
+2026-12-02T13:15:18.5859820Z 
+2026-12-02T13:15:18.5860404Z #2 [internal] load .dockerignore
+2026-12-02T13:15:18.5861233Z #2 transferring context: 2B done
+2026-12-02T13:15:18.5861765Z #2 DONE 0.0s
+2026-12-02T13:15:18.5862079Z 
+2026-12-02T13:15:18.5862323Z #3 [internal] load build context
+2026-12-02T13:15:19.9851832Z #3 transferring context: 267.60MB 1.3s done
+2026-12-02T13:15:19.9853083Z #3 DONE 1.4s
+2026-12-02T13:15:19.9853678Z 
+2026-12-02T13:15:19.9854605Z #4 [1/3] COPY probe /probe
+2026-12-02T13:15:19.9855186Z #4 CACHED
+2026-12-02T13:15:19.9855358Z 
+2026-12-02T13:15:19.9855524Z #5 [2/3] COPY --chmod=0755 runtime /
+2026-12-02T13:15:21.3058546Z #5 DONE 1.5s
+2026-12-02T13:15:21.4582603Z 
+2026-12-02T13:15:21.4584059Z #6 [3/3] COPY --chmod=0755 go /opt/go
+2026-12-02T13:15:22.7551492Z #6 DONE 1.4s
+2026-12-02T13:15:22.9070462Z 
+2026-12-02T13:15:22.9071791Z #7 exporting to image
+2026-12-02T13:15:22.9072265Z #7 exporting layers
+2026-12-02T13:15:29.3567935Z #7 exporting layers 6.6s done
+2026-12-02T13:15:29.5194532Z #7 exporting manifest sha256:d1e2fe911e281c5f3b04ce33c1d89164cc6d5d08a525165270553aaa340aeddb done
+2026-12-02T13:15:29.5195501Z #7 exporting config sha256:2fb8c4301dfae542fbd8d129f7487ef5956eb0c124e2f761e0b7ed1f1a2bc4aa done
+2026-12-02T13:15:29.5196427Z #7 exporting attestation manifest sha256:599de778f9b66c03d51a82e690f44f6d9b26243db8d85b93ac6641b219f07755 done
+2026-12-02T13:15:29.5197040Z #7 exporting manifest list sha256:2382e8a26c58285bef1613d38ba6fe2bb6f5aebbfbac6ab5b622668414a23775 done
+2026-12-02T13:15:29.5197643Z #7 naming to docker.io/library/anv-work-fixture-tmp.6uk7wabwxp:latest done
+2026-12-02T13:15:29.5198112Z #7 unpacking to docker.io/library/anv-work-fixture-tmp.6uk7wabwxp:latest
+2026-12-02T13:15:30.7732026Z #7 unpacking to docker.io/library/anv-work-fixture-tmp.6uk7wabwxp:latest 1.4s done
+2026-12-02T13:15:30.8083698Z #7 DONE 8.0s
+2026-12-02T13:15:31.5825760Z Linux Docker offline workspace check passed; no project data or credentials used
+2026-12-02T13:15:31.5831432Z workspace-synthetic-backend-check=true
+2026-12-02T13:15:39.9599076Z === RUN   TestRealDockerWorkspaceRecovery
+2026-12-02T13:15:39.9599697Z === RUN   TestRealDockerWorkspaceRecovery/control
+2026-12-02T13:15:40.6371498Z === RUN   TestRealDockerWorkspaceRecovery/active
+2026-12-02T13:15:40.7715581Z === RUN   TestRealDockerWorkspaceRecovery/wrong-engine
+2026-12-02T13:15:40.9525208Z === RUN   TestRealDockerWorkspaceRecovery/foreign-label
+2026-12-02T13:15:41.1731477Z === RUN   TestRealDockerWorkspaceRecovery/wrong-image
+2026-12-02T13:15:41.3964598Z === RUN   TestRealDockerWorkspaceRecovery/wrong-cid
+2026-12-02T13:15:41.5801382Z === RUN   TestRealDockerWorkspaceRecovery/wrong-volume-path
+2026-12-02T13:15:41.7866745Z === RUN   TestRealDockerWorkspaceRecovery/lost-create-ack
+2026-12-02T13:15:42.4037433Z === RUN   TestRealDockerWorkspaceRecovery/unresolved-create
+2026-12-02T13:15:42.5349568Z --- PASS: TestRealDockerWorkspaceRecovery (2.58s)
+2026-12-02T13:15:42.5350213Z     --- PASS: TestRealDockerWorkspaceRecovery/control (0.68s)
+2026-12-02T13:15:42.5350879Z     --- PASS: TestRealDockerWorkspaceRecovery/active (0.13s)
+2026-12-02T13:15:42.5351594Z     --- PASS: TestRealDockerWorkspaceRecovery/wrong-engine (0.18s)
+2026-12-02T13:15:42.5352064Z     --- PASS: TestRealDockerWorkspaceRecovery/foreign-label (0.22s)
+2026-12-02T13:15:42.5352537Z     --- PASS: TestRealDockerWorkspaceRecovery/wrong-image (0.22s)
+2026-12-02T13:15:42.5352990Z     --- PASS: TestRealDockerWorkspaceRecovery/wrong-cid (0.18s)
+2026-12-02T13:15:42.5353461Z     --- PASS: TestRealDockerWorkspaceRecovery/wrong-volume-path (0.21s)
+2026-12-02T13:15:42.5353925Z     --- PASS: TestRealDockerWorkspaceRecovery/lost-create-ack (0.62s)
+2026-12-02T13:15:42.5354439Z     --- PASS: TestRealDockerWorkspaceRecovery/unresolved-create (0.13s)
+2026-12-02T13:15:42.5354780Z PASS
+2026-12-02T13:15:43.5375075Z ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	3.586s
+2026-12-02T13:15:43.5503110Z workspace-real-journal-ownership-engine-and-unresolved-create-controls=true
+2026-12-02T13:15:43.5533370Z owner-private runtime state initialized; keep outside agent inputs
+2026-12-02T13:15:43.8596672Z imported
+2026-12-02T13:16:09.4049685Z runtime transaction: 30c56eef941ad56c14c27b6bfea65ad2
+2026-12-02T13:16:34.2822714Z ok  	example.test/greeting	0.001s
+2026-12-02T13:16:34.2928753Z agent edited and tested reviewed source
+2026-12-02T13:16:34.5390556Z patch exported for review (agent exit status 0)
+2026-12-02T13:16:34.5499721Z patching file greeting.go
+2026-12-02T13:16:34.5510754Z workspace-edit-test-patch-original-retention=true
+2026-12-02T13:16:34.5588823Z migration complete; original unchanged; use project-stage/project-work for isolated agents
+2026-12-02T13:16:34.5633446Z ANV: operation refused (invalid input, permissions, or incomplete feature)
+2026-12-02T13:16:34.5667785Z ANV: operation refused (invalid input, permissions, or incomplete feature)
+2026-12-02T13:16:34.5740646Z ANV: operation refused (invalid input, permissions, or incomplete feature)
+2026-12-02T13:16:34.6652535Z runtime transaction: 657d1aa1c8eb1c49f8e9df8488855fef
+2026-12-02T13:17:00.0509607Z ok  	example.test/greeting	0.001s
+2026-12-02T13:17:00.0620861Z agent edited and tested reviewed source
+2026-12-02T13:17:00.3107899Z patch exported for review (agent exit status 0)
+2026-12-02T13:17:00.3154970Z workspace-migrated-signed-projection-edit-test-patch-original-retention=true
+2026-12-02T13:17:00.7597608Z ANV: guard refused: workspace output validation
+2026-12-02T13:17:00.7602909Z workspace-rejected-work-link=true
+2026-12-02T13:17:01.2056523Z ANV: guard refused: workspace output copy
+2026-12-02T13:17:01.2063971Z workspace-rejected-work-oversize=true
+2026-12-02T13:17:01.6198682Z workspace-cli-signal-cleanup-no-patch=true
+2026-12-02T13:17:02.8327707Z workspace-private-journal-active-refusal-sigkill-paused-recovery-no-patch=true
+2026-12-02T13:17:02.8505475Z workspace-private-memory-volume-cleanup=true
+2026-12-02T13:17:02.8537814Z Synthetic coding workspace demo: /tmp/tmp.4VFoyJ06mY
+2026-12-02T13:17:28.2670124Z ok  	example.test/greeting	0.001s
+2026-12-02T13:17:28.4474809Z patch exported for review (agent exit status 0)
+2026-12-02T13:17:28.4492413Z Originals unchanged. Review /tmp/tmp.4VFoyJ06mY/review.patch and apply manually if approved.
+2026-12-02T13:17:28.4493319Z workspace-streamed-shell-demo=true
+2026-12-02T13:17:28.8274583Z Post job cleanup.
+2026-12-02T13:17:28.9246046Z (node:19041) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T13:17:28.9246973Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T13:17:28.9299618Z [command]/opt/hostedtoolcache/go/1.27.4/x64/bin/go env GOMODCACHE
+2026-12-02T13:17:28.9341690Z [command]/opt/hostedtoolcache/go/1.27.4/x64/bin/go env GOCACHE
+2026-12-02T13:17:28.9385986Z /home/runner/go/pkg/mod
+2026-12-02T13:17:28.9393854Z /home/runner/.cache/go-build
+2026-12-02T13:17:28.9401566Z Cache hit occurred on the primary key setup-go-Linux-x64-ubuntu26-go-1.27.4-ce2d2ae18bf71427c9e0c7c2e4424fcba38c9688bf9d22ba1de03f0d173ca060, not saving cache.
+2026-12-02T13:17:28.9566087Z Post job cleanup.
+2026-12-02T13:17:29.0272575Z [command]/usr/bin/git version
+2026-12-02T13:17:29.0292979Z git version 2.56.1
+2026-12-02T13:17:29.0334572Z Temporarily overriding HOME='/home/runner/work/_temp/cd2c96f3-ab8b-4ed0-b3ff-9df8c0302136' before making global git config changes
+2026-12-02T13:17:29.0335436Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T13:17:29.0336141Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ANV/ANV
+2026-12-02T13:17:29.0358187Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T13:17:29.0385402Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T13:17:29.0598816Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T13:17:29.0643202Z http.https://github.com/.extraheader
+2026-12-02T13:17:29.0651846Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-02T13:17:29.0684757Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T13:17:29.0886506Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T13:17:29.0924734Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T13:17:29.1248603Z Cleaning up orphan processes
+2026-12-02T13:17:29.1520116Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

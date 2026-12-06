@@ -1,0 +1,33 @@
+COMMAND ["/workspace/scratch/toolchain/go/bin/go", "test", "-race", "-count=1", "-v", "./internal/guard", "-run", "^TestReviewProvider"]
+=== RUN   TestReviewProviderExtensionPreservesOldNativeBytes
+--- PASS: TestReviewProviderExtensionPreservesOldNativeBytes (0.00s)
+=== RUN   TestReviewProviderRecoveredPrefixesNeverPromote
+=== RUN   TestReviewProviderRecoveredPrefixesNeverPromote/provider-gates-begin
+=== RUN   TestReviewProviderRecoveredPrefixesNeverPromote/volume-start
+=== RUN   TestReviewProviderRecoveredPrefixesNeverPromote/volume-ack
+=== RUN   TestReviewProviderRecoveredPrefixesNeverPromote/container-start
+=== RUN   TestReviewProviderRecoveredPrefixesNeverPromote/container-ack
+=== RUN   TestReviewProviderRecoveredPrefixesNeverPromote/start-begin
+=== RUN   TestReviewProviderRecoveredPrefixesNeverPromote/start-ack-native
+=== RUN   TestReviewProviderRecoveredPrefixesNeverPromote/exec-create-begin
+=== RUN   TestReviewProviderRecoveredPrefixesNeverPromote/exec-create-ack
+=== RUN   TestReviewProviderRecoveredPrefixesNeverPromote/exec-start-begin
+=== RUN   TestReviewProviderRecoveredPrefixesNeverPromote/exec-terminal-ack
+--- PASS: TestReviewProviderRecoveredPrefixesNeverPromote (1.37s)
+    --- PASS: TestReviewProviderRecoveredPrefixesNeverPromote/provider-gates-begin (0.04s)
+    --- PASS: TestReviewProviderRecoveredPrefixesNeverPromote/volume-start (0.17s)
+    --- PASS: TestReviewProviderRecoveredPrefixesNeverPromote/volume-ack (0.07s)
+    --- PASS: TestReviewProviderRecoveredPrefixesNeverPromote/container-start (0.06s)
+    --- PASS: TestReviewProviderRecoveredPrefixesNeverPromote/container-ack (0.08s)
+    --- PASS: TestReviewProviderRecoveredPrefixesNeverPromote/start-begin (0.09s)
+    --- PASS: TestReviewProviderRecoveredPrefixesNeverPromote/start-ack-native (0.13s)
+    --- PASS: TestReviewProviderRecoveredPrefixesNeverPromote/exec-create-begin (0.15s)
+    --- PASS: TestReviewProviderRecoveredPrefixesNeverPromote/exec-create-ack (0.13s)
+    --- PASS: TestReviewProviderRecoveredPrefixesNeverPromote/exec-start-begin (0.20s)
+    --- PASS: TestReviewProviderRecoveredPrefixesNeverPromote/exec-terminal-ack (0.25s)
+=== RUN   TestReviewProviderMarkerFailedReturnIsInertClaim
+--- PASS: TestReviewProviderMarkerFailedReturnIsInertClaim (0.02s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	2.447s
+
+EXIT 0

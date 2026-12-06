@@ -1,0 +1,28 @@
+{
+  "baseline_head": "17cf848097e90b88a7369c19ea1bca7a86a5f308",
+  "initial_snapshot": "/workspace/scratch/anv191-root-integration-review-pfqxp1ws",
+  "final_snapshot": "/workspace/scratch/anv191-root-integration-review-pfqxp1ws/final",
+  "files": {
+    ".github/workflows/reviewed-workspace.yml": "4d9bfd465ca4d1c7c723a0b1be8cedede728db302b55578ebd0fe8b7a7df7302",
+    ".github/workflows/verify.yml": "029cf30a916f1773116599baa15671c330e0ae438dc9b0cb44fbbe1ee65578dd",
+    "harness/completion.py": "2a207784506dc7c5f50013395f1667a74b21b64badd787315f377cfbd032c5ef",
+    "harness/run_online_owner_acceptance.py": "d12dce848e0362b42a37ff9e9bf113d5215d9d7744f0e7c167324346fc1ec23f",
+    "harness/test_online_owner_launcher.py": "749b0fcf11c017d3381981f7f155a5ee0ec58a79a5d045dc8363e7967ef1d73e"
+  },
+  "report": "/workspace/scratch/anv191-root-integration-review.md",
+  "report_sha256": "442ee83eab40dee82185cdda301408d6c547a50e559b5cc4a37353bf156600eb",
+  "verdict": "no scoped blocker remains",
+  "resolved_findings": [
+    "private-log-bound failure receipt omission"
+  ],
+  "new_initial_launcher_tests": {
+    "pass": 3,
+    "seconds": 0.006
+  },
+  "final_fix_controls": [
+    "completed-zero",
+    "completed-one",
+    "timeout"
+  ],
+  "historical_or_native_tests_replayed": false
+}

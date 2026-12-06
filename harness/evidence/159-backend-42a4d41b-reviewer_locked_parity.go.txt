@@ -1,0 +1,19 @@
+package main
+import("bytes";"crypto/sha256";"fmt";"go/ast";"go/parser";"go/printer";"go/token";"os";"strings")
+func fn(path,name string)*ast.FuncDecl{f,e:=parser.ParseFile(token.NewFileSet(),path,nil,parser.SkipObjectResolution);if e!=nil{panic(e)};for _,d:=range f.Decls{if x,ok:=d.(*ast.FuncDecl);ok&&x.Name.Name==name{return x}};panic("missing "+name)}
+func show(n any)string{var b bytes.Buffer;if e:=printer.Fprint(&b,token.NewFileSet(),n);e!=nil{panic(e)};return b.String()}
+func equal(name string,a,b any){x,y:=show(a),show(b);if x!=y{os.WriteFile("parity-old.txt",[]byte(x),0600);os.WriteFile("parity-new.txt",[]byte(y),0600);panic(name+" differs")};fmt.Printf("%s: MATCH %x\n",name,sha256.Sum256([]byte(x)))}
+func main(){
+ old:=fn("baseline-podman_provider.go","transition");old.Body.List=old.Body.List[5:];now:=fn("internal/guard/podman_provider.go","transitionLocked");equal("transition locked original body",old.Body,now.Body)
+ old=fn("baseline-podman_work_cleanup_linux.go","sealWorkCleanup");old.Body.List=old.Body.List[3:];now=fn("internal/guard/podman_work_cleanup_linux.go","sealWorkCleanupLocked");equal("seal locked original body",old.Body,now.Body)
+ old=fn("baseline-podman_provider.go","execFinite");now=fn("internal/guard/podman_provider.go","execFiniteMode")
+ kept:=[]ast.Stmt{};guards,owner:=0,0
+ for _,s:=range now.Body.List{
+  if a,ok:=s.(*ast.AssignStmt);ok&&len(a.Lhs)==1&&show(a.Lhs[0])=="ownerCtx"{if show(a)!="ownerCtx := ctx"{panic("owner context shape")};owner++;continue}
+  if x,ok:=s.(*ast.IfStmt);ok&&strings.HasPrefix(show(x.Cond),"cleanupOnRejected &&"){guards++;continue}
+  kept=append(kept,s)
+ }
+ if guards!=2||owner!=1{panic("unexpected Work-only projection")};now.Body.List=kept
+ ast.Inspect(now.Body,func(n ast.Node)bool{if ret,ok:=n.(*ast.ReturnStmt);ok&&len(ret.Results)==3{if show(ret.Results[1])!="nil"{panic("legacy return acquired capsule")};ret.Results=[]ast.Expr{ret.Results[0],ret.Results[2]}};return true})
+ equal("legacy modefalse projected original exec body",old.Body,now.Body)
+}

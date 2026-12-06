@@ -1,0 +1,98 @@
+[
+  {
+    "job": "143406277439",
+    "failure_records": [
+      {
+        "exit": 1,
+        "first_lines": [
+          "=== RUN   TestPodmanAuthenticatedLifecycle",
+          "    podman_operations_acceptance_test.go:451: actual journaled unpause/original lifetime"
+        ],
+        "elapsed": [
+          "180.00s"
+        ],
+        "deadline_diagnostic_present": false
+      }
+    ],
+    "legacy_result": {
+      "checks": 18,
+      "checks_all_true": true,
+      "finite_commands": 14,
+      "finite_commands_all_terminal": true,
+      "legacy_unknown_create_retained": false,
+      "forward_result_empty": true
+    }
+  },
+  {
+    "job": "143406278035",
+    "failure_records": [
+      {
+        "exit": 1,
+        "first_lines": [
+          "=== RUN   TestPodmanAuthenticatedLifecycle",
+          "    podman_operations_acceptance_test.go:451: actual journaled finite command 0 guard refused"
+        ],
+        "elapsed": [
+          "180.03s"
+        ],
+        "deadline_diagnostic_present": false
+      }
+    ],
+    "legacy_result": {
+      "checks": 18,
+      "checks_all_true": true,
+      "finite_commands": 14,
+      "finite_commands_all_terminal": true,
+      "legacy_unknown_create_retained": false,
+      "forward_result_empty": true
+    }
+  },
+  {
+    "job": "143406312969",
+    "failure_records": [
+      {
+        "exit": 1,
+        "first_lines": [
+          "=== RUN   TestPodmanAuthenticatedLifecycle",
+          "    podman_operations_acceptance_test.go:451: actual journaled finite command 1 guard refused"
+        ],
+        "elapsed": [
+          "180.00s"
+        ],
+        "deadline_diagnostic_present": false
+      }
+    ],
+    "legacy_result": {
+      "checks": 18,
+      "checks_all_true": true,
+      "finite_commands": 14,
+      "finite_commands_all_terminal": true,
+      "legacy_unknown_create_retained": false,
+      "forward_result_empty": true
+    }
+  },
+  {
+    "job": "143406313375",
+    "failure_records": [
+      {
+        "exit": 1,
+        "first_lines": [
+          "=== RUN   TestPodmanAuthenticatedLifecycle",
+          "    podman_operations_acceptance_test.go:451: actual journaled selected frozen export guard refused"
+        ],
+        "elapsed": [
+          "180.01s"
+        ],
+        "deadline_diagnostic_present": false
+      }
+    ],
+    "legacy_result": {
+      "checks": 18,
+      "checks_all_true": true,
+      "finite_commands": 14,
+      "finite_commands_all_terminal": true,
+      "legacy_unknown_create_retained": false,
+      "forward_result_empty": true
+    }
+  }
+]

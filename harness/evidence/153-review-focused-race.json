@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/toolchain/go/bin/go",
+    "test",
+    "-race",
+    "-count=1",
+    "-timeout=30s",
+    "-run",
+    "^Test(PodmanFiniteOutputPublication|PodmanFiniteEmptyOutputAndNoOwnerInputRead|PodmanFiniteAuthorityRefusalWithholdsPatchAfterGuestOutput|PodmanFiniteOutputFailureWithholdsReviewPatch|PodmanFiniteOwnerPrecancelHasNoResult|PodmanOwnerInvalidInputsHaveNoResultOrInputRead)$",
+    "./cmd/anv",
+    "./internal/guard"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 11.836,
+  "scope": "six focused portable publication/preflight groups; no native Podman/provider",
+  "environment": "ANV_* removed; Go1.27.4 local; GOPROXY=off/GOSUMDB=off"
+}

@@ -1,0 +1,21 @@
+{
+  "reviewed_changed_source_hashes": {
+    "harness/homebrew_fixture.py": "7f12bc9d71d8f7c0aec7d7803be592001ae9771d0961271f24a921420e8035b8",
+    "harness/test_homebrew_package.py": "355a676e175fea8b3b7a9788d65d704d49e2680ddd28e41783cb8244c3c6854f"
+  },
+  "unchanged_previously_reviewed_sources": {
+    "harness/homebrew_package.py": "e71166fb0ca60ade792c52eb6c2e3746cd6cd9afa7acfcad3edce724428ea933",
+    ".github/workflows/native.yml": "3b909c746100dd1040db746d7246071b8e8c842a420584415cfe2a726eb2eb46",
+    "harness/completion.py": "433271cc13df39dab0bbdf8e5d69df4febdc43d8f70cd7b459341e8f04287f16"
+  },
+  "unchanged_test_dependency": {
+    "packaging/build_homebrew.py": "d0407f7df3360163dd6aa402fe4a0eea4e154b76da678ed9277c48c6f1dd99c0"
+  },
+  "report_sha256": "545585d6ec571099d0525beb29cea7e0b1db22a35a185ea9b85165663fbb63f0",
+  "control_hashes": {
+    "new-test.log": "552bf4ddb3c41cc8509a8c5f79d34583b91239f7baa39c1a8996fe5a9fbf7ad0",
+    "write_controls.py": "2ef40d242497f37a682c8699afe0abd4dfbb5ad2cc06aa374b3be2253dd965f4",
+    "write-controls.log": "aca8ee10793d8bc3e9038be7c852f906bf6a488bc6cf771d64ee5680a125ed44"
+  },
+  "snapshot": "/workspace/scratch/anv-security-184-kzwloqsb/merge-final"
+}

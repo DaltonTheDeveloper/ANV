@@ -1,0 +1,12 @@
+=== RUN   TestMixedLegacyAndMigrationStateRefused
+--- PASS: TestMixedLegacyAndMigrationStateRefused (0.05s)
+=== RUN   TestCorruptSigningSeedRefusedBeforeSnapshotPublication
+--- PASS: TestCorruptSigningSeedRefusedBeforeSnapshotPublication (0.02s)
+=== RUN   TestMigrationNamedDirectoryReplacementCannotComplete
+=== RUN   TestMigrationNamedDirectoryReplacementCannotComplete/source
+=== RUN   TestMigrationNamedDirectoryReplacementCannotComplete/public-parent
+--- PASS: TestMigrationNamedDirectoryReplacementCannotComplete (0.02s)
+    --- PASS: TestMigrationNamedDirectoryReplacementCannotComplete/source (0.01s)
+    --- PASS: TestMigrationNamedDirectoryReplacementCannotComplete/public-parent (0.01s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/vault	1.115s

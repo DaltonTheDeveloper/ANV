@@ -1,0 +1,11 @@
+=== RUN   TestReviewedWorkspaceNativeCandidateRead
+    work_changes_linux_test.go:52: non-root native owner refusal verified; positive UID65534 fixture requires separate root-run acceptance
+--- PASS: TestReviewedWorkspaceNativeCandidateRead (0.00s)
+=== RUN   TestReviewedWorkspaceNativeNoInheritance
+--- PASS: TestReviewedWorkspaceNativeNoInheritance (2.07s)
+=== RUN   TestReviewedWorkspaceNativePIDAndClose
+--- PASS: TestReviewedWorkspaceNativePIDAndClose (0.00s)
+=== RUN   TestReviewedWorkspaceClosedStandardInput
+--- PASS: TestReviewedWorkspaceClosedStandardInput (1.03s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	4.151s

@@ -1,0 +1,17 @@
+{
+  "positive": 1,
+  "coherently_relinked_negatives_refused": [
+    "before-agent-start",
+    "after-terminal",
+    "wrong-control-id",
+    "missing-ack",
+    "too-many-controls",
+    "unknown-control-kind",
+    "nonadjacent-pair",
+    "missing-start",
+    "different-image",
+    "different-transaction",
+    "invented-verified-status"
+  ],
+  "native_execution": false
+}

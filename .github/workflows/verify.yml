@@ -1,14 +1,94 @@
 name: verify
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: verify-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  verify:
+  completion-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 harness/completion.py
+      - run: python3 -m unittest discover -s harness -p test_completion.py
+      - run: python3 -m unittest discover -s harness -p test_source_archive.py
+      - run: python3 -m unittest discover -s harness -p test_native_inspection.py
+      - run: python3 -m unittest discover -s harness -p test_remote_receipt.py
+      - run: python3 -m unittest discover -s harness -p test_remote_diagnostics.py
+      - run: python3 -m unittest discover -s harness -p test_debian_package.py
+      - run: python3 -m unittest discover -s harness -p test_homebrew_package.py
+      - run: python3 -m unittest discover -s harness -p test_online_agent_acceptance.py
+      - run: python3 -m unittest discover -s harness -p test_online_agent_interactive.py
+      - run: python3 -m unittest discover -s harness -p test_online_npm_cache.py
+      - run: python3 -m unittest discover -s harness -p test_trusted_application_acceptance.py
+      - run: python3 -m unittest discover -s examples/trusted-application -p test_build_context.py
+      - run: python3 -m unittest discover -s harness -p test_online_boundary_paths.py
+      - run: python3 -m unittest discover -s harness -p test_online_test_inputs.py
+      - run: python3 -m unittest discover -s harness -p test_online_codex_wrapper.py
+      - run: python3 -m unittest discover -s harness -p test_online_codex_pty_wrapper.py
+      - run: python3 -m unittest discover -s harness -p test_codex_tui_bootstrap.py
+      - run: python3 -m unittest discover -s harness -p test_openssh_worker_fixture.py
+      - run: python3 -m unittest discover -s harness -p test_worker_installer_acceptance.py
+      - run: python3 -m unittest discover -s packaging -p test_install_worker.py
+      - run: python3 -m unittest discover -s harness -p test_online_owner_launcher.py
+      - run: python3 -m unittest discover -s harness -p test_dependency_workspace.py
+      - run: python3 -m unittest discover -s harness -p test_publication_matrix.py
+      - run: python3 -m unittest discover -s harness -p test_reviewed_controls.py
+      - run: python3 -m unittest discover -s harness -p test_reviewed_candidate.py
+      - run: python3 -m unittest discover -s harness -p test_podman_work_finite_cancel.py
+      - run: python3 -m unittest discover -s harness -p test_finite_authority.py
+      - run: python3 -m unittest discover -s harness -p test_podman_cleanup_receipt.py
+      - run: python3 -m unittest discover -s harness -p test_podman_capability_receipt.py
+      - run: python3 -m unittest discover -s harness -p test_podman_rejected_receipt.py
+      - run: python3 -m unittest discover -s harness -p test_podman_pty_rejected_receipt.py
+      - run: python3 harness/evidence/096-validator-regressions.py
+      - run: python3 harness/evidence/100-publication-validator-regressions.py
+  full-product-completion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 harness/completion.py --require-complete
+  unit:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+      - run: make verify
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+  isolation:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
-      - run: make verify
+          go-version: '1.27.4'
+      - run: git fetch --no-tags origin f4542198e886093b43ce01d9cf1a335d07621648
       - run: make verify-isolation
+        env:
+          ANV_REVIEW_BASELINE_REF: f4542198e886093b43ce01d9cf1a335d07621648
+  artifacts:
+    needs: [unit, isolation]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+      - run: bash scripts/build-release.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anv-experimental-candidate
+          path: dist/release/
+          if-no-files-found: error

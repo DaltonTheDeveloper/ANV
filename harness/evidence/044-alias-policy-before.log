@@ -1,0 +1,6 @@
+=== RUN   TestReviewServiceInitAndLoadAliasPoliciesAgree
+    review_service_alias_test.go:17: init path normalization accepts "/tmp/anv-svc-alias-1025432683/alias/profile" as "/tmp/anv-svc-alias-1025432683/private/profile" but startup rejects supplied alias
+--- FAIL: TestReviewServiceInitAndLoadAliasPoliciesAgree (0.00s)
+FAIL
+FAIL	github.com/DaltonTheDeveloper/ANV/internal/guard	0.013s
+FAIL

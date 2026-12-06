@@ -1,0 +1,25 @@
+{
+  "kind": "anv-process-prerequisite-and-podman-failure-source-1",
+  "files": {
+    "internal/guard/online_recovery_identity.go": "1ec415c4134c18ee3128f10e02d14e0a22dc0f9df53712ebfc549bc3d98c8cfa",
+    "internal/guard/online_recovery_identity_test.go": "5eacdf77fdc49f937b9ac50c907dad1b1244886cc18dc228f9a1d6323b269f8e",
+    "internal/guard/online_recovery_process_linux.go": "5c3a345650a573a4951bf04cd09c31c22cfd157c16039e03a5ae5ac36539cba2",
+    "internal/guard/online_recovery_process_linux_test.go": "952662ceaa40d79a033a9c08a961421e8271d9956380e0cdf316d653ce43697f",
+    ".github/workflows/recovery-process-native.yml": "636743124695f4c2f788ebac5510def7811791f5f06e4185f5f7622c6457b0ef",
+    "docs/RECOVERY_STATUS.md": "2c5590b45cefe193610d5aa05a97df809b0d9dd9c160ed5fd4d6528ec150ba89",
+    "internal/guard/podman_work_failure.go": "99ee5867fe670ff7c3a636517ea73a9b509b9773ebd96ec43da667d3481c6b50",
+    "internal/guard/podman_work_failure_test.go": "bc043453e54a0f25c3fb26980eb82bb32b4ec489e7f6d82cff2cdc46336309f2",
+    "internal/guard/podman_work_linux.go": "f48b2f8171880d68c0e5410be3f0e4e52c62f5c3007b18b9f352107cab88c5d2",
+    "internal/guard/podman_work_acceptance_linux_test.go": "05ad6eac6a9818c8f54181383c9b417091f3c272d347bbd72dd3f2162ccc4543",
+    "internal/remotework/worker.go": "f8c9b634a4289dddc4d6431fca19ac38d93196539fdba420644537da07710255",
+    "internal/remotework/worker_failure.go": "f0532722ac1293c87fa5ba0c5e8b954dfc369adbd45a6c547359196fea472cb6",
+    "internal/remotework/worker_failure_test.go": "c9374b071cb10884e017392c81df19b82cdadb72d8990e64b24cb302bd7c75c5",
+    "harness/remotefixture/main.go": "c9d7a0e16fd28c53b60124ca15c2eaec15466c6245ac29b6974d166269d3c1a7",
+    "harness/remotefixture/failure_test.go": "74907660cdc0c3d0abc7a8cd2656c137a8370884b004ae5021cfe84a3033489e",
+    "harness/remote_diagnostics.py": "b7a8209d07040668c0dc99871a161c1526a0fb469af92b6c1e9647425d1fc31b",
+    "harness/test_remote_diagnostics.py": "7ef61ee6cfab44e3181a7fcd9aa88592b07f076435d486c38e4ab7f003fc8611",
+    ".github/workflows/podman-work.yml": "871dff5cd178de32ecf6e1990dfc30bc9b979ac83087d4a59daa232cb4ac675b"
+  },
+  "cleanup_authority": false,
+  "full_product_completion": false
+}

@@ -1,0 +1,32 @@
+{
+  "baseline": "e98d8e7ef5629dac0a2651762e278de7771c1904",
+  "scope": "static explicit Podman reviewed-change PTY bridge, owner publication/status and actual CLI fixture delta",
+  "source_sha256": {
+    "cmd/anv/main.go": "ceb8d4e8ccf37c59668871fddf5541169dca8bfe74f3cdcc0d707c8f388f0cbc",
+    "cmd/anv/work_changes.go": "c58f8e35d3d58146d2d4035800588cf25c5e2aaa98941653c8ee1f0a98a54dfd",
+    "cmd/anv/work_changes_test.go": "bf6c4917417355b10d6451f405d8133acd4655339b888cd0ab99b46047b93d8c",
+    "harness/podman_discovery.py": "feba939cc2e4c4b1cdb764d40f81fa1dd7fd06ba6c210243f0c45de63503409a",
+    "internal/guard/podman_service.go": "d4ccd04a8e4efea14e360696e6b136485e67d585bea7a020b40cd14e1b4d4351",
+    "internal/guard/work.go": "b1857dcb894cbb487ef1c357e4b7b3efb62f9b0a8e82b63114ce329c64ac37a0",
+    "internal/guard/podman_owner.go": "b3a7bee1cf21907397189cb7331b735c876a6c456c1e85934ce6f4e2b1e1fb6f",
+    "internal/guard/podman_owner_linux.go": "7c1f56b7bf9602231ba34640e23412917b58e737652f16e9d525623958f81ebb",
+    "internal/guard/podman_owner_other.go": "eed1e19340fe4fbcc0d57a84db93c668dea5cc1f8371f73fa7915f88b3b4b352",
+    "internal/guard/podman_owner_test.go": "3b1540d400a624f3e1f417f666871524f06b78f6220558b4049fe42e5b5bb518",
+    "internal/guard/podman_work_acceptance_linux_test.go": "710b92a5c2c6ae504803b8783a596ab05a5489ab926aba9f3acd9d44e285fd0b"
+  },
+  "postrun_owner_authority_publication_byte_identical_to_baseline": true,
+  "authority_block_sha256": "b49d560bb25be114c905ec16e326e768fbdb74d52fe702a8085892684366ae96",
+  "finding_f1_old_global_help_sentence_present": false,
+  "git_diff_check_passed": true,
+  "tests_native_provider_network_operations": false,
+  "report_sha256": "523ec00184f52464a5aaaaba31822eff056fe0170ac4ece5deb8d02579c3b5bb",
+  "initial_report_sha256": "2073d6c3ce0de8a3e88020655dac4d35459275d4ec39d7999c13560a5f5f57cf",
+  "initial_manifest_sha256": "b9b31e49bdcce62c48ebeea14644041c2d428d95db0327f71e3858a7f0bb60be",
+  "initial_changed_source_sha256": {
+    "cmd/anv/main.go": "7015cb0ab3463db166fb792b1a9f2605df79ea3f34fddc6bc23bc5b064e870f4",
+    "cmd/anv/work_changes.go": "b8f0c53086936ef25fc90beb2be11474e65ee0917a6173ed7cf69fd866813959",
+    "harness/podman_discovery.py": "1db68d177c1767ecf57cf750f010d15e3a238542e0743aa5aec9a4a69fce1410"
+  },
+  "finding_f1_status": "corrected; initial finding and hashes preserved",
+  "owner_cli_exit_receipt_requires_strict_int": true
+}

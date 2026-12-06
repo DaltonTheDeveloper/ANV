@@ -1,0 +1,16 @@
+# Phase 185 bounded final backend review
+
+No remaining concrete blocker was identified in the final eleven-file setup/fixture/reader scope. The two integration findings are fixed: both artifact readers/primary assembly now require the explicit-profile component flag to be exactly true and carry it into assembled target records; the Windows description fixture applies the existing checked protected-DACL/current-user-owner setup before invoking the CLI. Production privacy checks remain unchanged.
+
+The file-based design removes the proposed borrowed-stdin reader issue. CreateProfile verifies a bounded canonical administrator description against the independently trusted digest, validates public endpoint/host-key fields before reading the dedicated private transport-key domain, and exclusively creates a private profile. It checks write/sync/close, reopens through the existing profile loader, validates the same key identity/current profile, then resamples description identity/hash and caller context. Errors return no digest and retain any already-created output. Describe uses the actual held running image, config/native identity and machine/boot resampling; it checks private state-parent storage without allocating state or invoking a backend. CLI output errors/short writes/cancellation remain failures. No SSH protocol, backend, automatic enrollment, fallback or cleanup authority changed.
+
+Checks executed in an isolated source copy:
+
+- Authored focused race groups passed: remotework 1.192s and cmd/anv 1.074s. The root-only Describe control explicitly skipped at local UID 1000; this is not root acceptance.
+- Twelve independent owned-file cases passed under race (1.100s): repaired-hash invalid identity/domain fields, hardlinks, byte-identical key/description replacement during publication with retained failed output, and valid Podman/arm64 public metadata.
+- Captured initial/final reader replay confirmed the original accepted missing/False/integer component claims; final code rejects all three and preserves the exact-True positive.
+- The focused real primary-assembly unit test passed (3.592s), using synthetic nonexecuted candidate bytes and temporary Git/source fixtures; it exercises missing/False/integer flags and all six resulting target records.
+
+All eleven current source hashes match the final isolated snapshot; the Go implementation/tests are unchanged from the focused race copy. Initial findings/report and controls remain separately preserved. The Windows fixture fix is source-verified only. No real root/backend/SSH/network/CI/provider operations, credentials, project files, historical artifact replay or downloaded binary execution occurred.
+
+Description contents require trusted administrator transfer and an independently trusted digest; host-key/endpoint selection remains separately explicit. Reboot, config or executable updates require deliberate reprovisioning. Identity checks are sampled under the existing trusted-owner namespace boundary. The unchanged Profile binds image indirectly through config SHA256, while later work still supplies and verifies its explicit image. Setup success does not prove capability, VM/no-share configuration, native Windows/Darwin acceptance, runtime admission, online operation or any wider completion gate. Fresh native six-target and Linux-root acceptance remains pending.

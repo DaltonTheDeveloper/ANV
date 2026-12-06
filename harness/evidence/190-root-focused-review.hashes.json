@@ -1,0 +1,27 @@
+{
+  "scope": "focused root190 registration/docs/wrapper/capability-diagnostic deltas",
+  "baseline_commit": "f3b2fe2fb15a9138a1bb59447c03aa1f5475200a",
+  "source_sha256": {
+    ".github/workflows/verify.yml": "14548265f9506bf8d268829be04ef5074ce3da4194e0edb45699ed1985a319cd",
+    "harness/completion.py": "a558f516d5200d3df37daa636c7da78a56eb8da826fca4dd0e1566001e7f460c",
+    "docs/ONLINE_CODING.md": "2563dc1621f55f313268455538eba8048600cf1e6ff6250597813f94805a0aac",
+    "examples/online-agent/anv-codex-agent": "915dabdf0e3466519dc52079de095982ed724af0218c900dc261f5683baccc51",
+    "harness/test_online_codex_wrapper.py": "6bc5c1f9bc92b1648823d4c0400c1d0a7919db8f8176485dd4f9bca8239a7a42",
+    "internal/guard/online.go": "070ace96e435e58dadc84cce135a57d0700b41e82ede00568bff8239db5d5ea0",
+    "internal/guard/online_diagnostics.go": "b0e96d5c75f751dd5da1cc243ba7ecbeb0c7b90e0846c4efe58785cc754c17ea",
+    "internal/guard/online_diagnostics_test.go": "76474ba88739a00e2b0cc480112b4cb4794e371dbe4764e375807a5ecf914c85"
+  },
+  "documentation_reference_only": {
+    "cmd/anv/agent_auth_import.go": "530b10d1ea05bc91b2e2633971eaf0c6ddf8614b9465c6e846f76d667ce7fe14",
+    "cmd/anv/agent_auth_import_darwin.go": "090db16bc3d4596c896b102e2ab2fa2cc4f04e264472ed13d54fb6bc94e913e7"
+  },
+  "snapshot": "/tmp/anv-root190-focused-review-cgz62oe9",
+  "report_sha256": "22d791e2465c24855cee31ab1f4eee7248d04db399861f4ee01e31421adeb361",
+  "checks": {
+    "focused_guard_groups": "3 PASS0.008s",
+    "wrapper_groups": "2 PASS0.015s (mocks/ownedfiles only)",
+    "registration_source_path_yaml": "PASS"
+  },
+  "native_or_provider_execution": false,
+  "remaining_concrete_scoped_blocker": false
+}

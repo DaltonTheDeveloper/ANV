@@ -1,0 +1,11 @@
+# Phase192 OpenSSH failure diagnostics: bounded security addendum
+
+No confirmed unresolved blocker in the three frozen diagnostic sources. This follows the phase191 five-file review and does not repeat or expand its runtime qualification.
+
+Reviewed exact helper `839acbf3e70e10678b8f8b01978b445e5e23bcbb0afb03ae5906628920103eca`, tests `2f6b60a41306097698e84201032ece3e9644c19cd8144fb79a402ceb77af0d55`, adapter `97d48a8ee13ebe8944cd3bc6c60e554f54c32c8b2588218a3be015493783a6b0`. Copied sources/manifest: `/workspace/scratch/anv-security-ssh-diagnostics-sjtr53xc`.
+
+The close delta assigns closed stage labels and splits existing short-circuit predicates in the same order. Its original 15s quiescence/10s join limits, exact pidfd signal, wait, process/account/file checks, removal sequence and conservative unknown-state refusal remain. No arbitrary zombie reaping, adoption, retry or timer extension was added. Stage labels also distinguish later config retirement and receipt publication.
+
+After failure only, the new observer reads bounded status metadata and bounded child/account sets; output is state/role/count summaries and closed observation errors. It exposes no PID, UID value, command, environment, private log/path or raw exception text. Missing child/tree observations produce unavailable/null summaries; individual gone/unreadable records and partial account scans are explicitly incomplete. Samples are explicitly non-atomic and grant no identity, liveness/absence, result or cleanup authority. The original failure is still re-raised after diagnostic publication; no successful join/active0 claim is manufactured. Publishing the receipt can itself fail, so consumers must require producer exit0 for any success-shaped prior receipt and cannot treat a missing diagnostic as absence or cleanup.
+
+Two new copied-source inert tests passed (privacy sentinel and unavailable/no-authority controls): `python3 -m unittest` selecting those exact methods, 2 tests PASS0.009s. Existing phase191 tests and historical artifacts were not replayed. No root, account, SSH daemon/network, provider or real credential action occurred. Actual join-refusal cause remains unknown; the possible adopted-zombie source edge is not asserted as the observed cause. Fresh native OpenSSH success/cleanup and the broader product gates remain pending.

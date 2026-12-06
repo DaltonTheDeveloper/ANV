@@ -1,0 +1,48 @@
+{
+  "classification": "LOCAL_COMPONENT_CHECKS_ONLY_NATIVE_BACKEND_QUALIFICATION_PENDING",
+  "baseline": "869c6f8f310da61b5f1299a392ec5ec9b9793097",
+  "working_tree_sources_sha256": {
+    "internal/guard/retirement.go": "fd7a4e09badfe7098d051417967d12e8ae74c2d28595386ad823c525cb48cdb1",
+    "internal/guard/retirement_linux.go": "6286a5c215c18d38097b94d06600787a9c00767cc7bee7cee4fe57cd01d29fea",
+    "internal/guard/retirement_other.go": "782c6d40528084e3479aa38ae50412ab7d72addf5f23f8cf9874c0ba75761d4b",
+    "internal/guard/retirement_test.go": "cdb676cedeb562b3a585e46dec2a26746e0e58648ac0c5f41ad9a73a34ad99c4",
+    "internal/guard/retirement_linux_test.go": "e086779e3c245839f5a2b4681ad53744e93de09379896c30a50d40704b40bc7d",
+    "internal/guard/retirement_other_test.go": "4499530205e525b36c47e34647e5935435c75da6eb53666e967200e0334b7102",
+    "internal/guard/podman_operations_acceptance_test.go": "70ac0c3ea12f5e01d81625e4e7f12f1e8eb0606fdad467fac3968e24a7d1261f",
+    "harness/native_core.py": "0e5ae1535a6f7a9d5210033e62c8892b87f367e751c04e965734c60125531077",
+    "harness/podman_discovery.py": "bcbf41eb2590d6b2aa090d09e07744043ffe4ba81caded5f1890b86f380e8b9e",
+    "docs/design/NATIVE_RETIREMENT.md": "3fe3a9e1be9cefef6fc7977c89e1a6b3d2298e18588461a73f7da6f13d958219"
+  },
+  "commands": [
+    {
+      "command": "PATH=/workspace/scratch/toolchain/go/bin:$PATH make verify",
+      "exit_code": 0,
+      "log": "081-native-retirement-local.log"
+    },
+    {
+      "command": "go test ./internal/guard -run '^TestRetirement' -count=1",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -m unittest discover -s harness -p test_completion.py",
+      "exit_code": 0,
+      "tests": 9
+    },
+    {
+      "command": "python3 -m unittest discover -s harness -p test_source_archive.py",
+      "exit_code": 0,
+      "tests": 1
+    }
+  ],
+  "log_sha256": "ecc303ff372de112e877e80cab1601c1782beba8bc1d77df60cb97d56e6b1d1c",
+  "claims": {
+    "actual_podman_retirement_qualified": false,
+    "six_native_current_qualified": false,
+    "provider_journal_integration": false,
+    "durable_locator_publication": false,
+    "action_barrier": false,
+    "cleanup_authority": false,
+    "full_product_complete": false
+  },
+  "scope": "Canonical/model/local known own child and temporary native directory checks. Actual privileged cgroup/container retirement and native Windows/macOS execution await CI; Docker regression awaits CI. No weakened fallback."
+}

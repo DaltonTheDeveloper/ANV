@@ -1,0 +1,28 @@
+{
+  "files": {
+    "internal/ownerterminal/terminal.go": "04d2ce93fa65b1e7089c39ebfad2bd1c24d9480091dec738804ac1601b680545",
+    "internal/ownerterminal/ansi.go": "4677adf0eee43713838029a9d3e7cfe5b1fa36e6577437c965ced27259b1ad11",
+    "internal/ownerterminal/ansi_test.go": "ba765b80519f2c82388c7c5178dc3ed91569f4eed0a43919a375b2966da63d4f",
+    "internal/ownerterminal/terminal_linux.go": "7bc3b5761223626e6c16bbf7c51b4c0b460c190113dad37742602020a4e66f92",
+    "internal/ownerterminal/terminal_linux_test.go": "6460492096d1468bb64afbb96ea3df20cc305a5fb67ad66a9afec11b24391780",
+    "internal/ownerterminal/terminal_other.go": "a2febb3f68a568df17f94be650d23d68a67a8f8f2f3ee24460e1f56c8ad30fd2"
+  },
+  "snapshot": "/workspace/scratch/anv194-terminal-independent-review-pn1wwuha/final",
+  "report": "/workspace/scratch/anv194-common-linux-terminal-independent-review.md",
+  "report_sha256": "33890fc2e45de1918e74c2c4f474f069c7388dac1be9b8faa3524abb45085679",
+  "verdict": "no scoped blocker remains",
+  "new_frozen_test_groups": {
+    "pass": 7,
+    "race_seconds": 9.579
+  },
+  "changed_enrollment_test": {
+    "pass": 1,
+    "race_seconds": 1.039
+  },
+  "independent_controls": {
+    "pass": 2,
+    "race_seconds": 1.017
+  },
+  "actual_local_unprivileged_pty": true,
+  "root_provider_model_or_full_product_acceptance": false
+}

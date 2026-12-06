@@ -1,0 +1,82 @@
+{
+  "observed_source_head": "849879f01c4275d78e5da494e7bf72c3e65d3236",
+  "credential_free_run_id": 47300318128,
+  "authenticated_attempt_run_id": 47301297743,
+  "native_run_id": 47300327529,
+  "native": [
+    {
+      "name": "native-windows-arm64",
+      "id": 144929964710,
+      "job_result": "success",
+      "core": "success",
+      "owner_preparation": "success",
+      "homebrew": "skipped"
+    },
+    {
+      "name": "native-windows-amd64",
+      "id": 144929965065,
+      "job_result": "success",
+      "core": "success",
+      "owner_preparation": "success",
+      "homebrew": "skipped"
+    },
+    {
+      "name": "native-linux-arm64",
+      "id": 144929965172,
+      "job_result": "success",
+      "core": "success",
+      "owner_preparation": "success",
+      "homebrew": "skipped"
+    },
+    {
+      "name": "native-darwin-arm64",
+      "id": 144929965198,
+      "job_result": "failure",
+      "core": "success",
+      "owner_preparation": "success",
+      "homebrew": "failure"
+    },
+    {
+      "name": "native-linux-amd64",
+      "id": 144929965226,
+      "job_result": "success",
+      "core": "success",
+      "owner_preparation": "success",
+      "homebrew": "skipped"
+    },
+    {
+      "name": "native-darwin-amd64",
+      "id": 144929965300,
+      "job_result": "failure",
+      "core": "success",
+      "owner_preparation": "success",
+      "homebrew": "failure"
+    }
+  ],
+  "actual_pinned_codex_image_capability": "PASS, source-free; no provider/model request",
+  "actual_openssh": {
+    "result": "PASS SAME-CONNECTION CAPABILITY AND OWNED LISTENER/SERVICE/CONFIG RETIREMENT",
+    "producer_exit": 0,
+    "auth_callback_count": 1,
+    "provider_auth_read_or_sent": false,
+    "actual_model_executed": false,
+    "artifact_id": 15825250303,
+    "zip_bytes": 2437,
+    "zip_sha256": "281471dc893ccef1c3fbd035e4701536dad9372f0d798d4ca2c1f52c2204ce00",
+    "inspection": "Exact five public receipts; existing strict join/capability validators; no independent native replay or full-product grant"
+  },
+  "authenticated_attempt": {
+    "classification": "BLOCKED_LIMITED_TEST_ACCOUNT_MISSING",
+    "failed_step": "Stage dedicated test authentication outside the checkout",
+    "designated_secret": "ANV_TEST_OPENAI_API_KEY",
+    "provider_call": false,
+    "project_credentials_used": false,
+    "artifact_id": 15824214765,
+    "zip_bytes": 294,
+    "zip_sha256": "8bed3d89fc9a929764a843d41a80ef8462cd9342a8bd97be138dc4dd839d4a0d"
+  },
+  "mac_arm_current_failure": "Pinned0555/current-owner/group/singlelink and installed version pass; brew test attempts missing formula_test bundle cache and runtime network denial correctly blocks. Cache provisioner in progress; test/remove unpassed.",
+  "current_interactive_implementation_native_qualified": false,
+  "full_product_completion": false,
+  "mandatory_gates_reduced": false
+}

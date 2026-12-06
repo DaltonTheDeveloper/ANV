@@ -1,0 +1,24 @@
+{
+  "baseline": "f2c8c8fde261d4e4084c400d07e8c18c59c25de9",
+  "scope": "early multi-original migration architecture only; implementation not reviewed",
+  "baseline_source_sha256": {
+    "internal/vault/migration.go": "c1a17e5e769cbfbf3fc36811c9cda5e32191a49b047d17a6aa4bb6010e0fb4bf",
+    "internal/vault/lifecycle.go": "06b09a2ec6be366121616eb6c36f020d4e7eedb7cd20fc0e21c62d39e150a3de",
+    "internal/vault/projection.go": "d28e8b86d57fc2d4ed856281994ea5438e5c5398efa13931e0320410e667d68c",
+    "internal/vault/vault.go": "d525f10b8bb4b90fe0b2885e684d17a63adecb18b7e6a785b19557de06f2ef06",
+    "internal/vault/keyfile.go": "3cd9f28547469bb43409a6bee7217870574901e281a44636541a0d65736cfdb5",
+    "internal/dotenv/common.go": "c473c506e5af3e4666d684263d3124ffd5bef11e29ba680d84185057d8c87f9b",
+    "internal/securefs/geometry.go": "0235c0099ca7932b532bebd7925395867e47ddbdd884aec3f1d38f08744546d0",
+    "cmd/anv/main.go": "f63a3d199d1a2fcf4294bf45719b7477a2a2ee37ea236d80241660666e92cf63"
+  },
+  "report_sha256": "3be56762e23d421d25e806e2bc2bfe68bf1590e34f14efee7381292438bf71b9",
+  "confirmed_inherent_design_blockers": [],
+  "principal_requirements": [
+    "closed V1/V2 canonical dispatch",
+    "strict global merged-map agreement",
+    "all-original lifecycle retention and projection union",
+    "all-original/root/public-parent precommit checks",
+    "bounded create-only copy-only publication"
+  ],
+  "reviewer_tests_provider_network_privileged_operations": false
+}

@@ -1,0 +1,7 @@
+AST parse: PASS
+Traceback (most recent call last):
+  File "/workspace/scratch/anv-kernel-implementation-review-caqf2lzu/repo/harness/podman_discovery.py", line 436, in <module>
+    main()
+  File "/workspace/scratch/anv-kernel-implementation-review-caqf2lzu/repo/harness/podman_discovery.py", line 31, in main
+    raise RuntimeError('Optimized Python cannot qualify a backend')
+RuntimeError: Optimized Python cannot qualify a backend

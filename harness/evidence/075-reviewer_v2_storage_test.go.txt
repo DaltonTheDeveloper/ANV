@@ -1,0 +1,51 @@
+package guard
+
+import (
+    "errors"
+    "os"
+    "path/filepath"
+    "testing"
+)
+
+// Reviewer-only controls; synthetic record claims, never provider facts.
+func TestReviewV2ReadableACKAfterFailedSyncRemainsCleanupOnly(t *testing.T) {
+    dir,j:=newV2Fixture(t)
+    v2Emit(t,j,"volume-start","volume-ack","container-start","container-ack","start-begin")
+    prior:=len(j.records)
+    retained:=dir+"-retained"
+    fail:=errors.New("injected Sync failure")
+    moved:=false
+    j.ops.sync=func(*os.File)error {
+        if e:=os.Rename(dir,retained);e!=nil { return e }
+        moved=true
+        return fail
+    }
+    if j.append("start-ack","",v2TestParent())==nil || !j.poisoned || len(j.records)!=prior || j.state.phase!="starting" { t.Fatal("failed publication advanced original writer") }
+    if !moved { t.Fatal("fault control did not execute") }
+    // Missing original path prevents best-effort poison publication. Restoring
+    // the exact same native directory makes complete, unsynced ACK bytes visible.
+    if _,e:=os.Stat(filepath.Join(retained,j.prefix()+"poison"));!os.IsNotExist(e) { t.Fatal("poison unexpectedly present",e) }
+    j.close()
+    if e:=os.Rename(retained,dir);e!=nil { t.Fatal(e) }
+    loaded,e:=loadV2Journal(dir,v2TestBinding())
+    if e!=nil { t.Fatal("complete ACK prefix was not readable",e) }
+    defer loaded.close()
+    if !loaded.recovered || loaded.state.phase!="running" { t.Fatal("fresh load lost cleanup-only receipt claim") }
+    if loaded.append("exec-begin","",nil)==nil || loaded.poisoned { t.Fatal("loaded ACK resumed Work or nonwriting refusal poisoned cleanup") }
+    v2Emit(t,loaded,"container-remove-begin","container-absent","volume-remove-begin","volume-absent","done")
+}
+
+func TestReviewV2PendingBudgetEdgeKeepsCleanupReserve(t *testing.T) {
+    dir,j:=newV2Fixture(t)
+    v2Live(t,j)
+    for len(j.records)<v2RecordCount-7 { v2Emit(t,j,"exec-begin","exec-ack") }
+    if len(j.records)!=121 { t.Fatal("boundary control",len(j.records)) }
+    v2Emit(t,j,"exec-begin")
+    if j.state.pending!="exec" || len(j.records)!=122 { t.Fatal("pending edge control") }
+    j.close()
+    loaded,e:=loadV2Journal(dir,v2TestBinding())
+    if e!=nil { t.Fatal(e) }
+    defer loaded.close()
+    v2Emit(t,loaded,"container-remove-begin","container-absent","volume-remove-begin","volume-absent","done")
+    if !loaded.state.done || len(loaded.records)!=127 { t.Fatal("pending action consumed cleanup reserve") }
+}

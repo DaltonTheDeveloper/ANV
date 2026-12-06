@@ -1,0 +1,21 @@
+{
+  "scope": "isolated structural source parsing only; mutated provider never executed",
+  "results": {
+    "positive": {
+      "returncode": 0,
+      "oracle_passed": true
+    },
+    "reachable_else": {
+      "returncode": 1,
+      "oracle_passed": false
+    },
+    "flag_assignment": {
+      "returncode": 1,
+      "oracle_passed": false
+    },
+    "reachable_initializer": {
+      "returncode": 1,
+      "oracle_passed": false
+    }
+  }
+}

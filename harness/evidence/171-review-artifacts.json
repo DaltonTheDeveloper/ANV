@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "scope": "171 keyless bundle preparation only; final23-source+2-prose review and original scoped170 receipts",
+  "source_sha256": {
+    "internal/nativeapp/attributes_darwin.go": "40d9417505623b8f52c332211d20bd9f0686d128fa447292b8150463a552c85b",
+    "internal/nativeapp/readonly_unix.go": "173bd848278d437ee15c33cbfd7bd8f264cdda3e10994a447dabc58ea05b9490",
+    "internal/nativeapp/attributes_windows.go": "ad8fc68b0a43faf0544a319a789ed40c5f3c446be9e8b7de1d174866f56842e7",
+    "internal/nativeapp/bundle_test.go": "02f331e86a9f0bb0c9b769aaf48bdd0f760d193a707d135dab7740090819dab2",
+    "internal/nativeapp/macho_test.go": "0c9f8006423a6222fae3c3d47573a614351ba878031df628af36c988e921866e",
+    "internal/nativeapp/image.go": "69b99619f0ffd03da48597e48de7d44c25beb87147fc651a5aac79c05e984d7b",
+    "internal/nativeapp/attributes_linux_test.go": "a0d7be9c229a8c43df647781fc7944d9213fdd09e52eb646cdf482850dc92a3d",
+    "internal/nativeapp/pe_imports.go": "79d1686d98675d8e18fde0861a2c7f3fdc03b8a6ec72779de211b7e99e82a1be",
+    "internal/nativeapp/attributes_windows_test.go": "70c9779b0a7d309c3c967bd33ae740e8a331df3f912ff8efd1028e689743f5e4",
+    "internal/nativeapp/public_unix_test.go": "6a4f6e0f31c3491f42d1002271fa5c07e0a766021de452a2b2425dbe7c8b37b5",
+    "internal/nativeapp/attributes_darwin_test.go": "1a2b3971b95b3f4996a3c8d614b75ea695141aba239ea0824cb58d44de737ef7",
+    "internal/nativeapp/pe_imports_test.go": "509a6ce478058da7da5f6b08b7e1669b0ee92c53e111445388d9969aae4bfde2",
+    "internal/nativeapp/attributes_linux.go": "d8465e1dcb5f0c9390f508ecf6e933e714b1b947dc57053ea2b57bd5ab44c0b9",
+    "internal/nativeapp/attributes_other.go": "be9608105c7a86fdfc7f89ab92e4191fc7f13f13ea0faeb368da94b7f7e5ba83",
+    "internal/nativeapp/public_windows_test.go": "07e7d5e60b15a44edda26f41d128ef7a9fc38c7419b9146a0a2da064715b1939",
+    "internal/nativeapp/bundle.go": "e93dfd5504549e8303e2160a86190dc8818bebed5c37d78d79613a2350dec72d",
+    "cmd/anv/native_app.go": "58a2bdf8344a0850e338cfa2ce648d746241a8e7e1ee095f672ed963c561c351",
+    "cmd/anv/native_app_test.go": "8bb0ef202bd7ff2288d41a8381925b25a2e709a2293e436cf8b55563c6dd4ec8",
+    "cmd/anv/main.go": "909e64329a7aacefb053ad79c47548ce8b217c81d4379623798e028ccc1993c2",
+    "harness/native_core.py": "bbde64bb194ae3291226bfc3f3bd0b2e508e926d800fbe657f46fd00d01de89d",
+    "harness/native_inspection.py": "a9f9bd9e55881568a9b3555dff66c32280c921edaee274b4e8182b224c872644",
+    "harness/test_native_inspection.py": "9cf2c2c8be6764bf367ae77ae54d4479a0f3459f3876495ae7121c150447f48c",
+    "scripts/assemble-candidate.py": "688120c4d636eda7932c21e1ad970bc1a1b798f164abca2ed91090d3badd6b0d"
+  },
+  "review_complete": true,
+  "native_bundle_acceptance": false,
+  "native_application_execution_or_credentials": false,
+  "full_product_completion": false,
+  "artifacts": {
+    "harness/evidence/171-170-capability-results.json": {
+      "size_bytes": 2950,
+      "sha256": "19fc9a1e92eaf9a2fff08524c3ad253b68179cab0a6e93ca7860f1a531a5a5e2"
+    },
+    "harness/evidence/171-170-jobs.json": {
+      "size_bytes": 12907,
+      "sha256": "c61f5b00dd95e0c5a9e11599482371fb7a1eb3756046af48d35b2a5dbe2544b7"
+    },
+    "harness/evidence/171-170-podman-finite-work-amd64-legacy.zip": {
+      "size_bytes": 223195,
+      "sha256": "e068ef2c39db9ce83bca4ee40e853a9bab531018f9a395312734284530049d26"
+    },
+    "harness/evidence/171-170-podman-finite-work-arm64-legacy.zip": {
+      "size_bytes": 222402,
+      "sha256": "638ca73a556d8403d9263f298e9cbcc3ff81e4070868f47db0290ceca56b2dfc"
+    },
+    "harness/evidence/171-backend-docs-addendum.hashes.json": {
+      "size_bytes": 1055,
+      "sha256": "25c14a64ccaf3126dd49a17a03d5ccfdf6230e2f15a0eec60a1cf67074bd40dc"
+    },
+    "harness/evidence/171-backend-docs-addendum.md": {
+      "size_bytes": 1463,
+      "sha256": "042f917737e58a5c0febd31d795a8219420448b55df70e004858d8346b2b0666"
+    },
+    "harness/evidence/171-backend-early-controls.zip": {
+      "size_bytes": 13358,
+      "sha256": "a1f0f4c7624ca9e839e483e2feb5bac1e793de3d62d472203257dcc904a88b20"
+    },
+    "harness/evidence/171-backend-early.hashes.json": {
+      "size_bytes": 2642,
+      "sha256": "7604fa9b1b5bd1a4107f0866f9d471254190645fc3f7d61978594c7850e5da97"
+    },
+    "harness/evidence/171-backend-early.md": {
+      "size_bytes": 3322,
+      "sha256": "efd05144b7bd2c42a6099821b8ccd19b8daecc3ae99b493529f1ac0d5f8cbe12"
+    },
+    "harness/evidence/171-backend-final-controls.zip": {
+      "size_bytes": 6544,
+      "sha256": "798453fbfd8a02e01104adda6e4a1a961edcf0a8caa95baad75297fb02c7cd35"
+    },
+    "harness/evidence/171-backend-owner-sid-followup.hashes.json": {
+      "size_bytes": 1309,
+      "sha256": "4b4c3e98309ca5c927710ed29fb6a3c3b37b096945386eb028d741e514a4b69f"
+    },
+    "harness/evidence/171-backend-owner-sid-followup.md": {
+      "size_bytes": 1394,
+      "sha256": "df169687fd4e3e5770a4776c08d90cdd558a8e9141cfb8ed66c449422e97b226"
+    },
+    "harness/evidence/171-backend-review.hashes.json": {
+      "size_bytes": 6137,
+      "sha256": "f8fb70352970658c461beea20569ff7c233e698fb01dd5dae4f89cc8a61b0f13"
+    },
+    "harness/evidence/171-backend-review.md": {
+      "size_bytes": 4968,
+      "sha256": "a3968cdcdab2ea1c74d12c43aec1b27827a3d991a26011ee8bd0d526699bbd7d"
+    },
+    "harness/evidence/171-cap-inspection-script.py.txt": {
+      "size_bytes": 3411,
+      "sha256": "9b5a5a797a258bfd54d20f7e19503888a73639dffbff8547200364485701c9fc"
+    },
+    "harness/evidence/171-keyless-native-bundle.md": {
+      "size_bytes": 8290,
+      "sha256": "66e77bb886c753672423b272b55d11a12c8226372e8453c04f2ebe6181644079"
+    },
+    "harness/evidence/171-local-development-cli.json": {
+      "size_bytes": 3680,
+      "sha256": "318c80f5910813c23424f8864bd068cd210550b3d78a38b52bfc4d4b3a3f93d1"
+    },
+    "harness/evidence/171-python-final.txt": {
+      "size_bytes": 697,
+      "sha256": "5017da847a8ffb105bfe857a1aaa50492bc235d968ad6759f0dc3c945a217d7e"
+    },
+    "harness/evidence/171-python.txt": {
+      "size_bytes": 697,
+      "sha256": "a1b464e6d1503e55d804f135bc55cbce3c3a41ebee7a0710c7078b22e5ea3692"
+    },
+    "harness/evidence/171-race.txt": {
+      "size_bytes": 649,
+      "sha256": "3ad68a13d5bc671b7cbded7b4bc3e4b88d6c2f426fa1fd9ba01de75739a7a825"
+    },
+    "harness/evidence/171-security-native-app-early.hashes.json": {
+      "size_bytes": 606,
+      "sha256": "8ee63daeeb1788f67faa601f6749ef22df4de4c3b2e2d01b0501b94b469b9b46"
+    },
+    "harness/evidence/171-security-native-app-early.md": {
+      "size_bytes": 5527,
+      "sha256": "1c7ba6339712fd6abed9fa582a65bfc8b09da04bd8396ac6c1de6f8d1305949c"
+    },
+    "harness/evidence/171-vet.txt": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "source_review_chain": [
+    "171-backend-review.hashes.json",
+    "171-backend-docs-addendum.hashes.json",
+    "171-backend-owner-sid-followup.hashes.json"
+  ]
+}

@@ -1,0 +1,11 @@
+//go:build linux
+package guard
+import("os";"path/filepath";"testing")
+func TestReviewerFrozenParentReplacement(t *testing.T){
+ base:=t.TempDir();os.Mkdir(filepath.Join(base,"dir"),0700);os.WriteFile(filepath.Join(base,"dir/file.txt"),[]byte("synthetic\n"),0600)
+ root,e:=os.Open(base);if e!=nil{t.Fatal(e)};defer root.Close()
+ held,identity,e:=nativeFrozenCandidate(root,"dir/file.txt");if e!=nil{t.Fatal(e)};defer held.Close()
+ if nativeFrozenCurrent(root,"dir/file.txt",held,identity)!=nil{t.Fatal("positive binding")}
+ if os.Rename(filepath.Join(base,"dir"),filepath.Join(base,"old-dir"))!=nil || os.Mkdir(filepath.Join(base,"dir"),0700)!=nil || os.WriteFile(filepath.Join(base,"dir/file.txt"),[]byte("synthetic\n"),0600)!=nil{t.Fatal("replacement fixture")}
+ if nativeFrozenCurrent(root,"dir/file.txt",held,identity)==nil{t.Fatal("parent replacement with equal-sized bytes accepted")}
+}

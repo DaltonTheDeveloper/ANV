@@ -1,0 +1,525 @@
+name: reviewed-workspace
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_trusted_application_only:
+        description: Run synthetic ordinary-owner approved application execution and native guard controls without an agent account
+        type: boolean
+        required: false
+        default: false
+      run_recovery_process_only:
+        description: Run only the read-only original-process recovery prerequisite without an agent or provider credential
+        type: boolean
+        required: false
+        default: false
+      run_node_cache_only:
+        description: Build the optional pinned Node cache image and test dependency installation inside the guard without provider authentication
+        type: boolean
+        required: false
+        default: false
+      worker_architecture:
+        description: Native Linux architecture for isolated worker, dependency or recovery acceptance
+        type: choice
+        required: false
+        default: amd64
+        options: [amd64, arm64]
+      run_worker_installer_only:
+        description: Install the trusted Linux worker and check it from an ordinary owner without provider credentials
+        type: boolean
+        required: false
+        default: false
+      run_codex_preflight_only:
+        description: Test the actual Codex image bootstrap without provider credentials or model work
+        type: boolean
+        required: false
+        default: false
+      run_interactive_codex:
+        description: Use the ordinary-owner PTY driver for an attested real Codex run; worker-only mode overrides this
+        type: boolean
+        required: false
+        default: false
+      run_real_codex:
+        description: Run the real model/edit/test acceptance with a dedicated limited test account
+        type: boolean
+        required: false
+        default: false
+      limited_account_attested:
+        description: The test key is separate from project/production credentials and has a provider spending limit
+        type: boolean
+        required: false
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: reviewed-workspace-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  online-policy:
+    if: github.event_name != 'workflow_dispatch' || (!inputs.run_worker_installer_only && !inputs.run_node_cache_only && !inputs.run_recovery_process_only && !inputs.run_trusted_application_only)
+    name: online-policy-linux-amd64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Validate explicit interactive real-account selection
+        if: inputs.run_interactive_codex
+        env:
+          ANV_REQUEST_REAL: ${{ inputs.run_real_codex }}
+          ANV_LIMIT_ATTESTED: ${{ inputs.limited_account_attested }}
+          ANV_PREFLIGHT_ONLY: ${{ inputs.run_codex_preflight_only }}
+        run: |
+          test "$ANV_REQUEST_REAL" = true
+          test "$ANV_LIMIT_ATTESTED" = true
+          test "$ANV_PREFLIGHT_ONLY" = false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native firewall fixture prerequisites
+        run: sudo -n apt-get install -y --no-install-recommends nftables util-linux
+      - name: Actual direct-network isolation and credential controls
+        run: bash harness/online_policy_acceptance.sh
+        env:
+          ANV_ONLINE_POLICY_EVIDENCE_DIR: ${{ runner.temp }}/anv-online-policy-public
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: online-policy-linux-amd64
+          path: |
+            ${{ runner.temp }}/anv-online-policy-public/image.json
+            ${{ runner.temp }}/anv-online-policy-public/image-build.log
+            ${{ runner.temp }}/anv-online-policy-public/native-policy.log
+            ${{ runner.temp }}/anv-online-policy-public/root-online-protocol.log
+            ${{ runner.temp }}/anv-online-policy-public/nft-kernel-roundtrip.log
+            ${{ runner.temp }}/anv-online-policy-public/producer-exit.txt
+            ${{ runner.temp }}/anv-online-policy-public/public-native-security.json
+          if-no-files-found: error
+  worker-installer:
+    name: installed-worker-owner-workflow-linux-${{ inputs.worker_architecture }}
+    if: github.event_name == 'workflow_dispatch' && inputs.run_worker_installer_only
+    runs-on: ${{ inputs.worker_architecture == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 20
+    env:
+      ANV_WORKER_ARCH: ${{ inputs.worker_architecture }}
+    steps:
+      - name: Validate explicit supported worker architecture
+        run: |
+          case "$ANV_WORKER_ARCH" in
+            amd64|arm64) ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          architecture: ${{ inputs.worker_architecture }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Protected native OpenSSH runtime prerequisite
+        run: |
+          sudo -n /usr/bin/env -i PATH=/usr/bin:/bin /usr/bin/python3 - <<'PY_PREREQUISITE'
+          import os,stat
+          from pathlib import Path
+          parent=Path('/run')
+          info=parent.lstat()
+          assert stat.S_ISDIR(info.st_mode) and not stat.S_ISLNK(info.st_mode) and info.st_uid==0 and not info.st_mode&0o022
+          path=parent/'sshd'
+          if not os.path.lexists(path):path.mkdir(mode=0o755)
+          info=path.lstat()
+          assert stat.S_ISDIR(info.st_mode) and not stat.S_ISLNK(info.st_mode) and info.st_uid==0 and not info.st_mode&0o022
+          PY_PREREQUISITE
+      - name: Build matching worker and public-only immutable local image
+        run: |
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/anv-installed-worker-build"
+          go build -o "$RUNNER_TEMP/anv-installed-worker-build/anv" ./cmd/anv
+          python3 examples/online-agent/build_context.py "$ANV_WORKER_ARCH" "$RUNNER_TEMP/anv-installed-worker-build/context" --fetch
+          docker build --network=none --iidfile "$RUNNER_TEMP/anv-installed-worker-build/image.id" "$RUNNER_TEMP/anv-installed-worker-build/context"
+      - name: Product worker installation and ordinary-owner pinned source-free check
+        run: |
+          sudo -n /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin /usr/bin/python3 \
+            harness/worker_installer_acceptance.py \
+            --binary "$RUNNER_TEMP/anv-installed-worker-build/anv" \
+            --binary-sha "$(sha256sum "$RUNNER_TEMP/anv-installed-worker-build/anv" | cut -d ' ' -f 1)" \
+            --installer "$GITHUB_WORKSPACE/packaging/install-worker.py" \
+            --installer-sha "$(sha256sum packaging/install-worker.py | cut -d ' ' -f 1)" \
+            --image "$(cat "$RUNNER_TEMP/anv-installed-worker-build/image.id")" \
+            --owner-uid "$(id -u)" --owner-gid "$(id -g)" --port 2222 \
+            --output /var/lib/anv-worker-installer-acceptance-public
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: installed-worker-owner-workflow-linux-${{ inputs.worker_architecture }}
+          path: /var/lib/anv-worker-installer-acceptance-public/public-installer-acceptance.json
+          if-no-files-found: warn
+  node-cache:
+    name: node-cache-dependency-workflow-linux-${{ inputs.worker_architecture }}
+    if: github.event_name == 'workflow_dispatch' && inputs.run_node_cache_only && !inputs.run_worker_installer_only
+    runs-on: ${{ inputs.worker_architecture == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 20
+    env:
+      ANV_NODE_ARCH: ${{ inputs.worker_architecture }}
+    steps:
+      - name: Validate explicit supported dependency architecture
+        run: |
+          case "$ANV_NODE_ARCH" in
+            amd64|arm64) ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          architecture: ${{ inputs.worker_architecture }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build reviewed tools and data-only optional Node cache image
+        run: |
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/anv-node-cache-build"
+          go build -o "$RUNNER_TEMP/anv-node-cache-build/anv" ./cmd/anv
+          python3 examples/online-agent/build_context.py "$ANV_NODE_ARCH" "$RUNNER_TEMP/anv-node-cache-build/context" --fetch --node-cache examples/online-agent/npm-cache.lock.json
+          docker build --network=none --iidfile "$RUNNER_TEMP/anv-node-cache-build/image.id" "$RUNNER_TEMP/anv-node-cache-build/context"
+      - name: Actual guarded offline install lifecycle opt-in test and cache-miss refusal
+        run: |
+          sudo -n /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin /usr/bin/python3 \
+            harness/online_dependency_acceptance.py \
+            --binary "$RUNNER_TEMP/anv-node-cache-build/anv" \
+            --binary-sha "$(sha256sum "$RUNNER_TEMP/anv-node-cache-build/anv" | cut -d ' ' -f1)" \
+            --image "$(cat "$RUNNER_TEMP/anv-node-cache-build/image.id")" \
+            --runtime-state /var/lib/anv-npm-acceptance/private/runtime \
+            --output /var/lib/anv-npm-acceptance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: node-cache-dependency-workflow-linux-${{ inputs.worker_architecture }}
+          path: /var/lib/anv-npm-acceptance/public-npm-acceptance.json
+          if-no-files-found: warn
+  recovery-process:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_recovery_process_only && !inputs.run_worker_installer_only && !inputs.run_node_cache_only
+    uses: ./.github/workflows/recovery-process-native.yml
+    with:
+      architecture: ${{ inputs.worker_architecture }}
+  trusted-application:
+    name: trusted-application-owner-workflow-linux-${{ inputs.worker_architecture }}
+    if: github.event_name == 'workflow_dispatch' && inputs.run_trusted_application_only && !inputs.run_worker_installer_only && !inputs.run_node_cache_only && !inputs.run_recovery_process_only
+    runs-on: ${{ inputs.worker_architecture == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 25
+    env:
+      ANV_APPLICATION_ARCH: ${{ inputs.worker_architecture }}
+    steps:
+      - name: Validate explicit native application architecture
+        run: |
+          case "$ANV_APPLICATION_ARCH" in
+            amd64|arm64) ;;
+            *) exit 1 ;;
+          esac
+          test -x /usr/sbin/sshd
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          architecture: ${{ inputs.worker_architecture }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Protected native OpenSSH prerequisite
+        run: |
+          sudo -n /usr/bin/env -i PATH=/usr/bin:/bin /usr/bin/python3 - <<'PY'
+          import os,stat
+          from pathlib import Path
+          parent=Path('/run')
+          info=parent.lstat()
+          assert stat.S_ISDIR(info.st_mode) and not stat.S_ISLNK(info.st_mode) and info.st_uid==0 and not info.st_mode&0o022
+          path=parent/'sshd'
+          if not os.path.lexists(path):path.mkdir(mode=0o755)
+          info=path.lstat()
+          assert stat.S_ISDIR(info.st_mode) and not stat.S_ISLNK(info.st_mode) and info.st_uid==0 and not info.st_mode&0o022
+          PY
+      - name: Build reviewed public images before creating synthetic values
+        run: |
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/anv-trusted-application-build"
+          mkdir -m 700 "$RUNNER_TEMP/anv-trusted-application-build/docker-config"
+          CGO_ENABLED=0 go build -mod=readonly -trimpath -buildvcs=false -o "$RUNNER_TEMP/anv-trusted-application-build/anv" ./cmd/anv
+          CGO_ENABLED=0 go build -mod=readonly -trimpath -buildvcs=false -o "$RUNNER_TEMP/anv-trusted-application-build/bootstrap" ./cmd/anv-application-bootstrap
+          CGO_ENABLED=0 go build -mod=readonly -trimpath -buildvcs=false -o "$RUNNER_TEMP/anv-trusted-application-build/application" ./examples/trusted-application/probe
+          CGO_ENABLED=0 go test -c -mod=readonly -trimpath -buildvcs=false -o "$RUNNER_TEMP/anv-trusted-application-build/guard.test" ./internal/guard
+          python3 examples/trusted-application/build_context.py \
+            --bootstrap "$RUNNER_TEMP/anv-trusted-application-build/bootstrap" \
+            --bootstrap-sha "$(sha256sum "$RUNNER_TEMP/anv-trusted-application-build/bootstrap" | cut -d ' ' -f1)" \
+            --application "$RUNNER_TEMP/anv-trusted-application-build/application" \
+            --application-sha "$(sha256sum "$RUNNER_TEMP/anv-trusted-application-build/application" | cut -d ' ' -f1)" \
+            --architecture "$ANV_APPLICATION_ARCH" --output "$RUNNER_TEMP/anv-trusted-application-build/context" \
+            > "$RUNNER_TEMP/anv-trusted-application-build/context.json"
+          python3 - "$RUNNER_TEMP/anv-trusted-application-build/agent-context" <<'PY'
+          import json,re,sys
+          from pathlib import Path
+          base=json.loads(Path('examples/online-agent/codex.lock.json').read_bytes())['python_base']
+          assert isinstance(base,str) and re.fullmatch(r'python:3\.12\.[0-9]+-slim-bookworm@sha256:[0-9a-f]{64}',base)
+          output=Path(sys.argv[1]);output.mkdir(mode=0o700)
+          (output/'Dockerfile').write_text('FROM '+base+' AS runtime\nFROM scratch\nCOPY --from=runtime / /\nENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nUSER 65534:65534\nWORKDIR /work\n')
+          PY
+          docker --config "$RUNNER_TEMP/anv-trusted-application-build/docker-config" --host=unix:///var/run/docker.sock build --network=none \
+            --iidfile "$RUNNER_TEMP/anv-trusted-application-build/image.id" "$RUNNER_TEMP/anv-trusted-application-build/context"
+          docker --config "$RUNNER_TEMP/anv-trusted-application-build/docker-config" --host=unix:///var/run/docker.sock build --network=none \
+            --iidfile "$RUNNER_TEMP/anv-trusted-application-build/agent-image.id" "$RUNNER_TEMP/anv-trusted-application-build/agent-context"
+      - name: Actual ordinary-owner approval selected-only execution and guarded agent separation
+        run: |
+          sudo -n /usr/bin/env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/python3 \
+            harness/trusted_application_acceptance.py \
+            --binary "$RUNNER_TEMP/anv-trusted-application-build/anv" \
+            --binary-sha "$(sha256sum "$RUNNER_TEMP/anv-trusted-application-build/anv" | cut -d ' ' -f1)" \
+            --installer "$GITHUB_WORKSPACE/packaging/install-worker.py" \
+            --installer-sha "$(sha256sum packaging/install-worker.py | cut -d ' ' -f1)" \
+            --image "$(cat "$RUNNER_TEMP/anv-trusted-application-build/image.id")" \
+            --agent-image "$(cat "$RUNNER_TEMP/anv-trusted-application-build/agent-image.id")" \
+            --manifest-sha "$(sha256sum "$RUNNER_TEMP/anv-trusted-application-build/context/application-manifest.json" | cut -d ' ' -f1)" \
+            --guard-control "$RUNNER_TEMP/anv-trusted-application-build/guard.test" \
+            --guard-control-sha "$(sha256sum "$RUNNER_TEMP/anv-trusted-application-build/guard.test" | cut -d ' ' -f1)" \
+            --owner-uid "$(id -u)" --owner-gid "$(id -g)" --port 2223 \
+            --output /var/lib/anv-trusted-application-acceptance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trusted-application-owner-workflow-linux-${{ inputs.worker_architecture }}
+          path: /var/lib/anv-trusted-application-acceptance/public-trusted-application-acceptance.json
+          if-no-files-found: warn
+  real-codex:
+    name: ${{ inputs.run_codex_preflight_only && 'codex-image-preflight-linux-amd64' || inputs.run_interactive_codex && 'real-codex-interactive-owner-workflow-linux-amd64' || 'real-codex-owner-workflow-linux-amd64' }}
+    needs: online-policy
+    if: github.event_name == 'workflow_dispatch' && !inputs.run_worker_installer_only && !inputs.run_node_cache_only && !inputs.run_recovery_process_only && !inputs.run_trusted_application_only && (inputs.run_codex_preflight_only || (inputs.run_real_codex && inputs.limited_account_attested))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native direct-network prerequisites
+        run: sudo -n apt-get install -y --no-install-recommends nftables util-linux
+      - name: Existing native OpenSSH fixture prerequisites
+        run: |
+          test -x /usr/sbin/sshd
+          sudo -n /usr/bin/env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin "$(command -v python3)" - <<'PY'
+          import os,stat
+          from pathlib import Path
+          for name in ['/usr/sbin/sshd','/usr/bin/ssh-keygen','/usr/sbin/useradd','/usr/sbin/userdel','/usr/sbin/groupdel','/usr/bin/sudo','/usr/sbin/visudo']:
+              info=Path(name).resolve(strict=True).stat()
+              assert stat.S_ISREG(info.st_mode) and info.st_uid==0 and not info.st_mode&0o022
+          path=Path('/run/sshd')
+          if not os.path.lexists(path):path.mkdir(mode=0o755)
+          for directory in [path,Path('/etc/sudoers.d')]:
+              info=directory.lstat()
+              assert stat.S_ISDIR(info.st_mode) and not stat.S_ISLNK(info.st_mode) and info.st_uid==0 and not info.st_mode&0o022
+          PY
+      - name: Build public-only immutable agent image and ANV
+        run: |
+          mkdir -m 700 "$RUNNER_TEMP/anv-real-codex-build"
+          go build -o "$RUNNER_TEMP/anv-real-codex-build/anv" ./cmd/anv
+          go build -o "$RUNNER_TEMP/anv-real-codex-build/agent-ready-probe" ./harness/agentreadyprobe
+          python3 examples/online-agent/build_context.py amd64 "$RUNNER_TEMP/anv-real-codex-build/context" --fetch
+          docker build --network=none --iidfile "$RUNNER_TEMP/anv-real-codex-build/image.id" "$RUNNER_TEMP/anv-real-codex-build/context"
+      - name: Source-free actual Codex image capability before provider authentication
+        id: finite_image_capability
+        run: |
+          python3 harness/prepare_online_test_inputs.py "$RUNNER_TEMP/anv-real-codex-build" --public-preflight
+          CGO_ENABLED=0 go test -c -trimpath -buildvcs=false -o "$RUNNER_TEMP/anv-real-codex-build/guard.test" ./internal/guard
+          mkdir -m 700 "$RUNNER_TEMP/anv-real-codex-preflight-public"
+          sudo -n /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin \
+            ANV_REQUIRE_ONLINE_NATIVE=1 \
+            ANV_TEST_ONLINE_IMAGE="$(cat "$RUNNER_TEMP/anv-real-codex-build/image.id")" \
+            ANV_TEST_ONLINE_POLICY="$RUNNER_TEMP/anv-real-codex-build/preflight-policy.json" \
+            ANV_TEST_ONLINE_EVIDENCE_DIR="$RUNNER_TEMP/anv-real-codex-preflight-public" \
+            "$RUNNER_TEMP/anv-real-codex-build/guard.test" -test.v \
+            -test.run '^TestOnlineCodexImageNative$' \
+            > "$RUNNER_TEMP/anv-real-codex-preflight-public/codex-image-preflight.log" 2>&1
+          python3 - "$RUNNER_TEMP/anv-real-codex-preflight-public/codex-image-preflight.log" <<'PY'
+          from pathlib import Path
+          import sys
+          log=Path(sys.argv[1]).read_text()
+          assert '--- PASS: TestOnlineCodexImageNative (' in log
+          assert 'ANV_ONLINE_CODEX_IMAGE_PREFLIGHT_PASS' in log
+          assert '--- SKIP:' not in log and '--- FAIL:' not in log
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-codex-image-preflight-linux-amd64
+          path: ${{ runner.temp }}/anv-real-codex-preflight-public/codex-image-preflight.log
+          if-no-files-found: warn
+      - name: Actual OpenSSH owner capability before provider authentication
+        id: ssh_owner_capability
+        run: |
+          python3 harness/run_online_owner_acceptance.py "$RUNNER_TEMP/anv-real-codex-build" \
+            "$RUNNER_TEMP/anv-openssh-capability-public" --capability-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: openssh-owner-capability-linux-amd64
+          path: ${{ runner.temp }}/anv-openssh-capability-public/*.json
+          if-no-files-found: warn
+      - name: Stage dedicated test authentication outside the checkout
+        if: '!inputs.run_codex_preflight_only && inputs.run_real_codex && inputs.limited_account_attested'
+        env:
+          ANV_TEST_OPENAI_API_KEY: ${{ secrets.ANV_TEST_OPENAI_API_KEY }}
+        run: python3 harness/prepare_online_test_inputs.py "$RUNNER_TEMP/anv-real-codex-build"
+      - name: Ordinary owner install import real agent edit and isolated retest
+        if: '!inputs.run_codex_preflight_only && inputs.run_real_codex && inputs.limited_account_attested'
+        env:
+          ANV_REAL_CODEX_INTERACTIVE: ${{ inputs.run_interactive_codex }}
+        run: |
+          case "$ANV_REAL_CODEX_INTERACTIVE" in
+            true) python3 harness/run_online_owner_acceptance.py "$RUNNER_TEMP/anv-real-codex-build" "$RUNNER_TEMP/anv-real-codex-public" --interactive ;;
+            false) python3 harness/run_online_owner_acceptance.py "$RUNNER_TEMP/anv-real-codex-build" "$RUNNER_TEMP/anv-real-codex-public" ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-codex-owner-workflow-linux-amd64
+          path: |
+            ${{ runner.temp }}/anv-real-codex-public/*.json
+            ${{ runner.temp }}/anv-real-codex-public/*.txt
+          if-no-files-found: warn
+      - name: Actual guarded interactive Codex tool capability
+        if: always() && !cancelled() && steps.finite_image_capability.outcome == 'success'
+        run: |
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/anv-native-pty-private" "$RUNNER_TEMP/anv-native-pty-public"
+          if sudo -n /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin \
+            HOME="$RUNNER_TEMP/anv-native-pty-private" LC_ALL=C \
+            ANV_REQUIRE_ONLINE_NATIVE=1 \
+            ANV_TEST_ONLINE_IMAGE="$(cat "$RUNNER_TEMP/anv-real-codex-build/image.id")" \
+            ANV_TEST_ONLINE_POLICY="$RUNNER_TEMP/anv-real-codex-build/preflight-policy.json" \
+            ANV_TEST_ONLINE_EVIDENCE_DIR="$RUNNER_TEMP/anv-native-pty-private" \
+            ANV_TEST_ONLINE_PTY_PUBLIC_DIR="$RUNNER_TEMP/anv-native-pty-public" \
+            "$RUNNER_TEMP/anv-real-codex-build/guard.test" -test.v -test.count=1 \
+            -test.run '^TestOnlineCodexPTYNative$' -test.timeout=6m \
+            > "$RUNNER_TEMP/anv-native-pty-private/test.log" 2>&1
+          then
+            anv_pty_code=0
+          else
+            anv_pty_code=$?
+          fi
+          python3 - "$RUNNER_TEMP/anv-native-pty-private/test.log" "$RUNNER_TEMP/anv-native-pty-public/producer.json" "$anv_pty_code" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          sys.path.insert(0,'harness')
+          from run_online_owner_acceptance import bounded_file
+          raw=bounded_file(Path(sys.argv[1]),1<<20)
+          code=int(sys.argv[3])
+          passed=(code==0 and b'--- PASS: TestOnlineCodexPTYNative (' in raw and b'ANV_ONLINE_CODEX_PTY_TOOL_PASS' in raw and b'--- SKIP:' not in raw and b'--- FAIL:' not in raw)
+          Path(sys.argv[2]).write_text(json.dumps({'kind':'anv-interactive-component-producer-1','case':'native-online-pty-tool','exit_code':code,'required_markers_pass':passed,'private_log_bytes':len(raw),'private_log_sha256':hashlib.sha256(raw).hexdigest(),'provider_auth_supplied':False,'real_model_qualified':False,'full_product_completion':False},indent=2)+'\n')
+          if not passed:raise SystemExit('Actual native PTY tool control refused; private fixture retained')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-online-pty-tool-linux-amd64
+          path: ${{ runner.temp }}/anv-native-pty-public/*.json
+          if-no-files-found: warn
+      - name: Actual network-none empty-auth Codex UI startup
+        if: always() && !cancelled() && steps.finite_image_capability.outcome == 'success'
+        run: |
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/anv-codex-ui-private" "$RUNNER_TEMP/anv-codex-ui-public"
+          if sudo -n /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin \
+            HOME="$RUNNER_TEMP/anv-codex-ui-private" LC_ALL=C \
+            ANV_REQUIRE_CODEX_TUI_NATIVE=1 \
+            ANV_TEST_ONLINE_IMAGE="$(cat "$RUNNER_TEMP/anv-real-codex-build/image.id")" \
+            ANV_TEST_CODEX_TUI_PUBLIC_DIR="$RUNNER_TEMP/anv-codex-ui-public" \
+            "$RUNNER_TEMP/anv-real-codex-build/guard.test" -test.v -test.count=1 \
+            -test.run '^TestCodexTUIOfflineNative$' -test.timeout=6m \
+            > "$RUNNER_TEMP/anv-codex-ui-private/test.log" 2>&1
+          then
+            anv_ui_code=0
+          else
+            anv_ui_code=$?
+          fi
+          python3 - "$RUNNER_TEMP/anv-codex-ui-private/test.log" "$RUNNER_TEMP/anv-codex-ui-public/producer.json" "$anv_ui_code" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          sys.path.insert(0,'harness')
+          from run_online_owner_acceptance import bounded_file
+          raw=bounded_file(Path(sys.argv[1]),1<<20)
+          code=int(sys.argv[3])
+          passed=(code==0 and b'--- PASS: TestCodexTUIOfflineNative (' in raw and b'ANV_OFFLINE_CODEX_UI_BOOTSTRAP_PASS' in raw and b'--- SKIP:' not in raw and b'--- FAIL:' not in raw)
+          Path(sys.argv[2]).write_text(json.dumps({'kind':'anv-interactive-component-producer-1','case':'network-none-empty-auth-codex-ui','exit_code':code,'required_markers_pass':passed,'private_log_bytes':len(raw),'private_log_sha256':hashlib.sha256(raw).hexdigest(),'provider_auth_supplied':False,'real_model_qualified':False,'full_product_completion':False},indent=2)+'\n')
+          if not passed:raise SystemExit('Actual empty-auth Codex UI compatibility refused; private fixture retained')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-codex-ui-startup-linux-amd64
+          path: ${{ runner.temp }}/anv-codex-ui-public/*.json
+          if-no-files-found: warn
+  reviewed:
+    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only && !inputs.run_worker_installer_only && !inputs.run_interactive_codex && !inputs.run_node_cache_only && !inputs.run_recovery_process_only && !inputs.run_trusted_application_only)
+    name: reviewed-workspace-${{ matrix.arch }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          architecture: ${{ matrix.arch }}
+      - name: Actual synthetic root-run reviewed text workflow
+        run: bash harness/reviewed_workspace.sh
+        env:
+          ANV_REVIEWED_EVIDENCE_DIR: ${{ runner.temp }}/anv-reviewed-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reviewed-workspace-${{ matrix.arch }}
+          path: ${{ runner.temp }}/anv-reviewed-evidence/
+          if-no-files-found: error
+  remote-docker:
+    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only && !inputs.run_worker_installer_only && !inputs.run_interactive_codex && !inputs.run_node_cache_only && !inputs.run_recovery_process_only && !inputs.run_trusted_application_only)
+    name: remote-docker-${{ matrix.arch }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          architecture: ${{ matrix.arch }}
+      - name: Actual root native loopback SSH and Docker finite work
+        run: bash harness/reviewed_workspace.sh
+        env:
+          ANV_REMOTE_ONLY: '1'
+          ANV_REVIEWED_EVIDENCE_DIR: ${{ runner.temp }}/anv-remote-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: remote-docker-${{ matrix.arch }}
+          path: ${{ runner.temp }}/anv-remote-evidence/
+          if-no-files-found: error

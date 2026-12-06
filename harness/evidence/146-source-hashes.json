@@ -1,0 +1,20 @@
+{
+  "baseline": "e98d8e7ef5629dac0a2651762e278de7771c1904",
+  "source_sha256": {
+    "cmd/anv/main.go": "ceb8d4e8ccf37c59668871fddf5541169dca8bfe74f3cdcc0d707c8f388f0cbc",
+    "cmd/anv/work_changes.go": "c58f8e35d3d58146d2d4035800588cf25c5e2aaa98941653c8ee1f0a98a54dfd",
+    "cmd/anv/work_changes_test.go": "bf6c4917417355b10d6451f405d8133acd4655339b888cd0ab99b46047b93d8c",
+    "internal/guard/podman_owner.go": "b3a7bee1cf21907397189cb7331b735c876a6c456c1e85934ce6f4e2b1e1fb6f",
+    "internal/guard/podman_owner_linux.go": "7c1f56b7bf9602231ba34640e23412917b58e737652f16e9d525623958f81ebb",
+    "internal/guard/podman_owner_other.go": "eed1e19340fe4fbcc0d57a84db93c668dea5cc1f8371f73fa7915f88b3b4b352",
+    "internal/guard/podman_owner_test.go": "3b1540d400a624f3e1f417f666871524f06b78f6220558b4049fe42e5b5bb518",
+    "internal/guard/podman_service.go": "d4ccd04a8e4efea14e360696e6b136485e67d585bea7a020b40cd14e1b4d4351",
+    "internal/guard/work.go": "b1857dcb894cbb487ef1c357e4b7b3efb62f9b0a8e82b63114ce329c64ac37a0",
+    "internal/guard/podman_work_acceptance_linux_test.go": "710b92a5c2c6ae504803b8783a596ab05a5489ab926aba9f3acd9d44e285fd0b",
+    "harness/podman_discovery.py": "feba939cc2e4c4b1cdb764d40f81fa1dd7fd06ba6c210243f0c45de63503409a",
+    "harness/COMPLETION_CONTRACT.json": "4544eda40607ce1c6341b668fd82baac20228951a8b8932e6f7b72c6dc1d2b82"
+  },
+  "native_cli_acceptance": false,
+  "public_work_admitted": false,
+  "full_product_completion": false
+}

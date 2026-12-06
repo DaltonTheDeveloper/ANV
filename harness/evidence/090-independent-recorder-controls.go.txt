@@ -1,0 +1,25 @@
+package guard
+
+import (
+ "bytes"
+ "io"
+ "net"
+ "testing"
+)
+
+func TestReviewObservationRecorderConcurrentForwardingAndBounds(t *testing.T){
+ client,server:=net.Pipe();defer client.Close();defer server.Close()
+ capture:=new(observationWireCapture);conn:=&observationCapturedConn{Conn:client,capture:capture}
+ input:=bytes.Repeat([]byte("synthetic-recorder-only\n"),4096)
+ serverDone:=make(chan error,1)
+ go func(){left:=len(input);buffer:=make([]byte,3072);for left>0{n:=len(buffer);if n>left{n=left};if _,e:=io.ReadFull(server,buffer[:n]);e!=nil{serverDone<-e;return};if _,e:=server.Write(buffer[:n]);e!=nil{serverDone<-e;return};left-=n};serverDone<-nil}()
+ writeDone:=make(chan error,1);go func(){n,e:=conn.Write(input);if e==nil&&n!=len(input){e=io.ErrShortWrite};writeDone<-e}()
+ stop,cloned:=make(chan struct{}),make(chan struct{})
+ go func(){defer close(cloned);for{select{case <-stop:return;default:capture.mu.Lock();_=append([]byte(nil),capture.request...);_=append([]byte(nil),capture.response...);capture.mu.Unlock()}}}()
+ output:=make([]byte,len(input));_,readErr:=io.ReadFull(conn,output)
+ writeErr,serverErr:=<-writeDone,<-serverDone;close(stop);<-cloned
+ if readErr!=nil||writeErr!=nil||serverErr!=nil||!bytes.Equal(input,output){t.Fatal("fixture wrapper altered socket bytes",readErr,writeErr,serverErr)}
+ capture.mu.Lock();request:=append([]byte(nil),capture.request...);response:=append([]byte(nil),capture.response...);capture.mu.Unlock()
+ if len(request)!=16384||len(response)!=32768||!bytes.Equal(request,input[:16384])||!bytes.Equal(response,input[:32768]){t.Fatal("recording bounds/copies changed")}
+ output[0]^=1;if !bytes.Equal(response,input[:32768]){t.Fatal("captured response aliases caller read buffer")}
+}

@@ -1,0 +1,17 @@
+{
+  "command_log_sha256": "20b5b0a1493a5df84374aba60e8788cad29bd4b4372a90fb55b0684f25c027ff",
+  "control_sha256": "df3e3e7ce208f36238ebd5c90f4e0f4e694d327c96d601e2d89aa936cb3657dd",
+  "kind": "anv191-openssh-security-review-1",
+  "review_sha256": "6191a42856199b6638e294f53cc3c627196e2fa6b4ce1e8dee001e7b2ed2db30",
+  "source_sha256": {
+    "harness/agentreadyprobe/main.go": "0bcbf76d361f7e65fae038cf37329ebff16643a2ead44606605d0347acb6ef7b",
+    "harness/agentreadyprobe/main_test.go": "fc74fff1658d282c24c91fad94436384d5fd087fb1e4aaa6a4a0714c6e27b313",
+    "harness/online_worker_fixture.py": "7dce21010da4e8186283bb5c3d5931b909ee566acdb2fdd61b31c70832a778b5",
+    "harness/openssh_worker_fixture.py": "2b4d0c03445c327d5fc83eee168373e280ba99dc5c65d26f31e27cd8916328af",
+    "harness/test_openssh_worker_fixture.py": "7d761886aae53e32c7c4deb02fff45371a036b4049e4492447988373452ff052"
+  },
+  "supporting_call_graph_sha256": {
+    "internal/remotework/agent_client.go": "da4b14b25f5a73c8116fcfd1bad882b3cec28bf537d18f887f6f16ec0bc2cccf",
+    "internal/remotework/agent_worker.go": "aa01a5037767ac35fa4970c5d0ac47d34929281a39449ac0a507e2962d4b9781"
+  }
+}

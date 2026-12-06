@@ -1,0 +1,38 @@
+{
+  "baseline_commit": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d",
+  "snapshot": "/workspace/scratch/anv-166-backend-final-4gdnyfwc",
+  "scope": "Eight-source plus two-document bounded read-only final; synthetic controls only, no provider/root/network/CI/candidate execution",
+  "sources": {
+    "cmd/anv/main.go": "bc1d0a0b7b9add76b0407c7851bc0a7dd1ea4ec376a586327deb780e4d912090",
+    "cmd/anv/work_plan.go": "f465de516b9e89a6de3101d9135f14497ec2de3e2f9b07be4d562ecf054354ed",
+    "cmd/anv/work_plan_test.go": "b362a9b2dc186e40fb45fcfbb46c700f06c1e0b33f65bef0cb41eb451041f36a",
+    "cmd/anv/work_plan_check_test.go": "d3791e3f42875005a5f8f1d4bd64060f3dd23e85b725cfc7e6bbc74c58e1caa6",
+    "harness/native_core.py": "d708f6b839cd913ab6f63f140b75dbdd16a465f0f08188e6cc3d889374402f17",
+    "harness/native_inspection.py": "e70152e9a03baa00e4d0aeeea3e8f2543ec86581ec7518a262ded3f1ffa19078",
+    "harness/test_native_inspection.py": "7d19269da3b50721e164403671b8359ee5e9c051100115ed3286ad6e67030c16",
+    "scripts/assemble-candidate.py": "83e97d8983be4c96b075456ebec91785f7c8657dcf9c489af8aa563748849463"
+  },
+  "documents": {
+    "docs/WORK_PLANS.md": "6b655935deb91ea246adb83197400d6e9a7aede45453c3087710e4550f9134af",
+    "examples/dependencies/README.md": "7ded2952039b3bbee388da5c2823329753b02b54379bb9538e713742765f7d19"
+  },
+  "unchanged_reference": {
+    "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f"
+  },
+  "evidence": {
+    "166-dispatch-parity.log": "55157e8a489af26eee7971656e4f4cd4778ad962a6e3e25997db1f022a2457a1",
+    "scope.json": "88a193cbbb42cf0bf6d821beda3f0edc7403b00c5303cfc4a82e9cc8ed3231b7",
+    "callback-returns-nil.log": "e0ea1a7c4c61674efb8d620a920cfe8e8ea43fbb3e258f1600280677e976dbcd",
+    "166-mutation-controls.py": "bd57bf1fc35a8b073f917389d5bfbb10c4b51346420a8c379ad93ae041167820",
+    "166-assembler-controls.log": "cb2defc8e10b7f0f93a3d58c9bd0fa58082c175eab2121cc119aef2a10ecc8f4",
+    "nonexact-success-gate.log": "e4d5d0a3890348f98c0c113616a5c6791ac442b5debfb9bba5e0ee74400628c3",
+    "166-dispatch-parity.py": "e8e7f0884672b4d751f6dfe8ee5983f30a8f359be051aaadaa89214cede33af3",
+    "166-mutation-controls.log": "89f687422335ec60d74bcdb54613643c08b14521aad2a3f204c5a6cc911c5737",
+    "166-work-plan-controls.log": "2e0c71fd454e4ef99b990b3752c49374efed89f27c5a4185da7746bf856c9d23",
+    "cmd/anv/reviewer_work_plan_check_test.go": "2df1dcb6f91d71beca6c6847f56f88c23d80aea9752aa85ca0afff56f1075e89"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-166-backend-final.md",
+    "sha256": "bcf22d74d67d5dcc2d7d972c0499080f8064f6ab19e9b9516e5f6d2f24922080"
+  }
+}

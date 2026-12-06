@@ -1,0 +1,36 @@
+import base64,json,sys
+from pathlib import Path
+scratch=Path('/workspace/scratch');m=json.loads((scratch/'anv-backend-upgrade-reason-hashes-11bbd4b.json').read_text());root=Path(m['snapshot']);sys.path.insert(0,str(root/'harness'))
+from publication_matrix import validate_case
+from test_publication_matrix import positive,IMAGE,ORIGINAL,BINDING
+
+def check(mode,status,alter=None):
+ row=positive(mode+':exec-terminal-ack');stream=row['wire']['terminal_stream_receipts'][0]
+ data=base64.b64decode(stream['response']);_,rest=data.split(b'\r\n',1);data=status+b'\r\n'+rest
+ if alter:data=alter(data,row,stream)
+ stream.update(response=base64.b64encode(data).decode(),response_bytes=len(data))
+ try:validate_case(row,row['case'],IMAGE,ORIGINAL,BINDING)
+ except (AssertionError,ValueError,KeyError,TypeError):return False
+ return True
+positives=[b'HTTP/1.1 101 UPGRADED',b'HTTP/1.1 101 Switching Protocols',b'HTTP/1.1 101',b'HTTP/1.1 101 ',b'HTTP/1.1 101 '+b'x'*128,b'HTTP/1.1 101 200 OK']
+negatives=[b'HTTP/1.0 101 UPGRADED',b'HTTP/1.2 101 UPGRADED',b'HTTP/2.0 101 UPGRADED',b'HTTP/1.10 101 UPGRADED',b'http/1.1 101 UPGRADED',b'HTTP/1.1 200 UPGRADED',b'HTTP/1.1 1010 UPGRADED',b'HTTP/1.1 0101 UPGRADED',b'HTTP/1.1 101.0 UPGRADED',b'HTTP/1.1 101\tUPGRADED',b'HTTP/1.1 101 bad\x00reason',b'HTTP/1.1 101 bad\x7freason',b'HTTP/1.1 101 bad\x80reason',b'HTTP/1.1 101 '+b'x'*129,b' HTTP/1.1 101 UPGRADED',b'HTTP/1.1  101 UPGRADED']
+def no_eof(data,row,stream):stream['observed_eof']=False;return data
+alters=[
+ ('content-length',lambda d,r,s:d.replace(b'Connection: Upgrade\r\n',b'Connection: Upgrade\r\nContent-Length: 0\r\n')),
+ ('transfer-encoding',lambda d,r,s:d.replace(b'Connection: Upgrade\r\n',b'Connection: Upgrade\r\nTransfer-Encoding: chunked\r\n')),
+ ('content-encoding',lambda d,r,s:d.replace(b'Connection: Upgrade\r\n',b'Connection: Upgrade\r\nContent-Encoding: gzip\r\n')),
+ ('duplicate-type',lambda d,r,s:d.replace(b'Content-Type: tcp\r\n',b'Content-Type: tcp\r\nContent-Type: tcp\r\n')),
+ ('wrong-type',lambda d,r,s:d.replace(b'Content-Type: tcp',b'Content-Type: text/plain')),
+ ('wrong-upgrade',lambda d,r,s:d.replace(b'Upgrade: application/vnd.docker.multiplexed-stream',b'Upgrade: tcp')),
+ ('wrong-connection',lambda d,r,s:d.replace(b'Connection: Upgrade',b'Connection: close')),
+ ('no-eof',no_eof),
+ ('truncated-frame',lambda d,r,s:d[:-1]),
+ ('wrong-output',lambda d,r,s:d.replace(b'stdout',b'XXXXXX')),
+ ('reserved-frame-byte',lambda d,r,s:d.replace(b'\r\n\r\n\x01\x00\x00\x00',b'\r\n\r\n\x01\x01\x00\x00')),
+ ('wrong-stream',lambda d,r,s:d.replace(b'\r\n\r\n\x01\x00\x00\x00',b'\r\n\r\n\x03\x00\x00\x00')),
+]
+for mode in ['directory-error','cancel']:
+ for status in positives:assert check(mode,status)
+ for status in negatives:assert not check(mode,status)
+ for name,alter in alters:assert not check(mode,positives[0],alter),name
+print(json.dumps({'positive_reason_cases':len(positives)*2,'invalid_protocol_status_reason_cases':len(negatives)*2,'unchanged_header_frame_eof_refusals':len(alters)*2,'native_authority':False},indent=2))

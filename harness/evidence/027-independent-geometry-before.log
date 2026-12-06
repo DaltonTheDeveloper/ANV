@@ -1,0 +1,11 @@
+=== RUN   TestReviewOwnerKeyFileInsideDeclaredSourceMustRefuse
+=== RUN   TestReviewOwnerKeyFileInsideDeclaredSourceMustRefuse/migrate
+    review_key_geometry_test.go:26: owner command accepted key-file parent inside declared source root
+=== RUN   TestReviewOwnerKeyFileInsideDeclaredSourceMustRefuse/project-stage
+    review_key_geometry_test.go:26: owner command accepted key-file parent inside declared source root
+--- FAIL: TestReviewOwnerKeyFileInsideDeclaredSourceMustRefuse (0.03s)
+    --- FAIL: TestReviewOwnerKeyFileInsideDeclaredSourceMustRefuse/migrate (0.02s)
+    --- FAIL: TestReviewOwnerKeyFileInsideDeclaredSourceMustRefuse/project-stage (0.02s)
+FAIL
+FAIL	github.com/DaltonTheDeveloper/ANV/cmd/anv	0.047s
+FAIL

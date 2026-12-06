@@ -1,0 +1,65 @@
+"""Pure fixture/publication/clock controls; no Node/Docker/ANV execution."""
+import hashlib,json,pathlib,sys,tempfile,types
+from unittest import mock
+sys.dont_write_bytecode=True;sys.path.insert(0,'/workspace/ANV/harness')
+import dependency_workspace as driver
+ROOT=pathlib.Path('/workspace/ANV');results={}
+source=(ROOT/'harness/dependency_workspace.py').read_text()
+regressed=source.replace("        assert time.monotonic()<deadline,'command final EOF deadline'\n",'').replace("        assert time.monotonic()<deadline,'command final wait deadline'\n",'').replace('status=proc.wait(timeout=deadline-time.monotonic())','status=proc.wait(timeout=max(.01,deadline-time.monotonic()))')
+assert source!=regressed
+namespace={'__file__':str(ROOT/'harness/dependency_workspace.py'),'__name__':'deadline_regression'};exec(compile(regressed,'<explicit deadline regression>','exec'),namespace)
+def clock_case(function,stage):
+ clock=types.SimpleNamespace(now=0)
+ class Stream:
+  def __init__(self,fd):self.fd=fd;self.closed=False
+  def fileno(self):return self.fd
+  def close(self):self.closed=True
+ class Process:
+  def __init__(self):self.stdout=Stream(101);self.stderr=Stream(102)
+  def poll(self):return 0
+  def kill(self):raise AssertionError('completed fake child signalled')
+  def wait(self,timeout):
+   if stage=='late-wait':clock.now=2
+   return 0
+ class Selector:
+  def __init__(self):self.entries={}
+  def register(self,s,event,name):self.entries[s.fd]=types.SimpleNamespace(fd=s.fd,fileobj=s,data=name)
+  def unregister(self,s):self.entries.pop(s.fd)
+  def get_map(self):return self.entries
+  def select(self,timeout):
+   clock.now=2 if stage=='late-eof' else .5
+   return [(x,None) for x in list(self.entries.values())]
+  def close(self):self.entries.clear()
+ proc=Process()
+ try:
+  with mock.patch.object(driver.subprocess,'Popen',return_value=proc),mock.patch.object(driver.selectors,'DefaultSelector',Selector),mock.patch.object(driver.os,'set_blocking'),mock.patch.object(driver.os,'read',return_value=b''),mock.patch.object(driver.time,'monotonic',side_effect=lambda:clock.now):
+   code,data=function(['synthetic-not-executed'],timeout=1)
+  outcome='accepted'
+ except AssertionError as e:
+  assert 'deadline' in str(e);outcome='refused'
+ assert proc.stdout.closed and proc.stderr.closed
+ return outcome
+for stage in ['late-eof','late-wait']:
+ results[stage]={'explicit_regression':clock_case(namespace['bounded_run'],stage),'current':clock_case(driver.bounded_run,stage)}
+ assert results[stage]=={'explicit_regression':'accepted','current':'refused'}
+with tempfile.TemporaryDirectory(prefix='anv-security163-') as td:
+ base=pathlib.Path(td)
+ for mode in ['positive','unknown','symlink','hardlink']:
+  root=base/mode;root.mkdir()
+  for name in driver.PUBLIC_FILES:
+   p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b'public synthetic\n')
+  if mode=='positive':assert driver.read_public_project(root)==dict.fromkeys(driver.PUBLIC_FILES,b'public synthetic\n');continue
+  if mode=='unknown':(root/'ignored.env').write_bytes(b'public unexpected\n')
+  else:
+   target=base/(mode+'-target');target.write_bytes(b'public target\n');p=root/'task.cjs';p.unlink()
+   if mode=='symlink':p.symlink_to(target)
+   else:driver.os.link(target,p)
+  with mock.patch.object(driver.os,'open',side_effect=AssertionError('unvalidated read')) as opened:
+   try:driver.read_public_project(root)
+   except AssertionError:pass
+   else:raise AssertionError('unsafe source accepted')
+   assert opened.call_count==0
+ results['public_project']='positive read; unknown/symlink/hardlink refused before any byte open'
+results['source_sha256']=hashlib.sha256((ROOT/'harness/dependency_workspace.py').read_bytes()).hexdigest()
+results['scope']='pure mocked clock/owned-handle and local public-file checks; regression variants not historical full snapshots'
+print(json.dumps(results,indent=2))

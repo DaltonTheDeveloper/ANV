@@ -1,0 +1,49 @@
+# Preserve exact imported evidence bytes, including Windows report CRLF and
+# timestamped empty log lines. Whitespace allowances apply only to these captures.
+harness/evidence/native-core-2d69d6d/*.json -text whitespace=cr-at-eol
+harness/evidence/055-docker-regression.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/055-kernel-amd64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/055-kernel-arm64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/native-core-b28f95a/*.json -text whitespace=cr-at-eol
+harness/evidence/native-core-ce230b8/*.json -text whitespace=cr-at-eol
+harness/evidence/native-core-221bcde/*.json -text whitespace=cr-at-eol
+harness/evidence/native-core-d7cf280/*.json -text whitespace=cr-at-eol
+harness/evidence/native-core-153258c/*.json -text whitespace=cr-at-eol
+harness/evidence/083-retirement-arm64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/083-retirement-amd64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/083-retirement-docker-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+internal/guard/testdata/podman-v2-legacy-4c772ad.jsonl -text
+internal/guard/testdata/online-nft-1.0.9-synthetic.json -text
+harness/evidence/native-core-35e5c90/*.json -text whitespace=cr-at-eol
+harness/evidence/087-native-start-arm64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/087-native-start-amd64-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/087-native-start-docker-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/native-core-5a7e45e/*.json -text whitespace=cr-at-eol
+harness/evidence/091-api-amd64-push-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/091-api-arm64-push-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/091-api-amd64-pr-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/091-api-arm64-pr-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/091-docker-push-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/091-docker-pr-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/091-full-product-push-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/091-full-product-pr-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/092-pr-merge-commit.txt -text whitespace=-blank-at-eol
+harness/evidence/097-initial-failed-amd64-push-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/097-initial-failed-amd64-pr-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/097-initial-failed-arm64-push-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/097-initial-failed-arm64-pr-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/101-initial-windows-*-job.log -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+harness/evidence/101-19da819-amd64-*-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/102-profile-*.pprof -text
+harness/evidence/102-native-windows-*.json -text whitespace=cr-at-eol
+harness/evidence/102-pr-merge-commit.txt -text whitespace=-blank-at-eol
+harness/evidence/native-core-b60adf6/*.json -text whitespace=cr-at-eol
+harness/evidence/105-*-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/105-profile-*.pprof -text
+harness/evidence/106-pr-merge-commit.txt -text whitespace=-blank-at-eol
+harness/evidence/109-*-job.log -text whitespace=-blank-at-eol,-blank-at-eof
+harness/evidence/109-initial-*.json.gz -text
+harness/evidence/111-*-actual.json.gz -text
+harness/evidence/112-native-*.json.gz -text
+harness/evidence/112-pr-merge-commit.txt -text whitespace=-blank-at-eol
+harness/evidence/111-*-job.log -text whitespace=-blank-at-eol,-blank-at-eof

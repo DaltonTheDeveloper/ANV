@@ -1,0 +1,15 @@
+{
+  "reviewed_source_sha256": {
+    "harness/online_agent_interactive.py": "bcc16352cd17560198060ae7d703373cbc89e01705bc53f9aee9c2c11fe9f7c3",
+    "harness/test_online_agent_interactive.py": "ad79a96b02258efb787e16c9b826383a749a931cae65ddc6db451aa0be6e8f3a"
+  },
+  "unchanged_dependency_sha256": {
+    "harness/online_acceptance_platform.py": "829922aab1bb5497a0ef339602c64efd24e710a1f51bfb6710485bf97f2f3c1d"
+  },
+  "excluded_scope": "driver/wrapper and integration reviewed separately",
+  "review_report_sha256": "8c277907d29fd0563734fdf28de2e4a211e3383fd307ca4ad585c3309dc0d8d2",
+  "evidence_directory": "/workspace/scratch/anv-security-owner-pty-helper-yugvnxqf",
+  "independent_control_sha256": "1688f27738d4eef8e5747501dee6480ddb70b742078c4d19bc77775b62cdeaeb",
+  "independent_test_exit_code": 0,
+  "independent_test_log_sha256": "f7da38b0f01ddef603e35c86688060b55e5ed478b18d80e076e49bc92e9b3654"
+}

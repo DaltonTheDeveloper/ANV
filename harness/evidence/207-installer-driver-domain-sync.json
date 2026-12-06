@@ -1,0 +1,18 @@
+{
+  "base_commit": "40e884e1241393b44926aafd21bfeee0c8983019",
+  "delta": "Only20fixedpreflight enum literals added; focusedparser control adds exact new subtype and unknown future subtype refusal. All driver function/class source text byte-identical to reviewed HEAD.",
+  "files": {
+    "harness/test_worker_installer_acceptance.py": "c16f392bad63e078c9fa117dfd83987c7ad9e005fd943e00e034c629961a70a4",
+    "harness/worker_installer_acceptance.py": "ecfff3c21b3331ab40a42f34333e61971fe63e5425fef85b0ce6b6d2d0a8c143"
+  },
+  "kind": "anv-product-installer-preflight-domain-sync-1",
+  "producer_sha256": "32e02a45db4e6d0c0972e3cdd486d6f40a43e4fe12d6d433e27708265527b2f3",
+  "validation": {
+    "all_runtime_function_and_class_source_body_parity": "PASS",
+    "corrected_product_native_installation": "pending",
+    "focused_changed_template_and_domain_control": "PASS1/0.014s",
+    "git_diff_check": "PASS",
+    "producer_driver_domain_static_ast_parity": "PASS31labels; no product import",
+    "python_compile": "PASS"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "baseline": "a8c650016dbd8b95408616b71e347642102a7221",
+  "snapshot": "/workspace/scratch/anv-security-bound-slave-829i1o77",
+  "initial_source_sha256": {
+    "internal/guard/work_changes_metadata.go": "24baf3178d9ca7d0055cfb7f3468b0b9220d28fa0f0ed28004faedc2c01ba699",
+    "internal/guard/work_changes_native_linux.go": "6f82568200ef852c17a8a545ad3da74aa9922c864ef4988a87945972f2698181",
+    "internal/guard/work_changes_read_linux.go": "78d67f8780ebd2562ea325af4c857291c14e415a602e234f325236f479c04a45",
+    "internal/guard/work_changes_propagation_linux_test.go": "c1b7ab9794769a3c9b3bc8bb36bbef7dd08c2518ed2c62155bf79283bed5decb",
+    "internal/guard/work_changes_observer_linux_test.go": "423a6a0bee7746fe986a582304572caabe74302f636840ad6395b29864a4786d",
+    "internal/guard/work_changes_test.go": "84814ce1613aba33dee26eb4c37c0f034d731fe0e9083c5a8c8c789150b7b243",
+    "harness/probe/changes_linux.go": "dea0363fa6320311e2d49bd8cab9c19924122eee5f00cc09de1907f44bc837bc",
+    "harness/probe/main.go": "cc714c4efa6a793c216310225c57f3627e11f9c56169e9906584eb061ff0dbd3",
+    "harness/reviewed_controls.py": "b33ea484ed25885a9c32f9e691a36382348b94088cca89cb31088e346dcd1956",
+    "harness/test_reviewed_controls.py": "439f669f317dcadff0beb621fff880a78be990864f08038b99d913d1d7333418",
+    "harness/reviewed_workspace.py": "6a0aee5da0ac59dd26c6e18e4f181a8645de23dc0524ed839027c52454fc9831",
+    "harness/reviewed_workspace.sh": "1e00531ca45a103d36290abe457f8807c080d5c9c1902d0f24dde285d9d5a672",
+    "docs/design/NATIVE_REVIEWED_WORKSPACE.md": "06a808fdb42da7d4dc365f7b2ed6e8c3ed5782f7116a5e9ebaa5ac30e0a069ac",
+    "SECURITY.md": "80b5505403334215b48b88d4c8d9611524c10886bd40a3efafcaed83d78c3123",
+    "docs/design/THREAT_MODEL.md": "28d7caa2cfd84adf4372f99a65438963c16d409ef9b32afe0577620b3633082a"
+  },
+  "fixed_source_sha256": {
+    "internal/guard/work_changes_metadata.go": "24baf3178d9ca7d0055cfb7f3468b0b9220d28fa0f0ed28004faedc2c01ba699",
+    "internal/guard/work_changes_native_linux.go": "6f82568200ef852c17a8a545ad3da74aa9922c864ef4988a87945972f2698181",
+    "internal/guard/work_changes_read_linux.go": "78d67f8780ebd2562ea325af4c857291c14e415a602e234f325236f479c04a45",
+    "internal/guard/work_changes_propagation_linux_test.go": "c1b7ab9794769a3c9b3bc8bb36bbef7dd08c2518ed2c62155bf79283bed5decb",
+    "internal/guard/work_changes_observer_linux_test.go": "423a6a0bee7746fe986a582304572caabe74302f636840ad6395b29864a4786d",
+    "internal/guard/work_changes_test.go": "84814ce1613aba33dee26eb4c37c0f034d731fe0e9083c5a8c8c789150b7b243",
+    "harness/probe/changes_linux.go": "dea0363fa6320311e2d49bd8cab9c19924122eee5f00cc09de1907f44bc837bc",
+    "harness/probe/main.go": "cc714c4efa6a793c216310225c57f3627e11f9c56169e9906584eb061ff0dbd3",
+    "harness/reviewed_controls.py": "b33ea484ed25885a9c32f9e691a36382348b94088cca89cb31088e346dcd1956",
+    "harness/test_reviewed_controls.py": "439f669f317dcadff0beb621fff880a78be990864f08038b99d913d1d7333418",
+    "harness/reviewed_workspace.py": "7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+    "harness/reviewed_workspace.sh": "1e00531ca45a103d36290abe457f8807c080d5c9c1902d0f24dde285d9d5a672",
+    "docs/design/NATIVE_REVIEWED_WORKSPACE.md": "06a808fdb42da7d4dc365f7b2ed6e8c3ed5782f7116a5e9ebaa5ac30e0a069ac",
+    "SECURITY.md": "80b5505403334215b48b88d4c8d9611524c10886bd40a3efafcaed83d78c3123",
+    "docs/design/THREAT_MODEL.md": "28d7caa2cfd84adf4372f99a65438963c16d409ef9b32afe0577620b3633082a"
+  },
+  "control_sha256": {
+    "security_propagation_controls.py": "4809b66bd634d76cce237d6367612cd6692863d67937247443b7f0a75c527d64",
+    "security-propagation-before.log": "a860daff97b408b9483fa164a0a3f24f71e0a72de915bf1df56603045f9f715c",
+    "security-propagation-fixed.log": "1df322445504238816e9ed6a850a5617dc2f189646c947fd8dbdf97c7221fc6d",
+    "security_bound_slave_test.go": "e531ec278778b55d3d976fde8c9499720a6fbaedb0796ed629313c0287dc346e"
+  },
+  "results": {
+    "focused_go_race": "PASS1.029s",
+    "independent_go_race": "PASS1.017s",
+    "python_groups": "PASS5groups0.158s",
+    "receipt_corruptions": 15,
+    "false_capture_before_accepted": true,
+    "false_capture_fixed_accepted": false,
+    "new_native_root_controls_executed": false
+  },
+  "report_sha256": "e3673601a25c076841c9a1eac5e01d72c80affcfe806a0bfbdb72d93b005dbf6",
+  "pre_refresh_report_sha256": "6c4facbd8a9112816e73af6a796d35420f86d55356f85c2aa22430b522abccfd",
+  "pre_refresh_manifest_sha256": "f14e77c158ae3683d215d0d7dd888c2890f4d0816f21ca7c41fcd7d4bc7dff07",
+  "final_refresh_source_sha256": {
+    "internal/guard/work_changes_metadata.go": "24baf3178d9ca7d0055cfb7f3468b0b9220d28fa0f0ed28004faedc2c01ba699",
+    "internal/guard/work_changes_native_linux.go": "6f82568200ef852c17a8a545ad3da74aa9922c864ef4988a87945972f2698181",
+    "internal/guard/work_changes_read_linux.go": "78d67f8780ebd2562ea325af4c857291c14e415a602e234f325236f479c04a45",
+    "internal/guard/work_changes_propagation_linux_test.go": "2b5b14b720044c1f56bb3546e52f547f838f61071be8634a813ef4ee1a4e871f",
+    "internal/guard/work_changes_observer_linux_test.go": "423a6a0bee7746fe986a582304572caabe74302f636840ad6395b29864a4786d",
+    "internal/guard/work_changes_test.go": "84814ce1613aba33dee26eb4c37c0f034d731fe0e9083c5a8c8c789150b7b243",
+    "harness/probe/changes_linux.go": "305405cf71ecff37950e66d764b52de16249edbd75ed20ca9b0b8753e11fa4cf",
+    "harness/probe/main.go": "cc714c4efa6a793c216310225c57f3627e11f9c56169e9906584eb061ff0dbd3",
+    "harness/reviewed_controls.py": "1f172ec68dd2a6946f12792153227d3caa741922c4fc1499412cafc25d29ba1a",
+    "harness/test_reviewed_controls.py": "9566f50779ee3d6f0aac4313537bff19956459a8161ca0eac8deeda09990f07d",
+    "harness/reviewed_workspace.py": "7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+    "harness/reviewed_workspace.sh": "1e00531ca45a103d36290abe457f8807c080d5c9c1902d0f24dde285d9d5a672",
+    "docs/design/NATIVE_REVIEWED_WORKSPACE.md": "4969264ac07f2ead95d6a7a8ba70164c362c390161ee09bf1b4fc942af7893e7",
+    "SECURITY.md": "5433a4633d5b208f099982c3503fd5e1ba227fa587fdfc80df1f49396faade63",
+    "docs/design/THREAT_MODEL.md": "28d7caa2cfd84adf4372f99a65438963c16d409ef9b32afe0577620b3633082a",
+    "docs/USER_GUIDE.md": "b7a38d198b8c062230075d8e46b9b4b7be6782b21f1d0bf8183582e988b3a847"
+  },
+  "refresh_control_sha256": {
+    "security_propagation_controls_refreshed.py": "6ed76a468cbcf6850061310a6cea21e60691f07a4d11d9f7cbeae12bbad68f35",
+    "refreshed-receipt-controls.log": "1c7ebaa1958d7fbb2053690cb206d07dabebf416a6f176be05cdf4f45cf7ca83",
+    "private-receipt-controls.log": "c2193fbfe989640eb4b66ebd0f31ce4ba3400cc968ed396da378252f6d41e969"
+  },
+  "refresh_results": {
+    "receipt_corruptions": 16,
+    "private_visibility_negatives": 3,
+    "receipt_unit_test": "PASS0.007s",
+    "go_race_propagation_test": "PASS1.024s",
+    "probe_compile": "PASS; no test files",
+    "new_root_or_guest_runtime_executed": false
+  }
+}

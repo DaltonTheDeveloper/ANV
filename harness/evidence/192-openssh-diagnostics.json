@@ -1,0 +1,23 @@
+{
+  "kind": "anv-openssh-join-closed-diagnostics-1",
+  "sha256": {
+    "harness/openssh_worker_fixture.py": "839acbf3e70e10678b8f8b01978b445e5e23bcbb0afb03ae5906628920103eca",
+    "harness/test_openssh_worker_fixture.py": "2f6b60a41306097698e84201032ece3e9644c19cd8144fb79a402ceb77af0d55",
+    "harness/online_worker_fixture.py": "97d48a8ee13ebe8944cd3bc6c60e554f54c32c8b2588218a3be015493783a6b0"
+  },
+  "classification": "DIAGNOSTIC_ONLY_NO_NATIVE_REPAIR_CLAIM",
+  "observed_prior_result": "Pinned real OpenSSH capability callback reached with valid closed facts; root producer failed at join; original precise predicate not recorded. Reused parent-verified native result; original artifact not re-read.",
+  "implementation": "Close predicate/action stage enums plus bounded read-only process state/count/UID-role and observed-tree relation summaries. Missing/unreadable child observations remain unavailable with null counts/states/roles. No raw PID/UID, cmdline, env, path, log or exception string is published. Adapter publishes closed failure public-peer-stats JSON then re-raises original failure. Result/cleanup/full-product authority stays false and no active0/join-success field is emitted.",
+  "unchanged": [
+    "All joined-process/account/config identity requirements",
+    "Existing 15-second quiescence and 10-second listener-wait bounds",
+    "Only existing exact listener pidfd SIGTERM",
+    "No new child reaping, UID/group signals, broad kill/prune or userdel authorization"
+  ],
+  "validation": {
+    "command": "PYTHONPATH=harness python3 -m unittest harness/test_openssh_worker_fixture.py -v",
+    "result": "9 local inert controls PASS0.005s; compile/diff checks PASS",
+    "native_daemon_or_provider_operation": false
+  },
+  "next": "Independent scoped source review then actual native root run to identify the lifecycle predicate. Adopted zombie or outside-tree PAM process remains hypothesis only; any ownership-scoped terminal-child reaping change requires separate proposal/review."
+}

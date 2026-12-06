@@ -1,0 +1,25 @@
+from pathlib import Path
+import hashlib,json
+s=Path(__file__).parent
+base=(s/'baseline-podman_exec_tty_linux.go.txt').read_text()
+current=(s/'internal/guard/podman_exec_tty_linux.go').read_text()
+def function(src): return src[src.index('func (g *journaledPodman) execTTY('):]
+def branch(src):
+ start=src.index('\tif result.code >= 125 {'); end=start+src[start:].index('{')+1; depth=1
+ while depth:
+  depth+=(src[end]=='{')-(src[end]=='}');end+=1
+ return start,end
+a=function(base);b=function(current)
+lo,hi=branch(a); old=a[lo:hi]
+def project(b):
+ b=b.replace('(result podmanExecResult, cleanup podmanSealedCleanup, err error)', '(result podmanExecResult, err error)',1)
+ assert b.count('\townerCtx := ctx // sealing revokes the linked actor lifetime\n')==1
+ b=b.replace('\townerCtx := ctx // sealing revokes the linked actor lifetime\n','',1)
+ lo,hi=branch(b); b=b[:lo]+old+b[hi:]
+ b=b.replace('return result, nil, nil','return result, nil').replace('return result, nil,','return result,')
+ return b
+assert project(b)==a
+mutants={'native_gate_removed':b.replace('if g.native(ctx, false) != nil {','if false {',1), 'terminal_finish_removed':b.replace('closed := terminal.finish()','closed := error(nil)',1),'ack_changed':b.replace('g.publishLive(ctx, "exec-terminal-ack", "")','g.publishLive(ctx, "pause-ack", "")',1),'accepted_flag_not_reset':b.replace('g.w.execBlocked = false','g.w.execBlocked = true',1)}
+for name,src in mutants.items():
+ assert src!=b and project(src)!=a,name
+print(json.dumps({'projection_exact':True,'baseline_function_sha256':hashlib.sha256(a.encode()).hexdigest(),'return_tuple_normalizations':b.count('return result, nil,'),'mutations_refused':list(mutants)},indent=2))

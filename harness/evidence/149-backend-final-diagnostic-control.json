@@ -1,0 +1,46 @@
+{
+  "scope": "extracted exact retained diagnostic assertions only",
+  "source_sha256": "e53ee7184faa3f1ed439c3784193db91a437be6b1c1ec0b8ecd8ef20879f3071",
+  "results": [
+    {
+      "case": "valid",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "case": "wrong-tx",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "extra-line",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "missing-newline",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "wrong-prefix",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "oversized",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "wrong-hash",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "trailing",
+      "expected": false,
+      "accepted": false
+    }
+  ]
+}

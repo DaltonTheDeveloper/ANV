@@ -1,0 +1,21 @@
+{
+  "scope": "phase172 static diagnostic implementation review, four source files",
+  "reviewed_source_sha256": {
+    "internal/nativeapp/bundle.go": "a18f2eb40ef02f15970be21a0d57218b3052c22f71b3d50a3bcef00719bfa4a4",
+    "internal/nativeapp/diagnostics_test.go": "452f7584b326fce2dab755c18fc2dab4be9e8bc6e37e22eb3cadec01d4d9dc4c",
+    "internal/nativeapp/primitives_windows_test.go": "d63641967107f34d383b8ad68f775c3179524ef410a28d1d1b29450ef5455cb1",
+    "harness/native_core.py": "7afb5e1677de2355ba3972878d9f812abbb58d605bb9cb18866e6c50f7ef8410"
+  },
+  "snapshot": "/workspace/scratch/anv-172-backend-final-t5pv15vm",
+  "production_projection": {
+    "path": "/workspace/scratch/anv-172-backend-final-t5pv15vm/production-projection.json",
+    "sha256": "ccf176a9f3972eb6961f3aec050c8b91acb1e1849b55ab235dfd39282badd9f5"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-172-backend-final.md",
+    "sha256": "a617153bc12f006af8e25e729d5b3a20e7edb40b6307a1012f03e68ce0b72cf2"
+  },
+  "finding_status": "one Low Windows primitive logging/mandatory-fact/close issue remains in this exact snapshot; production diagnostic parity confirmed",
+  "independent_execution": "text projection only; no Go/native/provider tests",
+  "limits": "original Windows failures unknown cause/unqualified; no native repair/runtime/secret grant"
+}

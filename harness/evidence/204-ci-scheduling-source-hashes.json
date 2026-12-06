@@ -1,0 +1,19 @@
+{
+  "files": {
+    ".github/workflows/backend-discovery.yml": "efd41285fb57cba4265f2188d33a4bf7500efcd0b4a4400e8b62fdd185af99a2",
+    ".github/workflows/dependency-workspace.yml": "496559a77a498c6118ee51efd5d637500c9a64fb1e97449284abb47b0a2fe765",
+    ".github/workflows/native.yml": "b8ff77054120395e98f196aa8659ef8fba1891d8707eaf38a6dc5c9a69a431f3",
+    ".github/workflows/podman-pty.yml": "298cca1c5294a2f63dbe252ec3d31258137dbb0cc25d75c68c5afcebac9a5095",
+    ".github/workflows/podman-work.yml": "42fb58261fccbbf687c0a5b9907f21ddafe9f202a1964bb8319c73b0c6191470",
+    ".github/workflows/pty-workspace.yml": "ad7e970bbeb3b2a76c51a984faa1127bfd1d97aa129b39c2db6c3c121bebd848",
+    ".github/workflows/publication-matrix.yml": "b72ec579ad92ffd359ec2692cfff0a142b67a7d1463097c8a24ff9e85cc2d7ee",
+    ".github/workflows/reviewed-workspace.yml": "3205e9a145a1a40c5929ec8db33459ba9d841e5a1eefc4d1ef2ab01cfa5e5928",
+    ".github/workflows/verify.yml": "d553240119f430680479e9768b3d03b8e5102a99a01c93eebe1978bf644e2248"
+  },
+  "only_mutation": {
+    "from": "cancel-in-progress: false",
+    "to": "cancel-in-progress: ${{ github.event_name == 'pull_request' }}"
+  },
+  "tests_jobs_deadlines_permissions_and_gate_definitions_changed": false,
+  "canceled_runs_qualify": false
+}

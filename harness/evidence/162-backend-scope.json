@@ -1,0 +1,13 @@
+{
+  "baseline": "0100041be5d9eb40dcc8cea5e0330ffba7edcf3c",
+  "files": [
+    ".gitignore",
+    ".github/workflows/native.yml",
+    ".github/workflows/verify.yml",
+    "harness/completion.py",
+    "harness/native_inspection.py",
+    "harness/test_native_inspection.py",
+    "harness/test_source_archive.py",
+    "scripts/assemble-candidate.py"
+  ]
+}

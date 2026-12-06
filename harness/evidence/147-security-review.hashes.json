@@ -1,0 +1,37 @@
+{
+  "baseline": "21a53bb36e92f3af8ee7012d86ec4aad9c3ea664",
+  "scope": "static post-run plan/signer refusal fixture and offline marker controls only",
+  "source_files": {
+    "internal/guard/podman_work_acceptance_linux_test.go": {
+      "sha256": "4f81393263496194e18b5ece1f7063b6dd3539314452f4bb067796b531b49d68",
+      "baseline_sha256": "710b92a5c2c6ae504803b8783a596ab05a5489ab926aba9f3acd9d44e285fd0b"
+    },
+    "harness/podman_work_pty.py": {
+      "sha256": "01843876362fd282c38af5f780d574594e1f56d15e2a8cb822d970ceb7a65d66",
+      "baseline_sha256": "eb55f632fa891a3da9e88522762040e2b8c2936ec32982948cb92e9692223639"
+    },
+    "harness/podman_discovery.py": {
+      "sha256": "cf8abb2b09df7fbf4c23895de22d74143e651741cd27d0d6a609009a899f1ea5",
+      "baseline_sha256": "feba939cc2e4c4b1cdb764d40f81fa1dd7fd06ba6c210243f0c45de63503409a"
+    },
+    ".github/workflows/podman-pty.yml": {
+      "sha256": "7f9695ac4ac7043b278c7a478871ebdcb26cbceda277516d3e0dcbbb603c76b3",
+      "baseline_sha256": "ce68c408aa87e383b87c1c458573bde061bed4a14ecdf5b821ce7069be2e3cba"
+    }
+  },
+  "finding_f1_status": "corrected; initial unmeasured constant documented",
+  "workflow_other_bytes_equal_baseline": true,
+  "git_diff_check_passed": true,
+  "native_provider_network_privileged_operations": false,
+  "controls": {
+    "command": "python3 /workspace/scratch/anv-147-security-controls.py",
+    "source": "/workspace/scratch/anv-147-security-controls.py",
+    "source_sha256": "19603deb1e0a1d8d818a7e87fb031158f673c5f9bc13d39195e186c8e2c82442",
+    "log": "/workspace/scratch/anv-147-security-controls.log",
+    "log_sha256": "625f5b33d84a73c761d5a6c8d2dde851e04bd202314c9f7c4164686a7e3eaec9",
+    "passed": 20,
+    "positives": 4,
+    "negatives": 16
+  },
+  "report_sha256": "b5e79a0b900456d19cb314cc7ff5adba5807a6dd7bdcdb116c58ca8783054f25"
+}

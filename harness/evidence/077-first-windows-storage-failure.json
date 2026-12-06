@@ -1,0 +1,53 @@
+{
+  "source_commit": "6fa7850b837906a44ffe18bef4e8a16e48d3dd70",
+  "classification": "FAILED_NATIVE_WINDOWS_V2_INTENT_CREATION",
+  "full_product_completion": false,
+  "observations": [
+    {
+      "architecture": "amd64",
+      "run_id": 46822232093,
+      "job_id": 143258522668,
+      "job_conclusion": "failure",
+      "top_level_v2_failures": [
+        "--- FAIL: TestV2JournalNativeProcessDeathLease (0.11s)",
+        "--- FAIL: TestV2JournalNativeReplacementAndTailLimits (0.43s)",
+        "--- FAIL: TestV2JournalRecordBudgetPreservesExactCleanup (0.21s)",
+        "--- FAIL: TestV2JournalSharedDirectoryCapacityRefuses (0.10s)",
+        "--- FAIL: TestV2JournalPendingKnownCIDIsCleanupOnly (0.50s)",
+        "--- FAIL: TestV2JournalCanonicalStorageLifecycle (0.08s)",
+        "--- FAIL: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading (1.60s)",
+        "--- FAIL: TestV2JournalPublicationFailuresPermanentlyPoison (0.90s)",
+        "--- FAIL: TestV2JournalCanonicalAndNativeCustodyRefusals (2.48s)"
+      ],
+      "decoded_log_path": "harness/evidence/077-first-windows-amd64-job.log",
+      "decoded_log_sha256": "da51c71cf04e46addd7f9c7fde66b28c1965a7bec8bd57c4ab2220ced11fcc4c",
+      "decoded_log_normalization": "CRLF to LF; strip trailing whitespace; one terminal LF",
+      "parsed_stdout_path": "harness/evidence/077-first-windows-amd64-tests.txt"
+    },
+    {
+      "architecture": "arm64",
+      "run_id": 46822232093,
+      "job_id": 143258523174,
+      "job_conclusion": "failure",
+      "top_level_v2_failures": [
+        "--- FAIL: TestV2JournalNativeProcessDeathLease (0.17s)",
+        "--- FAIL: TestV2JournalNativeReplacementAndTailLimits (2.10s)",
+        "--- FAIL: TestV2JournalRecordBudgetPreservesExactCleanup (0.15s)",
+        "--- FAIL: TestV2JournalSharedDirectoryCapacityRefuses (0.11s)",
+        "--- FAIL: TestV2JournalPendingKnownCIDIsCleanupOnly (0.51s)",
+        "--- FAIL: TestV2JournalCanonicalStorageLifecycle (0.13s)",
+        "--- FAIL: TestV2JournalUnknownAllocationsAndCleanupOnlyLoading (1.96s)",
+        "--- FAIL: TestV2JournalPublicationFailuresPermanentlyPoison (0.87s)",
+        "--- FAIL: TestV2JournalCanonicalAndNativeCustodyRefusals (3.32s)"
+      ],
+      "decoded_log_path": "harness/evidence/077-first-windows-arm64-job.log",
+      "decoded_log_sha256": "13b914ab02544a704f922bef5023354df557e8a6af7531e2c0fe0d0528faab45",
+      "decoded_log_normalization": "CRLF to LF; strip trailing whitespace; one terminal LF",
+      "parsed_stdout_path": "harness/evidence/077-first-windows-arm64-tests.txt"
+    }
+  ],
+  "symptom": "Both actual native Windows targets refuse V2 intent construction. Generic guard errors do not preserve exact original failing OS operation. Tests failing at fixture creation do not qualify their later controls.",
+  "suspected_cause": "baseCurrent read the empty common lease through a second handle while native LockFileEx holds its byte range. A metadata-only size/native-identity check avoids any competing content read; exact native behavior/new-source qualification pending.",
+  "remediation_scope": "Empty private reservation checked by Stat.Size and actual named/held private native identity; lock, owner ACL, single link and nonreuse preserved. Windows-only synthetic diagnostic records competing empty read outcome separately. No public/provider authority added.",
+  "follow_up": "Actual be812 Windows lock/metadata probe and narrowed remaining fixture failure preserved in077-second-windows-root-fixture-failure.json. Initial failed6fa outcomes remain failed."
+}

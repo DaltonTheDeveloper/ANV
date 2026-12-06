@@ -1,0 +1,206 @@
+{
+  "application_branch_source": "c01348d520fb6e9872ce76c7ed26a75faba8e0c1",
+  "scope": "actual six-native core/lifecycle/key-files/install/uninstall/tamper controls; full product still BLOCKED",
+  "service_zip_and_internal_checksums_verified": true,
+  "two_clean_native_builds_per_target_verified_in_ci": true,
+  "cross_host_six_binary_equality_verified": true,
+  "records": [
+    {
+      "run": 46754990645,
+      "id": 15545237695,
+      "digest": "sha256:634d60d45f14d19f0f76908cca14c310dd690ee6f94b9eb1a0230de5526bd6c3",
+      "source_commit": "a45e8e66b1b1ddaa6ae689e5a155809506127d78",
+      "targets": [
+        {
+          "target": "linux/amd64",
+          "candidate_sha256": "ecb605815e9404d71231431a69e1e4cd0856d78739e4379813b33c0df8372408",
+          "runner_identity": "GitHub Actions 1000003840",
+          "runner_observations": {
+            "system": "linux",
+            "architecture": "amd64",
+            "kernel": "7.0.0-1020-azure",
+            "execution_method": "native",
+            "translated": false
+          },
+          "toolchain": "go version go1.27.4 linux/amd64",
+          "profile": "native=linux/amd64\nCGO_ENABLED=0\n",
+          "report_sha256": "a6dc84b35907dc341cc81a3f924c44068faebc0dd84b4d70c7558aa48fef55f0"
+        },
+        {
+          "target": "linux/arm64",
+          "candidate_sha256": "ede1a046483f0f2deb62b5efff6200a4da12a358453a8a582b75542e9032fba7",
+          "runner_identity": "GitHub Actions 1000003844",
+          "runner_observations": {
+            "system": "linux",
+            "architecture": "arm64",
+            "kernel": "7.0.0-1020-azure",
+            "execution_method": "native",
+            "translated": false
+          },
+          "toolchain": "go version go1.27.4 linux/arm64",
+          "profile": "native=linux/arm64\nCGO_ENABLED=0\n",
+          "report_sha256": "50085d7ab2b5321a57bd7f438ab7e27cde53751161f21f101353eacdd205f3d2"
+        },
+        {
+          "target": "darwin/amd64",
+          "candidate_sha256": "08384e62070aeb75293a28cfab1344ca1515391443d98b94bb5d12ce99694060",
+          "runner_identity": "GitHub Actions 1000003842",
+          "runner_observations": {
+            "system": "darwin",
+            "architecture": "amd64",
+            "kernel": "24.6.0",
+            "execution_method": "native",
+            "translated": false
+          },
+          "toolchain": "go version go1.27.4 darwin/amd64",
+          "profile": "native=darwin/amd64\nCGO_ENABLED=1\n",
+          "report_sha256": "3be29405c39e0d8c75c0105251f146ae0d93ca11ea281bfdfdc94eb2911768c1"
+        },
+        {
+          "target": "darwin/arm64",
+          "candidate_sha256": "78da60654d4dcdceb804e207d3087da71aebd5511266fcd82a617dc6229e38bc",
+          "runner_identity": "GitHub Actions 1000003846",
+          "runner_observations": {
+            "system": "darwin",
+            "architecture": "arm64",
+            "kernel": "24.6.0",
+            "execution_method": "native",
+            "translated": false
+          },
+          "toolchain": "go version go1.27.4 darwin/arm64",
+          "profile": "native=darwin/arm64\nCGO_ENABLED=1\n",
+          "report_sha256": "6aff185efb2b093c1bcdcdc3b23674b90364957cb1ede0b43e77616cc3ae1ed6"
+        },
+        {
+          "target": "windows/amd64",
+          "candidate_sha256": "545fd3f0dd777601731de5c367e7ab0097102d2a42420be92db25dfd71fe9409",
+          "runner_identity": "GitHub Actions 1000003843",
+          "runner_observations": {
+            "system": "windows",
+            "architecture": "amd64",
+            "kernel": "2025Server",
+            "execution_method": "native",
+            "translated": false
+          },
+          "toolchain": "go version go1.27.4 windows/amd64",
+          "profile": "native=windows/amd64\nCGO_ENABLED=0\n",
+          "report_sha256": "12673c11b0dee0ce17d96a88972f6817b8e396d7c3539407b8476b3fcf079b79"
+        },
+        {
+          "target": "windows/arm64",
+          "candidate_sha256": "a1b40188e043bf50600620d40b8e15682eac95b855ecbb60a7be5ad69a79fbd5",
+          "runner_identity": "GitHub Actions 1000003841",
+          "runner_observations": {
+            "system": "windows",
+            "architecture": "arm64",
+            "kernel": "11",
+            "execution_method": "native",
+            "translated": false
+          },
+          "toolchain": "go version go1.27.4 windows/arm64",
+          "profile": "native=windows/arm64\nCGO_ENABLED=0\n",
+          "report_sha256": "20c9d3c3b523cedb0ccc57f079c45001102334b6a68709ea6bccf47d72c0229c"
+        }
+      ]
+    },
+    {
+      "run": 46754977679,
+      "id": 15545317290,
+      "digest": "sha256:9a98457796c5141a68cfee131945872d07b62820ec47d744ca042e894252afe9",
+      "source_commit": "c01348d520fb6e9872ce76c7ed26a75faba8e0c1",
+      "targets": [
+        {
+          "target": "linux/amd64",
+          "candidate_sha256": "ecb605815e9404d71231431a69e1e4cd0856d78739e4379813b33c0df8372408",
+          "runner_identity": "GitHub Actions 1000003835",
+          "runner_observations": {
+            "system": "linux",
+            "architecture": "amd64",
+            "kernel": "7.0.0-1018-aws",
+            "execution_method": "native",
+            "translated": false
+          },
+          "toolchain": "go version go1.27.4 linux/amd64",
+          "profile": "native=linux/amd64\nCGO_ENABLED=0\n",
+          "report_sha256": "b70dea46420d2abe236ae6a875cc879c80c8acd4ae0683a46168f5f0933faccd"
+        },
+        {
+          "target": "linux/arm64",
+          "candidate_sha256": "ede1a046483f0f2deb62b5efff6200a4da12a358453a8a582b75542e9032fba7",
+          "runner_identity": "GitHub Actions 1000003828",
+          "runner_observations": {
+            "system": "linux",
+            "architecture": "arm64",
+            "kernel": "7.0.0-1020-azure",
+            "execution_method": "native",
+            "translated": false
+          },
+          "toolchain": "go version go1.27.4 linux/arm64",
+          "profile": "native=linux/arm64\nCGO_ENABLED=0\n",
+          "report_sha256": "6ab9612ccf1efa5ba429deeff8275b01042c7bce80eeb68db0dd9f2c1d5157d4"
+        },
+        {
+          "target": "darwin/amd64",
+          "candidate_sha256": "08384e62070aeb75293a28cfab1344ca1515391443d98b94bb5d12ce99694060",
+          "runner_identity": "GitHub Actions 1000003826",
+          "runner_observations": {
+            "system": "darwin",
+            "architecture": "amd64",
+            "kernel": "24.6.0",
+            "execution_method": "native",
+            "translated": false
+          },
+          "toolchain": "go version go1.27.4 darwin/amd64",
+          "profile": "native=darwin/amd64\nCGO_ENABLED=1\n",
+          "report_sha256": "2e9a7d16b9dd40a8204af28ba83f357048d5ed6d70b1eb83caf29db060ebafa4"
+        },
+        {
+          "target": "darwin/arm64",
+          "candidate_sha256": "78da60654d4dcdceb804e207d3087da71aebd5511266fcd82a617dc6229e38bc",
+          "runner_identity": "GitHub Actions 1000003825",
+          "runner_observations": {
+            "system": "darwin",
+            "architecture": "arm64",
+            "kernel": "24.6.0",
+            "execution_method": "native",
+            "translated": false
+          },
+          "toolchain": "go version go1.27.4 darwin/arm64",
+          "profile": "native=darwin/arm64\nCGO_ENABLED=1\n",
+          "report_sha256": "af27a564399018da5582e770a3a8dd85a7c4f0d7962d71cd2c8461397d60bfd3"
+        },
+        {
+          "target": "windows/amd64",
+          "candidate_sha256": "545fd3f0dd777601731de5c367e7ab0097102d2a42420be92db25dfd71fe9409",
+          "runner_identity": "GitHub Actions 1000003834",
+          "runner_observations": {
+            "system": "windows",
+            "architecture": "amd64",
+            "kernel": "2025Server",
+            "execution_method": "native",
+            "translated": false
+          },
+          "toolchain": "go version go1.27.4 windows/amd64",
+          "profile": "native=windows/amd64\nCGO_ENABLED=0\n",
+          "report_sha256": "a908a6c739c1b323a327921f5601b895cdab22ea42441cedcc17ff532e68013f"
+        },
+        {
+          "target": "windows/arm64",
+          "candidate_sha256": "a1b40188e043bf50600620d40b8e15682eac95b855ecbb60a7be5ad69a79fbd5",
+          "runner_identity": "GitHub Actions 1000003829",
+          "runner_observations": {
+            "system": "windows",
+            "architecture": "arm64",
+            "kernel": "11",
+            "execution_method": "native",
+            "translated": false
+          },
+          "toolchain": "go version go1.27.4 windows/arm64",
+          "profile": "native=windows/arm64\nCGO_ENABLED=0\n",
+          "report_sha256": "9755946990c3a1bef2f59935c0843df3d394a67455b066fa6c132a75a188cdcf"
+        }
+      ]
+    }
+  ],
+  "publication_authorized": false
+}

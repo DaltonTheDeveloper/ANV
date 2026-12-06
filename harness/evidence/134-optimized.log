@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/ANV/harness/verify_workspace_candidate.py", line 24, in <module>
+    from reviewed_candidate import reviewed_report
+  File "/workspace/ANV/harness/reviewed_candidate.py", line 13, in <module>
+    raise RuntimeError('Optimized Python cannot verify reviewed artifacts')
+RuntimeError: Optimized Python cannot verify reviewed artifacts

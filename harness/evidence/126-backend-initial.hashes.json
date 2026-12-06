@@ -1,0 +1,29 @@
+{
+  "scope": "126 early read-only backend implementation compatibility review; no actual daemon/native qualification",
+  "base_commit": "40c6d3f76ccf859999745ed816602f7bc684c831",
+  "sha256": {
+    "/workspace/scratch/anv-126-backend-letjfzyw/daemon_daemon_unix.go": "19710248ef96da50cabb93fb68996ceb07ece5df62a224015b925afb3f5ca0b3",
+    "/workspace/scratch/anv-126-backend-letjfzyw/final-focused-controls.log": "e294ba93d240fe21f053e3969b8d75acfee937098e4ce4d2c8bed1e586e30323",
+    "/workspace/scratch/anv-126-backend-letjfzyw/final-source-hashes.json": "8687bde9d0e28b1fb951c405f5580449120aa762ab056be02a8d90569e0e44b5",
+    "/workspace/scratch/anv-126-backend-letjfzyw/fixed-controls.log": "f115eedb186ea2dce00b0d6f36e9732d61ed540c0e3b483b55ab5a3d752b68c1",
+    "/workspace/scratch/anv-126-backend-letjfzyw/initial-controls.log": "0aed5525bd36d31b4e295de6575f5135700f4c791940c16da3b052a079b53991",
+    "/workspace/scratch/anv-126-backend-letjfzyw/initial-hashes.json": "ca90e4b12886e16b7ac9d5ce821b9b974ef1ec00c2a2eec9182be6de61a7cc5d",
+    "/workspace/scratch/anv-126-backend-letjfzyw/initial-source/internal/guard/work_changes_metadata.go": "7f35c78d6c29433b1e25a782aa87bdfb5f9c7c2cc2ac771e5aed80cc0251331b",
+    "/workspace/scratch/anv-126-backend-letjfzyw/initial-source/internal/guard/work_changes_native_linux.go": "6497ab2a9972c2e1d97fe6566fcd611db79decc656c263674500cc34db886044",
+    "/workspace/scratch/anv-126-backend-letjfzyw/internal/guard/backend126_test.go": "513f175b502a5e10d9a230e4e84bfd2ecc2f6f3a52f9d8736c0eb42dae6d12bb",
+    "/workspace/scratch/anv-126-backend-letjfzyw/latest-focused-controls.log": "07506ebe7699c2a5b627d83dba4c42ce3785c41aa96079cbdc1691c7eee423e2",
+    "/workspace/scratch/anv-126-backend-letjfzyw/pkg_idtools_idtools.go": "54c81c556ccdb2bfcf1793860acf88b75208dc15b1b17b68b6c903ddc2d4330b",
+    "/workspace/scratch/anv-126-backend-letjfzyw/pkg_idtools_idtools_unix.go": "3d3c1651f3516bc1b7bd5ba1e16fff9cd450da598109fbadcc47e8384e49f706",
+    "/workspace/scratch/anv-126-backend-letjfzyw/post-compat-fix-source/internal/guard/work_changes_native_linux.go": "f3acc3c3b04a1b34d7afdeb460b7736d004d2ee59fe1c3a41cd877c5a875e2ed",
+    "/workspace/scratch/anv-126-backend-letjfzyw/reviewed-source/cmd/anv/work_changes.go": "7f458a22e58fc09df39964e6f25c11e9b736c9e8951a5e60ee4cc9ced701c39b",
+    "/workspace/scratch/anv-126-backend-letjfzyw/reviewed-source/internal/guard/work.go": "1262200b42be6e12fb49be583cc337c0c8f978d50a7a6bc1566f4bcb024c61e1",
+    "/workspace/scratch/anv-126-backend-letjfzyw/reviewed-source/internal/guard/work_changes.go": "1c6e878c8c351ee087855b91851e5d2705d5a25701afb56209d0c4c021c3ad97",
+    "/workspace/scratch/anv-126-backend-letjfzyw/reviewed-source/internal/guard/work_changes_metadata.go": "d247080bc855eceb1fa8d1c03852d74ad78bd7088fb9c39f8f1c6bcf45a544cb",
+    "/workspace/scratch/anv-126-backend-letjfzyw/reviewed-source/internal/guard/work_changes_native_linux.go": "a7f7cefc2923ad05e2830080078dbf2bde143a8f778e30e3c42ef42d0164c97e",
+    "/workspace/scratch/anv-126-backend-letjfzyw/reviewed-source/internal/guard/work_changes_other.go": "6439b293fa52f0c1b951aef924052fd5f290b0c9202183e68aca2bc5e32c1462",
+    "/workspace/scratch/anv-126-backend-letjfzyw/reviewed-source/internal/guard/work_changes_read_linux.go": "78d67f8780ebd2562ea325af4c857291c14e415a602e234f325236f479c04a45",
+    "/workspace/scratch/anv-126-backend-letjfzyw/reviewed-source/internal/guard/work_changes_test.go": "ade3c2f1884f3c79f56863d90ed73424d44fcf28dce2d56636483e71b4784f2a",
+    "/workspace/scratch/anv-126-backend-letjfzyw/reviewed-source/internal/stage/changes.go": "b10451b61f55bcabb4cda4d9a84f57f41bf2fc290399129944829d840e6c212c",
+    "/workspace/scratch/anv-126-backend-letjfzyw/volume_local_local_unix.go": "b7d61773b0995a15ba042e938347bffe99114f59e33870e543f10bd239d8c239"
+  }
+}

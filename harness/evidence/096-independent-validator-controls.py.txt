@@ -1,0 +1,41 @@
+from pathlib import Path
+import ast,base64,copy,hashlib,json,re
+s=Path('/workspace/scratch/anv-forward-fixture-final-review-gqpsa72a')
+module=ast.parse((s/'harness/podman_discovery.py').read_text());fn=next(n for n in module.body if isinstance(n,ast.FunctionDef) and n.name=='validate_forward_prototype')
+ns=dict(base64=base64,hashlib=hashlib,json=json,re=re);exec(compile(ast.Module(body=[fn],type_ignores=[]),'<review-validator>','exec'),ns);validate=ns[fn.name]
+x=json.loads((s/'fixture-records.json').read_text());binding=x['binding'];original_tx='1'*32;tx=binding['transaction'];image=binding['image'].removeprefix('sha256:');expected=dict(binding,transaction=original_tx);cid='c'*64;ids=x['exec_ids'];raw=[base64.b64decode(v) for v in x['records']];records=[json.loads(v) for v in raw]
+states=[('intent','',''),('intent','',''),('volume-start','',''),('volume-ack','',''),('container-start','',''),('container-ack','',''),('starting','start',''),('running','','')]
+for eid in ids:states += [('running','exec-create',''),('running','exec-created',eid),('running','exec-start',eid),('running','','')]
+states += [('running','pause',''),('paused','',''),('paused','unpause',''),('running','','')]
+def prefix(count):
+ phase,pending,eid=states[count-1]
+ return dict(record_count=count,tail_kind=records[count-1]['kind'],tail_sha256=hashlib.sha256(raw[count-1]).hexdigest(),phase=phase,pending=pending,execution_id=eid,valid=True)
+events=[];conn=0
+route='/v4.9.3/libpod/'
+def request(count,method,resource,status):
+ global conn
+ conn+=1;p=prefix(count)
+ events.extend([dict(stage='request-write',connection=conn,prefix=p,method=method,resource=route+resource),dict(stage='response-header',connection=conn,prefix=p,status=status)])
+for resource,status in [('images/'+image+'/json',200),('volumes/anv-work-'+tx+'/exists',404),('containers/anv-'+tx+'/exists?external=false',404)]:request(2,'GET',resource,status)
+posts={3:('volumes/create',201),5:('containers/create',201),7:('containers/'+cid+'/start',204),21:('containers/'+cid+'/pause',204),23:('containers/'+cid+'/unpause',204)}
+for create,start,eid in zip([9,13,17],[11,15,19],ids):posts[create]=('containers/'+cid+'/exec',201);posts[start]=('exec/'+eid+'/start',101)
+for count in range(3,25):
+ for stage in ['file-sync','file-close','directory-sync']:events.append(dict(stage=stage,prefix=prefix(count)))
+ if count in posts:request(count,'POST',*posts[count])
+ if count in [9,11,13,15,17,19]:request(count,'GET','exec/'+ids[[9,11,13,15,17,19].index(count)//2]+'/json',200)
+ if count==22:request(count,'GET','containers/'+cid+'/archive?path=%2Fwork%2Fselected.txt',200)
+r=dict(classification='BASIC_FORWARD_ORDER_PROTOTYPE_ONLY',transaction=tx,container=cid,volume='anv-work-'+tx,binding=binding,records=x['records'],trace=events,commands=[dict(execution_id=eid,exit_code=code,terminal=True,wire=dict(status=101,content_type='tcp',upgrade='application/vnd.docker.multiplexed-stream',connection='Upgrade')) for eid,code in zip(ids,[0,1,124])],original_identity=x['original_identity'],same_original_session=True,selected_export_verified=True,local_handles_closed=True,legacy_cleanup_refused=True,reopened_forward_refused=True,transaction_reuse_refused=True,administrator_exact_teardown=True,administrator_scope='separate-fixture-normal-acknowledged-receipts-only',producer_cleanup_requests=0,provider_order_qualified=False,full_fault_matrix_qualified=False,action_barrier=False,provider_recovery=False,workspace_admission=False)
+def renumber(trace):
+ ids=[e['connection'] for e in trace if e['stage']=='request-write'];m={old:n+1 for n,old in enumerate(ids)}
+ for e in trace:
+  if 'connection' in e:e['connection']=m[e['connection']]
+def accepted(report):
+ try:validate(report,image,original_tx,expected);return True
+ except (AssertionError,KeyError,TypeError,ValueError):return False
+out={'synthetic_valid_control':accepted(r)};assert out['synthetic_valid_control']
+a=copy.deepcopy(r);drop={e['connection'] for e in a['trace'] if e.get('method')=='GET' and '/exec/' in e.get('resource','')};a['trace']=[e for e in a['trace'] if e.get('connection') not in drop];renumber(a['trace']);out['all_exec_inspect_trace_omitted_accepted']=accepted(a)
+a=copy.deepcopy(r);initial=a['trace'][:6];del a['trace'][:6];i=next(i for i,e in enumerate(a['trace']) if e['stage']=='response-header' and e['prefix']['record_count']==3)+1;a['trace'][i:i]=initial;renumber(a['trace']);out['all_preflight_gets_after_first_post_accepted']=accepted(a)
+a=copy.deepcopy(r);moved=[e for e in a['trace'] if e['prefix']['record_count']==4 and e['stage'] in ['file-close','directory-sync']];a['trace']=[e for e in a['trace'] if e not in moved];i=next(i for i,e in enumerate(a['trace']) if e['stage']=='response-header' and e['prefix']['record_count']==5)+1;a['trace'][i:i]=moved;out['previous_ack_close_dirsync_after_next_post_accepted']=accepted(a)
+a=copy.deepcopy(r);a['trace']=[e for e in a['trace'] if not(e['stage']=='directory-sync' and e['prefix']['record_count']==3)];out['missing_begin_directory_sync_rejected']=not accepted(a)
+a=copy.deepcopy(r);e=next(e for e in a['trace'] if e['stage']=='request-write' and e['method']=='POST');e['prefix']=prefix(2);out['wrong_post_begin_prefix_rejected']=not accepted(a)
+(s/'synthetic-validator-positive.json').write_text(json.dumps(r,indent=2)+'\n');(s/'review-harness-controls.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out,indent=2))

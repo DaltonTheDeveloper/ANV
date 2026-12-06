@@ -1,0 +1,36 @@
+from pathlib import Path
+import ast, copy, json
+path=Path('/workspace/scratch/anv-retirement-image-review-m2newkcp/harness/podman_discovery.py')
+tree=ast.parse(path.read_text(),filename=str(path))
+checks=[n for n in ast.walk(tree) if isinstance(n,ast.Assert) and 'retirement[' in ast.unparse(n.test)]
+code=compile(ast.fix_missing_locations(ast.Module(body=checks,type_ignores=[])),str(path), 'exec')
+identity={'pid':42,'birth':'123','cgroup':'/synthetic/libpod-'+('c'*64)}
+retirement={'locator':{'container_id':'c'*64,'init':identity,'binding':{'transaction':'a'*32,'image':'sha256:'+('d'*64)},'cgroup_mount_id':25},'running':{'init_retired':False,'domain':'populated','retired_snapshot':False},'after_normal_acknowledged_delete':{'init_retired':True,'domain':'absent','retired_snapshot':True},'changed_identity_refusals':dict.fromkeys(['boot','service','profile','root','mount','ancestor','leaf'],True),'action_barrier':False,'cleanup_authority':False,'separate_synthetic_kernel_tree_controls':dict.fromkeys(['separate_synthetic_tree_not_captured_container','direct_empty_but_descendant_populated_refused','whole_domain_empty_snapshot','exact_final_leaf_absence_snapshot','replaced_leaf_refused','missing_ancestor_refused','replaced_ancestor_refused','exact_synthetic_tree_cleanup'],True)}
+def run(r):exec(code,{'retirement':r,'operation':{'container':'c'*64,'kernel_measurements':[{'identity':identity}]},'token':'a'*32,'image':'d'*64})
+run(retirement)
+cases={
+'missing_image':lambda r:r['locator']['binding'].pop('image'),
+'bare_image':lambda r:r['locator']['binding'].__setitem__('image','d'*64),
+'changed_image':lambda r:r['locator']['binding'].__setitem__('image','sha256:'+('e'*64)),
+'doubled_image_prefix':lambda r:r['locator']['binding'].__setitem__('image','sha256:sha256:'+('d'*64)),
+'empty_image':lambda r:r['locator']['binding'].__setitem__('image',''),
+'missing_cleanup_fact':lambda r:r['separate_synthetic_kernel_tree_controls'].pop('exact_synthetic_tree_cleanup'),
+'false_cleanup_fact':lambda r:r['separate_synthetic_kernel_tree_controls'].__setitem__('exact_synthetic_tree_cleanup',False),
+'false_descendant_fact':lambda r:r['separate_synthetic_kernel_tree_controls'].__setitem__('direct_empty_but_descendant_populated_refused',False),
+'false_identity_refusal':lambda r:r['changed_identity_refusals'].__setitem__('boot',False),
+'after_populated':lambda r:r['after_normal_acknowledged_delete'].__setitem__('domain','populated'),
+'after_not_retired':lambda r:r['after_normal_acknowledged_delete'].__setitem__('retired_snapshot',False),
+'running_marked_retired':lambda r:r['running'].__setitem__('retired_snapshot',True),
+'action_barrier_claimed':lambda r:r.__setitem__('action_barrier',True),
+'cleanup_authority_claimed':lambda r:r.__setitem__('cleanup_authority',True),
+'other_transaction':lambda r:r['locator']['binding'].__setitem__('transaction','b'*32),
+'other_container':lambda r:r['locator'].__setitem__('container_id','d'*64),
+'other_init':lambda r:r['locator'].__setitem__('init',{}),
+'zero_mount':lambda r:r['locator'].__setitem__('cgroup_mount_id',0),
+}
+for name,mutate in cases.items():
+ r=copy.deepcopy(retirement);mutate(r)
+ try:run(r)
+ except (AssertionError,KeyError):print('PASS reject',name)
+ else:raise AssertionError('harness accepted '+name)
+print('PASS positive synthetic assertion control; assertions='+str(len(checks))+' negatives='+str(len(cases)))

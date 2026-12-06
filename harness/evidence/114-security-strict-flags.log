@@ -1,0 +1,12 @@
+=== RUN   TestSecurityPTYFlagRefusalAndOwnedCLOEXEC
+=== RUN   TestSecurityPTYFlagRefusalAndOwnedCLOEXEC/blocking
+=== RUN   TestSecurityPTYFlagRefusalAndOwnedCLOEXEC/nonblock
+=== RUN   TestSecurityPTYFlagRefusalAndOwnedCLOEXEC/async
+=== RUN   TestSecurityPTYFlagRefusalAndOwnedCLOEXEC/both
+--- PASS: TestSecurityPTYFlagRefusalAndOwnedCLOEXEC (4.09s)
+    --- PASS: TestSecurityPTYFlagRefusalAndOwnedCLOEXEC/blocking (1.02s)
+    --- PASS: TestSecurityPTYFlagRefusalAndOwnedCLOEXEC/nonblock (1.02s)
+    --- PASS: TestSecurityPTYFlagRefusalAndOwnedCLOEXEC/async (1.03s)
+    --- PASS: TestSecurityPTYFlagRefusalAndOwnedCLOEXEC/both (1.02s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	5.128s

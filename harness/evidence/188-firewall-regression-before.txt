@@ -1,0 +1,6 @@
+=== RUN   TestOnlineFirewallCapturedKernelTCPShape
+    online_firewall_kernel_test.go:26: actual captured TCP/IP payload schema refused
+--- FAIL: TestOnlineFirewallCapturedKernelTCPShape (0.00s)
+FAIL
+FAIL	github.com/DaltonTheDeveloper/ANV/internal/guard	0.006s
+FAIL

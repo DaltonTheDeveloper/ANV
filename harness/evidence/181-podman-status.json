@@ -1,0 +1,19 @@
+{
+  "source": "c836ec7ddf02798abd56fb992648ab74957708f5",
+  "run_id": 47246697584,
+  "scope": "API status only; corresponding original ZIPs/source/receipts retained separately",
+  "jobs": [
+    {
+      "id": 144754031643,
+      "name": "podman-finite-work-amd64-remote-signed",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144754031929,
+      "name": "podman-finite-work-arm64-remote-signed",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}

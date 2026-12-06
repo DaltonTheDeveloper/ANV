@@ -1,0 +1,19 @@
+{
+  "snapshot": "/workspace/scratch/anv198-composed-unicode-review-3p02c7g8",
+  "files": {
+    "internal/ownerterminal/terminal_conpty_windows_test.go": "ec756f1b6edb05eb5be2afa14be08c1a125287730fe0c9d75f3f90eea061e5eb",
+    "internal/ownerterminal/terminal_keys_windows.go": "38ea2f8e56fcd2e6234a59542eb3279e1465093b62958753282a5f818e3433ec",
+    "internal/ownerterminal/terminal_windows_test.go": "eb61caa7a726940b94b78c14e58c786cee8315c0400ba4b576997a8ac0d56339"
+  },
+  "author_manifest_sha256": "061a5416e23f175d20642fa420fc539956edb26f370c12260ae746809c605ad0",
+  "report": "/workspace/scratch/anv198-composed-unicode-independent-review.md",
+  "report_sha256": "c9aab9a47696601169e68a0b19ebbaeba09281d2105ba7a3367895d2808002dc",
+  "verdict": "no scoped blocker",
+  "validation": {
+    "exact_inert_decoder_cases": 17,
+    "malformed_and_viewport_controls": "PASS",
+    "race_seconds": 1.018,
+    "native_windows_executed": false,
+    "historical_artifacts_replayed": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "anv192-windows-installer-diagnostics-security-review-1",
+  "review_sha256": "d677d4a9a99feb1ed63f706e2431f32c317f6a3a2f2f2faef8ba0341c73eb4ee",
+  "source_sha256": {
+    "harness/online_agent_acceptance.py": "f7462edc09eadeb277c5772c2fbbad112869b9fc440aa4227b4681624a0545a5",
+    "harness/test_online_agent_acceptance.py": "3948981f7ff670445fafa2dda0215e22838e5a6daa1d6a455e1d5a98f282d1aa",
+    "packaging/Install-Anv.ps1": "2657af67d20e32f6c2ba244f3db012f19f4235e47f8072692cdb16ba1f5064de"
+  },
+  "validation": "new isolated diagnostic/privacy test PASS0.001s; no PowerShell/Windows execution"
+}

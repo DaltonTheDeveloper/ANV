@@ -1,0 +1,19 @@
+{
+  "reviewed_application_source": "153258cc4b9e4dd8d4cd156589aadfcf32e2675c",
+  "final_source_sha256": {
+    "internal/guard/retirement.go": "73d2e3456e070e3f79a723e1ab760f36ff16332dffcc58a935eaae8a2f20f465",
+    "internal/guard/retirement_linux.go": "6286a5c215c18d38097b94d06600787a9c00767cc7bee7cee4fe57cd01d29fea",
+    "internal/guard/retirement_other.go": "782c6d40528084e3479aa38ae50412ab7d72addf5f23f8cf9874c0ba75761d4b",
+    "internal/guard/retirement_test.go": "cdb676cedeb562b3a585e46dec2a26746e0e58648ac0c5f41ad9a73a34ad99c4",
+    "internal/guard/retirement_linux_test.go": "e086779e3c245839f5a2b4681ad53744e93de09379896c30a50d40704b40bc7d",
+    "internal/guard/retirement_other_test.go": "4499530205e525b36c47e34647e5935435c75da6eb53666e967200e0334b7102",
+    "internal/guard/podman_operations_acceptance_test.go": "70ac0c3ea12f5e01d81625e4e7f12f1e8eb0606fdad467fac3968e24a7d1261f",
+    "harness/native_core.py": "0e5ae1535a6f7a9d5210033e62c8892b87f367e751c04e965734c60125531077",
+    "harness/podman_discovery.py": "a2315884aa2f8cf86c171327201178bcc348290b46e0eb0f20f08b2547c49da8"
+  },
+  "core_static_report": "081-independent-retirement-core-review.md",
+  "core_static_report_sha256": "2ea456304cb99d1d83bd269048eafb0d743ef64a0c129bf2d89a626524f7fd01",
+  "fixture_report": "081-independent-retirement-fixture-review.md",
+  "fixture_report_sha256": "d0f3c90aa4419995ddaa76e96839bb110c5edbd024b8f0b3ccc64910a92d169f",
+  "scope": "Core static3files with referenced helper assumptions; isolated fixture/harness controls and compilation, plus later independently recorded actual CI083/artifacts084. No full-product security/barrier/provider recovery certification."
+}

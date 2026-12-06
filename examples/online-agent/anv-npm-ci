@@ -1,0 +1,163 @@
+#!/usr/local/bin/python3
+"""Offline approved-cache install; project/package code runs only in ANV's guest.
+
+This convenience tool does not establish sandbox admission. The guard remains
+authoritative. --test executes the project's test script; --allow-scripts also
+permits install and pre/post test hooks, all as untrusted guest code.
+"""
+import argparse
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import tempfile
+import time
+
+ROOT=Path('/opt/anv')
+WORK=Path('/work')
+NPM='/usr/local/bin/npm'
+NAME=r'(?:@[a-z0-9][a-z0-9._-]{0,63}/)?[a-z0-9][a-z0-9._-]{0,127}'
+VERSION=r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?'
+PACKAGE_LIMIT=8<<20
+TOTAL_LIMIT=32<<20
+
+
+def unique(pairs):
+    value={}
+    for key,item in pairs:
+        if key in value:raise ValueError('Duplicate JSON key')
+        value[key]=item
+    return value
+
+
+def read_file(path,limit,trusted=False):
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC)
+    try:
+        first=os.fstat(fd)
+        if not stat.S_ISREG(first.st_mode) or first.st_nlink!=1 or not 1<=first.st_size<=limit:
+            raise ValueError('Bounded regular npm input required')
+        if trusted and (first.st_uid!=0 or first.st_mode&0o222):raise ValueError('Immutable root-owned cache required')
+        data=bytearray()
+        while len(data)<=limit:
+            part=os.read(fd,min(65536,limit+1-len(data)))
+            if not part:break
+            data.extend(part)
+        fields=lambda s:(s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+        if fields(first)!=fields(os.fstat(fd)) or len(data)!=first.st_size:raise ValueError('Npm input changed')
+        return bytes(data)
+    finally:os.close(fd)
+
+
+def protected_directory(path,uid):
+    info=path.lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid!=uid or info.st_mode&0o022:
+        raise ValueError('Protected npm directory required')
+
+
+def approved_cache():
+    for path in [Path('/'),ROOT.parent,ROOT,ROOT/'npm-archives']:protected_directory(path,0)
+    value=json.loads(read_file(ROOT/'npm-cache.json',65536,True),object_pairs_hook=unique)
+    fields={'kind','node_base','approved_lock_sha256','packages','archive_bytes','max_packages','max_archive_bytes','max_total_archive_bytes'}
+    if not isinstance(value,dict) or set(value)!=fields or value['kind']!='anv-immutable-public-npm-cache-1':raise ValueError('Exact immutable cache manifest required')
+    if not isinstance(value['node_base'],str) or not re.fullmatch(r'node:22-bookworm-slim@sha256:[0-9a-f]{64}',value['node_base']):raise ValueError('Pinned Node tooling required')
+    for name,expected in [('max_packages',16),('max_archive_bytes',PACKAGE_LIMIT),('max_total_archive_bytes',TOTAL_LIMIT)]:
+        if type(value[name]) is not int or value[name]!=expected:raise ValueError('Exact cache bounds required')
+    if not isinstance(value['approved_lock_sha256'],str) or not re.fullmatch('[0-9a-f]{64}',value['approved_lock_sha256']):raise ValueError('Cache lock digest required')
+    rows=value['packages']
+    if not isinstance(rows,list) or not 1<=len(rows)<=16:raise ValueError('Bounded cache inventory required')
+    approved={}
+    total=0
+    for row in rows:
+        if not isinstance(row,dict) or set(row)!={'name','version','url','integrity','file','bytes','sha256'}:raise ValueError('Closed archive pin required')
+        if not isinstance(row['name'],str) or not re.fullmatch(NAME,row['name']) or not isinstance(row['version'],str) or len(row['version'])>64 or not re.fullmatch(VERSION,row['version']):raise ValueError('Canonical package identity required')
+        if row['url']!='https://registry.npmjs.org/'+row['name']+'/-/'+row['name'].rsplit('/',1)[-1]+'-'+row['version']+'.tgz':raise ValueError('Exact registry URL required')
+        if not isinstance(row['integrity'],str) or not row['integrity'].startswith('sha512-'):raise ValueError('SHA512 integrity required')
+        digest=base64.b64decode(row['integrity'][7:],validate=True)
+        if len(digest)!=64 or base64.b64encode(digest).decode()!=row['integrity'][7:] or row['file']!=digest.hex()+'.tgz':raise ValueError('Content-addressed SHA512 required')
+        if type(row['bytes']) is not int or not 1<=row['bytes']<=PACKAGE_LIMIT or not isinstance(row['sha256'],str) or not re.fullmatch('[0-9a-f]{64}',row['sha256']):raise ValueError('Bounded archive digest required')
+        data=read_file(ROOT/'npm-archives'/row['file'],PACKAGE_LIMIT,True)
+        if len(data)!=row['bytes'] or hashlib.sha512(data).digest()!=digest or hashlib.sha256(data).hexdigest()!=row['sha256']:raise ValueError('Immutable archive mismatch')
+        total+=len(data)
+        identity=(row['name'],row['version'])
+        if identity in approved:raise ValueError('Duplicate archive identity')
+        approved[identity]=row
+    if type(value['archive_bytes']) is not int or total!=value['archive_bytes'] or total>TOTAL_LIMIT:raise ValueError('Cache total mismatch')
+    return approved
+
+
+def validate_lock(package_raw,lock_raw,approved):
+    package=json.loads(package_raw,object_pairs_hook=unique)
+    lock=json.loads(lock_raw,object_pairs_hook=unique)
+    if not isinstance(package,dict) or 'workspaces' in package or not isinstance(lock,dict):raise ValueError('Registry-only project required')
+    if set(lock)!={'name','version','lockfileVersion','requires','packages'} or type(lock['lockfileVersion']) is not int or lock['lockfileVersion']!=3 or lock['requires'] is not True:raise ValueError('Npm v3 package lock required')
+    inventory=lock['packages']
+    if not isinstance(inventory,dict) or '' not in inventory or not 2<=len(inventory)<=17:raise ValueError('Bounded flat locked dependency tree required')
+    allowed_fields={'version','resolved','integrity','license','engines','bin','dependencies','optionalDependencies','peerDependencies','peerDependenciesMeta','dev','optional','devOptional','hasInstallScript','name'}
+    def specs(table):
+        if not isinstance(table,dict) or len(table)>16:raise ValueError('Bounded registry dependency table required')
+        for name,spec in table.items():
+            if not re.fullmatch(NAME,name) or not isinstance(spec,str) or not 1<=len(spec)<=128 or not re.fullmatch('[0-9A-Za-z.*+^~<>=| -]+',spec):raise ValueError('Local/git/workspace/alias dependency refused')
+    for source in [package,inventory['']]:
+        if not isinstance(source,dict) or 'workspaces' in source:raise ValueError('Closed registry workspace required')
+        for key in ['dependencies','devDependencies','optionalDependencies','peerDependencies']:
+            if key in source:specs(source[key])
+    for path,row in inventory.items():
+        if path=='':continue
+        if not isinstance(path,str) or not path.startswith('node_modules/') or not re.fullmatch(NAME,path[len('node_modules/'):]):raise ValueError('Only flat canonical registry locks supported')
+        name=path[len('node_modules/'):]
+        if not isinstance(row,dict) or not set(row)<=allowed_fields or not {'version','resolved','integrity'}<=set(row):raise ValueError('Closed resolved package pin required')
+        pin=approved.get((name,row['version'])) if isinstance(row['version'],str) else None
+        if pin is None or row['resolved']!=pin['url'] or row['integrity']!=pin['integrity'] or ('name' in row and row['name']!=name):raise ValueError('Locked registry package is not approved')
+        for field in ['dependencies','optionalDependencies','peerDependencies']:
+            if field in row:specs(row[field])
+    return package,lock
+
+
+def run(allow_scripts=False,test=False):
+    if not __debug__ or os.getuid()!=65534 or os.geteuid()!=65534 or Path.cwd()!=WORK:raise ValueError('ANV guest working directory required')
+    if os.path.lexists(WORK/'.npmrc'):raise ValueError('Project npm configuration refused')
+    approved=approved_cache()
+    package_raw=read_file(WORK/'package.json',1<<20)
+    lock_raw=read_file(WORK/'package-lock.json',1<<20)
+    validate_lock(package_raw,lock_raw,approved)
+    private_home=WORK/'.anv-home'
+    protected_directory(private_home,65534)
+    private=Path(tempfile.mkdtemp(prefix='npm-',dir=private_home))
+    for name in ['home','tmp','cache']:(private/name).mkdir(mode=0o700)
+    for name in ['user.npmrc','global.npmrc']:
+        with (private/name).open('xb') as stream:os.fchmod(stream.fileno(),0o600)
+    env={'PATH':'/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin','HOME':str(private/'home'),'TMPDIR':str(private/'tmp'),'LC_ALL':'C'}
+    common=['--offline','--no-audit','--no-fund','--registry=https://registry.npmjs.org/',
+            '--cache='+str(private/'cache'),'--userconfig='+str(private/'user.npmrc'),
+            '--globalconfig='+str(private/'global.npmrc'),'--script-shell=/bin/sh','--loglevel=error']
+    deadline=time.monotonic()+75
+    def command(args,cwd):
+        remaining=deadline-time.monotonic()
+        if remaining<=0:raise ValueError('Offline npm deadline exceeded')
+        child=subprocess.run([NPM,*args],cwd=cwd,env=env,stdin=subprocess.DEVNULL,close_fds=True,timeout=remaining)
+        if child.returncode!=0:raise ValueError('Offline npm command refused')
+    for pin in approved.values():command(['cache','add',str(ROOT/'npm-archives'/pin['file']),*common,'--ignore-scripts'],private)
+    command(['ci',*common,'--ignore-scripts='+('false' if allow_scripts else 'true')],WORK)
+    if read_file(WORK/'package.json',1<<20)!=package_raw or read_file(WORK/'package-lock.json',1<<20)!=lock_raw or os.path.lexists(WORK/'.npmrc'):raise ValueError('Project npm inputs changed')
+    if test:command(['run','test',*common,'--ignore-scripts='+('false' if allow_scripts else 'true')],WORK)
+    os.write(1,b'ANV_APPROVED_OFFLINE_NPM_INSTALL'+(b'_AND_TEST' if test else b'')+b'_PASS\n')
+    return 0
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--allow-scripts',action='store_true',help='Explicitly run untrusted install and pre/post test hooks inside this guard')
+    parser.add_argument('--test',action='store_true',help='Execute the untrusted project test script; pre/post hooks require --allow-scripts')
+    args=parser.parse_args()
+    return run(args.allow_scripts,args.test)
+
+
+if __name__=='__main__':
+    try:raise SystemExit(main())
+    except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError):
+        os.write(2,b'ANV_APPROVED_OFFLINE_NPM_REFUSED\n')
+        raise SystemExit(77)

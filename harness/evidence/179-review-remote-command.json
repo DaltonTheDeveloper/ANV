@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/workspace/scratch/toolchain/go/bin/go",
+    "test",
+    "-mod=readonly",
+    "-race",
+    "./internal/remotework",
+    "-run",
+    "^(TestJournalControlPrefixPreservesGuestStderr|TestCapabilityRequiresOriginalPublicResult)$",
+    "-count=1"
+  ],
+  "exit_code": 0,
+  "scope": "two string/result-only unit groups; no backend/native root fixture"
+}

@@ -1,0 +1,16 @@
+package guard
+import("bytes";"errors";"io";"testing")
+type reviewZeroProgress struct{zero int;r io.Reader}
+func(r *reviewZeroProgress)Read(p []byte)(int,error){if r.zero>0{r.zero--;return 0,nil};return r.r.Read(p)}
+func TestSecurityStreamingReaderParityEdges(t *testing.T){
+ for _,last:=range []error{io.EOF,io.ErrUnexpectedEOF,errors.New("synthetic final failure")}{
+  r:=&toolReadControl{source:&toolZeroReader{remaining:serviceToolByteLimit,terminal:last}}
+  digest,e:=streamServiceToolDigest(r)
+  if last==io.EOF{if e!=nil||digest!="254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917"{t.Fatal("cap finalEOF")}}else if e==nil||digest!=""{t.Fatal("cap plus nonEOF error accepted")}
+  if r.read!=serviceToolByteLimit||r.maximum>64<<10||r.writerUsed{t.Fatal("bounded read")}
+ }
+ data:=[]byte("synthetic finite zero progress")
+ r:=&reviewZeroProgress{zero:5,r:bytes.NewReader(data)};got,e:=streamServiceToolDigest(r)
+ legacy,e2:=io.ReadAll(io.LimitReader(&reviewZeroProgress{zero:5,r:bytes.NewReader(data)},serviceToolByteLimit+1))
+ if e!=nil||e2!=nil||got!=serviceDigest(legacy)||!bytes.Equal(legacy,data){t.Fatal("finite zero progress diverged")}
+}

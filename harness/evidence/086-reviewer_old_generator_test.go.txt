@@ -1,0 +1,16 @@
+package guard
+import("encoding/json";"fmt";"os";"strings";"testing")
+func TestGeneratePreExtensionJournal(t *testing.T){
+ var records [][]byte;s:=v2JournalState{};b:=v2TestBinding()
+ kinds:=[]string{"intent","volume-start","volume-ack","container-start","container-ack","start-begin","start-ack","exec-begin","exec-ack","container-remove-begin","container-absent","volume-remove-begin","volume-absent","done"}
+ for n,kind:=range kinds{
+  r:=v2Record{Domain:v2JournalDomain,Sequence:n,File:fmt.Sprintf("unix:77:%d",100+n),Kind:kind}
+  if n==0{r.Intent=&v2Intent{Binding:b,Root:"unix:1:2",Marker:"unix:1:6",Lease:"unix:1:7"}}else{var previous v2Record;json.Unmarshal(records[n-1],&previous);r.PreviousFile=previous.File;r.PreviousSHA=serviceDigest(records[n-1])}
+  if kind=="container-ack"{r.CID=strings.Repeat("c",64)};if kind=="start-ack"{r.Parent=v2TestParent()}
+  var e error;s,e=applyV2Record(s,r,b);if e!=nil{t.Fatal(kind,e)}
+  raw,e:=json.Marshal(r);if e!=nil{t.Fatal(e)};records=append(records,raw)
+ }
+ if !s.done{t.Fatal("old model completion")}
+ var output []byte;for _,raw:=range records{output=append(output,raw...);output=append(output,'\n')}
+ if e:=os.WriteFile("/workspace/scratch/anv-native-start-review-regenerated-legacy.jsonl",output,0600);e!=nil{t.Fatal(e)}
+}

@@ -1,0 +1,24 @@
+{
+  "kind": "anv-trusted-application-diagnostic-harness-review-1",
+  "files": {
+    "harness/trusted_application_acceptance.py": "c787399540160868bc21dde6bc75274ca879952e42f9a0c48632b6b8d1a17a4e",
+    "harness/test_trusted_application_acceptance.py": "84299db2fad37a931b81bf3207751f7b5cee6ef467efe50ee9e7a5b294a373f1"
+  },
+  "author_freeze_sha256": "c4e091de82d170c15eb7d3fe3b2734a90b2568769095c06996ac9518b0ff5b53",
+  "producer_packet_sha256": "f0320705e1011a33f296e13bee6f9fbff09a1d9dbcb33b672fdbb6b548858602",
+  "producer_interface_snapshot": {
+    "internal/trustedapplication/failure.go": "fcf145a976233eedc5c645f25203bf338ad6e0419db8fb5a8afab834ebc41afb",
+    "internal/guard/application_failure.go": "1bf115d0aadf5b3de4302ff2733f49ce6bc5fff98d2cce4dd445141915f4add6",
+    "cmd/anv/trusted_application.go": "aa5cf3f19d9dc9f7764798bd7ec420c5642b5b570cc9ffc83e40d02e051fed90"
+  },
+  "enum_counts": {
+    "client": 32,
+    "worker": 28,
+    "guard": 82
+  },
+  "new_copied_controls": "5 PASS0.006s",
+  "independent_failure_partial_and_framing_contrasts": 269,
+  "prior_oracles_and_13_controls_replayed": false,
+  "native_root_container_provider_or_model_execution": false,
+  "authority": false
+}

@@ -1,0 +1,70 @@
+package vault
+
+import (
+ "bytes"
+ "context"
+ "encoding/base64"
+ "encoding/json"
+ "fmt"
+ "os"
+ "path/filepath"
+ "strings"
+ "testing"
+)
+
+func security160Archive() *originalArchive {
+ return &originalArchive{Version:2, SourceOS:"linux",SourceRoot:"/synthetic",SourceIdentity:"source-id",Originals:[]archivedOriginal{{"a.env","id-a",[]byte("A=synthetic\n")},{"z.env","id-z",[]byte("Z=synthetic\n")}}}
+}
+func TestSecurity160V1ExactCanonicalCompatibility(t *testing.T) {
+ type oldArchive struct {Version int `json:"version"`;SourceOS string `json:"source_os"`;SourceRoot string `json:"source_root"`;SourceIdentity string `json:"source_identity"`;OriginalRelative string `json:"original_relative"`;OriginalIdentity string `json:"original_identity"`;Raw []byte `json:"raw"`}
+ old:=oldArchive{1,"linux","/synthetic","source-id","a.env","id-a",[]byte("A=synthetic\n")}
+ before,e:=json.Marshal(old);if e!=nil {t.Fatal(e)}
+ current:=originalArchive{Version:old.Version,SourceOS:old.SourceOS,SourceRoot:old.SourceRoot,SourceIdentity:old.SourceIdentity,OriginalRelative:old.OriginalRelative,OriginalIdentity:old.OriginalIdentity,Raw:old.Raw}
+ after,e:=json.Marshal(current);if e!=nil||!bytes.Equal(before,after)||bytes.Contains(after,[]byte("originals")){t.Fatal("V1 canonical bytes changed")}
+ var decoded originalArchive
+ if canonicalDecode(before,&decoded)!=nil {t.Fatal("old canonical payload refused")};defer decoded.clear()
+ values,e:=decoded.values();if e!=nil||len(values)!=1||values["A"]!="synthetic"{t.Fatal("V1 values changed")}
+ explicit:=append(append([]byte{},before[:len(before)-1]...),[]byte(",\"originals\":null}")...)
+ if canonicalDecode(explicit,&originalArchive{})==nil {t.Fatal("V1 alternate explicit null accepted")}
+}
+func TestSecurity160PartialDecodeClear(t *testing.T) {
+ good,_:=json.Marshal(security160Archive())
+ badUnknown:=append(append([]byte{},good[:len(good)-1]...),[]byte(",\"unexpected\":true}")...)
+ badBase64:=bytes.Replace(good,[]byte(base64.StdEncoding.EncodeToString([]byte("Z=synthetic\n"))),[]byte("%%%"),1)
+ for _,raw:=range [][]byte{badUnknown,badBase64} {
+  var partial originalArchive
+  if canonicalDecode(raw,&partial)==nil||len(partial.Originals)==0||len(partial.Originals[0].Raw)==0 {t.Fatal("partial decode not exercised")}
+  saved:=[][]byte{partial.Raw};for _,o:=range partial.Originals{saved=append(saved,o.Raw)}
+  partial.clear();for _,p:=range saved {if !bytes.Equal(p,make([]byte,len(p))){t.Fatal("decoded raw not cleared")}}
+ }
+}
+func TestSecurity160ExactRawAndArchiveBounds(t *testing.T) {
+ a:=security160Archive();a.Originals[0].Raw=append([]byte{'#'},bytes.Repeat([]byte{'x'},maxOriginalBytes-1)...);a.Originals[1].Raw=[]byte{}
+ if _,e:=a.values();e!=nil||!archiveBounded(a){t.Fatal("exact raw bound refused",e)}
+ a.Originals[0].Raw=append(a.Originals[0].Raw,'x');if _,e:=a.values();e==nil {t.Fatal("raw cap+1 accepted")}
+ a=security160Archive();a.SourceRoot="x";raw,_:=json.Marshal(a);limit:=(2<<20)-1024;a.SourceRoot+=strings.Repeat("x",limit-len(raw))
+ raw,_=json.Marshal(a);if len(raw)!=limit||!archiveBounded(a){t.Fatal("exact encoded limit refused")}
+ sealed,e:=sealFormat(bytes.Repeat([]byte{91},32),raw,archiveHeader);if e!=nil||len(sealed)>2<<20{t.Fatal("reserved envelope too small")}
+ a.SourceRoot+="x";if archiveBounded(a){t.Fatal("encoded cap+1 accepted")}
+}
+func TestSecurity160MergedCanonicalExpansionNoOutputs(t *testing.T) {
+ base:=t.TempDir();source:=filepath.Join(base,"source");if os.Mkdir(source,0700)!=nil {t.Fatal("source")}
+ var raws [2][]byte
+ for i:=0;i<8;i++ {line:=fmt.Sprintf("K%d=\"%s\"\n",i,strings.Repeat("\t",65535));raws[i/4]=append(raws[i/4],[]byte(line)...)}
+ a:=security160Archive();a.Originals[0].Raw,a.Originals[1].Raw=raws[0],raws[1]
+ values,e:=a.values();if e!=nil{t.Fatal("parser bound control",e)};canonical,_:=json.Marshal(migratedDocument{values,strings.Repeat("0",64)})
+ if len(raws[0])+len(raws[1])>maxOriginalBytes||len(canonical)<=1<<20 {t.Fatal("expansion control vacuous")}
+ for i,name:=range []string{"a.env","z.env"}{if os.WriteFile(filepath.Join(source,name),raws[i],0600)!=nil{t.Fatal("input")}}
+ dest,public:=filepath.Join(base,"private"),filepath.Join(source,".anv")
+ if MigrateMany(context.Background(),source,[]string{"a.env","z.env"},dest,public,bytes.Repeat([]byte{92},32))==nil{t.Fatal("oversize canonical values admitted")}
+ for _,p:=range []string{dest,public}{if _,e:=os.Lstat(p);!os.IsNotExist(e){t.Fatal("preflight created output")}}
+}
+func TestSecurity160MaximumOriginalCountPositive(t *testing.T) {
+ base:=t.TempDir();source:=filepath.Join(base,"source");if os.Mkdir(source,0700)!=nil{t.Fatal("source")}
+ names:=make([]string,16);for i:=range names{names[i]=fmt.Sprintf("%02d.env",i);if os.WriteFile(filepath.Join(source,names[i]),[]byte(fmt.Sprintf("K%d=synthetic%d\n",i,i)),0600)!=nil{t.Fatal("input")}}
+ dest:=filepath.Join(base,"private");key:=bytes.Repeat([]byte{93},32)
+ if e:=MigrateMany(context.Background(),source,names,dest,filepath.Join(source,".anv"),key);e!=nil{t.Fatal(e)}
+ r,e:=PrivateRoot(dest);if e!=nil{t.Fatal(e)};defer r.Close()
+ _,values,a,e:=loadGeneration(r,key,false);if e!=nil||len(values)!=16||len(a.Originals)!=16{t.Fatal("max16 archive incomplete",e)};defer a.clear()
+ for _,name:=range names{if _,e:=os.Stat(filepath.Join(source,name));e!=nil{t.Fatal("original lost")}}
+}

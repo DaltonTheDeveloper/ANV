@@ -1,0 +1,15 @@
+test_actual_finite_dual_eof_limit_deadline (test_dependency_workspace.DependencyControls.test_actual_finite_dual_eof_limit_deadline) ... ok
+test_publication_and_owned_object_refusals (test_dependency_workspace.DependencyControls.test_publication_and_owned_object_refusals) ... ANV dependency evidence unpublishable; workflow failed
+ANV dependency evidence unpublishable; workflow failed
+ANV dependency evidence unpublishable; workflow failed
+ANV dependency evidence unpublishable; workflow failed
+ok
+test_selector_setup_fault_still_joins_exact_owned_child (test_dependency_workspace.DependencyControls.test_selector_setup_fault_still_joins_exact_owned_child) ... ok
+test_stream_close_fault_still_joins_exact_owned_child (test_dependency_workspace.DependencyControls.test_stream_close_fault_still_joins_exact_owned_child) ... ok
+test_unknown_links_and_final_deadline_refuse_before_reads_or_success (test_dependency_workspace.DependencyControls.test_unknown_links_and_final_deadline_refuse_before_reads_or_success) ... ok
+test_write_or_directory_sync_failure_withholds_success (test_dependency_workspace.DependencyControls.test_write_or_directory_sync_failure_withholds_success) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.227s
+
+OK

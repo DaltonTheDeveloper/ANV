@@ -1,0 +1,62 @@
+{
+  "source_commit": "8d9f6d731e4240fd1277055c197652a2fa6609b0",
+  "initial_validator_copy": "/workspace/scratch/anv-backend-118-validator-initial-8d9f6d7.py.txt",
+  "initial_validator_sha256": "c77d7dfce24470a79ef793a7673d3c487a2e3b19cc2d5f856bdf3dd3a8d30dca",
+  "final_validator_copy": "/workspace/scratch/anv-backend-118-validator-final-8d9f6d7.py.txt",
+  "final_validator_sha256": "c22ab9545781cd70f8b9a509407bef4ffc5b2fabe73e583a426176486f4b05ac",
+  "pinned_product_source_files": {
+    "harness/workspace_pty.py": "57e8f184c4f55873ac16b0b23b22e3ca0663a5e48af3af169b83f05d42e8c477",
+    "harness/workspace.sh": "01b944a62f467f1090c394c026e80a00e555e303f0335c9929357bc750c36fc6",
+    "internal/guard/work.go": "7c5001bd6979252d12ab00369245d2d48469fc8d3fde79fa5b4a8427ec4b363a",
+    "internal/guard/work_terminal_linux.go": "57f18402a612d7c95b4d0ce488c9eef6df93c9ad9946bbf41c51cd6a9aa87166",
+    ".github/workflows/pty-workspace.yml": "2e9f5eecd921204c4a70b52faaaa4b47f0917229f9b697c87e4db7b10ef4ed58",
+    "harness/evidence/112-verify-artifacts.py": "02af440a32e0abdfbe9ba72fdd7d087edc24ca55cd818c5b7ff393572c950198",
+    "harness/evidence/112-publication-artifacts.json": "b1c4dc4c01a3827bc31d0b0c58c76b2b62b59f1226341606ed6326842437215c"
+  },
+  "scope": "Raw2PTYZIPevidence + static/extracted118validator review; no full15artifactproducer execution by reviewer; no downloaded executables run.",
+  "preserved_review_files": {
+    "anv-backend-pty-evidence-review-8d9f6d7.md": "f06d681a743607b32001d41a46c96f2dd712fa50b14f8283fd4aaf45fc5ea967",
+    "anv-backend-118-validator-initial-8d9f6d7.py.txt": "c77d7dfce24470a79ef793a7673d3c487a2e3b19cc2d5f856bdf3dd3a8d30dca",
+    "anv-backend-118-validator-final-8d9f6d7.py.txt": "c22ab9545781cd70f8b9a509407bef4ffc5b2fabe73e583a426176486f4b05ac",
+    "anv-backend-pty-evidence-initial-controls-8d9f6d7.py": "97eba8a6ce1a532680fd6ca8121f78b9cfeb91d576a3fe92b884edfb0035505c",
+    "anv-backend-pty-evidence-initial-controls-8d9f6d7.log": "069106cd64b57529b394271e85ab31536d9fde6678250900ddd9e70b6f401272",
+    "anv-backend-pty-evidence-final-controls-8d9f6d7.py": "3c5c7b1551bdc6ed5cc35b690eda70a06a58bdf7bb1b54dd5027a9507928bba7",
+    "anv-backend-pty-evidence-final-controls-8d9f6d7.log": "2128e39000f6383e2f66fc0509560d6bd36dfe794393636ca980416c03eab38b",
+    "anv-backend-pty-evidence-results-8d9f6d7.json": "7808388d160be9ba431804b9ac353c5ca5c72e828a494d29b6353abfddc3dc00",
+    "anv-backend-pty-evidence-preflight-only-snapshot-8d9f6d7.json": "f5d25472ce0ef95c84e12654029d302aa45398d02017309b5fc14eeb75d28391",
+    "anv-pty-8d9f6d7-downloads.json": "924ae7f6f89d7a58c6facd510ba2d298910d43e19c7c208aecd2f54196fd8b10"
+  },
+  "actual_pty_reports": [
+    {
+      "artifact_id": 15636451777,
+      "run_id": 46933264095,
+      "name": "pty-workspace-amd64",
+      "zip_digest": "sha256:9eacc3fcf7ddf5258840960c0fc7c6e20c4e214e9749b5ae6f47a965e83d4a97",
+      "report_sha256": "63dd6127f98b1380e6cf94d5300e2439eb0d997bed3568eee7040d707aa30b08",
+      "cases": 8,
+      "restored_and_clean": true,
+      "detach_exit_code": 1,
+      "detach_patch": false,
+      "signed_runtime_state": true,
+      "tested_development_binary_sha256": "ace73d66b554ea0184f3bf2df2e7fc8538708e52c28e29b236b59d9e36c422ed"
+    },
+    {
+      "artifact_id": 15635815822,
+      "run_id": 46933264095,
+      "name": "pty-workspace-arm64",
+      "zip_digest": "sha256:8e3f33d7f382b2d6fca130883c24c764810e05e204ed9953ba0cebf55c9af2b5",
+      "report_sha256": "018a2165b29b3b3f5b99bced81bd290043ca2edc84f68b2539af991706e780c1",
+      "cases": 8,
+      "restored_and_clean": true,
+      "detach_exit_code": 1,
+      "detach_patch": false,
+      "signed_runtime_state": true,
+      "tested_development_binary_sha256": "300650c05b2c326acae996c49a3c20b1cf1ebb568f18be7fdc91c7230b88ed1b"
+    }
+  ],
+  "commands": [
+    "python3 /workspace/scratch/anv-backend-pty-evidence-initial-controls-8d9f6d7.py",
+    "python3 /workspace/scratch/anv-backend-pty-evidence-final-controls-8d9f6d7.py"
+  ],
+  "outcome": "Both controls exit0;25 final expected outcomes plus2 actual reports pass; no full15artifact execution by reviewer."
+}

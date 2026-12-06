@@ -1,0 +1,14 @@
+=== RUN   TestFixtureRecordsActualChildOutcomeAndIO
+=== RUN   TestFixtureRecordsActualChildOutcomeAndIO/zero
+=== RUN   TestFixtureRecordsActualChildOutcomeAndIO/one
+=== RUN   TestFixtureRecordsActualChildOutcomeAndIO/signal
+=== RUN   TestFixtureRecordsActualChildOutcomeAndIO/missing
+=== RUN   TestFixtureRecordsActualChildOutcomeAndIO/io-failure
+--- PASS: TestFixtureRecordsActualChildOutcomeAndIO (0.01s)
+    --- PASS: TestFixtureRecordsActualChildOutcomeAndIO/zero (0.00s)
+    --- PASS: TestFixtureRecordsActualChildOutcomeAndIO/one (0.00s)
+    --- PASS: TestFixtureRecordsActualChildOutcomeAndIO/signal (0.00s)
+    --- PASS: TestFixtureRecordsActualChildOutcomeAndIO/missing (0.00s)
+    --- PASS: TestFixtureRecordsActualChildOutcomeAndIO/io-failure (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/harness/remotefixture	1.033s

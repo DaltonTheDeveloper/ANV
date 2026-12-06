@@ -1,0 +1,11 @@
+=== RUN   TestReviewExactSecretMaterialCannotBecomeProjectedText
+=== RUN   TestReviewExactSecretMaterialCannotBecomeProjectedText/unlock-key-copy
+    review_key_projection_test.go:37: exact private material projected: signed-loader-accepted=true exact-copy=true
+=== RUN   TestReviewExactSecretMaterialCannotBecomeProjectedText/signing-seed-copy
+    review_key_projection_test.go:37: exact private material projected: signed-loader-accepted=true exact-copy=true
+--- FAIL: TestReviewExactSecretMaterialCannotBecomeProjectedText (0.05s)
+    --- FAIL: TestReviewExactSecretMaterialCannotBecomeProjectedText/unlock-key-copy (0.02s)
+    --- FAIL: TestReviewExactSecretMaterialCannotBecomeProjectedText/signing-seed-copy (0.02s)
+FAIL
+FAIL	github.com/DaltonTheDeveloper/ANV/internal/vault	0.105s
+FAIL

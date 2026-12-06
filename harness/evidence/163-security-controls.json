@@ -1,0 +1,13 @@
+{
+  "late-eof": {
+    "explicit_regression": "accepted",
+    "current": "refused"
+  },
+  "late-wait": {
+    "explicit_regression": "accepted",
+    "current": "refused"
+  },
+  "public_project": "positive read; unknown/symlink/hardlink refused before any byte open",
+  "source_sha256": "93b0c79d51252230bb57a6f8467354d19999cc79f6d351bbf3b74706f399d6eb",
+  "scope": "pure mocked clock/owned-handle and local public-file checks; regression variants not historical full snapshots"
+}

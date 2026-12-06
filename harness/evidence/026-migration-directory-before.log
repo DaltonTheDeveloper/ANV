@@ -1,0 +1,10 @@
+--- FAIL: TestMigrationNamedDirectoryReplacementCannotComplete (0.02s)
+    --- FAIL: TestMigrationNamedDirectoryReplacementCannotComplete/source (0.01s)
+        migration_test.go:489: migration completed after named directory replacement
+        migration_test.go:492: replacement published completion
+    --- FAIL: TestMigrationNamedDirectoryReplacementCannotComplete/public-parent (0.01s)
+        migration_test.go:489: migration completed after named directory replacement
+        migration_test.go:492: replacement published completion
+FAIL
+FAIL	github.com/DaltonTheDeveloper/ANV/internal/vault	0.024s
+FAIL

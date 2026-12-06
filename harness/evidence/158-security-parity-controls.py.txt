@@ -1,0 +1,107 @@
+"""Offline exact-source normalization only; no Go/provider/native execution."""
+import hashlib,json,pathlib,re,subprocess
+root=pathlib.Path('/workspace/ANV');baseline='4fdca57cbc60e9529f628c1b68d5edbe6f8421b7'
+results={}
+def replace_one(text,new,old):
+    assert text.count(new)==1,(new[:100],text.count(new))
+    return text.replace(new,old,1)
+def check(name,text):
+    before=subprocess.check_output(['git','show',baseline+':'+name],cwd=root).decode()
+    assert text==before,name
+    results[name]={'normalized_to_exact_baseline':True,'final_source_sha256':hashlib.sha256((root/name).read_bytes()).hexdigest()}
+
+name='internal/guard/podman_exec.go';text=(root/name).read_text()
+text=replace_one(text,'''func (w *podmanLifecycle) execFiniteGated(ctx context.Context, argv []string, input []byte, held *kernelSession, gates *podmanExecGates) (result podmanExecResult, err error) {
+	stage := "finite exec gate configuration"
+	defer func() {
+		if err != nil {
+			err = podmanClosedFailure(err, stage)
+		}
+	}()
+''','''func (w *podmanLifecycle) execFiniteGated(ctx context.Context, argv []string, input []byte, held *kernelSession, gates *podmanExecGates) (podmanExecResult, error) {
+	result := podmanExecResult{}
+''')
+labels=['input/ownership admission','original native session','specification','create publication gate','create exchange','created inspect exchange','created metadata policy','created/start publication gates','authenticated attach','terminal verification','final ownership','final native session','terminal publication gate','reviewed status range']
+for label in labels:text=replace_one(text,'\tstage = "finite exec '+label+'"\n','')
+check(name,text)
+
+name='internal/guard/podman_provider.go';text=(root/name).read_text()
+text=replace_one(text,'''\tif e != nil {
+		return podmanExecResult{}, podmanStageFailure(g.fail(), "provider finite execution", e)
+	}
+	if !result.terminal || g.native(ctx, false) != nil {
+''','''\tif e != nil || !result.terminal || g.native(ctx, false) != nil {
+''')
+text=replace_one(text,'return podmanExecResult{}, podmanStageFailure(g.fail(), "provider finite terminal/native postgate", nil)','return podmanExecResult{}, g.fail()')
+check(name,text)
+
+name='internal/guard/podman_api.go';text=(root/name).read_text()
+for label in ['resource policy','request construction','status policy','JSON policy']:
+    text=replace_one(text,'return nil, podmanOperationFailure(Err, "service GET '+label+'")','return nil, Err')
+text=replace_one(text,'return nil, podmanOperationFailure(Err, "service GET: "+podmanHTTPTransportStage(child, e))','return nil, Err')
+text=replace_one(text,'''\tif e != nil {
+		return nil, podmanOperationFailure(Err, "service GET body: "+podmanHTTPTransportStage(child, e))
+	}
+	if len(b) > 65536 {
+		return nil, podmanOperationFailure(Err, "service GET body bound")
+	}
+	if current(child) != nil {
+		return nil, podmanOperationFailure(Err, "service GET identity postgate")
+	}
+''','''\tif e != nil || len(b) > 65536 || current(child) != nil {
+		return nil, Err
+	}
+''')
+check(name,text)
+
+name='internal/guard/podman_operations.go';text=(root/name).read_text()
+text=replace_one(text,'''type podmanFailureStage struct {
+	base    error
+	stage   string
+	display error // optional closed label; the original identity stays in base
+}
+
+func (e *podmanFailureStage) Error() string {
+	base := e.base
+	if e.display != nil {
+		base = e.display
+	}
+	return fmt.Sprintf("%v: %s", base, e.stage)
+}
+''','''type podmanFailureStage struct {
+	base  error
+	stage string
+}
+
+func (e *podmanFailureStage) Error() string { return fmt.Sprintf("%v: %s", e.base, e.stage) }
+''')
+text=replace_one(text,'''// Retain every original errors.Is identity without rendering an arbitrary
+// lower error's text. Only closed source labels enter stage/display.
+func podmanClosedFailure(cause error, stage string) error {
+	display := Err
+	if errors.Is(cause, errPodmanMutationUnknown) {
+		display = errPodmanMutationUnknown
+	}
+	var lower *podmanFailureStage
+	if errors.As(cause, &lower) {
+		stage += ": " + lower.stage
+	}
+	return &podmanFailureStage{base: cause, stage: stage, display: display}
+}
+
+''','')
+text=replace_one(text,'''\tif ve != nil {
+		return podmanStageFailure(Err, "controlled Podman operation readiness version read", ve)
+	}
+	if ie != nil {
+		return podmanStageFailure(Err, "controlled Podman operation readiness info read", ie)
+	}
+	if podmanAPIReadiness(version, info, w.api.provision) != nil {
+		return workRefused("controlled Podman operation readiness policy")
+	}
+''','''\tif ve != nil || ie != nil || podmanAPIReadiness(version, info, w.api.provision) != nil {
+		return workRefused("controlled Podman operation readiness")
+	}
+''')
+check(name,text)
+print(json.dumps({'scope':'static exact source parity, not runtime evidence','baseline':baseline,'results':results},indent=2))

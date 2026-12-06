@@ -1,0 +1,49 @@
+{
+  "source": "31a74a69221ec4489ac1490ee4c2d455f9f8b770",
+  "run_id": 47247919011,
+  "scope": "All6native andassembly PASS byAPIstatus; originalDebiancomponent receipts separately verified; other native/source/assemblypayloads not reread",
+  "jobs": [
+    {
+      "id": 144755835309,
+      "name": "native-darwin-amd64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144755835716,
+      "name": "native-darwin-arm64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144755835717,
+      "name": "native-linux-arm64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144755835743,
+      "name": "native-windows-amd64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144755835747,
+      "name": "native-linux-amd64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144755835832,
+      "name": "native-windows-arm64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144759806249,
+      "name": "assemble-native-candidate",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}

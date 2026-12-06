@@ -1,0 +1,44 @@
+{
+  "source_commit": "65fd6ce9f34c7a9fcb88fec07e069ccb6d65c5bf",
+  "scope": "Original failed native job logs only; no cause/cleanup/native qualification",
+  "failures": [
+    {
+      "platform": "windows/arm64",
+      "job_id": 144620215740,
+      "run_id": 47208771102,
+      "archive": "harness/evidence/172-171-windows-arm64-failure.zip",
+      "archive_sha256": "9d5fbe30cc7a3cb7fd938f30f57dc4fbac0152f544b89adc25d02407e6943195",
+      "original_job_log_sha256": "2400cf8820ad5eb787d5d75ac09781145a735443f6ef0a21ee312abc5acab0e5",
+      "original_go_stdout_sha256": "c2b85b7c927bc3c6e093fe601c39221ed3f1456f91353a580ce16baa2df63549",
+      "checkout_lines": [
+        "d2be057"
+      ],
+      "commit_lines": [
+        "d2be057fcfe7ded1fc07e07ff88c71ab2c540941"
+      ],
+      "failed_before_native_packaged_cli_checks": true,
+      "native_bundle_acceptance": false,
+      "cause": "unresolved generic Stage positive refusal"
+    },
+    {
+      "platform": "windows/amd64",
+      "job_id": 144620215809,
+      "run_id": 47208771102,
+      "archive": "harness/evidence/172-171-windows-amd64-failure.zip",
+      "archive_sha256": "bbdbce0f03fe9791bf570231338e0d9224a2cb71a4600ebf582c965e8837a2ca",
+      "original_job_log_sha256": "49be3d48f6cf51ce0620af38b01f9ae1b1442648bf7c79f615df2ffca417d1f1",
+      "original_go_stdout_sha256": "ae43948cde2de71db30e2071bac8db5c713534dbb0698f89328e4220f33d4ae5",
+      "checkout_lines": [
+        "d2be057"
+      ],
+      "commit_lines": [
+        "d2be057fcfe7ded1fc07e07ff88c71ab2c540941"
+      ],
+      "failed_before_native_packaged_cli_checks": true,
+      "native_bundle_acceptance": false,
+      "cause": "unresolved generic Stage positive refusal"
+    }
+  ],
+  "actual_checkout": "d2be057fcfe7ded1fc07e07ff88c71ab2c540941",
+  "same_full_git_tree": "4c177cb6876c7eaa156f55c7a825dfedd44890f6"
+}

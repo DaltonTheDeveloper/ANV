@@ -1,0 +1,68 @@
+{
+  "expressions": [
+    "type(row['owner_cli_exit_code']) is int and type(row['exit_code']) is int and row['owner_cli_exit_code']==row['exit_code']==1 and row['exit_code_role']=='owner-refusal-not-guest-status'",
+    "row['guest_exec_running_snapshot'] is (not row['guest_exec_terminal_snapshot']) and type(row['guest_exec_running_snapshot']) is bool and type(row['guest_exec_terminal_snapshot']) is bool"
+  ],
+  "results": [
+    {
+      "case": "int1",
+      "accepted": true,
+      "wanted": true
+    },
+    {
+      "case": "bool-exit",
+      "accepted": false,
+      "wanted": false
+    },
+    {
+      "case": "float-exit",
+      "accepted": false,
+      "wanted": false
+    },
+    {
+      "case": "string-exit",
+      "accepted": false,
+      "wanted": false
+    },
+    {
+      "case": "wrong-exit",
+      "accepted": false,
+      "wanted": false
+    },
+    {
+      "case": "terminal",
+      "accepted": true,
+      "wanted": true
+    },
+    {
+      "case": "numeric-terminal0",
+      "accepted": false,
+      "wanted": false
+    },
+    {
+      "case": "numeric-terminal1",
+      "accepted": false,
+      "wanted": false
+    },
+    {
+      "case": "numeric-running1",
+      "accepted": false,
+      "wanted": false
+    },
+    {
+      "case": "numeric-running0",
+      "accepted": false,
+      "wanted": false
+    },
+    {
+      "case": "both-false",
+      "accepted": false,
+      "wanted": false
+    },
+    {
+      "case": "both-true",
+      "accepted": false,
+      "wanted": false
+    }
+  ]
+}

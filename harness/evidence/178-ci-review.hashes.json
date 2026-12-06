@@ -1,0 +1,28 @@
+{
+  "scope": [
+    ".github/workflows/remote-worker.yml",
+    ".github/workflows/reviewed-workspace.yml"
+  ],
+  "baseline_head": "fafea859863817871b2e1e7c591ec5f98645b84f",
+  "baseline_sha256": {
+    ".github/workflows/remote-worker.yml": "e62fcb2972643df6a0f2116be0b389064d0f4c48933e83e5e6e49103db051c40",
+    ".github/workflows/reviewed-workspace.yml": "7bd3e677fc6608d97edb7d05fc455af192fca49bcb4e705cb24969b683bc65c5"
+  },
+  "current_sha256": {
+    ".github/workflows/remote-worker.yml": null,
+    ".github/workflows/reviewed-workspace.yml": "822deda13d21eb44b7b44f71eee1a28572a42d6990f2f283c75d9cf6911f2923"
+  },
+  "normalized_checks": {
+    "moved_job_body_identical": true,
+    "existing_jobs_identical": true,
+    "existing_header_identical": true,
+    "triggers_and_permissions_match_old_remote": true,
+    "cancel_in_progress_false": true
+  },
+  "report": {
+    "path": "/workspace/scratch/anv178-ci-review.md",
+    "sha256": "0d62a861e56db8c5ecc142c7eb7bb16ab5aa28f98083fc611628a3087d3651b5"
+  },
+  "verdict": "no findings in routing-only diff",
+  "limits": "static only; no runtime/harness review, tests or CI/provider dispatch; no causal or acceptance claim"
+}

@@ -1,0 +1,11 @@
+PASS unchanged synthetic positive; not native evidence
+PASS rejected all-exec-reads-absent
+PASS rejected created-read-absent
+PASS rejected terminal-read-absent
+PASS rejected created-read404
+PASS rejected terminal-read404
+PASS rejected preflight-after-create
+PASS rejected prior-ack-after-next-request
+PASS rejected ack-directory-before-close
+PASS rejected inspect-before-create-reply
+PASS all9 synthetic trace regressions

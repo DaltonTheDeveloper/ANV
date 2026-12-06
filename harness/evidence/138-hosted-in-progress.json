@@ -1,0 +1,210 @@
+{
+  "classification": "ORDINARY_JOBS_PASS_NEW_PODMAN_ACCEPTANCE_PENDING",
+  "source_commit": "817362179ded1d42912c6ac690a39ee23b055066",
+  "captured_utc": "2026-12-03 01:56:56 UTC",
+  "full_product_completion": false,
+  "ordinary_jobs_passed": 22,
+  "artifact_proof_refreshed": true,
+  "new_podman_work_native_acceptance": false,
+  "runs": [
+    {
+      "workflow": "podman-work",
+      "run_id": 47013684539,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/47013684539",
+      "jobs": [
+        {
+          "id": 143937686014,
+          "name": "podman-finite-work-arm64",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 143937686475,
+          "name": "podman-finite-work-amd64",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "workflow": "pty-workspace",
+      "run_id": 47013681974,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/47013681974",
+      "jobs": [
+        {
+          "id": 143937678016,
+          "name": "pty-workspace-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143937678605,
+          "name": "pty-workspace-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "workflow": "backend-discovery",
+      "run_id": 47013682005,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/47013682005",
+      "jobs": [
+        {
+          "id": 143937678957,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143937679488,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "workflow": "reviewed-workspace",
+      "run_id": 47013682283,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/47013682283",
+      "jobs": [
+        {
+          "id": 143937679034,
+          "name": "reviewed-workspace-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143937679505,
+          "name": "reviewed-workspace-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "workflow": "native-core",
+      "run_id": 47013682048,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/47013682048",
+      "jobs": [
+        {
+          "id": 143937678980,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143937679159,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143937679295,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143937679330,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143937679464,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143937679535,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143940883005,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "workflow": "publication-matrix",
+      "run_id": 47013682208,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/47013682208",
+      "jobs": [
+        {
+          "id": 143937679504,
+          "name": "publication-arm64-phase",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143937679642,
+          "name": "publication-amd64-phase",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143937679692,
+          "name": "publication-arm64-exec",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143937679751,
+          "name": "publication-amd64-exec",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "workflow": "verify",
+      "run_id": 47013682108,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/47013682108",
+      "jobs": [
+        {
+          "id": 143937679063,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143937679463,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143937679480,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143937679572,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143937679630,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143940070192,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

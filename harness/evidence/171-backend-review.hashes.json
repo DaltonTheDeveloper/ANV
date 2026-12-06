@@ -1,0 +1,64 @@
+{
+  "scope": "phase171 final keyless native bundle preparation; 23 source paths; no native/provider/application execution",
+  "baseline_head": "79bf20ab038f82b22cace81f02d4e16ccd5eb2a1",
+  "snapshot": "/workspace/scratch/anv-171-backend-final-7e0monj9",
+  "reviewed_source_sha256": {
+    "internal/nativeapp/attributes_darwin.go": "40d9417505623b8f52c332211d20bd9f0686d128fa447292b8150463a552c85b",
+    "internal/nativeapp/readonly_unix.go": "173bd848278d437ee15c33cbfd7bd8f264cdda3e10994a447dabc58ea05b9490",
+    "internal/nativeapp/attributes_windows.go": "ad8fc68b0a43faf0544a319a789ed40c5f3c446be9e8b7de1d174866f56842e7",
+    "internal/nativeapp/bundle_test.go": "02f331e86a9f0bb0c9b769aaf48bdd0f760d193a707d135dab7740090819dab2",
+    "internal/nativeapp/macho_test.go": "0c9f8006423a6222fae3c3d47573a614351ba878031df628af36c988e921866e",
+    "internal/nativeapp/image.go": "69b99619f0ffd03da48597e48de7d44c25beb87147fc651a5aac79c05e984d7b",
+    "internal/nativeapp/attributes_linux_test.go": "a0d7be9c229a8c43df647781fc7944d9213fdd09e52eb646cdf482850dc92a3d",
+    "internal/nativeapp/pe_imports.go": "79d1686d98675d8e18fde0861a2c7f3fdc03b8a6ec72779de211b7e99e82a1be",
+    "internal/nativeapp/attributes_windows_test.go": "70c9779b0a7d309c3c967bd33ae740e8a331df3f912ff8efd1028e689743f5e4",
+    "internal/nativeapp/public_unix_test.go": "6a4f6e0f31c3491f42d1002271fa5c07e0a766021de452a2b2425dbe7c8b37b5",
+    "internal/nativeapp/attributes_darwin_test.go": "1a2b3971b95b3f4996a3c8d614b75ea695141aba239ea0824cb58d44de737ef7",
+    "internal/nativeapp/pe_imports_test.go": "509a6ce478058da7da5f6b08b7e1669b0ee92c53e111445388d9969aae4bfde2",
+    "internal/nativeapp/attributes_linux.go": "d8465e1dcb5f0c9390f508ecf6e933e714b1b947dc57053ea2b57bd5ab44c0b9",
+    "internal/nativeapp/attributes_other.go": "be9608105c7a86fdfc7f89ab92e4191fc7f13f13ea0faeb368da94b7f7e5ba83",
+    "internal/nativeapp/public_windows_test.go": "07e7d5e60b15a44edda26f41d128ef7a9fc38c7419b9146a0a2da064715b1939",
+    "internal/nativeapp/bundle.go": "e93dfd5504549e8303e2160a86190dc8818bebed5c37d78d79613a2350dec72d",
+    "cmd/anv/native_app.go": "58a2bdf8344a0850e338cfa2ce648d746241a8e7e1ee095f672ed963c561c351",
+    "cmd/anv/native_app_test.go": "8bb0ef202bd7ff2288d41a8381925b25a2e709a2293e436cf8b55563c6dd4ec8",
+    "cmd/anv/main.go": "909e64329a7aacefb053ad79c47548ce8b217c81d4379623798e028ccc1993c2",
+    "harness/native_core.py": "d9b17868d67bac23d0f93ca4ec5e781a60c6d0824b1edefb9bdcd97e43ae3455",
+    "harness/native_inspection.py": "a9f9bd9e55881568a9b3555dff66c32280c921edaee274b4e8182b224c872644",
+    "harness/test_native_inspection.py": "9cf2c2c8be6764bf367ae77ae54d4479a0f3459f3876495ae7121c150447f48c",
+    "scripts/assemble-candidate.py": "688120c4d636eda7932c21e1ad970bc1a1b798f164abca2ed91090d3badd6b0d"
+  },
+  "unchanged_reference_sha256": {
+    "internal/securefs/fs.go": "bfd3985c0e337e430d10b9e70de5409a60b10b7c2825853028078141e445dac3",
+    "internal/securefs/fs_unix.go": "d9a6f3db12b6502136a90571d7f3dbb3223a20bdf46ee1fac3ed5e2a703841f3",
+    "internal/securefs/fs_windows.go": "5ed142877f0d4966fa44520610b957c6dd35d5684c0cfae760ac41d8fd91c337",
+    "internal/securefs/geometry.go": "0235c0099ca7932b532bebd7925395867e47ddbdd884aec3f1d38f08744546d0",
+    "cmd/anv/work_changes.go": "432e81bd71010d6fe4fe08a320d42af9c2bdfdb643ac0d9b8112a1c9a9ea5a93",
+    "cmd/anv/work_plan.go": "f465de516b9e89a6de3101d9135f14497ec2de3e2f9b07be4d562ecf054354ed",
+    "internal/guard/podman_owner.go": "b82e1c82dbbde2ff64ca658466c3b3b4447035c738b1750e5277c957ff891766",
+    "internal/guard/podman_work_linux.go": "3f98e6e912f5718bdc0fdaaffe0ebd6e27bf08181cb1158a6688dc298d4a1e67",
+    "internal/vault/vault.go": "f1c350052a6cd01bba0c3db168faf256ff65f9d13e73149ef62ed14db0d92103"
+  },
+  "control_sha256": {
+    "/workspace/scratch/anv-171-backend-final-7e0monj9/source/internal/nativeapp/reviewer_final_linux_test.go": "3c9e61295257d180dfdc6ce298603ee25299be99ce726cb1bf8598b4cfa85319",
+    "/workspace/scratch/anv-171-backend-final-7e0monj9/go-controls.json": "7c238436fa3168c2081d94d2b250aa8bb385fbf626d61e65a5f617b0bce0cd7a",
+    "/workspace/scratch/anv-171-backend-final-7e0monj9/focused-go.log": "7c22461f558848487de7ed76528898bb7a2d99cbe58d2683cc72f11eb87411c4",
+    "/workspace/scratch/anv-171-backend-final-7e0monj9/unchecked-pe-imports.log": "1743240f0bbb1417d1e9ed32e69cef81228d613d987fee5ec7068b6a2d52a10f",
+    "/workspace/scratch/anv-171-backend-final-7e0monj9/unchecked-manifest-attributes.log": "831454eb843a4ad315ba1961fccc482df76d96e149ea3f49c294c66224761f1e",
+    "/workspace/scratch/anv-171-backend-final-7e0monj9/primary-assembly.log": "d69e761893f50018ad1addaec220911f1d9ea2d211f993e7e581310d037669a0",
+    "/workspace/scratch/anv-171-backend-final-7e0monj9/supplement-control.py": "db494f493d109e455cc4d7e65546cb5256196cc04d0a0140cf2418c46294f2c1",
+    "/workspace/scratch/anv-171-backend-final-7e0monj9/supplement-control.log": "51f7f0b9e581dbfa6c26c96d6a5a5941b1945ecb4aebe46051db43f875dfc8ed",
+    "/workspace/scratch/anv-171-backend-final-7e0monj9/supplement-control.initial.py": "6c8f1bf47184017fc73aebc615fc86f4ff35a242e3555020883b6985f1b75364",
+    "/workspace/scratch/anv-171-backend-final-7e0monj9/supplement-control.initial.log": "6bdf3ab838677c0f7fe01651c7d70278a4e09bd45a42fab5af91de5708dbd04e",
+    "/workspace/scratch/anv-171-backend-final-7e0monj9/unchanged-reference-hashes.json": "142ea4f958aabc8c243668f9f8f1c0311f4191e0750f8f8324e5ed2b4bb67ab6"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-171-backend-final.md",
+    "sha256": "a3968cdcdab2ea1c74d12c43aec1b27827a3d991a26011ee8bd0d526699bbd7d"
+  },
+  "preserved_early_report": {
+    "path": "/workspace/scratch/anv-171-backend-early.md",
+    "sha256": "efd05144b7bd2c42a6099821b8ccd19b8daecc3ae99b493529f1ac0d5f8cbe12"
+  },
+  "independent_results": "focused race nativeapp3.555s cmd1.766s; two mutations detected; synthetic primary assembly1method4.580s; supplemental three refusals plus positive",
+  "limits": "No application launcher/approval/credential delivery/backend grant or actual native/VM/WSL2/online qualification; usage docs not yet supplied"
+}

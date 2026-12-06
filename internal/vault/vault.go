@@ -10,19 +10,22 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"github.com/DaltonTheDeveloper/ANV/internal/approval"
+	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
 	"io"
 	"os"
 	"sort"
 	"strings"
-	"syscall"
 	"time"
 
 	"github.com/DaltonTheDeveloper/ANV/internal/dotenv"
 )
 
 const header = "ANV-VAULT-1\n"
+const documentHeader = "ANV-VAULT-2\n"
+const migratedHeader = "ANV-VAULT-3\n"
 
 var Err = errors.New("vault operation refused")
 
@@ -46,6 +49,9 @@ func aead(key []byte) (cipher.AEAD, error) {
 	return cipher.NewGCM(b)
 }
 func seal(key, plain []byte) ([]byte, error) {
+	return sealFormat(key, plain, header)
+}
+func sealFormat(key, plain []byte, format string) ([]byte, error) {
 	a, e := aead(key)
 	if e != nil {
 		return nil, Err
@@ -54,52 +60,81 @@ func seal(key, plain []byte) ([]byte, error) {
 	if _, e = rand.Read(n); e != nil {
 		return nil, Err
 	}
-	out := append([]byte(header), n...)
-	return a.Seal(out, n, plain, []byte(header)), nil
+	out := append([]byte(format), n...)
+	return a.Seal(out, n, plain, []byte(format)), nil
 }
 func open(key, data []byte) ([]byte, error) {
+	format := header
+	if bytes.HasPrefix(data, []byte(documentHeader)) {
+		format = documentHeader
+	} else if bytes.HasPrefix(data, []byte(migratedHeader)) {
+		format = migratedHeader
+	}
+	return openFormat(key, data, format)
+}
+func openFormat(key, data []byte, format string) ([]byte, error) {
 	a, e := aead(key)
-	if e != nil || len(data) < len(header)+a.NonceSize()+a.Overhead() || !bytes.HasPrefix(data, []byte(header)) {
+	if e != nil || len(data) < len(format)+a.NonceSize()+a.Overhead() || !bytes.HasPrefix(data, []byte(format)) {
 		return nil, Err
 	}
-	n := data[len(header) : len(header)+a.NonceSize()]
-	p, e := a.Open(nil, n, data[len(header)+a.NonceSize():], []byte(header))
+	n := data[len(format) : len(format)+a.NonceSize()]
+	p, e := a.Open(nil, n, data[len(format)+a.NonceSize():], []byte(format))
 	if e != nil {
 		return nil, Err
 	}
 	return p, nil
 }
-func owned(fi os.FileInfo, dir bool) bool {
-	s, ok := fi.Sys().(*syscall.Stat_t)
-	return ok && s.Uid == uint32(os.Getuid()) && fi.Mode().Perm()&0077 == 0 && ((dir && fi.IsDir()) || (!dir && fi.Mode().IsRegular()))
+
+func document(key, encrypted []byte) (map[string]string, error) {
+	p, e := open(key, encrypted)
+	if e != nil {
+		return nil, Err
+	}
+	defer clear(p)
+	if bytes.HasPrefix(encrypted, []byte(header)) {
+		return dotenv.ParseLegacy(bytes.NewReader(p))
+	}
+	var m map[string]string
+	if bytes.HasPrefix(encrypted, []byte(migratedHeader)) {
+		// Migrated values require root-aware archive/commit verification. This
+		// standalone legacy decoder must never bypass that protocol.
+		return nil, Err
+	}
+	if json.Unmarshal(p, &m) != nil || dotenv.Validate(m) != nil {
+		return nil, Err
+	}
+	canonical, e := json.Marshal(m)
+	if e != nil || !bytes.Equal(canonical, p) {
+		return nil, Err
+	}
+	return m, nil
 }
 
 // PrivateRoot pins an existing owner-private directory. Creation is explicit:
 // this avoids accidentally placing a vault beneath a public default directory.
 func PrivateRoot(path string) (*os.Root, error) {
 	fi, e := os.Lstat(path)
-	if e != nil || !owned(fi, true) {
+	if e != nil || (!fi.IsDir() || fi.Mode()&os.ModeSymlink != 0) {
 		return nil, Err
 	}
 	r, e := os.OpenRoot(path)
 	if e != nil {
 		return nil, Err
 	}
-	fi, e = r.Stat(".")
-	if e != nil || !owned(fi, true) {
+	if !securefs.PrivateRoot(r) {
 		r.Close()
 		return nil, Err
 	}
 	return r, nil
 }
 func read(r *os.Root, name string) ([]byte, error) {
-	f, e := r.OpenFile(name, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
+	f, e := securefs.OpenRootFile(r, name, os.O_RDONLY, 0)
 	if e != nil {
 		return nil, Err
 	}
 	defer f.Close()
 	fi, e := f.Stat()
-	if e != nil || !owned(fi, false) || fi.Size() > 1048704 {
+	if e != nil || !securefs.Private(f, false) || fi.Size() > 1048704 {
 		return nil, Err
 	}
 	b, e := io.ReadAll(io.LimitReader(f, 1048705))
@@ -116,20 +151,18 @@ func Import(r *os.Root, key, plain []byte) (string, error) {
 	if e != nil {
 		return "", Err
 	}
-	enc, e := seal(key, plain)
+	canonical, e := json.Marshal(m)
+	if e != nil || len(canonical) > 1048576 {
+		return "", Err
+	}
+	defer clear(canonical)
+	enc, e := sealFormat(key, canonical, documentHeader)
 	if e != nil {
 		return "", Err
 	}
-	f, e := r.OpenFile("vault.bin", os.O_WRONLY|os.O_CREATE|os.O_EXCL|syscall.O_NOFOLLOW, 0600)
-	if e != nil {
-		return "", Err
-	}
-	_, e = f.Write(enc)
-	if e == nil {
-		e = f.Sync()
-	}
-	ce := f.Close()
-	if e != nil || ce != nil {
+	// Flush the newly created directory entry as well as the ciphertext, using
+	// the same create-only durable write as owner keys and approval receipts.
+	if e = privateWrite(r, "vault.bin", enc); e != nil {
 		return "", Err
 	}
 	names := sorted(m)
@@ -148,16 +181,10 @@ func sorted(m map[string]string) []string {
 	return n
 }
 func Names(r *os.Root, key []byte) ([]string, error) {
-	b, e := read(r, "vault.bin")
-	if e != nil {
-		return nil, Err
+	_, m, archive, e := loadGeneration(r, key, false)
+	if archive != nil {
+		defer archive.clear()
 	}
-	p, e := open(key, b)
-	if e != nil {
-		return nil, Err
-	}
-	defer clear(p)
-	m, e := dotenv.Parse(bytes.NewReader(p))
 	if e != nil {
 		return nil, Err
 	}
@@ -178,7 +205,7 @@ func InitOwner(r *os.Root) error {
 	return privateWrite(r, "owner.pub", public)
 }
 func privateWrite(r *os.Root, name string, b []byte) error {
-	f, e := r.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_EXCL|syscall.O_NOFOLLOW, 0600)
+	f, e := securefs.OpenRootFile(r, name, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
 	if e != nil {
 		return Err
 	}
@@ -190,12 +217,7 @@ func privateWrite(r *os.Root, name string, b []byte) error {
 	if e != nil || ce != nil {
 		return Err
 	}
-	directory, e := r.Open(".")
-	if e != nil {
-		return Err
-	}
-	defer directory.Close()
-	if directory.Sync() != nil {
+	if securefs.SyncDirectory(r) != nil {
 		return Err
 	}
 	return nil
@@ -218,16 +240,10 @@ func Use(r *os.Root, key []byte, v approval.Verified, run func(map[string]string
 	if !v.Current(time.Now()) {
 		return Err
 	}
-	b, e := read(r, "vault.bin")
-	if e != nil {
-		return Err
+	_, m, archive, e := loadGeneration(r, key, false)
+	if archive != nil {
+		defer archive.clear()
 	}
-	p, e := open(key, b)
-	if e != nil {
-		return Err
-	}
-	defer clear(p)
-	m, e := dotenv.Parse(bytes.NewReader(p))
 	if e != nil {
 		return Err
 	}
@@ -250,10 +266,28 @@ func SignPlan(r *os.Root, data []byte, expected string) ([]byte, error) {
 	if hex.EncodeToString(h[:]) != expected {
 		return nil, Err
 	}
-	private, e := read(r, "owner.key")
+	private, e := signingPrivate(r)
 	if e != nil {
 		return nil, Err
 	}
 	defer clear(private)
 	return approval.Sign(data, ed25519.PrivateKey(private), time.Now())
+}
+
+func signingPrivate(r *os.Root) ([]byte, error) {
+	private, e := read(r, "owner.key")
+	if e != nil || len(private) != ed25519.PrivateKeySize {
+		clear(private)
+		return nil, Err
+	}
+	// PrivateKey.Public returns the cached public half. Re-derive the complete
+	// canonical key so a corrupted seed cannot produce success with a bad signature.
+	canonical := ed25519.NewKeyFromSeed(private[:ed25519.SeedSize])
+	defer clear(canonical)
+	public, e := read(r, "owner.pub")
+	if e != nil || !bytes.Equal(canonical, private) || !bytes.Equal(public, canonical[ed25519.SeedSize:]) {
+		clear(private)
+		return nil, Err
+	}
+	return private, nil
 }

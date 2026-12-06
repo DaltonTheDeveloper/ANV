@@ -1,0 +1,10 @@
+test_existing_output_and_alias_never_overwritten (test_debian_package.DebianPackageTests.test_existing_output_and_alias_never_overwritten) ... ok
+test_mismatch_inputs_refuse_before_output (test_debian_package.DebianPackageTests.test_mismatch_inputs_refuse_before_output) ... ok
+test_real_repacked_hooks_and_setid_are_refused (test_debian_package.DebianPackageTests.test_real_repacked_hooks_and_setid_are_refused) ... ok
+test_repeatable_closed_archive_under_different_umasks (test_debian_package.DebianPackageTests.test_repeatable_closed_archive_under_different_umasks) ... ok
+test_symlink_and_sparse_oversize_input_refuse (test_debian_package.DebianPackageTests.test_symlink_and_sparse_oversize_input_refuse) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.287s
+
+OK

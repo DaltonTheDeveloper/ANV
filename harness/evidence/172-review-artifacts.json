@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "scope": "172 diagnostic checkpoint only; actual Windows cause/native acceptance pending",
+  "source_sha256": {
+    "internal/nativeapp/bundle.go": "a18f2eb40ef02f15970be21a0d57218b3052c22f71b3d50a3bcef00719bfa4a4",
+    "internal/nativeapp/diagnostics_test.go": "452f7584b326fce2dab755c18fc2dab4be9e8bc6e37e22eb3cadec01d4d9dc4c",
+    "internal/nativeapp/primitives_windows_test.go": "1efd50d54b6c5d3c429bb9892452172269ce90f7eae80961aa8e4e7bbc2e12bb",
+    "harness/native_core.py": "7afb5e1677de2355ba3972878d9f812abbb58d605bb9cb18866e6c50f7ef8410"
+  },
+  "review_chain": [
+    "172-backend-review.hashes.json",
+    "172-backend-fixture-followup.hashes.json"
+  ],
+  "artifacts": {
+    "harness/evidence/172-171-native-jobs.json": {
+      "size_bytes": 1148,
+      "sha256": "983151706217927382aaad09a01bfad974a2bf10182a423ea9a889b7af1548d0"
+    },
+    "harness/evidence/172-171-windows-amd64-failure.zip": {
+      "size_bytes": 41351,
+      "sha256": "bbdbce0f03fe9791bf570231338e0d9224a2cb71a4600ebf582c965e8837a2ca"
+    },
+    "harness/evidence/172-171-windows-arm64-failure.zip": {
+      "size_bytes": 40722,
+      "sha256": "9d5fbe30cc7a3cb7fd938f30f57dc4fbac0152f544b89adc25d02407e6943195"
+    },
+    "harness/evidence/172-171-windows-failures.json": {
+      "size_bytes": 1843,
+      "sha256": "4b60959853ec398b326dc538c996a8aa693ffe11f506678182a5888d09aec6e7"
+    },
+    "harness/evidence/172-backend-early.hashes.json": {
+      "size_bytes": 2437,
+      "sha256": "3e1df48cc94b3be0d20aeef7523910433251504f0191ad6252f242e87f3d2800"
+    },
+    "harness/evidence/172-backend-early.md": {
+      "size_bytes": 3360,
+      "sha256": "b38a4231caf9045a1c8afeead58857769b5124eff0875a789b4944d49c3bd8f0"
+    },
+    "harness/evidence/172-backend-fixture-followup.hashes.json": {
+      "size_bytes": 1553,
+      "sha256": "c0f770cddfc6b02c7e5cca0fd02130a6143f143a626b8d7afc24031c641ff060"
+    },
+    "harness/evidence/172-backend-fixture-followup.md": {
+      "size_bytes": 1524,
+      "sha256": "8362a1d83419649fcad058121a868785066f88296d1703c09d5bc26eb0fbe87c"
+    },
+    "harness/evidence/172-backend-review.hashes.json": {
+      "size_bytes": 1330,
+      "sha256": "f6d56f7ac521ea5a2f3d2f08262a6b20a00a6110ccf12269973c6606dbf0d6f7"
+    },
+    "harness/evidence/172-backend-review.md": {
+      "size_bytes": 3303,
+      "sha256": "a617153bc12f006af8e25e729d5b3a20e7edb40b6307a1012f03e68ce0b72cf2"
+    },
+    "harness/evidence/172-production-projection.json": {
+      "size_bytes": 498,
+      "sha256": "ccf176a9f3972eb6961f3aec050c8b91acb1e1849b55ab235dfd39282badd9f5"
+    },
+    "harness/evidence/172-python.txt": {
+      "size_bytes": 697,
+      "sha256": "de07e0c9a007ec4433ee740bc56cbe9549efe5dad73590be5d4a847a08d9b3bc"
+    },
+    "harness/evidence/172-race.txt": {
+      "size_bytes": 649,
+      "sha256": "37d21502a9d98b7239db1515d80e1b7e0f4c4d86f4bc11c48bced4e284155005"
+    },
+    "harness/evidence/172-review-snapshots.zip": {
+      "size_bytes": 15566,
+      "sha256": "cd4426609c2cbf209978afcee694662e136857f0331872763db5e2fd32a3658c"
+    },
+    "harness/evidence/172-vet.txt": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "harness/evidence/172-windows-bundle-diagnostics.md": {
+      "size_bytes": 3287,
+      "sha256": "a93a463f09ff9561b7d53560304c556819c8cea58fd9d4c26935ac145958c6a6"
+    }
+  },
+  "native_windows_acceptance": false,
+  "native_application_execution_or_credentials": false,
+  "full_product_completion": false
+}

@@ -1,0 +1,12 @@
+The initial implementation report and all original source freezes remain preserved. The current core has 20 new source files, with unchanged public APIs, wire fields and legacy routes.
+
+Current exact manifest: /workspace/scratch/anv-guarded-application-core-xbbocvy_/source-hashes-native-pipes.json
+SHA256 fcadaaa9ecd3474cd24c3bfaa13ccef28b66dd6f700e09e8cbeefdca7a4a3142.
+
+Independent review found and the author fixed F1: a non-thread original pidfd after reap reports IN|HUP. The new terminal predicate accepts only exact IN or IN|HUP, requiring count1 and refusing HUP-only/ERR/NVAL/extra masks. An actual owned Go child is observed as zombie IN, joined/reaped, then observed IN|HUP. No action, deadline or cleanup authority was added.
+
+F2: Go's inherited blocking stdio pipes do not become interruptible merely by closing their File. The fixed worker now performs native/root admission before opening exact fixed /proc/self/fd links, brackets FIFO identity/access/native flags, creates independent NONBLOCK+CLOEXEC OFDs and verifies runtime pollability with a zero deadline (no timer). Framing and cancellation use only owned pollable leases; original stdio OFDs/flags are unchanged and the fixed worker process owns them through exit, which the client joins through SSH status/EOF. Real inherited-shaped raw-pipe read/full-write cancellation and original IO retention controls pass. The initial newly authored full-write retention control could block on its intentionally full original pipe; its corrected control drains a known page before proving retained original writeability. This was a local test issue, not native worker evidence.
+
+F3: native overlap agent denials now require bounded actual /proc/self/status and /proc/self/environ read positives, exactly one canonical PATH and no selected names, plus at least one readable scanned process. This script is executed only inside the opt-in guarded image; it was not executed against host process environments.
+
+Current focused race passes applicationapproval1.046s, vault1.222s, trustedapplication1.262s and guard3.161s. Vet passes. Four Darwin/Windows production library cross-builds pass after the native-pipe additions (compile only). The native control default skip and mandatory unprivileged root refusal remain recorded. No actual Docker/app/installed SSH/native owner/provider/model/VM qualification is claimed. Security composition review remains in progress at this checkpoint.

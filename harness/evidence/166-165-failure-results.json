@@ -1,0 +1,112 @@
+[
+  {
+    "id": 15756202383,
+    "name": "podman-finite-work-arm64-cli-signed",
+    "size_in_bytes": 106173,
+    "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15756202383",
+    "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15756202383/zip",
+    "expired": false,
+    "created_at": "2026-12-03T17:47:05Z",
+    "expires_at": "2027-03-03T17:44:04Z",
+    "updated_at": "2026-12-03T17:47:05Z",
+    "digest": "sha256:bfb0dc3be95032f7dc700e9e952a6440f2e38ff24539c8d26170f7572073da2c",
+    "workflow_run": {
+      "id": 47165760425,
+      "repository_id": 1478773009,
+      "head_repository_id": 1478773009,
+      "head_branch": "feat/anv-v0.1-verification",
+      "head_sha": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d"
+    },
+    "archive": "harness/evidence/166-165-podman-finite-work-arm64-cli-signed.zip",
+    "source_commit": "6c0fc0e41203d2252efcfdce0eb38aa3b0eee3dd",
+    "qualification_pass": false,
+    "observed_lines": [
+      "    podman_provider_acceptance_test.go:384: actual journaled finite command 1 guard refused: provider finite execution: finite exec created/start publication gates",
+      "--- FAIL: TestPodmanJournaledForward (41.17s)"
+    ],
+    "cause": "unknown",
+    "cleanup_authority": false,
+    "fixture_cleanup_observation": false,
+    "intended_work_not_qualified": true
+  },
+  {
+    "id": 15755897907,
+    "name": "podman-finite-work-arm64-recovery",
+    "size_in_bytes": 152568,
+    "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15755897907",
+    "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15755897907/zip",
+    "expired": false,
+    "created_at": "2026-12-03T17:48:24Z",
+    "expires_at": "2027-03-03T17:44:04Z",
+    "updated_at": "2026-12-03T17:48:24Z",
+    "digest": "sha256:986c19cbaf702232194652eb722bb7e5a3d86378070d7e3953830d204e459e7b",
+    "workflow_run": {
+      "id": 47165760425,
+      "repository_id": 1478773009,
+      "head_repository_id": 1478773009,
+      "head_branch": "feat/anv-v0.1-verification",
+      "head_sha": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d"
+    },
+    "archive": "harness/evidence/166-165-podman-finite-work-arm64-recovery.zip",
+    "source_commit": "6c0fc0e41203d2252efcfdce0eb38aa3b0eee3dd",
+    "qualification_pass": false,
+    "observed_lines": [
+      "    podman_live_publication_acceptance_test.go:190: fault actual allocations/native start",
+      "--- FAIL: TestPodmanLivePublicationFault (6.39s)"
+    ],
+    "cause": "unknown",
+    "cleanup_authority": false,
+    "fixture_cleanup_observation": false,
+    "intended_work_not_qualified": true
+  },
+  {
+    "id": 15754508708,
+    "name": "podman-pty-arm64-pty-signed",
+    "size_in_bytes": 2921,
+    "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15754508708",
+    "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15754508708/zip",
+    "expired": false,
+    "created_at": "2026-12-03T17:45:28Z",
+    "expires_at": "2027-03-03T17:44:04Z",
+    "updated_at": "2026-12-03T17:45:28Z",
+    "digest": "sha256:31758207a0918553bf0e1ed1df265f8092482290733afffb088df53de10f1815",
+    "workflow_run": {
+      "id": 47165760456,
+      "repository_id": 1478773009,
+      "head_repository_id": 1478773009,
+      "head_branch": "feat/anv-v0.1-verification",
+      "head_sha": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d"
+    },
+    "archive": "harness/evidence/166-165-podman-pty-arm64-pty-signed.zip",
+    "source_commit": "6c0fc0e41203d2252efcfdce0eb38aa3b0eee3dd",
+    "qualification_pass": false,
+    "observed_lines": [
+      "product service readiness failed: ANV: guard refused: controlled service readiness unavailable"
+    ],
+    "cause": "unknown",
+    "cleanup_authority": false,
+    "fixture_cleanup_observation": true,
+    "intended_work_not_qualified": true
+  },
+  {
+    "id": 15756580412,
+    "name": "podman-finite-work-arm64-finite-legacy-cancel",
+    "size_in_bytes": 2891,
+    "digest": "sha256:2a6666fb239578f131edaf5e56ba89032c5a56009a7322334667398e3ee371c2",
+    "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15756580412",
+    "workflow_run": {
+      "id": 47165760425,
+      "head_sha": "1da1ec1d7c2290ca5080001fd4013ab17b6ea49d"
+    },
+    "archive": "harness/evidence/166-165-podman-finite-work-arm64-finite-legacy-cancel.zip",
+    "source_commit": "6c0fc0e41203d2252efcfdce0eb38aa3b0eee3dd",
+    "qualification_pass": false,
+    "observed_lines": [
+      "product service readiness failed: ANV: guard refused: controlled service readiness unavailable"
+    ],
+    "cause": "unknown",
+    "cleanup_authority": false,
+    "fixture_cleanup_observation": false,
+    "intended_work_not_qualified": true
+  }
+]

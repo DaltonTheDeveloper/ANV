@@ -1,0 +1,59 @@
+import base64, copy, hashlib, json, sys, types, zipfile
+from pathlib import Path
+scratch=Path('/workspace/scratch')
+m=json.loads((scratch/'anv-backend-upgrade-reason-hashes-11bbd4b.json').read_text());root=Path(m['snapshot'])
+sys.path.insert(0,str(root/'harness'))
+import publication_matrix as corrected
+old=types.ModuleType('baseline_publication_matrix');exec(compile((root/'baseline_publication_matrix.py.txt').read_bytes(),'local-baseline-parser','exec'),old.__dict__)
+index=scratch/'anv-publication-11bbd4b-downloads-20.json';artifacts=json.loads(index.read_text());results=[]
+for item in artifacts:
+    if not item['name'].startswith('publication-'):continue
+    p=Path(item['local_path'])
+    with p.open('rb') as f:digest='sha256:'+hashlib.file_digest(f,'sha256').hexdigest()
+    assert digest==item['digest']
+    with zipfile.ZipFile(p) as z:
+        for name in ['discovery.json','publication-checkpoint.json']:
+            assert z.namelist().count(name)==1 and z.getinfo(name).file_size<=32*1024*1024
+        report=json.loads(z.read('discovery.json'));checkpoint=json.loads(z.read('publication-checkpoint.json'))
+    shard=item['name'].rsplit('-',1)[1]
+    expected=corrected.case_names(shard)
+    binding=report['authenticated_source_free_lifecycle']['native_retirement']['locator']['binding']
+    commands=[c for c in report['commands'] if '-test.run=^TestPodmanPublicationMatrix$' in c['argv']]
+    observed=[]
+    for i,c in enumerate(commands):
+        assert c['exit_code']==0
+        stdout=c['stdout'].encode();assert len(stdout)==c['stdout_bytes'] and hashlib.sha256(stdout).hexdigest()==c['stdout_sha256']
+        args={v.split('=',1)[0]:v.split('=',1)[1] for v in c['argv'] if v.startswith('ANV_') and '=' in v}
+        name=args['ANV_PUBLICATION_MATRIX_CASE'];assert name==expected[i]
+        image=args['ANV_PODMAN_OPERATIONS_IMAGE'];original=args['ANV_PODMAN_OPERATIONS_TRANSACTION']
+        assert image==binding['image'] and original==binding['transaction']
+        row,seconds=corrected.parse_case(stdout,name,image.removeprefix('sha256:'),original,binding)
+        try:old.parse_case(stdout,name,image.removeprefix('sha256:'),original,binding)
+        except AssertionError:old_accepted=False
+        else:old_accepted=True
+        status=None
+        if row['wire']['terminal_stream_receipts']:
+            stream=row['wire']['terminal_stream_receipts'][0]
+            data=base64.b64decode(stream['response']);status=data.split(b'\r\n',1)[0]
+        if not old_accepted:
+            assert name=='directory-error:exec-terminal-ack' and status==b'HTTP/1.1 101 UPGRADED'
+            changed=copy.deepcopy(row);stream=changed['wire']['terminal_stream_receipts'][0]
+            data=base64.b64decode(stream['response']);_,rest=data.split(b'\r\n',1)
+            data=b'HTTP/1.1 101 Switching Protocols\r\n'+rest
+            stream.update(response=base64.b64encode(data).decode(),response_bytes=len(data))
+            old.validate_case(changed,name,image.removeprefix('sha256:'),original,binding)
+        observed.append({'case':name,'stdout_sha256':c['stdout_sha256'],'seconds':seconds,'old_parser_accepted':old_accepted,'corrected_parser_accepted':True,'status_line':status.decode() if status else None})
+    assert checkpoint['source_commit']==report['source_commit'] and checkpoint['shard']==shard and checkpoint['qualification_pass'] is False and checkpoint['cleanup_authority'] is False
+    assert checkpoint['expected_cases']==expected
+    if shard=='exec':
+        assert len(observed)==4 and report['qualification_pass'] is False and len(checkpoint['completed_cases'])==3 and checkpoint['pending_case']==expected[3]
+        assert report['required_capabilities']['exact_fixture_cleanup'] is False
+        assert any('retained' in value for value in report['cleanup_errors'])
+    else:
+        assert len(observed)==8 and report['qualification_pass'] is True and len(checkpoint['completed_cases'])==8 and checkpoint['pending_case']==''
+    results.append({'artifact_id':item['id'],'artifact_name':item['name'],'run_id':item['run_id'],'zip_digest':digest,'source_commit':report['source_commit'],'original_qualification_pass':report['qualification_pass'],'checkpoint_completed':len(checkpoint['completed_cases']),'checkpoint_pending':checkpoint['pending_case'],'observations':observed})
+assert len(results)==8 and sum(len(x['observations']) for x in results)==48
+assert sum(not r['old_parser_accepted'] for x in results for r in x['observations'])==4
+out={'scope':'Read-only parser replay of preserved historical ZIP bytes; no resumed resources or retroactive shard qualification','index_sha256':hashlib.sha256(index.read_bytes()).hexdigest(),'artifacts':results}
+(scratch/'anv-backend-upgrade-reason-native-replay-11bbd4b.json').write_text(json.dumps(out,indent=2)+'\n')
+print('eight ZIP digests verified;48 original observations pass corrected parser;4 UPGRADED rows alone failed baseline;all4 failedexec shards remain failed with unrun cancellation cases')

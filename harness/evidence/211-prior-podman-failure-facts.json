@@ -1,0 +1,55 @@
+{
+  "kind": "anv-current-podman-failure-diagnosis-1",
+  "workflow_run": 47364361808,
+  "workflow_head": "a734844be86b97d38ed6c8b2423f503e06250910",
+  "discovery_source_commit": "1c8ec1f09f7ef1a6830bfff2bb9966ea7e84e138",
+  "diagnostic_source": "93e985ab1ef64199169c92af32ab154c7098a3b6",
+  "authority": false,
+  "cleanup_interpretation": "intentional-retention-after-unresolved-work; not-independent-teardown-failure",
+  "amd64": {
+    "job": 145150031990,
+    "artifact": 15858241114,
+    "zip_sha256": "89fea4399f6a478ff241a99f00ec0b6f0a324b44b90c8bbc357c518add9d053f",
+    "member": "discovery.json",
+    "member_sha256": "78e47abebbe71dcd911d472fe99a0c181c08aa0a7a68236400b0a78274e7691b",
+    "passed_cases": [
+      "false-full",
+      "false-stream-failure",
+      "false-all-deleted"
+    ],
+    "failed_case": "false-noop",
+    "fixed_error": "Podman Work frozen candidate collection",
+    "parent_seconds": 900.02,
+    "parent_context_budget_seconds": 900,
+    "cause_proven": false
+  },
+  "arm64": {
+    "job": 145150032260,
+    "artifact": 15858751230,
+    "zip_sha256": "bbaa836e0924bdc0d3a9b89e93da48379fdebfe722d06877429e937689ac81b0",
+    "members": {
+      "discovery.json": "df089fe932af73487c4de5ee8b5728557013cdcc27df76bb29a4cd1c1e0d5a4b",
+      "remote/remote-work.json": "2c4508c1abe06525a592d2d782401c75df6580ac35fec7c9757c8e94411b5c4b",
+      "remote/remote-checkpoint.json": "9040ca5cb08b9fe57de53dba1b916c5fc30153fbeba0ad08d11b7c258d488dd6"
+    },
+    "completed_cases": [
+      "wrong-binding",
+      "source-free-check",
+      "bad-local-plan"
+    ],
+    "failed_case": "full",
+    "owner_exit": 1,
+    "peer_active_after_join": 0,
+    "peer_exits": [
+      1,
+      0,
+      1
+    ],
+    "peer_outcomes_normal_and_io_joined": true,
+    "peer_forced_join": false,
+    "worker_internal_fence": "not-published",
+    "cause_proven": false
+  },
+  "changes_permitted": "closed failure-only phase/context/timing observations; existing errors, protocol, budgets, retention and security unchanged",
+  "artifact_rereads": false
+}

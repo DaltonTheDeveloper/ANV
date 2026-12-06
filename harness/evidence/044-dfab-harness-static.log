@@ -1,0 +1,4 @@
+harness/prepare_podman_ci.py: optimized early refusal
+harness/podman_discovery.py: optimized early refusal
+harness/podman_service_lifecycle.py: optimized early refusal
+Prepare non-root guard refuses before package lookup or mode changes. No privileged helper/daemon/external network execution. Added native Unix-socket permission test creates only a temporary AF_UNIX endpoint, no RPC connection.

@@ -1,0 +1,779 @@
+{
+  "source_commit": "b3b022a7329664476616592f7a5bd55ad9fb4e3d",
+  "artifact": 15562467784,
+  "zip_sha256": "sha256:e8656b119ecebedb6076ed4b72341c6215fd4f198772fb315d08699fb97f9981",
+  "authenticated_service_api": {
+    "changed_authority_refused": true,
+    "classification": "AUTHENTICATED_READ_ONLY_SERVICE_API_ONLY",
+    "identity_sha256": "027c7900b69aae9439a584c060d9a8a3ecf0235f67ba118c5471ba8550627ccb",
+    "kernel_workspace_acceptance": false,
+    "peer": {
+      "socket_identity": "unix:64512:5016133",
+      "peer_pid": 4720,
+      "peer_birth": "10907"
+    },
+    "raw_info": {
+      "host": {
+        "arch": "amd64",
+        "buildahVersion": "1.33.7",
+        "cgroupManager": "cgroupfs",
+        "cgroupVersion": "v2",
+        "cgroupControllers": [
+          "cpuset",
+          "cpu",
+          "io",
+          "memory",
+          "hugetlb",
+          "pids",
+          "rdma",
+          "misc",
+          "dmem"
+        ],
+        "conmon": {
+          "package": "conmon_2.1.10+ds1-1build2_amd64",
+          "path": "/usr/bin/conmon",
+          "version": "conmon version 2.1.10, commit: unknown"
+        },
+        "cpus": 4,
+        "cpuUtilization": {
+          "userPercent": 12.33,
+          "systemPercent": 4.6,
+          "idlePercent": 83.08
+        },
+        "databaseBackend": "sqlite",
+        "distribution": {
+          "distribution": "ubuntu",
+          "version": "24.04",
+          "codename": "noble"
+        },
+        "eventLogger": "file",
+        "freeLocks": 2048,
+        "hostname": "ip-10-0-133-140",
+        "idMappings": {
+          "gidmap": null,
+          "uidmap": null
+        },
+        "kernel": "7.0.0-1018-aws",
+        "logDriver": "journald",
+        "memFree": 13401743360,
+        "memTotal": 16464277504,
+        "networkBackend": "netavark",
+        "networkBackendInfo": {
+          "backend": "netavark",
+          "version": "netavark 1.4.0",
+          "package": "netavark_1.4.0-4_amd64",
+          "path": "/usr/lib/podman/netavark",
+          "dns": {
+            "version": "aardvark-dns 1.4.0",
+            "package": "aardvark-dns_1.4.0-5_amd64",
+            "path": "/usr/lib/podman/aardvark-dns"
+          }
+        },
+        "ociRuntime": {
+          "name": "/usr/bin/crun",
+          "package": "crun_1.14.1-1_amd64",
+          "path": "/usr/bin/crun",
+          "version": "crun version 1.14.1\ncommit: de537a7965bfbe9992e2cfae0baeb56a08128171\nrundir: /tmp/anv-managed.HMLTOjmF/profile/engine-run/crun\nspec: 1.0.0\n+SYSTEMD +SELINUX +APPARMOR +CAP +SECCOMP +EBPF +WASM:wasmedge +YAJL"
+        },
+        "os": "linux",
+        "remoteSocket": {
+          "path": "unix:///tmp/anv-managed.HMLTOjmF/profile/service.sock",
+          "exists": true
+        },
+        "serviceIsRemote": false,
+        "security": {
+          "apparmorEnabled": true,
+          "capabilities": "CAP_CHOWN,CAP_DAC_OVERRIDE,CAP_FOWNER,CAP_FSETID,CAP_KILL,CAP_NET_BIND_SERVICE,CAP_SETFCAP,CAP_SETGID,CAP_SETPCAP,CAP_SETUID,CAP_SYS_CHROOT",
+          "rootless": false,
+          "seccompEnabled": true,
+          "seccompProfilePath": "/tmp/anv-managed.HMLTOjmF/profile/seccomp.json",
+          "selinuxEnabled": false
+        },
+        "slirp4netns": {
+          "executable": "/usr/bin/slirp4netns",
+          "package": "slirp4netns_1.2.1-1build2_amd64",
+          "version": "slirp4netns version 1.2.1\ncommit: 09e31e92fa3d2a1d3ca261adaeb012c8d75a8194\nlibslirp: 4.7.0\nSLIRP_CONFIG_VERSION_MAX: 4\nlibseccomp: 2.5.5"
+        },
+        "pasta": {
+          "executable": "/usr/bin/pasta",
+          "package": "passt_0.0~git20240220.1e6f92b-1_amd64",
+          "version": "pasta unknown version\nCopyright Red Hat\nGNU General Public License, version 2 or later\n  <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n"
+        },
+        "swapFree": 3221221376,
+        "swapTotal": 3221221376,
+        "uptime": "0h 2m 53.00s",
+        "variant": "",
+        "linkmode": "dynamic"
+      },
+      "store": {
+        "configFile": "/tmp/anv-managed.HMLTOjmF/profile/storage.conf",
+        "containerStore": {
+          "number": 0,
+          "paused": 0,
+          "running": 0,
+          "stopped": 0
+        },
+        "graphDriverName": "vfs",
+        "graphOptions": {},
+        "graphRoot": "/tmp/anv-managed.HMLTOjmF/profile/graph",
+        "graphRootAllocated": 154894188544,
+        "graphRootUsed": 61400530944,
+        "graphStatus": {},
+        "imageCopyTmpDir": "/var/tmp",
+        "imageStore": {
+          "number": 0
+        },
+        "runRoot": "/tmp/anv-managed.HMLTOjmF/profile/run",
+        "volumePath": "/tmp/anv-managed.HMLTOjmF/profile/graph/volumes",
+        "transientStore": false
+      },
+      "registries": {},
+      "plugins": {
+        "volume": [
+          "local"
+        ],
+        "network": [
+          "bridge",
+          "macvlan",
+          "ipvlan"
+        ],
+        "log": [
+          "k8s-file",
+          "none",
+          "passthrough",
+          "journald"
+        ],
+        "authorization": null
+      },
+      "version": {
+        "APIVersion": "4.9.3",
+        "Version": "4.9.3",
+        "GoVersion": "go1.22.2",
+        "GitCommit": "",
+        "BuiltTime": "Thu Jan  1 00:00:00 1970",
+        "Built": 0,
+        "OsArch": "linux/amd64",
+        "Os": "linux"
+      }
+    },
+    "raw_version": {
+      "Platform": {
+        "Name": "linux/amd64/ubuntu-24.04"
+      },
+      "Components": [
+        {
+          "Name": "Podman Engine",
+          "Version": "4.9.3",
+          "Details": {
+            "APIVersion": "4.9.3",
+            "Arch": "amd64",
+            "BuildTime": "1970-01-01T00:00:00Z",
+            "Experimental": "false",
+            "GitCommit": "",
+            "GoVersion": "go1.22.2",
+            "KernelVersion": "7.0.0-1018-aws",
+            "MinAPIVersion": "4.0.0",
+            "Os": "linux"
+          }
+        },
+        {
+          "Name": "Conmon",
+          "Version": "conmon version 2.1.10, commit: unknown",
+          "Details": {
+            "Package": "conmon_2.1.10+ds1-1build2_amd64"
+          }
+        },
+        {
+          "Name": "OCI Runtime (/usr/bin/crun)",
+          "Version": "crun version 1.14.1\ncommit: de537a7965bfbe9992e2cfae0baeb56a08128171\nrundir: /tmp/anv-managed.HMLTOjmF/profile/engine-run/crun\nspec: 1.0.0\n+SYSTEMD +SELINUX +APPARMOR +CAP +SECCOMP +EBPF +WASM:wasmedge +YAJL",
+          "Details": {
+            "Package": "crun_1.14.1-1_amd64"
+          }
+        }
+      ],
+      "Version": "4.9.3",
+      "ApiVersion": "1.41",
+      "MinAPIVersion": "1.24",
+      "GitCommit": "",
+      "GoVersion": "go1.22.2",
+      "Os": "linux",
+      "Arch": "amd64",
+      "KernelVersion": "7.0.0-1018-aws",
+      "BuildTime": "1970-01-01T00:00:00Z"
+    },
+    "same_authenticated_request_connection": true,
+    "workspace_admission": false
+  },
+  "required_capabilities": {
+    "managed_service_single_owner_lease": true,
+    "managed_service_authenticated_request_transport": true,
+    "positive_root_write_and_network": true,
+    "actual_uid_caps_nnp_seccomp": true,
+    "actual_private_namespaces": true,
+    "actual_resources": true,
+    "root_readonly_network_none_clean_env": true,
+    "private_bounded_memory_workspace": true,
+    "freezer_preflight": true,
+    "readonly_peer_policy": true,
+    "frozen_export_via_readonly_peer": true,
+    "actual_podman_metadata_profile": true,
+    "exact_fixture_cleanup": true
+  },
+  "lifecycle": {
+    "classification": "ROOTFUL_LINUX_SERVICE_PROVISION_ONLY",
+    "production_workspace_admission": false,
+    "full_product_completion": false,
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/mktemp",
+          "-d",
+          "/tmp/anv-svclife.XXXXXXXX"
+        ],
+        "exit_code": 0,
+        "stdout": "/tmp/anv-svclife.vhuw95D4\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/anv-service-lifecycle",
+          "podman-service-init",
+          "/tmp/anv-svclife.vhuw95D4/normal"
+        ],
+        "exit_code": 0,
+        "stdout": "private rootful Podman provision created; workspace admission disabled\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/cat",
+          "/tmp/anv-svclife.vhuw95D4/normal/profile.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"version\":1,\"kind\":\"ANV-PODMAN-ROOTFUL-SERVICE-1\",\"generation\":\"f5a3e6ef35462c1231decc62fe87bfcc\",\"root_identity\":\"unix:64512:5015663\",\"lease_identity\":\"unix:64512:5016016\",\"architecture\":\"amd64\",\"tools\":{\"conmon\":{\"Path\":\"/usr/bin/conmon\",\"SHA256\":\"6ffbffc385e47fe9c76bf6771996136585c855136057947bffff534bfb79af53\",\"Identity\":\"unix:64512:33362\"},\"podman\":{\"Path\":\"/usr/bin/podman\",\"SHA256\":\"859cb7e29723d1ca2f6bec025405b7ed6ea3040709ed129d7fed5f8fca92d2ca\",\"Identity\":\"unix:64512:33421\"},\"runtime\":{\"Path\":\"/usr/bin/crun\",\"SHA256\":\"bd8ad7e7798edd5a857476c33bbef463b8b60ca2db43d7feb77698a703060c84\",\"Identity\":\"unix:64512:33374\"},\"seccomp\":{\"Path\":\"/usr/share/containers/seccomp.json\",\"SHA256\":\"cc374cf23846ce1f62f4dc807a8e2b8673c783c6f56cb475467621035d281e6c\",\"Identity\":\"unix:64512:2883610\"}},\"role_identities\":{\"engine-run\":\"unix:64512:5015976\",\"graph\":\"unix:64512:5015987\",\"home\":\"unix:64512:5015754\",\"hooks\":\"unix:64512:5015807\",\"libpod-tmp\":\"unix:64512:5015992\",\"rpmdb\":\"unix:64512:5015998\",\"run\":\"unix:64512:5015989\"},\"file_sha256\":{\"auth.json\":\"81bcbd3f950f2b31b87a64e8eca0de39db52feb0060d2bc631d7d794696604eb\",\"containers.conf\":\"6e4e76539b8a47e8b9ff5943a72c4f9ff2fe12e9f4ed3839f29502d2ea5c82d7\",\"home/.rpmmacros\":\"8e4048c291d24d167b55f456d480bf44f00f66d82df5ec7dc62176a7e8f4ed88\",\"mounts.conf\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"registries.conf\":\"a08e68b1033521ba9fb9aa37281445ee9f1b8bd279fadd2c2f8121812b3a1e2d\",\"seccomp.json\":\"cc374cf23846ce1f62f4dc807a8e2b8673c783c6f56cb475467621035d281e6c\",\"storage.conf\":\"ede1a1be0b420c07e5dd3f7f13acfef99f17f3eaf3a51c6834a78b58c528ce63\"}}",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/anv-service-lifecycle",
+          "podman-service-init",
+          "/tmp/anv-svclife.vhuw95D4/normal"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ANV: guard refused: new short private service path required\n"
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import pathlib,socket,sys;p=pathlib.Path(sys.argv[1]);k=sys.argv[2];p.write_text(\"synthetic\") if k==\"regular\" else p.symlink_to(\"/dev/null\") if k==\"symlink\" else None\nif k==\"socket\":\n s=socket.socket(socket.AF_UNIX);s.bind(str(p));s.close()",
+          "/tmp/anv-svclife.vhuw95D4/normal/service.sock",
+          "regular"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/stat",
+          "--format=%d:%i",
+          "/tmp/anv-svclife.vhuw95D4/normal/service.sock"
+        ],
+        "exit_code": 0,
+        "stdout": "64512:5016018\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/anv-service-lifecycle",
+          "podman-service",
+          "/tmp/anv-svclife.vhuw95D4/normal"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ANV: guard refused: prior service attempt or endpoint requires exact owner reconciliation\n"
+      },
+      {
+        "argv": [
+          "/usr/bin/stat",
+          "--format=%d:%i",
+          "/tmp/anv-svclife.vhuw95D4/normal/service.sock"
+        ],
+        "exit_code": 0,
+        "stdout": "64512:5016018\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/rm",
+          "--",
+          "/tmp/anv-svclife.vhuw95D4/normal/service.sock"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import pathlib,socket,sys;p=pathlib.Path(sys.argv[1]);k=sys.argv[2];p.write_text(\"synthetic\") if k==\"regular\" else p.symlink_to(\"/dev/null\") if k==\"symlink\" else None\nif k==\"socket\":\n s=socket.socket(socket.AF_UNIX);s.bind(str(p));s.close()",
+          "/tmp/anv-svclife.vhuw95D4/normal/service.sock",
+          "symlink"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/stat",
+          "--format=%d:%i",
+          "/tmp/anv-svclife.vhuw95D4/normal/service.sock"
+        ],
+        "exit_code": 0,
+        "stdout": "64512:5016018\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/anv-service-lifecycle",
+          "podman-service",
+          "/tmp/anv-svclife.vhuw95D4/normal"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ANV: guard refused: prior service attempt or endpoint requires exact owner reconciliation\n"
+      },
+      {
+        "argv": [
+          "/usr/bin/stat",
+          "--format=%d:%i",
+          "/tmp/anv-svclife.vhuw95D4/normal/service.sock"
+        ],
+        "exit_code": 0,
+        "stdout": "64512:5016018\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/rm",
+          "--",
+          "/tmp/anv-svclife.vhuw95D4/normal/service.sock"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import pathlib,socket,sys;p=pathlib.Path(sys.argv[1]);k=sys.argv[2];p.write_text(\"synthetic\") if k==\"regular\" else p.symlink_to(\"/dev/null\") if k==\"symlink\" else None\nif k==\"socket\":\n s=socket.socket(socket.AF_UNIX);s.bind(str(p));s.close()",
+          "/tmp/anv-svclife.vhuw95D4/normal/service.sock",
+          "socket"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/stat",
+          "--format=%d:%i",
+          "/tmp/anv-svclife.vhuw95D4/normal/service.sock"
+        ],
+        "exit_code": 0,
+        "stdout": "64512:5016018\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/anv-service-lifecycle",
+          "podman-service",
+          "/tmp/anv-svclife.vhuw95D4/normal"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ANV: guard refused: prior service attempt or endpoint requires exact owner reconciliation\n"
+      },
+      {
+        "argv": [
+          "/usr/bin/stat",
+          "--format=%d:%i",
+          "/tmp/anv-svclife.vhuw95D4/normal/service.sock"
+        ],
+        "exit_code": 0,
+        "stdout": "64512:5016018\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/rm",
+          "--",
+          "/tmp/anv-svclife.vhuw95D4/normal/service.sock"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/cat",
+          "/tmp/anv-svclife.vhuw95D4/normal/containers.conf"
+        ],
+        "exit_code": 0,
+        "stdout": "[containers]\nenv = []\nenv_host = false\nhttp_proxy = false\nmounts = []\ndefault_sysctls = []\nseccomp_profile = \"/tmp/anv-svclife.vhuw95D4/normal/seccomp.json\"\n[engine]\ncgroup_manager = \"cgroupfs\"\nevents_logger = \"file\"\nhooks_dir = [\"/tmp/anv-svclife.vhuw95D4/normal/hooks\"]\nconmon_path = [\"/usr/bin/conmon\"]\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import pathlib,sys;p=pathlib.Path(sys.argv[1]);p.write_text(p.read_text()+\"# synthetic fault\\n\")",
+          "/tmp/anv-svclife.vhuw95D4/normal/containers.conf"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/anv-service-lifecycle",
+          "podman-service",
+          "/tmp/anv-svclife.vhuw95D4/normal"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ANV: guard refused: controlled service provision\n"
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import pathlib,sys;pathlib.Path(sys.argv[1]).write_text(sys.argv[2])",
+          "/tmp/anv-svclife.vhuw95D4/normal/containers.conf",
+          "[containers]\nenv = []\nenv_host = false\nhttp_proxy = false\nmounts = []\ndefault_sysctls = []\nseccomp_profile = \"/tmp/anv-svclife.vhuw95D4/normal/seccomp.json\"\n[engine]\ncgroup_manager = \"cgroupfs\"\nevents_logger = \"file\"\nhooks_dir = [\"/tmp/anv-svclife.vhuw95D4/normal/hooks\"]\nconmon_path = [\"/usr/bin/conmon\"]\n"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/touch",
+          "/tmp/anv-svclife.vhuw95D4/normal/hooks/synthetic.json"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/anv-service-lifecycle",
+          "podman-service",
+          "/tmp/anv-svclife.vhuw95D4/normal"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ANV: guard refused: controlled service provision\n"
+      },
+      {
+        "argv": [
+          "/usr/bin/rm",
+          "--",
+          "/tmp/anv-svclife.vhuw95D4/normal/hooks/synthetic.json"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/readlink",
+          "/proc/6175/exe"
+        ],
+        "exit_code": 0,
+        "stdout": "/home/runner/work/_temp/anv-service-lifecycle\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/readlink",
+          "/proc/6184/exe"
+        ],
+        "exit_code": 0,
+        "stdout": "/usr/bin/podman\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import pathlib,sys;print(pathlib.Path(\"/proc/\"+sys.argv[1]+\"/stat\").read_text().rsplit(\")\",1)[1].split()[19])",
+          "6175"
+        ],
+        "exit_code": 0,
+        "stdout": "13617\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import pathlib,sys;print(pathlib.Path(\"/proc/\"+sys.argv[1]+\"/stat\").read_text().rsplit(\")\",1)[1].split()[19])",
+          "6184"
+        ],
+        "exit_code": 0,
+        "stdout": "13624\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/anv-service-lifecycle",
+          "podman-service",
+          "/tmp/anv-svclife.vhuw95D4/normal"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ANV: guard refused: controlled service already active or changed\n"
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import os,pathlib,signal,sys;p=int(sys.argv[1]);fd=os.pidfd_open(p);assert os.readlink(\"/proc/%d/exe\"%p)==sys.argv[2];assert pathlib.Path(\"/proc/%d/stat\"%p).read_text().rsplit(\")\",1)[1].split()[19]==sys.argv[3];signal.pidfd_send_signal(fd,int(sys.argv[4]));os.close(fd)",
+          "6175",
+          "/home/runner/work/_temp/anv-service-lifecycle",
+          "13617",
+          "15"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import pathlib,sys;p=pathlib.Path(\"/proc/\"+sys.argv[1]+\"/stat\");print(p.read_text().rsplit(\")\",1)[1].split()[0] if p.exists() else \"gone\")",
+          "6184"
+        ],
+        "exit_code": 0,
+        "stdout": "gone\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import pathlib,sys;p=pathlib.Path(\"/proc/\"+sys.argv[1]+\"/stat\");print(p.read_text().rsplit(\")\",1)[1].split()[0] if p.exists() else \"gone\")",
+          "6184"
+        ],
+        "exit_code": 0,
+        "stdout": "gone\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/cat",
+          "/tmp/anv-svclife.vhuw95D4/normal/profile.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"version\":1,\"kind\":\"ANV-PODMAN-ROOTFUL-SERVICE-1\",\"generation\":\"f5a3e6ef35462c1231decc62fe87bfcc\",\"root_identity\":\"unix:64512:5015663\",\"lease_identity\":\"unix:64512:5016016\",\"architecture\":\"amd64\",\"tools\":{\"conmon\":{\"Path\":\"/usr/bin/conmon\",\"SHA256\":\"6ffbffc385e47fe9c76bf6771996136585c855136057947bffff534bfb79af53\",\"Identity\":\"unix:64512:33362\"},\"podman\":{\"Path\":\"/usr/bin/podman\",\"SHA256\":\"859cb7e29723d1ca2f6bec025405b7ed6ea3040709ed129d7fed5f8fca92d2ca\",\"Identity\":\"unix:64512:33421\"},\"runtime\":{\"Path\":\"/usr/bin/crun\",\"SHA256\":\"bd8ad7e7798edd5a857476c33bbef463b8b60ca2db43d7feb77698a703060c84\",\"Identity\":\"unix:64512:33374\"},\"seccomp\":{\"Path\":\"/usr/share/containers/seccomp.json\",\"SHA256\":\"cc374cf23846ce1f62f4dc807a8e2b8673c783c6f56cb475467621035d281e6c\",\"Identity\":\"unix:64512:2883610\"}},\"role_identities\":{\"engine-run\":\"unix:64512:5015976\",\"graph\":\"unix:64512:5015987\",\"home\":\"unix:64512:5015754\",\"hooks\":\"unix:64512:5015807\",\"libpod-tmp\":\"unix:64512:5015992\",\"rpmdb\":\"unix:64512:5015998\",\"run\":\"unix:64512:5015989\"},\"file_sha256\":{\"auth.json\":\"81bcbd3f950f2b31b87a64e8eca0de39db52feb0060d2bc631d7d794696604eb\",\"containers.conf\":\"6e4e76539b8a47e8b9ff5943a72c4f9ff2fe12e9f4ed3839f29502d2ea5c82d7\",\"home/.rpmmacros\":\"8e4048c291d24d167b55f456d480bf44f00f66d82df5ec7dc62176a7e8f4ed88\",\"mounts.conf\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"registries.conf\":\"a08e68b1033521ba9fb9aa37281445ee9f1b8bd279fadd2c2f8121812b3a1e2d\",\"seccomp.json\":\"cc374cf23846ce1f62f4dc807a8e2b8673c783c6f56cb475467621035d281e6c\",\"storage.conf\":\"ede1a1be0b420c07e5dd3f7f13acfef99f17f3eaf3a51c6834a78b58c528ce63\"}}",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/test",
+          "-e",
+          "/tmp/anv-svclife.vhuw95D4/normal/service.active"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/anv-service-lifecycle",
+          "podman-service-init",
+          "/tmp/anv-svclife.vhuw95D4/forced"
+        ],
+        "exit_code": 0,
+        "stdout": "private rootful Podman provision created; workspace admission disabled\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/readlink",
+          "/proc/6321/exe"
+        ],
+        "exit_code": 0,
+        "stdout": "/home/runner/work/_temp/anv-service-lifecycle\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/readlink",
+          "/proc/6330/exe"
+        ],
+        "exit_code": 0,
+        "stdout": "/usr/bin/podman\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import pathlib,sys;print(pathlib.Path(\"/proc/\"+sys.argv[1]+\"/stat\").read_text().rsplit(\")\",1)[1].split()[19])",
+          "6321"
+        ],
+        "exit_code": 0,
+        "stdout": "13791\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import pathlib,sys;print(pathlib.Path(\"/proc/\"+sys.argv[1]+\"/stat\").read_text().rsplit(\")\",1)[1].split()[19])",
+          "6330"
+        ],
+        "exit_code": 0,
+        "stdout": "13798\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/anv-service-lifecycle",
+          "podman-service",
+          "/tmp/anv-svclife.vhuw95D4/forced"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ANV: guard refused: controlled service already active or changed\n"
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import os,pathlib,signal,sys;p=int(sys.argv[1]);fd=os.pidfd_open(p);assert os.readlink(\"/proc/%d/exe\"%p)==sys.argv[2];assert pathlib.Path(\"/proc/%d/stat\"%p).read_text().rsplit(\")\",1)[1].split()[19]==sys.argv[3];signal.pidfd_send_signal(fd,int(sys.argv[4]));os.close(fd)",
+          "6321",
+          "/home/runner/work/_temp/anv-service-lifecycle",
+          "13791",
+          "9"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import pathlib,sys;p=pathlib.Path(\"/proc/\"+sys.argv[1]+\"/stat\");print(p.read_text().rsplit(\")\",1)[1].split()[0] if p.exists() else \"gone\")",
+          "6330"
+        ],
+        "exit_code": 0,
+        "stdout": "gone\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import pathlib,sys;p=pathlib.Path(\"/proc/\"+sys.argv[1]+\"/stat\");print(p.read_text().rsplit(\")\",1)[1].split()[0] if p.exists() else \"gone\")",
+          "6330"
+        ],
+        "exit_code": 0,
+        "stdout": "gone\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/cat",
+          "/tmp/anv-svclife.vhuw95D4/forced/profile.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"version\":1,\"kind\":\"ANV-PODMAN-ROOTFUL-SERVICE-1\",\"generation\":\"da12436946bf655353d3e1f7b2d562b4\",\"root_identity\":\"unix:64512:5016024\",\"lease_identity\":\"unix:64512:5016380\",\"architecture\":\"amd64\",\"tools\":{\"conmon\":{\"Path\":\"/usr/bin/conmon\",\"SHA256\":\"6ffbffc385e47fe9c76bf6771996136585c855136057947bffff534bfb79af53\",\"Identity\":\"unix:64512:33362\"},\"podman\":{\"Path\":\"/usr/bin/podman\",\"SHA256\":\"859cb7e29723d1ca2f6bec025405b7ed6ea3040709ed129d7fed5f8fca92d2ca\",\"Identity\":\"unix:64512:33421\"},\"runtime\":{\"Path\":\"/usr/bin/crun\",\"SHA256\":\"bd8ad7e7798edd5a857476c33bbef463b8b60ca2db43d7feb77698a703060c84\",\"Identity\":\"unix:64512:33374\"},\"seccomp\":{\"Path\":\"/usr/share/containers/seccomp.json\",\"SHA256\":\"cc374cf23846ce1f62f4dc807a8e2b8673c783c6f56cb475467621035d281e6c\",\"Identity\":\"unix:64512:2883610\"}},\"role_identities\":{\"engine-run\":\"unix:64512:5016238\",\"graph\":\"unix:64512:5016257\",\"home\":\"unix:64512:5016125\",\"hooks\":\"unix:64512:5016235\",\"libpod-tmp\":\"unix:64512:5016272\",\"rpmdb\":\"unix:64512:5016297\",\"run\":\"unix:64512:5016264\"},\"file_sha256\":{\"auth.json\":\"81bcbd3f950f2b31b87a64e8eca0de39db52feb0060d2bc631d7d794696604eb\",\"containers.conf\":\"e0f473996b38c6d1b17b0f9d6c0c5a52d5542b36c2c3ba9fde162a037e56a5dd\",\"home/.rpmmacros\":\"febc9a408b48b958864d63c8f99670381587f070415d2503ce24c1487fd7e59d\",\"mounts.conf\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"registries.conf\":\"a08e68b1033521ba9fb9aa37281445ee9f1b8bd279fadd2c2f8121812b3a1e2d\",\"seccomp.json\":\"cc374cf23846ce1f62f4dc807a8e2b8673c783c6f56cb475467621035d281e6c\",\"storage.conf\":\"14b2978f39ba45a195296652e177dfcf1cacd3aa76bf415577635e2061feeca1\"}}",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/test",
+          "-e",
+          "/tmp/anv-svclife.vhuw95D4/forced/service.active"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/anv-service-lifecycle",
+          "podman-service",
+          "/tmp/anv-svclife.vhuw95D4/forced"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ANV: guard refused: prior service attempt or endpoint requires exact owner reconciliation\n"
+      },
+      {
+        "argv": [
+          "/usr/bin/cat",
+          "/tmp/anv-svclife.vhuw95D4/normal/profile.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"version\":1,\"kind\":\"ANV-PODMAN-ROOTFUL-SERVICE-1\",\"generation\":\"f5a3e6ef35462c1231decc62fe87bfcc\",\"root_identity\":\"unix:64512:5015663\",\"lease_identity\":\"unix:64512:5016016\",\"architecture\":\"amd64\",\"tools\":{\"conmon\":{\"Path\":\"/usr/bin/conmon\",\"SHA256\":\"6ffbffc385e47fe9c76bf6771996136585c855136057947bffff534bfb79af53\",\"Identity\":\"unix:64512:33362\"},\"podman\":{\"Path\":\"/usr/bin/podman\",\"SHA256\":\"859cb7e29723d1ca2f6bec025405b7ed6ea3040709ed129d7fed5f8fca92d2ca\",\"Identity\":\"unix:64512:33421\"},\"runtime\":{\"Path\":\"/usr/bin/crun\",\"SHA256\":\"bd8ad7e7798edd5a857476c33bbef463b8b60ca2db43d7feb77698a703060c84\",\"Identity\":\"unix:64512:33374\"},\"seccomp\":{\"Path\":\"/usr/share/containers/seccomp.json\",\"SHA256\":\"cc374cf23846ce1f62f4dc807a8e2b8673c783c6f56cb475467621035d281e6c\",\"Identity\":\"unix:64512:2883610\"}},\"role_identities\":{\"engine-run\":\"unix:64512:5015976\",\"graph\":\"unix:64512:5015987\",\"home\":\"unix:64512:5015754\",\"hooks\":\"unix:64512:5015807\",\"libpod-tmp\":\"unix:64512:5015992\",\"rpmdb\":\"unix:64512:5015998\",\"run\":\"unix:64512:5015989\"},\"file_sha256\":{\"auth.json\":\"81bcbd3f950f2b31b87a64e8eca0de39db52feb0060d2bc631d7d794696604eb\",\"containers.conf\":\"6e4e76539b8a47e8b9ff5943a72c4f9ff2fe12e9f4ed3839f29502d2ea5c82d7\",\"home/.rpmmacros\":\"8e4048c291d24d167b55f456d480bf44f00f66d82df5ec7dc62176a7e8f4ed88\",\"mounts.conf\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"registries.conf\":\"a08e68b1033521ba9fb9aa37281445ee9f1b8bd279fadd2c2f8121812b3a1e2d\",\"seccomp.json\":\"cc374cf23846ce1f62f4dc807a8e2b8673c783c6f56cb475467621035d281e6c\",\"storage.conf\":\"ede1a1be0b420c07e5dd3f7f13acfef99f17f3eaf3a51c6834a78b58c528ce63\"}}",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import pathlib,sys;p=pathlib.Path(\"/proc/\"+sys.argv[1]+\"/stat\");print(p.read_text().rsplit(\")\",1)[1].split()[0] if p.exists() else \"gone\")",
+          "6184"
+        ],
+        "exit_code": 0,
+        "stdout": "gone\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import pathlib,sys;p=pathlib.Path(\"/proc/\"+sys.argv[1]+\"/stat\");print(p.read_text().rsplit(\")\",1)[1].split()[0] if p.exists() else \"gone\")",
+          "6330"
+        ],
+        "exit_code": 0,
+        "stdout": "gone\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/rm",
+          "-rf",
+          "--",
+          "/tmp/anv-svclife.vhuw95D4"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "checks": {
+      "create_only_private_provision": true,
+      "all_preexisting_endpoint_types_refused_unchanged": true,
+      "config_tamper_refused": true,
+      "nonempty_hook_directory_refused": true,
+      "active_service_lease_refused": true,
+      "normal_cancel_reaps_child_and_retains_profile": true,
+      "supervisor_death_attempt_marker_blocks_restart": true,
+      "actual_supervisor_sigkill_direct_child_termination_observed": true,
+      "exact_synthetic_fixture_cleanup": true
+    },
+    "qualification_pass": true
+  }
+}

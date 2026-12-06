@@ -1,0 +1,13 @@
+# 141 bounded diagnostic-only review
+
+Baseline73e78014bd59d5c1a6040a33c0d2599820a6340a; current uncommitted podman_provider.go and podman_operations.go only. Read-only source review, including the latest transitionPrepared labels. No experiment, test, archive, provider/network/daemon/privileged operation or delegation. The139 actor prototype is not mixed into this delta.
+
+**No confirmed defect or predicate/authority relaxation found.** Exact source comparison confirms g.current, g.native and g.fail bodies are byte-identical. Selected validation/publication/provider/native call order in transition is identical. The split retirement and HTTP body-read/encoding/postidentity checks preserve their original left-to-right short circuit; failures return immediately without introducing a request or retry. Request routes, deadlines, byte bounds, cleanup eligibility and ownership remain unchanged.
+
+failAt invokes the original fail closure before formatting: failed=true, live association removed, lifetime canceled and original local handles closed. Wrapping retains Err and any inner cause with errors.Is. podmanOperationFailure retains its original base sentinel; remove failure always retains errPodmanMutationUnknown, including malformed receipts. No direct equality checks on these sentinels were found in the inspected guard/CLI/fixture callers. Wrapping may expose an additional inner cause; it never converts the outcome to success, Absent, ACK or retry authority.
+
+New diagnostic labels are closed constant strings. HTTP transport/body/status/encoding branches do not print remote bodies, headers or raw network errors. Candidate status/body return values remain unchanged on their failure paths and grant no new authority. Added provider causes are existing normalized internal errors, not newly interpolated project/auth/response values. transitionPrepared still performs ownership/start inspection in the same order and dispatches the same operation once.
+
+This makes a future failure more specific; it does not diagnose past runs. Root reports the earlier AMD signed initial-start/custody failure and ARM legacy prelude DELETE unknown outcome. Later noop/absence or other positive cases do not retrospectively prove their causes, supply a missing DELETE ACK or qualify failed runs. Those evidence scopes were not independently replayed here. New operative source/binary bytes require fresh applicable evidence; full product/public/PTY/active-cancellation gates remain unfinished.
+
+Static checks: unchanged function hashes and selected call-order comparison passed; git diff --check passed. No Go/runtime result is claimed by this reviewer. Exact source and comparison hashes are in the adjacent manifest.

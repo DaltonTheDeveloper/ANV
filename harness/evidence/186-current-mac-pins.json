@@ -1,0 +1,34 @@
+[
+  {
+    "architecture": "arm64",
+    "run_id": 47264185157,
+    "job_id": 144810678300,
+    "artifact_id": 15808321808,
+    "api_head": "1491dee873ca35abff1fba48fb64a3d380288b5a",
+    "actual_checkout": "f65e8832b80124accfabfbc75608324ba3bbe92a",
+    "zip_bytes": 1533,
+    "zip_sha256": "f172c50109bd751a167bc2e04c1179bf7f0f1fe14b98f0ec2ca716168a795674",
+    "bounded_regular_members_eof_checked": true,
+    "successful_setup_commands": 20,
+    "last_command": "disabled account AuthenticationAuthority created",
+    "failure_trace": "pre-drop assert set(os.getgrouplist(user,gid)) == {gid}",
+    "returned_group_ids_captured": false,
+    "native_fix_verified": false
+  },
+  {
+    "architecture": "amd64",
+    "run_id": 47264185157,
+    "job_id": 144810678816,
+    "artifact_id": 15809100182,
+    "api_head": "1491dee873ca35abff1fba48fb64a3d380288b5a",
+    "actual_checkout": "f65e8832b80124accfabfbc75608324ba3bbe92a",
+    "zip_bytes": 1531,
+    "zip_sha256": "aca28e3080db92772011f82af5220589b45728a30cf3549a1e431a8ee98b99de",
+    "bounded_regular_members_eof_checked": true,
+    "successful_setup_commands": 20,
+    "last_command": "disabled account AuthenticationAuthority created",
+    "failure_trace": "pre-drop assert set(os.getgrouplist(user,gid)) == {gid}",
+    "returned_group_ids_captured": false,
+    "native_fix_verified": false
+  }
+]

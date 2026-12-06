@@ -1,0 +1,46 @@
+{
+  "baseline": "1ed79730a29eb52b67c294e700c7af45747697e2",
+  "snapshot": "/workspace/scratch/anv-security-132-renderer-0kviwp4v",
+  "sha256": {
+    "harness/reviewed_workspace.py": "2229d383f61423bfb684346dfd7b1f012ae39092725c935db9866ebfd4629f21",
+    "harness/reviewed_controls.py": "1f172ec68dd2a6946f12792153227d3caa741922c4fc1499412cafc25d29ba1a",
+    "cmd/anv/main.go": "4456a12392dbf5e2099e02870bcc60ce904cb8b587d59f1e87daeaae8ee11b7e",
+    "cmd/anv/work_changes.go": "98388ae96f14395a2748895360e461a3c8327b7d68936fac3f6b6f0472558114",
+    "reviewed_workspace.before.py": "7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+    "parent-public-renderer-control.json": "b89513769d247fb016b7899b4c0dda8fa77849f6876b9735899cbc7759045576"
+  },
+  "receipts": [
+    {
+      "path": "/workspace/attachments/00e22492-8b5d-480c-9c8c-d0b0b7344e90/anv-132-15662479421.zip",
+      "zip_sha256": "640cda007a9d9bf888fbe40334981d10c42f5c56ac409601554cba5670eba899",
+      "machine": "x86_64",
+      "source_commit": "1ed79730a29eb52b67c294e700c7af45747697e2",
+      "driver_sha256": "7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+      "qualification_pass": false,
+      "complete_prior_cases": 15,
+      "failed_case": "binary",
+      "original_diagnostic_matches_current_renderer": true,
+      "native_capture_pass": true,
+      "refusal_branch_negatives": 7
+    },
+    {
+      "path": "/workspace/attachments/c23cc843-96c9-4931-8aaa-93fcb27f9e59/anv-132-15665690067.zip",
+      "zip_sha256": "b3f1d5e2ff2b2d2c06bb151a2cbff59c7f05376e8cbe0fa0ed51f76f7be94fe5",
+      "machine": "aarch64",
+      "source_commit": "1ed79730a29eb52b67c294e700c7af45747697e2",
+      "driver_sha256": "7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+      "qualification_pass": false,
+      "complete_prior_cases": 15,
+      "failed_case": "binary",
+      "original_diagnostic_matches_current_renderer": true,
+      "native_capture_pass": true,
+      "refusal_branch_negatives": 7
+    }
+  ],
+  "control_sha256": {
+    "renderer_controls.py": "e3c2e0babb8ff7a22ea3f1269ffc394010eac780833700cd7205b5ce459a0758",
+    "renderer-controls.log": "9c74ecf9a02597ab4ae5bc1701c33cbc6bc014e1e85ab4150e4dfa7a4b236cfe",
+    "receipt-summary.json": "94b61604ce96f1ab899f28ac62ef25e3f22de6f15414414fa766f81c06eb946e"
+  },
+  "report_sha256": "21b19176a482f57be6ee32d5543ef09f2ea8e8b50303d3f1e6813753749e0cb6"
+}

@@ -1,0 +1,7 @@
+original linked format: ACCEPTED
+explicit empty base64 channels: ACCEPTED
+two independently valid chains with unequal raw prefix: REFUSED
+duplicate-key: REFUSED
+duplicate-identity: REFUSED
+JSON-null empty output: REFUSED
+PASS six synthetic controls

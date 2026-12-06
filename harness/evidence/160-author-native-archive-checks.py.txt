@@ -1,0 +1,39 @@
+import hashlib,json,re,shutil,sys,zipfile
+from pathlib import Path
+root=Path('/workspace/ANV');sys.path.insert(0,str(root/'harness'))
+from podman_rejected_receipt import validate_rejected_row,CLASSIFICATION
+out=root/'harness/evidence';items=json.loads(Path('/workspace/scratch/anv-160-native-artifacts.json').read_text());rows=[]
+for item in items:
+ p=Path(item['local_path']);data=p.read_bytes();sha=hashlib.sha256(data).hexdigest()
+ assert len(data)==item['size_in_bytes'] and 'sha256:'+sha==item['digest']
+ with zipfile.ZipFile(p) as z:
+  infos=z.infolist();assert len(infos)<100 and len({i.filename for i in infos})==len(infos)
+  assert sum(i.file_size for i in infos)<8_000_000 and all(i.file_size<4_000_000 and not i.filename.startswith('/') and '..' not in Path(i.filename).parts for i in infos)
+  d=json.loads(z.read('discovery.json'));assert d['source_commit']=='0fc6fd512f70b80b93da82f25993327eabaa6071'
+  row=dict(name=item['name'],artifact_id=item['id'],bytes=len(data),sha256=sha,run_id=47108986075,actual_checkout=d['source_commit'])
+  row['entries']=[dict(name=i.filename,bytes=i.file_size,sha256=hashlib.sha256(z.read(i)).hexdigest()) for i in infos]
+  if 'rejected' in item['name']:
+   w=d['integrated_finite_work'];assert d['qualification_pass'] is True and w['qualification_pass'] is True and w['classification']==CLASSIFICATION
+   arch='arm64' if 'arm64' in item['name'] else 'amd64';assert d['host']['system']=='Linux' and d['host']['machine']==('aarch64' if arch=='arm64' else 'x86_64')
+   assert w['expected_case_count']==3 and len(w['cases'])==3 and w['uid']==0 and w['rejected_result_cleanup_only'] is True
+   assert all(w[k] is False for k in ['active_cancellation_cleanup_qualified','full_product_completion','pty_qualified','public_work_admitted','unspent_seal_cleanup_only_recovery'])
+   assert w['finite_owner_cli_used'] is True and re.fullmatch('[0-9a-f]{64}',w['finite_owner_cli_sha256'])
+   assert re.fullmatch('[0-9a-f]{64}',d['work_image']['Id']) and w['image']=='sha256:'+d['work_image']['Id'] and re.fullmatch('sha256:[0-9a-f]{64}',w['image'])
+   projected='cli-signed-rejected' in item['name'];assert w['shard']==('cli-signed-rejected' if projected else 'cli-legacy-rejected')
+   assert [(c['projected'],c['mode']) for c in w['cases']]==[(projected,m) for m in ['rejected-125','rejected-130','rejected-255']]
+   for c in w['cases']:validate_rejected_row(c,w['image'])
+   log=z.read('work-normal.log');assert len(log)==d['work_normal_log']['size_bytes'] and hashlib.sha256(log).hexdigest()==d['work_normal_log']['sha256']
+   assert b'--- PASS: TestPodmanWorkNormalNative (' in log and b'--- SKIP:' not in log and b'--- FAIL:' not in log
+   observed=[json.loads(line.split('=',1)[1]) for line in log.decode().splitlines() if line.startswith('ANV_PODMAN_WORK_NORMAL_OBSERVATION=')]
+   assert observed==[w]
+   row.update(native_arch=arch,cases=3,strict_unchanged_validator_pass=True,component_pass=True,independently_verified_numeric_guest_status=False,finite_owner_cli_sha256=w['finite_owner_cli_sha256'],image=w['image'],transactions=[c['transaction'] for c in w['cases']])
+  else:
+   assert d['qualification_pass'] is False and 'work-normal.log' not in z.namelist() and 'integrated_finite_work' not in d
+   failure_lines=[line[:700] for c in d.get('commands',[]) for k in ['stdout','stderr'] for line in c.get(k,'').splitlines() if 'test.go:' in line or line.startswith('--- FAIL:')]
+   row.update(component_pass=False,before_intended_work=True,failure_lines=failure_lines,cause='unknown; observed closed refusal only',cleanup_or_absence_claim=False)
+  saved='160-159-'+item['name']+'.zip';shutil.copyfile(p,out/saved);row['archive_path']='harness/evidence/'+saved;rows.append(row)
+assert sum(r.get('cases',0) for r in rows)==12 and sum(r['component_pass'] for r in rows)==4
+result=dict(source_commit='a2e0ef826060abce960e9e04c4add856170a3e0c',actual_checkout='0fc6fd512f70b80b93da82f25993327eabaa6071',both_full_git_trees='7974ea7428b8163d0cd30c527889c3282df838a7',qualification='12 rejected-range cleanup/no-result canonical CLI cases only; expected125/130/255 inputs are not independent numeric status receipts',inspection='author bounded original archive/API size/SHA/source/full-tree/log/unchanged strict receipt checks; no independent native replay or packaged candidate-byte proof',full_product_complete=False,whole_cohort_pass=False,artifacts=rows)
+(out/'160-159-native-results.json').write_text(json.dumps(result,indent=2)+'\n')
+shutil.copyfile('/workspace/scratch/anv-160-159-final-jobs.json',out/'160-159-final-jobs.json')
+print('Four feature ZIPs/12cases PASS strict existing receipt checks; two prerequisite failure ZIPs retained; all6 API size/SHA/source/tree/bounds checked.')

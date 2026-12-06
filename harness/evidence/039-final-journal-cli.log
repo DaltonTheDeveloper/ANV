@@ -1,0 +1,73 @@
+=== RUN   TestJournalPrivateCanonicalLifecycle
+--- PASS: TestJournalPrivateCanonicalLifecycle (0.01s)
+=== RUN   TestJournalRequiresDistinctExplicitInitialization
+--- PASS: TestJournalRequiresDistinctExplicitInitialization (0.00s)
+=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords
+=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/duplicate
+=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/unknown
+=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/trailing
+=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/whitespace
+=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/oversize
+=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/backend
+=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/endpoint
+=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/root
+=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/lease
+=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/container
+=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/volume
+=== RUN   TestJournalRefusesCorruptOrNoncanonicalRecords/done
+--- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords (0.17s)
+    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/duplicate (0.01s)
+    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/unknown (0.09s)
+    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/trailing (0.01s)
+    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/whitespace (0.01s)
+    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/oversize (0.01s)
+    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/backend (0.01s)
+    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/endpoint (0.01s)
+    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/root (0.01s)
+    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/lease (0.01s)
+    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/container (0.01s)
+    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/volume (0.00s)
+    --- PASS: TestJournalRefusesCorruptOrNoncanonicalRecords/done (0.00s)
+=== RUN   TestJournalLeaseChild
+    journal_test.go:143: native subprocess helper
+--- SKIP: TestJournalLeaseChild (0.00s)
+=== RUN   TestJournalNativeProcessDeathReleasesLease
+--- PASS: TestJournalNativeProcessDeathReleasesLease (0.10s)
+=== RUN   TestReviewJournalRoundTripActiveAndCreateOnly
+--- PASS: TestReviewJournalRoundTripActiveAndCreateOnly (0.01s)
+=== RUN   TestReviewJournalMalformedStorageRefused
+=== RUN   TestReviewJournalMalformedStorageRefused/unknown-field
+=== RUN   TestReviewJournalMalformedStorageRefused/trailing
+=== RUN   TestReviewJournalMalformedStorageRefused/duplicate
+=== RUN   TestReviewJournalMalformedStorageRefused/oversize
+=== RUN   TestReviewJournalMalformedStorageRefused/bad-cid
+=== RUN   TestReviewJournalMalformedStorageRefused/public-lease
+=== RUN   TestReviewJournalMalformedStorageRefused/linked-intent
+--- PASS: TestReviewJournalMalformedStorageRefused (0.03s)
+    --- PASS: TestReviewJournalMalformedStorageRefused/unknown-field (0.00s)
+    --- PASS: TestReviewJournalMalformedStorageRefused/trailing (0.00s)
+    --- PASS: TestReviewJournalMalformedStorageRefused/duplicate (0.01s)
+    --- PASS: TestReviewJournalMalformedStorageRefused/oversize (0.00s)
+    --- PASS: TestReviewJournalMalformedStorageRefused/bad-cid (0.00s)
+    --- PASS: TestReviewJournalMalformedStorageRefused/public-lease (0.00s)
+    --- PASS: TestReviewJournalMalformedStorageRefused/linked-intent (0.00s)
+=== RUN   TestReviewJournalNamedRootReplacementRefused
+--- PASS: TestReviewJournalNamedRootReplacementRefused (0.01s)
+=== RUN   TestReviewJournalProcessLease
+=== RUN   TestReviewJournalProcessLease/normal-exit
+=== RUN   TestReviewJournalProcessLease/process-death
+--- PASS: TestReviewJournalProcessLease (1.15s)
+    --- PASS: TestReviewJournalProcessLease/normal-exit (1.10s)
+    --- PASS: TestReviewJournalProcessLease/process-death (0.06s)
+=== RUN   TestReviewJournalNativeIdentityBindings
+=== RUN   TestReviewJournalNativeIdentityBindings/replaced-lease
+=== RUN   TestReviewJournalNativeIdentityBindings/copied-root
+--- PASS: TestReviewJournalNativeIdentityBindings (0.02s)
+    --- PASS: TestReviewJournalNativeIdentityBindings/replaced-lease (0.01s)
+    --- PASS: TestReviewJournalNativeIdentityBindings/copied-root (0.01s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	2.533s
+=== RUN   TestRuntimeStateCLIInitializationAndScope
+--- PASS: TestRuntimeStateCLIInitializationAndScope (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	1.047s

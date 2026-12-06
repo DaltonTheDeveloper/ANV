@@ -1,0 +1,19 @@
+{
+  "reviewed_groups": {
+    "mac_roles": {
+      "harness/homebrew_fixture.py": "ec8ff65fa7028a7508ac4b445bfa935c853938f65eb710c4e7b17319cd1b64ca",
+      "harness/homebrew_package.py": "e560a4e38350b906a7e1414531f49c2b8fce03834f7836ec26426b3a3acf53de",
+      "harness/test_homebrew_package.py": "bf2114fe91dcf4c45c2f9ef32001a0521eed4a81d3e4a1277fe461e4266085e3"
+    },
+    "codex_image_preflight": {
+      "internal/guard/online_acceptance_linux_test.go": "fe5552688e99cfecbaf5b02f9dcacc93c13567011d7c0b062b07e526aa60afb2"
+    }
+  },
+  "report_sha256": "acd9eb70a7b1655e7c3eff783d426fa38bb063b3ca4fa28743cb6036bb551575",
+  "snapshot": "/workspace/scratch/anv-security-next-workflow-ogyw1k76",
+  "log_hashes": {
+    "python-controls.log": "7cb52a40d559e5970a29592d71108b535b9678de3d14d37b58d81db65eaed0e0",
+    "codex-preflight-default.log": "5948d6467a5b7e086361c8318f940fab147a6f72defb3522fe1fad1b50c8ee95",
+    "codex-preflight-required-nonroot.log": "dd1867a9ef64dd3a709df5e8bdc39ee3c3d2c98517d1c93e03335532838b019b"
+  }
+}

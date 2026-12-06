@@ -1,0 +1,24 @@
+{
+  "scope": "phase173 static final Windows aligned stream buffer review, three source paths",
+  "reviewed_source_sha256": {
+    "internal/nativeapp/attributes_windows.go": "b0639bb73f3d7d06c553d359a835c70a34cddd054e57973f217c9e6ef6c6f1ae",
+    "internal/nativeapp/primitives_windows_test.go": "1ec82e62f3f1f632c4914a6d7893a24020f74e8ad788893e6f68d691b2ef10f5",
+    "harness/native_core.py": "00cf46949fc304cf183d737573810c84863d321070809e736065d1e14c73dd6a"
+  },
+  "snapshot": "/workspace/scratch/anv-173-backend-final-w71qu1hv",
+  "pinned_reference_sha256": {
+    "/workspace/scratch/toolchain/go/src/syscall/dll_windows.go": "fea84c96a3b8cbe83e7670fdf87db829de71e192d099d9e8ef1539dd9991a5ca",
+    "/home/agent/go/pkg/mod/golang.org/x/sys@v0.50.0/windows/zsyscall_windows.go": "1ca3ea3a298b70602ab5dac549006a8c6d77b77ee90ca749c940e49fce85dcb3"
+  },
+  "captured_evidence_sha256": {
+    "/workspace/scratch/anv173-job-144646617093.log": "03a6be5aea231063344eed43ec105ab0d86cb7afa0c14b34d02781e6433767ea",
+    "/workspace/scratch/anv173-arm-native-tests.txt": "f90da8b2768344f048875cbd1537404ac5033885a79b5c0def9d6b9c26eb4654"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-173-backend-final.md",
+    "sha256": "b841d7bfe3e62b7134478ac73e01315ddc044865a430b0fefbee2459cb61b18a"
+  },
+  "finding_status": "no additional concrete defect; historical pointer alignment and exact cause unproven",
+  "independent_execution": "none; no tests/native/provider/CI replay",
+  "limits": "fresh native Windows results required; no runtime/credential/full-product qualification"
+}

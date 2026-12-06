@@ -1,0 +1,22 @@
+{
+  "scope": "isolated structural test only; mutated provider parsed, never executed",
+  "initial_oracle_source_sha256": "a0abb4a3cdbdd0905ccc7c0d855d8ee87f77e4af0bde180fa248c1d1080ab788",
+  "results": {
+    "positive": {
+      "returncode": 0,
+      "oracle_passed": true
+    },
+    "reachable_else": {
+      "returncode": 0,
+      "oracle_passed": true
+    },
+    "flag_assignment": {
+      "returncode": 0,
+      "oracle_passed": true
+    },
+    "reachable_initializer": {
+      "returncode": 0,
+      "oracle_passed": true
+    }
+  }
+}

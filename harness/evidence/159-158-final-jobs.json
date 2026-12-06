@@ -1,0 +1,411 @@
+{
+  "source_commit": "2f934a6304ec592d4763663e128305b7cbb5d316",
+  "runs": [
+    {
+      "run_id": 47098476404,
+      "jobs": [
+        {
+          "id": 144225649960,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225650324,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225650437,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225650443,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225650472,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225650496,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144229581039,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47098476292,
+      "jobs": [
+        {
+          "id": 144225651997,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225652470,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 144225652514,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225652548,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225652629,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144231622360,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47098476294,
+      "jobs": [
+        {
+          "id": 144225650725,
+          "name": "pty-workspace-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651063,
+          "name": "pty-workspace-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47098476265,
+      "jobs": [
+        {
+          "id": 144225650742,
+          "name": "publication-amd64-phase",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651203,
+          "name": "publication-arm64-exec",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651210,
+          "name": "publication-arm64-phase",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651290,
+          "name": "publication-amd64-exec",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47098476327,
+      "jobs": [
+        {
+          "id": 144225651520,
+          "name": "podman-finite-work-amd64-recovery",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651876,
+          "name": "podman-finite-work-arm64-recovery",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651942,
+          "name": "podman-finite-work-amd64-cli-signed",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651965,
+          "name": "podman-finite-work-arm64-finite-legacy-cancel",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651972,
+          "name": "podman-finite-work-amd64-finite-signed-cancel",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651999,
+          "name": "podman-finite-work-arm64-finite-signed-cancel",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225652021,
+          "name": "podman-finite-work-amd64-cli-legacy-authority",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225652026,
+          "name": "podman-finite-work-arm64-cli-legacy-authority",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225652027,
+          "name": "podman-finite-work-amd64-cli-legacy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225652041,
+          "name": "podman-finite-work-amd64-legacy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225652075,
+          "name": "podman-finite-work-amd64-finite-legacy-cancel",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225652103,
+          "name": "podman-finite-work-arm64-legacy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225652110,
+          "name": "podman-finite-work-arm64-cli-signed",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225652120,
+          "name": "podman-finite-work-amd64-cli-signed-authority",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225652132,
+          "name": "podman-finite-work-arm64-signed",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225652139,
+          "name": "podman-finite-work-arm64-cli-signed-authority",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 144225652150,
+          "name": "podman-finite-work-amd64-signed",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225652277,
+          "name": "podman-finite-work-arm64-cli-legacy",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47098476277,
+      "jobs": [
+        {
+          "id": 144225650513,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225650918,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47098476351,
+      "jobs": [
+        {
+          "id": 144225650512,
+          "name": "reviewed-workspace-arm64",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 144225651064,
+          "name": "reviewed-workspace-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47098476359,
+      "jobs": [
+        {
+          "id": 144225650857,
+          "name": "podman-pty-arm64-pty-legacy-authority",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651131,
+          "name": "podman-pty-amd64-pty-signed",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651214,
+          "name": "podman-pty-arm64-pty-legacy-detach",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651271,
+          "name": "podman-pty-arm64-pty-signed-detach",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651280,
+          "name": "podman-pty-amd64-pty-signed-cancel",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651294,
+          "name": "podman-pty-arm64-pty-signed-authority",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651320,
+          "name": "podman-pty-amd64-pty-signed-detach",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651330,
+          "name": "podman-pty-amd64-pty-legacy-cancel",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651342,
+          "name": "podman-pty-amd64-pty-legacy-authority",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651344,
+          "name": "podman-pty-arm64-pty-signed-hangup",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 144225651347,
+          "name": "podman-pty-arm64-pty-legacy-hangup",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651354,
+          "name": "podman-pty-amd64-pty-legacy-hangup",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651368,
+          "name": "podman-pty-amd64-pty-legacy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651401,
+          "name": "podman-pty-amd64-pty-signed-hangup",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651454,
+          "name": "podman-pty-arm64-pty-legacy-cancel",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651459,
+          "name": "podman-pty-amd64-pty-signed-authority",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651464,
+          "name": "podman-pty-amd64-pty-legacy-detach",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651470,
+          "name": "podman-pty-arm64-pty-signed",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225651474,
+          "name": "podman-pty-arm64-pty-signed-cancel",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144225652581,
+          "name": "podman-pty-arm64-pty-legacy",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

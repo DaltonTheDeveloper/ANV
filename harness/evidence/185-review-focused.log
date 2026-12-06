@@ -1,0 +1,53 @@
+=== RUN   TestRemoteProfileExplicitPrivatePublicationAndRetention
+--- PASS: TestRemoteProfileExplicitPrivatePublicationAndRetention (0.02s)
+=== RUN   TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication
+=== RUN   TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/digest
+=== RUN   TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/kind
+=== RUN   TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/unknown
+=== RUN   TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/newline
+=== RUN   TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/duplicate
+=== RUN   TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/image
+=== RUN   TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/address
+=== RUN   TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/host
+=== RUN   TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/user
+=== RUN   TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/cancel
+--- PASS: TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication (0.06s)
+    --- PASS: TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/digest (0.00s)
+    --- PASS: TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/kind (0.01s)
+    --- PASS: TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/unknown (0.01s)
+    --- PASS: TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/newline (0.01s)
+    --- PASS: TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/duplicate (0.01s)
+    --- PASS: TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/image (0.01s)
+    --- PASS: TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/address (0.01s)
+    --- PASS: TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/host (0.00s)
+    --- PASS: TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/user (0.00s)
+    --- PASS: TestRemoteProfileRejectsUnapprovedDescriptionAndGrammarBeforePublication/cancel (0.00s)
+=== RUN   TestRemoteProfileRefusesOtherKeyDomainsAndAliases
+=== RUN   TestRemoteProfileRefusesOtherKeyDomainsAndAliases/raw-key
+=== RUN   TestRemoteProfileRefusesOtherKeyDomainsAndAliases/vault-key
+=== RUN   TestRemoteProfileRefusesOtherKeyDomainsAndAliases/signing-key
+=== RUN   TestRemoteProfileRefusesOtherKeyDomainsAndAliases/key-alias
+=== RUN   TestRemoteProfileRefusesOtherKeyDomainsAndAliases/description-alias
+=== RUN   TestRemoteProfileRefusesOtherKeyDomainsAndAliases/destination-alias
+--- PASS: TestRemoteProfileRefusesOtherKeyDomainsAndAliases (0.04s)
+    --- PASS: TestRemoteProfileRefusesOtherKeyDomainsAndAliases/raw-key (0.01s)
+    --- PASS: TestRemoteProfileRefusesOtherKeyDomainsAndAliases/vault-key (0.01s)
+    --- PASS: TestRemoteProfileRefusesOtherKeyDomainsAndAliases/signing-key (0.01s)
+    --- PASS: TestRemoteProfileRefusesOtherKeyDomainsAndAliases/key-alias (0.01s)
+    --- PASS: TestRemoteProfileRefusesOtherKeyDomainsAndAliases/description-alias (0.00s)
+    --- PASS: TestRemoteProfileRefusesOtherKeyDomainsAndAliases/destination-alias (0.01s)
+=== RUN   TestRemoteWorkerRootDescriptionAndRefusals
+    worker_linux_test.go:99: native isolated root descriptor fixture required
+--- SKIP: TestRemoteWorkerRootDescriptionAndRefusals (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/remotework	1.192s
+=== RUN   TestRemoteSetupProfileClosedGrammarAndOutputFailureRetention
+=== RUN   TestRemoteSetupProfileClosedGrammarAndOutputFailureRetention/success
+=== RUN   TestRemoteSetupProfileClosedGrammarAndOutputFailureRetention/cancel-output
+=== RUN   TestRemoteSetupProfileClosedGrammarAndOutputFailureRetention/short-output
+--- PASS: TestRemoteSetupProfileClosedGrammarAndOutputFailureRetention (0.04s)
+    --- PASS: TestRemoteSetupProfileClosedGrammarAndOutputFailureRetention/success (0.02s)
+    --- PASS: TestRemoteSetupProfileClosedGrammarAndOutputFailureRetention/cancel-output (0.01s)
+    --- PASS: TestRemoteSetupProfileClosedGrammarAndOutputFailureRetention/short-output (0.01s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	1.074s

@@ -1,0 +1,40 @@
+{
+  "baseline": "f2c8c8fde261d4e4084c400d07e8c18c59c25de9",
+  "scope": "10-file multi-original migration implementation and native/assembly evidence wiring; actual native qualification pending",
+  "source_sha256": {
+    "cmd/anv/main.go": "7c87a512108be0468eaf97031fa0b080c249fe85c5f9a117c665097bcd0debb9",
+    "cmd/anv/migration_many_test.go": "f50e1ebe9a6f0a414a36f49c0f7fedfef010185807ea87206d9b59b6bb218b7c",
+    "harness/native_core.py": "a8f046b1f7d7f32be5e21f84da8b2e68c1e5e3fdb8e3175b939066c3b24c9bce",
+    "internal/vault/migration.go": "cc0750530fb099df83c3d63f04f13ea7664c10260e9c9c257344806662b1f24e",
+    "internal/vault/originals.go": "2065fb98fc7aec8419d49c025622c05627097c87bdb9902fbbe0a7349e404894",
+    "internal/vault/lifecycle.go": "8111087345832c28bba52a18233b80742d8a2d1990d3d4d2f32a40f1712cc2e6",
+    "internal/vault/projection.go": "7f54bcfe16c697660eabf591ab43e123988adee99fe971d4373fe47a6242d5de",
+    "internal/vault/vault.go": "f1c350052a6cd01bba0c3db168faf256ff65f9d13e73149ef62ed14db0d92103",
+    "internal/vault/migration_many_test.go": "65dbc7a07d576bee5ad0f93d03cc25d380c291cb1ec3a0861f595adc09cb3a64",
+    "scripts/assemble-candidate.py": "79c5daf475c5db4f41f634494aac4aa94a6cbb850c768c7f66959c83062a3a35"
+  },
+  "report_sha256": "591d3d65e3187f9fec4f4245e0ac9bac41f738dccc28743648449e3f86f5ca64",
+  "artifacts_sha256": {
+    "/workspace/scratch/anv-160-security-controls_test.go": "7679f060d60ac81684f075450e394098c92d7681869d5b44401b1f807b98e7f4",
+    "/workspace/scratch/anv-160-security-overlay.json": "90cf1784bd4803e2e3dab963ceaddc4c3be432dcc35d046a126d35fec6c88d03",
+    "/workspace/scratch/anv-160-security-controls.log": "f6ae6cbfe6aae9bf24c48189afaf7e623f2a836c2e0c13ab2d6d4e1e3b45720a",
+    "/workspace/scratch/anv-160-security-controls-initial_test.go": "3a939197a594042593a196edf8ae5cf7094ba966a81eda95d1031944fa17324d",
+    "/workspace/scratch/anv-160-security-controls-initial.log": "e8c79671c9ecd0bbaca2e70655f8319bda8c2f73e67df0e207fc0044bea1c48c",
+    "/workspace/scratch/anv-160-security-controls-empty-second_test.go": "a152a0ae7816f9d2080eed08c901940c772cbd8b079e8ccc12e2ce77ace0f097",
+    "/workspace/scratch/anv-160-security-controls-empty-second.log": "a9e002960aaf4ede637713eca0ddec6a6765a9560770e470390521a409769b77",
+    "/workspace/scratch/anv-160-security-early.md": "3be56762e23d421d25e806e2bc2bfe68bf1590e34f14efee7381292438bf71b9",
+    "/workspace/scratch/anv-160-security-early.hashes.json": "5cbe5d422ad616e74d3f6e4bab6a693f493015cb617a83adc27fe0fc678fcd3e"
+  },
+  "offline_controls": {
+    "command": "GOTOOLCHAIN=local GOPROXY=off /workspace/scratch/toolchain/go/bin/go test -overlay=/workspace/scratch/anv-160-security-overlay.json ./internal/vault -run ^TestSecurity160 -count=1 -v",
+    "groups": 5,
+    "result": "PASS",
+    "seconds": 0.101,
+    "scope": "nonprivileged local Linux filesystem/helper tests only"
+  },
+  "reviewer_fixture_failures": "initial comments-only/empty member inputs hit inherited nonempty parser policy; final corrected; logs preserved",
+  "assembler_integration": "backend-reported initial omission; final required true flag and target propagation inspected statically",
+  "git_diff_check_passed": true,
+  "reviewer_provider_network_privileged_ci_operations": false,
+  "remaining_confirmed_findings": []
+}

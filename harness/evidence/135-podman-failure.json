@@ -1,0 +1,18 @@
+{
+  "source_commit": "94db03a98f1a2e7ad3f24ce4a39d74ef4136be2f",
+  "run_id": 46996749204,
+  "job_id": 143878112366,
+  "artifact_id": 15667526435,
+  "zip": "135-podman-amd64-incomplete.zip",
+  "zip_sha256": "d620b05d0cbe29d1c11e9f7ed5c812bcc31347517f48a3c5fb015428a8035ab6",
+  "qualification_pass": false,
+  "expected_negative": "frozen leaf-alias refusal",
+  "observed_diagnostic": "    podman_operations_acceptance_test.go:355: actual frozen alias did not reach expected refusal leaf-alias guard refused: changed native process/service identity",
+  "exact_cause_known": false,
+  "intended_negative_qualified": false,
+  "cleanup_errors": [
+    "source-free lifecycle unresolved or failed; original mutation completion not established, exact fixture retained",
+    "cannot establish container absence"
+  ],
+  "scope": "Original failed managed service/lifecycle prelude; earlier identity refusal does not qualify the later intended alias negative. No guard/expectation relaxed; no unknown operation retried."
+}

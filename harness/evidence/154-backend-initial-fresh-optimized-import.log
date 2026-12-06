@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/scratch/anv-154-backend-ubdt1zz4/harness/podman_work_finite_cancel.py", line 14, in <module>
+    from podman_work_pty import complete_retained_journal
+  File "/workspace/scratch/anv-154-backend-ubdt1zz4/harness/podman_work_pty.py", line 23, in <module>
+    raise RuntimeError('Optimized Python cannot qualify Podman terminal work')
+RuntimeError: Optimized Python cannot qualify Podman terminal work

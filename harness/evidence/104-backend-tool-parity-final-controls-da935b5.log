@@ -1,0 +1,167 @@
+{
+  "strict_cases": [
+    {
+      "case": "valid",
+      "accepted": true,
+      "error_type": null
+    },
+    {
+      "case": "sparse",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "missing-role",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "wrong-role",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "wrong-hash",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "wrong-file-id",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "wrong-service",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "extra-schema",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "wrong-class",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "missing-row-field",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "raw-bool",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "raw-zero",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "raw-over-cap",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "stream-false",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "refusal-false",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "copy-false",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "resource-positive",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "scope-true",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "skip",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "missing",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "duplicate",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "bad-json",
+      "accepted": false,
+      "error_type": "JSONDecodeError"
+    },
+    {
+      "case": "timeout",
+      "accepted": false,
+      "error_type": "TimeoutExpired"
+    },
+    {
+      "case": "nonzero",
+      "accepted": false,
+      "error_type": "RuntimeError"
+    },
+    {
+      "case": "missing-pass",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "duplicate-pass",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "marker-with-skip",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "wrong-pass",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "unanchored-pass",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "bad-duration",
+      "accepted": false,
+      "error_type": "ValueError"
+    }
+  ],
+  "numeric_type_controls": [
+    {
+      "case": "resource-bool",
+      "accepted": false,
+      "error_type": "AssertionError"
+    },
+    {
+      "case": "resource-float",
+      "accepted": false,
+      "error_type": "AssertionError"
+    }
+  ]
+}
+exit=0

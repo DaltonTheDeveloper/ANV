@@ -1,0 +1,77 @@
+{
+  "kind": "anv194-offline-empty-auth-ui-bootstrap-handoff-1",
+  "sha256": {
+    "internal/ownerterminal/output_filter.go": "5f3f1f36607ce715016fefe7109529dfca9f71faeb29968184522fdf7c0f3eaa",
+    "internal/ownerterminal/output_filter_test.go": "a35b2830ba7f791d84b68359ff6470e5fbb03ca1e1df221249b04b659dbd62ea",
+    "internal/guard/codex_tui_acceptance_linux_test.go": "509ad6e81082b0166bb020f07b1681f6368babb9b49eb7f7326e4cf9ce8f2a7a",
+    "examples/online-agent/anv-codex-tui-bootstrap": "a0b6c9e4fa77baec03b6c008fa5bf46bcaa6e38d220b6a81e4b3d14c75c9e6ac",
+    "examples/online-agent/anv-codex-agent-pty": "c52d9b0c45a2a50094f4808476fc42f2a6a7738750ed4f1a64ae25bd641b8c69",
+    "examples/online-agent/build_context.py": "9674e14573e09517c9ff6b1f91f36615b26420e2d1c69c1235b04cd48c97511b",
+    "harness/test_codex_tui_bootstrap.py": "e13dd4e5c8bea330acd2ac8a0a46cea01c5d4e5bec7671f74759d1d78c172317",
+    "harness/test_online_codex_pty_wrapper.py": "260321d4baf00e3b8a967eadf0cb6007779c07a091f7425ff3058a74a9159557",
+    "harness/test_online_agent_acceptance.py": "43b66deea73c95782d587ebcf26d491478131a7c30526d26cb51bcc9a035c63a"
+  },
+  "native_status": "NOT_RUN_LOCAL; actual SDK/UI execution permitted only inside opt-in native offline guard CI",
+  "test": {
+    "name": "TestCodexTUIOfflineNative",
+    "require_env": "ANV_REQUIRE_CODEX_TUI_NATIVE=1",
+    "image_env": "ANV_TEST_ONLINE_IMAGE=sha256:PIN",
+    "public_dir_env": "ANV_TEST_CODEX_TUI_PUBLIC_DIR=EXISTING_ABSOLUTE_DIR",
+    "pass_marker": "ANV_OFFLINE_CODEX_UI_BOOTSTRAP_PASS",
+    "artifact": "public-codex-tui-bootstrap.json",
+    "raw_private": "/var/lib/anv-codex-ui-native-*/tty-transcript.bin (root0700 dir/file0600); never upload",
+    "ready_marker": "ANV_CODEX_TUI_BOOTSTRAP_READY",
+    "done_marker": "ANV_CODEX_TUI_BOOTSTRAP_DONE",
+    "fixture_input": "single Ctrl-C byte, no printable text or model prompt"
+  },
+  "implementation": [
+    "NEW fixed public image helper invokes actual pinned Codex interactive top-level mode with empty fresh HOME/CODEX_HOME/sibling TMPDIR, fixed no-prompt argv, no login/auth mount/key inputs, only exit-control keyboard; real guest-owned PTY and bounded exact child wait/EOF/terminal restoration collector",
+    "Existing offline WorkChangesPTYWithState creates network=none container under unchanged guard; OnReady independently binds current journalCID/image/name and actual Docker HostConfig.NetworkMode==none before fixed exit input",
+    "Production ANSI parser reused exactly through new thin stateful OutputFilter adapter; diagnostic controller never displays raw output, captures refusal/EOF facts while continuing private capture/exit collection so guard cleanup can complete",
+    "Closed public receipt includes startup/rawmode/SDKexit/EOF/filter acceptance, fixed query-pattern counts and transcript digests; no raw transcript, paths, command strings or credentials",
+    "UI compatibility refuses on production filter failure, unknown collector/proof/cleanup, no actual SDK raw startup, unexpected exit or supplied auth/prompt; no real-agent/model/full-workflow claim",
+    "Separate approved reserved PTY tool capability strengthened initial24x80 ->READY ->resize40x100+xLF ->guest5scheck ->PASS; real interactive path/finite wrapper unchanged"
+  ],
+  "scratch_export_rule": "internal/guard/work_changes_native_linux.go:742 collect() reads only explicit candidates via readChangeCandidate; WorkResult docs in work.go state extra scratch/cache files never exported. Three private UI HOME/cache dirs remain only inside /work tmpfs and are removed by existing exact container/volume cleanup; no recursive helper deletion or collector weakening. Candidate map remains exactly retained.txt + result JSON.",
+  "local_validation": [
+    {
+      "command": "go test -race ./internal/ownerterminal -run ^TestDiagnosticOutputFilter -count=1 (pinned local toolchain/offline modules)",
+      "result": "PASS1.017s, exact streaming delegation/EOF/refusal only; no terminal/backend/UI action"
+    },
+    {
+      "command": "go test -race ./internal/guard -run ^TestBootstrapQueryClassification -count=1",
+      "result": "PASS1.020s; closed known control-pattern counters never export payload; no backend/UI action"
+    },
+    {
+      "command": "Targeted guard test invocation without native opt-in",
+      "result": "TestCodexTUIOfflineNative SKIP as required; not native acceptance"
+    },
+    {
+      "command": "Python PTY wrapper3 + empty-auth asset2 + changed inert context1",
+      "result": "6 controls PASS0.045s; only authored fixed PTY control program executes locally, actual SDK/UI never executes on host; metadata/config/argv controls only"
+    },
+    {
+      "command": "Scoped py_compile / git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "coordination": "backend_review owns NEW shared controller/online native fixture; root owns workflow/env/artifact gating and source registration; seek fresh independent scoped review for these nine files",
+  "limits": [
+    "Actual pinned UI query requirements/compatibility remain unknown until native CI, not blocked on an account.",
+    "If production filter refuses a query, publish exact closed known query class and keep compatibility failed until a separately reviewed fixed mode/guest-local reply is implemented; no host query/clipboard forwarding or raw fallback.",
+    "Existing finite Ready still proves finite image/policy tool only; new resize tool fixture is not Codex TUI/model qualification.",
+    "Real model/edit/test needs designated separate limited test auth; no provider file or private-inputs metadata is loaded by this no-auth control.",
+    "Global product/VM/no-share/native-platform/recovery/aggregate contracts remain open."
+  ],
+  "full_product_completion": false,
+  "prior_handoff_sha256": "0bab04de5f3389a04b838b256ce811c1c9d4619f7b23771ba0d5e56e789bfa98",
+  "shared_controller_sha256": "c7a61e799d5014eec788d05881d35756e350785ab289e0fa3548685f8fe7f4a4",
+  "final_framing_delta": "READY/DONE each prepend LF so SDK output without LF cannot hide exact complete-line markers; named markers unchanged. Mixed collector/UI stream filter can conservatively refuse a split SDK sequence; public classification stays startup-or-filter-refused, never infers a required query from refusal alone.",
+  "independent_review": {
+    "verdict": "NO_SCOPED_BLOCKER",
+    "report": "/workspace/scratch/anv194-ui-bootstrap-independent-review.md",
+    "report_sha256": "9057c01de1036641f8019df878c2c0454034e981631e8dbd5053da9f580d23eb",
+    "source_manifest_sha256": "faa56d3f0037a45288415eab3834b4a11b8dac548d8caca97f20d3f51145dd07",
+    "qualification": "Source/inert/local controls only; actual native guarded SDK/UI pending"
+  }
+}

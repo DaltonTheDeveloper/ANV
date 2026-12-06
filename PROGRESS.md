@@ -1,30 +1,11 @@
-# ANV implementation progress
+# ANV progress — start here
 
-Status: in development. This is not a completed release candidate and must not be used with real credentials yet.
+**Goal active. Full cross-platform v0.1 release BLOCKED; all 80 aggregate gates pending.** Keep `feat/anv-v0.1-verification` and draft [PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2). No merge or publication authorized.
 
-## Implemented and committed
+[Current product report](docs/control/FINAL_REPORT.md) · [short review brief](docs/control/PROGRESS_AUDIT.md) · [handoff](HANDOFF.md) · [release gate](RELEASE_GATE.json).
 
-- MIT license, specification, threat model and release gates.
-- Strict dotenv parser with adversarial tests.
-- Create-only AES-256-GCM encrypted vault import; originals are preserved.
-- Inert public references and names-only list/doctor commands.
-- Linux offline Docker guard with no host mounts or inherited project environment.
-- Real synthetic container tests with positive controls for host-file access, environment, writable root and network connectivity.
-- Digest-bound reviewed text snapshots and safe patch export.
-- CI workflow configuration; hosted CI results are not yet claimed.
+Six native component workflows and both Mac development Homebrew workflows pass at their recorded source. Latest real-mode attempt at `4f3906a` passes actual policy, Codex image, SSH capability and guarded-tool controls, then receives an empty `ANV_TEST_OPENAI_API_KEY` binding. No model request or completed online coding application exists.
 
-## Current work
+Actual Codex UI startup, whole-stream filtering, Ctrl-C exit, terminal restoration and guard cleanup pass at059818e in network-none/empty-auth mode. Its separate SSH fixture still refuses before auth, so the overall run fails. Saved interactive intent and reusable Linux worker installer/ordinary-owner check/isolated CI are implemented and reviewed; actual native installation acceptance is next.
 
-Signed owner approval and the first synthetic secret-bearing trusted execution now pass locally. Independent review and broader failure/recovery testing remain pending. They must bind the immutable image ID, fixed arguments, selected key names, manifest digest and offline policy. The owner authority must remain outside the guarded agent.
-
-## Remaining release gates
-
-- Complete trusted-run acceptance and adversarial matrix.
-- Independent security review and remediation of critical/high findings.
-- Reproducible Linux/macOS artifacts, checksums and Homebrew template.
-- Demo, user documentation and accurate launch materials.
-- Final verification and release classification.
-
-See PLANS.md, harness/evidence, harness/STATE.json and RELEASE_GATE.json. Named online agent profiles and macOS guard remain unverified experiments. No universal protection claim is made.
-
-Changes have been developed on the feat/anv-v0.1-rc branch. Main is intentionally not replaced or merged during development.
+Full VM/WSL2, recovery, dependencies, remaining agents/backends/profiles, final packages/reproducibility/attack matrix/review remain required. [Current implementation and exact results](harness/evidence/206-usable-worker-installation.md) · [historical progress](PROGRESS_HISTORY_THROUGH_202.md).

@@ -1,0 +1,52 @@
+{
+  "kind": "anv-fresh-retest-preparation-control-1",
+  "actual_cli_preparation": true,
+  "previous_public_geometry_refused": true,
+  "fresh_migrate_stage_plan_passed": true,
+  "trusted_tests_preserved": true,
+  "prior_replay_unchanged": true,
+  "original_dotenv_unchanged": true,
+  "returned_code_executed_on_host": false,
+  "backend_or_provider_called": false,
+  "native_qualification": false,
+  "binary_sha256": "a400ae9392ef3c720666cbc7f3f62d3a8f5e7a97a28f835e060f8730f6e05487",
+  "driver_sha256": "1c578b50b2e9a53699df0ef812533a14e5119eda110fafdc5cea945282f90f7b",
+  "commands": [
+    {
+      "operation": "vault-init",
+      "exit_code": 0
+    },
+    {
+      "operation": "keygen",
+      "exit_code": 0
+    },
+    {
+      "operation": "migrate",
+      "exit_code": 0
+    },
+    {
+      "operation": "init",
+      "exit_code": 0
+    },
+    {
+      "operation": "apply",
+      "exit_code": 0
+    },
+    {
+      "operation": "apply",
+      "exit_code": 0
+    },
+    {
+      "operation": "migrate",
+      "exit_code": 0
+    },
+    {
+      "operation": "project-stage",
+      "exit_code": 0
+    },
+    {
+      "operation": "project-change-plan",
+      "exit_code": 0
+    }
+  ]
+}

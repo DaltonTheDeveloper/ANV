@@ -1,0 +1,96 @@
+=== RUN   TestReviewedChangePlanAuthorityAndAliases
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/new-file-parent
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/reserved-lower
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/attestation-parent
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/component-length
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/device-port
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/reserved
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/attestation-alias
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/reserved-parent
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/duplicate
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/parent-case-alias
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/leaf-case-alias
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/file-parent
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/reserved-mixed
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/reserved-parent-case
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/deep
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/existing
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/device
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/trailing-dot
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/hidden
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/public-refs
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/traversal
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/version
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/snapshot
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/mode
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/null-create
+=== RUN   TestReviewedChangePlanAuthorityAndAliases/null-delete
+--- PASS: TestReviewedChangePlanAuthorityAndAliases (0.03s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/new-file-parent (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/reserved-lower (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/attestation-parent (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/component-length (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/device-port (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/reserved (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/attestation-alias (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/reserved-parent (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/duplicate (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/parent-case-alias (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/leaf-case-alias (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/file-parent (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/reserved-mixed (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/reserved-parent-case (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/deep (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/existing (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/device (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/trailing-dot (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/hidden (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/public-refs (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/traversal (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/version (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/snapshot (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/mode (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/null-create (0.00s)
+    --- PASS: TestReviewedChangePlanAuthorityAndAliases/null-delete (0.00s)
+=== RUN   TestReviewedChangesGitRoundTripAndEmptyPresence
+--- PASS: TestReviewedChangesGitRoundTripAndEmptyPresence (0.04s)
+=== RUN   TestReviewedChangesManualRefusals
+=== RUN   TestReviewedChangesManualRefusals/extra-file
+=== RUN   TestReviewedChangesManualRefusals/extra-directory
+=== RUN   TestReviewedChangesManualRefusals/directory-candidate
+=== RUN   TestReviewedChangesManualRefusals/binary
+=== RUN   TestReviewedChangesManualRefusals/unterminated
+=== RUN   TestReviewedChangesManualRefusals/oversize
+=== RUN   TestReviewedChangesManualRefusals/missing-unapproved
+=== RUN   TestReviewedChangesManualRefusals/symlink
+=== RUN   TestReviewedChangesManualRefusals/hardlink
+=== RUN   TestReviewedChangesManualRefusals/parent-link
+=== RUN   TestReviewedChangesManualRefusals/literal-refs
+--- PASS: TestReviewedChangesManualRefusals (0.92s)
+    --- PASS: TestReviewedChangesManualRefusals/extra-file (0.01s)
+    --- PASS: TestReviewedChangesManualRefusals/extra-directory (0.01s)
+    --- PASS: TestReviewedChangesManualRefusals/directory-candidate (0.01s)
+    --- PASS: TestReviewedChangesManualRefusals/binary (0.01s)
+    --- PASS: TestReviewedChangesManualRefusals/unterminated (0.01s)
+    --- PASS: TestReviewedChangesManualRefusals/oversize (0.01s)
+    --- PASS: TestReviewedChangesManualRefusals/missing-unapproved (0.02s)
+    --- PASS: TestReviewedChangesManualRefusals/symlink (0.02s)
+    --- PASS: TestReviewedChangesManualRefusals/hardlink (0.01s)
+    --- PASS: TestReviewedChangesManualRefusals/parent-link (0.01s)
+    --- PASS: TestReviewedChangesManualRefusals/literal-refs (0.01s)
+=== RUN   TestReviewedChangesSocketIsNotAbsence
+=== RUN   TestReviewedChangesSocketIsNotAbsence/hello.txt
+=== RUN   TestReviewedChangesSocketIsNotAbsence/added.txt
+--- PASS: TestReviewedChangesSocketIsNotAbsence (0.02s)
+    --- PASS: TestReviewedChangesSocketIsNotAbsence/hello.txt (0.02s)
+    --- PASS: TestReviewedChangesSocketIsNotAbsence/added.txt (0.01s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/stage	2.053s
+=== RUN   TestReviewedChangesCLIManualAndProjection
+=== RUN   TestReviewedChangesCLIManualAndProjection/legacy
+=== RUN   TestReviewedChangesCLIManualAndProjection/signed
+--- PASS: TestReviewedChangesCLIManualAndProjection (0.11s)
+    --- PASS: TestReviewedChangesCLIManualAndProjection/legacy (0.05s)
+    --- PASS: TestReviewedChangesCLIManualAndProjection/signed (0.05s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	1.122s

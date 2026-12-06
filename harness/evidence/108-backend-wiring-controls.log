@@ -1,0 +1,87 @@
+{
+  "valid": {
+    "error_type": null,
+    "invocations": 8,
+    "checkpoint_writes": 16,
+    "retained": false,
+    "matrix_cap": true
+  },
+  "pre-checkpoint-error": {
+    "error_type": "OSError",
+    "invocations": 0,
+    "checkpoint_writes": 1,
+    "retained": true,
+    "matrix_cap": false
+  },
+  "post-checkpoint-error": {
+    "error_type": "OSError",
+    "invocations": 1,
+    "checkpoint_writes": 2,
+    "retained": true,
+    "matrix_cap": false
+  },
+  "final-checkpoint-error": {
+    "error_type": "OSError",
+    "invocations": 8,
+    "checkpoint_writes": 16,
+    "retained": true,
+    "matrix_cap": false
+  },
+  "nonzero": {
+    "error_type": "RuntimeError",
+    "invocations": 1,
+    "checkpoint_writes": 1,
+    "retained": true,
+    "matrix_cap": false
+  },
+  "timeout-second-case": {
+    "error_type": "TimeoutExpired",
+    "invocations": 2,
+    "checkpoint_writes": 3,
+    "retained": true,
+    "matrix_cap": false
+  },
+  "parse-error": {
+    "error_type": "JSONDecodeError",
+    "invocations": 1,
+    "checkpoint_writes": 1,
+    "retained": true,
+    "matrix_cap": false
+  },
+  "skip": {
+    "error_type": "AssertionError",
+    "invocations": 1,
+    "checkpoint_writes": 1,
+    "retained": true,
+    "matrix_cap": false
+  },
+  "duplicate": {
+    "error_type": "AssertionError",
+    "invocations": 1,
+    "checkpoint_writes": 1,
+    "retained": true,
+    "matrix_cap": false
+  },
+  "wrong-case": {
+    "error_type": "AssertionError",
+    "invocations": 1,
+    "checkpoint_writes": 1,
+    "retained": true,
+    "matrix_cap": false
+  },
+  "false-teardown": {
+    "error_type": "AssertionError",
+    "invocations": 1,
+    "checkpoint_writes": 1,
+    "retained": true,
+    "matrix_cap": false
+  },
+  "normal-mode": {
+    "error_type": null,
+    "invocations": 0,
+    "checkpoint_writes": 0,
+    "retained": false,
+    "matrix_cap": false
+  }
+}
+exit=0

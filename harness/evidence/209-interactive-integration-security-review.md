@@ -1,0 +1,28 @@
+# Independent interactive driver/wrapper integration review
+
+Verdict: no remaining scoped blocker in final integrated7 manifest4d312fff. This review owns driver3 and production wrapper/test2 integration; helper2 terminal internals and root launcher/CI/registry wiring are separate reviewers' scopes. All7 source hashes are pinned for interface coherence, not an assertion that this reviewer duplicated helper internals.
+
+The explicit --real-codex-pty mode is mutually exclusive with finite/preparation modes and rejects non-Linux/root/changed UID/GID, a local runtime or incomplete remote binding before tool/input/output I/O. Trusted setup remains explicit and cannot enroll keys, elevate, accept server-observed keys or select a fallback. Existing native setup, credential ACL/currentness, same-connection Ready/lazy authentication and final signed-input checks remain the existing CLI/backend's responsibility.
+
+Interactive execution selects only agent-profile-pty / agent-work-pty / project-work-changes-pty and anv-online-interactive-reviewed-work-1. Finite default commands, task, kind, bounded pipe executor and finite marker rules remain unchanged. The helper is supplied only the installed/pinned native candidate's exact four-argument saved work-run. It cannot substitute input/profile/auth or turn a finite plan into terminal authority. Saved intent bytes/native identity are rechecked after execution.
+
+The helper interface matches exactly: run returns code plus bounded private stdout/stderr; last_session has a closed schema. The driver independently requires integer CLI0, joined-restored/none state, all controlling-TTY/raw/wait/dual-EOF/restore/close/current-intent flags, exact stream byte counts/combined bound and1..2 exit controls. Every helper authority flag must remain false, including guest-exit verification and model/result/cleanup/full-product authority. The nonce terminal marker schedules exit input only; neither a marker nor lifecycle facts alone qualify code/model work. A nonzero CLI result remains fatal even if local lifecycle was restored. Source AST comparison confirms exact FLAGS/AUTHORITY producer-consumer parity; helper implementation/control8 are not rerun here.
+
+The immutable image wrapper invokes the fixed fixture boundary verifier with DEVNULL stdin and closed environment/FD inheritance before opening the provider-key FD or starting dedicated login. A failed probe withholds key open/login/SDK relay. Only the literal signed synthetic acceptance prefix enables this probe; generic project/capability behavior and the finite wrapper are not reframed. Existing dedicated regular-file credential stdin and key-descriptor close-before-terminal ordering remain.
+
+Resolved framing finding: the owner's trusted ESC%G enrollment has no LF and could attach to the first ANV_BOUNDARY_PATH_FACTS row. A pure captured-byte reproduction showed the existing Linux parser then returned legacy None. The wrapper now writes one checked fixed LF only before that synthetic precheck, without broad ANSI stripping. The exact canonical facts survive ESC%G+LF. A further interactive-only oracle fence now requires canonical non-None facts for BOTH online and fresh offline results; missing/PASS-only/framing-regressed/ill-typed/wrong-count evidence refuses. Existing finite default False legacy behavior is unchanged byte-for-byte after removing only the new optional parameter/conditional.
+
+After interactive completion, the same calculator-only file replay, original immutable test restoration, fresh signed offline remote guard, zero retest patch, credential-path/environment checks and original/profile/intent currentness checks still precede developer success. Returned/model code is not imported/evaluated/executed on the owner host. The outer driver can qualify its one actual future workflow only after these additional checks; it still grants no verified Docker guest status, unknown cleanup/recovery, VM or aggregate completion. Existing helper source bodies except the intended main/plan utility and new required-boundary option match committedef2668c9 exactly; the finite image wrapper is byte-identical.
+
+Independent affected controls only:
+- Initial driver3 route/completion/domain controls and wrapper2 precheck/auth-order refusal controls passed5 in0.015s (before the tiny framing/fence followups).
+- The new wrapper framing control passed1 in0.010s after the LF change, including actual wrapper invocation with controlled verifier output and no key/SDK access.
+- The final required canonical receipt control passed1 in0.001s, checking framed/exact/CRLF positives, missing/PASS-only/bare-ESC%G and typed/count negatives, with finite legacy None preserved.
+- Helper8, old full suites, historical artifacts, actual SDK/provider/model/native backend were not replayed. There was no root/service operation or source edit by this reviewer.
+
+Limits: these controls use controlled local functions/files/streams, not a real coding agent/provider/backend run. Actual ordinary-owner interactive SDK/model qualification and external limited-account/worker prerequisites remain pending. Root launcher/CI flags and helper lifecycle internals retain their independent review requirements. No product completion or publishing authority is asserted.
+
+Final integrated7 manifest: `/workspace/scratch/anv208-interactive-driver-final/required-receipts/integrated-seven-hashes.json`
+SHA256: `4d312fffa862f77c70c0fa9132d7d4a04158d634c021aae03d93eae9d3c34c55`
+Final driver3 manifest SHA256: `f1d1f0bc3566be47b1bd7baf659b76db2753e57622c29e0e8b3ad89474b7c5c9`
+Framed wrapper/helper4 manifest SHA256: `25658a31c1b9f2ad466b3801f26c3c59195ca88b01b5f21fdb852d3725e39461`

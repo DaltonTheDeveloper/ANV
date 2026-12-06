@@ -1,0 +1,9 @@
+--- FAIL: TestProjectionRefusesExactCurrentKeyMaterialCopies (0.02s)
+    migration_test.go:553: private policy accepted signing-key.bin
+    migration_test.go:553: private policy accepted unlock.txt
+    migration_test.go:560: current key material projected: unlock.txt
+    migration_test.go:553: private policy accepted signing-seed.txt
+    migration_test.go:560: current key material projected: signing-seed.txt
+FAIL
+FAIL	github.com/DaltonTheDeveloper/ANV/internal/vault	0.024s
+FAIL

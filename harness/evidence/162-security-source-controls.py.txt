@@ -1,0 +1,31 @@
+"""Offline workflow/source freshness controls, with a tiny real Git tree."""
+import ast,hashlib,json,pathlib,subprocess,tempfile
+ROOT=pathlib.Path('/workspace/ANV');BASE='0100041be5d9eb40dcc8cea5e0330ffba7edcf3c'
+def old(name):return subprocess.check_output(['git','show',BASE+':'+name],cwd=ROOT).decode()
+text=(ROOT/'.github/workflows/native.yml').read_text();start=text.index('      - name: Prepare bounded supplementary inspection artifacts\n');end=text.index('  assemble-native-candidate:',start)
+assert text[:start]+text[end:]==old('.github/workflows/native.yml')
+assert text.index('name: native-core-${{ matrix.artifact }}')<start
+for i in range(16):
+ marker=f'name: native-source-{i:03d}\n';assert text.count(marker)==1
+ assert f"hashFiles('native-source-out/{i:03d}.bin') != ''" in text
+assert 'pattern: native-core-*' in text
+text=(ROOT/'.github/workflows/verify.yml').read_text();line='      - run: python3 -m unittest discover -s harness -p test_native_inspection.py\n';assert text.count(line)==1 and text.replace(line,'')==old('.github/workflows/verify.yml')
+text=(ROOT/'.gitignore').read_text();assert text.replace('/native-inspection-out/\n','').replace('/native-source-out/\n','')==old('.gitignore')
+def body(source):
+ start=source.index('def verify_source(');end=source.index('\n\ndef main():',start);return source[start:end]
+text=(ROOT/'scripts/assemble-candidate.py').read_text();prior=old('scripts/assemble-candidate.py');assert text.replace(body(text),body(prior),1)==prior
+assert (ROOT/'scripts/source-archive.py').read_text()==old('scripts/source-archive.py')
+assert (ROOT/'harness/native_core.py').read_text()==old('harness/native_core.py')
+parsed=ast.parse((ROOT/'harness/completion.py').read_text());paths=next(ast.literal_eval(n.value) for n in parsed.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='SOURCE_PATHS' for t in n.targets))
+name='harness/test_source_archive.py'
+with tempfile.TemporaryDirectory(prefix='anv-security162-fresh-') as td:
+ repo=pathlib.Path(td);(repo/'harness').mkdir();(repo/'cmd').mkdir();(repo/'cmd/main.go').write_text('synthetic source\n');(repo/name).write_text('# synthetic source verifier A\n')
+ def git(*a):return subprocess.check_output(['git','-c','core.hooksPath='+str(repo/'no-hooks'),'-c','commit.gpgsign=false',*a],cwd=repo,stderr=subprocess.PIPE)
+ git('init','-q');git('add','.');git('-c','user.name=ANV synthetic fixture','-c','user.email=synthetic@invalid','commit','-qm','first');first=git('rev-parse','HEAD').decode().strip()
+ (repo/name).write_text('# synthetic source verifier B\n');git('add','.');git('-c','user.name=ANV synthetic fixture','-c','user.email=synthetic@invalid','commit','-qm','second');second=git('rev-parse','HEAD').decode().strip()
+ def digest(commit,spec):return hashlib.sha256(git('ls-tree','-r','--full-tree',commit,'--',*spec)).hexdigest()
+ omitted=[p for p in paths if p!=name];included=omitted+[name]
+ assert digest(first,omitted)==digest(second,omitted)
+ assert digest(first,included)!=digest(second,included)
+result={'scope':'static preservation and isolated Git-tree freshness only','native_workflow_only_adds_18_post_primary_steps':True,'primary_upload_before_supplement_and_old_glob_retained':True,'assembler_outside_verify_source_unchanged':True,'native_core_and_source_producer_unchanged':True,'source_archive_test_in_current_SOURCE_PATHS':name in paths,'real_git_omission_digest_stays_equal':True,'real_git_inclusion_changes_digest':True,'completion_source_sha256':hashlib.sha256((ROOT/'harness/completion.py').read_bytes()).hexdigest()}
+print(json.dumps(result,indent=2))

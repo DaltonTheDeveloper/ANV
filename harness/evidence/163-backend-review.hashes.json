@@ -1,0 +1,56 @@
+{
+  "baseline_commit": "e0203e4b1843032e4571cadefff639240b726566",
+  "snapshot": "/workspace/scratch/anv-163-backend-final-n7ey79ra",
+  "scope": "Sixteen-source bounded read-only final; no provider/network/native/CI/Node/npm/downloaded-binary execution",
+  "sources": {
+    ".github/workflows/dependency-workspace.yml": "fe4256feeec9cf6979e80074262ac69a1a0f4ba6933f55694c2890722c8f7028",
+    ".github/workflows/verify.yml": "8fdf2cb865224fbe319d4eea8a3b9be1323fc6ea9d0fcf05c43abfbe40f8bcda",
+    "harness/completion.py": "6bfff4abd0d4b70c29a18a2208b28e07ad72590bec0a496618df40238cce13e5",
+    "harness/dependency_workspace.py": "93b0c79d51252230bb57a6f8467354d19999cc79f6d351bbf3b74706f399d6eb",
+    "harness/dependency_workspace.sh": "17b3d5f9ae370c613a41fe93b5b6d9820fa9ce9d13abb698080b343abc8e3f0f",
+    "harness/test_dependency_workspace.py": "c199ce589d2051823b04e9930345ca676c64455380e7665b9608a9f92ac7148d",
+    "examples/dependencies/Dockerfile": "5230c091bf31d7198dd2f972343522c4f708655f3e649d90956d67347c09940e",
+    "examples/dependencies/project/package.json": "0972f16e7b72a79ea937b65ab31cb7f3116d32a40131d2141f1137ffdcf859ec",
+    "examples/dependencies/project/main.cjs": "453e95add3caa140875a1b3bb93830cf82f66f7788755a8eebd96d883eae9b31",
+    "examples/dependencies/project/obsolete.txt": "093f28376c129db401d3fe9850d369752f00b86893c0fe69f7a14554525d46ad",
+    "examples/dependencies/project/task.cjs": "8d358ad36c4eda327f04f4db3f26853cb1ca46526952623c30137acd4a07bff5",
+    "examples/dependencies/project/network.cjs": "148e1c080d2970701dbffc81bf30f92ef536a118f0542a8d51f1b562879da924",
+    "examples/dependencies/project/vendor/helper/package.json": "cc67e35d77211e65a982f1c4fb7d977f28ba4d1e80c9012cda3e66dc82034023",
+    "examples/dependencies/project/vendor/helper/index.cjs": "20c5c0b11d8b15fe4ab8ff6c40a22059305ae306cb884b52e4588f4cb7bebb43",
+    "harness/native_inspection.py": "96f0e0f05c2db985ff35943ea36ac53347de7b11f20a3d9a66514b8cff6f3294",
+    "harness/test_native_inspection.py": "54942ff7e6b3bc00cd46a7f2e67d6e8c9f3484d6a0d176a808b1153ac60278ea"
+  },
+  "initial_sources": {
+    ".github/workflows/dependency-workspace.yml": "fe4256feeec9cf6979e80074262ac69a1a0f4ba6933f55694c2890722c8f7028",
+    ".github/workflows/verify.yml": "8fdf2cb865224fbe319d4eea8a3b9be1323fc6ea9d0fcf05c43abfbe40f8bcda",
+    "harness/completion.py": "6bfff4abd0d4b70c29a18a2208b28e07ad72590bec0a496618df40238cce13e5",
+    "harness/dependency_workspace.py": "1d729f99ece5c009277bf699dd90d56bb0854dc724bef12bc81aeb1f3ede13ba",
+    "harness/dependency_workspace.sh": "17b3d5f9ae370c613a41fe93b5b6d9820fa9ce9d13abb698080b343abc8e3f0f",
+    "harness/test_dependency_workspace.py": "bd2efa5777bced8e2f0f4af046c8496d775cf4a0c30ccbc8f9b3b294db49894d",
+    "examples/dependencies/Dockerfile": "5230c091bf31d7198dd2f972343522c4f708655f3e649d90956d67347c09940e",
+    "examples/dependencies/project/package.json": "0972f16e7b72a79ea937b65ab31cb7f3116d32a40131d2141f1137ffdcf859ec",
+    "examples/dependencies/project/main.cjs": "453e95add3caa140875a1b3bb93830cf82f66f7788755a8eebd96d883eae9b31",
+    "examples/dependencies/project/obsolete.txt": "093f28376c129db401d3fe9850d369752f00b86893c0fe69f7a14554525d46ad",
+    "examples/dependencies/project/task.cjs": "8d358ad36c4eda327f04f4db3f26853cb1ca46526952623c30137acd4a07bff5",
+    "examples/dependencies/project/network.cjs": "148e1c080d2970701dbffc81bf30f92ef536a118f0542a8d51f1b562879da924",
+    "examples/dependencies/project/vendor/helper/package.json": "cc67e35d77211e65a982f1c4fb7d977f28ba4d1e80c9012cda3e66dc82034023",
+    "examples/dependencies/project/vendor/helper/index.cjs": "20c5c0b11d8b15fe4ab8ff6c40a22059305ae306cb884b52e4588f4cb7bebb43",
+    "harness/native_inspection.py": "96f0e0f05c2db985ff35943ea36ac53347de7b11f20a3d9a66514b8cff6f3294",
+    "harness/test_native_inspection.py": "5a0d29704569df05c257f07c8cf20f05fb8bd91346de6ef2472bb08cbeda96d8"
+  },
+  "evidence": {
+    "163-final-close-fault-control.log": "1f8b97375450ec4d5e6b9273471d009559b6c614375a2b50a189475c82fed01b",
+    "163-static-edit-oracle.py": "bbaa0359d1e1b09cdc56b85f68994e7d60ed3b6f565facba20ae99a90ba8c10e",
+    "163-final-dependency-tests.log": "e0f4f0b7e970a1ce1b1175fe56ac8e9e63786af9916b1d10da32ce33cb6e2cfb",
+    "scope.json": "6aa376bbdebfd89193541ffbff7dede0c59ba41b7fe0b571b275716cad8fa197",
+    "163-static-edit-oracle.log": "715fb861c3cfe386d86f96165719c2b939a66e67ef8b99ef05e123f8bc6157f3",
+    "163-final-newline-tests.log": "92e2bbf8a6a0f1f107ffdb843e56d6a15033edd7c4b84cafa4b7948ea30955ca",
+    "163-initial-unit-result.log": "ebcfa35798a781be92a720bca976d42abc337926e5b731aff229aff53e6469a4",
+    "163-close-fault-control.py": "8ee2aee3619e96b155abee4e80dc2057f086801f1f6f20f9f191391ebe951e4a",
+    "163-initial-close-fault-control.log": "672027dcd4d915de9941401565485bfbbd123dc8644b6c718c9f2bd40ae17b51"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-163-backend-final.md",
+    "sha256": "e272113c006381f5a417843efebfa6dc59654e43988ca60068835c52dfaf3c26"
+  }
+}

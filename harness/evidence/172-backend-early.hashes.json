@@ -1,0 +1,32 @@
+{
+  "scope": "phase172 early static Windows Stage diagnosis only",
+  "failed_source": "65fd6ce9f34c7a9fcb88fec07e069ccb6d65c5bf",
+  "pinned_reference_sha256": {
+    "/workspace/scratch/toolchain/go/src/os/file_posix.go": "2e93ac5f812cd7184d3ac3a2eb9a51583911a6261cf9c27772fa7dfedcbe514f",
+    "/workspace/scratch/toolchain/go/src/internal/poll/fd_windows.go": "654c7a4f13c5ab7a9a0a13fb241e8c67a8f8b48e2d1a52474fb91c5a8a0e1b9b",
+    "/workspace/scratch/toolchain/go/src/internal/poll/fd_fsync_windows.go": "cd0d51c46f328868f3ccfec0009a10add5089bfb54b6f8917ca4c287aa7ffa78",
+    "/workspace/scratch/toolchain/go/src/syscall/syscall_windows.go": "d1d263b03c6296ca78344bf981242020a9ec344c23e558b80c03fbc4ad777620",
+    "/home/agent/go/pkg/mod/golang.org/x/sys@v0.50.0/windows/zsyscall_windows.go": "1ca3ea3a298b70602ab5dac549006a8c6d77b77ee90ca749c940e49fce85dcb3",
+    "/home/agent/go/pkg/mod/golang.org/x/sys@v0.50.0/windows/types_windows.go": "97dfc2cc0606e42b3bec07fb8c669098cff7ac1a25441df4aafef27dc40fc886"
+  },
+  "original_evidence_sha256": {
+    "/workspace/scratch/anv172-job-144620215809.log": "49be3d48f6cf51ce0620af38b01f9ae1b1442648bf7c79f615df2ffca417d1f1",
+    "/workspace/scratch/anv172-tests-144620215809.txt": "ae43948cde2de71db30e2071bac8db5c713534dbb0698f89328e4220f33d4ae5",
+    "/workspace/scratch/anv172-job-144620215740.log": "2400cf8820ad5eb787d5d75ac09781145a735443f6ef0a21ee312abc5acab0e5",
+    "/workspace/scratch/anv172-tests-144620215740.txt": "c2b85b7c927bc3c6e093fe601c39221ed3f1456f91353a580ce16baa2df63549"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-172-backend-early.md",
+    "sha256": "b38a4231caf9045a1c8afeead58857769b5124eff0875a789b4944d49c3bd8f0"
+  },
+  "independent_execution": "none; no tests/native/provider operations",
+  "finding": "exact failing branch/cause remains unknown; source establishes File.Chmod does not use syscall.Fchmod stub",
+  "reviewed_initial_source_sha256": {
+    "internal/nativeapp/bundle.go": "e93dfd5504549e8303e2160a86190dc8818bebed5c37d78d79613a2350dec72d",
+    "internal/nativeapp/attributes_windows.go": "ad8fc68b0a43faf0544a319a789ed40c5f3c446be9e8b7de1d174866f56842e7",
+    "internal/securefs/fs_windows.go": "5ed142877f0d4966fa44520610b957c6dd35d5684c0cfae760ac41d8fd91c337"
+  },
+  "concurrently_changed_current_source_sha256_not_reviewed": {
+    "internal/nativeapp/bundle.go": "a18f2eb40ef02f15970be21a0d57218b3052c22f71b3d50a3bcef00719bfa4a4"
+  }
+}

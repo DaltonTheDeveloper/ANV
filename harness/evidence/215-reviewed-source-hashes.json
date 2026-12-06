@@ -1,0 +1,59 @@
+{
+  "kind": "anv-reviewed-failure-only-diagnostics-1",
+  "baseline": "663f2c58f4b1a108c2eeaabe862e5dd78b3cc414",
+  "diagnostics_are_authority": false,
+  "files": [
+    {
+      "path": "cmd/anv/main.go",
+      "sha256": "e6d21d9a99dcaa29e135c98a52cf5a24d4476c2a2e0481ad4e72c4f14ba391bf"
+    },
+    {
+      "path": "cmd/anv/trusted_application.go",
+      "sha256": "aa5cf3f19d9dc9f7764798bd7ec420c5642b5b570cc9ffc83e40d02e051fed90"
+    },
+    {
+      "path": "cmd/anv/trusted_application_test.go",
+      "sha256": "55e047daa3431886e61f1e2105bd1841a88791638ada6f652d0fd226ee0b01c1"
+    },
+    {
+      "path": "harness/test_trusted_application_acceptance.py",
+      "sha256": "84299db2fad37a931b81bf3207751f7b5cee6ef467efe50ee9e7a5b294a373f1"
+    },
+    {
+      "path": "harness/trusted_application_acceptance.py",
+      "sha256": "c787399540160868bc21dde6bc75274ca879952e42f9a0c48632b6b8d1a17a4e"
+    },
+    {
+      "path": "internal/guard/application_failure.go",
+      "sha256": "1bf115d0aadf5b3de4302ff2733f49ce6bc5fff98d2cce4dd445141915f4add6"
+    },
+    {
+      "path": "internal/guard/application_failure_linux_test.go",
+      "sha256": "de22f402bc3a04f84cb899bf1634dca5b308586959b21cf34ec88b636e322264"
+    },
+    {
+      "path": "internal/guard/application_linux.go",
+      "sha256": "e0056dca92c12426d821823efef692a557176b729a0db96c5b6edba41e314819"
+    },
+    {
+      "path": "internal/trustedapplication/application_test.go",
+      "sha256": "cc42090c78f6c933a95cf4197b95351c83bfd27b613e63843c28e02a2624a3c4"
+    },
+    {
+      "path": "internal/trustedapplication/client.go",
+      "sha256": "01f5083a1b476f70107a8f20c90635a4f48e5872117aa0db71c60693841b1383"
+    },
+    {
+      "path": "internal/trustedapplication/failure.go",
+      "sha256": "fcf145a976233eedc5c645f25203bf338ad6e0419db8fb5a8afab834ebc41afb"
+    },
+    {
+      "path": "internal/trustedapplication/failure_test.go",
+      "sha256": "7a16b05109d1c82ed8fcc41c4696c95da336f991074d1f75b2b3cc2faf225f38"
+    },
+    {
+      "path": "internal/trustedapplication/worker.go",
+      "sha256": "eedd20c004c559657d4de2ec4db23db0311d1754eb90c8486909707af3d93b98"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "files": {
+    "examples/online-agent/anv_codex_terminal.py": "a2430e7b3550f9be4d65b550b675e23b4fb5ce607b6ccd63c0efd3e83afa2734",
+    "harness/test_codex_terminal_adapter.py": "ab624ff656c7833db7f35966ffde20483ef3ded69e8c2c2764de7ec0d4380043",
+    "internal/guard/codex_tui_acceptance_linux_test.go": "74b85af5647f610247c57c3e51565325ffaffbfa24e6e237ff6e8f3638febe60",
+    "internal/ownerterminal/terminal_darwin.go": "21d81ad18f77b47d61826ecde18b7f6d32a2fa4eb3dd1d804a8c1f83cacf657b",
+    "internal/ownerterminal/terminal_darwin_test.go": "55dd469ec4397be748828fe3168bad0e0fa18d5da0ee8e53d07c361b7d070e30",
+    "internal/ownerterminal/terminal_darwin_restore_test.go": "b2cbf7bb01710b834bb0ba1592b9e9eb39a7bd1ac998e637d644971b12c0c28b",
+    "cmd/anv/main.go": "b9040502602e51e00cffaf181958753d089ae96acad3283a418acd0661a3ee76",
+    "cmd/anv/remote_worker_failure_test.go": "82934acd559ec392b71368403dc3a1528d198d96f4cbc3e05ebf83a1d86531f2",
+    "internal/guard/online_failure_codes.go": "670cfdb509a8e0458e5b27849167a5fb8f33285f883763ff6d57351abc7eb41a",
+    "internal/guard/online_failure_codes_test.go": "51e49ba18214b7b29046d01414664acea0cba43e11506caff29866b35dcc3bac",
+    "internal/remotework/worker_failure.go": "a548bdc6568fccb60749af1243b6c1d23206f35ca5af49499498d020ec0eb30d",
+    "internal/remotework/worker_failure_test.go": "f1307fb057c0dbef43857894863b6084e88fbc822c0e8a07904f739be6874899",
+    "internal/remotework/agent_client.go": "fcffba3ae8a37b15b47e5834a22a6ea93324d428865706c8d11fac0fc44cfeff",
+    "internal/remotework/agent_failure.go": "c88f551f08171db4b37676400fd9ef1fd17148ec5ac9a178014a9ade83919f14",
+    "internal/remotework/agent_failure_test.go": "2b65958292d82aac4fa47837899d056ebd64ec0e49ee596b0a5368c634d46252",
+    "internal/remotework/agent_linux_test.go": "7e73ac03685448609531bc489402d8befddb37d55a1cc049f44a8587e30fe069",
+    "internal/remotework/agent_worker.go": "c0fcb6165b9310981161af46e2d9b7a1a1cbd04110038b87aa7911305142eb2c",
+    "harness/agentreadyprobe/diagnostics.go": "167dbc7339cc3231a9d08f0e863510729df8bc3102900ce73cd7e48cc114e844",
+    "harness/agentreadyprobe/diagnostics_test.go": "0fafbc57a3b9872134bd48de779cbe7668c74aa4f4c88fe568d36c3c0d78b721",
+    "harness/online_worker_fixture.py": "b55a74863b4b17f0161a6b5ce4779aca5b9db35aaf063580d38b33044fa04a3a",
+    "harness/test_online_owner_launcher.py": "59b264db00524fe5c7a28cb6600bbe350bd62061ba51f93f6df251f46e1fda6c"
+  },
+  "scope": "SDK local cleanup3, Darwin restoration/negative fixture3, failure-only SSH observations15; actual new native/provider qualification pending",
+  "full_product_completion": false
+}

@@ -1,0 +1,6 @@
+{
+  "result": "exact original production file after removing only diagnostic instrumentation and restoring the equivalent ordered OR guard",
+  "removed": "fmt import, Stage diagnostic-only outer defer, closed stage assignments and fixed publication error classifier",
+  "guard_projection": "three sequential if guards restored to e!=nil || binaryTarget()!=nil || applicationAttributes()!=nil",
+  "calls_predicates_returns_closures": "remaining file bytes exactly equal earlier reviewed original"
+}

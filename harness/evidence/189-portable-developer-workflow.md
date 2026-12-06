@@ -1,0 +1,24 @@
+# Continue the developer workflow across native owners
+
+The first functional blocker is fixed. [Linux run 47275373320](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47275373320) at source `d6fa74c` passes the actual native online isolation job: the three nft rule shapes, root protocol, outside positive controls, twelve guest network/credential controls, retained original and exact cleanup. The original small passing artifact is preserved [here](189-native-online-policy-pass.zip), with [source/run/API pins](189-linux-online-current-result.json).
+
+The actual Codex image also builds. Its account step receives an empty `ANV_TEST_OPENAI_API_KEY`, so the job stops before provider access. The [original public readiness receipt](189-designated-account-readiness.zip) records this external prerequisite. No real-agent/application pass is claimed. The owner has been asked for repository/environment availability only, never the key.
+
+## Implemented in this increment
+
+- The same owner acceptance driver now supports Linux, macOS and Windows through the pinned Linux worker. Native file handles, protected fresh Windows DACLs, portable bounded pipe capture, platform installers/Git, actual native binary headers/version and explicit target checks replace Unix assumptions. Six existing native jobs now execute installation, synthetic environment import/retention and signed public staging. This preparation is not a model or VM gate.
+- The existing actual-image capability runs before credential staging. Explicit `run_codex_preflight_only` dispatch performs no secret staging or model work, even if real-test inputs are also set. The same worker still repeats its bound source-free check before lazy credential transmission; no authority is borrowed from an earlier connection.
+- Windows host paths remain canonical data, never translated shares or claimed Win32 reads. POSIX paths retain actual guest-open attempts; backend mount/PID controls and exclusion of project credentials remain authoritative. Common share-path absence is supplementary.
+- A review found that application code could exit unittest with0 before assertions. The fixed synthetic calculator acceptance now verifies a bounded pure addition AST before executing returned code in the fresh offline sandbox. The old shortcut and safe positive are tested. General agent commands remain unrestricted by this fixture-specific oracle.
+- Fresh macOS diagnostics identify exact optional ordinary fixture roles `_lpoperator`100 and `com.apple.sharepoint.group.1`701. Only those name/GID pairs are added, with bidirectional checks and no wildcard. Actual kernel staff-only, admin, sudo and sandbox predicates remain. This trusted disposable package fixture is not host/agent isolation proof; fresh native post-drop/package acceptance is still required.
+- Windows native tests reject a changed byte-pinned JSON fixture. A narrow `-text` attribute now preserves its original SHA under forced Git autocrlf checkout; actual Windows repair remains pending. The attribute file is included in future source closure.
+
+[Portable driver review](189-portable-owner-review.md), [Mac/preflight review](189-mac-image-preflight-review.md), [root integration review](189-root-integration-review.md), [final dispatch/step-gating addendum](189-root-final-yaml-review.md) and [fixed test-oracle review](189-oracle-fix-review.md). Adjacent hash manifests identify reviewed sources. Current local controls cover the portable pipe/file/header cases, six boundary/oracle groups, four public-input cases, and contract/source closure. Actual native results remain separate.
+
+## Remaining implementation and external prerequisites
+
+The complete ordinary-owner real-agent edit/test/patch/fresh-offline-retest scenario remains unpassed. Next run the source-free actual-image preflight and six native preparation jobs, fix their first real failures, and use the designated limited account once available.
+
+Implementation still includes native provider-input automation, local VM image/bootstrap/no-share validation and recovery, full interactive terminals/cancellation/recovery, dependency installation, remaining agents/backends/profiles, trusted application injection/faults and final packages/full attack matrix. The current finite Mac/Windows driver requires an explicitly provisioned pinned Linux worker and native protected inputs; code for automatic desktop VM provisioning is not mislabeled a hardware blocker.
+
+External prerequisites are the funded spending-limited account/Actions secret availability, reachable qualified worker/runners for actual cross-host runs, and the required native VM/WSL2 hardware/configurations. No prerequisite substitutes for unfinished code. All80 mandatory completion requirements remain unchanged and pending; full release BLOCKED, same branch/draft PR2, no merge or publication.

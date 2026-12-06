@@ -1,0 +1,24 @@
+{
+  "scope": "small offline parser controls; regression variants are explicit scratch mutations, not preserved historical full-file snapshots",
+  "regressed_unbounded_read": {
+    "oversized_decompress_request": true,
+    "requested_lengths": [
+      1073741824
+    ]
+  },
+  "current_bounded_read": {
+    "oversized_decompress_request": false,
+    "requested_lengths": [
+      4096
+    ]
+  },
+  "directory_PAX": {
+    "regressed_accepted": true,
+    "current_refused": true,
+    "ordinary_source_passed": true
+  },
+  "source_sha256": {
+    "/workspace/ANV/harness/native_inspection.py": "b5df7ff44b75c86a6bd6463d88af43523ceb2d2b0e6649653c822b93cce73886",
+    "/workspace/ANV/scripts/assemble-candidate.py": "f40a115121dbaa9e3b1de9e582137b1d4b06e28019dbe27637a803fd62da0aaf"
+  }
+}

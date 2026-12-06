@@ -1,0 +1,24 @@
+{
+  "files": {
+    "examples/online-agent/anv_codex_terminal.py": "68a9417faf85e7a1b988a25a08a0f24d38f6fd425a10c2e75bcb8e463f405857",
+    "examples/online-agent/anv-codex-agent-pty": "ebc7f9ee6b11a8ccd19dc8cbaa90d1369760cb8990c909d0638ac92ff2f1b68b",
+    "examples/online-agent/anv-codex-tui-bootstrap": "ab7664b30a03e9cccbe1cf714c3eb15690ef09b3930120515f0c51b58c867d21",
+    "examples/online-agent/build_context.py": "82867f18e385ac7f3d5cab01eab1e9500928c8b607f4ee3f62edaff239738346",
+    "harness/test_codex_terminal_adapter.py": "e78ff4fec19780e482d8e8819b76c01cede742c8378aca6743e1c3dd26b8c92d",
+    "harness/test_online_codex_pty_wrapper.py": "f82fe478228daed9a46d48e74f51891bee774054d505d8f8f8ccb9cd4e598108",
+    "harness/test_codex_tui_bootstrap.py": "f35abca9487790772f550fccb17c55d68ca16e1a7f3d96187f49e3f95190c2ea",
+    "internal/guard/codex_tui_acceptance_linux_test.go": "43fa011e21ba979ab76e11c88399323a32b2c7999680617ab36ac690224361b7",
+    "harness/test_online_agent_acceptance.py": "b497c2914b246b5e699a65e4b3a6019f317420eb998782c4c608e3980c2b7424",
+    "internal/ownerterminal/terminal_conpty_windows_test.go": "ec756f1b6edb05eb5be2afa14be08c1a125287730fe0c9d75f3f90eea061e5eb",
+    "internal/ownerterminal/terminal_keys_windows.go": "38ea2f8e56fcd2e6234a59542eb3279e1465093b62958753282a5f818e3433ec",
+    "internal/ownerterminal/terminal_windows_test.go": "eb61caa7a726940b94b78c14e58c786cee8315c0400ba4b576997a8ac0d56339",
+    "harness/homebrew_fixture.py": "3c2245cf1846cbc06268db6563c39f96f9fe3a95d460006f9b76e83f6051e1cb",
+    "harness/homebrew_package.py": "8da3f45d5d80be1a736499ffe46c6966f48d5f524def6b03d484f6112374fb0d",
+    "harness/test_homebrew_package.py": "5cf3efba9bd2eb56800356cdd2fcd546b5ffc191c4d29d5bd261924d15ef4a53",
+    "harness/online_agent_acceptance.py": "1c578b50b2e9a53699df0ef812533a14e5119eda110fafdc5cea945282f90f7b",
+    "internal/ownerterminal/terminal_darwin_test.go": "fbb305769cd64cc51484cc561f5228b07800c9e8b8a70d515ba4300069b81ae0",
+    "harness/completion.py": "c5ac9513894af7b09645ddbf8cc89900a17a21048b2adbbbf4be167cc2ed15ae"
+  },
+  "scope": "composed current UI9/Windows3/Mac3/fresh-retest2/Darwin taxonomy/fingerprint slices; actual new native execution pending",
+  "full_product_completion": false
+}

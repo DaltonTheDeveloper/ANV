@@ -1,0 +1,11 @@
+{
+  "base_commit": "8a345f95f1e2770ec0f41ac97ee4bad6e90953bd",
+  "scope": "capture diagnostic only plus optional offline native artifact verifier and corruption controls/CI",
+  "sha256": {
+    ".github/workflows/verify.yml": "05837d61624fc747e09a29b07cb336a790522cc5960343659958d3d4cad251e1",
+    "internal/guard/work_changes_native_linux.go": "c52b19880696e672abc027375b4a8860754b23c61fdb6064899ba7666b2dd380",
+    "harness/reviewed_candidate.py": "28d113b70dde9e2ad0aa56010a1aa4b3125a40942b088fcd33f5ca3763be9d4b",
+    "harness/test_reviewed_candidate.py": "d112231335ef0b82979c4430e437afeb148f458ea43af6686e0bd29ec57958be",
+    "harness/verify_workspace_candidate.py": "e19efaec514f26575100a70535d02d727b1c399d9afc38064a6a8c4590923125"
+  }
+}

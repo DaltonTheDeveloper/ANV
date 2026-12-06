@@ -1,0 +1,60 @@
+{
+  "scope": "original two-arch Docker remote component receipts and original failed Debian command receipts; narrow PATH fix/unprivileged no-act control; fresh native install qualification pending",
+  "files": [
+    {
+      "path": "harness/evidence/180-ci-status.json",
+      "bytes": 2408,
+      "sha256": "6f746c9d2299e3cce1e996f671cda7b1e9051a7f405a75ed326e02e972f14e74"
+    },
+    {
+      "path": "harness/evidence/180-dpkg-path-remote-result.md",
+      "bytes": 4320,
+      "sha256": "c22be6312429ab71d81a29049f2e4e3ffd447fead620705d3b5a3ad8b8eec5b6"
+    },
+    {
+      "path": "harness/evidence/180-original-artifact-pins.json",
+      "bytes": 13421,
+      "sha256": "385ca2eed65c7ffbd93a5012a73ecdd8c3bba54bd16d113bfeb23a409ebe1b78"
+    },
+    {
+      "path": "harness/evidence/180-original-debian-development-linux-amd64-commands.jsonl",
+      "bytes": 679,
+      "sha256": "2fc74750f8d4396172e0f4e10f70be4d77cb2b7d96cefa204634ddd2fd19210f"
+    },
+    {
+      "path": "harness/evidence/180-original-debian-development-linux-amd64-pending.json",
+      "bytes": 218,
+      "sha256": "60c89ad55989e11e445c703c28c0109dfcfad4d49b3227350eed1d65654dcb78"
+    },
+    {
+      "path": "harness/evidence/180-original-debian-development-linux-arm64-commands.jsonl",
+      "bytes": 679,
+      "sha256": "fdaaaf006bb5294cc726e481e00bcc3f5e3203b3a6f48a26482ec40af9a63ae4"
+    },
+    {
+      "path": "harness/evidence/180-original-debian-development-linux-arm64-pending.json",
+      "bytes": 218,
+      "sha256": "5f2c098617db905f9ed723e9925b30beb28271b1cb65f57c68298250796d70f1"
+    },
+    {
+      "path": "harness/evidence/180-original-remote-docker-amd64.zip",
+      "bytes": 10617,
+      "sha256": "a9ee7f38fe8c0e946f8c9fc0e4df54d9d58286b3600092597fc16945fa5fdfb7"
+    },
+    {
+      "path": "harness/evidence/180-original-remote-docker-arm64.zip",
+      "bytes": 10604,
+      "sha256": "aebada55ef66ff7f855f3bd76bd421544edcebe69dc445f506d74f3fdd03d3d6"
+    },
+    {
+      "path": "harness/evidence/180-original-verification.json",
+      "bytes": 2324,
+      "sha256": "3375af26a35fe5ccf8af156f137250f0b1ded0e837475ad06ad1ee394300bb94"
+    },
+    {
+      "path": "harness/evidence/180-path-controls.json",
+      "bytes": 1922,
+      "sha256": "43773a6408902f102a9e8f9ca12f5f250a41f43bbbebaa84392aa0dcc10e6d19"
+    }
+  ]
+}

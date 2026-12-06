@@ -1,0 +1,1 @@
+{"name":"anv-offline-example","version":"1.0.0","private":true,"dependencies":{"anv-offline-helper":"file:vendor/helper"},"scripts":{"install":"node -e \"require('node:fs').writeFileSync('install-hook-ran.txt','synthetic lifecycle ran\\n')\""}}

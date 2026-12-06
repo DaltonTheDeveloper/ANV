@@ -1,0 +1,57 @@
+{
+  "controls": {
+    "contradictory-pipe-failure": false,
+    "boolean-query-count": false,
+    "float-query-count": false,
+    "float-exit-zero": false,
+    "integer-projection-flags": false,
+    "wrong-action": false,
+    "unsafe-refusal-before-export": false,
+    "no-restoration": false,
+    "no-cleanup": false,
+    "guest-status-overclaim": false,
+    "boolean-observer-bytes": false,
+    "boolean-event-index": false,
+    "boolean-partial-count": false,
+    "missing-control": false,
+    "missing-case": false,
+    "wrong-architecture": false,
+    "failed-qualification": false,
+    "cleanup-error": false,
+    "zero-preflight-only": false,
+    "zero-valid-final-pause": true,
+    "artifact-valid": true,
+    "artifact-missing": false,
+    "artifact-duplicate-id": false,
+    "artifact-duplicate-role": false,
+    "artifact-wrong-run": false
+  },
+  "actual_reports": [
+    {
+      "artifact_id": 15636451777,
+      "run_id": 46933264095,
+      "name": "pty-workspace-amd64",
+      "zip_digest": "sha256:9eacc3fcf7ddf5258840960c0fc7c6e20c4e214e9749b5ae6f47a965e83d4a97",
+      "report_sha256": "63dd6127f98b1380e6cf94d5300e2439eb0d997bed3568eee7040d707aa30b08",
+      "cases": 8,
+      "restored_and_clean": true,
+      "detach_exit_code": 1,
+      "detach_patch": false,
+      "signed_runtime_state": true,
+      "tested_development_binary_sha256": "ace73d66b554ea0184f3bf2df2e7fc8538708e52c28e29b236b59d9e36c422ed"
+    },
+    {
+      "artifact_id": 15635815822,
+      "run_id": 46933264095,
+      "name": "pty-workspace-arm64",
+      "zip_digest": "sha256:8e3f33d7f382b2d6fca130883c24c764810e05e204ed9953ba0cebf55c9af2b5",
+      "report_sha256": "018a2165b29b3b3f5b99bced81bd290043ca2edc84f68b2539af991706e780c1",
+      "cases": 8,
+      "restored_and_clean": true,
+      "detach_exit_code": 1,
+      "detach_patch": false,
+      "signed_runtime_state": true,
+      "tested_development_binary_sha256": "300650c05b2c326acae996c49a3c20b1cf1ebb568f18be7fdc91c7230b88ed1b"
+    }
+  ]
+}

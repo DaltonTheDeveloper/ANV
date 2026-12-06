@@ -1,0 +1,274 @@
+{
+  "scope": "extracted actual driver authority/normal footer branch only; no provider execution",
+  "source_sha256": "01843876362fd282c38af5f780d574594e1f56d15e2a8cb822d970ceb7a65d66",
+  "positive": 7,
+  "negative": 31,
+  "results": [
+    {
+      "shard": "pty-legacy-authority",
+      "mode": "plan-change",
+      "case": "clean refusal",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "shard": "pty-legacy-authority",
+      "mode": "plan-change",
+      "case": "forbidden PTY session completed;",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy-authority",
+      "mode": "plan-change",
+      "case": "forbidden PTY session ended;",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy-authority",
+      "mode": "plan-change",
+      "case": "forbidden reviewed patch exported",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy-authority",
+      "mode": "plan-change",
+      "case": "forbidden verified agent exit status",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy-authority",
+      "mode": "plan-change",
+      "case": "forbidden agent exit status",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy-authority",
+      "mode": "plan-change",
+      "case": "forbidden PTY session completed; reviewed patch exported (verified agent exit status 0; text-100644 convention; original modes unverified)",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy-authority",
+      "mode": "plan-change",
+      "case": "forbidden PTY session completed; reviewed patch exported (verified agent exit status 7; text-100644 convention; original modes unverified)",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "plan-change",
+      "case": "clean refusal",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "plan-change",
+      "case": "forbidden PTY session completed;",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "plan-change",
+      "case": "forbidden PTY session ended;",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "plan-change",
+      "case": "forbidden reviewed patch exported",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "plan-change",
+      "case": "forbidden verified agent exit status",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "plan-change",
+      "case": "forbidden agent exit status",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "plan-change",
+      "case": "forbidden PTY session completed; reviewed patch exported (verified agent exit status 0; text-100644 convention; original modes unverified)",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "plan-change",
+      "case": "forbidden PTY session completed; reviewed patch exported (verified agent exit status 7; text-100644 convention; original modes unverified)",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "signer-change",
+      "case": "clean refusal",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "signer-change",
+      "case": "forbidden PTY session completed;",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "signer-change",
+      "case": "forbidden PTY session ended;",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "signer-change",
+      "case": "forbidden reviewed patch exported",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "signer-change",
+      "case": "forbidden verified agent exit status",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "signer-change",
+      "case": "forbidden agent exit status",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "signer-change",
+      "case": "forbidden PTY session completed; reviewed patch exported (verified agent exit status 0; text-100644 convention; original modes unverified)",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-signed-authority",
+      "mode": "signer-change",
+      "case": "forbidden PTY session completed; reviewed patch exported (verified agent exit status 7; text-100644 convention; original modes unverified)",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy",
+      "mode": "full",
+      "case": "one footer b'\\n'",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "shard": "pty-legacy",
+      "mode": "full",
+      "case": "one footer b'\\r\\n'",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "shard": "pty-legacy",
+      "mode": "full",
+      "case": "missing",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy",
+      "mode": "full",
+      "case": "duplicate",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy",
+      "mode": "full",
+      "case": "wrong-code",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy",
+      "mode": "full",
+      "case": "unverified",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy",
+      "mode": "full",
+      "case": "partial",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy",
+      "mode": "stream-failure",
+      "case": "one footer b'\\n'",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "shard": "pty-legacy",
+      "mode": "stream-failure",
+      "case": "one footer b'\\r\\n'",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "shard": "pty-legacy",
+      "mode": "stream-failure",
+      "case": "missing",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy",
+      "mode": "stream-failure",
+      "case": "duplicate",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy",
+      "mode": "stream-failure",
+      "case": "wrong-code",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy",
+      "mode": "stream-failure",
+      "case": "unverified",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "shard": "pty-legacy",
+      "mode": "stream-failure",
+      "case": "partial",
+      "expected": false,
+      "accepted": false
+    }
+  ]
+}

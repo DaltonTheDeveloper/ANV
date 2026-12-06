@@ -1,0 +1,46 @@
+package guard
+
+import (
+    "context"
+    "errors"
+    "os"
+    "testing"
+)
+
+func TestReviewerLivePublicationFixedOwnedDataCleanup(t *testing.T) {
+    for _, mode := range []string{"refusal", "direct-close"} {
+        t.Run(mode, func(t *testing.T) {
+            g := livePublicationMetadata(t)
+            original := g.session.data
+            foreign, err := os.CreateTemp(t.TempDir(), "foreign-owned-control-")
+            if err != nil { t.Fatal(err) }
+            defer original.Close()
+            defer foreign.Close()
+            g.session.data = foreign
+            if g.liveMatches() { t.Fatal("substitution accepted") }
+            if mode == "refusal" {
+                if g.publishLive(context.Background(), "exec-create-begin", "") == nil || !g.failed || len(g.j.records) != 8 { t.Fatal("invalid association published") }
+            } else { g.close() }
+            if _, err := original.Stat(); !errors.Is(err, os.ErrClosed) { t.Fatal("original handle leaked") }
+            if _, err := foreign.Stat(); err != nil { t.Fatal("foreign handle closed") }
+            if g.live != nil || !g.owned.closed || !g.owned.session.closed { t.Fatal("live capability survived closure") }
+            g.fail()
+            g.fail()
+            g.close()
+            g.close()
+            if _, err := foreign.Stat(); err != nil { t.Fatal("repeated failure closed foreign handle") }
+            if g.liveMatches() { t.Fatal("closed original association became eligible") }
+            t.Log("original closed, substituted file remains owned by caller, repeat failure/close inert")
+        })
+    }
+}
+
+func TestReviewerLivePublicationLocatorIndependentCopy(t *testing.T) {
+    g := livePublicationMetadata(t)
+    before, err := g.j.recordedRetirement()
+    if err != nil || len(before.Nodes) == 0 { t.Fatal("fixture locator") }
+    g.live.locator.Nodes[0].Identity.Inode ^= 1 << 62
+    after, err := g.j.recordedRetirement()
+    if err != nil || after.Nodes[0].Identity != before.Nodes[0].Identity { t.Fatal("seal locator aliases stored locator") }
+    if g.liveMatches() || g.publishLive(context.Background(), "exec-create-begin", "") == nil || len(g.j.records) != 8 { t.Fatal("changed seal remained eligible") }
+}

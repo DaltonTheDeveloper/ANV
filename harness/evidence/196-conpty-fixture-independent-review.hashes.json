@@ -1,0 +1,17 @@
+{
+  "source": "internal/ownerterminal/terminal_conpty_windows_test.go",
+  "sha256": "b22ce703a00bdb58cfd8ca6a2e27b23f4b4e91de54e9cd1c1ffdff4718efae02",
+  "snapshot": "/workspace/scratch/anv194-conpty-fixture-review-g4dyaf7i/internal/ownerterminal/terminal_conpty_windows_test.final.go",
+  "inert_extracted_control": "/workspace/scratch/anv194-conpty-fixture-review-g4dyaf7i/inert-deadline-control",
+  "production_native_sources_changed": false,
+  "report": "/workspace/scratch/anv194-conpty-fixture-independent-review.md",
+  "report_sha256": "81db5d39ad87c6357d0f71f8bd414183a270953f39edca39ef991f2fb1edb6bb",
+  "verdict": "no scoped blocker remains",
+  "author_addendum_sha256": "ab218b83565e44280f5a1b5c41379486c3f8d0c08c001f7e5bce09d2568444ef",
+  "inert_extracted_wait_control": {
+    "pass": 1,
+    "race_seconds": 1.045
+  },
+  "native_windows_executed": false,
+  "production_windows_api_review": false
+}

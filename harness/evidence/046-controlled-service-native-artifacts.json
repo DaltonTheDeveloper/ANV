@@ -1,0 +1,352 @@
+{
+  "source_commit": "dfab64135f32254a6b5e2071b6710b45c8ac64c6",
+  "zip_download_method": "Connected GitHub download_workflow_artifact followed by Sediment download_file",
+  "artifacts": [
+    {
+      "run_id": 46788612460,
+      "id": 15561700548,
+      "name": "anv-six-native-development-candidate",
+      "digest": "sha256:8a333823c81fbf3171ca47dd431f6d2fa3a2e58ff7ba3bc106eeee8adedabcef",
+      "zip_sha256": "8a333823c81fbf3171ca47dd431f6d2fa3a2e58ff7ba3bc106eeee8adedabcef",
+      "size_bytes": 9980356,
+      "zip_bytes_verified": true,
+      "source_commit": "dfab64135f32254a6b5e2071b6710b45c8ac64c6",
+      "internal_checksums_verified": true,
+      "exact_git_source_verified": true,
+      "source_tar_sha256": "f5eb306d1915eaf8cb33f96eaaa77931eca9ecc2e0347f8180ab15c2fcd98496",
+      "binary_checksums": {
+        "anv-darwin-amd64": "eef208421ad316bc5fd7b5ce11f733f17878f0352e129ff95286a786d998e903",
+        "anv-darwin-arm64": "883076bfe224b7c4842dbd3fd206fbf5ddeedf6bd73b6528397ebde6a4c88139",
+        "anv-linux-amd64": "a22f791699d854e000626c9c0a9e053f0ca28f9cf38a608d5136301b3e28d15f",
+        "anv-linux-arm64": "926a8dd1fee185c3f00c96eddd05561faef036839a0adfce875610b3622c18e0",
+        "anv-windows-amd64.exe": "a4acf2a09d63e2d4806168acda6f1fa8a24f58a6555df001bf8eddb69791363f",
+        "anv-windows-arm64.exe": "2173e5ecd5454e7860525d6b361d24795777618c04c0cef1e3b9edb2943d8f63"
+      }
+    },
+    {
+      "run_id": 46788612460,
+      "id": 15561460104,
+      "name": "native-core-darwin-arm64",
+      "digest": "sha256:5d9fd08d103e51bd94b9e61a5aa39c13b34c818c9c50e605ed6bf0c3918fd2b1",
+      "zip_sha256": "5d9fd08d103e51bd94b9e61a5aa39c13b34c818c9c50e605ed6bf0c3918fd2b1",
+      "size_bytes": 5169801,
+      "zip_bytes_verified": true
+    },
+    {
+      "run_id": 46788612460,
+      "id": 15561420107,
+      "name": "native-core-linux-amd64",
+      "digest": "sha256:0691818d115dabf062337e9dbd718c4e062ee92e5c2ddfc9b478ecfd4c0c5b80",
+      "zip_sha256": "0691818d115dabf062337e9dbd718c4e062ee92e5c2ddfc9b478ecfd4c0c5b80",
+      "size_bytes": 6040594,
+      "zip_bytes_verified": true
+    },
+    {
+      "run_id": 46788612460,
+      "id": 15561210507,
+      "name": "native-core-darwin-amd64",
+      "digest": "sha256:f000217442930b3ff8c28c2252a8d20722d5c5d5533247815d24dca444ebd6f9",
+      "zip_sha256": "f000217442930b3ff8c28c2252a8d20722d5c5d5533247815d24dca444ebd6f9",
+      "size_bytes": 5536994,
+      "zip_bytes_verified": true
+    },
+    {
+      "run_id": 46788612460,
+      "id": 15560865506,
+      "name": "native-core-windows-arm64",
+      "digest": "sha256:6c95dafb385a7216783b81d30ae3cc89aecc795edd2a62e1df5f93825061a173",
+      "zip_sha256": "6c95dafb385a7216783b81d30ae3cc89aecc795edd2a62e1df5f93825061a173",
+      "size_bytes": 5205836,
+      "zip_bytes_verified": true
+    },
+    {
+      "run_id": 46788612460,
+      "id": 15560354997,
+      "name": "native-core-windows-amd64",
+      "digest": "sha256:e7f1f799ca09b1852eddf2276efe042203583b9422b51243a6800152157ec4a4",
+      "zip_sha256": "e7f1f799ca09b1852eddf2276efe042203583b9422b51243a6800152157ec4a4",
+      "size_bytes": 5721198,
+      "zip_bytes_verified": true
+    },
+    {
+      "run_id": 46788612460,
+      "id": 15559748996,
+      "name": "native-core-linux-arm64",
+      "digest": "sha256:3660212b03faaa26036dac632fbc533f5be655875ba96c20264fb8f6a6ef888f",
+      "zip_sha256": "3660212b03faaa26036dac632fbc533f5be655875ba96c20264fb8f6a6ef888f",
+      "size_bytes": 5532714,
+      "zip_bytes_verified": true
+    },
+    {
+      "run_id": 46788620641,
+      "id": 15560461413,
+      "name": "anv-six-native-development-candidate",
+      "digest": "sha256:c574aff591e8d9060f0d44edfc8eb239674d5fbc622ef29504e32e072748b418",
+      "zip_sha256": "c574aff591e8d9060f0d44edfc8eb239674d5fbc622ef29504e32e072748b418",
+      "size_bytes": 9980357,
+      "zip_bytes_verified": true,
+      "source_commit": "6cb0a12ce0e875407940b790cc7f5f4cc4dfba46",
+      "internal_checksums_verified": true,
+      "exact_git_source_verified": true,
+      "source_tar_sha256": "3a1fbcef51dc68e8e9b1a514cb5762dc85e2ddae5be46449fbbb8dc09609acd9",
+      "binary_checksums": {
+        "anv-darwin-amd64": "eef208421ad316bc5fd7b5ce11f733f17878f0352e129ff95286a786d998e903",
+        "anv-darwin-arm64": "883076bfe224b7c4842dbd3fd206fbf5ddeedf6bd73b6528397ebde6a4c88139",
+        "anv-linux-amd64": "a22f791699d854e000626c9c0a9e053f0ca28f9cf38a608d5136301b3e28d15f",
+        "anv-linux-arm64": "926a8dd1fee185c3f00c96eddd05561faef036839a0adfce875610b3622c18e0",
+        "anv-windows-amd64.exe": "a4acf2a09d63e2d4806168acda6f1fa8a24f58a6555df001bf8eddb69791363f",
+        "anv-windows-arm64.exe": "2173e5ecd5454e7860525d6b361d24795777618c04c0cef1e3b9edb2943d8f63"
+      }
+    }
+  ],
+  "native_reports": [
+    {
+      "target": "darwin/arm64",
+      "log_path": "harness/evidence/native-core-dfab641/darwin-arm64.json",
+      "log_sha256": "a27ae89fdd682c595e07c931a4cd266d47068211845330ee0c23e24fed133341",
+      "runner_observations": {
+        "system": "darwin",
+        "architecture": "arm64",
+        "kernel": "24.6.0",
+        "execution_method": "native",
+        "translated": false
+      },
+      "candidate_sha256": "883076bfe224b7c4842dbd3fd206fbf5ddeedf6bd73b6528397ebde6a4c88139",
+      "required_native_tests_pass": [
+        "TestJournalPrivateCanonicalLifecycle",
+        "TestJournalRequiresDistinctExplicitInitialization",
+        "TestJournalRefusesCorruptOrNoncanonicalRecords",
+        "TestJournalNativeProcessDeathReleasesLease",
+        "TestRuntimeStateCLIInitializationAndScope",
+        "TestPodmanServiceCanonicalProvisionRefusals",
+        "TestPodmanServiceCommandsExcludeAmbientConfiguration",
+        "TestPodmanServiceReadinessRequiresIndependentProvision"
+      ],
+      "uncached": true,
+      "packaged_runtime_init_verified": true,
+      "two_downloaded_clean_native_builds_byte_equal": true,
+      "native_checksums_and_exact_git_source_verified": true
+    },
+    {
+      "target": "linux/amd64",
+      "log_path": "harness/evidence/native-core-dfab641/linux-amd64.json",
+      "log_sha256": "fc634503945f867db1dcc0a3d7f7166288ccefcf06abef28268beab56a38dfbf",
+      "runner_observations": {
+        "system": "linux",
+        "architecture": "amd64",
+        "kernel": "7.0.0-1020-azure",
+        "execution_method": "native",
+        "translated": false
+      },
+      "candidate_sha256": "a22f791699d854e000626c9c0a9e053f0ca28f9cf38a608d5136301b3e28d15f",
+      "required_native_tests_pass": [
+        "TestJournalPrivateCanonicalLifecycle",
+        "TestJournalRequiresDistinctExplicitInitialization",
+        "TestJournalRefusesCorruptOrNoncanonicalRecords",
+        "TestJournalNativeProcessDeathReleasesLease",
+        "TestRuntimeStateCLIInitializationAndScope",
+        "TestPodmanServiceCanonicalProvisionRefusals",
+        "TestPodmanServiceCommandsExcludeAmbientConfiguration",
+        "TestPodmanServiceReadinessRequiresIndependentProvision"
+      ],
+      "uncached": true,
+      "packaged_runtime_init_verified": true,
+      "two_downloaded_clean_native_builds_byte_equal": true,
+      "native_checksums_and_exact_git_source_verified": true
+    },
+    {
+      "target": "darwin/amd64",
+      "log_path": "harness/evidence/native-core-dfab641/darwin-amd64.json",
+      "log_sha256": "0c0949290716710efce718eca7f7613b5b6775ef13515ec88fa225f38aae19f8",
+      "runner_observations": {
+        "system": "darwin",
+        "architecture": "amd64",
+        "kernel": "24.6.0",
+        "execution_method": "native",
+        "translated": false
+      },
+      "candidate_sha256": "eef208421ad316bc5fd7b5ce11f733f17878f0352e129ff95286a786d998e903",
+      "required_native_tests_pass": [
+        "TestJournalPrivateCanonicalLifecycle",
+        "TestJournalRequiresDistinctExplicitInitialization",
+        "TestJournalRefusesCorruptOrNoncanonicalRecords",
+        "TestJournalNativeProcessDeathReleasesLease",
+        "TestRuntimeStateCLIInitializationAndScope",
+        "TestPodmanServiceCanonicalProvisionRefusals",
+        "TestPodmanServiceCommandsExcludeAmbientConfiguration",
+        "TestPodmanServiceReadinessRequiresIndependentProvision"
+      ],
+      "uncached": true,
+      "packaged_runtime_init_verified": true,
+      "two_downloaded_clean_native_builds_byte_equal": true,
+      "native_checksums_and_exact_git_source_verified": true
+    },
+    {
+      "target": "windows/arm64",
+      "log_path": "harness/evidence/native-core-dfab641/windows-arm64.json",
+      "log_sha256": "c1e8944932847dc4446a811c58d27f3454da9bf6fb662570bf44fcc9c0ff7ac9",
+      "runner_observations": {
+        "system": "windows",
+        "architecture": "arm64",
+        "kernel": "11",
+        "execution_method": "native",
+        "translated": false
+      },
+      "candidate_sha256": "2173e5ecd5454e7860525d6b361d24795777618c04c0cef1e3b9edb2943d8f63",
+      "required_native_tests_pass": [
+        "TestJournalPrivateCanonicalLifecycle",
+        "TestJournalRequiresDistinctExplicitInitialization",
+        "TestJournalRefusesCorruptOrNoncanonicalRecords",
+        "TestJournalNativeProcessDeathReleasesLease",
+        "TestRuntimeStateCLIInitializationAndScope",
+        "TestPodmanServiceCanonicalProvisionRefusals",
+        "TestPodmanServiceCommandsExcludeAmbientConfiguration",
+        "TestPodmanServiceReadinessRequiresIndependentProvision"
+      ],
+      "uncached": true,
+      "packaged_runtime_init_verified": true,
+      "two_downloaded_clean_native_builds_byte_equal": true,
+      "native_checksums_and_exact_git_source_verified": true
+    },
+    {
+      "target": "windows/amd64",
+      "log_path": "harness/evidence/native-core-dfab641/windows-amd64.json",
+      "log_sha256": "af46e8b1875a0ecd78e78786a455b19c6fd6166c54f988b48d48d2658a88eae6",
+      "runner_observations": {
+        "system": "windows",
+        "architecture": "amd64",
+        "kernel": "2025Server",
+        "execution_method": "native",
+        "translated": false
+      },
+      "candidate_sha256": "a4acf2a09d63e2d4806168acda6f1fa8a24f58a6555df001bf8eddb69791363f",
+      "required_native_tests_pass": [
+        "TestJournalPrivateCanonicalLifecycle",
+        "TestJournalRequiresDistinctExplicitInitialization",
+        "TestJournalRefusesCorruptOrNoncanonicalRecords",
+        "TestJournalNativeProcessDeathReleasesLease",
+        "TestRuntimeStateCLIInitializationAndScope",
+        "TestPodmanServiceCanonicalProvisionRefusals",
+        "TestPodmanServiceCommandsExcludeAmbientConfiguration",
+        "TestPodmanServiceReadinessRequiresIndependentProvision"
+      ],
+      "uncached": true,
+      "packaged_runtime_init_verified": true,
+      "two_downloaded_clean_native_builds_byte_equal": true,
+      "native_checksums_and_exact_git_source_verified": true
+    },
+    {
+      "target": "linux/arm64",
+      "log_path": "harness/evidence/native-core-dfab641/linux-arm64.json",
+      "log_sha256": "bad9765f13bbb42eea91afb12c2ff8be48ba4c124caa83163fd514e4aa68c0bf",
+      "runner_observations": {
+        "system": "linux",
+        "architecture": "arm64",
+        "kernel": "7.0.0-1020-azure",
+        "execution_method": "native",
+        "translated": false
+      },
+      "candidate_sha256": "926a8dd1fee185c3f00c96eddd05561faef036839a0adfce875610b3622c18e0",
+      "required_native_tests_pass": [
+        "TestJournalPrivateCanonicalLifecycle",
+        "TestJournalRequiresDistinctExplicitInitialization",
+        "TestJournalRefusesCorruptOrNoncanonicalRecords",
+        "TestJournalNativeProcessDeathReleasesLease",
+        "TestRuntimeStateCLIInitializationAndScope",
+        "TestPodmanServiceCanonicalProvisionRefusals",
+        "TestPodmanServiceCommandsExcludeAmbientConfiguration",
+        "TestPodmanServiceReadinessRequiresIndependentProvision"
+      ],
+      "uncached": true,
+      "packaged_runtime_init_verified": true,
+      "two_downloaded_clean_native_builds_byte_equal": true,
+      "native_checksums_and_exact_git_source_verified": true
+    }
+  ],
+  "full_product_completion": false,
+  "all_six_candidate_binaries_identical_across_independent_native_runs": true,
+  "binary_checksums": {
+    "anv-darwin-amd64": "eef208421ad316bc5fd7b5ce11f733f17878f0352e129ff95286a786d998e903",
+    "anv-darwin-arm64": "883076bfe224b7c4842dbd3fd206fbf5ddeedf6bd73b6528397ebde6a4c88139",
+    "anv-linux-amd64": "a22f791699d854e000626c9c0a9e053f0ca28f9cf38a608d5136301b3e28d15f",
+    "anv-linux-arm64": "926a8dd1fee185c3f00c96eddd05561faef036839a0adfce875610b3622c18e0",
+    "anv-windows-amd64.exe": "a4acf2a09d63e2d4806168acda6f1fa8a24f58a6555df001bf8eddb69791363f",
+    "anv-windows-arm64.exe": "2173e5ecd5454e7860525d6b361d24795777618c04c0cef1e3b9edb2943d8f63"
+  },
+  "local_linux_native_matches_downloaded_candidate": {
+    "sha256": "a22f791699d854e000626c9c0a9e053f0ca28f9cf38a608d5136301b3e28d15f",
+    "toolchain": "go1.27.4 linux/amd64",
+    "flags": [
+      "CGO_ENABLED=0",
+      "-trimpath",
+      "-buildvcs=false",
+      "-ldflags=-s -w -buildid="
+    ]
+  },
+  "managed_service_artifacts": [
+    {
+      "architecture": "arm64",
+      "path": "harness/evidence/045-service-arm64-actual.json",
+      "sha256": "0a3b2a6af5879bee80efc8db6d0d19fb06f3c285ed08fc5e0d0e4b419e67b236",
+      "service_readiness": true,
+      "managed_effective_controls": {
+        "managed_service_single_owner_lease": true,
+        "positive_root_write_and_network": true,
+        "actual_uid_caps_nnp_seccomp": true,
+        "actual_private_namespaces": true,
+        "actual_resources": true,
+        "root_readonly_network_none_clean_env": true,
+        "private_bounded_memory_workspace": true,
+        "freezer_preflight": true,
+        "readonly_peer_policy": true,
+        "frozen_export_via_readonly_peer": true,
+        "actual_podman_metadata_profile": true,
+        "exact_fixture_cleanup": true
+      },
+      "lifecycle_checks": {
+        "create_only_private_provision": true,
+        "all_preexisting_endpoint_types_refused_unchanged": true,
+        "config_tamper_refused": true,
+        "nonempty_hook_directory_refused": true,
+        "active_service_lease_refused": true,
+        "normal_cancel_reaps_child_and_retains_profile": true,
+        "supervisor_death_attempt_marker_blocks_restart": true,
+        "actual_supervisor_sigkill_direct_child_termination_observed": true,
+        "exact_synthetic_fixture_cleanup": true
+      },
+      "zip_digest_verified": true
+    },
+    {
+      "architecture": "amd64",
+      "path": "harness/evidence/045-service-amd64-actual.json",
+      "sha256": "99ad7fc5a6496a03584ca18b9a28cdf85fbd2437fdb5742d544bf8decad023f2",
+      "service_readiness": true,
+      "managed_effective_controls": {
+        "managed_service_single_owner_lease": true,
+        "positive_root_write_and_network": true,
+        "actual_uid_caps_nnp_seccomp": true,
+        "actual_private_namespaces": true,
+        "actual_resources": true,
+        "root_readonly_network_none_clean_env": true,
+        "private_bounded_memory_workspace": true,
+        "freezer_preflight": true,
+        "readonly_peer_policy": true,
+        "frozen_export_via_readonly_peer": true,
+        "actual_podman_metadata_profile": true,
+        "exact_fixture_cleanup": true
+      },
+      "lifecycle_checks": {
+        "create_only_private_provision": true,
+        "all_preexisting_endpoint_types_refused_unchanged": true,
+        "config_tamper_refused": true,
+        "nonempty_hook_directory_refused": true,
+        "active_service_lease_refused": true,
+        "normal_cancel_reaps_child_and_retains_profile": true,
+        "supervisor_death_attempt_marker_blocks_restart": true,
+        "actual_supervisor_sigkill_direct_child_termination_observed": true,
+        "exact_synthetic_fixture_cleanup": true
+      },
+      "zip_digest_verified": true
+    }
+  ]
+}

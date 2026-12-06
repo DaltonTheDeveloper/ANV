@@ -1,0 +1,63 @@
+{
+  "kind": "anv-codex-guest-local-startup-compatibility-review-1",
+  "files": {
+    "examples/online-agent/anv_codex_terminal.py": "68a9417faf85e7a1b988a25a08a0f24d38f6fd425a10c2e75bcb8e463f405857",
+    "examples/online-agent/anv-codex-agent-pty": "ebc7f9ee6b11a8ccd19dc8cbaa90d1369760cb8990c909d0638ac92ff2f1b68b",
+    "examples/online-agent/anv-codex-tui-bootstrap": "ab7664b30a03e9cccbe1cf714c3eb15690ef09b3930120515f0c51b58c867d21",
+    "examples/online-agent/build_context.py": "82867f18e385ac7f3d5cab01eab1e9500928c8b607f4ee3f62edaff239738346",
+    "harness/test_codex_terminal_adapter.py": "e78ff4fec19780e482d8e8819b76c01cede742c8378aca6743e1c3dd26b8c92d",
+    "harness/test_online_codex_pty_wrapper.py": "f82fe478228daed9a46d48e74f51891bee774054d505d8f8f8ccb9cd4e598108",
+    "harness/test_codex_tui_bootstrap.py": "f35abca9487790772f550fccb17c55d68ca16e1a7f3d96187f49e3f95190c2ea",
+    "internal/guard/codex_tui_acceptance_linux_test.go": "43fa011e21ba979ab76e11c88399323a32b2c7999680617ab36ac690224361b7",
+    "harness/test_online_agent_acceptance.py": "b497c2914b246b5e699a65e4b3a6019f317420eb998782c4c608e3980c2b7424"
+  },
+  "fresh_native_failure": {
+    "run": 47320479428,
+    "job": 144998835973,
+    "artifact": 15834485239,
+    "sha256": "f9e8facac41a9937a3b38045bea26483d77d3dbac8a7c977535db586f7c76cc1",
+    "only_failed_predicate": "production_filter_accepted",
+    "observed_requests": [
+      "cursor-position-dsr",
+      "keyboard-protocol-query",
+      "primary-device-attributes",
+      "foreground-color-query",
+      "background-color-query",
+      "focus-events-enable"
+    ]
+  },
+  "controls": {
+    "python_affected": {
+      "count": 10,
+      "exit_code": 0,
+      "seconds": 0.116,
+      "actual_sdk": false
+    },
+    "go_closed_metadata_race": {
+      "exit_code": 0,
+      "seconds": 1.018
+    },
+    "builder_inert_context": {
+      "count": 1,
+      "exit_code": 0,
+      "seconds": 0.009
+    },
+    "native_sdk_with_adapter": "NOT_RUN_PENDING_CI"
+  },
+  "boundary": {
+    "host_filter_changed": false,
+    "finite_wrapper_changed": false,
+    "provider_account_used": false,
+    "model_executed": false,
+    "full_product_complete": false,
+    "synthetic_replies_guest_private_only": true,
+    "raw_sdk_candidate_private_only": true
+  },
+  "native_command": "GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off ANV_REQUIRE_CODEX_TUI_NATIVE=1 ANV_TEST_ONLINE_IMAGE=sha256:NEW_IMAGE ANV_TEST_CODEX_TUI_PUBLIC_DIR=PUBLIC_DIR go test ./internal/guard -run ^TestCodexTUIOfflineNative$ -count=1 -timeout=6m -v",
+  "native_expected_marker": "ANV_OFFLINE_CODEX_UI_BOOTSTRAP_PASS",
+  "private_files": [
+    "tty-transcript.bin",
+    "sdk-transcript.bin"
+  ],
+  "public_metadata": "public-codex-tui-bootstrap.json"
+}

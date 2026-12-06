@@ -1,0 +1,20 @@
+{
+  "kind": "anv-first-product-installer-native-artifact-validation-1",
+  "source_commit": "40e884e1241393b44926aafd21bfeee0c8983019",
+  "run_id": 47351981830,
+  "job_id": 145106520504,
+  "artifact_id": 15850810970,
+  "archive_bytes": 1079,
+  "archive_sha256": "b860c17ee7c079381e5e9cc99c1bdd06fe9dcb395db263605d57fd8964191ff1",
+  "public_payload_sha256": "f4bcb7403b75722214a18d3e267d051ab2919564a12c9fb61d5e6e8af75e1160",
+  "single_public_member_only": true,
+  "closed_schema_and_failure_stage_verified": true,
+  "source_installer_sha256_verified": true,
+  "ordinary_owner_identity_and_transport_public_key_generation": true,
+  "first_failed_stage": "product-installer",
+  "installer_stage": "preflight",
+  "ordinary_owner_remote_check_passed": false,
+  "provider_project_or_model_inputs": false,
+  "cleanup_or_full_product_authority": false,
+  "private_directories_opened": false
+}

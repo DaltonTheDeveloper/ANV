@@ -1,0 +1,24 @@
+{
+  "head": "8d9f6d731e4240fd1277055c197652a2fa6609b0",
+  "kind": "early proposal/source review; no implementation approval",
+  "sha256": {
+    "docs/design/REVIEWED_TEXT_CHANGES.md": "0de6c0229080824d4aecf47be1b31c67c986d3672f3d63ed23b69a99d6cc8281",
+    "internal/stage/stage.go": "933f221fed9fc2c7560d946cb7fbdecd40d048f40cd07ec44cfac6124015dbf4",
+    "internal/guard/work.go": "7c5001bd6979252d12ab00369245d2d48469fc8d3fde79fa5b4a8427ec4b363a",
+    "internal/guard/archive_framing.go": "26a8395c3e3361f805322efb3d49a9616a96681c8605fdb6b6407b7459c14269",
+    "cmd/anv/main.go": "6bc8af3a9fe46e7f0f3f354eeb9d419c01b5244a62fb06d2e426a2cdb1d8da87",
+    "internal/vault/projection.go": "d28e8b86d57fc2d4ed856281994ea5438e5c5398efa13931e0320410e667d68c",
+    "AGENTS.md": "779b67eaaa61766c1e10fa96dedb441ce557df6b45ab1165cbee284b2c8c8795",
+    "RELEASE_GATE.json": "9aa8d761ce610ce4a1a1dfe183e0a527c780bcea48caa158fdaca8d5959bf8a6"
+  },
+  "git_control_base": "/workspace/scratch/anv-security-119-git-empty-d3mdyejs",
+  "git_control_sha256": {
+    "headers-only.patch": "06cc56cfb9e8f2e71ce65dc9b10bf4ee22f78aeca17535756c02663521b1d521",
+    "index-headers.patch": "77c58086fa2703f6df16722b753a3759ffd74edcb96fb6cdb3cca6a8f4f15f42",
+    "mode-index.patch": "0c1ad7609974b12a74d42ff50eb553a8fefb5e5470a1171b00a105fa49cf77b0",
+    "mode-only.patch": "225230b68cab18cfc91575d081937468e3e9c2df1f25fcb5d192e85f616027b6",
+    "nonempty-controls.json": "567bb66b4daa2d831550e44933fc3272af0914b457ae5a85b524c80ad43ec735",
+    "results.json": "488c422a96cb3a219be33bc3821e915d66ea0c3aa693e8b732ec9deaa8e3fd6e",
+    "zero-hunk.patch": "506a6121ec8eea87beaef7fe906df8a58c0a3f3e1314ea8e8d86029365bdc6a6"
+  }
+}

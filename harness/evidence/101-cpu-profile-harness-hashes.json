@@ -1,0 +1,30 @@
+{
+  "base": "19da819401b5a1e9ea0ead627e9fdcbdd716b2fd",
+  "initial_harness_sha256": "b0b20850c0ca84f8757f332d54328ce60a6bf8e7640a144462b0836db7d9f254",
+  "initial_copy": "/workspace/scratch/anv-backend-profile-initial-19da819.py.txt",
+  "first_fix_harness_sha256": "009ae3abffc3d8b9027788613471d7831ececa0ed28acd2e1e2b3d2871c3352f",
+  "first_fix_copy": "/workspace/scratch/anv-backend-profile-final-19da819.py.txt",
+  "final_harness_sha256": "9eb2e95c356ef1973d94de1e2fa1896d3c5608772e283cb3b6f43d7f9e2541cd",
+  "final_copy": "/workspace/scratch/anv-backend-profile-final2-19da819.py.txt",
+  "evidence": {
+    "anv-backend-profile-initial-19da819.py.txt": "b0b20850c0ca84f8757f332d54328ce60a6bf8e7640a144462b0836db7d9f254",
+    "anv-backend-profile-initial-control-19da819.py": "a122056d4188d4948e465c89885a2fa55901c949d739be562bbbef2f7cd8e5ff",
+    "anv-backend-profile-initial-control-19da819.log": "b2eed927f1acbfc4c6e38e7cf73656460be7d585130f760f5366f62e233c8ccf",
+    "anv-backend-profile-final-19da819.py.txt": "009ae3abffc3d8b9027788613471d7831ececa0ed28acd2e1e2b3d2871c3352f",
+    "anv-backend-profile-final-control-19da819.py": "50e516d2b567e511727e6db30eb926e8371f36a86efbe7fdb3c129cd1b1a7b75",
+    "anv-backend-profile-first-fix-control-19da819.log": "86e2978c7a28593c4cedceafefbf7c6d4c30f18ea074500c53859ed85388fe8b",
+    "anv-backend-profile-final2-19da819.py.txt": "9eb2e95c356ef1973d94de1e2fa1896d3c5608772e283cb3b6f43d7f9e2541cd",
+    "anv-backend-profile-final2-control-19da819.py": "bb98413e3cb86c8472543c68e2f6c96b5ac3580e64de74fb07141227544a74c4",
+    "anv-backend-profile-final2-control-19da819.log": "1b95a948a8c68afc696e6cefee5e2bb8bb9e8a9806e9d87763c3d10d5c0965cb",
+    "anv-backend-profile-ast-preservation-19da819.json": "69c830830f432db238294cd11197aa29aa6bbdd525dc934ae4f2cf601b02626f"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-backend-cpu-profile-harness-review-19da819.md",
+    "sha256": "4696cfdb97260fcacbf96fd7793d534de582bf8b7e292a8d2483e7f7ab3e2349"
+  },
+  "unchanged_production": {
+    "internal/guard/podman_live_publication.go": "a759ef8a3157e1e67eac73b3b158f61595896eb0a90e1667796d183701598dec",
+    "internal/guard/podman_provider.go": "febc7254b0a8c96e21aa7ae95ede8433edc522b76af87c39d177c8929606ed6b"
+  },
+  "scope": "Read-only profiling harness static/extracted synthetic controls; no provider/network/privilege/native attribution."
+}

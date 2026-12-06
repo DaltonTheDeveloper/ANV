@@ -1,0 +1,25 @@
+{
+  "scope": "actual in-memory captured initial/final validate_report; no native proof/binary execution",
+  "cases": [
+    {
+      "case": "missing",
+      "initial": "accepted",
+      "fixed": "refused"
+    },
+    {
+      "case": "false",
+      "initial": "accepted",
+      "fixed": "refused"
+    },
+    {
+      "case": "integer",
+      "initial": "accepted",
+      "fixed": "refused"
+    },
+    {
+      "case": "true",
+      "initial": "accepted",
+      "fixed": "accepted"
+    }
+  ]
+}

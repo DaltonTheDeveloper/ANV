@@ -1,0 +1,40 @@
+{
+  "scope": "phase182 final bounded five-source diagnostic observer review",
+  "source_manifest": {
+    "path": "/workspace/scratch/anv182-final-source-manifest.json",
+    "sha256": "8e0ca51bff714d0dbc9bd924e21a83533af81ec8311b42a437ce0fb79857f208"
+  },
+  "source_sha256": {
+    "harness/remote_diagnostics.py": "0a51dc9dd9013bf241d48aff02d52683c30dcdaf26a4a42dd581d4a618e74a2a",
+    "harness/test_remote_diagnostics.py": "b02e8a96aae0c932cba17ea84603bdc5a247b3653c2f9a1d22f7ea22f880bba3",
+    "harness/remote_worker.py": "e8829fa9f27b7fed1f9e3d6018e1fea5b0e885eee3b422822afca5e0d537a6bb",
+    "harness/completion.py": "5a141ae0f40bd6ea4814dd2e712c3da07483e343335a8b4ca8b15202f3285322",
+    ".github/workflows/verify.yml": "94b089f7f9aca39cd7ff1c10eda4abe1d2b68ab9a499fa19611859cf6707c5ef"
+  },
+  "snapshot": "/workspace/scratch/anv182-review-6yi3yhe4/final",
+  "preserved_evidence_sha256": {
+    "/workspace/scratch/anv182-early-review.md": "6dfdfae25e373195ffba6a95fe475b5ef9eb674894f6dc27638b1937f065a96c",
+    "/workspace/scratch/anv182-early-review.hashes.json": "8ea34aafc05acdc2c326e1a1b6bfe940aec23d1ba4859cb100a97c7d0387346d",
+    "/workspace/scratch/anv182-review-original.md": "a1f29a7f56653df3bd626bfd510d174ec57208013613a96b892eccaab49a60b6",
+    "/workspace/scratch/anv182-review-original.hashes.json": "214fe53a751bb450a48885759ca341dccc3bce56a3f90d3d01d8d7b601b04713",
+    "/workspace/scratch/anv182-review-6yi3yhe4/offline-controls.py": "6b7dbd3ce10ee469ca9bfb689a7d0b13afd0e531689c0f2925f3f1c0c9f06f8a",
+    "/workspace/scratch/anv182-review-6yi3yhe4/offline-controls.json": "630d1199da8a34f442576bfb8d599b4d4bd8215817a7c8c73e718178704cf019",
+    "/workspace/scratch/anv182-review-6yi3yhe4/final-focused-tests.txt": "d34bacbf7c2189b8a9ba35c3ad960f91f6c380d9e60d77dcb0a8d1f4a343d3c5"
+  },
+  "checks": [
+    {
+      "command": "python3 -B -m unittest discover -s harness -p test_remote_diagnostics.py -v",
+      "cwd": "/workspace/scratch/anv182-review-6yi3yhe4/final",
+      "exit_code": 0,
+      "groups": 6,
+      "seconds": 0.07,
+      "result": "PASS"
+    }
+  ],
+  "verdict": "No remaining concrete blocker in bounded final scope; original FD and shared-budget findings corrected",
+  "limitations": "Synthetic private-file controls only; no actual native/root/backend/provider execution; timeout cause not established; no authority/cleanup/quiescence qualification",
+  "report": {
+    "path": "/workspace/scratch/anv182-review.md",
+    "sha256": "7d537a304b6a2caa70a89d07293d9af7f09760a0a5867e5b90e5168168ccbd28"
+  }
+}

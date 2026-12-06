@@ -1,0 +1,46 @@
+{
+  "baseline": "e98d8e7ef5629dac0a2651762e278de7771c1904",
+  "scope": "Bounded read-only experimental owner CLI, result/status/authority and normal fixture integration; static plus extracted receipt assertion only",
+  "reviewed_source_sha256": {
+    "cmd/anv/main.go": "ceb8d4e8ccf37c59668871fddf5541169dca8bfe74f3cdcc0d707c8f388f0cbc",
+    "cmd/anv/work_changes.go": "c58f8e35d3d58146d2d4035800588cf25c5e2aaa98941653c8ee1f0a98a54dfd",
+    "cmd/anv/work_changes_test.go": "bf6c4917417355b10d6451f405d8133acd4655339b888cd0ab99b46047b93d8c",
+    "internal/guard/work.go": "b1857dcb894cbb487ef1c357e4b7b3efb62f9b0a8e82b63114ce329c64ac37a0",
+    "internal/guard/podman_owner.go": "b3a7bee1cf21907397189cb7331b735c876a6c456c1e85934ce6f4e2b1e1fb6f",
+    "internal/guard/podman_owner_linux.go": "7c1f56b7bf9602231ba34640e23412917b58e737652f16e9d525623958f81ebb",
+    "internal/guard/podman_owner_other.go": "eed1e19340fe4fbcc0d57a84db93c668dea5cc1f8371f73fa7915f88b3b4b352",
+    "internal/guard/podman_owner_test.go": "3b1540d400a624f3e1f417f666871524f06b78f6220558b4049fe42e5b5bb518",
+    "internal/guard/podman_work_acceptance_linux_test.go": "710b92a5c2c6ae504803b8783a596ab05a5489ab926aba9f3acd9d44e285fd0b",
+    "internal/guard/podman_service.go": "d4ccd04a8e4efea14e360696e6b136485e67d585bea7a020b40cd14e1b4d4351",
+    "harness/podman_discovery.py": "feba939cc2e4c4b1cdb764d40f81fa1dd7fd06ba6c210243f0c45de63503409a",
+    "harness/COMPLETION_CONTRACT.json": "4997a0c279e451b5ead3c2697a8896bd81143e41644aa8b6ff9e9b4309e2ec9b",
+    "harness/podman_work_pty.py": "eb55f632fa891a3da9e88522762040e2b8c2936ec32982948cb92e9692223639",
+    ".github/workflows/podman-pty.yml": "ce68c408aa87e383b87c1c458573bde061bed4a14ecdf5b821ce7069be2e3cba",
+    "scripts/build-release.sh": "140284aa91d8bf4c8975f2e1b8bdfb3d97ed11931792ff1c7c882e7218f9b2c3",
+    "docs/design/PODMAN_WORK_INTEGRATION.md": "10861996776e42aea128209c7cf4cc4d047fc161b5894ef880843ec444952e16"
+  },
+  "final_changed_from_initial": [
+    "cmd/anv/main.go",
+    "cmd/anv/work_changes.go",
+    "harness/podman_discovery.py"
+  ],
+  "scratch_snapshot": "/workspace/scratch/anv-146-backend-ed0zcs0k",
+  "control_sha256": {
+    "exit-code-control.py": "93ab585275db5be0251f6244a1301a6670eb73a1a9b9a05e1966dff9d82bb39a",
+    "initial-exit-code-control.json": "47094baf832eaa4dfa309e35a35a7256e3983429dead1e1c66f992053efe98e9",
+    "final-exit-code-control.json": "f04f66e9125f8528e672e84c08ba83e89818806d971573da7d72e52a8e77e32c",
+    "initial-manifest.json": "840870096e2c44c0473a12456b3c91052f122fd157613c0681f456746d52802c",
+    "diff-check.log": "27fee831b3f89570deb4f663d88a4816978f51707046400344ddd81771c7fa71"
+  },
+  "validation": {
+    "final_extracted_assertion": {
+      "positive": 2,
+      "negative": 12,
+      "pass": true
+    },
+    "git_diff_check_exit": 0,
+    "go_tests_run": false,
+    "native_or_provider_execution": false
+  },
+  "report_sha256": "78cbdbfe9b4f61139042ac24991856e6eb84da5c7cfa7f89371399ecb54ace6b"
+}

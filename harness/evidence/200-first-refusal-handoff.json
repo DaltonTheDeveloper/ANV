@@ -1,0 +1,27 @@
+{
+  "kind": "anv-first-filter-refusal-diagnostic-review-200-1",
+  "files": {
+    "internal/ownerterminal/ansi.go": "9b6f9ed2251f799f28f12f4183a2ed982584d17b3828734998814a7103506eda",
+    "internal/ownerterminal/output_filter.go": "d4909f1f61974a0b1ef25cca2b967ab1f13387cc25620e129ff1741abe2936d5",
+    "internal/ownerterminal/output_filter_test.go": "0faef0af96bb53110a43739a23359bd83fc342002ef9e75c963175299ab119f9",
+    "internal/guard/codex_tui_acceptance_linux_test.go": "4b019da34bb5694b57027707a6ccb75d489ff7012707fc1128f3970462b55a19"
+  },
+  "unchanged_parser_source_checks": {
+    "fail_unchanged": true,
+    "end_unchanged": true,
+    "safeEscape_numbers_safeCSI_unchanged": true
+  },
+  "focused_tests": {
+    "output_filter_diagnostics_race": "PASS1.024s",
+    "bootstrap_metadata_race": "PASS1.019s",
+    "fixed_pattern_redaction_race": "PASS (latest producer0)"
+  },
+  "acceptance_or_mode_changes": false,
+  "raw_bytes_in_new_state_or_public_receipt": false,
+  "sticky_first_refusal": true,
+  "truncated_unknown_not_inferred": true,
+  "native_result": "PENDING_NEW_IMAGE_CI",
+  "provider_model_used": false,
+  "full_product_completion": false,
+  "fixed_full_sdk_pattern_counts_added": true
+}

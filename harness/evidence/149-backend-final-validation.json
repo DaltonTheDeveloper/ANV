@@ -1,0 +1,44 @@
+{
+  "environment": "ANV_* removed; Go1.27.4 local; GOPROXY=off GOSUMDB=off; owned synthetic children only",
+  "commands": [
+    {
+      "name": "fixed-waitdelay-control",
+      "command": [
+        "/workspace/scratch/toolchain/go/bin/go",
+        "run",
+        "."
+      ],
+      "cwd": "/workspace/scratch/anv-149-backend-gi_wivem/fixed-waitdelay-control",
+      "exit_code": 0,
+      "elapsed_seconds": 1.126
+    },
+    {
+      "name": "final-owned-signal-race",
+      "command": [
+        "/workspace/scratch/toolchain/go/bin/go",
+        "test",
+        "-race",
+        "-count=1",
+        "-timeout=30s",
+        "-run",
+        "^TestPodmanOwnedSignalControl$",
+        "./internal/guard"
+      ],
+      "cwd": "/workspace/scratch/anv-149-backend-gi_wivem/final-unit",
+      "exit_code": 0,
+      "elapsed_seconds": 7.628
+    },
+    {
+      "name": "final-type-control",
+      "command": [
+        "python3",
+        "/workspace/scratch/anv-149-backend-gi_wivem/discovery-type-control.py",
+        "/workspace/scratch/anv-149-backend-gi_wivem/final/harness/podman_discovery.py",
+        "--expect-fixed"
+      ],
+      "cwd": "/workspace/scratch/anv-149-backend-gi_wivem",
+      "exit_code": 0,
+      "elapsed_seconds": 0.188
+    }
+  ]
+}

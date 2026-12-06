@@ -1,0 +1,125 @@
+{
+  "archive": "132-controls.tar.gz",
+  "archive_sha256": "b4bf54c094e673dd705747be74e60ee0f8f4671576f0cf2b9b58c11391d0c25f",
+  "archive_bytes": 30476,
+  "index": {
+    "classification": "SCOPED_SOURCE_AND_SYNTHETIC_REVIEW_CONTROLS_ONLY_NOT_NATIVE_QUALIFICATION",
+    "blob_count": 15,
+    "records": [
+      {
+        "original_path": "/workspace/ANV/harness/evidence/132-security-renderer-review.hashes.json",
+        "sha256": "a4bdc6ef94e9f2e2a10ed1fd766dafb644f759c69d6b9f70850d5fb891faf4ac",
+        "blob": "sha256/a4bdc6ef94e9f2e2a10ed1fd766dafb644f759c69d6b9f70850d5fb891faf4ac",
+        "bytes": 2423
+      },
+      {
+        "original_path": "harness/reviewed_workspace.py",
+        "sha256": "2229d383f61423bfb684346dfd7b1f012ae39092725c935db9866ebfd4629f21",
+        "blob": "sha256/2229d383f61423bfb684346dfd7b1f012ae39092725c935db9866ebfd4629f21",
+        "bytes": 20108
+      },
+      {
+        "original_path": "harness/reviewed_controls.py",
+        "sha256": "1f172ec68dd2a6946f12792153227d3caa741922c4fc1499412cafc25d29ba1a",
+        "blob": "sha256/1f172ec68dd2a6946f12792153227d3caa741922c4fc1499412cafc25d29ba1a",
+        "bytes": 9975
+      },
+      {
+        "original_path": "cmd/anv/main.go",
+        "sha256": "4456a12392dbf5e2099e02870bcc60ce904cb8b587d59f1e87daeaae8ee11b7e",
+        "blob": "sha256/4456a12392dbf5e2099e02870bcc60ce904cb8b587d59f1e87daeaae8ee11b7e",
+        "bytes": 18434
+      },
+      {
+        "original_path": "cmd/anv/work_changes.go",
+        "sha256": "98388ae96f14395a2748895360e461a3c8327b7d68936fac3f6b6f0472558114",
+        "blob": "sha256/98388ae96f14395a2748895360e461a3c8327b7d68936fac3f6b6f0472558114",
+        "bytes": 3966
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/132-source-hashes.json",
+        "sha256": "339d7cd73a89e0da6e8772f9faf02d51a7b853aed6b96775c29b7f216717d131",
+        "blob": "sha256/339d7cd73a89e0da6e8772f9faf02d51a7b853aed6b96775c29b7f216717d131",
+        "bytes": 286
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/132-native-progress.md",
+        "sha256": "2531f65bc5c24cd62c0bff365a330387b3bd21a3036060246c8dab353e793fa8",
+        "blob": "sha256/2531f65bc5c24cd62c0bff365a330387b3bd21a3036060246c8dab353e793fa8",
+        "bytes": 3564
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/132-security-renderer-review.md",
+        "sha256": "21b19176a482f57be6ee32d5543ef09f2ea8e8b50303d3f1e6813753749e0cb6",
+        "blob": "sha256/21b19176a482f57be6ee32d5543ef09f2ea8e8b50303d3f1e6813753749e0cb6",
+        "bytes": 3232
+      },
+      {
+        "original_path": "/workspace/ANV/harness/evidence/132-local-python.log",
+        "sha256": "f970dcb19e43d87a4a39503e52c85cf54b4b5582e759117bdd76af69b16d58df",
+        "blob": "sha256/f970dcb19e43d87a4a39503e52c85cf54b4b5582e759117bdd76af69b16d58df",
+        "bytes": 218
+      },
+      {
+        "original_path": "/workspace/scratch/anv-132-bundle.py",
+        "sha256": "ceb527a3bb0b94259151b66c86749f5519554cad617c7b71920ebe193b868fb2",
+        "blob": "sha256/ceb527a3bb0b94259151b66c86749f5519554cad617c7b71920ebe193b868fb2",
+        "bytes": 3366
+      },
+      {
+        "original_path": "/workspace/scratch/anv-security-132-renderer-0kviwp4v/harness/reviewed_workspace.py",
+        "sha256": "2229d383f61423bfb684346dfd7b1f012ae39092725c935db9866ebfd4629f21",
+        "blob": "sha256/2229d383f61423bfb684346dfd7b1f012ae39092725c935db9866ebfd4629f21",
+        "bytes": 20108
+      },
+      {
+        "original_path": "/workspace/scratch/anv-security-132-renderer-0kviwp4v/harness/reviewed_controls.py",
+        "sha256": "1f172ec68dd2a6946f12792153227d3caa741922c4fc1499412cafc25d29ba1a",
+        "blob": "sha256/1f172ec68dd2a6946f12792153227d3caa741922c4fc1499412cafc25d29ba1a",
+        "bytes": 9975
+      },
+      {
+        "original_path": "/workspace/scratch/anv-security-132-renderer-0kviwp4v/cmd/anv/main.go",
+        "sha256": "4456a12392dbf5e2099e02870bcc60ce904cb8b587d59f1e87daeaae8ee11b7e",
+        "blob": "sha256/4456a12392dbf5e2099e02870bcc60ce904cb8b587d59f1e87daeaae8ee11b7e",
+        "bytes": 18434
+      },
+      {
+        "original_path": "/workspace/scratch/anv-security-132-renderer-0kviwp4v/cmd/anv/work_changes.go",
+        "sha256": "98388ae96f14395a2748895360e461a3c8327b7d68936fac3f6b6f0472558114",
+        "blob": "sha256/98388ae96f14395a2748895360e461a3c8327b7d68936fac3f6b6f0472558114",
+        "bytes": 3966
+      },
+      {
+        "original_path": "/workspace/scratch/anv-security-132-renderer-0kviwp4v/reviewed_workspace.before.py",
+        "sha256": "7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+        "blob": "sha256/7da9133b34b7661262e80f4c6b5195269380aba11aa57d3af32e1ea0c52b3c57",
+        "bytes": 20054
+      },
+      {
+        "original_path": "/workspace/scratch/anv-security-132-renderer-0kviwp4v/parent-public-renderer-control.json",
+        "sha256": "b89513769d247fb016b7899b4c0dda8fa77849f6876b9735899cbc7759045576",
+        "blob": "sha256/b89513769d247fb016b7899b4c0dda8fa77849f6876b9735899cbc7759045576",
+        "bytes": 2299
+      },
+      {
+        "original_path": "/workspace/scratch/anv-security-132-renderer-0kviwp4v/renderer_controls.py",
+        "sha256": "e3c2e0babb8ff7a22ea3f1269ffc394010eac780833700cd7205b5ce459a0758",
+        "blob": "sha256/e3c2e0babb8ff7a22ea3f1269ffc394010eac780833700cd7205b5ce459a0758",
+        "bytes": 4598
+      },
+      {
+        "original_path": "/workspace/scratch/anv-security-132-renderer-0kviwp4v/renderer-controls.log",
+        "sha256": "9c74ecf9a02597ab4ae5bc1701c33cbc6bc014e1e85ab4150e4dfa7a4b236cfe",
+        "blob": "sha256/9c74ecf9a02597ab4ae5bc1701c33cbc6bc014e1e85ab4150e4dfa7a4b236cfe",
+        "bytes": 304
+      },
+      {
+        "original_path": "/workspace/scratch/anv-security-132-renderer-0kviwp4v/receipt-summary.json",
+        "sha256": "94b61604ce96f1ab899f28ac62ef25e3f22de6f15414414fa766f81c06eb946e",
+        "blob": "sha256/94b61604ce96f1ab899f28ac62ef25e3f22de6f15414414fa766f81c06eb946e",
+        "bytes": 1188
+      }
+    ]
+  }
+}

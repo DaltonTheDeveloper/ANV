@@ -1,0 +1,24 @@
+package guard
+
+import (
+ "strings"
+ "testing"
+)
+
+func TestReviewRetirementImageRepresentation(t *testing.T) {
+ bare := strings.Repeat("c", 64)
+ canonical := "sha256:" + bare
+ a := &podmanAPI{provision: &podmanServiceRoot{}}
+ w, e := newPodmanLifecycle(a, canonical, strings.Repeat("a", 32))
+ if e != nil || w.image != bare { t.Fatal("strict constructor must store exact bare API digest", e) }
+ b := v2TestBinding()
+ b.Image = w.image
+ if b.valid() { t.Fatal("old bare lifecycle digest accepted as canonical binding") }
+ b.Image = "sha256:" + w.image
+ if !b.valid() || b.Image != canonical { t.Fatal("exact normalization refused") }
+ for _, bad := range []string{bare, "sha256:"+canonical, "sha256:"+strings.Repeat("C",64), "sha256:"+strings.Repeat("c",63), "sha256:"+strings.Repeat("g",64), ""} {
+  if _, e := newPodmanLifecycle(a,bad,strings.Repeat("a",32)); e == nil {t.Fatal("invalid constructor image accepted",bad)}
+  b.Image=bad
+  if b.valid() { t.Fatal("invalid canonical binding image accepted",bad) }
+ }
+}

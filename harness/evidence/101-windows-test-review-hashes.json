@@ -1,0 +1,27 @@
+{
+  "base": "19da819401b5a1e9ea0ead627e9fdcbdd716b2fd",
+  "snapshot": "/workspace/scratch/anv-backend-live-windows-test-7bcek_a6",
+  "previous_test_sha256": "f14e988a7a2e37ec2a5bbe4d96bf75e1da7d5da6e7acbf20c74855a216d581ca",
+  "reviewed_files": {
+    "internal/guard/podman_live_publication.go": "a759ef8a3157e1e67eac73b3b158f61595896eb0a90e1667796d183701598dec",
+    "internal/guard/podman_provider.go": "febc7254b0a8c96e21aa7ae95ede8433edc522b76af87c39d177c8929606ed6b",
+    "internal/guard/podman_live_publication_test.go": "f6cddc9deb1392d7d141446956f93a27021bdca625bfb81ae505190d257b6cf6"
+  },
+  "toolchain": "go version go1.27.4 linux/amd64",
+  "stdlib_sources": {
+    "os/stat_windows.go": "90f01ab7b8a973df1c4588c3b40fae737c6d23d6548a1805e5f213e38def6df4",
+    "os/file.go": "d77653afbcbec5256b56aee25dce3df3ed001f964c9b245b848a5d378884bcb3",
+    "os/file_posix.go": "2e93ac5f812cd7184d3ac3a2eb9a51583911a6261cf9c27772fa7dfedcbe514f",
+    "internal/poll/fd_windows.go": "654c7a4f13c5ab7a9a0a13fb241e8c67a8f8b48e2d1a52474fb91c5a8a0e1b9b",
+    "internal/poll/fd_mutex.go": "ee83b1177202cc7b930ccff3ac3f5661e7f2e69b2d6b4566afbd41ea4696b8dc",
+    "internal/poll/fd.go": "39051b29c8a2097c40efe00072247b0bbe4fb2b0e330f504c524de7751e909a0"
+  },
+  "evidence": {
+    "anv-backend-live-windows-test-source-19da819.go.txt": "f6cddc9deb1392d7d141446956f93a27021bdca625bfb81ae505190d257b6cf6",
+    "anv-backend-live-windows-test-local-19da819.log": "69d61c2bf5c7524eddcb1e40b0a0bf90cd69123d2d14d42cf25ec8694f4a13d1"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-backend-live-publication-windows-test-addendum-19da819.md",
+    "sha256": "87251a11023fd8de7726f02de9e21ce692257753711d253f3ffbb3102b31a7f0"
+  }
+}

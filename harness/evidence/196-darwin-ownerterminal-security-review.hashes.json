@@ -1,0 +1,9 @@
+{
+  "kind": "anv194-darwin-ownerterminal-security-review-1",
+  "review_sha256": "72634c73de5f3ca00566092f811c34312a673ac9dea49cacb9fded699c61eb7c",
+  "source_sha256": {
+    "internal/ownerterminal/terminal_darwin.go": "d0ae81b476d178c1f5a85135d13695fd70f40ac9c3d7a8120f3a1796dcbbc401",
+    "internal/ownerterminal/terminal_darwin_test.go": "1912c4d9aa3d359a5852d09b62ad54d26ffec6ecfe96e157466ed61f58a49b70"
+  },
+  "validation": "static frozen2 source/test review only; native Darwin execution pending"
+}

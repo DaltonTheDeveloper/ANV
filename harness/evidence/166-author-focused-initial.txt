@@ -1,0 +1,120 @@
+=== RUN   TestOwnerWorkPlanCurrentInputPreflight
+=== RUN   TestOwnerWorkPlanCurrentInputPreflight/legacy/finite/docker
+=== RUN   TestOwnerWorkPlanCurrentInputPreflight/legacy/finite/docker-state
+=== RUN   TestOwnerWorkPlanCurrentInputPreflight/legacy/finite/podman
+=== RUN   TestOwnerWorkPlanCurrentInputPreflight/legacy/pty/docker
+=== RUN   TestOwnerWorkPlanCurrentInputPreflight/legacy/pty/docker-state
+=== RUN   TestOwnerWorkPlanCurrentInputPreflight/legacy/pty/podman
+=== RUN   TestOwnerWorkPlanCurrentInputPreflight/signed/finite/docker
+=== RUN   TestOwnerWorkPlanCurrentInputPreflight/signed/finite/docker-state
+=== RUN   TestOwnerWorkPlanCurrentInputPreflight/signed/finite/podman
+=== RUN   TestOwnerWorkPlanCurrentInputPreflight/signed/pty/docker
+=== RUN   TestOwnerWorkPlanCurrentInputPreflight/signed/pty/docker-state
+=== RUN   TestOwnerWorkPlanCurrentInputPreflight/signed/pty/podman
+--- PASS: TestOwnerWorkPlanCurrentInputPreflight (0.08s)
+    --- PASS: TestOwnerWorkPlanCurrentInputPreflight/legacy/finite/docker (0.01s)
+    --- PASS: TestOwnerWorkPlanCurrentInputPreflight/legacy/finite/docker-state (0.00s)
+    --- PASS: TestOwnerWorkPlanCurrentInputPreflight/legacy/finite/podman (0.01s)
+    --- PASS: TestOwnerWorkPlanCurrentInputPreflight/legacy/pty/docker (0.00s)
+    --- PASS: TestOwnerWorkPlanCurrentInputPreflight/legacy/pty/docker-state (0.01s)
+    --- PASS: TestOwnerWorkPlanCurrentInputPreflight/legacy/pty/podman (0.01s)
+    --- PASS: TestOwnerWorkPlanCurrentInputPreflight/signed/finite/docker (0.01s)
+    --- PASS: TestOwnerWorkPlanCurrentInputPreflight/signed/finite/docker-state (0.01s)
+    --- PASS: TestOwnerWorkPlanCurrentInputPreflight/signed/finite/podman (0.01s)
+    --- PASS: TestOwnerWorkPlanCurrentInputPreflight/signed/pty/docker (0.01s)
+    --- PASS: TestOwnerWorkPlanCurrentInputPreflight/signed/pty/docker-state (0.01s)
+    --- PASS: TestOwnerWorkPlanCurrentInputPreflight/signed/pty/podman (0.01s)
+=== RUN   TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache
+=== RUN   TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache/plan
+=== RUN   TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache/baseline
+=== RUN   TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache/signer
+=== RUN   TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache/existing-output
+=== RUN   TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache/missing-output-parent
+=== RUN   TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache/digest
+=== RUN   TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache/cancel
+--- PASS: TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache (0.04s)
+    --- PASS: TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache/plan (0.01s)
+    --- PASS: TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache/baseline (0.01s)
+    --- PASS: TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache/signer (0.01s)
+    --- PASS: TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache/existing-output (0.00s)
+    --- PASS: TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache/missing-output-parent (0.01s)
+    --- PASS: TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache/digest (0.00s)
+    --- PASS: TestOwnerWorkPlanPreflightRefusalsAndNoAuthorityCache/cancel (0.01s)
+=== RUN   TestOwnerWorkPlanPreflightClosedCommandAndOutput
+--- PASS: TestOwnerWorkPlanPreflightClosedCommandAndOutput (0.01s)
+=== RUN   TestOwnerWorkPlanStaticSaveExactDispatch
+=== RUN   TestOwnerWorkPlanStaticSaveExactDispatch/work-changes/docker
+=== RUN   TestOwnerWorkPlanStaticSaveExactDispatch/work-changes/podman
+=== RUN   TestOwnerWorkPlanStaticSaveExactDispatch/work-changes-pty/docker
+=== RUN   TestOwnerWorkPlanStaticSaveExactDispatch/work-changes-pty/podman
+=== RUN   TestOwnerWorkPlanStaticSaveExactDispatch/project-work-changes/docker
+=== RUN   TestOwnerWorkPlanStaticSaveExactDispatch/project-work-changes/podman
+=== RUN   TestOwnerWorkPlanStaticSaveExactDispatch/project-work-changes-pty/docker
+=== RUN   TestOwnerWorkPlanStaticSaveExactDispatch/project-work-changes-pty/podman
+--- PASS: TestOwnerWorkPlanStaticSaveExactDispatch (0.01s)
+    --- PASS: TestOwnerWorkPlanStaticSaveExactDispatch/work-changes/docker (0.00s)
+    --- PASS: TestOwnerWorkPlanStaticSaveExactDispatch/work-changes/podman (0.00s)
+    --- PASS: TestOwnerWorkPlanStaticSaveExactDispatch/work-changes-pty/docker (0.00s)
+    --- PASS: TestOwnerWorkPlanStaticSaveExactDispatch/work-changes-pty/podman (0.00s)
+    --- PASS: TestOwnerWorkPlanStaticSaveExactDispatch/project-work-changes/docker (0.00s)
+    --- PASS: TestOwnerWorkPlanStaticSaveExactDispatch/project-work-changes/podman (0.00s)
+    --- PASS: TestOwnerWorkPlanStaticSaveExactDispatch/project-work-changes-pty/docker (0.00s)
+    --- PASS: TestOwnerWorkPlanStaticSaveExactDispatch/project-work-changes-pty/podman (0.00s)
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/nested-run
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/relative-1
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/image
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/nested-save
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/owner-key
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/unknown
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/relative-4
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/snapshot-digest
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/change-digest
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/program
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/recovery
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/profile-only
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/relative-6
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/encoding-62616400617267
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/encoding-ff
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/too-many-argv
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/too-many-bytes
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/network
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/state-twice
+=== RUN   TestOwnerWorkPlanClosedGrammarAndBounds/profile-twice
+--- PASS: TestOwnerWorkPlanClosedGrammarAndBounds (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/nested-run (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/relative-1 (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/image (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/nested-save (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/owner-key (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/unknown (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/relative-4 (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/snapshot-digest (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/change-digest (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/program (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/recovery (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/profile-only (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/relative-6 (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/encoding-62616400617267 (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/encoding-ff (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/too-many-argv (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/too-many-bytes (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/network (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/state-twice (0.00s)
+    --- PASS: TestOwnerWorkPlanClosedGrammarAndBounds/profile-twice (0.00s)
+=== RUN   TestOwnerWorkPlanCanonicalDigestAndReadRefusals
+--- PASS: TestOwnerWorkPlanCanonicalDigestAndReadRefusals (0.00s)
+=== RUN   TestOwnerWorkPlanRevalidatesCurrentChangeAuthority
+=== RUN   TestOwnerWorkPlanRevalidatesCurrentChangeAuthority/snapshot
+=== RUN   TestOwnerWorkPlanRevalidatesCurrentChangeAuthority/changes
+=== RUN   TestOwnerWorkPlanRevalidatesCurrentChangeAuthority/signer
+=== RUN   TestOwnerWorkPlanRevalidatesCurrentChangeAuthority/existing-output
+--- PASS: TestOwnerWorkPlanRevalidatesCurrentChangeAuthority (0.02s)
+    --- PASS: TestOwnerWorkPlanRevalidatesCurrentChangeAuthority/snapshot (0.01s)
+    --- PASS: TestOwnerWorkPlanRevalidatesCurrentChangeAuthority/changes (0.01s)
+    --- PASS: TestOwnerWorkPlanRevalidatesCurrentChangeAuthority/signer (0.01s)
+    --- PASS: TestOwnerWorkPlanRevalidatesCurrentChangeAuthority/existing-output (0.01s)
+=== RUN   TestOwnerWorkPlanNoOuterKeyOrRuntimeOverrides
+--- PASS: TestOwnerWorkPlanNoOuterKeyOrRuntimeOverrides (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	0.178s

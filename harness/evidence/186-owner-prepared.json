@@ -1,0 +1,103 @@
+{
+  "classification": "PREPARED_SYNTHETIC_DEVELOPER_FIXTURE_NO_AGENT_EXECUTED",
+  "real_codex_executed": false,
+  "online_agent_qualified": false,
+  "developer_workflow_pass": false,
+  "full_product_completion": false,
+  "publication_authorized": false,
+  "commands": [
+    {
+      "command": "install",
+      "exit_code": 0,
+      "stdout_sha256": "30ce18b15113c8bc7255d2a90335b6b1c47b46b9996aad7770ab4bfe409e44b4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 196,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "version",
+      "exit_code": 0,
+      "stdout_sha256": "328f02629f0bdc1e5b5d349cc04b46dea868b73c3c144ccd26b17756add3da00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 53,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "vault-init",
+      "exit_code": 0,
+      "stdout_sha256": "366663f23f040e56755c7a95496b14f832ec987f0136efb767cfed06c6cf6a62",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 36,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "keygen",
+      "exit_code": 0,
+      "stdout_sha256": "ebcfadbf84a1c6e4191dbdc9f95f5c10d7913e44699a764ad9457e0598610134",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 69,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "migrate",
+      "exit_code": 0,
+      "stdout_sha256": "d63ee13f15786d8871e9d1f5c9a357126ba297a97b353be808b5da7623597c7b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 91,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "doctor",
+      "exit_code": 0,
+      "stdout_sha256": "79c0ad1ce33e826ca56ebeb6f6afd9cf1ba3cf23661df9b8e37804d7086912e3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 10,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "project-stage",
+      "exit_code": 0,
+      "stdout_sha256": "57b09fb3444a7d6409c58ad0099c88e7125332c41179f916b537ffcbb326da79",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 65,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "project-change-plan",
+      "exit_code": 0,
+      "stdout_sha256": "0a987b2a15fe500be4cda05a76b1503c35779ac1f8f5ba7bc60f8ac39d78782f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 65,
+      "stderr_bytes": 0
+    }
+  ],
+  "raw_streams_private_not_for_automatic_upload": true,
+  "external_prerequisites": [
+    "Actual limited-account Codex run and fresh offline guarded retest have not executed"
+  ],
+  "phase": "prepared-only",
+  "fixed_wrapper_markers": [],
+  "last_command_exit_code": 0,
+  "binary_sha256": "c26600f804aaa4f6a5e668b53f5e286397fc00e9abbfbb24c0684d9b67cf9c7a",
+  "driver_sha256": "c2c9ed94c40a36a7dc84919a751a820c91b4589146df9ca2c676f07cfad0a61d",
+  "source_commit": "1491dee873ca35abff1fba48fb64a3d380288b5a",
+  "source_checkout_clean": false,
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "uid": 1000
+  },
+  "active_command": "project-change-plan",
+  "installed_binary_verified": true,
+  "environment_imported_and_original_retained": true,
+  "signed_public_projection_prepared": true,
+  "selected_public_files": [
+    ".anv",
+    "anv-boundaries.json",
+    "calculator.py",
+    "test_calculator.py"
+  ],
+  "snapshot_sha256": "15db17c51b7ba7d4ba9551e1c90dadf4cf247c9478113d44a48776ec62e2c0c2",
+  "change_plan_sha256": "093690c2412b1ab47a09cb11005cb744018d2487e43878372c07ee46477e815d",
+  "test_fixture_sha256": "5a0641715d62581f2522edf9fa462980b4071a0bc0fe0a563b67339cd861e14d"
+}

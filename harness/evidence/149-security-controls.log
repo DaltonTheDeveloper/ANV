@@ -1,0 +1,76 @@
+{
+  "scope": "Actual helper AST; strict-prefix pure data plus explicitly synthetic owner metadata. No runtime-root filesystem, child signal, terminal, provider or native attestation.",
+  "source_sha256": "68e406bf9f4f48ce1b2fa1cb1037aa293a5e26300a1b7a5d392815c7c3f64f5a",
+  "count": 17,
+  "controls": [
+    {
+      "control": "exact complete decoded prefix",
+      "result": "accepted"
+    },
+    {
+      "control": "malformed extra tail omitted by partial decoder (old comparison accepts)",
+      "result": "refused"
+    },
+    {
+      "control": "listed record incompletely decoded",
+      "result": "refused"
+    },
+    {
+      "control": "gap/replaced record namespace",
+      "result": "refused"
+    },
+    {
+      "control": "decoded bytes changed",
+      "result": "refused"
+    },
+    {
+      "control": "visible poison",
+      "result": "refused"
+    },
+    {
+      "control": "synthetic owner metadata valid",
+      "result": "accepted"
+    },
+    {
+      "control": "synthetic owner metadata extra-namespace",
+      "result": "refused"
+    },
+    {
+      "control": "synthetic owner metadata marker-identity",
+      "result": "refused"
+    },
+    {
+      "control": "synthetic owner metadata lease-identity",
+      "result": "refused"
+    },
+    {
+      "control": "synthetic owner metadata root-identity",
+      "result": "refused"
+    },
+    {
+      "control": "synthetic owner metadata named-root-replaced",
+      "result": "refused"
+    },
+    {
+      "control": "synthetic owner metadata lease-permissions",
+      "result": "refused"
+    },
+    {
+      "control": "synthetic owner metadata marker-link",
+      "result": "refused"
+    },
+    {
+      "control": "synthetic owner metadata marker-type",
+      "result": "refused"
+    },
+    {
+      "control": "synthetic owner metadata missing-lease-name",
+      "result": "refused"
+    },
+    {
+      "control": "synthetic owner metadata root-owner",
+      "result": "refused"
+    }
+  ],
+  "passed": true
+}

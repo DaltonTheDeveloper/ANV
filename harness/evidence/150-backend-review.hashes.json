@@ -1,0 +1,32 @@
+{
+  "baseline": "b049506a5f585d8419f9a09f55dec77ee660473b",
+  "scope": "Eleven-file fixed owner detach filter, closed diagnostic/help and synthetic/native-fixture wiring review",
+  "reviewed_source_sha256": {
+    "internal/guard/podman_exec_tty_linux.go": "f1f163702eaeb2fd92719eea98ac2420308579aa7613315976c728a02c4715e3",
+    "cmd/anv/main.go": "8ea92ad595d4a5622958606e8fbad136f0930ecacfb59e0b317ceabb556bce34",
+    "internal/guard/podman_detach_input_linux_test.go": "acd4460962b81bfb89d6ca76665df9ea16541990bfa6b1ba49cd220d5825b5dc",
+    "internal/guard/podman_exec_tty_linux_test.go": "09187d3a5e7a0227db016b69ac8c5bf24e52ffed81b93613f5109664317e011f",
+    "internal/guard/podman_terminal_linux_test.go": "b9be46edd56b220fcf0f083135af7e94b8354d532033cabc0566531fe3a0e532",
+    "internal/guard/podman_cancel_acceptance_linux_test.go": "a15ddfcbe65e748606a5722af932fd209ed531dc998b9a350a3a81a85ae85f30",
+    "internal/guard/podman_cancel_control_linux_test.go": "b56a190d60f4d2f7b86b9952f3840a11285cc8200ecc9b8c376b392aa85f9a28",
+    "internal/guard/podman_work_acceptance_linux_test.go": "bdd104ece8ad53cc3ada7a4934ecb94a212014f8376d7e87f209c3fb2264efa0",
+    "harness/podman_work_pty.py": "0e53aa9bdee757ebd15ec99a1cc6745294613a832b9080ed06336c274c88a2a9",
+    "harness/podman_discovery.py": "3041e0dd9963a4500f380a6cc008c91f898c0a6d6c00a159264dd18fffc179d1",
+    ".github/workflows/podman-pty.yml": "53d16bcb1526795101fae6dc50c67cd9622d8f6e2760f8aa0e7a4eb87c2db37f"
+  },
+  "snapshot": "/workspace/scratch/anv-150-backend-p7pfek25",
+  "evidence_sha256": {
+    "source-manifest.json": "5628106bb2de1908b8a8cad9fa50c77717786f469082b707d5070321b5d1176e",
+    "reviewed-diff.patch": "777110a0c1fce797986115e35b3ff01af94cafc207a31495a49a661b73d67c42",
+    "focused-race.log": "2f4e509f9bc40da2e49fffa9a308880fb6716af633ecfa3bae1cd76dcb1e66f8",
+    "focused-race.json": "b8e2528442a3df2acefc37daff0242adb5143461a2957bbcd6c71ad2baf1498d",
+    "diff-check.log": "27fee831b3f89570deb4f663d88a4816978f51707046400344ddd81771c7fa71"
+  },
+  "validation": {
+    "focused_race_exit": 0,
+    "guard_seconds": 12.717,
+    "git_diff_check_exit": 0,
+    "actual_Podman_provider_execution": false
+  },
+  "report_sha256": "db494c29a5e0cdd4830fb451304ea360bf459bbb0bc71830d9ab87e7bb2074f8"
+}

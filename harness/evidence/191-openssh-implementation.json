@@ -1,0 +1,75 @@
+{
+  "kind": "anv-actual-openssh-worker-fixture-implementation-1",
+  "sha256": {
+    "harness/openssh_worker_fixture.py": "2b4d0c03445c327d5fc83eee168373e280ba99dc5c65d26f31e27cd8916328af",
+    "harness/test_openssh_worker_fixture.py": "7d761886aae53e32c7c4deb02fff45371a036b4049e4492447988373452ff052",
+    "harness/online_worker_fixture.py": "7dce21010da4e8186283bb5c3d5931b909ee566acdb2fdd61b31c70832a778b5"
+  },
+  "implemented": "Fresh loopback OpenSSH forced-command deployment feeds the existing ordinary-owner pinned profile and full signed projection/real-agent/manual patch/fresh offline guard workflow. Source-free pre-key mode uses actual RunAgent capability with intentional no-auth callback.",
+  "public_api": {
+    "root_adapter": "harness/online_worker_fixture.py BASE --openssh --capability-probe ABS [--capability-only]",
+    "base_flags": [
+      "--binary",
+      "--image",
+      "--policy",
+      "--policy-sha",
+      "--owner-uid",
+      "--owner-gid",
+      "--output"
+    ],
+    "full_agent_additional": [
+      "--auth-file",
+      "--auth-sha",
+      "--limited-account-attested"
+    ],
+    "probe_flags": [
+      "--profile",
+      "--profile-sha",
+      "--image",
+      "--policy",
+      "--policy-sha"
+    ],
+    "public_files": [
+      "public-owner-capability.json",
+      "public-owner-driver.json",
+      "public-peer-stats.json"
+    ],
+    "new_phase_markers": [
+      "openssh-forced-command",
+      "owner-capability-probe",
+      "owned-openssh-join"
+    ]
+  },
+  "deployment_prerequisites": [
+    "Explicit Linux root fixture administrator and ordinary owner UID/GID",
+    "Protected installed sshd, ssh-keygen, useradd/userdel/groupdel, sudo and visudo at the fixed system paths",
+    "Protected /run/sshd and /etc/sudoers.d",
+    "Fresh /etc/anv path; existing administrator config is always refused",
+    "Already reviewed immutable image, direct egress policy and working admitted root Docker backend"
+  ],
+  "security": "Only owner transport public key enters service setup. Fresh locked-password system account/no extra groups; key-only loopback sshd, no forwarding/PTY/environment/RC/password; root0755 public key/script directory and separate root0700 private config/key/log directory; exact root-owned forced command plus exact-command sudoers0440 validated by visudo; daemon config validated by sshd-t. Listener pidfd and per-process child-subreaper observe owned shutdown; unknown sessions/adopted/account processes or changed identities withhold cleanup/qualification. No broad kill/prune/rmtree or uncertain userdel. Successful accepted OpenSSH workflow removes only its exact newly-created /etc/anv files/directory after confirmed daemon/account shutdown, permitting later fresh full run. Private backend journals/config/logs retained on failure.",
+  "validation": [
+    {
+      "command": "PYTHONPATH=harness python3 -m unittest harness/test_openssh_worker_fixture.py -v",
+      "result": "7 inert groups PASS0.004s on local Linux ordinary UID1000"
+    },
+    {
+      "command": "python3 -m py_compile harness/openssh_worker_fixture.py harness/test_openssh_worker_fixture.py harness/online_worker_fixture.py",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check -- harness/openssh_worker_fixture.py harness/test_openssh_worker_fixture.py harness/online_worker_fixture.py",
+      "result": "PASS"
+    },
+    {
+      "command": "/usr/sbin/sshd -t -f fresh-generated-isolated-config with authored fresh local hostkey",
+      "result": "Actual installed binary syntax-only PASS stdout/stderr0 as UID1000; no daemon, account or sudoers modification"
+    }
+  ],
+  "qualification_limits": [
+    "Actual root OpenSSH authentication/worker/cleanup still needs native CI; source/syntax checks are not that acceptance.",
+    "No provider authentication/model operation ran locally.",
+    "Loopback OpenSSH deployment is not native VM, no-share, macOS/Windows owner, PTY/recovery, or aggregate product qualification."
+  ],
+  "security_review_pending": true
+}

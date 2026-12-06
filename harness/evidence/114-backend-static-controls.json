@@ -1,0 +1,17 @@
+{
+  "python_compilation": true,
+  "shell_syntax": true,
+  "native_runner_pairs": [
+    {
+      "arch": "amd64",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "arch": "arm64",
+      "runner": "ubuntu-24.04-arm"
+    }
+  ],
+  "aggregate_minutes": 30,
+  "artifact_always": true,
+  "actual_docker_execution": false
+}

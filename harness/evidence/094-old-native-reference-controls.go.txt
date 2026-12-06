@@ -1,0 +1,7 @@
+package guard
+import("encoding/json";"os";"strings";"testing")
+func TestReviewGenerateOldNativeRecord(t *testing.T){
+ l:=retirementTestLocator();r:=v2Record{Domain:v2JournalDomain,Sequence:6,File:"unix:77:106",PreviousFile:"unix:77:105",PreviousSHA:strings.Repeat("d",64),Kind:"start-ack-native",Parent:v2TestParent(),Retirement:&l};raw,e:=json.Marshal(r);if e!=nil{t.Fatal(e)}
+ if _,e:=parseV2Record(raw,r.File,r.Sequence,r.PreviousFile,r.PreviousSHA);e!=nil{t.Fatal(e)}
+ if e:=os.WriteFile("/workspace/scratch/anv-provider-review-baseline-native.json",raw,0600);e!=nil{t.Fatal(e)}
+}

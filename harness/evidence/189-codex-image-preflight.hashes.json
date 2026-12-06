@@ -1,0 +1,14 @@
+{
+  "source_sha256": {
+    "internal/guard/online_acceptance_linux_test.go": "fe5552688e99cfecbaf5b02f9dcacc93c13567011d7c0b062b07e526aa60afb2"
+  },
+  "report_sha256": "400845acdb55f1b29dca6a12b5f4263a43f08ea80e2c1543ff42d7bfc33f38a5",
+  "evidence_sha256": {
+    "/workspace/scratch/anv186-online-findings/codex-image-preflight-source-hashes.json": "385ae2edae5e65c538ac15483a3075926229b62cbb54c9d817ad08fcad0e9ea3",
+    "/workspace/scratch/anv186-online-findings/codex-image-preflight-default.txt": "8c6c7b28a2fc2e2601578effed860d206a9500c0457341f0e635dcf6c9c52231",
+    "/workspace/scratch/anv186-online-findings/codex-image-preflight-required-unprivileged.txt": "7069f2f073e318d6b9c90c535cb9b49b14a11941ff04b01c976892ca4cbc00fa",
+    "/workspace/scratch/anv186-online-findings/codex-image-preflight-local-controls.json": "a05ba6b0dd902f2fe80dc2beb128c933be14c3524e8e2bfcad984e11dceeaedd"
+  },
+  "actual_root_backend_execution": false,
+  "limits": "One test only; native actual locked-image and real model/account acceptance pending"
+}

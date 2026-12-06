@@ -1,0 +1,17 @@
+{
+  "baseline": "13a0a85f8224cec9e368f1a26490347ee7d1fd99",
+  "scope": "static journal-diagnostic/pacing and typed transport-label review only",
+  "source_sha256": {
+    "harness/podman_work_pty.py": "eb55f632fa891a3da9e88522762040e2b8c2936ec32982948cb92e9692223639",
+    "internal/guard/podman_operations.go": "f6e60cfbbcd871f95191abe3e0a8b87da689c659a61f70c8e19ed1cd035f3417",
+    "internal/guard/podman_work_acceptance_linux_test.go": "2779e9b26d1cd9697ed1cbd15cd84387e28e5791cf6d673cbf0cb17c70e51979",
+    "harness/COMPLETION_CONTRACT.json": "aaad08eccc7b94f4f008c71e8a44e19b2fe4aa1760c8a83ccb19a59b9b5af2de"
+  },
+  "operations_before_sha256": "f9585179c18cc181ce7b7d20f27cb383375b971a8c32b3e0b17d75b5fc73652f",
+  "operations_normalized_equal_baseline": true,
+  "experiments_or_provider_operations": false,
+  "gate_status_counts": {
+    "pending": 80
+  },
+  "report_sha256": "2c3faba7b56818365016ef972e620e29699cb8007e4eef91a35c1a7f15e8bfbc"
+}

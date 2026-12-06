@@ -1,0 +1,10 @@
+{
+  "baseline": "2a28ba1d37a3be42023974f222c7ce615d14cdd4",
+  "report_sha256": "05ad04e083128723f9ddec6e409295a0e10516c0f45285be174f7eb6961e9b33",
+  "reviewed_files": {
+    "internal/guard/work.go": "e45c36fb72f1224f6cd058f01322c5296397eb807d49ad36c4326e99a3fcf0e6",
+    "internal/guard/archive_framing.go": "26a8395c3e3361f805322efb3d49a9616a96681c8605fdb6b6407b7459c14269",
+    "internal/guard/archive_framing_test.go": "4228f3f1007d668bc22c0ce23b8caddd19ae6045c745310984861f76bd0f04f8"
+  },
+  "scope": "Bounded shared archive framing; original three findings independently reverified resolved. Actual Docker compatibility pending new native backend CI."
+}

@@ -1,0 +1,20 @@
+{
+  "baseline_commit": "e0203e4b1843032e4571cadefff639240b726566",
+  "scope": "Read-only early architecture/reference review; no implementation/tests/network/provider/native/CI operations",
+  "reference_sources": {
+    "internal/guard/guard.go": "285ba6fdceed52fc3aec8a7da1f7b3119e9c30146930a5dd2a4101ae853d2aa4",
+    "internal/guard/work.go": "b1857dcb894cbb487ef1c357e4b7b3efb62f9b0a8e82b63114ce329c64ac37a0",
+    "internal/guard/work_changes_native_linux.go": "c52b19880696e672abc027375b4a8860754b23c61fdb6064899ba7666b2dd380",
+    "internal/guard/work_changes_read_linux.go": "78d67f8780ebd2562ea325af4c857291c14e415a602e234f325236f479c04a45",
+    "internal/stage/changes.go": "b10451b61f55bcabb4cda4d9a84f57f41bf2fc290399129944829d840e6c212c",
+    "cmd/anv/work_changes.go": "78384dacfe7f9076d7911deca9c7858eb8aa26f1b963f3995afc7d4bf9d69e6f",
+    "harness/reviewed_workspace.py": "2229d383f61423bfb684346dfd7b1f012ae39092725c935db9866ebfd4629f21",
+    "harness/reviewed_workspace.sh": "1e00531ca45a103d36290abe457f8807c080d5c9c1902d0f24dde285d9d5a672",
+    "examples/workspace/Dockerfile": "b36c5e70ea256b531f0a3a40d0cf371db84e5df35319c5bd5f914c41857c9dd5",
+    "harness/COMPLETION_CONTRACT.json": "5a685c1ecac2739df8daa76d3658778f6d62cc096c1fe396dea771643f001e5b"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-163-backend-early.md",
+    "sha256": "a0aa68cea85ecbf6b45c2eda328ec51b12f066b264aaea8cbea4d9e8f7abca6c"
+  }
+}

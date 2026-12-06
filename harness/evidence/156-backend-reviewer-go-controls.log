@@ -1,0 +1,18 @@
+=== RUN   TestPodmanFiniteAuthorityPublicationControls
+=== RUN   TestPodmanFiniteAuthorityPublicationControls/valid
+=== RUN   TestPodmanFiniteAuthorityPublicationControls/wrong-prefix
+=== RUN   TestPodmanFiniteAuthorityPublicationControls/short
+=== RUN   TestPodmanFiniteAuthorityPublicationControls/failed-mutation
+=== RUN   TestPodmanFiniteAuthorityPublicationControls/early-exit
+=== RUN   TestPodmanFiniteAuthorityPublicationControls/held-writer
+=== RUN   TestPodmanFiniteAuthorityPublicationControls/unchanged-control
+--- PASS: TestPodmanFiniteAuthorityPublicationControls (1.47s)
+    --- PASS: TestPodmanFiniteAuthorityPublicationControls/valid (0.03s)
+    --- PASS: TestPodmanFiniteAuthorityPublicationControls/wrong-prefix (0.05s)
+    --- PASS: TestPodmanFiniteAuthorityPublicationControls/short (0.02s)
+    --- PASS: TestPodmanFiniteAuthorityPublicationControls/failed-mutation (0.02s)
+    --- PASS: TestPodmanFiniteAuthorityPublicationControls/early-exit (0.05s)
+    --- PASS: TestPodmanFiniteAuthorityPublicationControls/held-writer (0.25s)
+    --- PASS: TestPodmanFiniteAuthorityPublicationControls/unchanged-control (1.03s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	2.497s

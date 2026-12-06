@@ -1,0 +1,311 @@
+{
+  "source_commit": "0100041be5d9eb40dcc8cea5e0330ffba7edcf3c",
+  "actual_checkout": "391c2883bf6b22cee63335aa646d1f29884422cc",
+  "both_full_git_trees": "38a6c56e560a3caf9af5a9baebc893cc93f63542",
+  "scope": "12 canonical PTY rejected-range cleanup/no-result component cases; configured125/130/255 are not numeric-status receipts or real process-signal termination tests",
+  "inspection": "author bounded original ZIP/API size/SHA/source/full-tree/log/protected observation/unchanged receipt replay; no independent native execution or packaged-byte proof",
+  "artifacts": [
+    {
+      "name": "publication-arm64-phase",
+      "artifact_id": 15730369517,
+      "run_id": 47124920917,
+      "bytes": 2750,
+      "sha256": "26867560076c0531e6bb97f7da78a29417ea2e79bd6d3bdcad2152d57b0ff781",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 10250,
+          "sha256": "0e125b94c01c43cf11b42f78c7322408129656d9747f3dcb3ca2e8feaa82974a"
+        },
+        {
+          "name": "server.log",
+          "bytes": 61,
+          "sha256": "a0d0ba769cc77d04612935c4441a16efe70a47d418fddfad3c0ed895c1b4311b"
+        }
+      ],
+      "component_pass": false,
+      "observed_lines": [],
+      "closed_readiness_error": "product service readiness failed: ANV: guard refused: controlled service readiness unavailable\n",
+      "cause": "unknown",
+      "cleanup_or_resource_absence_claim": false,
+      "archive_path": "harness/evidence/162-161-publication-arm64-phase.zip"
+    },
+    {
+      "name": "podman-pty-amd64-pty-signed",
+      "artifact_id": 15732037308,
+      "run_id": 47124920984,
+      "bytes": 134399,
+      "sha256": "aae095f69b48e8281d6876b87c58ef926a6cd564535bde63a423ada2b8fe13fa",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 350280,
+          "sha256": "f27e77576c9993baf5d21b0671ef8dbd5eae5452bfe874681e2b8a23d32a5a26"
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "bytes": 71819,
+          "sha256": "8b139fc67afd09dc7763c444df87a558a328a6345af6e788135a82b8df143648"
+        },
+        {
+          "name": "server.log",
+          "bytes": 139,
+          "sha256": "41c3f6e6fd34d61d07233bb9e67f47469e8602edb005210c4eeab39e342f2956"
+        }
+      ],
+      "component_pass": false,
+      "observed_lines": [
+        "    podman_provider_acceptance_test.go:384: actual journaled finite command 124 guard refused: provider finite execution: finite exec final native session",
+        "--- FAIL: TestPodmanJournaledForward (82.21s)"
+      ],
+      "closed_readiness_error": "",
+      "cause": "unknown",
+      "cleanup_or_resource_absence_claim": false,
+      "archive_path": "harness/evidence/162-161-podman-pty-amd64-pty-signed.zip"
+    },
+    {
+      "name": "podman-pty-arm64-pty-legacy-cancel",
+      "artifact_id": 15732323920,
+      "run_id": 47124920984,
+      "bytes": 2894,
+      "sha256": "b671b36e6adc35f50acaf56fded6673d1b5e9d0026fa9109df21f18c6b99c05d",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 10354,
+          "sha256": "663bf59478ab82512c0bf07147166267c5bfa9ea5f048ae7c88ceb672f5d7e8b"
+        },
+        {
+          "name": "server.log",
+          "bytes": 61,
+          "sha256": "a0d0ba769cc77d04612935c4441a16efe70a47d418fddfad3c0ed895c1b4311b"
+        }
+      ],
+      "component_pass": false,
+      "observed_lines": [],
+      "closed_readiness_error": "product service readiness failed: ANV: guard refused: controlled service readiness unavailable\n",
+      "cause": "unknown",
+      "cleanup_or_resource_absence_claim": false,
+      "archive_path": "harness/evidence/162-161-podman-pty-arm64-pty-legacy-cancel.zip"
+    },
+    {
+      "name": "podman-finite-work-amd64-legacy",
+      "artifact_id": 15733130371,
+      "run_id": 47124920872,
+      "bytes": 174221,
+      "sha256": "014e08dae05a8b286bf96fb31478639be099f564c0ac0c7d79c7563c8c1b8c4e",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 468160,
+          "sha256": "f930402e6cbbcc699c7fe6579079618cae243032ed9007c4f939b375a3b21b07"
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "bytes": 95536,
+          "sha256": "e5381603dc6a79f98b099331afd3578d911df6bbe3a5aff7fab02eba75f7f485"
+        },
+        {
+          "name": "server.log",
+          "bytes": 139,
+          "sha256": "ca8f969b125e190b52b0348090140ffa5e5a4644008fe5774a9d4d26b58c4f50"
+        },
+        {
+          "name": "work-normal.log",
+          "bytes": 1201,
+          "sha256": "b68bc68b1a8f8a376321aa45449ef5b5512226f6aaec510ff3e567e50a84f04a"
+        }
+      ],
+      "component_pass": false,
+      "observed_lines": [
+        "    podman_work_acceptance_linux_test.go:459: integrated finite Work 4e341916cd5102129abe0d469906826b Podman Work initial unpause: guard refused",
+        "    podman_work_acceptance_linux_test.go:200: synthetic owner/runtime directory retained: /tmp/anv-native-podman-work-3216323532",
+        "--- FAIL: TestPodmanWorkNormalNative (42.19s)"
+      ],
+      "closed_readiness_error": "",
+      "cause": "unknown",
+      "cleanup_or_resource_absence_claim": false,
+      "archive_path": "harness/evidence/162-161-podman-finite-work-amd64-legacy.zip"
+    },
+    {
+      "name": "podman-pty-amd64-pty-signed-rejected",
+      "artifact_id": 15732169666,
+      "run_id": 47124920984,
+      "bytes": 349912,
+      "sha256": "8cb9661abbe0bdcab281953a0b146ea950725939c13bf13c1dcba294104e63d7",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 1165933,
+          "sha256": "b87c4a2ace2ca471c418f73deee6b7c59ffe3dc6a3e09495238717dcc421d770"
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "bytes": 82511,
+          "sha256": "7bc6c59badb993c932e8d0e7022f4cd5be4031b9fadbdb8ba74b6e98f68def1c"
+        },
+        {
+          "name": "profile-input.json",
+          "bytes": 19599,
+          "sha256": "92ec204dfd7a4c61466b324e93ee0a7e8259a751856e4220220e7665139fafbd"
+        },
+        {
+          "name": "server.log",
+          "bytes": 139,
+          "sha256": "e0078bfd0022693ed971f1c28f28777e6453de1b1c1188d052d8531c88c5bd3e"
+        },
+        {
+          "name": "work-normal.log",
+          "bytes": 304187,
+          "sha256": "9ce25cbbc9b0d4c4e93dabc3ccbc3a9ce48548dc0923bd9a69d60a2c3211da59"
+        }
+      ],
+      "component_pass": true,
+      "cases": 3,
+      "native_arch": "amd64",
+      "image": "sha256:6dd0a800971c67ba625f20b4d2f66cb0a99c7224b060aa731ea8b06cf7654c52",
+      "owner_cli_sha256": "6d12a0450289c1c57b261a61eb6221de8314c945204e90ed9bfffb74bf4f4e50",
+      "driver_sha256": "0167b57f8a8f02d4ad145d4075b92254cb84b6ddf72f190462a5514d5b7d7b13",
+      "strict_unchanged_receipt_checks": true,
+      "independently_verified_numeric_guest_status": false,
+      "archive_path": "harness/evidence/162-161-podman-pty-amd64-pty-signed-rejected.zip"
+    },
+    {
+      "name": "podman-pty-arm64-pty-legacy-rejected",
+      "artifact_id": 15735010833,
+      "run_id": 47124920984,
+      "bytes": 374556,
+      "sha256": "3d05c3d561636a3b17dcaecc1da96ebe9ab93092b54bbd6102f1196c58b80d85",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 1160921,
+          "sha256": "223786d9dbcf293181b94cdb27414d2e1d08b0e5bce7f6753fee136ec4c061fe"
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "bytes": 84684,
+          "sha256": "94c7a1b234407a8a2e90925e43c84f7835665cfde2b47d3119829e792cb1743f"
+        },
+        {
+          "name": "profile-input.json",
+          "bytes": 19599,
+          "sha256": "f9fc45d3f79f539f4685373c05499da230529ab87d413313656f723dd2241d77"
+        },
+        {
+          "name": "server.log",
+          "bytes": 139,
+          "sha256": "59f606a4d132bf55a100dd60d3ebb08f098b33d05faebd7facd1fc8401278105"
+        },
+        {
+          "name": "work-normal.log",
+          "bytes": 302599,
+          "sha256": "897ac90fb0eba4e18399cf481f16feb80adf3cec40429124946a0ea8dc860c71"
+        }
+      ],
+      "component_pass": true,
+      "cases": 3,
+      "native_arch": "arm64",
+      "image": "sha256:7ffd6234b1de86b18dfc58f0c0556a5f9efabd0f2282b82f16a6a052701bc5b3",
+      "owner_cli_sha256": "73266b27f05d313d609e47f5ddb82683d83b4f86986fe669ac8d04bf5d30d5bc",
+      "driver_sha256": "0167b57f8a8f02d4ad145d4075b92254cb84b6ddf72f190462a5514d5b7d7b13",
+      "strict_unchanged_receipt_checks": true,
+      "independently_verified_numeric_guest_status": false,
+      "archive_path": "harness/evidence/162-161-podman-pty-arm64-pty-legacy-rejected.zip"
+    },
+    {
+      "name": "podman-pty-amd64-pty-legacy-rejected",
+      "artifact_id": 15732748470,
+      "run_id": 47124920984,
+      "bytes": 353834,
+      "sha256": "fae7e8c5c29d081d22f780eb5d0e4302e0685c17d6a971e76a8c91515408b609",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 1165958,
+          "sha256": "4f59556b37290033581d4464dfcb66659d4d7f8ab906b4c30b5e657fe1f47cf3"
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "bytes": 79409,
+          "sha256": "f97fb90f67421262352b73bebd8ce600a08cb19321bf8c3c77626150d0a79343"
+        },
+        {
+          "name": "profile-input.json",
+          "bytes": 19598,
+          "sha256": "3bd1393690a07aab7a56a3efd3900a5ad5d85059f063e2b4fdddcc21866d5468"
+        },
+        {
+          "name": "server.log",
+          "bytes": 139,
+          "sha256": "14ba6ffcbef91c2bebe9a969c0c98a270a199d477160c7a7be188b92df555f49"
+        },
+        {
+          "name": "work-normal.log",
+          "bytes": 304241,
+          "sha256": "5bf918f053fc8e324e93952cb0f16a8664411c819dde334071136a5ecc48cdde"
+        }
+      ],
+      "component_pass": true,
+      "cases": 3,
+      "native_arch": "amd64",
+      "image": "sha256:830e00ace419f316f64ba0ce774d2d559699c2c1a2e89684e5c85ced0b3a25e9",
+      "owner_cli_sha256": "6d12a0450289c1c57b261a61eb6221de8314c945204e90ed9bfffb74bf4f4e50",
+      "driver_sha256": "0167b57f8a8f02d4ad145d4075b92254cb84b6ddf72f190462a5514d5b7d7b13",
+      "strict_unchanged_receipt_checks": true,
+      "independently_verified_numeric_guest_status": false,
+      "archive_path": "harness/evidence/162-161-podman-pty-amd64-pty-legacy-rejected.zip"
+    },
+    {
+      "name": "podman-pty-arm64-pty-signed-rejected",
+      "artifact_id": 15732877365,
+      "run_id": 47124920984,
+      "bytes": 369268,
+      "sha256": "86fa9906566ac9d83a7e1e7109a6033c4c10dbd8877334478af33db1f16202d1",
+      "entries": [
+        {
+          "name": "discovery.json",
+          "bytes": 1160866,
+          "sha256": "ab2464eff232710ff9771c56c730840b4b6627d6b34c76de7806e3b10f4be9a0"
+        },
+        {
+          "name": "forward-cpu.pprof",
+          "bytes": 79608,
+          "sha256": "2824be4affa098beea1ba01794cacfe410dfa22724a9c8fbd4e0ea5819037d39"
+        },
+        {
+          "name": "profile-input.json",
+          "bytes": 19598,
+          "sha256": "bcf0b33b7fe53eeca0082af6bfeea13f5243980d66b4ef1c608d8ec2e0497eee"
+        },
+        {
+          "name": "server.log",
+          "bytes": 139,
+          "sha256": "9063620230ae1abaa83c14a46030b0d8335c949517b84d134a1de9d42b513217"
+        },
+        {
+          "name": "work-normal.log",
+          "bytes": 302553,
+          "sha256": "d90ec5582676ba7adce33f9e6e715e6dd11d7621775e574e4635f4ff734fd066"
+        }
+      ],
+      "component_pass": true,
+      "cases": 3,
+      "native_arch": "arm64",
+      "image": "sha256:d5b2c4ed9cd4e082175d0755fc5f44191f0acb761f2d5dcc8ceadc8fb104eb0a",
+      "owner_cli_sha256": "73266b27f05d313d609e47f5ddb82683d83b4f86986fe669ac8d04bf5d30d5bc",
+      "driver_sha256": "0167b57f8a8f02d4ad145d4075b92254cb84b6ddf72f190462a5514d5b7d7b13",
+      "strict_unchanged_receipt_checks": true,
+      "independently_verified_numeric_guest_status": false,
+      "archive_path": "harness/evidence/162-161-podman-pty-arm64-pty-signed-rejected.zip"
+    }
+  ],
+  "whole_cohort_pass": false,
+  "full_product_complete": false,
+  "cohort": {
+    "total": 69,
+    "success": 64,
+    "failure": 5
+  },
+  "fifth_failure": "required full-product gate"
+}

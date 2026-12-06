@@ -1,0 +1,55 @@
+package main
+
+import (
+ "fmt"
+ "os"
+ "runtime"
+ "sync/atomic"
+ "golang.org/x/sys/unix"
+)
+
+func main() {
+ runtime.LockOSThread()
+ defer runtime.UnlockOSThread()
+ fd,e:=unix.PidfdOpen(os.Getpid(),0);if e!=nil{panic(e)}
+ defer func(){if e:=unix.Close(fd);e!=nil{panic(e)}}()
+ pid,tid:=os.Getpid(),unix.Gettid()
+ var done atomic.Bool
+ joined:=make(chan struct{})
+ go func(){defer close(joined);for !done.Load(){if e:=unix.Tgkill(pid,tid,unix.SIGURG);e!=nil{panic(e)};runtime.Gosched()}}()
+ counts:=map[string]int{}
+ for i:=0;i<300000;i++ {
+  flags,err:=unix.FcntlInt(uintptr(fd),unix.F_GETFD,0)
+  if err!=nil{counts["fcntl-error"]++;continue};if flags&unix.FD_CLOEXEC==0{counts["cloexec-absent"]++;continue}
+  if !pidfdLiveUsing(fd,func(frame []unix.PollFd,timeout int)(int,error){
+   n,err:=unix.Poll(frame,timeout)
+   if err==unix.EINTR {counts["observed-poll-eintr"]++}
+   return n,err
+  }) {counts["helper-refused"]++;continue}
+
+  if err:=unix.PidfdSendSignal(fd,0,nil,0);err!=nil{counts["signal0-error"]++;continue}
+  counts["live"]++
+ }
+ done.Store(true);<-joined
+ fmt.Printf("owned-self-only zero-timeout pidfd probes=%v\n",counts)
+}
+
+const pidfdPollAttempts = 8
+
+func pidfdLiveUsing(fd int, poll func([]unix.PollFd, int) (int, error)) bool {
+	if fd < 0 || int(int32(fd)) != fd || poll == nil {
+		return false
+	}
+	for attempt := 0; attempt < pidfdPollAttempts; attempt++ {
+		p := []unix.PollFd{{Fd: int32(fd), Events: unix.POLLIN}}
+		n, e := poll(p, 0)
+		if p[0].Revents != 0 {
+			return false
+		}
+		if e == unix.EINTR {
+			continue
+		}
+		return e == nil && n == 0
+	}
+	return false
+}

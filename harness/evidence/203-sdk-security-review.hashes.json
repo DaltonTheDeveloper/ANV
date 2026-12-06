@@ -1,0 +1,24 @@
+{
+  "reviewed_sources_sha256": {
+    "examples/online-agent/anv_codex_terminal.py": "c19faf3563628ba818dc8a91d771b45860bd10870a643c29d9fb1eb1239de8a6",
+    "examples/online-agent/anv-codex-agent-pty": "91ef52a53e41a0e7f7ad05d94e458b3fd45e079e932249859115c06e345b4326",
+    "examples/online-agent/anv-codex-tui-bootstrap": "992162808b0a2fa733fe7fc658feda8c35939bf2337c86072b3191cec0e04d3b",
+    "harness/test_codex_terminal_adapter.py": "ee2812b2300e72f4b7a672909b7fe30ff93512419a93ea7228eaeeafb1d0b209",
+    "harness/test_online_codex_pty_wrapper.py": "ebe0e3a83abfbe94f220d62cf004f9c346b8a24f7173dd49525585cd96eb9b4a",
+    "harness/test_codex_tui_bootstrap.py": "517768686dbc21a1102f98c79d304c4133d39379fe2c6fb8bbd4e24ad0f5ea56",
+    "internal/guard/codex_tui_acceptance_linux_test.go": "72c59ff248d567a1731acf53a064d01374e2770d41a44ebb8c53059031efcef2"
+  },
+  "snapshot": "/workspace/scratch/anv-security-codex-keyboard-lbelhpli",
+  "report_sha256": "9bf66533ca89ff871903281660f1425a127a00d535522297102b0b5af5e2b2d8",
+  "upstream_sources_sha256": {
+    "keyboard_modes.rs": "007283f77468c1f1135f1b0d6741ac226022b2c25ab2b6ea2850afc72595ecaf",
+    "crossterm_event.rs": "5300d230ca4277cc86ddc85c5057dfaf5456b825347a10db9e2aa22b977849b0",
+    "tui.rs": "acfeb38c8ef72bdbe57bff8ba0e5545829ac45d7503bb4eeab75615c9a8b8bee",
+    "reference": "4c3bc11ca0252c86714a96ac2e4f27a1ddcc7d2293a71ea114bdceb0271d0a98"
+  },
+  "claimed_upstream_commit": "2d42293d1d32079068f1e4ed8aa70fdbf146ec01",
+  "logs_sha256": {
+    "focused-python.log": "2acafea517803db8e5a67a1611fdd42f8996786be60141f34992c1b6921af568",
+    "focused-go.log": "578f8716eda5f5cc505e689c59d525fc3403e147dc970baaa30a0a5f10910a59"
+  }
+}

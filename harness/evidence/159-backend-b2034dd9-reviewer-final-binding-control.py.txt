@@ -1,0 +1,29 @@
+"""Final synthetic report-binding refusal; no provider/native authority."""
+import base64,hashlib,json,pathlib,sys
+sys.path.insert(0,str(pathlib.Path(__file__).parent/'harness'))
+from test_podman_rejected_receipt import rejected_row
+from podman_rejected_receipt import validate_rejected_row
+
+def relink(row,tx,image):
+ proof=row['finite_rejected_owner_cli'];old=row['transaction'];row['transaction']=proof['transaction']=tx
+ diagnostic=base64.b64decode(proof['captured_stderr']).replace(old.encode(),tx.encode())
+ proof['captured_stderr']=base64.b64encode(diagnostic).decode();proof['captured_stderr_sha256']=hashlib.sha256(diagnostic).hexdigest()
+ records=[json.loads(base64.b64decode(b)) for b in row['records']];records[0]['intent']['binding'].update(transaction=tx,image=image)
+ encoded=[];previous_file='';previous_sha=''
+ for r in records:
+  r['previous_file_identity']=previous_file;r['previous_sha256']=previous_sha
+  raw=json.dumps(r,separators=(',',':')).encode();encoded.append(base64.b64encode(raw).decode());previous_file=r['file_identity'];previous_sha=hashlib.sha256(raw).hexdigest()
+ row['records']=encoded;proof['records']=encoded.copy()
+ return row
+
+expected_image='sha256:'+'b'*64
+positive=relink(rejected_row(),'a'*32,expected_image)
+validate_rejected_row(positive,expected_image)
+print('canonical selected-image positive: ACCEPTED')
+for name,tx,image in [('wrong-image','a'*32,'sha256:'+'f'*64),('noncanonical-TX','not-canonical-transaction',expected_image)]:
+ row=relink(rejected_row(),tx,image)
+ from podman_cleanup_receipt import _record_chain
+ _record_chain(row['records'])
+ try:validate_rejected_row(row,expected_image)
+ except AssertionError:print(name+': coherently relinked receipt REFUSED')
+ else:raise RuntimeError(name+' unexpectedly accepted')

@@ -1,0 +1,33 @@
+{
+  "changes": [
+    "atomic owner/SYSTEM/administrators protected CreateDirectoryW, current token SID, no existing-directory repair",
+    "held no-reparse directory canonical owner+DACL and named native identity plus parent continuity",
+    "deterministic PowerShell7 prerequisite and closed installed Modules path; no fallback to legacy PowerShell5/PATH/user modules",
+    "unchanged EOF/deadline refusal; closed timeout process/EOF/count facts retained in public report"
+  ],
+  "current_observations": {
+    "amd64": "timeout in private_directory legacy PowerShell at completeEOF30s before checkpoint",
+    "arm64": "passed directory setup; native installer exit1/339stderr bytes, cause not exposed",
+    "arm_artifact_id": 15817456797,
+    "arm_zip_sha256": "3f45bca17cb71de16896254e14615bae47ed1fe05a96172526be60544b1bab23",
+    "run": 47284289764,
+    "source": "17cf848097e90b88a7369c19ea1bca7a86a5f308"
+  },
+  "kind": "anv-windows-owner-setup-fix-1",
+  "requires_actual_next_run": [
+    "WindowsAMD64 and ARM64 creator canonical DACL and private final outputs",
+    "PowerShell7 installer with closed environment, native install/version/import/stage",
+    "source gates still not aggregate completion"
+  ],
+  "source_sha256": {
+    "harness/online_acceptance_platform.py": "829922aab1bb5497a0ef339602c64efd24e710a1f51bfb6710485bf97f2f3c1d",
+    "harness/online_agent_acceptance.py": "1f9cbbbc7f788da738116d1ba18c24a2740ec2af100c29ea6a66dc14eb1dc3a2",
+    "harness/test_online_agent_acceptance.py": "6bee2b7aae9c0c48f0acb8a347945566c8ad45166b57a2a642b929974fd64249"
+  },
+  "validation": {
+    "focused_python_groups": 16,
+    "native_windows_changed_helper_executed": false,
+    "no_real_credentials_or_provider_calls": true,
+    "result": "PASS 0.396s; exited-parent control synchronizes real process exit before capture deadline"
+  }
+}

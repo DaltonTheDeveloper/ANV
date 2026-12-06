@@ -1,0 +1,30 @@
+{
+  "baseline": "ecb6c2254db27d8245b6bd59ecedfc079af1d301",
+  "classification": "LOCAL_ONLY_RETAINED_CUSTODY",
+  "files": {
+    "internal/guard/kernel.go": "aae3a97ae1bdfb93575c510f179dd7113dc8cdb217acc7f8a8c1d44a5a4533c1",
+    "internal/guard/kernel_linux.go": "b04d2c94d188286d722600bac9884708bcbd48f9a21f7afbd5ed1d813174c85d",
+    "internal/guard/kernel_session.go": "72f20efc3620cce80530d7f8ce4304c2e747c90489e580dfaa0f7018a40cf0a5",
+    "internal/guard/kernel_session_test.go": "0bb1cb0b56587ce6cd8e57ad9c04486f289ec35c00ebceba9f21e6455c16d4a9",
+    "internal/guard/volume_parent_linux.go": "55684eb5e802e6cdd9ca6404c63963936c0b83850756c2941154bfe5507bdc07",
+    "internal/guard/volume_parent_linux_test.go": "de6f9b161d410700e2a163d1b91556f698b4773e44fc3f573550317947012a2f",
+    "internal/guard/volume_parent_other.go": "d34eb9638b09d0368e4adb0dcc27fe6c0597db059c242c1d52bc308e91e9d724",
+    "internal/guard/podman_exec.go": "029d36fc3832607c80a870eb34de5d04f3f40fd2244bcec209a1a5f4d1ed0800",
+    "internal/guard/podman_archive.go": "a171711e29c69ab638823fb96acc91a925a33e1d880e750e0c6e25f909139084",
+    "internal/guard/podman_operations.go": "05b335bddb8cd154ec958ba5143ff0d1a7cab9c5d1c61cfedc54fe7002be340d",
+    "internal/guard/podman_operations_acceptance_test.go": "6810fd6c8c96d95850396cd3ab4d313b85081e0d70c199298d9e8d73d88c555d",
+    "harness/native_core.py": "08c85a7b2aa83dcf4930167b0b4e4b9485ac63b6f2154d28b5c5617ae0f59e1c",
+    "harness/podman_discovery.py": "fe7e09de710158e45a53f057e2cea42cd023fc9fb2f80d8d21cdc6526adaec12"
+  },
+  "checks": {
+    "make verify with Go1.27.4 linux/amd64": "PASS; race/vet/build and contract80pending",
+    "go test -race -count=1 ./internal/guard": "PASS; actualprivileged fixtures skip without explicit synthetic selection",
+    "python3 -m unittest discover -s harness -p test_*.py": "PASS10tests",
+    "python3 -m py_compile harness/native_core.py harness/podman_discovery.py": "PASS",
+    "git diff --check": "PASS",
+    "go test -race -count=30 ./internal/guard -run ^TestNativeParentDirectoryNoFollowAndReplacement$": "PASS; actual descriptor reuse asserted before second close"
+  },
+  "scope": "No actual native mount-cycle/backend proof from local models; bounded implementation review and CI pending. Public Podman Work/Trusted/recovery and V2journal remain disabled.",
+  "review_development": "Review caught a potentially vacuous descriptor-reuse test; now requires actual fd-number reuse. This is a test-strength issue, not demonstrated production bug.",
+  "follow_up": "Same source independently reviewed070 and actual native/Docker/six-native acceptance passes072;12ZIP/native reproduction verified073. Initial local-only scope above is preserved."
+}

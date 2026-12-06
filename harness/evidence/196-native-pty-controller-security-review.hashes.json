@@ -1,0 +1,12 @@
+{
+  "control_log_sha256": "18113c26d0e5b13c3f6462a537843cdc21b868b0fb78fa97e694d44be1ec127e",
+  "kind": "anv194-native-pty-controller-security-review-1",
+  "mandatory_refusal_log_sha256": "07a5c742a57264b0c0da5420f9ed3eaab79ec23174f6fe72b021a0cafd263e54",
+  "review_sha256": "599952697471f8aa34c25bcd7fc955cdc1226f542bda4d3eec065dd87f2dc4b9",
+  "source_sha256": {
+    "internal/guard/online_pty_acceptance_linux_test.go": "c7a61e799d5014eec788d05881d35756e350785ab289e0fa3548685f8fe7f4a4"
+  },
+  "tested_source_sha256": {
+    "internal/guard/online_pty_acceptance_linux_test.go": "9b0bf9a7c496a4172a2cf23ce0571f2a7a0a30796ea16bc21aecb73791f6b0f9"
+  }
+}

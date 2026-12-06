@@ -1,0 +1,18 @@
+{
+  "base_commit": "6e04ce97faa5c4d2eb97e18eaa0c05e7240524cf",
+  "reviewed_sources_sha256": {
+    "internal/remotework/agent_client.go": "ac0a4d20e61877aae2e0da12d35ad4931e80d443dc91d5aff6c25033fe306e9d",
+    "internal/remotework/agent_failure.go": "2de506e9527c0b3052b671dac9e42806f99003679f6f9c19b688a498775f2658",
+    "internal/remotework/agent_failure_test.go": "3971c00d679c0e88b63a79e6710e02f4d85f5881d0ec0ea17c85fa1d90cce9f2",
+    "harness/agentreadyprobe/main.go": "41b4be71b5c769971664297c6bd88d598d355e4a279bfec919e2d684246a7819",
+    "harness/agentreadyprobe/diagnostics.go": "218673261f8c92014990b72cfc3090c926777403676cd49240c5eba9eae3ee3c",
+    "harness/agentreadyprobe/diagnostics_test.go": "fee41f5c3103e4641817c58bff556a60db9ff5d20b910a801d16132f07fc845c",
+    "harness/online_worker_fixture.py": "1f4e9fdaa774ef7c96a63f9b66af58d62820f4a07cdf46c7642fb108a3476e05",
+    "harness/run_online_owner_acceptance.py": "2a8a51fbaa26dccd3c20e47d212456ac922112272d16e770c668c49b36bdc608",
+    "harness/test_online_owner_launcher.py": "1b2dea0b311a9c2aa1351d05fdb8e588fdbd61737d1d5372f7ea060fc9849c8a"
+  },
+  "snapshot": "/workspace/scratch/anv-security-finite-ready-i3qptmbe",
+  "report_sha256": "4bd2989fa525b60198513a8a8150b8e99ad9e2e323542db0b4b7245a0cfce062",
+  "validation_sha256": "7efc43eea89ecf1008a5436405eea9559c4a2754a4db0b08a677f541933f489a",
+  "go_log_sha256": "63d1e2359ab45de2fcc7aa0463e6dc5fc559982ad0e6b0fcf0ad13b14805c498"
+}

@@ -1,0 +1,7 @@
+# Phase182 original observer implementation findings
+
+Historical bounded review of the intermediate five-file copy (already including the author's original state/private root identity fix). No root/backend/engine/process/network calls, production edits or old artifact replay. Original early design report remains unchanged.
+
+Two concrete resource defects were reproduced with owned temporary public files. First, an exception from os.fdopen after os.open leaked the raw file descriptor; the controlled failure left one new FD open, which the reviewer then closed. Second, read bytes were charged only after a successful _read return.130complete20KiB reads followed by simulated post-read validation refusal consumed2,662,400bytes while reporting0against the2,097,152global bound. Fixed stats reads were outside that state counter as well. These are observer FD/budget defects; every emitted authority/qualification flag remained false and neither control identifies the original timeout cause.
+
+Required correction: explicit raw-FD ownership through wrapping/validation failures, and a shared conservative budget that bounds/charges every read attempt, including failed postvalidation and fixed peer stats. Preserve only closed output/error counters and the original driver failure. No raw content/privacy leak or action/quiescence grant was established in emitted fields. Fixed-code verification follows separately; this report describes the intermediate snapshot only.

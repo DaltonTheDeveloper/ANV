@@ -1,0 +1,572 @@
+{
+  "application_source": "ebf36653de87f470e10092603f6ff8f6607d6584",
+  "classification": "PARTIAL_NATIVE_CORE_DOCKER_WORKSPACE_AND_PODMAN_DISCOVERY_ONLY",
+  "full_product_completion": false,
+  "runs": [
+    {
+      "id": 46773826549,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46773826549",
+      "jobs": [
+        {
+          "id": 143093966907,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143093967365,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143093967421,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143093967427,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143093967545,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143095607162,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46773839069,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46773839069",
+      "jobs": [
+        {
+          "id": 143094012250,
+          "name": "isolation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143094012471,
+          "name": "unit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143094012659,
+          "name": "unit (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143094012728,
+          "name": "completion-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143094012748,
+          "name": "full-product-completion",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143095660084,
+          "name": "artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46773826657,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46773826657",
+      "jobs": [
+        {
+          "id": 143093967141,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143093967527,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143093967565,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143093967568,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143093967602,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143093967644,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143095580323,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46773839001,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46773839001",
+      "jobs": [
+        {
+          "id": 143094012051,
+          "name": "native-windows-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143094012403,
+          "name": "native-darwin-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143094012426,
+          "name": "native-linux-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143094012439,
+          "name": "native-darwin-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143094012492,
+          "name": "native-windows-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143094012601,
+          "name": "native-linux-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143095262934,
+          "name": "assemble-native-candidate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46773826606,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46773826606",
+      "jobs": [
+        {
+          "id": 143093967010,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143093967539,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46773839013,
+      "url": "https://github.com/DaltonTheDeveloper/ANV/actions/runs/46773839013",
+      "jobs": [
+        {
+          "id": 143094012341,
+          "name": "podman-discovery-arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143094012668,
+          "name": "podman-discovery-amd64",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "run_id": 46773826549,
+      "data": {
+        "artifacts": [
+          {
+            "id": 15554405077,
+            "name": "anv-experimental-candidate",
+            "size_in_bytes": 1939997,
+            "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15554405077",
+            "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15554405077/zip",
+            "expired": false,
+            "created_at": "2026-12-01T23:55:46Z",
+            "expires_at": "2027-03-01T23:52:29Z",
+            "updated_at": "2026-12-01T23:55:46Z",
+            "digest": "sha256:db3d66c8c4dbf48754976b8a15761145d925c07ab40868a239d6c2991d97c5e8",
+            "workflow_run": {
+              "id": 46773826549,
+              "repository_id": 1478773009,
+              "head_repository_id": 1478773009,
+              "head_branch": "feat/anv-v0.1-verification",
+              "head_sha": "ebf36653de87f470e10092603f6ff8f6607d6584"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "run_id": 46773826657,
+      "data": {
+        "artifacts": [
+          {
+            "id": 15554895038,
+            "name": "native-core-windows-arm64",
+            "size_in_bytes": 4904457,
+            "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15554895038",
+            "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15554895038/zip",
+            "expired": false,
+            "created_at": "2026-12-01T23:55:26Z",
+            "expires_at": "2027-03-01T23:52:29Z",
+            "updated_at": "2026-12-01T23:55:26Z",
+            "digest": "sha256:f585a3fcc1a9bb540ab1058a30c609fde29cfc253f9bd8e8f740cf29e2bdae7a",
+            "workflow_run": {
+              "id": 46773826657,
+              "repository_id": 1478773009,
+              "head_repository_id": 1478773009,
+              "head_branch": "feat/anv-v0.1-verification",
+              "head_sha": "ebf36653de87f470e10092603f6ff8f6607d6584"
+            }
+          },
+          {
+            "id": 15553980410,
+            "name": "native-core-windows-amd64",
+            "size_in_bytes": 5415783,
+            "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553980410",
+            "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553980410/zip",
+            "expired": false,
+            "created_at": "2026-12-01T23:53:59Z",
+            "expires_at": "2027-03-01T23:52:29Z",
+            "updated_at": "2026-12-01T23:53:59Z",
+            "digest": "sha256:d86a4835f6b936a3bfc1cbe3b06140228138afc3692e7960fa0971c86fe062bf",
+            "workflow_run": {
+              "id": 46773826657,
+              "repository_id": 1478773009,
+              "head_repository_id": 1478773009,
+              "head_branch": "feat/anv-v0.1-verification",
+              "head_sha": "ebf36653de87f470e10092603f6ff8f6607d6584"
+            }
+          },
+          {
+            "id": 15553673532,
+            "name": "native-core-darwin-amd64",
+            "size_in_bytes": 5233246,
+            "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553673532",
+            "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553673532/zip",
+            "expired": false,
+            "created_at": "2026-12-01T23:54:25Z",
+            "expires_at": "2027-03-01T23:52:29Z",
+            "updated_at": "2026-12-01T23:54:25Z",
+            "digest": "sha256:d99256bbb9e00fd7d9c088fb40f75aa1943fe09f9758673cb9ca5efa82bb9306",
+            "workflow_run": {
+              "id": 46773826657,
+              "repository_id": 1478773009,
+              "head_repository_id": 1478773009,
+              "head_branch": "feat/anv-v0.1-verification",
+              "head_sha": "ebf36653de87f470e10092603f6ff8f6607d6584"
+            }
+          },
+          {
+            "id": 15553643305,
+            "name": "native-core-linux-arm64",
+            "size_in_bytes": 5112846,
+            "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553643305",
+            "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553643305/zip",
+            "expired": false,
+            "created_at": "2026-12-01T23:52:55Z",
+            "expires_at": "2027-03-01T23:52:29Z",
+            "updated_at": "2026-12-01T23:52:55Z",
+            "digest": "sha256:9615346b37a31e6dac583d7ff150bb7f81cf018035e01abef792d24dd1572924",
+            "workflow_run": {
+              "id": 46773826657,
+              "repository_id": 1478773009,
+              "head_repository_id": 1478773009,
+              "head_branch": "feat/anv-v0.1-verification",
+              "head_sha": "ebf36653de87f470e10092603f6ff8f6607d6584"
+            }
+          },
+          {
+            "id": 15553638871,
+            "name": "anv-six-native-development-candidate",
+            "size_in_bytes": 9721806,
+            "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553638871",
+            "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553638871/zip",
+            "expired": false,
+            "created_at": "2026-12-01T23:55:43Z",
+            "expires_at": "2027-03-01T23:52:29Z",
+            "updated_at": "2026-12-01T23:55:43Z",
+            "digest": "sha256:e6c53aab5b1b5545d41ff610291c1db4bca69cb4aee894a8e3e2c236025414ac",
+            "workflow_run": {
+              "id": 46773826657,
+              "repository_id": 1478773009,
+              "head_repository_id": 1478773009,
+              "head_branch": "feat/anv-v0.1-verification",
+              "head_sha": "ebf36653de87f470e10092603f6ff8f6607d6584"
+            }
+          },
+          {
+            "id": 15553269737,
+            "name": "native-core-linux-amd64",
+            "size_in_bytes": 5606560,
+            "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553269737",
+            "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553269737/zip",
+            "expired": false,
+            "created_at": "2026-12-01T23:53:10Z",
+            "expires_at": "2027-03-01T23:52:29Z",
+            "updated_at": "2026-12-01T23:53:10Z",
+            "digest": "sha256:7f7a64c874ca4b77a03754e596f9d9aebf35086d899f7ba10bad5e345c543968",
+            "workflow_run": {
+              "id": 46773826657,
+              "repository_id": 1478773009,
+              "head_repository_id": 1478773009,
+              "head_branch": "feat/anv-v0.1-verification",
+              "head_sha": "ebf36653de87f470e10092603f6ff8f6607d6584"
+            }
+          },
+          {
+            "id": 15552244540,
+            "name": "native-core-darwin-arm64",
+            "size_in_bytes": 4866372,
+            "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15552244540",
+            "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15552244540/zip",
+            "expired": false,
+            "created_at": "2026-12-01T23:52:59Z",
+            "expires_at": "2027-03-01T23:52:29Z",
+            "updated_at": "2026-12-01T23:52:59Z",
+            "digest": "sha256:f733c970ca97257617e4efae40ce426c9a28d2859528f13e0c98e92454845f3e",
+            "workflow_run": {
+              "id": 46773826657,
+              "repository_id": 1478773009,
+              "head_repository_id": 1478773009,
+              "head_branch": "feat/anv-v0.1-verification",
+              "head_sha": "ebf36653de87f470e10092603f6ff8f6607d6584"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "run_id": 46773839001,
+      "data": {
+        "artifacts": [
+          {
+            "id": 15554035187,
+            "name": "native-core-darwin-arm64",
+            "size_in_bytes": 4866389,
+            "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15554035187",
+            "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15554035187/zip",
+            "expired": false,
+            "created_at": "2026-12-01T23:53:14Z",
+            "expires_at": "2027-03-01T23:52:34Z",
+            "updated_at": "2026-12-01T23:53:14Z",
+            "digest": "sha256:b9f10ac5893d6472cb55d20790c0d6c57a53f4e8523cfad4063dc475a2f8d787",
+            "workflow_run": {
+              "id": 46773839001,
+              "repository_id": 1478773009,
+              "head_repository_id": 1478773009,
+              "head_branch": "feat/anv-v0.1-verification",
+              "head_sha": "ebf36653de87f470e10092603f6ff8f6607d6584"
+            }
+          },
+          {
+            "id": 15553449479,
+            "name": "native-core-windows-amd64",
+            "size_in_bytes": 5415784,
+            "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553449479",
+            "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553449479/zip",
+            "expired": false,
+            "created_at": "2026-12-01T23:54:04Z",
+            "expires_at": "2027-03-01T23:52:34Z",
+            "updated_at": "2026-12-01T23:54:04Z",
+            "digest": "sha256:2d88b905f66470f28fa6ef007915a13f0c608972910a60842e0b324025994765",
+            "workflow_run": {
+              "id": 46773839001,
+              "repository_id": 1478773009,
+              "head_repository_id": 1478773009,
+              "head_branch": "feat/anv-v0.1-verification",
+              "head_sha": "ebf36653de87f470e10092603f6ff8f6607d6584"
+            }
+          },
+          {
+            "id": 15553444916,
+            "name": "anv-six-native-development-candidate",
+            "size_in_bytes": 9721794,
+            "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553444916",
+            "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553444916/zip",
+            "expired": false,
+            "created_at": "2026-12-01T23:55:14Z",
+            "expires_at": "2027-03-01T23:52:34Z",
+            "updated_at": "2026-12-01T23:55:14Z",
+            "digest": "sha256:e9a2a2c54e686e26cd5ebcec5537fc0d346a8183d100cb8ba7ef15b07ebffa47",
+            "workflow_run": {
+              "id": 46773839001,
+              "repository_id": 1478773009,
+              "head_repository_id": 1478773009,
+              "head_branch": "feat/anv-v0.1-verification",
+              "head_sha": "ebf36653de87f470e10092603f6ff8f6607d6584"
+            }
+          },
+          {
+            "id": 15553204916,
+            "name": "native-core-linux-arm64",
+            "size_in_bytes": 5112840,
+            "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553204916",
+            "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15553204916/zip",
+            "expired": false,
+            "created_at": "2026-12-01T23:53:08Z",
+            "expires_at": "2027-03-01T23:52:34Z",
+            "updated_at": "2026-12-01T23:53:08Z",
+            "digest": "sha256:5c07f45fa8471dd15721fb2fa99fab632c2bbaef56aafd6a0828fdea9d2f38aa",
+            "workflow_run": {
+              "id": 46773839001,
+              "repository_id": 1478773009,
+              "head_repository_id": 1478773009,
+              "head_branch": "feat/anv-v0.1-verification",
+              "head_sha": "ebf36653de87f470e10092603f6ff8f6607d6584"
+            }
+          },
+          {
+            "id": 15552987747,
+            "name": "native-core-darwin-amd64",
+            "size_in_bytes": 5233250,
+            "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15552987747",
+            "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15552987747/zip",
+            "expired": false,
+            "created_at": "2026-12-01T23:54:50Z",
+            "expires_at": "2027-03-01T23:52:34Z",
+            "updated_at": "2026-12-01T23:54:50Z",
+            "digest": "sha256:7d15e45e17647959b8fb2489da0bd7a6e15b0e97db35608430f715cdd35c10d7",
+            "workflow_run": {
+              "id": 46773839001,
+              "repository_id": 1478773009,
+              "head_repository_id": 1478773009,
+              "head_branch": "feat/anv-v0.1-verification",
+              "head_sha": "ebf36653de87f470e10092603f6ff8f6607d6584"
+            }
+          },
+          {
+            "id": 15552414321,
+            "name": "native-core-windows-arm64",
+            "size_in_bytes": 4904458,
+            "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15552414321",
+            "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15552414321/zip",
+            "expired": false,
+            "created_at": "2026-12-01T23:53:58Z",
+            "expires_at": "2027-03-01T23:52:34Z",
+            "updated_at": "2026-12-01T23:53:58Z",
+            "digest": "sha256:02fbe8b375b3c0f42c963235c036ab1b5dd85bc123fe8c177b0a69e42fdc5b0b",
+            "workflow_run": {
+              "id": 46773839001,
+              "repository_id": 1478773009,
+              "head_repository_id": 1478773009,
+              "head_branch": "feat/anv-v0.1-verification",
+              "head_sha": "ebf36653de87f470e10092603f6ff8f6607d6584"
+            }
+          },
+          {
+            "id": 15551879729,
+            "name": "native-core-linux-amd64",
+            "size_in_bytes": 5606563,
+            "url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15551879729",
+            "archive_download_url": "https://api.github.com/repos/DaltonTheDeveloper/ANV/actions/artifacts/15551879729/zip",
+            "expired": false,
+            "created_at": "2026-12-01T23:53:13Z",
+            "expires_at": "2027-03-01T23:52:34Z",
+            "updated_at": "2026-12-01T23:53:13Z",
+            "digest": "sha256:bb78269437bd6423a91e5d25764097e4149d2ef69a898b68bf7b5f47366e4a5a",
+            "workflow_run": {
+              "id": 46773839001,
+              "repository_id": 1478773009,
+              "head_repository_id": 1478773009,
+              "head_branch": "feat/anv-v0.1-verification",
+              "head_sha": "ebf36653de87f470e10092603f6ff8f6607d6584"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "Actual six-native core/lifecycle/migration/installer tests and two builds each; actual Linux Docker isolation/workspace/expiry/signals/missing-field ownership controls/backend-check; Podman rootful discovery only; full-product-completion intentionally fails all pending gates",
+  "cross_run_six_binary_checksums": {
+    "anv-darwin-amd64": "3cc6132145235913e471557fef45013d632287764875902b570dea0a9e7f7279",
+    "anv-darwin-arm64": "dbb71d7fd351636ca7f96892aadae5f107e8c22a3e8f4404c5c5b0be1b126e6f",
+    "anv-linux-amd64": "531e9bbb5d0109759fc9faa6538d38c2b427124759f1ed71457aad21defeb356",
+    "anv-linux-arm64": "276e6e69a04ec7df23d81f681c4b3b51b0163dec91ac3afdb698df60a1211645",
+    "anv-windows-amd64.exe": "c2a8de64f0763c3e18fd9ef7b15a985e7b2f47abbfbdd657649c185cdfd35d4e",
+    "anv-windows-arm64.exe": "79c868e16535dbd8db332123173a49b8591adba009c6fcb0a4efd009f1614d18"
+  },
+  "downloaded_logs": [
+    {
+      "file": "anv-assembly-46773826657.log",
+      "sha256": "1ee7b34df887aa84051897230e73973870a3574650b38ee5386d617e681da3f5"
+    },
+    {
+      "file": "anv-assembly-46773839001.log",
+      "sha256": "4ee79f950904d4c4cfbade05c29398cd11fbeb849078cf9d0a6d17b2ca66451e"
+    },
+    {
+      "file": "anv-runtime-client-hosted-ebf3665.log",
+      "sha256": "5e5c4241db002ec04e64390d8fe61ccc5132f686860fac4a22d6f30205ddb8b9",
+      "required_markers": [
+        "docker-real-inspect-field-and-ownership-refusals=true",
+        "workspace-synthetic-backend-check=true",
+        "workspace-edit-test-patch-original-retention=true",
+        "workspace-migrated-signed-projection-edit-test-patch-original-retention=true",
+        "workspace-rejected-work-link=true",
+        "workspace-rejected-work-oversize=true",
+        "workspace-cli-signal-cleanup-no-patch=true",
+        "workspace-private-memory-volume-cleanup=true",
+        "workspace-streamed-shell-demo=true"
+      ]
+    }
+  ],
+  "resolved_failure": "At3aeee15 the cold public Go sample compiler was OOM-killed under256MiB. Only fixture/demo compiler settings changed: GOMAXPROCS1 GOMEMLIMIT96MiB GOGC25 go test-p1. Actual failing-before/passing-after loop now passes; sandbox memory/CPU/pid/tmpfs limits unchanged.",
+  "review": "Scoped independent runtime-client review032; low finding that actual test was not selected fixed and hosted test now runs/passes. Not final product/native/VM/online review.",
+  "limits": [
+    "Combined ZIP download into Cloud still blocked by blob proxy403; no local current ZIP byte verification claimed",
+    "Podman rootful Linux discovery does not enable production Podman or certify rootless/desktop VMs/WSL2",
+    "All80 full-product gates remain pending; source tests and subset evidence cannot substitute missing scopes"
+  ]
+}

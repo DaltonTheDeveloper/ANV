@@ -1,0 +1,40 @@
+{
+  "scope": "phase170 bounded backend review; four Go sources and one guide; no native/provider execution",
+  "head": "0b46bd41b22a6f4c6aff2cc1dfd30391fc3d0977",
+  "snapshot": "/workspace/scratch/anv-170-backend-final-cg98rzge",
+  "reviewed_sha256": {
+    "cmd/anv/podman_capability.go": "cab4c7ec56d85df614d3d24cf7e5bee89c9c994ef065e27bf631ad333cc34133",
+    "cmd/anv/work_changes.go": "432e81bd71010d6fe4fe08a320d42af9c2bdfdb643ac0d9b8112a1c9a9ea5a93",
+    "cmd/anv/podman_capability_test.go": "868103d0e268ea2a7b1bb18ff68dc917018798366e4c0810d2d10ec505fd7e78",
+    "cmd/anv/work_changes_test.go": "f64802d2005d004c0de8b8233f184f6d63ce2caaac2f1c4a1958129f69c95643",
+    "docs/BACKEND_CHECKS.md": "d35305d77517b46c0104512f040d055b0f466a482413ddd4a49e7aa21b924f00"
+  },
+  "unchanged_reference_sha256": {
+    "internal/guard/podman_capability.go": "84d6c02e12d72d42816439d03d8a6e664b374652bab0d44f9f24377a4a955099",
+    "internal/guard/podman_work_linux.go": "3f98e6e912f5718bdc0fdaaffe0ebd6e27bf08181cb1158a6688dc298d4a1e67",
+    "internal/guard/podman_work_cleanup_linux.go": "1925119e3cdc490fe01950e5b12f5c0d1ff3c3775225342c1390f1d6d859ef22",
+    "internal/guard/podman_operations.go": "aac1033aaf8db738ea0c9b9e6fcb674f74e90d13e467f7f85b7659edf24557de",
+    "internal/guard/podman_exec.go": "adbbb973e383d7ccd762dfdec14d7a6d1e3291c4ba4f009a989bb4f9d90c8424",
+    "internal/guard/podman_provider.go": "e9718eba62496e5c9f79fa63cf69e6243ddad9030101d77ef894bca44bdcb991",
+    "harness/podman_discovery.py": "3cbde297776cbaa31b186cb7aa2683a92e48d3a0acf09ae66cce72234eb7e8a0",
+    ".github/workflows/podman-work.yml": "ed22e2b2c0c20f54d255102e60887e1aefd89210b5f2c1f26b9931627dec7161"
+  },
+  "reviewer_artifact_sha256": {
+    "/workspace/scratch/anv-170-backend-final-cg98rzge/controls.json": "be7b33821ba4d3774f7d7d160d27eb75e29c243cc7859bf691a5d1a5cfcd7af8",
+    "/workspace/scratch/anv-170-backend-final-cg98rzge/focused.log": "2f79052e9927f5b147755a726d478e1d82ecce03ac8deaa9c93440c3f9c91a8b",
+    "/workspace/scratch/anv-170-backend-final-cg98rzge/two-minute-session.log": "9ab0bb6f2563f670d1b5f8387a59c30965ef59561b74a714862c504912fe0ea1",
+    "/workspace/scratch/anv-170-backend-final-cg98rzge/lost-parent-deadline.log": "eb40d5c1902e5232b967d6eecdbf5b16bd4fe95b29be9ab6401c275a542538ab",
+    "/workspace/scratch/anv-170-backend-final-cg98rzge/uncancelled-child.log": "247dacf19191bc147383f6bcd008a9a0ea41acd6ac147aeac863b809e0007255",
+    "/workspace/scratch/anv-170-backend-final-cg98rzge/unchanged-reference-hashes.json": "c11fe9148697bd55bc2d8a46d3fb0928bb82e856af256b71a75a77b9218153ce"
+  },
+  "captured_evidence_sha256": {
+    "/workspace/attachments/ac0f5b57-77e5-457c-a410-94aadfd2d3cb/170-168-podman-amd64-legacy.zip": "0c0fb4bd537e18df80db4312d7241b3a12fb63ca2a52396da31f8f18b981b7c2",
+    "/workspace/scratch/170-legacy-report.json": "5d13f493979c416b441232d255973a36399cb0a321627dca74050dd3135ba224"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-170-backend-final.md",
+    "sha256": "5a099b3169fed848760941e2d6884b9303a55f8a8f2103a73c14bb70b7f107c0"
+  },
+  "independent_result": "focused race PASS 1.444s; three targeted mutations detected; production textual parity confirmed",
+  "limits": "No actual native/provider/cancellation-cleanup or full-product qualification; historical failure stage/cause unknown"
+}

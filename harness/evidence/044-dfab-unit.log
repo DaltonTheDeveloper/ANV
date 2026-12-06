@@ -1,0 +1,152 @@
+=== RUN   TestPodmanServiceCanonicalProvisionRefusals
+=== RUN   TestPodmanServiceCanonicalProvisionRefusals/duplicate
+=== RUN   TestPodmanServiceCanonicalProvisionRefusals/unknown
+=== RUN   TestPodmanServiceCanonicalProvisionRefusals/trailing
+=== RUN   TestPodmanServiceCanonicalProvisionRefusals/oversize
+=== RUN   TestPodmanServiceCanonicalProvisionRefusals/kind
+=== RUN   TestPodmanServiceCanonicalProvisionRefusals/generation
+=== RUN   TestPodmanServiceCanonicalProvisionRefusals/root
+=== RUN   TestPodmanServiceCanonicalProvisionRefusals/lease
+=== RUN   TestPodmanServiceCanonicalProvisionRefusals/architecture
+=== RUN   TestPodmanServiceCanonicalProvisionRefusals/tool
+=== RUN   TestPodmanServiceCanonicalProvisionRefusals/hash
+=== RUN   TestPodmanServiceCanonicalProvisionRefusals/roles
+=== RUN   TestPodmanServiceCanonicalProvisionRefusals/files
+--- PASS: TestPodmanServiceCanonicalProvisionRefusals (0.02s)
+    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/duplicate (0.00s)
+    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/unknown (0.00s)
+    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/trailing (0.00s)
+    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/oversize (0.00s)
+    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/kind (0.00s)
+    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/generation (0.00s)
+    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/root (0.00s)
+    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/lease (0.00s)
+    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/architecture (0.00s)
+    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/tool (0.00s)
+    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/hash (0.00s)
+    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/roles (0.00s)
+    --- PASS: TestPodmanServiceCanonicalProvisionRefusals/files (0.00s)
+=== RUN   TestPodmanServiceCommandsExcludeAmbientConfiguration
+--- PASS: TestPodmanServiceCommandsExcludeAmbientConfiguration (0.00s)
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.arch/missing
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.arch/null
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.arch/foreign
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupManager/missing
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupManager/null
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupManager/foreign
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupVersion/missing
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupVersion/null
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupVersion/foreign
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.serviceIsRemote/missing
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.serviceIsRemote/null
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.serviceIsRemote/foreign
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.rootless/missing
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.rootless/null
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.rootless/foreign
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompEnabled/missing
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompEnabled/null
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompEnabled/foreign
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompProfilePath/missing
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompProfilePath/null
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompProfilePath/foreign
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.ociRuntime.path/missing
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.ociRuntime.path/null
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.ociRuntime.path/foreign
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.conmon.path/missing
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.conmon.path/null
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/host.conmon.path/foreign
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.configFile/missing
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.configFile/null
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.configFile/foreign
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.graphDriverName/missing
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.graphDriverName/null
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.graphDriverName/foreign
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.graphRoot/missing
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.graphRoot/null
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.graphRoot/foreign
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.runRoot/missing
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.runRoot/null
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.runRoot/foreign
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.volumePath/missing
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.volumePath/null
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.volumePath/foreign
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.transientStore/missing
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.transientStore/null
+=== RUN   TestPodmanServiceReadinessRequiresIndependentProvision/store.transientStore/foreign
+--- PASS: TestPodmanServiceReadinessRequiresIndependentProvision (0.04s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.arch/missing (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.arch/null (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.arch/foreign (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupManager/missing (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupManager/null (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupManager/foreign (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupVersion/missing (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupVersion/null (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.cgroupVersion/foreign (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.serviceIsRemote/missing (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.serviceIsRemote/null (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.serviceIsRemote/foreign (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.rootless/missing (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.rootless/null (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.rootless/foreign (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompEnabled/missing (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompEnabled/null (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompEnabled/foreign (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompProfilePath/missing (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompProfilePath/null (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.security.seccompProfilePath/foreign (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.ociRuntime.path/missing (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.ociRuntime.path/null (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.ociRuntime.path/foreign (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.conmon.path/missing (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.conmon.path/null (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/host.conmon.path/foreign (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.configFile/missing (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.configFile/null (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.configFile/foreign (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.graphDriverName/missing (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.graphDriverName/null (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.graphDriverName/foreign (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.graphRoot/missing (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.graphRoot/null (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.graphRoot/foreign (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.runRoot/missing (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.runRoot/null (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.runRoot/foreign (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.volumePath/missing (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.volumePath/null (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.volumePath/foreign (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.transientStore/missing (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.transientStore/null (0.00s)
+    --- PASS: TestPodmanServiceReadinessRequiresIndependentProvision/store.transientStore/foreign (0.00s)
+=== RUN   TestPodmanServicePrivateRootWritesAndReplacement
+--- PASS: TestPodmanServicePrivateRootWritesAndReplacement (0.01s)
+=== RUN   TestPodmanServiceUnsupportedOwnerRefusesBeforeSetup
+--- PASS: TestPodmanServiceUnsupportedOwnerRefusesBeforeSetup (0.00s)
+=== RUN   TestPodmanServiceFreshOwnedSocketHardening
+--- PASS: TestPodmanServiceFreshOwnedSocketHardening (0.00s)
+=== RUN   TestPodmanServiceExactHomeAndHooksContents
+--- PASS: TestPodmanServiceExactHomeAndHooksContents (0.00s)
+=== RUN   TestReviewControlledServiceAttemptBlocking
+--- PASS: TestReviewControlledServiceAttemptBlocking (0.00s)
+=== RUN   TestReviewServiceInitAndLoadAliasPoliciesAgree
+--- PASS: TestReviewServiceInitAndLoadAliasPoliciesAgree (0.00s)
+=== RUN   TestReviewServiceExactHomeEntryKinds
+=== RUN   TestReviewServiceExactHomeEntryKinds/exact
+=== RUN   TestReviewServiceExactHomeEntryKinds/missing
+=== RUN   TestReviewServiceExactHomeEntryKinds/directory
+=== RUN   TestReviewServiceExactHomeEntryKinds/symlink
+=== RUN   TestReviewServiceExactHomeEntryKinds/unexpected-rpmdb
+--- PASS: TestReviewServiceExactHomeEntryKinds (0.01s)
+    --- PASS: TestReviewServiceExactHomeEntryKinds/exact (0.00s)
+    --- PASS: TestReviewServiceExactHomeEntryKinds/missing (0.00s)
+    --- PASS: TestReviewServiceExactHomeEntryKinds/directory (0.00s)
+    --- PASS: TestReviewServiceExactHomeEntryKinds/symlink (0.00s)
+    --- PASS: TestReviewServiceExactHomeEntryKinds/unexpected-rpmdb (0.00s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/internal/guard	1.105s
+=== RUN   TestRuntimeStateCLIInitializationAndScope
+--- PASS: TestRuntimeStateCLIInitializationAndScope (0.01s)
+PASS
+ok  	github.com/DaltonTheDeveloper/ANV/cmd/anv	1.022s

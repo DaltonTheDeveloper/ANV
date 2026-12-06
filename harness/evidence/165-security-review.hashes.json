@@ -1,0 +1,30 @@
+{
+  "review": "phase165 final bounded seven-source independent security review",
+  "baseline": "2b3b698710ff4868ad5b2b6776c6855e78f19cb8",
+  "files": {
+    "internal/guard/work_changes_native_linux.go": "c3f84b1cc6e3f5e1884eab29698cce6aeef63bf39fcc6f204fb7587753cd50f4",
+    "internal/guard/kernel_session.go": "41429816da280c652eb32a9663517bd1df6d7880cff49fad503393da53b187c1",
+    "internal/guard/podman_provider.go": "e9718eba62496e5c9f79fa63cf69e6243ddad9030101d77ef894bca44bdcb991",
+    "internal/guard/work_changes_diagnostics_linux_test.go": "fb4ba48f5cda101b424f3b886584083460e4447d14a83cf3c84a46f9563a2160",
+    "internal/guard/kernel_session_diagnostics_test.go": "d4ed6a3402ad3b01ba2d7048e138862c06d97c2b25624a117c06bdf3c5d5d1d6",
+    "harness/reviewed_controls.py": "14e22905604e84fce63a60b06e6a8b000ee7aafae4bf7709c01cb64eb98a3de8",
+    "internal/guard/podman_live_publication_test.go": "11a9cfede103a0313d064a7ecb94fefb5b459686ecda43616b09e6be65611432"
+  },
+  "context_contract_sha256": "02fe46509274096403356b3db3610fdd53ba866cab2dc439b088ab5a3fd5bbfe",
+  "artifacts": {
+    "/workspace/scratch/anv-165-security-controls/initial-six.hashes.json": "64d55e372e98ca5352cf777f18bafd7a0b337db3ec8bc287d72827e05fdb8a44",
+    "/workspace/scratch/anv-165-security-controls/initial-close-finding-fragment.txt": "c7c8c1ca21f0d5a79c00ac9b2eb6f9540fc40f0968c29bf893048ce125cddb00",
+    "/workspace/scratch/anv-165-security-controls/source/internal/guard/security165_test.go": "9d862ff32a2cde0103508c68f5eb40cde586c67cab9c645884ec8d0f1a558f21",
+    "/workspace/scratch/anv-165-security-controls/go-controls.log": "baf866ff57a187da77d9e3c9f66b91f1ef9adf27fb12db4361e753d2ef121a6c",
+    "/workspace/scratch/anv-165-security-controls/boundary-pin.log": "f1847e4099c531941cfabeeca5566ffd8ce9c4c2a47c210f0cb9e0963e3ee8f6",
+    "/workspace/scratch/anv-165-security-controls/project_source.go": "dcaf4471d3fddc8aaefb953222a89ba111348295d74f31cb41e3a13a2e271a8d",
+    "/workspace/scratch/anv-165-security-controls/source-projection.json": "dc145b3a954ee3af6be4a57256bc82bdc5ce6b313cefc9b510251809b39ce220",
+    "/workspace/scratch/anv-165-security-controls/projection_mutations.py": "20e1549ac4095fa3ce79645c1e3d44aa4c1dfd55375bb86bf9e85810052973dc",
+    "/workspace/scratch/anv-165-security-controls/projection-mutations.json": "494f51bf8406be457ff1750df9e7a91d1a76ada27db938bec8fbc5e00c938775"
+  },
+  "report": {
+    "path": "/workspace/scratch/anv-165-security-final.md",
+    "sha256": "95d067a310976673bf897c8d3990ccc3438fa8cdd3bdd624e405c6f9b258eb90"
+  },
+  "scope": "source/offline diagnostics only; no native/provider/root acceptance"
+}

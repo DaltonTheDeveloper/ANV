@@ -1,0 +1,18 @@
+{
+  "classification": "SYNTHETIC_GIT_TEST_ASSUMED_OWNER_ONLY",
+  "actual_root_native_mac": false,
+  "rows": [
+    {
+      "case": "command-only",
+      "exit_code": 128,
+      "stderr": "fatal: detected dubious ownership in repository at '/tmp/anv-git-owner-control-v4qf1y3e/source/.git'\nTo add an exception for this directory, call:\n\n\tgit config --global --add safe.directory /tmp/anv-git-owner-control-v4qf1y3e/source/.git\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\n"
+    },
+    {
+      "case": "fixture-config",
+      "exit_code": 0,
+      "stderr": ""
+    }
+  ],
+  "original_global_config_modified": false,
+  "fixture_config_safe_entries": "exact source and its .git only"
+}

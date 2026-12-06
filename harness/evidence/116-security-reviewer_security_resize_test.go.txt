@@ -1,0 +1,64 @@
+//go:build linux
+package guard
+import (
+ "bufio"
+ "context"
+ "fmt"
+ "io"
+ "os"
+ "os/exec"
+ "os/signal"
+ "sync"
+ "syscall"
+ "testing"
+ "time"
+)
+
+func TestSecurityResizeOwnedProcessStop(t *testing.T) {
+ if os.Getenv("ANV_SECURITY_RESIZE_HELPER")=="1" {
+  updates:=make(chan os.Signal,1)
+  signal.Notify(updates,syscall.SIGWINCH)
+  defer signal.Stop(updates)
+  fmt.Fprintln(os.Stdout,"READY")
+  <-updates
+  fmt.Fprintln(os.Stdout,"OWNED_RESIZE_RECEIVED")
+  io.Copy(io.Discard,os.Stdin)
+  return
+ }
+ for _,cancelled:=range []bool{false,true} {
+  name:="normal";if cancelled{name="cancelled"}
+  t.Run(name,func(t *testing.T){
+   ctx,cancel:=context.WithTimeout(context.Background(),5*time.Second)
+   defer cancel()
+   c:=exec.CommandContext(ctx,os.Args[0],"-test.run=^TestSecurityResizeOwnedProcessStop$")
+   c.Env=[]string{"ANV_SECURITY_RESIZE_HELPER=1"}
+   input,e:=c.StdinPipe();if e!=nil{t.Fatal(e)}
+   output,e:=c.StdoutPipe();if e!=nil{input.Close();t.Fatal(e)}
+   if c.Start()!=nil{input.Close();t.Fatal("start own child")}
+   waited:=false
+   defer func(){cancel();input.Close();if !waited{c.Wait()}}()
+   scanner:=bufio.NewScanner(output)
+   if !scanner.Scan()||scanner.Text()!="READY"{t.Fatal("own receiver readiness")}
+   terminal:=&workTerminal{}
+   stop:=terminal.refreshResize(c.Process)
+   defer stop()
+   if !scanner.Scan()||scanner.Text()!="OWNED_RESIZE_RECEIVED"{t.Fatal("no actual resize signal")}
+   if cancelled {
+    cancel()
+    if err:=c.Wait();err==nil {t.Fatal("cancelled own child survived")}
+    waited=true
+   }
+   var joined sync.WaitGroup
+   joined.Add(8)
+   for i:=0;i<8;i++{go func(){defer joined.Done();stop()}()}
+   done:=make(chan struct{});go func(){joined.Wait();close(done)}()
+   select{case <-done:case <-time.After(time.Second):t.Fatal("stop did not join")}
+   if !cancelled {input.Close();if err:=c.Wait();err!=nil{t.Fatal("unexpected child outcome",err)};waited=true}
+   // A completed os.Process retains its original lifecycle, not an adopted PID.
+   if c.Process.Signal(syscall.SIGWINCH)!=os.ErrProcessDone{t.Fatal("completed process accepted signal")}
+   finishedStop:=terminal.refreshResize(c.Process)
+   time.Sleep(300*time.Millisecond)
+   finishedStop();finishedStop()
+  })
+ }
+}

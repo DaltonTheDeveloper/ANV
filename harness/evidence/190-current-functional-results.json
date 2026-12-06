@@ -1,0 +1,31 @@
+{
+  "source_head": "f3b2fe2fb15a9138a1bb59447c03aa1f5475200a",
+  "native_run_id": 47279163018,
+  "native_core_all_six": "PASS",
+  "native_owner_preparation": {
+    "linux/amd64": "PASS",
+    "linux/arm64": "PASS",
+    "darwin/amd64": "PASS",
+    "darwin/arm64": "PASS",
+    "windows/amd64": "FAIL trusted-tool combined predicate before checkpoint",
+    "windows/arm64": "FAIL trusted-tool combined predicate before checkpoint"
+  },
+  "windows_private_tool_failure_specific_reason": "unknown; new closed numeric diagnostics will distinguish",
+  "macos_package_fixture_both": "FAIL root sudo-list exit0 with exact denial; post-drop/package unexecuted",
+  "credential_free_run_id": 47279165563,
+  "native_online_policy": "PASS",
+  "actual_image_build": "PASS",
+  "actual_image_capability": "FAIL agent-exec 6.14s; exclusive cause unknown",
+  "actual_image_failure_artifact_id": 15815034821,
+  "actual_image_failure_zip_sha256": "f44345be69d1bb0403f4069259985091d6454233d3ff59e8df972dfedeb7c322",
+  "source_backed_codex_issue": "Pinned help emits startup warning when TMPDIR is ancestor of CODEX_HOME; sibling TMPDIR has clean stderr. Wrapper correction requires native acceptance.",
+  "provider_or_model_call": false,
+  "real_agent_workflow": "UNPASSED",
+  "full_product_completion": false,
+  "canceled_repeated_ci_runs": [
+    47279163019,
+    47279163005,
+    47279163013
+  ],
+  "canceled_scope": "Unchanged production Go and publication/Podman harness implementations since d6fa74c; cancellation is not qualification."
+}

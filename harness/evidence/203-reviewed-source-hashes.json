@@ -1,0 +1,19 @@
+{
+  "base_commit": "4f3906a89839db0f02d0a193e12d97357f9b7c01",
+  "files": {
+    "examples/online-agent/anv_codex_terminal.py": "c19faf3563628ba818dc8a91d771b45860bd10870a643c29d9fb1eb1239de8a6",
+    "examples/online-agent/anv-codex-agent-pty": "91ef52a53e41a0e7f7ad05d94e458b3fd45e079e932249859115c06e345b4326",
+    "examples/online-agent/anv-codex-tui-bootstrap": "992162808b0a2fa733fe7fc658feda8c35939bf2337c86072b3191cec0e04d3b",
+    "harness/test_codex_terminal_adapter.py": "ee2812b2300e72f4b7a672909b7fe30ff93512419a93ea7228eaeeafb1d0b209",
+    "harness/test_online_codex_pty_wrapper.py": "ebe0e3a83abfbe94f220d62cf004f9c346b8a24f7173dd49525585cd96eb9b4a",
+    "harness/test_codex_tui_bootstrap.py": "517768686dbc21a1102f98c79d304c4133d39379fe2c6fb8bbd4e24ad0f5ea56",
+    "internal/guard/codex_tui_acceptance_linux_test.go": "72c59ff248d567a1731acf53a064d01374e2770d41a44ebb8c53059031efcef2",
+    "cmd/anv/agent_work_pty_test.go": "3a2e99b3578ba2c142307827e3374b73b256203f5f1ed0480057b9806b65b8f2",
+    "cmd/anv/main.go": "3edc66bd72caed5fec8ff9dd199bd6491bbf04ae90095a54d8afb83834771051",
+    "cmd/anv/work_plan.go": "4a13b01b93e66366c91065a76477a8b2635db8e41ab7ec0d01bb8fb41d03beb4",
+    "cmd/anv/work_plan_pty_test.go": "a562d10aab4cbcb757e6a0c4ef3571465b40e36e93e681f9f6eca763d8778b15",
+    "docs/ONLINE_CODING.md": "c3e405a37375d0570d63570e0887af8751781f78ae629b77815805ecd3e8fbaa",
+    "docs/WORK_PLANS.md": "552ecefd64ee479413fcf530ed0865b25ebad859c952732ce28a97d7f3d28e9d"
+  },
+  "root_status_only_update": "docs/ONLINE_CODING.md introduction updated after implementation freeze; reviewed interactive usage unchanged"
+}
