@@ -42,6 +42,7 @@ type appFixture struct {
 	binding                      aa.WorkerBinding
 	host                         ssh.Signer
 	listener                     net.Listener
+	peer                         func(ssh.Channel) uint32
 }
 
 func applicationFixture(t *testing.T) *appFixture {
@@ -98,7 +99,7 @@ func applicationFixture(t *testing.T) *appFixture {
 	if e != nil {
 		t.Fatal(e)
 	}
-	return &appFixture{root, raw, sig, keyPath, profile, profileSHA, config, binding, host, listener}
+	return &appFixture{root, raw, sig, keyPath, profile, profileSHA, config, binding, host, listener, nil}
 }
 func (f *appFixture) verified(t *testing.T) aa.Verified {
 	t.Helper()
@@ -150,6 +151,13 @@ func (f *appFixture) server(t *testing.T, ops applicationOperations, mutate func
 					return
 				}
 				req.Reply(true, nil)
+				if f.peer != nil {
+					status := f.peer(channel)
+					channel.SendRequest("exit-status", false, ssh.Marshal(struct{ Status uint32 }{status}))
+					channel.Close()
+					done <- nil
+					return
+				}
 				ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 				var out io.Writer = channel
 				if mutate != nil {
@@ -160,6 +168,7 @@ func (f *appFixture) server(t *testing.T, ops applicationOperations, mutate func
 				status := uint32(0)
 				if e != nil {
 					status = 1
+					channel.Stderr().Write(WorkerFailureRecord(e))
 				}
 				channel.SendRequest("exit-status", false, ssh.Marshal(struct{ Status uint32 }{status}))
 				channel.Close()

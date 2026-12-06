@@ -28,6 +28,52 @@ const trustedApplicationFailed = "guarded trusted application completed: failed;
 // It is an owner outcome classification, never a guest numeric exit status.
 var errTrustedApplicationCheckedFalse = errors.New("checked trusted application false outcome")
 
+// Retain only the backend's validated fixed-code record, never an original
+// error/cause/string. In particular this cannot carry or unwrap the private
+// fully-finalized-false singleton, raw transport output or a guard error.
+type trustedApplicationDiagnosticFailure struct {
+	owner, worker []byte
+}
+
+func (*trustedApplicationDiagnosticFailure) Error() string { return ta.Err.Error() }
+func (*trustedApplicationDiagnosticFailure) Unwrap() error { return ta.Err }
+
+func trustedApplicationFailure(err error) error {
+	if err == nil {
+		return nil
+	}
+	if known, ok := err.(*trustedApplicationDiagnosticFailure); ok {
+		return known
+	}
+	owner, worker := ta.FailureRecord(err), ta.WorkerFailureRecord(err)
+	if len(owner) > ta.FailureRecordLimit || len(worker) > ta.FailureRecordLimit || len(owner) == 0 && len(worker) == 0 || len(owner) != 0 && len(worker) != 0 {
+		return ta.Err
+	}
+	return &trustedApplicationDiagnosticFailure{bytes.Clone(owner), bytes.Clone(worker)}
+}
+
+// Records are emitted only for the matching new role. Recognition says only
+// that a failure hint was available, never that a write or any action succeeded.
+// A partial/broken diagnostic stays an exit1 refusal; no raw fallback is used.
+func renderTrustedApplicationFailure(args []string, err error, out io.Writer) bool {
+	known, ok := err.(*trustedApplicationDiagnosticFailure)
+	if !ok || known == nil || out == nil {
+		return false
+	}
+	var raw []byte
+	switch {
+	case len(args) == 7 && args[0] == "trusted-app-run":
+		raw = known.owner
+	case len(args) == 2 && args[0] == "trusted-app-worker" && args[1] == ta.ConfigPath:
+		raw = known.worker
+	}
+	if len(raw) == 0 || len(raw) > ta.FailureRecordLimit {
+		return false
+	}
+	_, _ = out.Write(raw)
+	return true
+}
+
 // This private test seam preserves the real backend's opaque currentness fence.
 // Production obtains both fields only from a checked trustedapplication.Outcome.
 type trustedApplicationCompleted struct {
@@ -41,7 +87,7 @@ func runTrustedApplication(ctx context.Context, args []string, in io.Reader, out
 	return runTrustedApplicationUsing(ctx, args, in, out, func(ctx context.Context, profile, expected string, attempt *vault.ApplicationAttempt, unlock string) (trustedApplicationCompleted, error) {
 		result, e := ta.Run(ctx, profile, expected, attempt, unlock)
 		if e != nil {
-			return trustedApplicationCompleted{}, ta.Err
+			return trustedApplicationCompleted{}, trustedApplicationFailure(e)
 		}
 		return trustedApplicationCompleted{result.Succeeded(), result.Current}, nil
 	})
@@ -160,7 +206,7 @@ func runTrustedApplicationUsing(ctx context.Context, args []string, in io.Reader
 			return ta.Err
 		}
 		if args[0] == "trusted-app-worker" {
-			return ta.Serve(ctx, args[1], in, out)
+			return trustedApplicationFailure(ta.Serve(ctx, args[1], in, out))
 		}
 		raw, e := ta.Describe(ctx, args[1])
 		if e != nil {
@@ -310,7 +356,10 @@ func executeTrustedApplicationPlan(ctx context.Context, args []string, out io.Wr
 	// Reservation is deliberately spent even if connection/admission/intake or
 	// cancellation later fails. This route never retries or refunds an attempt.
 	completed, e := execute(ctx, args[2], args[3], attempt, args[6])
-	if e != nil || completed.current == nil || ctx.Err() != nil {
+	if e != nil {
+		return trustedApplicationFailure(e)
+	}
+	if completed.current == nil || ctx.Err() != nil {
 		return ta.Err
 	}
 	current := func() bool {

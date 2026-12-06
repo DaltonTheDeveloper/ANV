@@ -1,0 +1,37 @@
+{
+  "kind": "anv-trusted-application-cli-diagnostic-independent-review-1",
+  "verdict": "no-confirmed-cli-scoped-blocker",
+  "cli_manifest_sha256": "f114bfa054fbb3b0a06d57565feca431dd418e4544cb71aa27fbe6f0d8dd8f64",
+  "files": [
+    {
+      "bytes": 14205,
+      "path": "cmd/anv/trusted_application.go",
+      "sha256": "aa5cf3f19d9dc9f7764798bd7ec420c5642b5b570cc9ffc83e40d02e051fed90"
+    },
+    {
+      "bytes": 22222,
+      "path": "cmd/anv/trusted_application_test.go",
+      "sha256": "55e047daa3431886e61f1e2105bd1841a88791638ada6f652d0fd226ee0b01c1"
+    },
+    {
+      "bytes": 28894,
+      "path": "cmd/anv/main.go",
+      "sha256": "e6d21d9a99dcaa29e135c98a52cf5a24d4476c2a2e0481ad4e72c4f14ba391bf"
+    }
+  ],
+  "domain_sha256": "f0320705e1011a33f296e13bee6f9fbff09a1d9dbcb33b672fdbb6b548858602",
+  "dependency_snapshot": {
+    "internal/trustedapplication/failure.go": "fcf145a976233eedc5c645f25203bf338ad6e0419db8fb5a8afab834ebc41afb",
+    "internal/trustedapplication/client.go": "01f5083a1b476f70107a8f20c90635a4f48e5872117aa0db71c60693841b1383",
+    "internal/trustedapplication/worker.go": "eedd20c004c559657d4de2ec4db23db0311d1754eb90c8486909707af3d93b98",
+    "internal/guard/application_failure.go": "1bf115d0aadf5b3de4302ff2733f49ce6bc5fff98d2cce4dd445141915f4add6"
+  },
+  "final_coherent_core_freeze": "pending; recheck changed API seams only",
+  "focused_groups": 3,
+  "focused_race_seconds": 1.164,
+  "independent_control_sha256": "e21a365cdd58a87213fefa77f9b29f68056efce6768e5ea46c166223220c39e5",
+  "old_main_parity_except_new_role_renderer": true,
+  "ASCII_review_and_finalizer_byte_unchanged": true,
+  "hints_authorize_actions": false,
+  "source_edits_or_native_network_unlock_provider_model_history_execution": false
+}

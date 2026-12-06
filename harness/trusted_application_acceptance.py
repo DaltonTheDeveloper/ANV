@@ -36,6 +36,28 @@ REFUSAL=b'ANV: operation refused (invalid input, permissions, or incomplete feat
 NATIVE_MARKER=b'ANV_TRUSTED_APPLICATION_NATIVE_OVERLAP_PASS\n'
 DIGEST=re.compile('[0-9a-f]{64}')
 LIMIT=1<<20
+FAILURE_PREFIX=b'ANV_TRUSTED_APPLICATION_FAILURE '
+FAILURE_KIND='anv-guarded-application-failure-1'
+CLIENT_FAILURE_STAGES=frozenset('''unavailable attempt-begin owner-context approval owner-current profile profile-target
+transport-key tcp-dial handshake-deadline ssh-handshake session-deadline ssh-session stdin-pipe stdout-pipe
+worker-start hello-write ready-frame ready-binding lazy-resolver selected-validation selected-write input-close
+result-frame result-validation result-eof ssh-wait final-binding session-close client-close connection-close final-context'''.split())
+WORKER_FAILURE_STAGES=frozenset('''unavailable worker-entry worker-pipes worker-self worker-config worker-identity
+worker-admission hello-frame hello-binding approval approval-binding framing-closers worker-reservation state-directory
+guard-prepare bootstrap-binding ready-output selected-frame selected-binding-eof application-run application-close-current
+result-output worker-lease-close worker-context worker-self-close reservation-close application-defer-close session-context'''.split())
+GUARD_FAILURE_STAGES=frozenset('''unavailable guard-entry bootstrap-request state-root docker-config native-session
+image-policy image-inspect-read image-shape begin-journal create-arguments container-create container-id created-inspect-read
+created-inspect-policy created-journal created-daemon-current input-pipe output-pipe stderr-pipe start-client copied-pipe-close
+bootstrap-request-write bootstrap-ready-frame bootstrap-ready-binding capture-inspect capture-daemon-current capture-init-root
+capture-init-birth capture-init-pidfd capture-cgroup-path capture-cgroup-root capture-cgroup-root-stamp capture-cgroup-root-mount
+capture-domain-root capture-domain-file capture-domain-stamp capture-domain-mount capture-namespaces current-admission
+current-daemon current-init current-namespaces current-quotas current-domain current-context current-final-daemon ready-journal
+selected-admission selected-write selected-close outcome-frame outcome-binding outcome-eof stderr-join terminal-current
+terminal-inspect terminal-actor retirement-init retirement-root retirement-domain retirement-removed retirement-path
+retirement-identity terminal-journal container-remove container-remove-ack inventory-read inventory-shape cleanup-current
+cleanup-close final-context close-pipes close-native close-state inspect-base inspect-attach inspect-status inspect-code
+inspect-schema inspect-policy inspect-pid'''.split())
 
 
 class Refused(Exception):
@@ -82,6 +104,29 @@ def assert_status(code,streams,succeeded):
     # Exit 2 is the finalized OWNER boolean-false classification, never a guest
     # numeric status. Generic or late refusal remains exit 1 and cannot qualify.
     require(code==(0 if succeeded else 2) and streams['stderr']==b'')
+
+
+def refusal_hint(code,streams):
+    """Observe ONLY an exact failed-owner record, never progress or authority.
+
+    Unknown/malformed/oversize records propagate no hint. The failed command
+    stays failed; no raw diagnostic bytes enter the public receipt.
+    """
+    if type(code) is not int or code!=1 or not isinstance(streams,dict) or set(streams)!={'stdout','stderr'} or streams['stdout']!=b'':return None
+    raw=streams['stderr']
+    if not isinstance(raw,bytes) or not 0<len(raw)<=512+len(REFUSAL) or not raw.endswith(REFUSAL):return None
+    line=raw[:-len(REFUSAL)]
+    if not 0<len(line)<=512 or not line.startswith(FAILURE_PREFIX) or not line.endswith(b'\n'):return None
+    try:
+        value=closed_json(line[len(FAILURE_PREFIX):-1],512)
+        if not isinstance(value,dict) or set(value)!={'kind','client_stage','stderr_seen','worker_stage','guard_stage'}:return None
+        if value['kind']!=FAILURE_KIND or type(value['stderr_seen']) is not bool:return None
+        for key,allowed in [('client_stage',CLIENT_FAILURE_STAGES),('worker_stage',WORKER_FAILURE_STAGES),('guard_stage',GUARD_FAILURE_STAGES)]:
+            if not isinstance(value[key],str) or value[key] not in allowed:return None
+        observed={key:value[key] for key in ['kind','client_stage','stderr_seen','worker_stage','guard_stage']}
+        if line!=FAILURE_PREFIX+json.dumps(observed,separators=(',',':')).encode()+b'\n':return None
+        return observed
+    except Refused:return None
 
 
 def transport_seed(raw):
@@ -218,6 +263,8 @@ class Acceptance:
         item.update(outcome='completed',exit_code=code)
         for name,raw in streams.items():
             self.scan(raw);item[name+'_bytes']=len(raw);item[name+'_sha256']=sha(raw)
+        hint=refusal_hint(code,streams)
+        if hint is not None:item['refusal_hint']=hint
         # Never persist raw application/owner/test streams, even in private logs.
         return code,streams
 

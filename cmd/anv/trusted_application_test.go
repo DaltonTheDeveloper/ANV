@@ -8,6 +8,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -16,6 +17,7 @@ import (
 	"time"
 
 	aa "github.com/DaltonTheDeveloper/ANV/internal/applicationapproval"
+	"github.com/DaltonTheDeveloper/ANV/internal/guard"
 	"github.com/DaltonTheDeveloper/ANV/internal/securefs"
 	ta "github.com/DaltonTheDeveloper/ANV/internal/trustedapplication"
 	"github.com/DaltonTheDeveloper/ANV/internal/vault"
@@ -384,5 +386,117 @@ func TestTrustedApplicationCLICheckedFalseFinalization(t *testing.T) {
 	}
 	if errors.New(errTrustedApplicationCheckedFalse.Error()) == errTrustedApplicationCheckedFalse || errors.Is(ta.Err, errTrustedApplicationCheckedFalse) {
 		t.Fatal("text or generic refusal acquired sealed outcome authority")
+	}
+}
+
+func trustedApplicationOwnerFailureFixture(t *testing.T) error {
+	t.Helper()
+	f := newTrustedApplicationFixture(t)
+	f.prepare(t)
+	r, e := vault.PrivateRoot(f.private)
+	if e != nil {
+		t.Fatal("diagnostic fixture private root")
+	}
+	defer r.Close()
+	plan, pe := os.ReadFile(f.plan)
+	sig, se := os.ReadFile(f.signature)
+	if pe != nil || se != nil {
+		t.Fatal("diagnostic fixture signed public inputs")
+	}
+	attempt, e := vault.ReserveApplication(r, plan, sig)
+	if e != nil {
+		t.Fatal("diagnostic fixture one-use reservation")
+	}
+	// This real backend failure stops at a missing public profile. It neither
+	// connects to a worker nor reads an unlock key or selected environment.
+	_, failure := ta.Run(context.Background(), filepath.Join(f.owner, "missing-profile.json"), f.profileSHA, attempt, f.missingUnlock)
+	if failure == nil || len(ta.FailureRecord(failure)) == 0 || r.Close() != nil {
+		t.Fatal("real backend closed profile diagnostic unavailable")
+	}
+	return failure
+}
+
+func TestTrustedApplicationCLIFailureRecordsAreClosedRoleScopedAndCauseFree(t *testing.T) {
+	ownerFailure := trustedApplicationOwnerFailureFixture(t)
+	wantOwner := []byte("ANV_TRUSTED_APPLICATION_FAILURE {\"kind\":\"anv-guarded-application-failure-1\",\"client_stage\":\"profile\",\"stderr_seen\":false,\"worker_stage\":\"unavailable\",\"guard_stage\":\"unavailable\"}\n")
+	if !bytes.Equal(ta.FailureRecord(ownerFailure), wantOwner) {
+		t.Fatal("producer owner canonical fixed-domain packet changed")
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	workerFailure := ta.Serve(ctx, ta.ConfigPath, workPlanNoRead{}, &bytes.Buffer{})
+	wantWorker := []byte("ANV_TRUSTED_APPLICATION_WORKER_FAILURE {\"kind\":\"anv-guarded-application-worker-failure-1\",\"worker_stage\":\"worker-entry\",\"guard_stage\":\"unavailable\"}\n")
+	if workerFailure == nil || !bytes.Equal(ta.WorkerFailureRecord(workerFailure), wantWorker) {
+		t.Fatal("producer worker canonical fixed-domain packet changed")
+	}
+	ownerArgs := []string{"trusted-app-run", "private", "profile", "hash", "plan", "sig", "unlock"}
+	workerArgs := []string{"trusted-app-worker", ta.ConfigPath}
+	canary := "synthetic-private-path-argv-value-error-not-for-stderr"
+	for _, item := range []struct {
+		err    error
+		args   []string
+		other  []string
+		record []byte
+	}{{ownerFailure, ownerArgs, workerArgs, wantOwner}, {workerFailure, workerArgs, ownerArgs, wantWorker}} {
+		// Even an outer raw cause and guard.Err must be discarded. Otherwise
+		// main's old guard branch could render that raw cause after the hint.
+		raw := errors.Join(fmt.Errorf("%s: %w", canary, item.err), fmt.Errorf("%s: %w", canary, guard.Err))
+		closed := trustedApplicationFailure(raw)
+		if !errors.Is(closed, ta.Err) || errors.Is(closed, guard.Err) || closed == errTrustedApplicationCheckedFalse || strings.Contains(closed.Error(), canary) {
+			t.Fatal("raw cause or completion authority retained by diagnostic")
+		}
+		var stderr bytes.Buffer
+		if !renderTrustedApplicationFailure(item.args, closed, &stderr) || !bytes.Equal(stderr.Bytes(), item.record) || stderr.Len() > ta.FailureRecordLimit || bytes.Contains(stderr.Bytes(), []byte(canary)) {
+			t.Fatal("closed role-specific record framing/privacy")
+		}
+		if trustedApplicationFailure(closed) != closed {
+			t.Fatal("validated diagnostic lost at second CLI normalization seam")
+		}
+		for _, args := range [][]string{item.other, {"trusted-app-plan"}, {"remote-worker", ta.ConfigPath}, {"trusted-app-worker", "/etc/anv/remote-worker.json"}, nil} {
+			stderr.Reset()
+			if renderTrustedApplicationFailure(args, closed, &stderr) || stderr.Len() != 0 {
+				t.Fatal("diagnostic crossed role or old-command boundary")
+			}
+		}
+	}
+	for _, err := range []error{nil, ta.Err, guard.Err, errors.New(canary), errTrustedApplicationCheckedFalse} {
+		var stderr bytes.Buffer
+		if renderTrustedApplicationFailure(ownerArgs, err, &stderr) || stderr.Len() != 0 {
+			t.Fatal("untyped/generic/checked-false became a refusal record")
+		}
+		if err != nil && trustedApplicationFailure(err) != ta.Err {
+			t.Fatal("untyped backend error acquired a diagnostic/completion domain")
+		}
+	}
+}
+
+func TestTrustedApplicationCLIDiagnosticPropagationStaysFailureOnly(t *testing.T) {
+	failure := trustedApplicationOwnerFailureFixture(t)
+	f := newTrustedApplicationFixture(t)
+	f.prepare(t)
+	var stdout bytes.Buffer
+	// Real owner preflight/reservation plus the private adapter seam verifies
+	// propagation without another worker connection or selected-value intake.
+	e := runTrustedApplicationUsing(context.Background(), f.runArgs, workPlanNoRead{}, &stdout, func(context.Context, string, string, *vault.ApplicationAttempt, string) (trustedApplicationCompleted, error) {
+		return trustedApplicationCompleted{}, failure
+	})
+	if !errors.Is(e, ta.Err) || e == errTrustedApplicationCheckedFalse || stdout.Len() != 0 {
+		t.Fatal("diagnostic-only backend refusal produced an application outcome")
+	}
+	var stderr bytes.Buffer
+	if !renderTrustedApplicationFailure(f.runArgs, e, &stderr) || !bytes.Equal(stderr.Bytes(), ta.FailureRecord(failure)) {
+		t.Fatal("diagnostic lost at executable owner failure boundary")
+	}
+	for _, mode := range []string{"partial", "error"} {
+		var observed bytes.Buffer
+		writer := trustedApplicationWriter{func(raw []byte) (int, error) {
+			if mode == "error" {
+				return 0, io.ErrClosedPipe
+			}
+			return observed.Write(raw[:1])
+		}}
+		if !renderTrustedApplicationFailure(f.runArgs, e, writer) || e == errTrustedApplicationCheckedFalse {
+			t.Fatal("failed diagnostic write changed refusal classification")
+		}
 	}
 }

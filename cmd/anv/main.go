@@ -715,6 +715,9 @@ func main() {
 		if e == errTrustedApplicationCheckedFalse {
 			os.Exit(2)
 		}
+		if renderTrustedApplicationFailure(os.Args[1:], e, os.Stderr) && os.Args[1] == "trusted-app-worker" {
+			os.Exit(1)
+		}
 		var verified *verifiedPTYExit
 		if errors.As(e, &verified) && verified.status > 0 && verified.status < 125 {
 			os.Exit(verified.status)

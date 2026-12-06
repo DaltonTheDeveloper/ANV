@@ -1,0 +1,52 @@
+{
+  "kind": "anv-guarded-application-failure-security-review-1",
+  "verdict": "no scoped blocker",
+  "baseline": "663f2c58f4b1a108c2eeaabe862e5dd78b3cc414",
+  "author_manifest": "/workspace/scratch/anv-app-diagnostics-70tko9gz/source-hashes.json",
+  "author_manifest_sha256": "77e61088325df03951e1d3818d4f70ab47cf8deea8a4b3dd3483167977121034",
+  "domain_sha256": "f0320705e1011a33f296e13bee6f9fbff09a1d9dbcb33b672fdbb6b548858602",
+  "sources": [
+    {
+      "path": "internal/guard/application_failure.go",
+      "sha256": "1bf115d0aadf5b3de4302ff2733f49ce6bc5fff98d2cce4dd445141915f4add6"
+    },
+    {
+      "path": "internal/guard/application_failure_linux_test.go",
+      "sha256": "de22f402bc3a04f84cb899bf1634dca5b308586959b21cf34ec88b636e322264"
+    },
+    {
+      "path": "internal/guard/application_linux.go",
+      "sha256": "e0056dca92c12426d821823efef692a557176b729a0db96c5b6edba41e314819"
+    },
+    {
+      "path": "internal/trustedapplication/application_test.go",
+      "sha256": "cc42090c78f6c933a95cf4197b95351c83bfd27b613e63843c28e02a2624a3c4"
+    },
+    {
+      "path": "internal/trustedapplication/client.go",
+      "sha256": "01f5083a1b476f70107a8f20c90635a4f48e5872117aa0db71c60693841b1383"
+    },
+    {
+      "path": "internal/trustedapplication/failure.go",
+      "sha256": "fcf145a976233eedc5c645f25203bf338ad6e0419db8fb5a8afab834ebc41afb"
+    },
+    {
+      "path": "internal/trustedapplication/failure_test.go",
+      "sha256": "7a16b05109d1c82ed8fcc41c4696c95da336f991074d1f75b2b3cc2faf225f38"
+    },
+    {
+      "path": "internal/trustedapplication/worker.go",
+      "sha256": "eedd20c004c559657d4de2ec4db23db0311d1754eb90c8486909707af3d93b98"
+    }
+  ],
+  "independent_control": {
+    "path": "/workspace/scratch/anv-app-failure-security-3n69tf6k/work/internal/trustedapplication/security_failure_test.go",
+    "sha256": "2c9c1d968543a2ca8a51b8ba505d7607f3ccbe26bfa21693f7d2baf014658584"
+  },
+  "verification": {
+    "path": "/workspace/scratch/anv-app-failure-security-3n69tf6k/verification.json",
+    "sha256": "b528f4d9d5cfa5f0aba75bd4ed36f3c3945a51edf293cafb7b8fb1e920e22f34"
+  },
+  "native_acceptance": false,
+  "full_product_completion": false
+}

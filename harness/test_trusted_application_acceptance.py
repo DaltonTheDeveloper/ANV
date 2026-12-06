@@ -198,4 +198,82 @@ class TrustedApplicationControls(unittest.TestCase):
                 with self.subTest(mode=mode),self.assertRaises(app.Refused):app.public_reference_file(path,os.getuid())
 
 
+class RefusalHintControls(unittest.TestCase):
+    def setUp(self):
+        self.hint={'kind':'anv-guarded-application-failure-1','client_stage':'ready-frame','stderr_seen':True,
+                   'worker_stage':'guard-prepare','guard_stage':'bootstrap-ready-binding'}
+
+    def stderr(self,value=None):
+        return app.FAILURE_PREFIX+canonical(self.hint if value is None else value)+b'\n'+app.REFUSAL
+
+    def test_actual_owner_record_shape_is_failed_observation_only(self):
+        self.assertEqual(app.refusal_hint(1,{'stdout':b'','stderr':self.stderr()}),self.hint)
+        local=dict(self.hint,client_stage='profile',stderr_seen=False,worker_stage='unavailable',guard_stage='unavailable')
+        self.assertEqual(app.refusal_hint(1,{'stdout':b'','stderr':self.stderr(local)}),local)
+        producer=(b'ANV_TRUSTED_APPLICATION_FAILURE {"kind":"anv-guarded-application-failure-1",'
+                  b'"client_stage":"profile","stderr_seen":false,"worker_stage":"unavailable",'
+                  b'"guard_stage":"unavailable"}\n'+app.REFUSAL)
+        self.assertEqual(app.refusal_hint(1,{'stdout':b'','stderr':producer}),local)
+        for code in [0,2,True,None]:
+            self.assertIsNone(app.refusal_hint(code,{'stdout':b'','stderr':self.stderr()}))
+        self.assertIsNone(app.refusal_hint(1,{'stdout':app.FAILED,'stderr':self.stderr()}))
+        self.assertIsNone(app.refusal_hint(1,{'stdout':b'','stderr':app.REFUSAL}))
+        for succeeded,code in [(True,0),(False,2)]:
+            with self.assertRaises(app.Refused):
+                app.assert_status(code,{'stdout':app.SUCCEEDED if succeeded else app.FAILED,'stderr':self.stderr()},succeeded)
+
+    def test_exact_framing_key_order_and_canonical_bytes_required(self):
+        good=self.stderr()
+        reversed_keys=dict(reversed(list(self.hint.items())))
+        wrong_order=app.FAILURE_PREFIX+canonical(reversed_keys)+b'\n'+app.REFUSAL
+        duplicate=app.FAILURE_PREFIX+canonical(self.hint)[:-1]+b',"client_stage":"ready-frame"}\n'+app.REFUSAL
+        worker=b'ANV_TRUSTED_APPLICATION_WORKER_FAILURE '+canonical({'kind':'anv-guarded-application-worker-failure-1',
+                'worker_stage':'guard-prepare','guard_stage':'bootstrap-ready-binding'})+b'\n'+app.REFUSAL
+        for raw in [b'prefix '+good,good+b'late\n',app.REFUSAL+good,good.replace(b'\nANV:',b'\n\nANV:'),
+                    good.replace(b'\nANV:',b'\r\nANV:'),good+good,wrong_order,duplicate,worker,
+                    good.replace(b'"ready-frame"',b'"ready-\\u0066rame"'),
+                    app.FAILURE_PREFIX+json.dumps(self.hint,indent=2).encode()+b'\n'+app.REFUSAL]:
+            with self.subTest(raw=raw):self.assertIsNone(app.refusal_hint(1,{'stdout':b'','stderr':raw}))
+
+    def test_unknown_fields_types_enums_and_oversize_are_not_propagated(self):
+        variants=[dict(self.hint,extra='arbitrary private text'),dict(self.hint,kind='anv-other-domain-1'),
+                  dict(self.hint,stderr_seen=1),dict(self.hint,stderr_seen=None),
+                  dict(self.hint,client_stage=None),dict(self.hint,worker_stage=[]),
+                  dict(self.hint,guard_stage={'private':'text'})]
+        for field in ['client_stage','worker_stage','guard_stage']:
+            variants.append(dict(self.hint,**{field:'unknown-future-stage'}))
+        for value in variants:
+            with self.subTest(value=value):self.assertIsNone(app.refusal_hint(1,{'stdout':b'','stderr':self.stderr(value)}))
+        huge=app.FAILURE_PREFIX+b' '*513+b'\n'+app.REFUSAL
+        with mock.patch.object(app,'closed_json',side_effect=AssertionError('Oversize decode')):
+            self.assertIsNone(app.refusal_hint(1,{'stdout':b'','stderr':huge}))
+        for raw in [app.FAILURE_PREFIX+b'\xff\n'+app.REFUSAL,app.FAILURE_PREFIX+b'{\n'+app.REFUSAL]:
+            self.assertIsNone(app.refusal_hint(1,{'stdout':b'','stderr':raw}))
+
+    def test_every_frozen_enum_is_recognized_without_phase_authority(self):
+        for field,allowed in [('client_stage',app.CLIENT_FAILURE_STAGES),('worker_stage',app.WORKER_FAILURE_STAGES),
+                              ('guard_stage',app.GUARD_FAILURE_STAGES)]:
+            for stage in allowed:
+                value=dict(self.hint,**{field:stage})
+                self.assertEqual(app.refusal_hint(1,{'stdout':b'','stderr':self.stderr(value)}),value)
+        self.assertNotIn('ready',self.hint);self.assertNotIn('cleanup_authority',self.hint)
+
+    def test_command_keeps_scans_before_optional_enum_propagation_and_never_raw_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            args=SimpleNamespace(owner_uid=1000,owner_gid=1000,image='image',agent_image='agent',manifest_sha='manifest',
+                binary_sha='binary',installer_sha='installer',guard_control_sha='control')
+            accepted=app.Acceptance(Path(temporary),args)
+            with mock.patch.object(app,'bounded_native_run',return_value=(1,{'stdout':b'','stderr':self.stderr()})):
+                accepted.command('selected-a-run',['inert'])
+            self.assertEqual(accepted.commands[-1]['refusal_hint'],self.hint)
+            self.assertFalse(accepted.report['qualification_pass'])
+            self.assertEqual(list(accepted.admin.iterdir()),[])
+            # A recognized enum string is used solely as an inert leak canary:
+            # the existing scan must run before even a valid hint is attached.
+            accepted.sensitive=[b'bootstrap-ready-binding']
+            with mock.patch.object(app,'bounded_native_run',return_value=(1,{'stdout':b'','stderr':self.stderr()})),self.assertRaises(app.Refused):
+                accepted.command('selected-a-run',['inert'])
+            self.assertNotIn('refusal_hint',accepted.commands[-1])
+
+
 if __name__=='__main__':unittest.main()
