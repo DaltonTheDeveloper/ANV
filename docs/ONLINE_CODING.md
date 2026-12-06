@@ -17,7 +17,9 @@ Actual source059818e empty-auth/network-none Codex UI now passes startup,
 whole-stream production filtering, owner Ctrl-C exit, EOF/join, terminal
 restoration and guard cleanup. Its source-backed fixed mode queries stay inside
 the guest. This qualifies the offline UI component. The same run's separate
-SSH pre-auth fixture still refuses a shell warning, so the whole run is failed.
+SSH pre-auth fixture refused a shell warning, so that historical run remains failed.
+The protected SSH execution route now passes readiness and exact retirement at
+source8824; the earlier warning's cause remains unproven.
 No authenticated application result or full native/VM/WSL2 acceptance is claimed.
 Full release remains BLOCKED; the complete contract still applies.
 
@@ -79,7 +81,9 @@ references, and the explicit signed projection contains only reviewed public
 files. Record the snapshot digest printed by the last command. The agent does
 not get an unlock/signing key, vault, original dotenv, host directory/socket,
 project environment or automatic reference resolver. Test code must use mocks or
-synthetic values; secret-bearing trusted application execution is separate work.
+synthetic values. Separately approved secret-bearing execution uses the
+[trusted-application workflow](TRUSTED_APPLICATIONS.md), whose first actual
+native run currently refuses; it is not yet qualified for application use.
 
 Create a bound change plan with `project-change-plan`, explicitly listing allowed
 new/deleted paths, as in [reviewed changes](design/NATIVE_REVIEWED_WORKSPACE.md).
@@ -152,9 +156,9 @@ added. A wrapper run directly outside ANV does not attest an admitted sandbox.
 ## Interactive terminal path under verification
 
 The explicit interactive profile and pinned remote command are implemented.
-Actual Linux guarded tool interaction passes, and empty-auth Codex TUI startup
-and controlled exit work; the production display filter rejects startup query
-compatibility. That repair and authenticated app acceptance remain required,
+Actual Linux guarded tool interaction and empty-auth Codex TUI startup, production
+filtering, controlled exit, owner restoration and guard cleanup pass. Authenticated
+application edit/test and the full native/backend terminal matrix remain required,
 separate from the test account binding. Use the finite workflow above
 for its existing independently scoped behavior; a successful terminal component
 test does not qualify a real coding session.
@@ -193,7 +197,9 @@ pinned Codex startup queries and supplies fixed replies inside its private PTY;
 no query reaches the owner terminal. Clipboard controls and unknown host modes
 remain refused. This conservative virtual profile does not advertise Kitty or
 focus events, and has bounded queues and16MiB input/output streams per session.
-Actual SDK compatibility with this adapter is still under native verification. POSIX display starts in UTF-8 mode and
+The recorded actual offline SDK startup/exit control passes with this adapter;
+authenticated sessions and the wider compatibility matrix remain unqualified.
+POSIX display starts in UTF-8 mode and
 finishes in a documented neutral cursor/paste/synchronized-output baseline.
 Native kernel terminal modes and owned handles are checked and restored;
 unknown prior emulator state or encoding is not snapshotted or reconstructed.

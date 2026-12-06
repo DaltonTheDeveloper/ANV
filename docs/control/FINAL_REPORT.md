@@ -1,6 +1,6 @@
 # Current ANV product report
 
-**Full cross-platform v0.1: BLOCKED. Goal active. All 80 mandatory aggregate gates remain pending.** Continue on `feat/anv-v0.1-verification` and draft [PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2). No merge or publication is authorized.
+**Full cross-platform v0.1: BLOCKED. Paused at the owner's request. All 80 mandatory aggregate gates remain pending.** Resume from the [exact checkpoint](PAUSE_CHECKPOINT.md) on `feat/anv-v0.1-verification` and draft [PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2). No merge or publication is authorized.
 
 ## Developer outcomes
 

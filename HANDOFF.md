@@ -1,5 +1,7 @@
 # ANV active handoff
 
+**Paused for tonight at the owner's request on 2026-12-06. Resume only when explicitly instructed.** Preserve all work and the six existing interrupted agents. Read the [exact pause checkpoint](docs/control/PAUSE_CHECKPOINT.md) before continuing; no next native run or retirement correction is implemented yet.
+
 Continue on `feat/anv-v0.1-verification` and existing draft [PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2). Pull before editing. No merge, publication, force push or subset-as-finished claim is authorized.
 
 Read [AGENTS.md](AGENTS.md), [current report](docs/control/FINAL_REPORT.md), [release gate](RELEASE_GATE.json), and the [unchanged 80-gate contract](harness/COMPLETION_CONTRACT.json). Goal active; full cross-platform release BLOCKED; all 80 aggregate gates remain pending.

@@ -1,6 +1,6 @@
 # Developer workflow review brief
 
-Same branch `feat/anv-v0.1-verification`, draft [PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2). Full cross-platform v0.1 BLOCKED; goal active; all 80 gates unchanged/pending. No merge or publication authorized.
+Same branch `feat/anv-v0.1-verification`, draft [PR #2](https://github.com/DaltonTheDeveloper/ANV/pull/2). Full cross-platform v0.1 BLOCKED; work paused at the owner's request; all 80 gates unchanged/pending. No merge or publication authorized. Resume from the [exact checkpoint](PAUSE_CHECKPOINT.md).
 
 ## Review actual developer outcomes
 
@@ -9,7 +9,8 @@ Same branch `feat/anv-v0.1-verification`, draft [PR #2](https://github.com/Dalto
 - Actual empty-auth/network-none Codex UI startup/filter/input-exit/restore/cleanup passes. Finite and saved interactive owner coding pipelines are implemented; authenticated application edit/test remains unexecuted.
 - Latest real-mode [run 47342246717](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47342246717) receives an empty designated `ANV_TEST_OPENAI_API_KEY` binding. No model request occurs. Do not repeat unchanged empty-binding checks.
 - Optional approved public npm cache/Node tooling connects dependency installation to the same agent image. Three native install/test, lifecycle opt-in and cache-miss controls pass on each AMD64/ARM64 host at `93e985a`; owner cache preparation only hashes/copies raw public archives.
-- Current Podman finite discovery has two Work failures with intentional retention and 22 passing jobs. Diagnose the fresh failures without replaying historical bundles or weakening cleanup requirements.
+- Targeted Podman finite followup passes on both architectures; earlier cause remains unproven. Source663 automatic finite workflow passes. A new ARM64 signed-hangup job fails during service readiness before any PTY/Work; its fresh selected public receipt is under separate diagnosis.
+- Guarded trusted-application import/install/plan/approval/selected-only execution is implemented and independently reviewed. First actual AMD64 run663 refuses at selected-A after successful setup. Reviewed failure-only diagnostics are pushed at e38d040; targeted run47618520346 also refuses with guard hint retirement-removed. Its fresh public receipt was inspected once. Kernfs link-count assumptions have a source-established defect; correction/native controls remain pending. No application/cleanup is qualified. See [fresh result](../../harness/evidence/216-trusted-application-diagnostic-result.md).
 
 ## Find mistakes and speed up useful work
 
