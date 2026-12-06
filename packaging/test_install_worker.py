@@ -31,12 +31,100 @@ def raw(value):return json.dumps(value,separators=(',',':')).encode()
 
 class WorkerInstallerTests(unittest.TestCase):
     def setUp(self):
+        worker.configure_role('coding');self.addCleanup(worker.configure_role,'coding')
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
         self.base=Path(self.temp.name)
 
     def args(self):
         return ['--binary',str(self.base/'anv'),'--binary-sha','a'*64,'--image','sha256:'+'b'*64,
                 '--transport-public-key',str(self.base/'transport.pub'),'--listen-address','127.0.0.1','--port','2222']
+
+    def application_args(self):
+        return self.args()+['--role','application','--application-authority',str(self.base/'owner.pub'),
+            '--application-authority-sha',worker.digest(bytes(range(32))),
+            '--application-manifest','d'*64,'--application-data-keys','APP_A,APP_B']
+
+    def test_application_role_requires_explicit_public_approval_and_refuses_mixed_modes_before_io(self):
+        with mock.patch.object(worker,'read_regular',side_effect=AssertionError('input read before native admission')):
+            args=worker.parse(self.application_args())
+            self.assertEqual(args.role,'application');self.assertEqual(args.application_data_keys,['APP_A','APP_B'])
+            self.assertEqual(worker.parse(self.args()).role,'coding')
+            bad=[self.args()+['--role','application'],self.args()+['--role','other'],
+                 self.application_args()+['--online-policy',str(self.base/'p'),'--online-policy-sha','e'*64],
+                 self.application_args()+['--role','coding'],
+                 self.args()+['--application-manifest','d'*64]]
+            for flag in ['--application-authority','--application-authority-sha','--application-manifest','--application-data-keys']:
+                value=self.application_args();at=value.index(flag);del value[at:at+2];bad.append(value)
+            for value in bad:
+                with self.subTest(flags=value[12::2]),self.assertRaises(worker.Refused):worker.parse(value)
+        for value in ['PATH','LD_PRELOAD','pythonpath','NODE_OPTIONS','HOME','ENV','SSH_AUTH_SOCK',
+                      '_RLD_LIST','LC_ALL','NSS_WRAPPER_PASSWD','MALLOC_TRACE','GCONV_PATH','LOCPATH',
+                      'GLIBC_TUNABLES','TZDIR','HOSTALIASES','LOCALDOMAIN','LANG','BASHOPTS','NODE_PATH',
+                      'NPM_CONFIG_PREFIX','GEM_HOME','BUNDLE_GEMFILE','PHP_INI_SCAN_DIR','CLASSPATH','PHPRC',
+                      'APP_A,app_a','APP_B,APP_A','APP_A,,APP_B','APP_A\nAPP_B','A'*129,'']:
+            args=self.application_args();args[-1]=value
+            with self.subTest(value=value),self.assertRaises(worker.Refused):worker.parse(args)
+
+    def test_application_role_layout_and_forced_transport_are_disjoint_and_coding_bytes_restore(self):
+        before=(worker.forced_entry(),worker.sudoers_text(),worker.sshd_text('127.0.0.1',2222),worker.unit_text())
+        worker.configure_role('application')
+        self.assertEqual(worker.PRIVATE,Path('/var/lib/anv-application-worker'))
+        self.assertEqual(worker.CONFIG_FILE,Path('/etc/anv-application/worker.json'))
+        self.assertEqual(worker.USER,'anvappworker');self.assertEqual(worker.SERVICE,'anv-application-worker.service')
+        entry=worker.forced_entry().decode();sudoers=worker.sudoers_text().decode()
+        self.assertIn('/usr/bin/sudo -n -- /var/lib/anv-application-worker/bin/anv trusted-app-worker /etc/anv-application/worker.json',entry)
+        self.assertIn('SSH_ORIGINAL_COMMAND-',entry);self.assertIn('/usr/bin/env -i ',entry)
+        self.assertNotIn(' remote-worker ',entry+sudoers);self.assertEqual(sudoers.count('NOPASSWD:'),1)
+        ssh=worker.sshd_text('127.0.0.1',2223).decode()
+        for line in ['PermitTTY no','DisableForwarding yes','PermitUserEnvironment no','PermitUserRC no',
+                     'PasswordAuthentication no','PermitRootLogin no','AllowUsers anvappworker']:
+            self.assertIn(line+'\n',ssh)
+        worker.configure_role('coding')
+        self.assertEqual(before,(worker.forced_entry(),worker.sudoers_text(),worker.sshd_text('127.0.0.1',2222),worker.unit_text()))
+        with self.assertRaises(worker.Refused):worker.configure_role('application\nother')
+
+    def test_application_configuration_public_authority_exact_pins_and_canonical_domain(self):
+        args=worker.parse(self.application_args());authority=bytes(range(32));worker.configure_role('application')
+        cfg=worker.configuration(args,authority)
+        self.assertEqual(list(cfg),['kind','backend','image','manifest_sha256','state_parent','authority','data_keys'])
+        self.assertEqual(cfg['kind'],'anv-guarded-application-worker-config-1')
+        self.assertEqual(base64.b64decode(cfg['authority'],validate=True),authority)
+        self.assertEqual(cfg['state_parent'],'/var/lib/anv-application-worker/state')
+        self.assertEqual(cfg['data_keys'],['APP_A','APP_B'])
+        for wrong in [None,b'',b'x'*31,b'x'*32,b'x'*64]:
+            with self.assertRaises(worker.Refused):worker.configuration(args,wrong)
+        worker.configure_role('coding');plain=worker.configuration(worker.parse(self.args()))
+        self.assertEqual(raw(plain),raw({'kind':'anv-public-finite-worker-config-1','backend':'docker',
+            'image':'sha256:'+'b'*64,'state_parent':'/var/lib/anv-worker/state','podman_profile':''}))
+
+    def test_application_description_requires_exact_role_authority_config_image_and_keys(self):
+        args=worker.parse(self.application_args());worker.configure_role('application')
+        cfg=raw(worker.configuration(args,bytes(range(32))))
+        value={'kind':'anv-guarded-application-description-1','worker':{
+            'machine':'a'*32,'boot':'11111111-2222-3333-4444-555555555555','architecture':'amd64',
+            'worker_sha256':args.binary_sha,'config_sha256':worker.digest(cfg)},'backend':'docker','image':args.image,
+            'manifest_sha256':args.application_manifest,'authority_sha256':args.application_authority_sha,
+            'data_keys':args.application_data_keys}
+        with mock.patch.object(worker.platform,'machine',return_value='x86_64'):
+            self.assertEqual(worker.validate_description(raw(value),args,cfg),value)
+            changes=[('kind','anv-public-worker-description-1'),('backend','podman'),('image','sha256:'+'f'*64),
+                ('manifest_sha256','f'*64),('authority_sha256','f'*64),('data_keys',['APP_A']),('extra',False)]
+            for name,content in changes:
+                changed=dict(value,**{name:content})
+                with self.subTest(name=name),self.assertRaises(worker.Refused):worker.validate_description(raw(changed),args,cfg)
+            for name,content in [('architecture','arm64'),('machine','not-an-id'),('boot','wrong'),('config_sha256','f'*64)]:
+                changed=dict(value,worker=dict(value['worker'],**{name:content}))
+                with self.subTest(name=name),self.assertRaises(worker.Refused):worker.validate_description(raw(changed),args,cfg)
+            for data in [raw(value)+b'\n',raw(value).replace(b'"kind":',b'"kind":"wrong","kind":',1)]:
+                with self.assertRaises(worker.Refused):worker.validate_description(data,args,cfg)
+
+    def test_application_dropin_inventory_covers_each_systemd_dash_prefix(self):
+        worker.configure_role('application');observed=[]
+        with mock.patch.object(worker.os.path,'lexists',side_effect=lambda p:observed.append(Path(p)) or False),\
+             mock.patch.object(worker.pwd,'getpwnam',side_effect=KeyError),mock.patch.object(worker.grp,'getgrnam',side_effect=KeyError):
+            worker.collisions()
+        for prefix in ['anv-application-worker.service.d','anv-application-.service.d','anv-.service.d','service.d']:
+            self.assertIn(Path('/etc/systemd/system')/prefix,observed)
 
     def test_explicit_closed_arguments_and_no_input_io(self):
         with mock.patch.object(worker,'read_regular',side_effect=AssertionError('input read before preflight')):
@@ -222,12 +310,13 @@ class WorkerInstallerTests(unittest.TestCase):
             self.assertIsNotNone(children[-1].poll());self.assertTrue(children[-1].stdout.closed);self.assertTrue(children[-1].stderr.closed)
 
     def test_nonroot_preflight_never_reads_input_or_runs_admin(self):
-        args=worker.parse(self.args())
-        with mock.patch.object(worker.os,'getuid',return_value=1000), \
-             mock.patch.object(worker.os,'geteuid',return_value=1000), \
-             mock.patch.object(worker,'read_regular',side_effect=AssertionError('input opened')), \
-             mock.patch.object(worker,'command',side_effect=AssertionError('admin command')),self.assertRaises(worker.Refused):
-            worker.preflight(args)
+        for flags in [self.args(),self.application_args()]:
+            args=worker.parse(flags)
+            with self.subTest(role=args.role),mock.patch.object(worker.os,'getuid',return_value=1000), \
+                 mock.patch.object(worker.os,'geteuid',return_value=1000), \
+                 mock.patch.object(worker,'read_regular',side_effect=AssertionError('input opened')), \
+                 mock.patch.object(worker,'command',side_effect=AssertionError('admin command')),self.assertRaises(worker.Refused):
+                worker.preflight(args)
 
     def test_product_entry_requires_isolated_python_and_refuses_without_echoing_inputs(self):
         path=Path(worker.__file__).resolve()

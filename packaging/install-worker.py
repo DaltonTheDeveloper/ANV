@@ -46,13 +46,17 @@ UNIT_SEARCH_ROOTS = tuple(Path(value) for value in ['/etc/systemd/system.control
     '/run/systemd/generator.late'])
 USER = 'anvworker'
 WORKER_COMMAND = '/usr/local/libexec/anv remote-worker /etc/anv/remote-worker.json'
+CONFIG_FILE = CONFIG/'remote-worker.json'
+WORKER_ACTION = 'remote-worker'
+DESCRIBE_ACTION = 'remote-describe'
+ROLE = 'coding'
 ENV = {'PATH':'/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin', 'HOME':'/nonexistent', 'LC_ALL':'C'}
 TOOLS = ['/usr/sbin/sshd','/usr/bin/ssh-keygen','/usr/sbin/useradd',
          '/usr/sbin/visudo','/usr/bin/sudo','/usr/bin/env','/bin/sh',
          '/usr/bin/systemctl','/usr/bin/docker']
 PREFLIGHT_STAGES = {'preflight-platform','preflight-directories','preflight-collisions',
     'preflight-unit-files','preflight-unit-loaded','preflight-binary','preflight-transport-key',
-    'preflight-online-policy','preflight-image','preflight-post-image-collisions','preflight-listen',
+    'preflight-online-policy','preflight-application-approval','preflight-image','preflight-post-image-collisions','preflight-listen',
     'preflight-tool-sshd','preflight-tool-ssh-keygen','preflight-tool-useradd','preflight-tool-visudo',
     'preflight-tool-sudo','preflight-tool-env','preflight-tool-sh','preflight-tool-systemctl','preflight-tool-docker'}
 STAGES = PREFLIGHT_STAGES | {'preflight','reserve','directories','files','account','host-key',
@@ -77,6 +81,48 @@ def require(condition):
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def configure_role(role):
+    # Process-local fixed namespaces only. main accepts one installation; tests
+    # may explicitly restore coding. No input path, environment or discovery can
+    # select a layout. All custody/activation checks below remain shared.
+    require(role in ('coding','application'))
+    global PRIVATE,CONFIG,SSH,BINARY,STATE,DESCRIPTION,CHECKPOINT,SUDOERS,UNIT,WANTS,SERVICE,USER
+    global WORKER_COMMAND,CONFIG_FILE,WORKER_ACTION,DESCRIBE_ACTION,ROLE
+    ROLE=role
+    application=role=='application'
+    stem='anv-application-worker' if application else 'anv-worker'
+    PRIVATE=Path('/var/lib')/stem
+    CONFIG=Path('/etc/anv-application' if application else '/etc/anv')
+    SSH=Path('/etc/anv-application-ssh' if application else '/etc/anv-worker-ssh')
+    BINARY=PRIVATE/'bin/anv';STATE=PRIVATE/'state'
+    DESCRIPTION=PRIVATE/'worker-description.json';CHECKPOINT=PRIVATE/'install-state.json'
+    SUDOERS=Path('/etc/sudoers.d')/stem
+    SERVICE=stem+'.service';UNIT=Path('/etc/systemd/system')/SERVICE
+    WANTS=Path('/etc/systemd/system/multi-user.target.wants')/SERVICE
+    USER='anvappworker' if application else 'anvworker'
+    WORKER_ACTION='trusted-app-worker' if application else 'remote-worker'
+    DESCRIBE_ACTION='trusted-app-describe' if application else 'remote-describe'
+    CONFIG_FILE=CONFIG/('worker.json' if application else 'remote-worker.json')
+    WORKER_COMMAND='/usr/local/libexec/anv '+WORKER_ACTION+' '+str(CONFIG_FILE)
+
+
+def application_keys(raw):
+    require(isinstance(raw,str) and 1<=len(raw)<=16512)
+    names=raw.split(',')
+    require(1<=len(names)<=128 and names==sorted(names) and len({n.upper() for n in names})==len(names))
+    prefixes=('LD_','DYLD_','_RLD_','PYTHON','NODE','NPM_CONFIG_','RUBY','GEM_','BUNDLE_',
+              'PERL','PHP','JAVA_','JDK_','_JAVA_','DOTNET_','COMPLUS_','XDG_','SSH_',
+              'DOCKER_','LC_','NSS_','MALLOC_')
+    reserved={'PATH','HOME','USER','LOGNAME','SHELL','PWD','OLDPWD','TMP','TMPDIR','TEMP','IFS','ENV',
+              'BASH_ENV','BASHOPTS','CDPATH','SHELLOPTS','PROMPT_COMMAND','TERM','TERMCAP','COLORTERM','GODEBUG',
+              'GOTRACEBACK','GOGC','GOMEMLIMIT','GOENV','GOTOOLCHAIN','GOPATH','GOMODCACHE','CONTAINER_HOST',
+              'GCONV_PATH','LOCPATH','NLSPATH','GLIBC_TUNABLES','LIBPATH','SHLIB_PATH','TZ','TZDIR',
+              'HOSTALIASES','LOCALDOMAIN','RES_OPTIONS','LANG','LANGUAGE','CHARSET','CLASSPATH','PHPRC'}
+    require(all(re.fullmatch('[A-Za-z_][A-Za-z0-9_]{0,127}',n) and n.upper() not in reserved
+                and not n.upper().startswith(prefixes) for n in names))
+    return names
 
 
 def identity(value):
@@ -238,12 +284,12 @@ def forced_entry():
     return ('#!/bin/sh\nset -eu\n'
             '[ "${SSH_ORIGINAL_COMMAND-}" = "'+WORKER_COMMAND+'" ] || exit 126\n'
             'exec /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C '
-            '/usr/bin/sudo -n -- '+str(BINARY)+' remote-worker '+str(CONFIG/'remote-worker.json')+'\n').encode()
+            '/usr/bin/sudo -n -- '+str(BINARY)+' '+WORKER_ACTION+' '+str(CONFIG_FILE)+'\n').encode()
 
 
 def sudoers_text():
     return ('Defaults:'+USER+' !requiretty,lecture=never,env_reset\n'
-            +USER+' ALL=(root) NOPASSWD: '+str(BINARY)+' remote-worker '+str(CONFIG/'remote-worker.json')+'\n').encode()
+            +USER+' ALL=(root) NOPASSWD: '+str(BINARY)+' '+WORKER_ACTION+' '+str(CONFIG_FILE)+'\n').encode()
 
 
 def sshd_text(address,port):
@@ -278,6 +324,11 @@ def parse(args):
         p.add_argument('--'+name,required=True)
     p.add_argument('--online-policy')
     p.add_argument('--online-policy-sha')
+    p.add_argument('--role',choices=['coding','application'],default='coding')
+    p.add_argument('--application-authority')
+    p.add_argument('--application-authority-sha')
+    p.add_argument('--application-manifest')
+    p.add_argument('--application-data-keys')
     p.add_argument('--activate',action='store_true')
     args=list(args)
     flags=[value.split('=',1)[0] for value in args if value.startswith('--')]
@@ -286,6 +337,13 @@ def parse(args):
     require(re.fullmatch('[0-9a-f]{64}',a.binary_sha) and re.fullmatch('sha256:[0-9a-f]{64}',a.image))
     require((a.online_policy is None)==(a.online_policy_sha is None))
     require(a.online_policy_sha is None or re.fullmatch('[0-9a-f]{64}',a.online_policy_sha))
+    application_fields=[a.application_authority,a.application_authority_sha,a.application_manifest,a.application_data_keys]
+    if a.role=='application':
+        require(all(x is not None for x in application_fields) and a.online_policy is None)
+        require(re.fullmatch('[0-9a-f]{64}',a.application_authority_sha)
+                and re.fullmatch('[0-9a-f]{64}',a.application_manifest))
+        a.application_data_keys=application_keys(a.application_data_keys)
+    else:require(all(x is None for x in application_fields))
     try:address=ipaddress.IPv4Address(a.listen_address)
     except ValueError:raise Refused('Explicit IPv4 listener required') from None
     require(str(address)==a.listen_address and not address.is_multicast and not address.is_unspecified
@@ -293,7 +351,7 @@ def parse(args):
     a.port=int(a.port)
     require(1024<=a.port<=65535)
     # Syntax only here. Privilege/platform refusal precedes all input-file I/O.
-    for field in ['binary','transport_public_key']+(['online_policy'] if a.online_policy is not None else []):
+    for field in ['binary','transport_public_key']+(['online_policy'] if a.online_policy is not None else [])+(['application_authority'] if a.role=='application' else []):
         value=Path(getattr(a,field))
         require(value.is_absolute() and str(value)==os.path.normpath(str(value)) and '\x00' not in str(value))
         setattr(a,field,value)
@@ -310,8 +368,10 @@ def effective_unit_is_ours():
 def collisions():
     for path in [PRIVATE,CONFIG,SSH,SUDOERS,UNIT,WANTS,Path('/run/systemd/transient')/SERVICE]:
         require(not os.path.lexists(path))
+    stem=SERVICE.removesuffix('.service')
+    prefixes=[stem[:i+1]+'.service.d' for i,c in enumerate(stem) if c=='-']
     for root in UNIT_SEARCH_ROOTS:
-        for name in [SERVICE,SERVICE+'.d','anv-.service.d','service.d',SERVICE+'.wants',SERVICE+'.requires',SERVICE+'.upholds']:
+        for name in [SERVICE,SERVICE+'.d',*prefixes,'service.d',SERVICE+'.wants',SERVICE+'.requires',SERVICE+'.upholds']:
             require(not os.path.lexists(root/name))
     for lookup in [pwd.getpwnam,grp.getgrnam]:
         try:lookup(USER)
@@ -370,19 +430,28 @@ def preflight(a):
         with preflight_at('preflight-online-policy'):
             policy,policy_id=read_regular(a.online_policy,16384)
             online_policy(policy,a.online_policy_sha)
+    authority,authority_id=None,None
+    if a.role=='application':
+        with preflight_at('preflight-application-approval'):
+            authority,authority_id=read_regular(a.application_authority,32)
+            require(len(authority)==32 and digest(authority)==a.application_authority_sha)
     # An explicitly absent protected config path prevents host Docker auth/config
     # discovery. Image inspect is read-only; there is no pull or registry path.
     with preflight_at('preflight-image'):
         image=command(['/usr/bin/docker','--config',PRIVATE/'docker-client','--host=unix:///var/run/docker.sock',
                        'image','inspect','--format={{.Id}}',a.image],timeout=10)
         require(image==a.image.encode()+b'\n')
+        if a.role=='application':
+            label=command(['/usr/bin/docker','--config',PRIVATE/'docker-client','--host=unix:///var/run/docker.sock',
+                           'image','inspect','--format={{index .Config.Labels "org.anv.manifest.sha256"}}',a.image],timeout=10)
+            require(label==a.application_manifest.encode()+b'\n')
     with preflight_at('preflight-post-image-collisions'):
         collisions()  # Also refuse any unexpected persistent effect of a prerequisite.
     with preflight_at('preflight-listen'):
         lease=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
         try:
             lease.bind((a.listen_address,a.port))
-            return binary,binary_id,key,transport_id,policy,policy_id,lease
+            return binary,binary_id,key,transport_id,policy,policy_id,authority,authority_id,lease
         except BaseException:
             lease.close()
             raise
@@ -452,7 +521,7 @@ class Installation:
         named=CHECKPOINT.lstat();held=os.fstat(self.fd)
         require((named.st_dev,named.st_ino)==self.checkpoint==(held.st_dev,held.st_ino)
                 and held.st_uid==0 and stat.S_IMODE(held.st_mode)==0o600 and held.st_nlink==1)
-        raw=(json.dumps({'kind':'anv-worker-install-state-1','last_stage':self.stage,
+        raw=(json.dumps({'kind':'anv-application-worker-install-state-1' if ROLE=='application' else 'anv-worker-install-state-1','last_stage':self.stage,
                         'account_created_observed':self.account_created,'service_active_observed':self.active,
                         'files':{str(p):{'sha256':h,'mode':m,'device':native[0],'inode':native[1]} for p,(h,m,native) in self.files.items()},
                         'observation_only':True,'worker_capability_verified':False,'cleanup_authority':False,
@@ -471,7 +540,7 @@ class Installation:
         self.current_directories()
         inventory={PRIVATE:{'bin','state','install-state.json','worker-description.json'},
                    PRIVATE/'bin':{'anv'},SSH:{'forced-worker','authorized_keys','sshd_config','host_key','host_key.pub'},
-                   CONFIG:{'remote-worker.json'}}
+                   CONFIG:{CONFIG_FILE.name}}
         if CONFIG/'online-policy.json' in self.files:inventory[CONFIG].add('online-policy.json')
         for directory,expected in inventory.items():
             actual=set(os.listdir(self.dirs[directory][0]))
@@ -506,8 +575,48 @@ class Installation:
         require(not errors)
 
 
+def configuration(a,authority=None):
+    if a.role=='application':
+        require(isinstance(authority,bytes) and len(authority)==32
+                and digest(authority)==a.application_authority_sha)
+        return {'kind':'anv-guarded-application-worker-config-1','backend':'docker','image':a.image,
+                'manifest_sha256':a.application_manifest,'state_parent':str(STATE),
+                'authority':base64.b64encode(authority).decode(),'data_keys':a.application_data_keys}
+    require(authority is None)
+    cfg={'kind':'anv-public-finite-worker-config-1','backend':'docker','image':a.image,
+         'state_parent':str(STATE),'podman_profile':''}
+    if a.online_policy_sha is not None:cfg['online_policy_sha256']=a.online_policy_sha
+    return cfg
+
+
+def validate_description(raw,a,cfg_raw):
+    require(0<len(raw)<=16384)
+    value=json.loads(raw)
+    if a.role=='application':
+        require(isinstance(value,dict) and set(value)=={'kind','worker','backend','image','manifest_sha256','authority_sha256','data_keys'}
+                and value['kind']=='anv-guarded-application-description-1'
+                and value['backend']=='docker' and value['image']==a.image
+                and value['manifest_sha256']==a.application_manifest
+                and value['authority_sha256']==a.application_authority_sha
+                and value['data_keys']==a.application_data_keys)
+        w=value['worker']
+        require(isinstance(w,dict) and set(w)=={'machine','boot','architecture','worker_sha256','config_sha256'}
+                and isinstance(w['machine'],str) and re.fullmatch('[0-9a-f]{32}',w['machine'])
+                and isinstance(w['boot'],str) and re.fullmatch('[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}',w['boot'])
+                and w['architecture']=={'x86_64':'amd64','aarch64':'arm64'}[platform.machine()]
+                and w['worker_sha256']==a.binary_sha and w['config_sha256']==digest(cfg_raw))
+    else:
+        # Preserve the coding installer's existing public description contract.
+        require(len(raw)<=8192 and isinstance(value,dict) and set(value)=={'kind','machine','boot','architecture','worker_sha256','config_sha256','backend','image'}
+                and value['kind']=='anv-public-worker-description-1' and value['worker_sha256']==a.binary_sha
+                and value['config_sha256']==digest(cfg_raw) and value['backend']=='docker' and value['image']==a.image)
+    require(json.dumps(value,separators=(',',':')).encode()==raw)
+    return value
+
+
 def install(a):
-    binary,binary_id,key,transport_id,policy,policy_id,lease=preflight(a)
+    configure_role(a.role)
+    binary,binary_id,key,transport_id,policy,policy_id,authority,authority_id,lease=preflight(a)
     state=Installation()
     try:
         state.directory(PRIVATE,0o700)
@@ -516,11 +625,9 @@ def install(a):
         for path,mode in [(PRIVATE/'bin',0o700),(STATE,0o700),(CONFIG,0o700),(SSH,0o755)]:state.directory(path,mode)
         state.phase('files')
         state.write(BINARY,binary,0o500)
-        cfg={'kind':'anv-public-finite-worker-config-1','backend':'docker','image':a.image,
-             'state_parent':str(STATE),'podman_profile':''}
-        if a.online_policy_sha is not None:cfg['online_policy_sha256']=a.online_policy_sha
+        cfg=configuration(a,authority)
         cfg_raw=json.dumps(cfg,separators=(',',':')).encode()
-        state.write(CONFIG/'remote-worker.json',cfg_raw,0o600)
+        state.write(CONFIG_FILE,cfg_raw,0o600)
         if policy is not None:state.write(CONFIG/'online-policy.json',policy,0o600)
         state.write(SSH/'forced-worker',forced_entry(),0o555)
         state.write(SSH/'authorized_keys',b'restrict,command="'+str(SSH/'forced-worker').encode()+b'" '+key+b'\n',0o644)
@@ -557,13 +664,8 @@ def install(a):
         command(['/usr/sbin/visudo','-c','-f',SUDOERS])
         command(['/usr/sbin/sshd','-t','-f',SSH/'sshd_config'])
         state.phase('description')
-        description=command([BINARY,'remote-describe',CONFIG/'remote-worker.json'])
-        require(0<len(description)<=8192)
-        value=json.loads(description)
-        require(isinstance(value,dict) and set(value)=={'kind','machine','boot','architecture','worker_sha256','config_sha256','backend','image'}
-                and value['kind']=='anv-public-worker-description-1' and value['worker_sha256']==a.binary_sha
-                and value['config_sha256']==digest(cfg_raw) and value['backend']=='docker' and value['image']==a.image
-                and json.dumps(value,separators=(',',':')).encode()==description)
+        description=command([BINARY,DESCRIBE_ACTION,CONFIG_FILE])
+        validate_description(description,a,cfg_raw)
         state.write(DESCRIPTION,description,0o600)
         state.phase('final-validation');state.verify();state.verify_account()
         now,now_id=read_regular(a.binary,128<<20)
@@ -573,6 +675,9 @@ def install(a):
         if a.online_policy is not None:
             now,now_id=read_regular(a.online_policy,16384)
             require(now_id==policy_id and now==policy)
+        if a.role=='application':
+            now,now_id=read_regular(a.application_authority,32)
+            require(now_id==authority_id and now==authority and digest(now)==a.application_authority_sha)
         if a.activate:
             state.phase('activation')
             lease.close();lease=None
@@ -585,13 +690,16 @@ def install(a):
             require(command(['/usr/bin/systemctl','is-enabled',SERVICE])==b'enabled\n')
             require(WANTS.is_symlink() and str(WANTS.readlink()) in (str(UNIT),'../'+SERVICE))
         state.phase('prepared');state.verify();state.verify_account()
-        result={'kind':'anv-worker-install-result-1','configuration_prepared':True,
+        result={'kind':'anv-application-worker-install-result-1' if a.role=='application' else 'anv-worker-install-result-1','configuration_prepared':True,
                 'activation_requested':a.activate,'service_active_observed':state.active,
                 'description_file':str(DESCRIPTION),'description_sha256':digest(description),
                 'host_key_wire_base64':host_wire,'user':USER,'listen_address':a.listen_address,'port':a.port,
                 'image':a.image,'worker_sha256':a.binary_sha,'service':SERVICE,
                 'source_free_client_check_passed':False,'provider_credentials_received':False,
                 'vm_no_share_qualified':False,'full_product_completion':False}
+        if a.role=='application':
+            result.update(manifest_sha256=a.application_manifest,authority_sha256=a.application_authority_sha,
+                          data_keys=a.application_data_keys,application_credentials_received=False)
         state.close()
         if lease is not None:lease.close();lease=None
         return result

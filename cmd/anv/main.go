@@ -29,6 +29,9 @@ import (
 var version = "0.1.0-rc.1"
 
 func run(ctx context.Context, args []string, in io.Reader, out io.Writer) error {
+	if len(args) > 0 && strings.HasPrefix(args[0], "trusted-app-") {
+		return runTrustedApplication(ctx, args, in, out)
+	}
 	if len(args) > 0 && args[0] == "remote-agent-pty-worker" {
 		return runAgentPTYWorker(ctx, args)
 	}
@@ -165,6 +168,16 @@ Commands:
   runtime-init NEW_PRIVATE_RUNTIME_STATE
   app-stage PRIVATE_NATIVE_BINARY NEW_PRIVATE_BUNDLE (copy only; no execution or credentials)
   app-check PRIVATE_BUNDLE EXPECTED_BUNDLE_DIGEST     (check only; no execution or credentials)
+  trusted-app-keygen NEW_PRIVATE_TRANSPORT_KEY
+  trusted-app-profile NEW_PROFILE KEY ADDRESS USER HOST_KEY DESCRIPTION DESCRIPTION_DIGEST
+  trusted-app-describe /etc/anv-application/worker.json (administrator public identities only)
+  trusted-app-worker /etc/anv-application/worker.json   (separate restricted root Linux service)
+  trusted-app-plan PRIVATE APP_PROFILE PROFILE_DIGEST IMAGE_SHA256 MANIFEST_DIGEST SORTED_KEY_CSV NEW_PLAN /application [args...]
+  trusted-app-review PLAN EXPECTED_PLAN_DIGEST         (public intent only; no unlock or connection)
+  trusted-app-approve PRIVATE PLAN REVIEW_DIGEST NEW_SIGNATURE
+  trusted-app-run PRIVATE APP_PROFILE PROFILE_DIGEST PLAN SIGNATURE PRIVATE_UNLOCK_KEYFILE
+                                             (one-use guarded selected environment; unlock only after Ready; offline, no stdin, output discarded)
+                                             (exit 0: succeeded; 2: finalized checked false; 1: refused/unknown; never a guest exit code)
   remote-keygen NEW_PRIVATE_TRANSPORT_KEY     (separate SSH transport public key on stdout)
   remote-describe /etc/anv/remote-worker.json  (administrator public identities; no capability grant)
   remote-profile NEW_PROFILE KEY ADDRESS USER HOST_KEY DESCRIPTION DESCRIPTION_DIGEST
@@ -699,6 +712,9 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
 	defer stop()
 	if e := run(ctx, os.Args[1:], os.Stdin, os.Stdout); e != nil {
+		if e == errTrustedApplicationCheckedFalse {
+			os.Exit(2)
+		}
 		var verified *verifiedPTYExit
 		if errors.As(e, &verified) && verified.status > 0 && verified.status < 125 {
 			os.Exit(verified.status)

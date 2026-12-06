@@ -1,0 +1,235 @@
+{
+  "kind": "anv-targeted-podman-fresh-results-1",
+  "run_id": 47611197419,
+  "source_commit": "652cae1d831e4dbb6d187faae90647e8bf9432f2",
+  "run_status": "completed",
+  "run_conclusion": "success",
+  "event": "workflow_dispatch",
+  "run_attempt": 1,
+  "artifacts": [
+    {
+      "id": 15972236641,
+      "name": "podman-finite-work-amd64-legacy",
+      "size": 242863,
+      "digest": "sha256:24ab5ed6a03cb4779aff70372dccaca22633e1d9b5be0c8a11a5bbd280bb00ca",
+      "source_sha": "652cae1d831e4dbb6d187faae90647e8bf9432f2",
+      "run_id": 47611197419
+    },
+    {
+      "id": 15972185705,
+      "name": "podman-finite-work-arm64-remote-signed",
+      "size": 225066,
+      "digest": "sha256:fe12f896001eb78c1795c9a24bb4e3eadbb2f6590a5ebe9e62ada74a582887a3",
+      "source_sha": "652cae1d831e4dbb6d187faae90647e8bf9432f2",
+      "run_id": 47611197419
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": 145961214202,
+      "architecture": "amd64",
+      "scenario": "legacy",
+      "artifact_id": 15972236641,
+      "conclusion": "success",
+      "case_count": 4,
+      "cases": [
+        {
+          "case": "false-full",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "full",
+          "projected": false,
+          "source_retained": true,
+          "success": true
+        },
+        {
+          "case": "false-stream-failure",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 7,
+          "manual_patch_tree_verified": true,
+          "mode": "stream-failure",
+          "projected": false,
+          "source_retained": true,
+          "success": true
+        },
+        {
+          "case": "false-all-deleted",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "all-deleted",
+          "projected": false,
+          "source_retained": true,
+          "success": true
+        },
+        {
+          "case": "false-noop",
+          "error": false,
+          "exact_resource_sets_restored": true,
+          "exit_code": 0,
+          "manual_patch_tree_verified": true,
+          "mode": "noop",
+          "projected": false,
+          "source_retained": true,
+          "success": true
+        }
+      ],
+      "normal_resource_sets_restored": true,
+      "outer_exact_fixture_cleanup": true,
+      "outer_required_capabilities_true": 19,
+      "finite_owner_cli_used": false,
+      "public_work_admitted": false,
+      "pty_qualified": false,
+      "active_cancellation_cleanup_qualified": false
+    },
+    {
+      "job_id": 145961214189,
+      "architecture": "arm64",
+      "scenario": "remote-signed",
+      "artifact_id": 15972185705,
+      "conclusion": "success",
+      "case_count": 5,
+      "cases": [
+        {
+          "case": "wrong-binding",
+          "owner_exit": 1,
+          "no_state_allocated": true,
+          "resources_restored": true
+        },
+        {
+          "case": "source-free-check",
+          "owner_exit": 0,
+          "transaction_count": 1,
+          "resources_restored": true
+        },
+        {
+          "case": "bad-local-plan",
+          "owner_exit": 1,
+          "no_state_allocated": true,
+          "resources_restored": true
+        },
+        {
+          "case": "full",
+          "owner_exit": 0,
+          "verified_guest_exit": 0,
+          "manual_patch_replayed": true,
+          "originals_unchanged": true,
+          "resources_restored": true,
+          "transaction_count": 2
+        },
+        {
+          "case": "exit7",
+          "owner_exit": 1,
+          "verified_guest_exit": 7,
+          "manual_patch_replayed": true,
+          "originals_unchanged": true,
+          "resources_restored": true,
+          "transaction_count": 2
+        }
+      ],
+      "normal_resource_sets_restored": true,
+      "outer_exact_fixture_cleanup": true,
+      "outer_required_capabilities_true": 19,
+      "owner_stdin_unchanged": true,
+      "real_process_and_protocol_join": true,
+      "fixture_config_removed_after_join": true,
+      "finite_evidence_publication_verified": true,
+      "same_client_worker_binary_claimed": true,
+      "ssh_peer": {
+        "classification": "SYNTHETIC_LOOPBACK_FIXED_WORKER_SSH_PEER_ONLY",
+        "binary_sha256": "323ce70b344d4e313f4ad99449b447d56c5f53ed003fb8fde5eb89115de0ad70",
+        "connections": 4,
+        "authenticated": 4,
+        "exec_accepted": 4,
+        "rejected_requests": 0,
+        "completed": 4,
+        "active": 0,
+        "worker_exits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "outcomes": [
+          {
+            "started": true,
+            "normal_exit": true,
+            "exit_code": 1,
+            "context_cancelled": false,
+            "forced_join": false,
+            "io_complete": true
+          },
+          {
+            "started": true,
+            "normal_exit": true,
+            "exit_code": 0,
+            "context_cancelled": false,
+            "forced_join": false,
+            "io_complete": true
+          },
+          {
+            "started": true,
+            "normal_exit": true,
+            "exit_code": 0,
+            "context_cancelled": false,
+            "forced_join": false,
+            "io_complete": true
+          },
+          {
+            "started": true,
+            "normal_exit": true,
+            "exit_code": 0,
+            "context_cancelled": false,
+            "forced_join": false,
+            "io_complete": true
+          }
+        ],
+        "full_product_completion": false
+      },
+      "checkpoint_stage": "complete",
+      "checkpoint_qualification_pass": false,
+      "vm_qualified": false,
+      "online_agent_qualified": false,
+      "rejected_terminal_status_qualified": false
+    }
+  ],
+  "members": [
+    {
+      "artifact_id": 15972236641,
+      "name": "discovery.json",
+      "bytes": 875637,
+      "sha256": "9c64ec1c663686bd7cffe2b018d2dbc96c7b8539e4d919742362702793b810d6"
+    },
+    {
+      "artifact_id": 15972185705,
+      "name": "discovery.json",
+      "bytes": 781026,
+      "sha256": "92c15bfcf6e6b6f25b66ceac50a3ae14b193f373052076e6d790e4e433531b49"
+    },
+    {
+      "artifact_id": 15972185705,
+      "name": "remote/remote-work.json",
+      "bytes": 93447,
+      "sha256": "2ae9a302d5a221e618ec8bfa3472c065bd5e0abd3974c297db3782698ee9db5e"
+    },
+    {
+      "artifact_id": 15972185705,
+      "name": "remote/remote-checkpoint.json",
+      "bytes": 478,
+      "sha256": "1e3f6cdc3b2f5da17e21b5de06fcb8ecd6624b9d810ff6dc0905fbb2fa02bdb7"
+    }
+  ],
+  "only_fresh_selected_members_reviewed": true,
+  "archived_source_binary_sdk_or_stream_replay": false,
+  "entire_24_job_matrix_revalidated": false,
+  "historical_failure_cause_established": false,
+  "product_fix_established": false,
+  "active_crash_cancellation_recovery_qualified": false,
+  "vm_no_share_qualified": false,
+  "full_product_completion": false,
+  "additional_runtime_dispatch": false
+}

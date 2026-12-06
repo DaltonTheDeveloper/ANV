@@ -5,6 +5,11 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      run_trusted_application_only:
+        description: Run synthetic ordinary-owner approved application execution and native guard controls without an agent account
+        type: boolean
+        required: false
+        default: false
       run_recovery_process_only:
         description: Run only the read-only original-process recovery prerequisite without an agent or provider credential
         type: boolean
@@ -53,7 +58,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   online-policy:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.run_worker_installer_only && !inputs.run_node_cache_only && !inputs.run_recovery_process_only)
+    if: github.event_name != 'workflow_dispatch' || (!inputs.run_worker_installer_only && !inputs.run_node_cache_only && !inputs.run_recovery_process_only && !inputs.run_trusted_application_only)
     name: online-policy-linux-amd64
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -202,10 +207,95 @@ jobs:
     uses: ./.github/workflows/recovery-process-native.yml
     with:
       architecture: ${{ inputs.worker_architecture }}
+  trusted-application:
+    name: trusted-application-owner-workflow-linux-${{ inputs.worker_architecture }}
+    if: github.event_name == 'workflow_dispatch' && inputs.run_trusted_application_only && !inputs.run_worker_installer_only && !inputs.run_node_cache_only && !inputs.run_recovery_process_only
+    runs-on: ${{ inputs.worker_architecture == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 25
+    env:
+      ANV_APPLICATION_ARCH: ${{ inputs.worker_architecture }}
+    steps:
+      - name: Validate explicit native application architecture
+        run: |
+          case "$ANV_APPLICATION_ARCH" in
+            amd64|arm64) ;;
+            *) exit 1 ;;
+          esac
+          test -x /usr/sbin/sshd
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          architecture: ${{ inputs.worker_architecture }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Protected native OpenSSH prerequisite
+        run: |
+          sudo -n /usr/bin/env -i PATH=/usr/bin:/bin /usr/bin/python3 - <<'PY'
+          import os,stat
+          from pathlib import Path
+          parent=Path('/run')
+          info=parent.lstat()
+          assert stat.S_ISDIR(info.st_mode) and not stat.S_ISLNK(info.st_mode) and info.st_uid==0 and not info.st_mode&0o022
+          path=parent/'sshd'
+          if not os.path.lexists(path):path.mkdir(mode=0o755)
+          info=path.lstat()
+          assert stat.S_ISDIR(info.st_mode) and not stat.S_ISLNK(info.st_mode) and info.st_uid==0 and not info.st_mode&0o022
+          PY
+      - name: Build reviewed public images before creating synthetic values
+        run: |
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/anv-trusted-application-build"
+          mkdir -m 700 "$RUNNER_TEMP/anv-trusted-application-build/docker-config"
+          CGO_ENABLED=0 go build -mod=readonly -trimpath -buildvcs=false -o "$RUNNER_TEMP/anv-trusted-application-build/anv" ./cmd/anv
+          CGO_ENABLED=0 go build -mod=readonly -trimpath -buildvcs=false -o "$RUNNER_TEMP/anv-trusted-application-build/bootstrap" ./cmd/anv-application-bootstrap
+          CGO_ENABLED=0 go build -mod=readonly -trimpath -buildvcs=false -o "$RUNNER_TEMP/anv-trusted-application-build/application" ./examples/trusted-application/probe
+          CGO_ENABLED=0 go test -c -mod=readonly -trimpath -buildvcs=false -o "$RUNNER_TEMP/anv-trusted-application-build/guard.test" ./internal/guard
+          python3 examples/trusted-application/build_context.py \
+            --bootstrap "$RUNNER_TEMP/anv-trusted-application-build/bootstrap" \
+            --bootstrap-sha "$(sha256sum "$RUNNER_TEMP/anv-trusted-application-build/bootstrap" | cut -d ' ' -f1)" \
+            --application "$RUNNER_TEMP/anv-trusted-application-build/application" \
+            --application-sha "$(sha256sum "$RUNNER_TEMP/anv-trusted-application-build/application" | cut -d ' ' -f1)" \
+            --architecture "$ANV_APPLICATION_ARCH" --output "$RUNNER_TEMP/anv-trusted-application-build/context" \
+            > "$RUNNER_TEMP/anv-trusted-application-build/context.json"
+          python3 - "$RUNNER_TEMP/anv-trusted-application-build/agent-context" <<'PY'
+          import json,re,sys
+          from pathlib import Path
+          base=json.loads(Path('examples/online-agent/codex.lock.json').read_bytes())['python_base']
+          assert isinstance(base,str) and re.fullmatch(r'python:3\.12\.[0-9]+-slim-bookworm@sha256:[0-9a-f]{64}',base)
+          output=Path(sys.argv[1]);output.mkdir(mode=0o700)
+          (output/'Dockerfile').write_text('FROM '+base+' AS runtime\nFROM scratch\nCOPY --from=runtime / /\nENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nUSER 65534:65534\nWORKDIR /work\n')
+          PY
+          docker --config "$RUNNER_TEMP/anv-trusted-application-build/docker-config" --host=unix:///var/run/docker.sock build --network=none \
+            --iidfile "$RUNNER_TEMP/anv-trusted-application-build/image.id" "$RUNNER_TEMP/anv-trusted-application-build/context"
+          docker --config "$RUNNER_TEMP/anv-trusted-application-build/docker-config" --host=unix:///var/run/docker.sock build --network=none \
+            --iidfile "$RUNNER_TEMP/anv-trusted-application-build/agent-image.id" "$RUNNER_TEMP/anv-trusted-application-build/agent-context"
+      - name: Actual ordinary-owner approval selected-only execution and guarded agent separation
+        run: |
+          sudo -n /usr/bin/env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/python3 \
+            harness/trusted_application_acceptance.py \
+            --binary "$RUNNER_TEMP/anv-trusted-application-build/anv" \
+            --binary-sha "$(sha256sum "$RUNNER_TEMP/anv-trusted-application-build/anv" | cut -d ' ' -f1)" \
+            --installer "$GITHUB_WORKSPACE/packaging/install-worker.py" \
+            --installer-sha "$(sha256sum packaging/install-worker.py | cut -d ' ' -f1)" \
+            --image "$(cat "$RUNNER_TEMP/anv-trusted-application-build/image.id")" \
+            --agent-image "$(cat "$RUNNER_TEMP/anv-trusted-application-build/agent-image.id")" \
+            --manifest-sha "$(sha256sum "$RUNNER_TEMP/anv-trusted-application-build/context/application-manifest.json" | cut -d ' ' -f1)" \
+            --guard-control "$RUNNER_TEMP/anv-trusted-application-build/guard.test" \
+            --guard-control-sha "$(sha256sum "$RUNNER_TEMP/anv-trusted-application-build/guard.test" | cut -d ' ' -f1)" \
+            --owner-uid "$(id -u)" --owner-gid "$(id -g)" --port 2223 \
+            --output /var/lib/anv-trusted-application-acceptance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trusted-application-owner-workflow-linux-${{ inputs.worker_architecture }}
+          path: /var/lib/anv-trusted-application-acceptance/public-trusted-application-acceptance.json
+          if-no-files-found: warn
   real-codex:
     name: ${{ inputs.run_codex_preflight_only && 'codex-image-preflight-linux-amd64' || inputs.run_interactive_codex && 'real-codex-interactive-owner-workflow-linux-amd64' || 'real-codex-owner-workflow-linux-amd64' }}
     needs: online-policy
-    if: github.event_name == 'workflow_dispatch' && !inputs.run_worker_installer_only && !inputs.run_node_cache_only && !inputs.run_recovery_process_only && (inputs.run_codex_preflight_only || (inputs.run_real_codex && inputs.limited_account_attested))
+    if: github.event_name == 'workflow_dispatch' && !inputs.run_worker_installer_only && !inputs.run_node_cache_only && !inputs.run_recovery_process_only && !inputs.run_trusted_application_only && (inputs.run_codex_preflight_only || (inputs.run_real_codex && inputs.limited_account_attested))
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -375,7 +465,7 @@ jobs:
           path: ${{ runner.temp }}/anv-codex-ui-public/*.json
           if-no-files-found: warn
   reviewed:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only && !inputs.run_worker_installer_only && !inputs.run_interactive_codex && !inputs.run_node_cache_only && !inputs.run_recovery_process_only)
+    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only && !inputs.run_worker_installer_only && !inputs.run_interactive_codex && !inputs.run_node_cache_only && !inputs.run_recovery_process_only && !inputs.run_trusted_application_only)
     name: reviewed-workspace-${{ matrix.arch }}
     timeout-minutes: 30
     strategy:
@@ -404,7 +494,7 @@ jobs:
           path: ${{ runner.temp }}/anv-reviewed-evidence/
           if-no-files-found: error
   remote-docker:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only && !inputs.run_worker_installer_only && !inputs.run_interactive_codex && !inputs.run_node_cache_only && !inputs.run_recovery_process_only)
+    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only && !inputs.run_worker_installer_only && !inputs.run_interactive_codex && !inputs.run_node_cache_only && !inputs.run_recovery_process_only && !inputs.run_trusted_application_only)
     name: remote-docker-${{ matrix.arch }}
     timeout-minutes: 30
     strategy:

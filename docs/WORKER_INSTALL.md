@@ -103,3 +103,56 @@ state. Do not rerun at the same paths or remove persistent transaction state as
 a shortcut. Unknown/active guest cleanup remains governed by the existing guard
 contract. Native installer acceptance, provider accounts, actual model work,
 VM/no-share qualification and the complete platform matrix are separate gates.
+
+## Separate trusted-application role
+
+The explicit `--role application` installer path is being integrated with the
+new guarded trusted-application commands. It has no native acceptance yet.
+The coding role remains the default. Select this role only for a separately
+reviewed immutable application image containing the fixed ANV bootstrap and
+`/application`, with the approved `org.anv.manifest.sha256` image label.
+Build it without vault values, original dotenv files or keys.
+
+After ordinary-owner import creates its authority, copy only the exact raw
+32-byte `owner.pub` public authority and the separate application transport
+PUBLIC key to the administrator. Retain independent checksums through the
+trusted owner channel. The application installer accepts neither the owner
+signer nor unlock key, selected values, source files or provider authentication.
+
+```sh
+/usr/bin/python3 -I packaging/install-worker.py \
+  --role application \
+  --binary /admin/reviewed/anv --binary-sha REVIEWED_BINARY_SHA256 \
+  --image sha256:ALREADY_LOCAL_REVIEWED_APPLICATION_IMAGE_SHA256 \
+  --transport-public-key /admin/application-transport.pub \
+  --application-authority /admin/owner.pub \
+  --application-authority-sha REVIEWED_RAW_PUBLIC_AUTHORITY_SHA256 \
+  --application-manifest REVIEWED_APPLICATION_MANIFEST_SHA256 \
+  --application-data-keys APP_A,APP_B \
+  --listen-address 192.0.2.10 --port 2223
+```
+
+The data names are a sorted, case-unique, explicit public allowlist for later
+owner approvals. Runtime loader, PATH, HOME and plugin-control names refuse.
+The application role refuses online-policy arguments and keeps the fixed
+offline `guarded-env-application-1` profile. Installation never approves a plan
+or turns agent-written source/tests into a trusted application.
+
+This role has distinct `/var/lib/anv-application-worker` binary/state,
+`/etc/anv-application/worker.json`, `/etc/anv-application-ssh`, locked
+`anvappworker` account, `/etc/sudoers.d/anv-application-worker`, and
+`anv-application-worker.service`. Its only forced root command is
+`trusted-app-worker /etc/anv-application/worker.json`. Coding profiles, keys,
+configuration and work requests cannot be used as application authority.
+It uses the same protected-file, unit/drop-in, account and activation checks;
+all installation failures retain state. Add `--activate` only for explicit
+start/enable. Transfer the returned exact public description, its checksum and
+host-key pin to the owner through the trusted administrator channel.
+
+The new config contains only immutable image/manifest, public authority and
+data names. Selected values are resolved later, once, after the application
+guard is ready; they do not enter installation or persistent daemon metadata.
+Actual selected-only execution, original retention, output suppression and
+normal retirement/cleanup need the complete native workflow acceptance.
+This role does not qualify native-host application launch, VM/no-share,
+Podman, crash recovery or an aggregate product gate.

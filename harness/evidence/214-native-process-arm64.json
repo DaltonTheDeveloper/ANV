@@ -1,0 +1,25 @@
+{
+  "artifact_id": 15973005445,
+  "branch": "feat/anv-v0.1-verification",
+  "daemon_barrier_qualified": false,
+  "facts": {
+    "architecture": "arm64",
+    "cleanup_authority": false,
+    "kernel_release": "7.0.0-1020-azure",
+    "kernel_source_nonreuse_qualified": false,
+    "kind": "anv-online-pidfs-compatibility-observations-1",
+    "pidfs_magic": 1346978886,
+    "unique_mount_support": true
+  },
+  "full_product_completion": false,
+  "job_id": 145969751060,
+  "kind": "anv-readonly-pidfs-native-artifact-validation-1",
+  "member": "native-process.log",
+  "member_bytes": 580,
+  "member_sha256": "1e6eeddaaca97c50f679d99d08e745998553c2cc91ce2e794fd30455a2897d17",
+  "native_test_pass": true,
+  "run_id": 47613965871,
+  "source": "fddd484c8e82d7e3f1ca3137b06ad0be02678f06",
+  "zip_bytes": 504,
+  "zip_sha256": "910b5d3f59e1e9a9d217dbf3f702f96988b65b19058e6e4688c9c7da692292bd"
+}
