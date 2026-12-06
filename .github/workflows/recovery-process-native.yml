@@ -8,6 +8,12 @@ on:
         required: true
         default: amd64
         options: [amd64, arm64]
+  workflow_call:
+    inputs:
+      architecture:
+        description: Explicit caller-selected native Linux architecture
+        type: string
+        required: true
 permissions:
   contents: read
 concurrency:

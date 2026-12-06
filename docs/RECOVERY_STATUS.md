@@ -29,12 +29,17 @@ provider/model, container or recovery action.
 After the reviewed source is committed, run each architecture explicitly:
 
 ```sh
-gh workflow run recovery-process-native.yml --repo DaltonTheDeveloper/ANV \
-  --ref feat/anv-v0.1-verification -f architecture=amd64
+gh workflow run reviewed-workspace.yml --repo DaltonTheDeveloper/ANV \
+  --ref feat/anv-v0.1-verification \
+  -f run_recovery_process_only=true -f worker_architecture=amd64
 ```
 
 Use `arm64` for the matching native runner. A real PASS and the fixed witness
 marker are required; SKIP or unsupported-kernel refusal is not qualification.
+The existing dispatchable workflow calls the new source-matched reusable
+workflow from this branch. This avoids requiring a new workflow registration
+or a merge to the default branch. Worker-installer-only and Node-cache-only
+selections retain precedence; this mode binds no provider secret.
 For a trusted local native-root fixture, build the source-matched test binary
 and run the same explicit test under the closed environment in that workflow.
 No account, test credential, Docker image or VM is needed for this prerequisite.

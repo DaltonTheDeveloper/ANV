@@ -5,13 +5,18 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      run_recovery_process_only:
+        description: Run only the read-only original-process recovery prerequisite without an agent or provider credential
+        type: boolean
+        required: false
+        default: false
       run_node_cache_only:
         description: Build the optional pinned Node cache image and test dependency installation inside the guard without provider authentication
         type: boolean
         required: false
         default: false
       worker_architecture:
-        description: Native Linux architecture for isolated worker or dependency acceptance
+        description: Native Linux architecture for isolated worker, dependency or recovery acceptance
         type: choice
         required: false
         default: amd64
@@ -48,7 +53,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   online-policy:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.run_worker_installer_only && !inputs.run_node_cache_only)
+    if: github.event_name != 'workflow_dispatch' || (!inputs.run_worker_installer_only && !inputs.run_node_cache_only && !inputs.run_recovery_process_only)
     name: online-policy-linux-amd64
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -192,10 +197,15 @@ jobs:
           name: node-cache-dependency-workflow-linux-${{ inputs.worker_architecture }}
           path: /var/lib/anv-npm-acceptance/public-npm-acceptance.json
           if-no-files-found: warn
+  recovery-process:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_recovery_process_only && !inputs.run_worker_installer_only && !inputs.run_node_cache_only
+    uses: ./.github/workflows/recovery-process-native.yml
+    with:
+      architecture: ${{ inputs.worker_architecture }}
   real-codex:
     name: ${{ inputs.run_codex_preflight_only && 'codex-image-preflight-linux-amd64' || inputs.run_interactive_codex && 'real-codex-interactive-owner-workflow-linux-amd64' || 'real-codex-owner-workflow-linux-amd64' }}
     needs: online-policy
-    if: github.event_name == 'workflow_dispatch' && !inputs.run_worker_installer_only && !inputs.run_node_cache_only && (inputs.run_codex_preflight_only || (inputs.run_real_codex && inputs.limited_account_attested))
+    if: github.event_name == 'workflow_dispatch' && !inputs.run_worker_installer_only && !inputs.run_node_cache_only && !inputs.run_recovery_process_only && (inputs.run_codex_preflight_only || (inputs.run_real_codex && inputs.limited_account_attested))
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -365,7 +375,7 @@ jobs:
           path: ${{ runner.temp }}/anv-codex-ui-public/*.json
           if-no-files-found: warn
   reviewed:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only && !inputs.run_worker_installer_only && !inputs.run_interactive_codex && !inputs.run_node_cache_only)
+    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only && !inputs.run_worker_installer_only && !inputs.run_interactive_codex && !inputs.run_node_cache_only && !inputs.run_recovery_process_only)
     name: reviewed-workspace-${{ matrix.arch }}
     timeout-minutes: 30
     strategy:
@@ -394,7 +404,7 @@ jobs:
           path: ${{ runner.temp }}/anv-reviewed-evidence/
           if-no-files-found: error
   remote-docker:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only && !inputs.run_worker_installer_only && !inputs.run_interactive_codex && !inputs.run_node_cache_only)
+    if: github.event_name != 'workflow_dispatch' || (!inputs.run_real_codex && !inputs.run_codex_preflight_only && !inputs.run_worker_installer_only && !inputs.run_interactive_codex && !inputs.run_node_cache_only && !inputs.run_recovery_process_only)
     name: remote-docker-${{ matrix.arch }}
     timeout-minutes: 30
     strategy:
