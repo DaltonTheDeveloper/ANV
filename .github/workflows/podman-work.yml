@@ -4,25 +4,52 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      followup:
+        description: Run the whole matrix or only the current finite Work failures
+        type: choice
+        required: false
+        default: all
+        options: [all, failed-pair, amd64-legacy, arm64-remote-signed]
 permissions:
   contents: read
 concurrency:
   group: podman-work-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - id: matrix
+        name: Select a fixed supported native scenario set
+        env:
+          ANV_FOLLOWUP: ${{ github.event_name == 'workflow_dispatch' && inputs.followup || 'all' }}
+        run: |
+          case "$ANV_FOLLOWUP" in
+            all)
+              printf '%s\n' 'matrix={"arch":["amd64","arm64"],"shard":["legacy","signed","recovery","cli-legacy","cli-signed","cli-legacy-authority","cli-signed-authority","cli-legacy-rejected","cli-signed-rejected","finite-legacy-cancel","finite-signed-cancel","remote-signed"],"include":[{"runner":"ubuntu-24.04","arch":"amd64"},{"runner":"ubuntu-24.04-arm","arch":"arm64"}]}' >> "$GITHUB_OUTPUT"
+              ;;
+            failed-pair)
+              printf '%s\n' 'matrix={"include":[{"arch":"amd64","shard":"legacy","runner":"ubuntu-24.04"},{"arch":"arm64","shard":"remote-signed","runner":"ubuntu-24.04-arm"}]}' >> "$GITHUB_OUTPUT"
+              ;;
+            amd64-legacy)
+              printf '%s\n' 'matrix={"include":[{"arch":"amd64","shard":"legacy","runner":"ubuntu-24.04"}]}' >> "$GITHUB_OUTPUT"
+              ;;
+            arm64-remote-signed)
+              printf '%s\n' 'matrix={"include":[{"arch":"arm64","shard":"remote-signed","runner":"ubuntu-24.04-arm"}]}' >> "$GITHUB_OUTPUT"
+              ;;
+            *) exit 1 ;;
+          esac
   work:
+    needs: select
     name: podman-finite-work-${{ matrix.arch }}-${{ matrix.shard }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix:
-        arch: [amd64, arm64]
-        shard: [legacy, signed, recovery, cli-legacy, cli-signed, cli-legacy-authority, cli-signed-authority, cli-legacy-rejected, cli-signed-rejected, finite-legacy-cancel, finite-signed-cancel, remote-signed]
-        include:
-          - runner: ubuntu-24.04
-            arch: amd64
-          - runner: ubuntu-24.04-arm
-            arch: arm64
+      matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4

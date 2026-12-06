@@ -189,6 +189,50 @@ class DiagnosticTests(unittest.TestCase):
         self.assertTrue(value['truncated'])
         self.assertFalse(value['qualification_pass'])
 
+    def test_finite_failure_hints_closed_bounded_and_never_authority(self):
+        peer = {'classification': 'SYNTHETIC_LOOPBACK_FIXED_WORKER_SSH_PEER_ONLY',
+                'binary_sha256': self.binary, 'connections': 1, 'authenticated': 1,
+                'exec_accepted': 1, 'rejected_requests': 0, 'completed': 1, 'active': 0,
+                'worker_exits': [1], 'outcomes': [], 'full_product_completion': False}
+        self.write(self.stats, json.dumps(peer).encode())
+        facts = {'kind': 'anv-remote-worker-failure-1', 'stage': 'capability-work',
+                 'guard_phase': 'unavailable', 'guard_detail': 'unavailable', 'context': 'active',
+                 'podman': {'phase': 'frozen-candidates', 'fence': 'post-current',
+                            'context': 'deadline', 'elapsed_ms': 900000,
+                            'phase_ms': 1200, 'remaining_ms': 0}}
+        hints = {'kind': 'anv-fixture-worker-failure-hints-1', 'binary_sha256': self.binary,
+                 'failures': [{'ordinal': 3, 'facts': facts}]}
+        target = self.private/'worker-failures.json'
+        self.write(target, json.dumps(hints).encode())
+        before = target.stat()
+        observed = self.observe()
+        self.assertEqual(observed['worker_failures'], hints)
+        self.assertEqual(observed['peer'], peer)
+        self.assertFalse(observed['action_authority'])
+        self.assertFalse(observed['qualification_pass'])
+        self.assertFalse(observed['quiescence_proven'])
+        self.assertEqual((target.stat().st_ino, target.stat().st_mtime_ns),
+                         (before.st_ino, before.st_mtime_ns))
+        for change in [
+                {'stage': 'synthetic-private-provider-output'},
+                {'raw_stderr': 'synthetic-private-provider-output'},
+                {'context': 'synthetic-private-provider-output'},
+                {'podman': facts['podman'] | {'fence': 'synthetic-private-provider-output'}},
+                {'podman': facts['podman'] | {'elapsed_ms': True}},
+                {'podman': facts['podman'] | {'remaining_ms': 86400001}}]:
+            bad = hints | {'failures': [{'ordinal': 3, 'facts': facts | change}]}
+            self.write(target, json.dumps(bad).encode())
+            result = self.observe()
+            self.assertIsNone(result['worker_failures'])
+            self.assertEqual(result['peer'], peer)
+            self.assertNotIn('synthetic-private-provider-output', json.dumps(result))
+        for ordinal in [True, 0, 9]:
+            self.write(target, json.dumps(hints | {'failures': [{'ordinal': ordinal, 'facts': facts}]}).encode())
+            self.assertIsNone(self.observe()['worker_failures'])
+        target.unlink()
+        target.symlink_to(self.root/'unknown-private-input')
+        self.assertIsNone(self.observe()['worker_failures'])
+
 
 if __name__ == '__main__':
     unittest.main()

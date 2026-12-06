@@ -2,6 +2,7 @@ package remotework
 
 import (
 	"bytes"
+	"context"
 	"errors"
 	"fmt"
 	"net"
@@ -79,5 +80,39 @@ func TestRemoteAgentStderrRejectsBeforeBoundedFirstChunkObservation(t *testing.T
 				}
 			}
 		})
+	}
+}
+
+func TestRemoteFiniteFailureCodesBoundedAndLegacyBytesUnchanged(t *testing.T) {
+	legacy := WorkerFailureRecord(Err)
+	expected := "ANV_REMOTE_WORKER_FAILURE {\"kind\":\"anv-remote-worker-failure-1\",\"stage\":\"unavailable\",\"guard_phase\":\"unavailable\",\"guard_detail\":\"unavailable\"}\n"
+	if string(legacy) != expected {
+		t.Fatal("legacy diagnostic bytes changed")
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	cause := errors.New("synthetic-private-cause")
+	refusal := workerFailureContextAt("capability-work", cause, ctx).(*workerFailure)
+	refusal.facts.Podman = &guard.PodmanWorkFailureFacts{Phase: "frozen-candidates", Fence: "post-native", Context: "deadline", ElapsedMS: 86400000, PhaseMS: 86400000, RemainingMS: 0}
+	record := WorkerFailureRecord(refusal)
+	facts := ObserveWorkerFailureChunk(record)
+	if facts == nil || len(record) > 512 || facts.Stage != "capability-work" || facts.Context != "active" || facts.Podman == nil || facts.Podman.Context != "deadline" || bytes.Contains(record, []byte("private")) || errors.Is(refusal, cause) || refusal.Error() != Err.Error() {
+		t.Fatal("finite observation changed refusal or leaked cause")
+	}
+	for _, invalid := range [][]byte{
+		bytes.Replace(record, []byte(`"context":"active"`), []byte(`"context":"private"`), 1),
+		bytes.Replace(record, []byte(`"phase_ms":86400000`), []byte(`"phase_ms":86400001`), 1),
+		bytes.Replace(record, []byte(`"fence":"post-native"`), []byte(`"fence":"private"`), 1),
+		bytes.Replace(record, []byte(`"phase_ms":86400000`), []byte(`"phase_ms":true`), 1),
+	} {
+		if ObserveWorkerFailureChunk(invalid) != nil {
+			t.Fatal("invalid/private facts accepted")
+		}
+	}
+	cancel()
+	lower := workerFailureContextAt("result-currentness", nil, ctx)
+	outer := workerFailureContextAt("source-free-capability", lower, ctx)
+	if facts := ObserveWorkerFailureChunk(WorkerFailureRecord(outer)); facts == nil || facts.Stage != "result-currentness" || facts.Context != "cancelled" {
+		t.Fatal("specific lower fence or cancellation lost")
 	}
 }

@@ -45,12 +45,41 @@ type observation struct {
 }
 
 type workerOutcome struct {
-	Started          bool `json:"started"`
-	NormalExit       bool `json:"normal_exit"`
-	ExitCode         int  `json:"exit_code"`
-	ContextCancelled bool `json:"context_cancelled"`
-	ForcedJoin       bool `json:"forced_join"`
-	IOComplete       bool `json:"io_complete"`
+	Started          bool                           `json:"started"`
+	NormalExit       bool                           `json:"normal_exit"`
+	ExitCode         int                            `json:"exit_code"`
+	ContextCancelled bool                           `json:"context_cancelled"`
+	ForcedJoin       bool                           `json:"forced_join"`
+	IOComplete       bool                           `json:"io_complete"`
+	failure          *remotework.WorkerFailureFacts // private diagnostic, not stats schema
+}
+
+// This forwards exactly the same bytes/result before observing the first
+// bounded chunk. It never buffers raw stderr or changes transport decisions.
+type failureObserver struct {
+	writer io.Writer
+	seen   bool
+	facts  *remotework.WorkerFailureFacts
+}
+
+func (w *failureObserver) Write(p []byte) (int, error) {
+	n, err := w.writer.Write(p)
+	if len(p) != 0 && !w.seen {
+		w.seen = true
+		w.facts = remotework.ObserveWorkerFailureChunk(p)
+	}
+	return n, err
+}
+
+type workerFailureObservation struct {
+	Ordinal int                            `json:"ordinal"`
+	Facts   *remotework.WorkerFailureFacts `json:"facts"`
+}
+
+type workerFailureObservations struct {
+	Kind         string                     `json:"kind"`
+	BinarySHA256 string                     `json:"binary_sha256"`
+	Failures     []workerFailureObservation `json:"failures"`
 }
 
 func runWorker(ctx context.Context, binary string, channel ssh.Channel, connection net.Conn) workerOutcome {
@@ -100,7 +129,8 @@ func runWorker(ctx context.Context, binary string, channel ssh.Channel, connecti
 		results <- e
 	}()
 	go func() { _, e := io.Copy(channel, outRead); results <- e }()
-	go func() { _, e := io.Copy(channel.Stderr(), errRead); results <- e }()
+	observed := &failureObserver{writer: channel.Stderr()}
+	go func() { _, e := io.Copy(observed, errRead); results <- e }()
 	waitErr := child.Wait()
 	var exitErr *exec.ExitError
 	o.ContextCancelled = ctx.Err() != nil
@@ -129,10 +159,12 @@ func runWorker(ctx context.Context, binary string, channel ssh.Channel, connecti
 				<-results
 			}
 			o.IOComplete = false
+			o.failure = observed.facts // all three IO users have joined above
 			return o
 		}
 	}
 	o.IOComplete = ioOK
+	o.failure = observed.facts
 	return o
 }
 
@@ -333,6 +365,15 @@ func run() error {
 	if writeNew(statsPath, state) != nil {
 		return errors.New("fixture stats publication")
 	}
+	// Best-effort closed failure hints are separate from stats/result receipts.
+	// Failure to publish them cannot replace the original worker outcome.
+	failures := workerFailureObservations{Kind: "anv-fixture-worker-failure-hints-1", BinarySHA256: digest, Failures: []workerFailureObservation{}}
+	for index, outcome := range state.Outcomes {
+		if outcome.failure != nil {
+			failures.Failures = append(failures.Failures, workerFailureObservation{index + 1, outcome.failure})
+		}
+	}
+	_ = writeNew(filepath.Join(filepath.Dir(statsPath), "worker-failures.json"), failures)
 	if ctx.Err() == context.DeadlineExceeded || state.Active != 0 {
 		return errors.New("fixture expired or active")
 	}

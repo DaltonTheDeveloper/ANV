@@ -8,7 +8,7 @@ Same branch `feat/anv-v0.1-verification`, draft [PR #2](https://github.com/Dalto
 - Actual Linux worker installation → ordinary-owner profile → pinned remote-check passes on AMD64 and ARM64. Active installed services are retained; no VM/no-share/recovery proof.
 - Actual empty-auth/network-none Codex UI startup/filter/input-exit/restore/cleanup passes. Finite and saved interactive owner coding pipelines are implemented; authenticated application edit/test remains unexecuted.
 - Latest real-mode [run 47342246717](https://github.com/DaltonTheDeveloper/ANV/actions/runs/47342246717) receives an empty designated `ANV_TEST_OPENAI_API_KEY` binding. No model request occurs. Do not repeat unchanged empty-binding checks.
-- Optional approved public npm cache/Node tooling connects dependency installation to the same agent image. Native install/test, lifecycle opt-in and cache-miss controls are next; owner cache preparation only hashes/copies raw public archives.
+- Optional approved public npm cache/Node tooling connects dependency installation to the same agent image. Three native install/test, lifecycle opt-in and cache-miss controls pass on each AMD64/ARM64 host at `93e985a`; owner cache preparation only hashes/copies raw public archives.
 - Current Podman finite discovery has two Work failures with intentional retention and 22 passing jobs. Diagnose the fresh failures without replaying historical bundles or weakening cleanup requirements.
 
 ## Find mistakes and speed up useful work

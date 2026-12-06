@@ -86,6 +86,51 @@ def _peer(value, expected):
     return value
 
 
+
+WORKER_STAGES = frozenset(('worker-entry worker-config online-policy worker-identity hello-binding '
+    'state-parent pre-capability-binding state-initialization source-free-capability '
+    'post-capability-binding ready-output public-request auth-intake request-binding '
+    'agent-work result-output capability-work capability-result capability-context '
+    'request-context request-currentness result-context result-currentness result-validation '
+    'final-context final-currentness session-context worker-close unavailable').split())
+WORK_PHASES = frozenset(('admission plan api transaction provider-gates create initial-transition seed '
+    'seeded-pause seeded-candidates seeded-bytes seeded-unpause agent rejected-cleanup final-pause '
+    'frozen-candidates cleanup-seal cleanup-remove cleanup-close api-close collect-candidates').split())
+WORK_FENCES = frozenset(('none receiver pre-current paused-state pre-native candidate-read '
+    'candidate-budget post-native post-current').split())
+
+
+def _worker_failures(value, expected):
+    # Fixed finite-worker observations only. Online diagnostic domains and raw
+    # errors are deliberately unavailable here, not copied into public output.
+    if (type(value) is not dict or set(value) != {'kind', 'binary_sha256', 'failures'} or
+            value['kind'] != 'anv-fixture-worker-failure-hints-1' or value['binary_sha256'] != expected or
+            type(value['failures']) is not list or len(value['failures']) > 8):
+        raise ValueError('Worker failure hint schema')
+    previous = 0
+    for item in value['failures']:
+        if (type(item) is not dict or set(item) != {'ordinal', 'facts'} or
+                type(item['ordinal']) is not int or not previous < item['ordinal'] <= 8):
+            raise ValueError('Worker failure ordinal')
+        previous = item['ordinal']
+        f = item['facts']
+        required = {'kind', 'stage', 'guard_phase', 'guard_detail', 'context'}
+        if (type(f) is not dict or set(f) not in (required, required | {'podman'}) or
+                f['kind'] != 'anv-remote-worker-failure-1' or type(f['stage']) is not str or
+                f['stage'] not in WORKER_STAGES or f['guard_phase'] != 'unavailable' or
+                f['guard_detail'] != 'unavailable' or f['context'] not in ('active', 'deadline', 'cancelled')):
+            raise ValueError('Closed finite worker failure required')
+        if 'podman' in f:
+            p = f['podman']
+            if (type(p) is not dict or set(p) != {'phase', 'fence', 'context', 'elapsed_ms', 'phase_ms', 'remaining_ms'} or
+                    type(p['phase']) is not str or p['phase'] not in WORK_PHASES or
+                    type(p['fence']) is not str or p['fence'] not in WORK_FENCES or
+                    p['context'] not in ('active', 'deadline', 'cancelled') or
+                    not all(type(p[k]) is int and 0 <= p[k] <= 86400000 for k in ['elapsed_ms', 'phase_ms']) or
+                    type(p['remaining_ms']) is not int or not -1 <= p['remaining_ms'] <= 86400000):
+                raise ValueError('Closed bounded Podman failure required')
+    return value
+
 def _snapshot(state, stats, binary, state_identity, private_identity):
     """Best effort before/after owned peer shutdown; absence is NOT proof.
 
@@ -96,7 +141,7 @@ def _snapshot(state, stats, binary, state_identity, private_identity):
               'qualification_pass': False, 'quiescence_proven': False,
               'action_authority': False, 'entries_examined': 0, 'bytes_read': 0,
               'unknown_entries': 0, 'refused_or_unavailable': 0, 'truncated': False,
-              'files': [], 'peer': None}
+              'files': [], 'peer': None, 'worker_failures': None}
     try:
         root = _directory(state, expected=state_identity)
         try:
@@ -150,6 +195,11 @@ def _snapshot(state, stats, binary, state_identity, private_identity):
         parent = _directory(stats.parent, expected=private_identity)
         try:
             result['peer'] = _peer(json.loads(_read(parent, 'stats.json', 16384, result)), binary)
+            try:
+                result['worker_failures'] = _worker_failures(json.loads(
+                    _read(parent, 'worker-failures.json', 8192, result)), binary)
+            except (OSError, ValueError, TypeError, RecursionError):
+                result['refused_or_unavailable'] += 1
         finally:
             os.close(parent)
     except (OSError, ValueError, TypeError, RecursionError):

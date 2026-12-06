@@ -464,6 +464,9 @@ func TestPodmanWorkNormalNative(t *testing.T) {
 					rows = append(rows, row)
 				}()
 				if e != nil {
+					if facts := PodmanWorkFailureCodes(e); facts != nil {
+						row["work_failure"] = facts
+					}
 					t.Fatal("integrated finite Work", result.transaction, e)
 				}
 				want := 0
@@ -762,5 +765,24 @@ func TestPodmanWorkRecoverChildNative(t *testing.T) {
 	defer cancel()
 	if e := recoverPodmanWorkCleanup(ctx, os.Getenv("ANV_PODMAN_SERVICE_PROFILE"), os.Getenv("ANV_PODMAN_WORK_RECOVER_STATE"), os.Getenv("ANV_PODMAN_WORK_IMAGE"), tx); e != nil {
 		t.Fatal("fresh exact unspent cleanup grant refused", e)
+	}
+}
+
+func TestPodmanCandidateFailureKeepsOriginalFailAction(t *testing.T) {
+	ctx := context.Background()
+	var absent *journaledPodman
+	if _, err := absent.collectWorkCandidates(ctx, nil); !errors.Is(err, Err) || PodmanWorkFailureCodes(err) == nil || PodmanWorkFailureCodes(err).Fence != "receiver" {
+		t.Fatal("nil collector refusal changed")
+	}
+	cancelled := 0
+	provider := &journaledPodman{cancel: func() { cancelled++ }}
+	files, err := provider.collectWorkCandidates(ctx, []string{"public.txt"})
+	facts := PodmanWorkFailureCodes(err)
+	if files != nil || err.Error() != Err.Error() || !errors.Is(err, Err) || facts == nil || facts.Fence != "pre-current" || facts.Context != "active" || !provider.failed || cancelled != 1 {
+		t.Fatal("pre-current refusal did not preserve exactly one fail action")
+	}
+	result, err := workPodmanBatch(ctx, "", "", "", nil, nil, nil, nil)
+	if err.Error() != Err.Error() || result.transaction != "" || PodmanWorkFailureCodes(err) == nil || PodmanWorkFailureCodes(err).Phase != "admission" {
+		t.Fatal("admission allocated or changed refusal")
 	}
 }

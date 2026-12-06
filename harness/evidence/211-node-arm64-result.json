@@ -1,0 +1,83 @@
+{
+  "repository": "DaltonTheDeveloper/ANV",
+  "source_head": "93e985ab1ef64199169c92af32ab154c7098a3b6",
+  "workflow_run": 47608507973,
+  "job": 145952588517,
+  "artifact_id": 15970631365,
+  "artifact_bytes": 1258,
+  "artifact_sha256": "cf1bb2d358de2561c43efb6640ca9d4b3870b61760e6f1cda3a9cb511d087ff5",
+  "member": "public-npm-acceptance.json",
+  "member_bytes": 2714,
+  "member_sha256": "bd4647d81bb959deb843374aa06720ad53ab6d5920a327b00834cc3a5c9026ae",
+  "strict_closed_schema": "PASS",
+  "record": {
+    "kind": "anv-approved-npm-guarded-acceptance-1",
+    "classification": "APPROVED_PUBLIC_NPM_INSTALL_TEST_AND_MISS_PASSED",
+    "architecture": "arm64",
+    "execution_backend": "local-rootful-docker",
+    "worker_architecture_from_local_host_only": true,
+    "binary_sha256": "029bef30d80abac347b9d672fb6e8a5e6b2694bd43cf991238f335f7002481d5",
+    "image": "sha256:ee4ceb4bc2d9a28fa86ff71eaf7c0288e791e9ed9ab499c05e7116766092eece",
+    "cases": [
+      {
+        "case": "default-install-test",
+        "guarded_cli_exit": 0,
+        "dual_eof_and_wait": true,
+        "transaction": "15f39c8a05e90b4863a5a9a9c034041e",
+        "patch_bytes": 0,
+        "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "1cd590fc1088f773a4c696fbba0e049ec088d0ef7c40546ef613a9aeea92177a",
+        "stderr_sha256": "08b9008a66736f9934d99982840c47b30dbacd0b8be62b53f9bd37957a0460bf",
+        "synthetic_originals_retained": true,
+        "guarded_result_after_cleanup": true
+      },
+      {
+        "case": "explicit-scripts",
+        "guarded_cli_exit": 0,
+        "dual_eof_and_wait": true,
+        "transaction": "3a1d325c5e755b5daabf945e0047f94e",
+        "patch_bytes": 342,
+        "patch_sha256": "a12f697d69785d50592e29213a09c7cf4d467a06bb5892add6bb3791e65c89b0",
+        "stdout_sha256": "ffa126ece71aad4e5539256e3785f5271858aef2f0c6e8dc54f7ce3b4a6b60c7",
+        "stderr_sha256": "83315cf9f3b5fcb0db67a11c0701cb094cf19dd47cc7453b4d798bde152d6b33",
+        "synthetic_originals_retained": true,
+        "guarded_result_after_cleanup": true
+      },
+      {
+        "case": "empty-cache",
+        "guarded_cli_exit": 0,
+        "dual_eof_and_wait": true,
+        "transaction": "49d8ef0670d21534faf19af242e7bfa0",
+        "patch_bytes": 0,
+        "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "f2f49c10705b98e808a30ee7c0b6b99c0f7d58b56dca9871ed905799dbfbf227",
+        "stderr_sha256": "90c4a0888c0054e7b75b019214d2fc9f60ccd1af5b4f45234c8a6e6e7c3c0410",
+        "synthetic_originals_retained": true,
+        "guarded_result_after_cleanup": true
+      }
+    ],
+    "provider_auth_supplied": false,
+    "real_model_executed": false,
+    "full_product_completion": false,
+    "vm_or_no_share_qualification": false,
+    "general_recovery_authority": false,
+    "host_executed_project_or_dependency_code": false,
+    "runtime_image_pull": false,
+    "qualification_pass": true,
+    "phase": "complete",
+    "last_host_command": {
+      "stage": "empty-cache",
+      "exit_code": 0,
+      "stdout_bytes": 141,
+      "stderr_bytes": 54,
+      "stdout_sha256": "f2f49c10705b98e808a30ee7c0b6b99c0f7d58b56dca9871ed905799dbfbf227",
+      "stderr_sha256": "90c4a0888c0054e7b75b019214d2fc9f60ccd1af5b4f45234c8a6e6e7c3c0410"
+    }
+  },
+  "limits": [
+    "Only this fresh public leaf read; no raw/private npm logs, archives or old SDK/image/source payloads.",
+    "Requires both the successful native job and this API-source-pinned component receipt.",
+    "Retention covers synthetic selected-source bytes/native identities; guest probes cover only generated synthetic Linux credential paths/env.",
+    "No authenticated coding agent/model, general recovery, VM/no-share or full-product qualification."
+  ]
+}

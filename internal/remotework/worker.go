@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"io"
 	"os"
 	"path/filepath"
@@ -40,7 +41,7 @@ func guardedWork(ctx context.Context, state string, c WorkerConfig, r request) (
 	if c.Backend == "podman" {
 		x, e := guard.WorkPodmanChangesWithState(ctx, c.PodmanProfile, state, c.Image, r.Files, r.Candidates, r.Argv)
 		if e != nil {
-			return Result{}, Err
+			return Result{}, workerFailureContextAt("agent-work", e, ctx)
 		}
 		return Result{r.Nonce, x.Files, x.Stdout, x.Stderr, x.ExitCode, requestDigest(r)}, nil
 	}
@@ -72,8 +73,15 @@ func dockerGuestStderr(raw []byte) ([]byte, error) {
 func guardedCapability(ctx context.Context, state string, c WorkerConfig) error {
 	r := request{Files: map[string][]byte{"capability.txt": []byte("ANV public remote capability control\n")}, Candidates: []string{"capability.txt", "optional.txt"}, Argv: []string{"/bin/sleep", "0"}}
 	x, e := guardedWork(ctx, state, c, r)
-	if e != nil || !validCapabilityResult(x, r.Files["capability.txt"]) {
-		return Err
+	if e != nil {
+		// Work's failure identity is deliberately discarded at this boundary;
+		// retain only the fixed observations, never a raw lower cause.
+		failure := workerFailureContextAt("capability-work", e, ctx).(*workerFailure)
+		failure.facts.Stage = "capability-work"
+		return failure
+	}
+	if !validCapabilityResult(x, r.Files["capability.txt"]) {
+		return workerFailureContextAt("capability-result", nil, ctx)
 	}
 	return nil
 }
@@ -157,7 +165,12 @@ func Serve(parent context.Context, name string, in io.Reader, out io.Writer) (er
 			<-closed
 		}
 		if ctx.Err() != nil {
-			err = Err
+			var finite *workerFailure
+			if errors.As(err, &finite) && finite != nil && finite.facts.Context != "" {
+				err = workerFailureContextAt("session-context", err, ctx)
+			} else {
+				err = Err
+			}
 		}
 	}()
 	running, e := openRunningWorker()
@@ -172,10 +185,24 @@ func Serve(parent context.Context, name string, in io.Reader, out io.Writer) (er
 	return serveProtocolUsing(ctx, name, in, out, workerOperations{guardedCapability, guardedWork}, agentOperations{guardedAgentCapability, guardedAgentWork}, running.identity)
 }
 
-func serveUsing(parent context.Context, name string, in io.Reader, out io.Writer, ops workerOperations, identity func() (string, string, string, error)) error {
+func serveUsing(parent context.Context, name string, in io.Reader, out io.Writer, ops workerOperations, identity func() (string, string, string, error)) (err error) {
+	stage := "worker-entry"
+	observedContext := parent
+	var stop context.CancelFunc
+	var closedCause error
+	defer func() {
+		// Observe before our own deferred cancellation changes the state.
+		if err != nil {
+			err = workerFailureContextAt(stage, closedCause, observedContext)
+		}
+		if stop != nil {
+			stop()
+		}
+	}()
 	if contextOK(parent) != nil || runtime.GOOS != "linux" || os.Geteuid() != 0 || ops.capability == nil || ops.work == nil {
 		return Err
 	}
+	stage = "worker-config"
 	raw, configID, e := privateRead(name, 65536)
 	if e != nil {
 		return Err
@@ -185,10 +212,12 @@ func serveUsing(parent context.Context, name string, in io.Reader, out io.Writer
 		return Err
 	}
 	configHash := hash(raw)
+	stage = "worker-identity"
 	machine, boot, executable, e := identity()
 	if e != nil {
 		return Err
 	}
+	stage = "state-parent"
 	r, e := os.OpenRoot(c.StateParent)
 	if e != nil {
 		return Err
@@ -199,13 +228,25 @@ func serveUsing(parent context.Context, name string, in io.Reader, out io.Writer
 		return Err
 	}
 	ctx, cancel := context.WithTimeout(parent, sessionLimit)
-	defer cancel()
+	stop = cancel
+	observedContext = ctx
+	stage = "hello-binding"
 	var hello header
 	if frameRead(in, headerLimit, &hello) != nil || hello.Kind != protocol || !digestString(hello.Nonce, 32) || hello.Backend != c.Backend || hello.Image != c.Image || hello.Expected != (workerBinding{machine, boot, runtime.GOARCH, executable, configHash}) || (hello.RequestSHA256 != "" && !digestString(hello.RequestSHA256, 64)) || contextOK(ctx) != nil {
 		return Err
 	}
 	state := filepath.Join(c.StateParent, "remote-"+hello.Nonce)
-	if guard.InitRuntimeState(state) != nil || ops.capability(ctx, state, c) != nil || contextOK(ctx) != nil {
+	stage = "state-initialization"
+	if guard.InitRuntimeState(state) != nil {
+		return Err
+	}
+	stage = "source-free-capability"
+	if e := ops.capability(ctx, state, c); e != nil {
+		closedCause = e
+		return Err
+	}
+	stage = "capability-context"
+	if contextOK(ctx) != nil {
 		return Err
 	}
 	current := func() bool {
@@ -213,9 +254,15 @@ func serveUsing(parent context.Context, name string, in io.Reader, out io.Writer
 		m, b, x, ie := identity()
 		return e == nil && id == configID && hash(now) == configHash && ie == nil && m == machine && b == boot && x == executable
 	}
-	if !current() || frameWrite(out, headerLimit, ready{hello, machine, boot, runtime.GOARCH, executable, configHash}) != nil {
+	stage = "post-capability-binding"
+	if !current() {
 		return Err
 	}
+	stage = "ready-output"
+	if frameWrite(out, headerLimit, ready{hello, machine, boot, runtime.GOARCH, executable, configHash}) != nil {
+		return Err
+	}
+	stage = "public-request"
 	// Capability-only closes its input here. A genuine EOF is required; a
 	// missing or truncated request must never be confused with that choice.
 	var prefix [1]byte
@@ -224,23 +271,52 @@ func serveUsing(parent context.Context, name string, in io.Reader, out io.Writer
 		if hello.RequestSHA256 != "" {
 			return Err
 		}
+		stage = "request-context"
 		return contextOK(ctx)
 	}
 	if n != 1 || re != nil {
 		return Err
 	}
 	var requestValue request
-	if frameRead(io.MultiReader(bytes.NewReader(prefix[:]), in), requestLimit, &requestValue) != nil || requestValue.Nonce != hello.Nonce || requestDigest(requestValue) != hello.RequestSHA256 || !validRequest(requestValue) || realEOF(in) != nil || contextOK(ctx) != nil || !current() {
+	if frameRead(io.MultiReader(bytes.NewReader(prefix[:]), in), requestLimit, &requestValue) != nil || requestValue.Nonce != hello.Nonce || requestDigest(requestValue) != hello.RequestSHA256 || !validRequest(requestValue) || realEOF(in) != nil {
 		return Err
 	}
+	stage = "request-context"
+	if contextOK(ctx) != nil {
+		return Err
+	}
+	stage = "request-currentness"
+	if !current() {
+		return Err
+	}
+	stage = "agent-work"
 	result, e := ops.work(ctx, state, c, requestValue)
-	if e != nil || contextOK(ctx) != nil || !current() || !validResult(result, hello.Nonce, hello.RequestSHA256, requestValue.Candidates) {
+	if e != nil {
+		closedCause = e
 		return Err
 	}
+	stage = "result-context"
+	if contextOK(ctx) != nil {
+		return Err
+	}
+	stage = "result-currentness"
+	if !current() {
+		return Err
+	}
+	stage = "result-validation"
+	if !validResult(result, hello.Nonce, hello.RequestSHA256, requestValue.Candidates) {
+		return Err
+	}
+	stage = "result-output"
 	if frameWrite(out, resultLimit, result) != nil {
 		return Err
 	}
-	if contextOK(ctx) != nil || !current() {
+	stage = "final-context"
+	if contextOK(ctx) != nil {
+		return Err
+	}
+	stage = "final-currentness"
+	if !current() {
 		return Err
 	}
 	return nil

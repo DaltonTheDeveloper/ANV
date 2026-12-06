@@ -1,0 +1,24 @@
+{
+  "source_manifest_sha256": "5f560ecb2df4aa450715935445d3b9c14fa87c370b5cc63803f46c756be4bae5",
+  "base_commit": "93e985ab1ef64199169c92af32ab154c7098a3b6",
+  "source_sha256": {
+    "internal/guard/podman_work_failure.go": "99ee5867fe670ff7c3a636517ea73a9b509b9773ebd96ec43da667d3481c6b50",
+    "internal/guard/podman_work_failure_test.go": "bc043453e54a0f25c3fb26980eb82bb32b4ec489e7f6d82cff2cdc46336309f2",
+    "internal/guard/podman_work_linux.go": "f48b2f8171880d68c0e5410be3f0e4e52c62f5c3007b18b9f352107cab88c5d2",
+    "internal/guard/podman_work_acceptance_linux_test.go": "05ad6eac6a9818c8f54181383c9b417091f3c272d347bbd72dd3f2162ccc4543",
+    "internal/remotework/worker.go": "f8c9b634a4289dddc4d6431fca19ac38d93196539fdba420644537da07710255",
+    "internal/remotework/worker_failure.go": "f0532722ac1293c87fa5ba0c5e8b954dfc369adbd45a6c547359196fea472cb6",
+    "internal/remotework/worker_failure_test.go": "c9374b071cb10884e017392c81df19b82cdadb72d8990e64b24cb302bd7c75c5",
+    "harness/remotefixture/main.go": "c9d7a0e16fd28c53b60124ca15c2eaec15466c6245ac29b6974d166269d3c1a7",
+    "harness/remotefixture/failure_test.go": "74907660cdc0c3d0abc7a8cd2656c137a8370884b004ae5021cfe84a3033489e",
+    "harness/remote_diagnostics.py": "b7a8209d07040668c0dc99871a161c1526a0fb469af92b6c1e9647425d1fc31b",
+    "harness/test_remote_diagnostics.py": "7ef61ee6cfab44e3181a7fcd9aa88592b07f076435d486c38e4ab7f003fc8611"
+  },
+  "report_sha256": "aa0a8b5b90630c9bc2bfa593a20199d693663fc66d2a3f79c95dfef6b0fe427b",
+  "go_exit_code": 0,
+  "python_exit_code": 0,
+  "evidence_directory": "/workspace/scratch/anv-security-podman-failure-kphzsymr",
+  "native_or_provider_executed": false,
+  "cleanup_authority": false,
+  "withdrawn_concern": "cancel versus root-close inference disproven by full source; no product finding"
+}

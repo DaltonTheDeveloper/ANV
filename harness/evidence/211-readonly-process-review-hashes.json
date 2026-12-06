@@ -1,0 +1,25 @@
+{
+  "classification": "read-only-process-identity-review",
+  "manifest_sha256": "476cd30946dba756dc284c8a4849715fc47b1149a1403d854414a9aa4733ee3c",
+  "source_sha256": {
+    "internal/guard/online_recovery_identity.go": "1ec415c4134c18ee3128f10e02d14e0a22dc0f9df53712ebfc549bc3d98c8cfa",
+    "internal/guard/online_recovery_identity_test.go": "5eacdf77fdc49f937b9ac50c907dad1b1244886cc18dc228f9a1d6323b269f8e",
+    "internal/guard/online_recovery_process_linux.go": "5c3a345650a573a4951bf04cd09c31c22cfd157c16039e03a5ae5ac36539cba2",
+    "internal/guard/online_recovery_process_linux_test.go": "952662ceaa40d79a033a9c08a961421e8271d9956380e0cdf316d653ce43697f"
+  },
+  "report_sha256": "82f36d316d6b8ff53f893dc73bc19339063a824477999a9c7c6c1689b9e73ad5",
+  "control_source_sha256": {
+    "work/fd_helpers.go": "4ad6aaf8ed106a6ecb15da26f617888ffbac56672162a9027af54784ab71d924",
+    "work/online_recovery_identity.go": "1ec415c4134c18ee3128f10e02d14e0a22dc0f9df53712ebfc549bc3d98c8cfa",
+    "work/online_recovery_identity_test.go": "5eacdf77fdc49f937b9ac50c907dad1b1244886cc18dc228f9a1d6323b269f8e",
+    "work/read_only_context.go": "97432d77f4e0b0148bee78c8fac234ea2bfb28b5a57834489c84f439f0bb797f",
+    "work/security_fd_test.go": "6658fa8ce160032a47c7765aa7971f1cec5385e21eda1e14ee2529a49a45fc40"
+  },
+  "kernel_source_sha256": {
+    "linux-v6.14-pidfs.c": "6ba69de5dc6ae0eeea2cd55f1d40fb346ad7afa60edbb9ac37aaac4f7f33a582"
+  },
+  "control_exit_code": 0,
+  "native_root_executed": false,
+  "cleanup_authority": false,
+  "daemon_retirement_barrier_qualified": false
+}

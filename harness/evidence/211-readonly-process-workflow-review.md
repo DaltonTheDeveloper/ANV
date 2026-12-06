@@ -1,0 +1,13 @@
+# Read-only native process workflow — independent review
+
+Verdict: no remaining confirmed blocker in the corrected two-file workflow/docs scope. Current workflow SHA256636743124695f4c2f788ebac5510def7811791f5f06e4185f5f7622c6457b0ef; docs SHA2562c5590b45cefe193610d5aa05a97df809b0d9dd9c160ed5fd4d6528ec150ba89. The independently reviewed PIDFS four-source freeze remains476cd30946dba756dc284c8a4849715fc47b1149a1403d854414a9aa4733ee3c.
+
+Initial finding F1: workflowef853b9d... only required the compatibility-facts marker's presence and did not parse or enforce the two false authority/qualification flags. Corrected inline validation now requires one bounded closed duplicate-free JSON record, exact architecture/kind/int magic, true unique-mount support, strict false nonreuse/cleanup flags, bounded release, genuine named test PASS/witness marker, and no SKIP/FAIL. Isolated Python refuses optimization. Producer failure still stops the step before validation; no continue-on-error converts failure into success.
+
+Sixteen pure validator controls pass: AMD/ARM positives and wrong flags, numeric types, unique-mount fact, architecture, extra/duplicate fields, malformed/duplicate record, newline release, missing PASS, SKIP and optimized interpreter negatives. No native process test or root operation was run. The first attempted control invocation raced the author's correction and omitted its new architecture argument; its four nonzero exits are preserved as setup failures, not claimed before-fix evidence. The original source-only finding is independently visible in the reviewedef85 workflow transcript.
+
+The manual typed architecture dispatch uses dedicated native runner labels, contents-read permission, a fixed trusted test build and a scrubbed explicit root test environment with15s test budget. It supplies no auth/image/provider/model inputs, invokes only the original-process fixture and uploads only its boundedly validated public diagnostic log. Normal producer/test success is required; marker presence alone is not qualification. Failure upload is observation-only.
+
+Documentation correctly keeps this a read-only prerequisite, with compatibility observations and trusted-kernel source assumptions separated from nonreuse/cleanup authority. No runtime call site, daemon barrier, active cleanup/recovery, container, VM/WSL2, model or full-product grant is introduced. Native unsupported/skip/failure remains failure. Actual AMD/ARM controls and artifact/source association are root's next separate work.
+
+Replay/snapshots: /workspace/scratch/anv-security-pidfs-workflow-c62tlb3a. No shared source edits, historical replay, privileged execution or provider operations by the reviewer.

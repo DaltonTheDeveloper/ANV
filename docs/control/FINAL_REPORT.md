@@ -12,7 +12,7 @@
 | Pinned SSH worker readiness and retirement | Actual `8824fc5` readiness and exact owned listener/account/config retirement pass | Earlier shell-warning cause remains unproven; no authenticated coding result |
 | Actual Codex interactive UI | Actual `059818e` startup, whole-stream production filter, Ctrl-C exit, EOF/join, owner restoration and guard cleanup pass | Network-none and empty-auth control only |
 | Authenticated application edit/test | Finite and saved interactive owner pipelines implemented, including manual patch review and fresh isolated retest | No model request yet; designated Actions test credential empty at latest actual real-mode attempt |
-| Dependency install/test in same image | Optional public integrity-pinned npm cache/Node tooling implemented; scripts disabled by default with explicit guest-only opt-in | New actual native AMD64/ARM64 install/test/cache-miss acceptance pending; narrow flat registry lock profile, not all package ecosystems |
+| Dependency install/test in same image | Optional public integrity-pinned npm cache/Node tooling implemented; scripts disabled by default with explicit guest-only opt-in | Three actual guarded install/test/script-opt-in/cache-miss controls PASS on each native AMD64/ARM64 host at `93e985a`; narrow flat registry locks, not all ecosystems |
 | Wider Podman workflow | At `a734844`, 22 finite jobs pass; AMD64 legacy and ARM64 remote-signed jobs fail during discovery Work and intentionally retain state | AMD64 final no-op fails at about 900s total, matching the context budget; ARM64 first remote Work refuses, exact predicate under diagnosis; no aggregate qualification |
 
 ## What blocked progress
@@ -32,3 +32,5 @@ External prerequisites are a usable spending-limited binding for the owner-desig
 Prioritize complete developer scenarios. Inspect each new failure once, correct its affected path and reuse unaffected evidence. Do not repeatedly unpack historical artifacts or count component passes as finished aggregate gates.
 
 [Handoff](../../HANDOFF.md) · [review brief](PROGRESS_AUDIT.md) · [80-gate contract](../../harness/COMPLETION_CONTRACT.json) · [release gate](../../RELEASE_GATE.json) · [installation/native-owner results](../../harness/evidence/208-installed-worker-and-native-owner-setup.md) · [interactive implementation and ARM64 result](../../harness/evidence/209-ordinary-owner-interactive-implementation.md). Exact earlier history remains in Git, evidence and [the archived report](FINAL_REPORT_HISTORY_THROUGH_202.md); old subset readiness statements do not describe current full-product readiness.
+
+Latest scoped dependency results: [AMD64](../../harness/evidence/211-node-amd64-result.json), [ARM64](../../harness/evidence/211-node-arm64-result.json), [exact combined scope](../../harness/evidence/211-node-native-results.md). No authenticated agent/model, VM/no-share, general recovery or aggregate gate is qualified by these controls.
