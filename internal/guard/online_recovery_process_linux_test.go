@@ -26,6 +26,8 @@ import (
 // leader waits for an explicit control byte before pthread_exit; the worker
 // remains alive until a different, private pipe authorizes group termination.
 const onlineProcessPthreadFixture = `#include <pthread.h>
+#include <stdio.h>
+#include <sys/syscall.h>
 #include <unistd.h>
 #include <stdlib.h>
 static void *worker(void *unused) {
@@ -36,9 +38,18 @@ static void *worker(void *unused) {
     if (read(0, &command, 1) != 1 || command != 'x') _exit(4);
     _exit(0);
 }
+static void *probe(void *unused) {
+    char identity[12], command;
+    (void)unused;
+    int n = snprintf(identity, sizeof(identity), "%010ld\n", (long)syscall(SYS_gettid));
+    if (n != 11 || write(6, identity, 11) != 11) _exit(7);
+    if (read(5, &command, 1) != 1 || command != 'p') _exit(8);
+    return 0;
+}
 int main(void) {
-    pthread_t thread;
+    pthread_t thread, probeThread;
     char command;
+    if (pthread_create(&probeThread, 0, probe, 0) != 0 || pthread_join(probeThread, 0) != 0) return 9;
     if (pthread_create(&thread, 0, worker, 0) != 0) return 2;
     if (read(4, &command, 1) != 1 || command != 'l') return 5;
     pthread_exit(0);
@@ -46,28 +57,31 @@ int main(void) {
 }
 `
 
-func onlineWitnessStage(ctx context.Context, f *os.File, want string) error {
+func onlineWitnessRead(ctx context.Context, f *os.File, size int) ([]byte, error) {
+	if size < 1 || size > 64 {
+		return nil, Err
+	}
 	raw, e := f.SyscallConn()
 	if e != nil {
-		return e
+		return nil, e
 	}
 	fd := -1
 	var flagsErr error
 	if raw.Control(func(value uintptr) { fd = int(value); flagsErr = unix.SetNonblock(fd, true) }) != nil || flagsErr != nil || fd < 3 {
-		return Err
+		return nil, Err
 	}
-	got := make([]byte, len(want))
+	got := make([]byte, size)
 	for at := 0; at < len(got); {
 		if ctx.Err() != nil {
-			return ctx.Err()
+			return nil, ctx.Err()
 		}
 		p := []unix.PollFd{{Fd: int32(fd), Events: unix.POLLIN}}
 		if _, e := unix.Poll(p, 25); e != nil && e != unix.EINTR {
-			return e
+			return nil, e
 		}
 		if p[0].Revents&unix.POLLIN == 0 {
 			if p[0].Revents&(unix.POLLHUP|unix.POLLERR|unix.POLLNVAL) != 0 {
-				return Err
+				return nil, Err
 			}
 			continue
 		}
@@ -76,11 +90,16 @@ func onlineWitnessStage(ctx context.Context, f *os.File, want string) error {
 			continue
 		}
 		if e != nil || n <= 0 {
-			return Err
+			return nil, Err
 		}
 		at += n
 	}
-	if string(got) != want {
+	return got, nil
+}
+
+func onlineWitnessStage(ctx context.Context, f *os.File, want string) error {
+	got, e := onlineWitnessRead(ctx, f, len(want))
+	if e != nil || string(got) != want {
 		return Err
 	}
 	return nil
@@ -130,11 +149,23 @@ func TestOnlineCleanupProcessNativeNonparentRoundTripAndRetirement(t *testing.T)
 	}
 	defer readyRead.Close()
 	defer readyWrite.Close()
+	probeRead, probeWrite, e := os.Pipe()
+	if e != nil {
+		t.Fatal("owned nonleader release pipe")
+	}
+	defer probeRead.Close()
+	defer probeWrite.Close()
+	probeReadyRead, probeReadyWrite, e := os.Pipe()
+	if e != nil {
+		t.Fatal("owned nonleader readiness pipe")
+	}
+	defer probeReadyRead.Close()
+	defer probeReadyWrite.Close()
 	pidfd := -1
 	child := exec.CommandContext(ctx, program)
 	child.Env = []string{"PATH=/usr/bin:/bin", "HOME=/", "LC_ALL=C"}
 	child.Stdin, child.Stdout, child.Stderr = r, null, null
-	child.ExtraFiles = []*os.File{readyWrite, leaderRead}
+	child.ExtraFiles = []*os.File{readyWrite, leaderRead, probeRead, probeReadyWrite}
 	child.SysProcAttr = &syscall.SysProcAttr{PidFD: &pidfd}
 	if child.Start() != nil {
 		t.Fatal("owned atomic target process creation")
@@ -159,7 +190,66 @@ func TestOnlineCleanupProcessNativeNonparentRoundTripAndRetirement(t *testing.T)
 	if e != nil {
 		t.Fatal("required PIDFS incarnation/unique-mount capability unavailable", e)
 	}
-	if readyWrite.Close() != nil || leaderRead.Close() != nil || onlineWitnessStage(ctx, readyRead, "leader-ready\n") != nil {
+	if readyWrite.Close() != nil || leaderRead.Close() != nil || probeRead.Close() != nil || probeReadyWrite.Close() != nil {
+		t.Fatal("owned target parent pipe closure")
+	}
+	identity, e := onlineWitnessRead(ctx, probeReadyRead, 11)
+	if e != nil {
+		t.Fatal("owned nonleader thread readiness")
+	}
+	probeTID, e := strconv.ParseInt(string(identity[:10]), 10, 32)
+	if e != nil || probeTID <= 0 || int(probeTID) == child.Process.Pid || string(identity) != fmt.Sprintf("%010d\n", probeTID) {
+		t.Fatal("canonical owned nonleader identity frame")
+	}
+	member, e := kernelRoot(fmt.Sprintf("/proc/%d/task/%d", child.Process.Pid, probeTID), unix.PROC_SUPER_MAGIC)
+	if e != nil {
+		t.Fatal("original created target nonleader membership")
+	}
+	status, se := kernelRead(member, "status", 32768)
+	if member.Close() != nil || se != nil || bytes.Count(status, []byte(fmt.Sprintf("\nTgid:\t%d\n", child.Process.Pid))) != 1 || bytes.Count(status, []byte(fmt.Sprintf("\nPid:\t%d\n", probeTID))) != 1 {
+		t.Fatal("nonleader TID did not bind to original created TGID")
+	}
+	probeFD, e := unix.PidfdOpen(int(probeTID), unix.O_EXCL) // Linux PIDFD_THREAD.
+	if e != nil {
+		t.Fatal("owned nonleader thread descriptor")
+	}
+	probe := os.NewFile(uintptr(probeFD), "owned-nonleader-thread-control")
+	defer func() {
+		if probe.Close() != nil {
+			t.Error("owned nonleader thread descriptor closure")
+		}
+	}()
+	if _, e := captureOnlineProcessClaim(probe, int(probeTID)); !errors.Is(e, Err) || e.Error() != onlineProcessRefused("descriptor-flags").Error() {
+		t.Fatal("nonleader thread descriptor accepted as process")
+	}
+	probePoll := []unix.PollFd{{Fd: int32(probeFD), Events: unix.POLLIN}}
+	if n, e := unix.Poll(probePoll, 0); e != nil || n != 0 || probePoll[0].Revents != 0 {
+		t.Fatal("owned nonleader exited before its private release")
+	}
+	if _, e := probeWrite.Write([]byte{'p'}); e != nil || probeWrite.Close() != nil {
+		t.Fatal("exact owned nonleader exit control")
+	}
+	for {
+		if ctx.Err() != nil {
+			t.Fatal("owned nonleader thread retirement deadline")
+		}
+		probePoll[0].Revents = 0
+		n, e := unix.Poll(probePoll, 25)
+		if e == unix.EINTR {
+			continue
+		}
+		allowed := int16(unix.POLLIN | onlinePIDFSPollReadNormal | unix.POLLHUP)
+		if e != nil || n < 0 || n > 1 || probePoll[0].Revents & ^allowed != 0 {
+			t.Fatal("owned nonleader thread retirement observation")
+		}
+		if n == 1 {
+			if probePoll[0].Revents&unix.POLLIN == 0 {
+				t.Fatal("owned nonleader thread retirement missing readiness")
+			}
+			break
+		}
+	}
+	if onlineWitnessStage(ctx, readyRead, "leader-ready\n") != nil {
 		t.Fatal("trusted target worker readiness")
 	}
 	// A thread pidfd must never be admitted as a whole-process witness, even
@@ -241,10 +331,10 @@ func TestOnlineCleanupProcessNativeNonparentRoundTripAndRetirement(t *testing.T)
 		}
 		time.Sleep(time.Millisecond)
 	}
-	threadPoll := []unix.PollFd{{Fd: int32(threadFD), Events: unix.POLLIN}}
-	if n, e := unix.Poll(threadPoll, 0); e != nil || n != 1 || threadPoll[0].Revents&unix.POLLIN == 0 {
-		t.Fatal("exited leader thread negative control was not ready")
-	}
+	// Newer kernels intentionally delay even PIDFD_THREAD readiness for an
+	// exited leader: another thread may exec and assume its struct pid. The
+	// distinct nonleader above supplies the real thread-ready positive; the
+	// leader's THREAD descriptor remains a rejected process-witness input.
 	groupWitness, e := openOnlineProcessWitness(claim)
 	if e != nil {
 		t.Fatal("original TGID disappeared while worker thread remained alive")

@@ -1,0 +1,39 @@
+{
+  "changed_files": [
+    "internal/guard/online_recovery_process_linux_test.go"
+  ],
+  "cleanup_authority": false,
+  "daemon_barrier_qualified": false,
+  "failed_native_runs_preserved": [
+    47611588687,
+    47611654606
+  ],
+  "files": [
+    {
+      "bytes": 2057,
+      "path": "internal/guard/online_recovery_identity.go",
+      "sha256": "1ec415c4134c18ee3128f10e02d14e0a22dc0f9df53712ebfc549bc3d98c8cfa"
+    },
+    {
+      "bytes": 1898,
+      "path": "internal/guard/online_recovery_identity_test.go",
+      "sha256": "5eacdf77fdc49f937b9ac50c907dad1b1244886cc18dc228f9a1d6323b269f8e"
+    },
+    {
+      "bytes": 8842,
+      "path": "internal/guard/online_recovery_process_linux.go",
+      "sha256": "5c3a345650a573a4951bf04cd09c31c22cfd157c16039e03a5ae5ac36539cba2"
+    },
+    {
+      "bytes": 16332,
+      "path": "internal/guard/online_recovery_process_linux_test.go",
+      "sha256": "1c9d3a78d4fd6b6686efb44dde6542b636fcb5e9fec5460ed2c748598938502a"
+    }
+  ],
+  "kernel_profile_changed": false,
+  "kind": "anv-readonly-pidfs-nonleader-oracle-fix-freeze-1",
+  "native_root_witness_pass": false,
+  "original_frozen_manifest_sha256": "476cd30946dba756dc284c8a4849715fc47b1149a1403d854414a9aa4733ee3c",
+  "production_changed": false,
+  "rootless_trusted_fixture_control_pass": true
+}

@@ -49,3 +49,5 @@ Docker command ACK, API absence, client death and ordinary delete ACK are not
 that barrier. Genuine original runtime/init/shim lifecycle and deterministic
 delayed/late exec controls need qualification before a destructive adapter.
 The full cross-platform/VM/WSL2 recovery gates remain pending.
+
+The first native AMD64/ARM64 runs reached the identity checks but failed a fixture assertion requiring an exited group leader THREAD descriptor to become ready while another thread lived. Pinned newer Linux semantics deliberately delay that leader notification. The corrected trusted fixture uses a separately held nonleader thread for the real THREAD-ready positive, while preserving leader-Z/process-live, original incarnation, nonparent and full-group retirement checks. Production code, kernel profile and budgets are unchanged. Both failed runs remain failed; fresh native results are required. [Correction and exact limits](../harness/evidence/213-process-fixture-correction.md).
